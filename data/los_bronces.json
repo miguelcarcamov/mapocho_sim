@@ -1,0 +1,360 @@
+{
+  "_nota": "Red del estero/río San Francisco y río Mapocho alto, desde el punto aproximado de descarga de Los Bronces hasta el Mapocho después de la junta con el estero Hualtatas. Coordenadas y altitudes de los nodos con código: estaciones DGA (base nacional de calidad, mapas2.mop.gob.cl). Los tramos son rectas entre estaciones con sinuosidad 1,25; no es el trazado real del cauce.",
+  "sinuosidad": 1.25,
+  "dx": 200.0,
+  "temperatura_c": 12.0,
+  "nodos": {
+    "DESC": {
+      "codigo": "05721009",
+      "nombre": "Punto de descarga (aprox.)",
+      "tipo": "descarga",
+      "nota": "Ubicado en la estación DGA 'Río San Francisco después tranque de relaves'. La prensa sitúa el muro cut-off en la quebrada La Disputada, aguas arriba de su junta con el estero San Francisco; la ubicación exacta no está publicada.",
+      "corto": "Descarga (aprox.)"
+    },
+    "C-YL": {
+      "codigo": "05721003",
+      "nombre": "Junta con estero Yerba Loca",
+      "tipo": "confluencia",
+      "corto": "Junta Yerba Loca"
+    },
+    "C-MOL": {
+      "codigo": "05721004",
+      "nombre": "Junta con río Molina (nace el Mapocho)",
+      "tipo": "confluencia",
+      "corto": "Junta Molina"
+    },
+    "LA": {
+      "codigo": "05722002",
+      "nombre": "Mapocho en Los Almendros",
+      "tipo": "estacion",
+      "corto": "Los Almendros"
+    },
+    "C-ARR": {
+      "codigo": "05722006",
+      "nombre": "Junta con estero Arrayán",
+      "tipo": "confluencia",
+      "corto": "Junta Arrayán"
+    },
+    "HUA": {
+      "codigo": "05730060",
+      "nombre": "Mapocho después junta estero Hualtatas",
+      "tipo": "estacion",
+      "corto": "Después Hualtatas"
+    }
+  },
+  "tramos": [
+    {
+      "id": "sf-1",
+      "rio": "Río San Francisco",
+      "de": "DESC",
+      "a": "C-YL"
+    },
+    {
+      "id": "sf-2",
+      "rio": "Río San Francisco",
+      "de": "C-YL",
+      "a": "C-MOL"
+    },
+    {
+      "id": "map-1",
+      "rio": "Río Mapocho",
+      "de": "C-MOL",
+      "a": "LA"
+    },
+    {
+      "id": "map-2",
+      "rio": "Río Mapocho",
+      "de": "LA",
+      "a": "C-ARR"
+    },
+    {
+      "id": "map-3",
+      "rio": "Río Mapocho",
+      "de": "C-ARR",
+      "a": "HUA"
+    }
+  ],
+  "aportes": {
+    "DESC": {
+      "nombre": "Río San Francisco (cabecera)",
+      "estacion_fondo": "05721002",
+      "Q": 3.0
+    },
+    "C-YL": {
+      "nombre": "Estero Yerba Loca",
+      "estacion_fondo": "05721001",
+      "Q": 1.0
+    },
+    "C-MOL": {
+      "nombre": "Río Molina",
+      "estacion_fondo": "05720001",
+      "Q": 5.0
+    },
+    "C-ARR": {
+      "nombre": "Estero Arrayán",
+      "estacion_fondo": "05722001",
+      "Q": 1.0
+    }
+  },
+  "_nota_caudales": "Caudales por defecto ilustrativos (m3/s). No hay datos fluviométricos cargados; el usuario debe ajustarlos con el caudal DGA del día del episodio.",
+  "fondo": {
+    "meses": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "anios": 10,
+    "log10_pco2_atm": -3.0,
+    "_nota": "Composición de fondo de cada aporte: mediana de los últimos 10 años con datos, solo meses de deshielo (nov-feb). La alcalinidad y el carbono inorgánico se calculan desde el pH suponiendo equilibrio con pCO2 = 10^-3 atm, porque en aguas ácidas (Yerba Loca) la alcalinidad de laboratorio no es coherente con el pH; la alcalinidad medida se muestra como verificación."
+  },
+  "puntos": [
+    {
+      "codigo": "05721002",
+      "nombre": "San Francisco antes de Yerba Loca",
+      "tramo": "sf-1",
+      "pos": "fin",
+      "corto": "SF antes Yerba Loca"
+    },
+    {
+      "codigo": "05721004",
+      "nombre": "San Francisco antes del Molina",
+      "tramo": "sf-2",
+      "pos": "fin",
+      "corto": "SF antes Molina"
+    },
+    {
+      "codigo": "05722002",
+      "nombre": "Mapocho en Los Almendros",
+      "tramo": "map-2",
+      "pos": "inicio",
+      "corto": "Los Almendros"
+    },
+    {
+      "codigo": "05730060",
+      "nombre": "Mapocho después de Hualtatas",
+      "tramo": "map-3",
+      "pos": "fin",
+      "corto": "Después Hualtatas"
+    }
+  ],
+  "descarga_por_defecto": "neutralizada",
+  "presets": {
+    "neutralizada": {
+      "nombre": "Agua \"neutralizada\" (27 nov – 7 dic)",
+      "Q_ls": {
+        "v": 150,
+        "fuente": "pub",
+        "ref": "emol-0912",
+        "nota": "caudal al inicio de la descarga"
+      },
+      "duracion_h": {
+        "v": 48,
+        "fuente": "sup",
+        "nota": "la descarga duró ~10 días; 48 h basta para ver el régimen permanente"
+      },
+      "ph": {
+        "v": 5.0,
+        "fuente": "pub",
+        "ref": "ciper-1612",
+        "nota": "'cercano a 5', citado por un experto; no es una medición publicada"
+      },
+      "mn": {
+        "v": 1000,
+        "fuente": "pub",
+        "ref": "ciper-1612",
+        "nota": "'más de mil mg/L' en reportes de la empresa, citado por un experto"
+      },
+      "cu": {
+        "v": 0,
+        "fuente": "sin",
+        "nota": "sin dato publicado"
+      },
+      "so4": {
+        "v": 0,
+        "fuente": "sin",
+        "nota": "sin dato publicado"
+      }
+    },
+    "peak": {
+      "nombre": "Peak de la descarga (después del 2 dic)",
+      "Q_ls": {
+        "v": 648,
+        "fuente": "pub",
+        "ref": "ciper-1612",
+        "nota": "caudal promedio máximo informado"
+      },
+      "duracion_h": {
+        "v": 48,
+        "fuente": "sup",
+        "nota": "duración del peak no publicada"
+      },
+      "ph": {
+        "v": 5.0,
+        "fuente": "pub",
+        "ref": "ciper-1612",
+        "nota": "'cercano a 5', citado por un experto"
+      },
+      "mn": {
+        "v": 1000,
+        "fuente": "pub",
+        "ref": "ciper-1612",
+        "nota": "'más de mil mg/L', citado por un experto"
+      },
+      "cu": {
+        "v": 0,
+        "fuente": "sin",
+        "nota": "sin dato publicado"
+      },
+      "so4": {
+        "v": 0,
+        "fuente": "sin",
+        "nota": "sin dato publicado"
+      }
+    },
+    "pls": {
+      "nombre": "PLS sin neutralizar (19 dic)",
+      "Q_ls": {
+        "v": 340,
+        "fuente": "pub",
+        "ref": "t13-1912",
+        "nota": "caudal de madrugada informado por la empresa"
+      },
+      "duracion_h": {
+        "v": 3,
+        "fuente": "sup",
+        "nota": "duración no publicada; el rebalse del 25 nov duró ~3 h"
+      },
+      "ph": {
+        "v": 2.0,
+        "fuente": "sup",
+        "nota": "valor típico de una solución de lixiviación (PLS); no publicado"
+      },
+      "mn": {
+        "v": 0,
+        "fuente": "sin",
+        "nota": "sin dato publicado"
+      },
+      "cu": {
+        "v": 0,
+        "fuente": "sin",
+        "nota": "sin dato publicado"
+      },
+      "so4": {
+        "v": 0,
+        "fuente": "sin",
+        "nota": "sin dato publicado"
+      }
+    }
+  },
+  "referencias": {
+    "emol-0912": {
+      "medio": "Emol",
+      "fecha": "2026-12-09",
+      "url": "https://www.emol.com/noticias/Economia/2026/12/09/1219449/contaminacion-rio-mapocho-los-bronces.html"
+    },
+    "emol-1512": {
+      "medio": "Emol",
+      "fecha": "2026-12-15",
+      "url": "https://www.emol.com/noticias/Nacional/2026/12/15/1219940/los-bronces-contaminacion-mapocho.html"
+    },
+    "ciper-1612": {
+      "medio": "CIPER",
+      "fecha": "2026-12-16",
+      "url": "https://www.ciperchile.cl/2026/12/16/informe-del-sma-advierte-que-descargas-de-aguas-realizadas-por-anglo-american-no-cumplen-exigencias-de-su-permiso-ambiental/"
+    },
+    "t13-1912": {
+      "medio": "T13",
+      "fecha": "2026-12-19",
+      "url": "https://www.t13.cl/noticia/reportajes-teletrece/exclusivo-rebaso-al-rio-whatsapp-cronologia-del-desastre-ambiental-termino-para-19-12-2026"
+    },
+    "redimin-1412": {
+      "medio": "REDIMIN",
+      "fecha": "2026-12-14",
+      "url": "https://www.redimin.cl/los-bronces-que-sustancia-llego-al-rio-mapocho-y-por-que-se-utiliza-para-extraer-cobre"
+    }
+  },
+  "cronologia": [
+    {
+      "fecha": "2026-11-25",
+      "texto": "Un corte eléctrico detiene las bombas y la solución ácida de lixiviación (PLS) rebalsa unas 3 horas hacia el estero San Francisco.",
+      "refs": [
+        "emol-0912",
+        "emol-1512"
+      ]
+    },
+    {
+      "fecha": "2026-11-27",
+      "texto": "La planta de neutralización empieza a descargar al río San Francisco, a unos 150 L/s.",
+      "refs": [
+        "emol-0912",
+        "emol-1512"
+      ]
+    },
+    {
+      "fecha": "2026-11-29",
+      "texto": "La empresa informa a la SMA el evento del 27; el permiso exige avisar en 24 horas.",
+      "refs": [
+        "ciper-1612"
+      ]
+    },
+    {
+      "fecha": "2026-12-01",
+      "texto": "Aguas Cordillera detiene preventivamente 6 de sus 8 plantas de agua potable (Lo Barnechea, Vitacura, Las Condes).",
+      "refs": [
+        "emol-0912",
+        "emol-1512"
+      ]
+    },
+    {
+      "fecha": "2026-12-02",
+      "texto": "La SMA ordena detener las descargas. En los días siguientes el caudal promedio llega a un peak de 648 L/s.",
+      "refs": [
+        "ciper-1612"
+      ]
+    },
+    {
+      "fecha": "2026-12-07",
+      "texto": "La SMA verifica que la descarga se detuvo. La empresa informa después seis descargas más los días 7, 12, 13 y 14.",
+      "refs": [
+        "emol-0912",
+        "ciper-1612"
+      ]
+    },
+    {
+      "fecha": "2026-12-19",
+      "texto": "Madrugada: PLS sin neutralizar llega al río, unos 340 L/s. El Tribunal Ambiental autoriza a la SMA a paralizar la faena por 10 días.",
+      "refs": [
+        "t13-1912"
+      ]
+    }
+  ],
+  "mediciones_prensa": [
+    {
+      "lugar": "Estero San Francisco (sin punto exacto)",
+      "param": "mn",
+      "valor": "118 – 165 mg/L",
+      "ref": "emol-0912"
+    },
+    {
+      "lugar": "Río (sin punto exacto), día siguiente al 2 dic",
+      "param": "mn",
+      "valor": "15,13 mg/L",
+      "ref": "ciper-1612",
+      "nota": "BioBio Investiga, citado por CIPER"
+    },
+    {
+      "lugar": "Río Mapocho (sin punto exacto)",
+      "param": "mn",
+      "valor": "7,012 mg/L",
+      "ref": "emol-0912",
+      "nota": "resolución de la SMA citada por Emol; con coma decimal chilena son ~7 mg/L"
+    },
+    {
+      "lugar": "Río (gobernador regional)",
+      "param": "mn",
+      "valor": "10 mg/L",
+      "ref": "emol-0912"
+    }
+  ]
+}

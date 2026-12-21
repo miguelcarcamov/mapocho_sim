@@ -1,48 +1,63 @@
-"""Umbrales de pH y cómo se evalúan.
+"""Umbrales de referencia para pH, Mn, Cu y sulfato.
 
-Fuentes:
-- NSCA río Maipo (D.S. 53/2013 MMA): rangos por área de vigilancia, según la
-  Tabla 8 del informe técnico de cumplimiento 2020-2022 de la SMA. La norma se
-  considera sobrepasada si el P5 o el P95 de las mediciones de 3 años
-  calendario consecutivos queda fuera del rango (art. 7). La cuenca fue
-  declarada zona saturada por pH en 2024.
-- NCh 409/1 Of.2005 (agua potable): 6,5-8,5. Se aplica al agua entregada a la
-  red, no al río; aquí sirve de referencia.
-- NCh 1333 Of.78 mod. 1987 (agua para riego): 5,5-9,0. No es obligatoria.
-- OMS (Guías para la calidad del agua de consumo): no propone un valor guía
-  basado en salud para el pH; lo trata como parámetro operacional. El agua
-  cruda suele estar entre 6,5 y 8,5.
+Cada valor indica de dónde sale y si fue verificado contra el texto de la
+norma. Ninguno de estos umbrales es una norma de emisión para la descarga: son
+referencias de uso del agua (potable, riego) o de calidad ambiental del río.
+
+- NCh 1333 Of.78 mod. 1987 (riego), Tabla 1. Verificado en el texto publicado:
+  https://ciperchile.cl/pdfs/11-2013/norovirus/NCh1333-1978_Mod-1987.pdf
+- OMS, Guías para la calidad del agua de consumo (4.ª ed. con 1.ª y 2.ª
+  adenda): Mn 0,08 mg/L (provisional, 2022) y Cu 2 mg/L. Hojas técnicas:
+  https://cdn.who.int/media/docs/default-source/wash-documents/water-safety-and-quality/chemical-fact-sheets-2022/manganese-fact-sheet-2022.pdf
+  https://www.who.int/publications/m/item/chemical-fact-sheets--copper
+- NCh 409/1 Of.2005 (agua potable). Valores usuales citados; NO verificados
+  contra el texto oficial de la norma. Aplica al agua entregada, no al río.
+- NSCA río Maipo (D.S. 53/2013): rango de pH 6,5–8,5 fuera de las áreas del
+  río Maipo, según el informe de cumplimiento de la SMA; no verificado contra
+  el decreto.
+- 1,2 mg/L de Mn: máximo que, según BioBio Investiga citado por CIPER
+  (16-12-2026), pueden tratar las plantas de agua potable. No es una norma.
 """
-import numpy as np
 
-NORMAS = {
-    "nsca": dict(nombre="NSCA río Maipo (D.S. 53)", tipo="ambiental, obligatoria",
-                 por_area={"MA": (6.5, 8.7), "_otras": (6.5, 8.5)}),
-    "nch409": dict(nombre="NCh 409/1 agua potable", tipo="referencia (aplica al agua tratada)",
-                   rango=(6.5, 8.5)),
-    "nch1333": dict(nombre="NCh 1333 riego", tipo="referencia (no obligatoria)",
-                    rango=(5.5, 9.0)),
-    "oms": dict(nombre="OMS", tipo="sin valor guía de salud; rango típico de agua cruda",
-                rango=(6.5, 8.5)),
+UMBRALES = {
+    "ph": [
+        dict(id="nsca", nombre="NSCA Maipo (área Mapocho)", rango=(6.5, 8.5), estado="por verificar",
+             tipo="norma secundaria ambiental del río"),
+        dict(id="nch1333", nombre="NCh 1333 riego", rango=(5.5, 9.0), estado="verificado", tipo="uso en riego"),
+        dict(id="nch409", nombre="NCh 409 agua potable", rango=(6.5, 8.5), estado="por verificar",
+             tipo="agua potable entregada (no el río)"),
+    ],
+    "mn": [
+        dict(id="oms", nombre="OMS (provisional)", max=0.08, estado="verificado", tipo="agua de consumo, salud"),
+        dict(id="nch409", nombre="NCh 409 agua potable", max=0.1, estado="por verificar",
+             tipo="agua potable entregada (no el río)"),
+        dict(id="nch1333", nombre="NCh 1333 riego", max=0.2, estado="verificado", tipo="uso en riego"),
+        dict(id="planta", nombre="Tratable en planta (prensa)", max=1.2, estado="dato de prensa",
+             tipo="capacidad de tratamiento informada; no es norma"),
+    ],
+    "cu": [
+        dict(id="nch1333", nombre="NCh 1333 riego", max=0.2, estado="verificado", tipo="uso en riego"),
+        dict(id="oms", nombre="OMS", max=2.0, estado="verificado", tipo="agua de consumo, salud"),
+        dict(id="nch409", nombre="NCh 409 agua potable", max=2.0, estado="por verificar",
+             tipo="agua potable entregada (no el río)"),
+    ],
+    "so4": [
+        dict(id="nch1333", nombre="NCh 1333 riego", max=250.0, estado="verificado", tipo="uso en riego"),
+        dict(id="nch409", nombre="NCh 409 agua potable", max=500.0, estado="por verificar",
+             tipo="agua potable entregada (no el río)"),
+    ],
+}
+
+PARAMETROS = {
+    "ph": dict(nombre="pH", unidad="", dec=2),
+    "mn": dict(nombre="Manganeso total", unidad="mg/L", dec=3),
+    "cu": dict(nombre="Cobre total", unidad="mg/L", dec=3),
+    "so4": dict(nombre="Sulfato", unidad="mg/L", dec=0),
 }
 
 
-def rango(norma: str, estacion: str):
-    n = NORMAS[norma]
-    if "por_area" in n:
-        pref = estacion.split("-")[0]
-        return n["por_area"].get(pref, n["por_area"]["_otras"])
-    return n["rango"]
-
-
-def evalua_nsca(valores, estacion):
-    """Evaluación tipo NSCA sobre un trienio: P5 y P95 frente al rango."""
-    v = np.asarray(valores, float)
-    v = v[~np.isnan(v)]
-    lo, hi = rango("nsca", estacion)
-    if len(v) == 0:
-        return dict(n=0, p5=None, p95=None, lo=lo, hi=hi, estado="sin datos")
-    p5, p95 = np.percentile(v, [5, 95])
-    sobre = p5 < lo or p95 > hi
-    return dict(n=int(len(v)), p5=round(float(p5), 2), p95=round(float(p95), 2), lo=lo, hi=hi,
-                estado="sobrepasa" if sobre else "cumple")
+def fuera(valor, umbral):
+    if "rango" in umbral:
+        lo, hi = umbral["rango"]
+        return valor < lo or valor > hi
+    return valor > umbral["max"]

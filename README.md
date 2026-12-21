@@ -1,51 +1,64 @@
-# riosim
+# riosim — derrame de Los Bronces en el estero San Francisco y el río Mapocho
 
-Simulador de derrames ácidos en la red de ríos de la cuenca del Maipo. Compara el pH simulado y el histórico con las normas chilenas y la referencia de la OMS.
+Página estática (`web/index.html`) con tres partes:
 
-**Estado:** prototipo v1. La red y los caudales son esquemáticos y los datos de calidad incluidos son **sintéticos**.
+1. **Qué se sabe del evento** (25 nov – 19 dic 2026): cronología y mediciones publicadas en prensa, cada una con su fuente.
+2. **Simulador**: el usuario ajusta la descarga (caudal, duración, pH, Mn, Cu, sulfato) y los caudales del río. Un modelo 1D de advección-dispersión transporta la pluma desde el punto de descarga hasta el Mapocho después de la junta con el estero Hualtatas, la diluye en cada confluencia y calcula el pH con la química de carbonatos. Corre en el navegador (`web/riosim.js`).
+3. **Monitoreo histórico**: mediciones oficiales de la DGA (pH, Mn, Cu, sulfato) en 15 estaciones de la cuenca alta del Mapocho, desde la fecha que elija el usuario hasta la última medición publicada.
+
+**Límite importante:** la base DGA termina el 15-12-2025 en estas estaciones (la DGA publica con hasta seis meses de desfase), así que el derrame todavía no aparece en los datos oficiales.
 
 ## Uso
 
 ```bash
-python scripts/datos_sinteticos.py          # datos de prueba (mientras no haya descarga DGA)
-python scripts/run_red.py [calidad.csv]     # escenarios en red -> web/red.json
-python build_viewer.py                      # -> web/index.html (GitHub Pages)
+uv sync                                                       # entorno fijado en uv.lock
+uv run python scripts/extraer_dga.py ~/Downloads/calidad_agua_historico.zip   # solo si cambia la base DGA
+uv run python scripts/build.py                                # -> web/datos.json, web/index.html
+uv run --group dev pytest                                     # 21 tests
 ```
 
-`run_scenario.py` es el v0 de un solo tramo recto y genera `web/tramo.html`.
+`build.py` es determinista: con las mismas entradas produce los mismos bytes. La página muestra el commit, las versiones de las librerías y el hash de cada entrada.
 
-## Estructura
+## Datos
 
-| Archivo | Qué contiene |
+| Archivo | Qué es |
 |---|---|
-| `data/estaciones_nsca_maipo.csv` | Las 11 estaciones de la red de control de la NSCA, con coordenadas UTM 19S reales (Informe de Calidad NSCA Maipo, MMA) |
-| `data/red_maipo.json` | Topología: tramos, confluencias, caudales y escenarios. Las confluencias son aproximadas |
-| `data/calidad_SINTETICA.csv` | Series mensuales de prueba en formato largo |
-| `riosim/data.py` | Lectura del formato largo, mapa de columnas DGA y fondo por estación |
-| `riosim/network.py` | Red de tramos 1D con mezcla por caudal en las confluencias |
-| `riosim/chemistry.py` | Equilibrio de carbonatos: (alcalinidad, DIC) → pH |
-| `riosim/normas.py` | Rangos de pH y evaluación P5/P95 de la NSCA |
+| `data/dga_mapocho_alto.csv` | Filas originales (sin cambios) de la base nacional de calidad de aguas de la DGA, descargada de https://mapas2.mop.gob.cl/, para las estaciones 05720*, 05721*, 05722* y 05730060 |
+| `data/dga_mapocho_alto.meta.json` | SHA-256 del archivo descargado y del extracto, fecha de extracción, conteos |
+| `data/los_bronces.json` | Red (nodos = estaciones DGA), aportes, puntos de control, presets de la descarga con su fuente (`pub` publicado / `sup` supuesto / `sin` sin dato), cronología y referencias |
 
-## Modelo
+Para traer mediciones nuevas desde el BNA (`snia.mop.gob.cl`) hay un descargador semiautomático: el usuario marca el reCAPTCHA y el script hace el resto, en lotes de ≤10 estaciones y ventanas de <10 años.
 
-- Cada tramo tiene su caudal Q. El ancho y la profundidad salen de una geometría hidráulica tipo Leopold & Maddock, y la dispersión de la estimación de Fischer.
-- El exceso de ácido se transporta como trazador conservativo. En cada confluencia, la concentración que entra aguas abajo es el promedio de los afluentes ponderado por caudal.
-- El pH de cada celda se calcula con la alcalinidad y el DIC de fondo de su tramo, que vienen de los datos de la estación.
+```bash
+uv run --group descarga python scripts/bajar_bna.py --prueba   # una ventana, para probar
+uv run --group descarga python scripts/bajar_bna.py            # todo
+uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
+```
 
-## Normas de pH
+## Código
 
-| Norma | Rango | Carácter |
-|---|---|---|
-| NSCA río Maipo (D.S. 53/2013) | 6,5–8,7 (áreas MA) · 6,5–8,5 (resto) | Obligatoria. Se sobrepasa si el P5 o el P95 de un trienio queda fuera del rango. La cuenca fue declarada saturada por pH en 2024 |
-| NCh 409/1 Of.2005 | 6,5–8,5 | Agua potable; aplica al agua tratada |
-| NCh 1333 | 5,5–9,0 | Agua para riego; no es obligatoria |
-| OMS | sin valor guía de salud | El pH es un parámetro operacional; el agua cruda suele estar entre 6,5 y 8,5 |
+| Archivo | Qué hace |
+|---|---|
+| `riosim/red.py` | Transporte 1D en una red de tramos. El caudal de cada tramo es la suma de los aportes aguas arriba (continuidad por construcción) y el flujo de masa en las uniones es exacto (conservación verificada por test) |
+| `web/riosim.js` | El mismo algoritmo para el navegador; `tests/test_js.py` verifica que dé lo mismo que Python |
+| `riosim/quimica.py` | Carbonatos: (alcalinidad, DIC) → pH; fondo desde pH y pCO2 |
+| `riosim/dga.py`, `riosim/calidad.py` | Lectura de la base DGA, control de calidad (marca sin borrar), datos censurados (`<`), resúmenes |
+| `riosim/normas.py` | Umbrales de pH, Mn, Cu y SO4 con su fuente y estado de verificación |
+| `riosim/bna.py` | Importador de los XLS del BNA |
+| `tests/` | Balance de masa, continuidad, solución analítica, topología, química, datos, paridad Python–JS, build determinista. Los escenarios Cajón del Maipo y Estero Lampa de la v1 viven aquí como casos de prueba |
+
+## Supuestos principales
+
+- Tramos rectos entre estaciones DGA (sinuosidad 1,25); el punto de descarga es aproximado.
+- Caudales del río ilustrativos y ajustables: no hay datos fluviométricos cargados.
+- Geometría hidráulica tipo Leopold & Maddock con coeficientes ilustrativos; dispersión de Fischer.
+- Especies conservativas (sin precipitación ni sorción): para metales, cota superior.
+- Acidez de la descarga solo por H⁺ libre más una acidez adicional opcional.
+- Fondo de cada afluente: mediana de pH y metales (nov–feb, últimos 10 años con datos); alcalinidad y DIC desde el pH con pCO2 = 10⁻³ atm, porque en aguas ácidas (Yerba Loca) la alcalinidad de laboratorio no es coherente con el pH.
 
 ## Pendiente
 
-- [ ] Descarga real DGA: completar `COLUMNAS_DGA` en `riosim/data.py`
-- [ ] Caudales desde las estaciones fluviométricas (tiempo real e históricos)
-- [ ] Red hidrográfica oficial (DGA / IDE Chile) en vez de rectas entre estaciones
-- [ ] Bocatomas y canales como extracciones explícitas
-- [ ] Desgasificación de CO₂ y segunda disociación del H₂SO₄
-- [ ] Port del solver a JS para que el usuario defina el escenario en el navegador
+- [ ] Caudales reales (DGA fluviométrica) para los días de cada episodio
+- [ ] Verificar NCh 409 y la NSCA contra el texto oficial
+- [ ] Datos de monitoreo del evento (SMA / SNIFA) cuando estén disponibles
+- [ ] Trazado real del cauce (red hidrográfica DGA / IDE Chile)

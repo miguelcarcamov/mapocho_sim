@@ -1,0 +1,18 @@
+{
+  "fuente": "DGA, base nacional de calidad de aguas (Red Hidrométrica)",
+  "url": "https://mapas2.mop.gob.cl/",
+  "archivo": "calidad_agua_historico.zip",
+  "sha256_archivo": "5b110e7cc92cdf1beaace1d674ce54fb5cb2353d4bd777322c3f593651ac22cc",
+  "prefijos_estacion": [
+    "05720",
+    "05721",
+    "05722",
+    "05730060"
+  ],
+  "extraido": "2026-12-21",
+  "sha256_txt": "278b2ff169eb49564b0b95bb4865f18398c8621e69eac136e49c843cef8d3ecd",
+  "filas_base": 1549568,
+  "filas_extraidas": 20196,
+  "ultima_fecha_base": "2025-12-22",
+  "sha256_extracto": "a4bdd99a10ca017224f5eedfcb1dd30c7f11f0b4756431f63df34213e6467118"
+}

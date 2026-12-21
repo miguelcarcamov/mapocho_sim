@@ -1,0 +1,152 @@
+/* riosim.js — mismo algoritmo que riosim/red.py y riosim/quimica.py.
+ * tests/test_js.py corre ambos con el mismo modelo y compara los resultados.
+ * Funciona en el navegador (window.riosim) y en Node (require).
+ */
+(function (raiz) {
+  "use strict";
+  const ESPECIES = ["alk", "dic", "mn", "cu", "so4"];
+  const NS = ESPECIES.length;
+  const GEOM = { aW: 4.5, bW: 0.5, ah: 0.3, bh: 0.35 };
+
+  // ---------- química de carbonatos (Plummer & Busenberg 1982; Kw Harned & Owen)
+  function constantes(Tc) {
+    const T = Tc + 273.15, l10 = Math.log10;
+    const logK1 = -356.3094 - 0.06091964 * T + 21834.37 / T + 126.8339 * l10(T) - 1684915 / (T * T);
+    const logK2 = -107.8871 - 0.03252849 * T + 5151.79 / T + 38.92561 * l10(T) - 563713.9 / (T * T);
+    const logKw = -4470.99 / T + 6.0875 - 0.01706 * T;
+    return [10 ** logK1, 10 ** logK2, 10 ** logKw];
+  }
+  function alcalinidad(h, dic, K1, K2, Kw) {
+    return dic * (h * K1 + 2 * K1 * K2) / (h * h + h * K1 + K1 * K2) + Kw / h - h;
+  }
+  function phDesdeAlkDic(alkMeq, dicMmol, Tc = 15, iters = 60) {
+    const [K1, K2, Kw] = constantes(Tc), alk = alkMeq * 1e-3, dic = dicMmol * 1e-3;
+    let lo = 0, hi = 14;
+    for (let i = 0; i < iters; i++) {
+      const mid = 0.5 * (lo + hi);
+      if (alcalinidad(10 ** -mid, dic, K1, K2, Kw) - alk < 0) lo = mid; else hi = mid;
+    }
+    return 0.5 * (lo + hi);
+  }
+  function dicDesdePhAlk(ph, alkMeq, Tc = 15) {
+    const [K1, K2, Kw] = constantes(Tc), h = 10 ** -ph, alk = alkMeq * 1e-3;
+    const frac = (h * K1 + 2 * K1 * K2) / (h * h + h * K1 + K1 * K2);
+    return (alk - Kw / h + h) / frac * 1e3;
+  }
+
+  // ---------- red
+  const vanLeer = r => (r + Math.abs(r)) / (1 + Math.abs(r));
+  const comp = c => ESPECIES.map(s => (c && c[s] != null ? c[s] : 0));
+
+  function preparar(m) {
+    const llegan = {};
+    for (const n in m.nodos) llegan[n] = [];
+    const sale = {};
+    for (const t of m.tramos) {
+      if (!(t.de in m.nodos) || !(t.a in m.nodos)) throw new Error(`tramo ${t.id}: nodo inexistente`);
+      if (sale[t.de]) throw new Error(`el nodo ${t.de} tiene dos tramos de salida`);
+      sale[t.de] = t; llegan[t.a].push(t);
+    }
+    const hecho = new Set(), orden = [], pend = m.tramos.slice();
+    while (pend.length) {
+      const listos = pend.filter(t => llegan[t.de].every(u => hecho.has(u.id)));
+      if (!listos.length) throw new Error("la red tiene un ciclo");
+      for (const t of listos) { orden.push(t); hecho.add(t.id); pend.splice(pend.indexOf(t), 1); }
+    }
+    const g = Object.assign({}, GEOM, m.geom || {}), ap = m.aportes || {}, d = m.descarga;
+    const h = {};
+    for (const t of orden) {
+      let Q = llegan[t.de].reduce((s, u) => s + h[u.id].Q, 0) + (ap[t.de] ? ap[t.de].Q : 0);
+      if (d && d.nodo === t.de) Q += d.Q;
+      if (!(Q > 0)) throw new Error(`tramo ${t.id}: caudal nulo`);
+      const L = t.largo_m, nx = Math.max(4, Math.round(L / (m.dx || 200))), dx = L / nx;
+      const S = t.pendiente;
+      const W = g.aW * Q ** g.bW, hh = g.ah * Q ** g.bh, A = W * hh, U = Q / A;
+      const K = 0.011 * U * U * W * W / (hh * Math.sqrt(9.81 * hh * S));
+      h[t.id] = { Q, L, nx, dx, S, W, h: hh, A, U, K };
+    }
+    return { llegan, orden, h };
+  }
+
+  function entrada(m, R, t, c, activa, F, Fd) {
+    const n = t.de, ap = (m.aportes || {})[n], d = m.descarga;
+    F.fill(0); Fd.fill(0);
+    let Qm = 0;
+    for (const u of R.llegan[n]) {
+      const Qu = R.h[u.id].Q, cu = c[u.id], nxu = R.h[u.id].nx;
+      for (let s = 0; s < NS; s++) F[s] += Qu * cu[s * nxu + nxu - 1];
+      Qm += Qu;
+    }
+    if (ap) { const ca = comp(ap.comp); for (let s = 0; s < NS; s++) F[s] += ap.Q * ca[s]; Qm += ap.Q; }
+    if (d && d.nodo === n) {
+      const cd = activa ? comp(d.comp) : F.map(v => (Qm > 0 ? v / Qm : 0));
+      for (let s = 0; s < NS; s++) Fd[s] = d.Q * cd[s];
+    }
+    for (let s = 0; s < NS; s++) F[s] += Fd[s];
+  }
+
+  /* Devuelve {t_h: [...], c: {tramo: Float64Array(nt*NS*nx)}, h, dt}.
+   * c[tramo][(k*NS + s)*nx + i] = concentración de la especie s en la celda i al tiempo k. */
+  function simular(m) {
+    const R = preparar(m), cfl = m.cfl || 0.8;
+    const dtOut = (m.salida_min || 10) * 60, nOut = Math.round(m.horas * 3600 / dtOut);
+    let dt = Infinity;
+    for (const id in R.h) { const h = R.h[id]; dt = Math.min(dt, cfl / (h.U / h.dx + 2 * h.K / (h.dx * h.dx))); }
+    const nSub = Math.max(1, Math.ceil(dtOut / dt)); dt = dtOut / nSub;
+    const F = new Array(NS).fill(0), Fd = new Array(NS).fill(0);
+
+    let c = {};
+    for (const t of R.orden) {
+      entrada(m, R, t, c, false, F, Fd);
+      const h = R.h[t.id], a = new Float64Array(NS * h.nx);
+      for (let s = 0; s < NS; s++) a.fill(F[s] / h.Q, s * h.nx, (s + 1) * h.nx);
+      c[t.id] = a;
+    }
+    const salida = {};
+    for (const t of R.orden) { const h = R.h[t.id]; salida[t.id] = new Float64Array((nOut + 1) * NS * h.nx); salida[t.id].set(c[t.id], 0); }
+
+    const d = m.descarga, t0 = d ? d.inicio_h * 3600 : 0, t1 = d ? t0 + d.duracion_h * 3600 : 0;
+    const buf = {};
+    for (const t of R.orden) {
+      const nx = R.h[t.id].nx;
+      buf[t.id] = { g: new Float64Array(nx + 4), fl: new Float64Array(nx + 1), nuevo: new Float64Array(NS * nx) };
+    }
+    for (let k = 0; k < nOut * nSub; k++) {
+      const tnow = k * dt, activa = !!d && tnow >= t0 && tnow < t1;
+      for (const t of R.orden) {
+        const h = R.h[t.id], nx = h.nx, cc = c[t.id], b = buf[t.id], g = b.g, fl = b.fl;
+        entrada(m, R, t, c, activa, F, Fd);
+        const nu = 0.5 * (1 - h.U * dt / h.dx);
+        for (let s = 0; s < NS; s++) {
+          const o = s * nx, cg = F[s] / h.Q;
+          g[0] = cg; g[1] = cg;
+          for (let i = 0; i < nx; i++) g[i + 2] = cc[o + i];
+          g[nx + 2] = cc[o + nx - 1]; g[nx + 3] = cc[o + nx - 1];
+          for (let j = 0; j <= nx; j++) {          // cara j: entre g[j+1] y g[j+2]
+            const dj = g[j + 2] - g[j + 1], djm = g[j + 1] - g[j];
+            const r = Math.abs(dj) <= 1e-15 ? 0 : djm / dj;
+            const cara = g[j + 1] + nu * vanLeer(r) * dj;
+            fl[j] = h.U * cara - h.K * dj / h.dx;
+          }
+          fl[0] = F[s] / h.A;                        // entrada exacta (unión conservativa)
+          for (let i = 0; i < nx; i++) b.nuevo[o + i] = cc[o + i] - dt / h.dx * (fl[i + 1] - fl[i]);
+        }
+      }
+      for (const t of R.orden) { const tmp = c[t.id]; c[t.id] = buf[t.id].nuevo; buf[t.id].nuevo = tmp; }
+      if ((k + 1) % nSub === 0) {
+        const ko = (k + 1) / nSub;
+        for (const t of R.orden) salida[t.id].set(c[t.id], ko * NS * R.h[t.id].nx);
+      }
+    }
+    const t_h = Array.from({ length: nOut + 1 }, (_, i) => i * dtOut / 3600);
+    return { t_h, c: salida, h: R.h, dt, orden: R.orden.map(t => t.id) };
+  }
+
+  // Igual que comp_descarga en riosim/red.py
+  function compDescarga(ph, mn = 0, cu = 0, so4 = 0, acidezExtra = 0) {
+    return { alk: -(10 ** -ph) * 1e3 - acidezExtra, dic: 0, mn, cu, so4 };
+  }
+
+  const api = { ESPECIES, simular, phDesdeAlkDic, dicDesdePhAlk, constantes, compDescarga };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else raiz.riosim = api;
+})(typeof window !== "undefined" ? window : globalThis);

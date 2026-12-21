@@ -1,0 +1,54 @@
+"""El solver del navegador (web/riosim.js) y el de Python dan lo mismo."""
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from riosim.quimica import ph_desde_alk_dic
+from riosim.red import ESPECIES, Red, comp_descarga
+
+RAIZ = Path(__file__).resolve().parents[1]
+pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node no está instalado")
+
+NODE = """
+const r = require(process.argv[1]);
+const m = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+const out = r.simular(m);
+const c = {}; for (const k in out.c) c[k] = Array.from(out.c[k]);
+const ph = [[7.5, 1.0, 0.9], [3.0, -0.5, 0.01], [9.0, 2.0, 1.5]].map(([_, a, d]) => r.phDesdeAlkDic(a, d, 12));
+process.stdout.write(JSON.stringify({t_h: out.t_h, c, ph, desc: r.compDescarga(4.2, 900, 3, 1500, 0.5)}));
+"""
+
+
+def modelo(horas=8):
+    d = json.loads((RAIZ / "web/datos.json").read_text())
+    m = dict(d["modelo"], horas=horas, salida_min=10)
+    m["descarga"] = dict(nodo=d["nodo_descarga"], Q=0.3, inicio_h=0.5, duracion_h=2.0,
+                         comp=comp_descarga(2.5, mn=1000, cu=200, so4=5000))
+    return m
+
+
+def test_paridad_python_js():
+    m = modelo()
+    r = subprocess.run(["node", "-e", NODE, str(RAIZ / "web/riosim.js")], input=json.dumps(m),
+                       capture_output=True, text=True, check=True)
+    js = json.loads(r.stdout)
+    t, c, _ = Red(m).simular()
+    assert np.allclose(js["t_h"], t)
+    for tramo, arr in c.items():
+        a = np.array(js["c"][tramo]).reshape(arr.shape)
+        assert np.allclose(a, arr, rtol=1e-9, atol=1e-12), tramo
+    ph_py = [float(ph_desde_alk_dic(a, d, 12)) for a, d in [(1.0, 0.9), (-0.5, 0.01), (2.0, 1.5)]]
+    assert np.allclose(js["ph"], ph_py, atol=1e-12)
+    assert js["desc"] == pytest.approx(comp_descarga(4.2, 900, 3, 1500, 0.5))
+
+
+def test_la_pluma_de_mn_llega_a_los_almendros():
+    m = modelo(horas=16)        # ~30 km a ~0,9 m/s: unas 9 h de viaje
+    t, c, _ = Red(m).simular()
+    i = ESPECIES.index("mn")
+    fondo = c["map-2"][0, i, 0]
+    assert c["map-2"][:, i, 0].max() > 10 * fondo
