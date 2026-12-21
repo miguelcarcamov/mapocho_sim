@@ -1,0 +1,46 @@
+{
+  "_nota": "Red esquemática de la cuenca del Maipo. Las estaciones NSCA tienen coordenadas reales (Informe de Calidad NSCA Maipo, MMA). Las confluencias y vértices intermedios son aproximados y deben reemplazarse por la red hidrográfica oficial (DGA / IDE Chile). Los caudales son ilustrativos y deben venir de las estaciones fluviométricas.",
+  "sinuosidad": 1.25,
+  "nodos": {
+    "MA-1":    {"tipo": "estacion"},
+    "MA-2":    {"tipo": "estacion"},
+    "MA-3":    {"tipo": "estacion"},
+    "MA-4":    {"tipo": "estacion"},
+    "MA-5":    {"tipo": "estacion"},
+    "AN-1":    {"tipo": "estacion"},
+    "MP-1":    {"tipo": "estacion"},
+    "MP-2":    {"tipo": "estacion"},
+    "LA-1":    {"tipo": "estacion"},
+    "PU-1":    {"tipo": "estacion"},
+    "PU-2":    {"tipo": "estacion"},
+    "C-ANG":   {"tipo": "confluencia", "lon": -70.905, "lat": -33.765, "nombre": "Confluencia Angostura"},
+    "C-LAM":   {"tipo": "confluencia", "lon": -70.860, "lat": -33.485, "nombre": "Confluencia Lampa–Mapocho"},
+    "C-MAP":   {"tipo": "confluencia", "lon": -71.020, "lat": -33.715, "nombre": "Confluencia Mapocho–Maipo"},
+    "C-PUA":   {"tipo": "confluencia", "lon": -71.360, "lat": -33.715, "nombre": "Confluencia Puangue–Maipo"},
+    "MAR":     {"tipo": "desembocadura", "lon": -71.615, "lat": -33.625, "nombre": "Desembocadura (Llolleo)"}
+  },
+  "tramos": [
+    {"id": "maipo-1", "rio": "Río Maipo",      "de": "MA-1",  "a": "MA-2",  "Q": 70, "pendiente": 0.012, "fondo": "MA-1"},
+    {"id": "maipo-2", "rio": "Río Maipo",      "de": "MA-2",  "a": "MA-3",  "Q": 60, "pendiente": 0.006, "fondo": "MA-2"},
+    {"id": "maipo-3", "rio": "Río Maipo",      "de": "MA-3",  "a": "C-ANG", "Q": 40, "pendiente": 0.004, "fondo": "MA-3"},
+    {"id": "angostura","rio": "Río Angostura", "de": "AN-1",  "a": "C-ANG", "Q": 6,  "pendiente": 0.003, "fondo": "AN-1"},
+    {"id": "maipo-4", "rio": "Río Maipo",      "de": "C-ANG", "a": "MA-4",  "Q": 46, "pendiente": 0.003, "fondo": "MA-4"},
+    {"id": "maipo-5", "rio": "Río Maipo",      "de": "MA-4",  "a": "C-MAP", "Q": 46, "pendiente": 0.003, "fondo": "MA-4"},
+    {"id": "mapocho-1","rio": "Río Mapocho",   "de": "MP-1",  "a": "C-LAM", "Q": 8,  "pendiente": 0.008, "fondo": "MP-1",
+     "vertices": [[-70.60, -33.415], [-70.70, -33.44]]},
+    {"id": "lampa",   "rio": "Estero Lampa",   "de": "LA-1",  "a": "C-LAM", "Q": 2,  "pendiente": 0.003, "fondo": "LA-1"},
+    {"id": "mapocho-2","rio": "Río Mapocho",   "de": "C-LAM", "a": "MP-2",  "Q": 14, "pendiente": 0.003, "fondo": "MP-2"},
+    {"id": "mapocho-3","rio": "Río Mapocho",   "de": "MP-2",  "a": "C-MAP", "Q": 14, "pendiente": 0.003, "fondo": "MP-2"},
+    {"id": "maipo-6", "rio": "Río Maipo",      "de": "C-MAP", "a": "C-PUA", "Q": 60, "pendiente": 0.002, "fondo": "MA-5"},
+    {"id": "puangue-1","rio": "Estero Puangue","de": "PU-1",  "a": "PU-2",  "Q": 2,  "pendiente": 0.004, "fondo": "PU-1"},
+    {"id": "puangue-2","rio": "Estero Puangue","de": "PU-2",  "a": "C-PUA", "Q": 3,  "pendiente": 0.003, "fondo": "PU-2"},
+    {"id": "maipo-7", "rio": "Río Maipo",      "de": "C-PUA", "a": "MA-5",  "Q": 63, "pendiente": 0.002, "fondo": "MA-5"},
+    {"id": "maipo-8", "rio": "Río Maipo",      "de": "MA-5",  "a": "MAR",   "Q": 63, "pendiente": 0.0015,"fondo": "MA-5"}
+  ],
+  "escenarios": [
+    {"id": "cajon", "nombre": "Camión volcado en el Cajón del Maipo", "tramo": "maipo-1", "fraccion": 0.4,
+     "eq": 2.04e5, "duracion_min": 10, "horas": 40},
+    {"id": "lampa", "nombre": "Derrame industrial en el Estero Lampa", "tramo": "lampa", "fraccion": 0.2,
+     "eq": 2.04e5, "duracion_min": 10, "horas": 40}
+  ]
+}
