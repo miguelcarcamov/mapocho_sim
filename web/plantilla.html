@@ -55,16 +55,21 @@ main>section.on{display:block;animation:entra .18s ease-out}
 .resp b{color:var(--acento)}
 .bichos{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px;margin:12px 0}
 .bicho{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;font-size:13px}
-.bicho.exp{border-color:color-mix(in srgb,var(--s2) 60%,var(--line));background:color-mix(in srgb,var(--s2) 7%,var(--panel))}
+.bicho.aqui{border-color:color-mix(in srgb,var(--critical) 65%,var(--line));background:color-mix(in srgb,var(--critical) 8%,var(--panel))}
+.bicho.aqui .marca{background:color-mix(in srgb,var(--critical) 18%,transparent);font-weight:700}
+.bicho.pariente{border-color:color-mix(in srgb,var(--warn) 70%,var(--line));background:color-mix(in srgb,var(--warn) 9%,var(--panel))}
+.bicho.pariente .marca{background:color-mix(in srgb,var(--warn) 22%,transparent)}
 .bicho svg{width:46px;height:34px;opacity:.75;color:var(--acento)}
 .bicho .nom{font-weight:700;display:block;margin-top:2px}
 .bicho .lat{font-style:italic;opacity:.75;font-size:12px}
 .bicho .val{display:block;margin-top:6px;font-size:15px;font-variant-numeric:tabular-nums}
 .bicho .ens{opacity:.75;font-size:12px}
-.bicho.exp .marca{background:color-mix(in srgb,var(--s2) 18%,transparent)}
 .bicho .marca{display:inline-block;margin-top:6px;padding:3px 8px;border-radius:999px;font-size:12px;background:color-mix(in srgb,var(--line) 45%,transparent)}
 .bicho .marca.no{background:color-mix(in srgb,var(--line) 50%,transparent)}
-.bicho .vq{display:block;font-size:12px;margin-top:4px}
+.bicho .vq{display:block;font-size:12px;margin-top:4px;line-height:1.35}
+.llave{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:3px;border:1px solid var(--line)}
+.llave.aqui{border-color:color-mix(in srgb,var(--critical) 65%,var(--line));background:color-mix(in srgb,var(--critical) 28%,var(--panel))}
+.llave.pariente{border-color:color-mix(in srgb,var(--warn) 70%,var(--line));background:color-mix(in srgb,var(--warn) 30%,var(--panel))}
 #resMapa{width:100%;height:auto;background:var(--surface-1);border:1px solid var(--line);border-radius:12px}
 @media(max-width:700px){.nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:6px 8px}.nav::-webkit-scrollbar{display:none}.nav a,.nav button{font-size:13.5px;padding:6px 10px;white-space:nowrap;flex:none}}
 main{max-width:1240px;margin:0 auto;padding:6px 18px 60px}
@@ -254,12 +259,16 @@ Las mediciones del evento las hizo un laboratorio acreditado por encargo del tit
 <div class="contexto" id="vidactx"></div>
 <h3>Exposición corta: muerte en ensayos de 2 a 4 días</h3>
 <p class="mut" id="vidacortonota"></p>
+<p class="mut" id="bichoscortonota"></p>
 <div class="bichos" id="bichoscorto"></div>
-<details><summary>Ver la tabla completa, con la fuente de cada especie</summary><div class="scroll"><table class="especies" id="tvidacorto"></table></div></details>
+<p class="mut"><span class="llave aqui"></span> vive en la cuenca y el río superó su umbral · <span class="llave pariente"></span> pariente cercano en Chile, umbral superado</p>
+<details><summary>Ver la tabla completa, con las especies de otros continentes y la fuente de cada una</summary><div class="scroll"><table class="especies" id="tvidacorto"></table></div></details>
 <h3>Exposición larga: efectos en semanas o meses</h3>
 <p class="mut" id="vidalargonota"></p>
+<p class="mut" id="bichoslargonota"></p>
 <div class="bichos" id="bichoslargo"></div>
-<details><summary>Ver la tabla completa, con la fuente de cada especie</summary><div class="scroll"><table class="especies" id="tvidalargo"></table></div></details>
+<p class="mut"><span class="llave aqui"></span> vive en la cuenca y el río superó su umbral · <span class="llave pariente"></span> pariente cercano en Chile, umbral superado</p>
+<details><summary>Ver la tabla completa, con las especies de otros continentes y la fuente de cada una</summary><div class="scroll"><table class="especies" id="tvidalargo"></table></div></details>
 <h3>¿Qué fracción de las especies de ensayo quedó expuesta?</h3>
 <p class="mut" id="ssdnota"></p>
 <svg id="ssdplot" class="plot" viewBox="0 0 900 300" role="img" aria-label="Distribución de sensibilidad de especies al manganeso y al cobre, exposición corta y larga"></svg>
@@ -615,23 +624,31 @@ function dibujarVida() {
   const hrs = h => h >= 48 ? `${nf(h / 24, 1)} días` : `${nf(h, 0)} h`;
   $("vidacortonota").innerHTML = `CL50: concentración que mata a la mitad de los organismos durante el ensayo. El tiempo sobre cada valor se calcula con el Mn disuelto estimado cada 30 min en Los Almendros (desde la conductividad DGA, × ${nf(V.fdis, 2)}, la fracción disuelta medida en Junta Molina). La estación mide conductividad recién desde el ${fh(V.desde)}, así que los tiempos son mínimos.`;
   const VQ = {si: "vive en la cuenca", gen: "pariente cercano en Chile", no: "no vive aquí", sv: "sin verificar"};
-  const ficha = (r, extra) => `<div class="bicho${extra.sobre ? " exp" : ""}">${icono(r.grupo)}<span class="nom">${esc(cap(r.comun))}</span><span class="lat">${esc(r.especie)}</span>`
+  const ficha = (r, extra) => `<div class="bicho${extra.sobre ? (r.vive === "si" ? " aqui" : " pariente") : ""}">${icono(r.grupo)}<span class="nom">${esc(cap(r.comun))}</span><span class="lat">${esc(r.especie)}</span>`
     + `<span class="val"><b>${fmtV("mn", r.mg_L)}</b> mg/L</span><span class="ens">${esc(r.efecto)} · ${esc(r.duracion)}</span>`
-    + `<span class="marca${extra.sobre ? "" : " no"}">${esc(extra.txt)}</span><span class="vq mut">${esc(VQ[r.vive])}</span></div>`;
-  $("bichoscorto").innerHTML = [...V.corto].sort((a, b) => a.mg_L - b.mg_L).map(r =>
-    ficha(r, {sobre: r.horas_LA > 0, txt: r.horas_LA > 0 ? `${hrs(r.horas_LA)} sobre ese valor` : "nunca se superó"})).join("");
+    + `<span class="marca${extra.sobre ? "" : " no"}">${esc(extra.txt)}</span><span class="vq mut">${esc(r.vive_txt)}</span></div>`;
+  const aqui = rs => rs.filter(r => r.vive === "si" || r.vive === "gen").sort((a, b) => a.mg_L - b.mg_L);
+  const cuenta = (rs, af) => { const v = rs.filter(r => r.vive === "si" && af(r)).length, g = rs.filter(r => r.vive === "gen" && af(r)).length;
+    return `<b>${v} especie${v === 1 ? "" : "s"} registrada${v === 1 ? "" : "s"} en la cuenca</b> y ${g} con un pariente cercano aquí quedaron sobre su umbral`; };
+  const afC = r => r.horas_LA > 0;
+  $("bichoscorto").innerHTML = aqui(V.corto).map(r =>
+    ficha(r, {sobre: afC(r), txt: afC(r) ? `${hrs(r.horas_LA)} sobre ese valor` : "nunca se superó"})).join("");
+  $("bichoscortonota").innerHTML = `De las ${V.corto.length} especies del ensayo se muestran las ${aqui(V.corto).length} que viven en la cuenca del Mapocho o tienen un pariente cercano en Chile. ${cuenta(V.corto, afC)}. Las demás son de otros continentes: están en la tabla completa, pero su umbral no dice nada sobre este río.`;
   $("tvidacorto").innerHTML = `<thead><tr><th>Especie</th><th>¿Vive aquí?</th><th>Ensayo</th><th>Mn disuelto (mg/L)</th><th>Horas sobre el valor en Los Almendros</th></tr></thead><tbody>${V.corto.map(r =>
     `<tr${r.vive === "si" ? ' class="destacada"' : ""}><td>${especie(r)}</td><td style="text-align:left">${vive(r)}</td><td data-l="Ensayo">${esc(r.efecto)} ${esc(r.duracion)}</td><td data-l="Valor"><b>${fmtV("mn", r.mg_L)}</b> mg/L</td><td data-l="Tiempo sobre ese valor en Los Almendros" class="${r.horas_LA > 0 ? "sobre" : ""}">${r.horas_LA > 0 ? `${hrs(r.horas_LA)}<br><span class="mut">seguidas: ${hrs(r.racha_LA)}</span>` : "0"}</td></tr>`).join("")}</tbody>`;
   const R = V.largo_ref;
   $("vidalargonota").innerHTML = `CE10: concentración que causa el efecto en el 10 % de los organismos. Estos ensayos duran de días a dos meses, más que el evento hasta ahora. Se comparan con el Mn disuelto típico después del pulso principal: <b>${fmtV("mn", R.mediana)} mg/L</b> en Junta Molina (mediana de ${R.n} muestras SMA, del 07 al 20-12). En Los Almendros sería cerca de dos tercios de eso, porque en Junta Molina el agua aún no se mezcla.`;
-  $("bichoslargo").innerHTML = [...V.largo].sort((a, b) => a.mg_L - b.mg_L).map(r => { const x = R.mediana / r.mg_L;
-    return ficha(r, {sobre: x > 1, txt: x > 1 ? `el río tuvo ${nf(x, x < 10 ? 1 : 0)} veces ese valor` : `el río tuvo ${nf(x, 1)} veces ese valor`}); }).join("");
+  const afL = r => R.mediana / r.mg_L > 1;
+  $("bichoslargo").innerHTML = aqui(V.largo).map(r => { const x = R.mediana / r.mg_L;
+    return ficha(r, {sobre: afL(r), txt: Math.abs(x - 1) < 0.05 ? "el río quedó justo en ese valor" : `el río tuvo ${nf(x, x < 10 ? 1 : 0)} veces ese valor`}); }).join("");
+  $("bichoslargonota").innerHTML = `Mismas ${aqui(V.largo).length} especies de la cuenca, de las ${V.largo.length} del ensayo. ${cuenta(V.largo, afL)}.`;
   $("tvidalargo").innerHTML = `<thead><tr><th>Especie</th><th>¿Vive aquí?</th><th>Ensayo</th><th>Mn disuelto (mg/L)</th><th>Mn típico 7–20-12 / valor</th></tr></thead><tbody>${V.largo.map(r => { const x = R.mediana / r.mg_L;
     return `<tr${r.vive === "si" ? ' class="destacada"' : ""}><td>${especie(r)}</td><td style="text-align:left">${vive(r)}</td><td data-l="Ensayo">${esc(r.efecto)} ${esc(r.duracion)}</td><td data-l="Valor"><b>${fmtV("mn", r.mg_L)}</b> mg/L${r.ajustado ? "" : '<br><span class="mut">sin ajuste por dureza</span>'}</td><td data-l="Mn típico tras el pulso / valor" class="${x > 1 ? "sobre" : ""}">× ${nf(x, x < 10 ? 1 : 0)}</td></tr>`; }).join("")}</tbody>`;
   $("vidareservas").innerHTML = [
     "Las CL50 dicen qué fracción muere en un tiempo fijo, no cuánto tarda en morir un pez a una concentración dada.",
     "Solo considera el manganeso. Durante el evento el agua traía además cobre (mucho más tóxico para peces e invertebrados), pH ácido, hierro y aluminio; el efecto conjunto no está en estas tablas.",
-    "Casi todas las especies de ensayo son de Norteamérica o Europa. De las que viven en el Mapocho alto (larvas de efímera Andesiops, Hyalella nativas, quironómidos) y de los sapos andinos del San Francisco no hay datos de toxicidad del manganeso.",
+    "Las fichas muestran solo las especies de ensayo que viven en la cuenca del Mapocho (en rojo si el río superó su umbral) o que tienen un pariente cercano en Chile (en amarillo). Las de otros continentes quedan en la tabla completa: su umbral sirve para construir la curva de sensibilidad, pero no dice nada sobre qué pasó en este río.",
+    "De las especies que sí viven en el Mapocho alto (larvas de efímera Andesiops, Hyalella nativas, quironómidos) y de los sapos andinos del San Francisco no hay ensayos de toxicidad del manganeso: no aparecen en ninguna tabla porque nadie los ha medido.",
     `Los valores son de Mn disuelto, ajustados a la dureza habitual del Mapocho en Los Almendros (${V.dureza} mg/L CaCO₃, DGA 2016–2025) con las fórmulas del CCME; los de algas y plantas no se ajustan. Durante el evento la dureza subió (la neutralización agrega calcio), lo que reduce algo la toxicidad.`,
   ].map(x => `<li>${esc(x)}</li>`).join("");
   dibujarSSD(V);
