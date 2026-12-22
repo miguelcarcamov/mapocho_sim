@@ -82,6 +82,21 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 - [ ] Verificar NCh 409 contra el texto oficial
 - [ ] Océano (OpenDrift / Copernicus): fuera de alcance
 
+## Trabajos relacionados
+
+Otros análisis abiertos del mismo evento, que usamos para contrastar resultados y tomar ideas
+(sin copiar su código ni sus datos):
+
+- Jorge Álvarez Ossandón, [geociencias-sig](https://github.com/jaossandon/geociencias-sig)
+  ([github.com/jaossandon](https://github.com/jaossandon)): modelo del derrame desde el río hasta
+  el océano (`derrame-mapocho-oceano`: Manning con pendientes del Copernicus DEM, calibración GLUE,
+  captaciones, otros metales, deriva oceánica con OpenDrift) y análisis Sentinel-2 del San Francisco
+  contra el estero Molina (`mapocho-satelital`). Las ideas que tomamos de ahí están en los issues
+  del repositorio, con enlace a su trabajo.
+- [Minería Transparente](https://mineriatransparente.cl/)
+  ([github.com/estepaLabs/mineriatransparente](https://github.com/estepaLabs/mineriatransparente)):
+  recopilación de los datos DGA en línea y cronología del evento (ver Licencia).
+
 ## Licencia
 
 El código (`riosim/`, `scripts/`, `web/`, `tests/`) es software libre bajo la
