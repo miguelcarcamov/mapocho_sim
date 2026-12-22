@@ -126,8 +126,9 @@
     try { S = R.simular(m); S.m = m; } catch (e) {
       $('#sim-calc').textContent = 'No se pudo simular: ' + e.message; return;
     }
-    $('#sim-calc').textContent =
-      `Calculado en ${nf((performance.now() - t0) / 1000, 1)} s · paso de tiempo ${nf(S.dt, 0)} s.`;
+    $('#sim-calc').innerHTML =
+      `<span>Calculado en</span> ${nf((performance.now() - t0) / 1000, 1)} s · ` +
+      `<span>paso de tiempo</span> ${nf(S.dt, 0)} s.`;
     const rango = $('#sim-rango');
     rango.max = S.t_h.length - 1;
     ti = Math.min(ti, S.t_h.length - 1);
@@ -272,10 +273,11 @@
     }
     const masa = kg < 1 ? '0' : kg < 1000 ? `${nf(kg, 0)} kg` : `${nf(kg / 1000, kg < 1e4 ? 1 : 0)} t`;
     $('#sim-numeros').innerHTML =
-      `<div><span>Frente sobre ${esc(u ? u.nombre : 'la referencia')}</span>` +
-      `<b>${frente == null ? 'ninguno' : `km ${nf(frente, 0)}`}</b></div>` +
+      `<div><span><span>Frente sobre</span> ${esc(u ? u.nombre : 'la referencia')}</span>` +
+      `<b>${frente == null ? '<span>ninguno</span>' : `km ${nf(frente, 0)}`}</b></div>` +
       (param === 'ph' ? '' :
-        `<div><span>${param === 'cu' ? 'Cobre' : param === 'so4' ? 'Sulfato' : 'Manganeso'} que ya llegó al mar</span><b>${masa}</b></div>`) +
+        `<div><span><span>${param === 'cu' ? 'Cobre' : param === 'so4' ? 'Sulfato' : 'Manganeso'}</span>` +
+        `<span> que ya llegó al mar</span></span><b>${masa}</b></div>`) +
       `<div><span>Momento</span><b>${preset === 'evento' ? fechaHora(S.t_h[ti]) : `${nf(S.t_h[ti], 1)} h`}</b></div>`;
 
     const cs = cortes();
@@ -452,7 +454,7 @@
         marcoVideo(g, W, H, enc, pares, k);
         if (pista.requestFrame) pista.requestFrame();
         prog.value = (f + 1) / N;
-        est.textContent = `Grabando ${f + 1} de ${N} cuadros… mantén esta pestaña visible.`;
+        est.innerHTML = `<span>Grabando</span> ${f + 1}/${N} <span>cuadros; mantén esta pestaña visible.</span>`;
         const espera = t0 + (f + 1) * 1000 / fps - performance.now();
         await new Promise((r) => setTimeout(r, Math.max(0, espera)));
       }
@@ -493,7 +495,8 @@
     {
       const fmt = formatoVideo();
       if (!fmt) $('#sim-vid-est').textContent = 'Este navegador no permite grabar video.';
-      else $('#sim-vid-est').textContent = `Se descargará en ${fmt[1].toUpperCase()}, con el episodio, el parámetro y la referencia que tengas elegidos. Mantén la pestaña visible mientras graba.`;
+      else $('#sim-vid-est').innerHTML = `<span>Se descargará en</span> ${fmt[1].toUpperCase()}, ` +
+        '<span>con el episodio, el parámetro y la referencia que tengas elegidos. Mantén la pestaña visible mientras graba.</span>';
     }
     $('#sim-prev').addEventListener('click', () => { ti = Math.max(0, ti - 6); $('#sim-rango').value = ti; dibujar(); });
     $('#sim-next').addEventListener('click', () => { ti = Math.min(S.t_h.length - 1, ti + 6); $('#sim-rango').value = ti; dibujar(); });
