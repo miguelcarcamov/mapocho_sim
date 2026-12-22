@@ -167,6 +167,7 @@ def main() -> None:
                        mejor=float(v[mejor])) for k, v in pa.items()}
     entradas = [RAIZ / "data" / "evento.json", RAIZ / "data" / "sma" / "mediciones.csv", RAIZ / "data" / "sma" / "descargas.csv",
                 RAIZ / "data" / "dga_linea" / "los_almendros.csv",
+                RAIZ / "data" / "dga_linea" / "san_francisco.csv",
                 RAIZ / "data" / "osm" / "trazado.json", RAIZ / "data" / "dga_mapocho_alto.csv"]
     out = dict(
         metodo="GLUE/ABC por rechazo en dos rondas; puntaje = media cuadrática, por punto, del RMSE en log10 de Mn (peso 1) y Cu (peso 0,5); RM-LA no entra (mezcla incompleta); en Los Almendros, Mn estimado desde la conductividad DGA en línea",

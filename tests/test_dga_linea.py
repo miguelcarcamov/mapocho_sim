@@ -24,7 +24,8 @@ def test_mn_estimado_dentro_del_rango_ajustado():
     assert est and all(e["min"] < e["mn"] < e["max"] for e in est)
 
 
-def test_molina_es_la_diferencia():
+def test_caudales_cierran_en_los_almendros():
+    """San Francisco natural + Yerba Loca + Molina + descarga = caudal medido en Los Almendros."""
     ev = Evento()
     cal = json.loads((RAIZ / "data/calibracion.json").read_text())
     p = {**ev.cfg["fijos"], **cal["mejor"]}
@@ -32,5 +33,7 @@ def test_molina_es_la_diferencia():
         pytest.skip("calibración anterior a Q_LA")
     m = ev.modelo(p, hasta="C-MOL")
     q_hid = max(float(x["Q"]) for x in ev.serie_descarga(p))
-    q_mol = next(a["Q"] for n, a in m["aportes"].items() if n == ev.cfg["aportes"]["mol"]["nodo"])
-    assert abs(q_mol + p["Q_sf"] + p["Q_yl"] + q_hid - p["Q_LA"]) < 1e-9
+    suma = sum(float(a["Q"]) for a in m["aportes"].values())
+    assert abs(suma + q_hid - p["Q_LA"]) < 1e-9
+    if "Q_SF" in p:
+        assert 0.5 * p["Q_SF"] <= float(m["aportes"]["DESC"]["Q"]) <= p["Q_SF"]

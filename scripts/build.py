@@ -27,7 +27,7 @@ from riosim.evento import Evento, estimar_mn_desde_ce, horas   # noqa: E402
 
 ENTRADAS = ["data/dga_mapocho_alto.csv", "data/dga_mapocho_alto.meta.json", "data/los_bronces.json",
             "data/evento.json", "data/calibracion.json", "data/sma/mediciones.csv", "data/sma/descargas.csv",
-            "data/sma/puntos.json", "data/sma/documentos.json", "data/osm/trazado.json", "data/dga_linea/los_almendros.csv", "web/plantilla.html", "web/riosim.js"]
+            "data/sma/puntos.json", "data/sma/documentos.json", "data/osm/trazado.json", "data/dga_linea/los_almendros.csv", "data/dga_linea/san_francisco.csv", "web/plantilla.html", "web/riosim.js"]
 BANDERA = {"": 0, "=": 0, "<": 1, ">": 3, "D": 4}    # 2 = marcado por control de calidad
 
 
@@ -213,7 +213,10 @@ def construir_evento():
         ficha=dict(url=docs["url"], consultado=docs["consultado"], n_documentos=len(docs["documentos"])),
         mar=cal["mar"], nota_mar=cfg["nota_mar"], nota_acidez=cfg["nota_acidez"], prensa=cfg["prensa_aguas_abajo"],
         dga_linea=dga_linea, nota_rmla=next(pc["nota"] for pc in cfg["puntos_control"] if pc["punto_sma"] == "RM-LA"),
-        q_la=ev.caudal_medido_la("2026-11-24T14:00", "2026-12-19T14:00"), km_nodo={k: round(v, 2) for k, v in km_nodo.items()},
+        q_la=ev.caudal_medido_la("2026-11-24T14:00", "2026-12-19T14:00"),
+        q_sf=dict(ev.caudal_medido_la("2026-12-01", "2026-12-19T14:00", ev.dga_linea_sf),
+                  inicio=ev.caudal_medido_la("2026-12-01", "2026-12-08", ev.dga_linea_sf)["mediana"],
+                  fin=ev.caudal_medido_la("2026-12-12", "2026-12-19T14:00", ev.dga_linea_sf)["mediana"]), km_nodo={k: round(v, 2) for k, v in km_nodo.items()},
         osm=dict(fuente=trazado["fuente"], licencia=trazado["licencia"], km_total=trazado["km_total"]),
         supuestos_nodos={k: n.get("nota_z", "") for k, n in cfg["nodos"].items()})
 

@@ -1,6 +1,11 @@
-"""Importa la serie en línea (cada 30 min) de la estación DGA Río Mapocho en Los Almendros.
+"""Importa series DGA en línea (cada 30 min): Río Mapocho en Los Almendros y Río San Francisco.
 
     uv run python scripts/importar_dga_linea.py datos_dga_mapocho.xlsx
+    uv run python scripts/importar_dga_linea.py --san-francisco 2026-12-19_dga_san_francisco_1-19dic.xls
+
+La descarga de la DGA para el San Francisco (tabla HTML con extensión .xls) trae el nombre de la
+estación truncado («RIO SAN FRAN»); por sus caudales y por la red DGA corresponde a la estación
+automática Río San Francisco antes junta Yerba Loca, aguas abajo del punto de descarga.
 
 Fuente: Dirección General de Aguas, Sistema Hidrométrico en Línea
 (https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm), estación 05722002-3.
@@ -58,5 +63,40 @@ def main(origen):
     print(f"{n} filas -> {out.relative_to(RAIZ)}")
 
 
+def san_francisco(origen):
+    import html
+    import re
+    origen = Path(origen)
+    t = origen.read_text(encoding="utf-8", errors="replace")
+    ths = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", t, re.S)]
+    if not (any("RIO SAN FRAN" in h and "Caudal" in h for h in ths) and any("Conductividad" in h for h in ths)):
+        raise SystemExit(f"encabezado inesperado: {ths}")
+    SALIDA.mkdir(parents=True, exist_ok=True)
+    out = SALIDA / "san_francisco.csv"
+    n = 0
+    with open(out, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow([c for c, _ in COLS])
+        for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S):
+            td = [html.unescape(re.sub(r"<[^>]+>", "", x)).replace("\xa0", " ").strip() for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+            if len(td) < 8 or not re.match(r"\d\d/\d\d/\d{4} \d\d:\d\d", td[1]):
+                continue
+            d, h = td[1].split()
+            w.writerow([f"{d[6:10]}-{d[3:5]}-{d[0:2]}T{h}"] + [x for x in td[2:8]])
+            n += 1
+    meta = dict(estacion="Río San Francisco antes junta Yerba Loca (nombre truncado en la descarga: «RIO SAN FRAN»)",
+                fuente="DGA, Sistema Hidrométrico en Línea (datos preliminares)",
+                url_dga="https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm",
+                recopilacion="Minería Transparente, github.com/estepaLabs/mineriatransparente, data/los-bronces/dga/originales",
+                archivo=origen.name, sha256_archivo=hashlib.sha256(origen.read_bytes()).hexdigest(), filas=n,
+                nota="aguas abajo de la descarga: el caudal incluye lo descargado. Sin conductividad ni pH en este período.",
+                sha256_csv=hashlib.sha256(out.read_bytes()).hexdigest())
+    (SALIDA / "san_francisco.meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n")
+    print(f"{n} filas -> {out.relative_to(RAIZ)}")
+
+
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[1] == "--san-francisco":
+        san_francisco(sys.argv[2])
+    else:
+        main(sys.argv[1])

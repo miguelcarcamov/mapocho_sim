@@ -17,6 +17,7 @@ uv run python scripts/extraer_dga.py ~/Downloads/calidad_agua_historico.zip   # 
 uv run python scripts/bajar_sma.py && uv run python scripts/extraer_sma.py   # documentos SNIFA -> data/sma/
 uv run python scripts/geometria_osm.py                        # trazado OSM -> data/osm/ (--local: no baja)
 uv run python scripts/importar_dga_linea.py datos_dga_mapocho.xlsx   # DGA en línea, Los Almendros -> data/dga_linea/
+uv run python scripts/importar_dga_linea.py --san-francisco <descarga DGA>.xls   # DGA en línea, San Francisco
 uv run python scripts/calibrar.py                             # Montecarlo, ~7 min, semilla fija -> data/calibracion.json
 uv run python scripts/build.py                                # -> web/datos.json, web/index.html
 uv run --group dev pytest                                     # 28 tests
@@ -30,7 +31,7 @@ uv run --group dev pytest                                     # 28 tests
 |---|---|
 | `data/dga_mapocho_alto.csv` | Filas originales (sin cambios) de la base nacional de calidad de aguas de la DGA, descargada de https://mapas2.mop.gob.cl/, para las estaciones del Mapocho alto (05720*, 05721*, 05722*, 05730060) y del trayecto al mar (05730058, 05737020, 05717005, 05740010, 05746001, 05748001) |
 | `data/dga_mapocho_alto.meta.json` | SHA-256 del archivo descargado y del extracto, fecha de extracción, conteos |
-| `data/dga_linea/` | Estación DGA Río Mapocho en Los Almendros (05722002-3), en línea cada 30 min: caudal, conductividad, pH, turbiedad, temperatura. Datos preliminares de la DGA (Sistema Hidrométrico en Línea), recopilados por Minería Transparente; la planilla coincide con las descargas originales y su conductividad tiene r = 0,99 (log) con la medida en terreno para la SMA en Junta Molina |
+| `data/dga_linea/` | Estaciones DGA Río San Francisco antes junta Yerba Loca (caudal, 1–19 dic) y Río Mapocho en Los Almendros (05722002-3), en línea cada 30 min: caudal, conductividad, pH, turbiedad, temperatura. Datos preliminares de la DGA (Sistema Hidrométrico en Línea), recopilados por Minería Transparente; la planilla coincide con las descargas originales y su conductividad tiene r = 0,99 (log) con la medida en terreno para la SMA en Junta Molina |
 | `data/sma/` | Documentos SNIFA (`documentos.json` con URL y SHA-256; los archivos van en `descargas/`, fuera de git), mediciones consolidadas (`mediciones.csv`), caudales de cada reporte (`descargas.csv`) y coordenadas de los puntos |
 | `data/evento.json` | Red del evento, aportes, fuentes, ventana no informada, fuente residual, rangos de calibración, control de calidad, extensión al mar |
 | `data/calibracion.json` | Resultado de `calibrar.py`: parámetros aceptados, bandas por punto, masa al mar |
@@ -62,7 +63,7 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 ## Supuestos principales
 
 - Tramos rectos (sinuosidad 1,25) en la parte alta; desde Hualtatas al mar, trazado OSM. Altitud de la descarga y de Paso Marchant supuestas.
-- Caudales: el de Los Almendros entra en el rango medido por la DGA y el Molina es la diferencia; los del San Francisco y Yerba Loca salen de la calibración; los de los afluentes hacia el mar son supuestos.
+- Caudales: los del San Francisco antes de Yerba Loca y de Los Almendros entran en el rango medido por la DGA (constantes: el San Francisco bajó de ~3 a ~1,5 m³/s durante el evento); el caudal natural del San Francisco es el medido menos la descarga y el Molina es la diferencia en Los Almendros; el de Yerba Loca sale de la calibración; los de los afluentes hacia el mar son supuestos.
 - Puntaje: cada (parámetro, punto) pesa igual. Junta Molina (RM-LA) no entra: su conductividad es 1,48 veces la de Los Almendros, señal de mezcla incompleta en la junta. En Los Almendros se ajusta el Mn estimado desde la conductividad en línea.
 - El modelo simula Mn y Cu totales. El Mn sigue ~90 % disuelto en el río; el Cu disuelto baja a ~1/3 del total en Junta Molina (precipita con el Fe).
 - Geometría hidráulica tipo Leopold & Maddock con coeficientes ilustrativos; dispersión de Fischer × factor calibrado. Hidráulica permanente.
@@ -72,7 +73,9 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 
 ## Pendiente
 
-- [ ] Caudal medido del San Francisco y del Maipo (identificar la estación DGA "Río San Francisco" en línea)
+- [ ] Caudal variable en el tiempo (el San Francisco bajó a la mitad desde el 11-12)
+- [ ] Caudal medido del Maipo
+- [x] Referencias de vida acuática: CCME (Mn, Cu, pH) y US EPA (Fe, pH), con la dureza del Mapocho
 - [x] NSCA Maipo verificada (D.S. 53/2013 art. 5, en D.S. 21/2023, DO 27-08-2024, CVE 2535637): no regula Cu ni Mn; pH y SO₄ sí
 - [ ] Verificar NCh 409 contra el texto oficial
 - [ ] Océano (OpenDrift / Copernicus): fuera de alcance

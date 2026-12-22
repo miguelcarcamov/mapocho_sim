@@ -42,12 +42,14 @@ class Evento:
         tz = self.raiz / "data" / "osm" / "trazado.json"
         self.trazado = json.loads(tz.read_text()) if tz.exists() else None
         self._dga = None
-        dl = self.raiz / "data" / "dga_linea" / "los_almendros.csv"
-        self.dga_linea = []
-        if dl.exists():
-            with open(dl) as fh:
-                for r in csv.DictReader(fh):
-                    self.dga_linea.append({k: (r[k] if k == "fecha_hora" else (float(r[k]) if r[k] != "" else None)) for k in r})
+        def _linea(nombre):
+            f = self.raiz / "data" / "dga_linea" / nombre
+            if not f.exists():
+                return []
+            with open(f) as fh:
+                return [{k: (r[k] if k == "fecha_hora" else (float(r[k]) if r[k] != "" else None)) for k in r} for r in csv.DictReader(fh)]
+        self.dga_linea = _linea("los_almendros.csv")
+        self.dga_linea_sf = _linea("san_francisco.csv")
 
     def _en_trazado(self, km):
         """Índice del vértice del trazado OSM más cercano a una distancia (km desde la junta SF–Molina)."""
@@ -297,6 +299,11 @@ class Evento:
         serie = self.serie_descarga(p)
         q_hid = np.max(np.broadcast_arrays(*[np.asarray(x["Q"], float) for x in serie]), axis=0)
         p = dict(p)
+        if "Q_SF" in p:   # caudal medido en el San Francisco antes de Yerba Loca, aguas abajo de la descarga:
+            # se le resta la descarga mediana del período medido (1 al 19-12)
+            h0, h1 = horas(self.t0, "2026-12-01", "00:00"), horas(self.t0, "2026-12-19", "14:00")
+            qd = np.median(np.stack(np.broadcast_arrays(*[np.asarray(x["Q"], float) for x in serie if h0 <= x["inicio_h"] < h1])), axis=0)
+            p["Q_sf"] = np.maximum(np.asarray(p["Q_SF"], float) - qd, 0.5 * np.asarray(p["Q_SF"], float))
         if "Q_LA" in p:   # caudal medido en Los Almendros: el Molina es lo que falta para completarlo
             p["Q_mol"] = np.asarray(p["Q_LA"], float) - np.asarray(p["Q_sf"], float) - np.asarray(p["Q_yl"], float) - q_hid
             if np.any(p["Q_mol"] < 0.3):
@@ -340,9 +347,9 @@ class Evento:
     def cfg_tramo(self, tid):
         return next(t for t in self.cfg["tramos"] if t["id"] == tid)
 
-    def caudal_medido_la(self, desde: str, hasta: str) -> dict:
-        """Caudal DGA en Los Almendros: mediana y percentiles entre dos fechas (ISO)."""
-        q = [r["q_m3s"] for r in self.dga_linea if desde <= r["fecha_hora"] < hasta and r["q_m3s"] is not None]
+    def caudal_medido_la(self, desde: str, hasta: str, serie=None) -> dict:
+        """Caudal DGA en línea (Los Almendros, o la serie dada): mediana y percentiles entre dos fechas (ISO)."""
+        q = [r["q_m3s"] for r in (self.dga_linea if serie is None else serie) if desde <= r["fecha_hora"] < hasta and r["q_m3s"] is not None]
         return dict(n=len(q), mediana=float(np.median(q)), p05=float(np.percentile(q, 5)), p95=float(np.percentile(q, 95)))
 
     def mn_desde_ce_dga(self) -> list[dict]:
