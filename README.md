@@ -20,7 +20,7 @@ Página estática (`web/index.html`) con estas partes:
 3. **Monitoreo histórico DGA** desde la fecha que elija el usuario hasta la última medición publicada (la base DGA termina en dic-2025: el derrame no aparece ahí).
 4. Lo publicado en prensa, con fuente.
 
-**Límites importantes:** aguas abajo de Junta Molina (RM-LA, km 29) no hay mediciones del evento: hasta el mar el modelo extrapola con caudales supuestos. El caudal del Mapocho en Los Almendros está medido (DGA en línea); los caudales del San Francisco y el Yerba Loca no, así que el factor sobre el caudal informado sigue poco determinado.
+**Límites importantes:** aguas abajo de Junta Molina (RM-LA, km 29) no hay mediciones de laboratorio entregadas a la SMA: hasta el mar el modelo extrapola con caudales supuestos. Sí hay cinco mediciones de prensa y de organismos en cuatro puntos de ese tramo, ninguna usada en la calibración; el modelo las reproduce con un sesgo de ×1,75 y un error típico de ×2,17, el mismo orden que contra las mediciones de la SMA, y acierta en el punto más lejano (canal Las Mercedes, km 91: 5,46 modelado frente a 5,56 medidos). Ver `scripts/contraste/aguas_abajo.py`. El caudal del Mapocho en Los Almendros está medido (DGA en línea); los caudales del San Francisco y el Yerba Loca no, así que el factor sobre el caudal informado sigue poco determinado.
 
 ## Uso
 

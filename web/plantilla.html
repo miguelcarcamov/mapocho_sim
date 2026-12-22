@@ -395,7 +395,7 @@ Las mediciones del evento las hizo un laboratorio acreditado por encargo del tit
 
 <section id="sec-supuestos">
 <h2>¿Qué supone el modelo y qué no puede decir?</h2>
-<p class="resp">El modelo reproduce lo medido en los cinco puntos con muestras. Aguas abajo de la junta con el Molina no hay mediciones del evento: ahí extrapola.</p>
+<p class="resp">El modelo reproduce lo medido en los cinco puntos con muestras. Aguas abajo de la junta con el Molina ya no hay muestras entregadas a la SMA: ahí extrapola, y las cinco mediciones de prensa que existen en ese tramo —ninguna usada para calibrar— le quedan dentro de un factor de dos en promedio.</p>
 <ul id="supuestos"></ul>
 <h3>Umbrales de referencia</h3>
 <div class="scroll"><table id="tumb"><thead><tr><th>Parámetro</th><th>Referencia</th><th>Valor</th><th>Qué es</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
@@ -792,7 +792,7 @@ function dibujarSSD(V) {
 function dibujarMar() {
   const M = EV.mar.mn, C = EV.calibracion, TH = C.t_h, A = M.acum_kg, t_ = v => v / 1000;
   const d_ = v => nf(t_(v), t_(v) < 10 ? 1 : 0), r = x => `${d_(x.p50)} t <span class="mut">(rango ${d_(x.p05)}–${d_(x.p95)} t)</span>`;
-  $("marAviso").innerHTML = `<b>Extrapolación no validada: aguas abajo de Junta Molina no hay mediciones del evento.</b> ${esc(EV.nota_mar)}`;
+  $("marAviso").innerHTML = `<b>Extrapolación: aguas abajo de Junta Molina no hay muestras entregadas a la SMA.</b> Las cinco mediciones de prensa de ese tramo, que no entraron en la calibración, quedan dentro del error habitual del modelo. ${esc(EV.nota_mar)}`;
   $("marKpi").innerHTML = `<div class="kpi"><span>Mn descargado al río (informado × factor + estimado)</span><b>${r(M.kg_descargado)}</b></div>`
     + `<div class="kpi"><span>Mn del derrame en la desembocadura al ${fechaCorta(EV.horas)}, con la pérdida calibrada</span><b>${r(M.kg_mar)}</b></div>`
     + `<div class="kpi"><span>Lo mismo sin pérdida en el trayecto (cota superior)</span><b>${r(M.kg_mar_sin_perdida)}</b></div>`;
@@ -1390,7 +1390,7 @@ const SUP = [
   "La acidez de la descarga es solo la del H⁺ libre; la acidez de los metales disueltos no se modela. Por eso el pH simulado durante la descarga tiende a quedar más alto que el medido.",
   "La hidráulica es permanente: el caudal máximo de la descarga se suma siempre al del río. Cuando la descarga real es menor, la dilución queda algo sobreestimada; la calibración lo compensa en parte.",
   "El caudal informado es un promedio de 14:00 a 14:00: el modelo no puede ubicar los cortes de la descarga dentro del día (por ejemplo, el 06-12 a las 08:20 el río ya estaba bajo).",
-  "Aguas abajo de Junta Molina no hay mediciones del evento: ahí el modelo extrapola. Desde Hualtatas hasta el mar el cauce sigue el trazado de OpenStreetMap; los caudales del Mapocho urbano, el Zanjón de la Aguada, el Maipo y el Puangue son supuestos de orden de magnitud, y su química de fondo es la mediana DGA de noviembre a febrero (2016–2025). Las bocatomas y canales no se modelan: si un canal capta agua con Mn, esa masa no llega al mar.",
+  "Aguas abajo de Junta Molina no hay muestras de laboratorio entregadas a la SMA: ahí el modelo extrapola. Las únicas comprobaciones de ese tramo son cinco mediciones publicadas por la prensa en cuatro puntos (El Arrayán y Parque de la Familia el 04-12, Camino El Bajo el 26-11 y el 01-12, canal Las Mercedes el 02-12), ninguna usada en la calibración: el modelo queda alto, con un sesgo de ×1,75 y un error típico de ×2,17. Desde Hualtatas hasta el mar el cauce sigue el trazado de OpenStreetMap; los caudales del Mapocho urbano, el Zanjón de la Aguada, el Maipo y el Puangue son supuestos de orden de magnitud, y su química de fondo es la mediana DGA de noviembre a febrero (2016–2025). Las bocatomas y canales no se modelan: si un canal capta agua con Mn, esa masa no llega al mar.",
   "La geometría hidráulica (ancho, profundidad, velocidad según el caudal) usa los mismos coeficientes en todo el río; en el Mapocho canalizado de Santiago y en el Maipo trenzado la velocidad real puede ser distinta, lo que cambia el tiempo de llegada al mar.",
   "La temperatura del agua se fija en " + nf(D.modelo.temperatura_c, 0) + " °C.",
   "Los umbrales de agua potable (NCh 409) aplican al agua entregada por las plantas, no al río; se muestran como referencia.",
@@ -1434,7 +1434,7 @@ llenarHref(); fijarFechas(); dibujarHist();
   addEventListener("resize", () => { clearTimeout(tmr); tmr = setTimeout(() => {
     dibujarCaudal(); dibujarPaneles(); dibujarMar(); if (S) dibujarSerie(); dibujarHist(); }, 250); }); }
 dibujarCaudal(); dibujarSegundo(); evrefI = refPorDefecto(evpar); dibujarPaneles(); dibujarMar(); dibujarPrensa(); dibujarVida(); tablaCalibracion();
-$("avisomar").innerHTML = `<b>Aguas abajo de Junta Molina (km ${nf(D.evento.km_nodo["C-MOL"], 0)}) no hay mediciones del evento: el modelo extrapola.</b> Úsalo para ver órdenes de magnitud y tiempos de viaje, no concentraciones exactas (detalles en <a href="#sec-supuestos">Supuestos</a>).`;
+$("avisomar").innerHTML = `<b>Aguas abajo de Junta Molina (km ${nf(D.evento.km_nodo["C-MOL"], 0)}) el modelo extrapola: no hay muestras entregadas a la SMA.</b> Las cinco mediciones de prensa de ese tramo, ajenas a la calibración, le quedan dentro de un factor de dos. Úsalo para ver órdenes de magnitud y tiempos de viaje, no concentraciones exactas (detalles en <a href="#sec-supuestos">Supuestos</a>).`;
 llenarRef();
 aplicarPreset(preset);
 
@@ -1483,7 +1483,7 @@ function dibujarResumen() {
     [`${mil_(EV.descarga.vol_informado_m3)} mil m³`, `Lo que el titular declaró haber descargado al estero San Francisco, del 25-11 al 20-12. El modelo necesita ${nf(EV.descarga.factor.mejor, 1)} veces esa cifra para reproducir lo medido en el río.`],
     [`${nf(mx, 1)} mg/L`, `El máximo de manganeso medido en la junta con el Molina, el punto con muestras más cercano a Santiago. Lo normal ahí es menos de 0,6 mg/L.`],
     [`${sobre} de ${ms.length}`, `Muestras de ese punto por sobre el límite de 0,2 mg/L de la norma de riego (NCh 1333).`],
-    [`${nf(t_(mar.kg_mar.p50), 0)} t`, `Manganeso del derrame que habría cruzado la desembocadura del Maipo al ${fechaCorta(EV.horas)}, según el modelo (rango ${nf(t_(mar.kg_mar.p05), 0)}–${nf(t_(mar.kg_mar.p95), 0)} t). Aguas abajo de la junta con el Molina no hay mediciones: es una extrapolación.`],
+    [`${nf(t_(mar.kg_mar.p50), 0)} t`, `Manganeso del derrame que habría cruzado la desembocadura del Maipo al ${fechaCorta(EV.horas)}, según el modelo (rango ${nf(t_(mar.kg_mar.p05), 0)}–${nf(t_(mar.kg_mar.p95), 0)} t). Aguas abajo de la junta con el Molina no hay muestras entregadas a la SMA: es una extrapolación, contrastada solo con las mediciones de prensa de ese tramo.`],
   ].map(([v, t]) => `<div class="kpi"><b>${v}</b><span>${t}</span></div>`).join("");
 
   // mapa esquemático: traza del río y máximo simulado en cada punto
