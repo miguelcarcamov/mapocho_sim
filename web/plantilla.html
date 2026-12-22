@@ -117,6 +117,16 @@ code{font-size:13px;background:var(--panel);padding:1px 5px;border-radius:4px}
 .punto-sma{background:#fff;border:2px solid #14202b;border-radius:2px}
 .leaflet-container{font:inherit}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}}
+.barra-mapa{background:rgba(255,255,255,.94);color:#14202b;border-radius:10px;padding:8px 10px 6px;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:12px;line-height:1.3}
+.barra-mapa svg text{fill:#14202b}
+.barra-tit{font-weight:800;font-size:13px}.barra-tit span{font-weight:500;opacity:.75}
+.barra-ref{max-width:250px;font-size:11.5px}
+.barra-raya{display:inline-block;width:3px;height:12px;background:#111;vertical-align:-2px}
+.video-caja{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:12px 0;padding:12px 14px;border-radius:12px;background:var(--acento-suave);border:1px solid var(--line)}
+.video-caja>b{flex-basis:100%;color:var(--acento)}
+#vidbtn{background:var(--acento);color:#fff;border-color:var(--acento)}
+#vidbtn:disabled{opacity:.6;cursor:progress}
+#vidprog{flex:1 1 160px;accent-color:var(--acento)}
 /* vida acuática */
 .contexto{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
 .ctx{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--acento);border-radius:12px;padding:12px 14px}
@@ -230,6 +240,15 @@ Las mediciones del evento son las que el titular entregó a la Superintendencia 
     <div class="kpis" id="kpimar" aria-live="polite"></div>
     <div class="mapa-caja"><div id="mapa" role="img" aria-label="Mapa del San Francisco, el Mapocho y el Maipo hasta el mar, sobre OpenStreetMap, coloreado según el parámetro elegido"></div><div id="minimapa" aria-hidden="true"></div></div>
     <p class="mut" style="margin:4px 0 0">Haz clic en el mapa para usar la rueda del ratón como zoom; los botones «Chile» y «Río» cambian la vista.</p>
+    <div class="video-caja">
+      <b>Descargar video de esta vista</b>
+      <label for="viddur" class="mut">Duración</label><select id="viddur"><option value="10">10 s</option><option value="20" selected>20 s</option><option value="40">40 s</option></select>
+      <label for="vidres" class="mut">Resolución</label><select id="vidres"><option value="1280x720" selected>720p</option><option value="1920x1080">1080p</option></select>
+      <button type="button" id="vidbtn">⬇ Grabar y descargar</button>
+      <progress id="vidprog" max="1" value="0" hidden></progress>
+      <span class="mut" id="vidfmt"></span>
+      <p class="mut" id="videst" aria-live="polite" style="margin:4px 0 0">Usa el encuadre, el parámetro, la referencia y el episodio que tengas elegidos. Recorre todo el período simulado; se graba en tiempo real, así que tarda lo mismo que dura el video.</p>
+    </div>
     <p class="aviso" id="avisomar"></p>
     <div class="tiempo"><button type="button" id="play" aria-label="Reproducir">▶</button><input id="slider" type="range" min="0" value="0" aria-label="Tiempo desde el inicio de la descarga"><span id="tnow"></span></div>
     <div class="leyenda" id="leyenda"></div>
@@ -686,7 +705,7 @@ function trozoLL(tid, f0, f1) {
   return out;
 }
 const MAPA = L.map("mapa", {preferCanvas: false, zoomSnap: 0.25, scrollWheelZoom: false, attributionControl: true});
-const CAPA_OSM = () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 18,
+const CAPA_OSM = () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 18, crossOrigin: "anonymous",
   attribution: '© <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>'});
 CAPA_OSM().addTo(MAPA);
 MAPA.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
@@ -760,15 +779,22 @@ function dibujarMapa() {
 // frente sobre la referencia (solo donde la excede por el derrame) y masa llegada al mar hasta el instante elegido
 const KM0 = D.evento.km_nodo, KMT = KM0.MAR;
 const kmCelda = (t, i) => KM0[t.de] + (i + 0.5) / S.h[t.id].nx * t.largo_m / 1000;
-function indicadoresMar() {
+function calcIndicadores(k) {
   const u = U[param][refI]; let frente = null;
   for (const t of D.modelo.tramos) { const nx = S.h[t.id].nx;
-    for (let i = 0; i < nx; i++) if (fuera(u, valor(t.id, ti, i)) && !fuera(u, valor(t.id, 0, i))) frente = Math.max(frente ?? 0, kmCelda(t, i)); }
+    for (let i = 0; i < nx; i++) { const v = valor(t.id, k, i), v0 = valor(t.id, 0, i);
+      // por el derrame: antes no la superaba, o el derrame la subió claramente (×1,5, o 0,3 unidades de pH) sobre un fondo que ya la superaba
+      if (fuera(u, v) && (!fuera(u, v0) || (param === "ph" ? Math.abs(v - v0) > 0.3 : v > 1.5 * v0))) frente = Math.max(frente ?? 0, kmCelda(t, i)); } }
   const ult = D.modelo.tramos.find(t => t.a === "MAR"), h = S.h[ult.id], nx = h.nx, esp = param === "cu" ? "cu" : "mn", s = R.ESPECIES.indexOf(esp), NS = R.ESPECIES.length;
-  const cAt = k => S.c[ult.id][(k * NS + s) * nx + nx - 1];
-  let kg = 0; for (let k = 1; k <= ti; k++) kg += h.Q * (cAt(k) - cAt(0)) * (S.t_h[k] - S.t_h[k - 1]) * 3600 / 1000;
+  const cAt = j => S.c[ult.id][(j * NS + s) * nx + nx - 1];
+  let kg = 0; for (let j = 1; j <= k; j++) kg += h.Q * (cAt(j) - cAt(0)) * (S.t_h[j] - S.t_h[j - 1]) * 3600 / 1000;
+  return {u, frente, kg, esp};
+}
+const txtKg = kg => kg < 1 ? "0" : kg < 1000 ? `${nf(kg, 0)} kg` : `${nf(kg / 1000, kg < 1e4 ? 1 : 0)} t`;
+function indicadoresMar() {
+  const {u, frente, kg, esp} = calcIndicadores(ti);
   $("kpimar").innerHTML = `<div class="kpi"><span>Frente ${esc(excede(u))} por el derrame</span><b>${frente == null ? "ninguno" : `km ${nf(frente, 0)}<span> de ${nf(KMT, 0)}</span>`}</b></div>`
-    + `<div class="kpi"><span>${esp === "cu" ? "Cobre" : "Manganeso"} del derrame que ya llegó al mar</span><b>${kg < 1 ? "0" : kg < 1000 ? `${nf(kg, 0)} kg` : `${nf(kg / 1000, kg < 1e4 ? 1 : 0)} t`}</b></div>`
+    + `<div class="kpi"><span>${esp === "cu" ? "Cobre" : "Manganeso"} del derrame que ya llegó al mar</span><b>${txtKg(kg)}</b></div>`
     + `<div class="kpi"><span>Fecha</span><b>${etiquetaT(S.t_h[ti])}</b></div>`;
 }
 function dibujarLeyenda() {
@@ -781,7 +807,132 @@ function dibujarLeyenda() {
     g = `<span>${esc(P[param].nombre)} (mg/L, escala log ajustada a esta simulación)</span><svg width="${W_ + 30}" height="26" aria-hidden="true">${[...Array(60)].map((_, i) => `<rect x="${12 + i * W_ / 60}" y="2" width="${W_ / 60 + 0.4}" height="10" fill="${color(10 ** (a + (b - a) * (i + 0.5) / 60))}"/>`).join("")}${marcas.map(v => `<text x="${x_(v)}" y="24" font-size="11" text-anchor="middle">${v.toLocaleString("es-CL")}</text>`).join("")}</svg>`; }
   $("leyenda").innerHTML = g + `<span><span class="sw" style="background:currentColor;height:6px;border-radius:3px"></span>contorno: ${esc(excede(u))} (${umbralTxt(u)})</span><span>● descarga · ■ punto de monitoreo SMA · ○ junta o estación</span>`;
   $("refnota").textContent = `${u.tipo} · ${u.estado}`;
+  dibujarBarraMapa();
 }
+
+// barra de colores: los mismos datos para el recuadro del mapa y para el video
+function barraDatos() {
+  const u = U[param][refI];
+  if (param === "ph") return {titulo: "pH", unidad: "", f: v => (v - 3) / 6, col: f => color(3 + 6 * f), marcas: [3, 5, 7, 9].map(v => [(v - 3) / 6, String(v)]),
+    ref: (u.rango || [u.max]).map(v => (v - 3) / 6).filter(f => f >= 0 && f <= 1), u};
+  const {a, b} = dominio(), F = v => (Math.log10(v) - a) / (b - a);
+  const m = []; for (let e = Math.ceil(a); e <= Math.floor(b); e++) m.push(10 ** e);
+  if (b - a < 1.6) m.push(...[2, 5].map(k => k * 10 ** Math.floor(a)).filter(v => Math.log10(v) > a && Math.log10(v) < b));
+  return {titulo: P[param].nombre, unidad: "mg/L", col: f => color(10 ** (a + (b - a) * f)), marcas: m.sort((x, y) => x - y).map(v => [F(v), v.toLocaleString("es-CL")]),
+    ref: (u.rango || [u.max]).map(F).filter(f => f >= 0 && f <= 1), u, fija: $("selesc").value === "fija"};
+}
+const BarraMapa = L.Control.extend({onAdd() { const d = L.DomUtil.create("div", "barra-mapa"); L.DomEvent.disableClickPropagation(d); return d; }});
+const BARRA = new BarraMapa({position: "bottomleft"}).addTo(MAPA);
+function dibujarBarraMapa() {
+  const B = barraDatos(), W_ = 230, x_ = f => 8 + f * W_;
+  BARRA.getContainer().innerHTML = `<div class="barra-tit">${esc(B.titulo)}${B.unidad ? ` <span>(${B.unidad}${param === "ph" ? "" : ", escala log"})</span>` : ""}</div>
+    <svg width="${W_ + 16}" height="44" aria-hidden="true">${[...Array(64)].map((_, i) => `<rect x="${x_(i / 64)}" y="4" width="${W_ / 64 + 0.6}" height="16" fill="${B.col((i + 0.5) / 64)}"/>`).join("")}
+    <rect x="8" y="4" width="${W_}" height="16" fill="none" stroke="rgba(0,0,0,.35)"/>
+    ${B.ref.map(f => `<line x1="${x_(f)}" x2="${x_(f)}" y1="0" y2="24" stroke="#111" stroke-width="2.5"/><line x1="${x_(f)}" x2="${x_(f)}" y1="0" y2="24" stroke="#fff" stroke-width="1" />`).join("")}
+    ${B.marcas.map(([f, t]) => `<text x="${x_(f)}" y="36" font-size="11" text-anchor="middle">${t}</text>`).join("")}</svg>
+    <div class="barra-ref"><span class="barra-raya"></span> ${esc(cap(B.u.corto || B.u.nombre))}: ${umbralTxt(B.u)} · contorno oscuro = ${esc(excede(B.u))}</div>`;
+}
+
+// ---------------- video de la vista del mapa (todo en el navegador: canvas + MediaRecorder)
+const FORMATOS = [["video/mp4;codecs=avc1.640028", "mp4"], ["video/mp4;codecs=avc1", "mp4"], ["video/mp4", "mp4"], ["video/webm;codecs=vp9", "webm"], ["video/webm;codecs=vp8", "webm"], ["video/webm", "webm"]];
+const formatoVideo = () => typeof MediaRecorder === "undefined" ? null : FORMATOS.find(([m]) => MediaRecorder.isTypeSupported(m));
+let grabando = false;
+function cargarImg(url) { return new Promise(res => { const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = () => res(null); im.src = url; }); }
+async function fondoVideo(W, H) {
+  // misma vista que el mapa (centro y extensión), al tamaño del video
+  const el = MAPA.getSize(), esc_ = Math.min(W / el.x, H / el.y), z = MAPA.getZoom() + Math.log2(esc_), c = MAPA.getCenter();
+  const crs = L.CRS.EPSG3857, pc = crs.latLngToPoint(c, z), o = L.point(pc.x - W / 2, pc.y - H / 2);
+  const zt = Math.max(0, Math.min(18, Math.round(z))), k = 2 ** (z - zt), T = 256 * k;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d");
+  g.fillStyle = "#e9eef0"; g.fillRect(0, 0, W, H);
+  const x0 = Math.floor(o.x / T), x1 = Math.floor((o.x + W) / T), y0 = Math.floor(o.y / T), y1 = Math.floor((o.y + H) / T), n = 2 ** zt, tareas = [];
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) if (y >= 0 && y < n)
+    tareas.push(cargarImg(`https://tile.openstreetmap.org/${zt}/${((x % n) + n) % n}/${y}.png`).then(im => im && g.drawImage(im, x * T - o.x, y * T - o.y, T + 0.5, T + 0.5)));
+  await Promise.all(tareas);
+  if (document.documentElement.dataset.theme === "dark" || (matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light")) {
+    g.globalCompositeOperation = "multiply"; g.fillStyle = "rgba(40,50,60,.55)"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over"; }
+  const xy = ll => { const q = crs.latLngToPoint(L.latLng(ll[0], ll[1]), z); return [q.x - o.x, q.y - o.y]; };
+  return {cv, xy, k: Math.max(1, Math.min(2.4, W / 1280 * 1.15))};
+}
+function marcoVideo(g, W, H, fondo, celdas, k) {
+  const u = U[param][refI], esc_ = fondo.k, B = barraDatos();
+  g.drawImage(fondo.cv, 0, 0);
+  const linea = (pts, col, w, cap = "round") => { g.beginPath(); pts.forEach(([x, y], j) => j ? g.lineTo(x, y) : g.moveTo(x, y)); g.strokeStyle = col; g.lineWidth = w; g.lineCap = cap; g.lineJoin = "round"; g.stroke(); };
+  for (const c of celdas) linea(c.pts, "rgba(120,135,145,.9)", 14 * esc_);
+  for (const c of celdas) if (fuera(u, valor(c.t, k, c.i))) linea(c.pts, "#141c22", 12 * esc_);
+  for (const c of celdas) linea(c.pts, color(valor(c.t, k, c.i)), 7 * esc_);
+  // nodos y etiquetas clave
+  const ETQ = {DESC: "izq", "C-MOL": "abajo", COL: "izq", MAI: "abajo", CAB: "abajo", MAR: "der"};
+  g.font = `600 ${13 * esc_}px system-ui, sans-serif`; g.textBaseline = "middle";
+  for (const [id, n] of Object.entries(ND)) { const [x, y] = fondo.xy([n.lat, n.lon]), e = ETQ[id], desc = n.tipo === "descarga";
+    g.beginPath(); g.arc(x, y, (desc ? 8 : e ? 5 : 3.5) * esc_, 0, 7); g.fillStyle = desc ? "#dc3c3d" : "#fff"; g.fill(); g.lineWidth = 2 * esc_; g.strokeStyle = "#141c22"; g.stroke();
+    if (!e) continue;
+    const t = n.corto, w = g.measureText(t).width + 12 * esc_, h = 20 * esc_;
+    const bx = e === "izq" ? x - w - 10 * esc_ : e === "der" ? x + 10 * esc_ : x - w / 2, by = e === "abajo" ? y + 10 * esc_ : y - h / 2;
+    g.fillStyle = "rgba(255,255,255,.9)"; g.fillRect(bx, by, w, h); g.fillStyle = "#14202b"; g.fillText(t, bx + 6 * esc_, by + h / 2); }
+  // cabecera: título y fecha
+  const pad = 16 * esc_;
+  g.fillStyle = "rgba(11,60,93,.88)"; g.fillRect(0, 0, W, 64 * esc_);
+  g.fillStyle = "#fff"; g.textBaseline = "alphabetic";
+  g.font = `800 ${22 * esc_}px system-ui, sans-serif`; g.fillText(`${B.titulo} · ${PRESETS[preset] ? PRESETS[preset].nombre : ""}`.slice(0, 90), pad, 28 * esc_);
+  g.font = `500 ${14 * esc_}px system-ui, sans-serif`; g.globalAlpha = .9; g.fillText("Derrame de Los Bronces · estero San Francisco, río Mapocho y Maipo · simulación riosim", pad, 50 * esc_); g.globalAlpha = 1;
+  g.font = `800 ${28 * esc_}px system-ui, sans-serif`; g.textAlign = "right"; g.fillText(etiquetaT(S.t_h[k]), W - pad, 42 * esc_); g.textAlign = "left";
+  // indicadores
+  const I = calcIndicadores(k), cajas = [[`Frente ${excede(u)}`, I.frente == null ? "ninguno" : `km ${nf(I.frente, 0)} de ${nf(KMT, 0)}`], [`${I.esp === "cu" ? "Cobre" : "Manganeso"} llegado al mar`, txtKg(I.kg)]];
+  let cy = 76 * esc_;
+  for (const [t, v] of cajas) { const w = 300 * esc_, h = 50 * esc_;
+    g.fillStyle = "rgba(255,255,255,.92)"; g.fillRect(W - w - pad, cy, w, h); g.fillStyle = "#0e7490"; g.fillRect(W - w - pad, cy, 4 * esc_, h);
+    g.fillStyle = "#56656f"; g.font = `500 ${12 * esc_}px system-ui, sans-serif`; g.fillText(cap(t).slice(0, 48), W - w - pad + 12 * esc_, cy + 18 * esc_);
+    g.fillStyle = "#14202b"; g.font = `800 ${19 * esc_}px system-ui, sans-serif`; g.fillText(v, W - w - pad + 12 * esc_, cy + 41 * esc_); cy += h + 8 * esc_; }
+  // barra de colores grande, abajo a la izquierda
+  const bw = 380 * esc_, bh = 18 * esc_, x0 = W - pad - bw - 24 * esc_, bx = x0 + 12 * esc_, byy = H - 104 * esc_;
+  g.fillStyle = "rgba(255,255,255,.94)"; g.fillRect(x0, H - 150 * esc_, bw + 24 * esc_, 124 * esc_);
+  g.fillStyle = "#14202b"; g.font = `700 ${14 * esc_}px system-ui, sans-serif`;
+  g.fillText(`${B.titulo}${B.unidad ? ` (${B.unidad}${param === "ph" ? "" : ", escala log"})` : ""}`, bx, H - 128 * esc_);
+  for (let i = 0; i < 128; i++) { g.fillStyle = B.col((i + 0.5) / 128); g.fillRect(bx + i * bw / 128, byy, bw / 128 + 1, bh); }
+  g.strokeStyle = "rgba(0,0,0,.35)"; g.lineWidth = 1; g.strokeRect(bx, byy, bw, bh);
+  for (const f of B.ref) { g.strokeStyle = "#111"; g.lineWidth = 3 * esc_; g.beginPath(); g.moveTo(bx + f * bw, byy - 5 * esc_); g.lineTo(bx + f * bw, byy + bh + 5 * esc_); g.stroke(); }
+  g.fillStyle = "#14202b"; g.font = `500 ${12 * esc_}px system-ui, sans-serif`; g.textAlign = "center";
+  for (const [f, t] of B.marcas) g.fillText(t, bx + f * bw, byy + bh + 16 * esc_);
+  g.textAlign = "left"; g.font = `500 ${11.5 * esc_}px system-ui, sans-serif`;
+  g.fillText(`│ ${cap(u.corto || u.nombre)}: ${umbralTxt(u)}`.slice(0, 60), bx, H - 48 * esc_);
+  g.fillText(`Contorno oscuro = ${excede(u)}`.slice(0, 60), bx, H - 33 * esc_);
+  // atribución
+  g.font = `500 ${11 * esc_}px system-ui, sans-serif`; g.textAlign = "right"; const at = "Mapa © colaboradores de OpenStreetMap · github.com/miguelcarcamov/mapocho_sim";
+  const aw = g.measureText(at).width + 12 * esc_; g.fillStyle = "rgba(255,255,255,.85)"; g.fillRect(W - aw - 4, H - 20 * esc_, aw, 18 * esc_);
+  g.fillStyle = "#14202b"; g.fillText(at, W - 10, H - 7 * esc_); g.textAlign = "left";
+}
+async function grabarVideo() {
+  if (grabando || !S) return;
+  const fmt = formatoVideo(); if (!fmt) { $("videst").textContent = "Este navegador no puede grabar video (MediaRecorder)."; return; }
+  const [W, H] = $("vidres").value.split("x").map(Number), seg = +$("viddur").value, fps = 30, N = seg * fps;
+  grabando = true; $("vidbtn").disabled = true; $("videst").textContent = "Cargando el mapa de fondo…"; $("vidprog").value = 0; $("vidprog").hidden = false;
+  try {
+    const fondo = await fondoVideo(W, H);
+    const celdas = []; for (const t of D.modelo.tramos) { const nx = S.h[t.id].nx; for (let i = 0; i < nx; i++) celdas.push({t: t.id, i, pts: trozoLL(t.id, i / nx, (i + 1) / nx).map(fondo.xy)}); }
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d");
+    const flujo = cv.captureStream(0), pista = flujo.getVideoTracks()[0];
+    const rec = new MediaRecorder(flujo, {mimeType: fmt[0], videoBitsPerSecond: W >= 1920 ? 10e6 : 6e6}), trozos = [];
+    rec.ondataavailable = e => e.data.size && trozos.push(e.data);
+    const fin = new Promise(r => rec.onstop = r);
+    marcoVideo(g, W, H, fondo, celdas, 0); rec.start(); pista.requestFrame && pista.requestFrame();
+    const nT = S.t_h.length, t0 = performance.now();
+    for (let f = 0; f < N; f++) {
+      const k = Math.round(f / (N - 1) * (nT - 1));
+      marcoVideo(g, W, H, fondo, celdas, k); pista.requestFrame && pista.requestFrame();
+      $("vidprog").value = (f + 1) / N; $("videst").textContent = `Grabando ${f + 1} de ${N} cuadros (${etiquetaT(S.t_h[k])})… mantén esta pestaña visible`;
+      const espera = t0 + (f + 1) * 1000 / fps - performance.now(); await new Promise(r => setTimeout(r, Math.max(0, espera)));
+    }
+    rec.stop(); await fin;
+    const blob = new Blob(trozos, {type: fmt[0].split(";")[0]}), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = `riosim_${param}_${preset}_${W}x${H}.${fmt[1]}`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    $("videst").textContent = `Listo: ${a.download} (${nf(blob.size / 1e6, 1)} MB, ${fmt[1].toUpperCase()}).`;
+  } catch (e) { $("videst").textContent = `No se pudo grabar: ${e.message}`; }
+  grabando = false; $("vidbtn").disabled = false; $("vidprog").hidden = true;
+}
+$("vidbtn").onclick = grabarVideo;
+{ const fmt = formatoVideo(); $("vidfmt").textContent = fmt ? `Se descargará en ${fmt[1].toUpperCase()}.` : "Este navegador no permite grabar video."; }
 
 // ---------------- serie en los puntos de control
 function graficoLineas(svg, xs, series, opt) {
