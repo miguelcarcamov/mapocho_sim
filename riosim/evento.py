@@ -243,9 +243,10 @@ class Evento:
             tr = horas(self.t0, *cfg["residual"]["desde"].split("T"))
             cr = self.composicion("neutralizada", tr)
             q0, tau = np.asarray(p["residual_Q"], float), np.asarray(p["residual_tau_h"], float)
+            abajo = np.asarray(p.get("frac_residual_abajo", 0.0), float)   # el resto entra bajo SF-AYL (ver modelo)
             out.append(dict(nombre="residual", tipo="neutralizada", fuente=cr.pop("fuente"), crudo=cr, estimado=True,
                             comp=comp_descarga(cr["ph"], cr["mn"], cr["cu"], cr["so4"], self.acidez_metales(cr)),
-                            q=lambda h0: q0 * np.exp(-max(0.0, h0 + 0.5 - tr) / tau) * solape(h0, h0 + 1, tr, H)))
+                            q=lambda h0: (1.0 - abajo) * q0 * np.exp(-max(0.0, h0 + 0.5 - tr) / tau) * solape(h0, h0 + 1, tr, H)))
         return out
 
     def serie_descarga(self, p: dict) -> list[dict]:
@@ -342,6 +343,15 @@ class Evento:
                 aportes[a["nodo"]] = dict(Q=p.get(f"Q_{k}", cfg["fijos"].get(f"Q_{k}")), comp={s: f[s] for s in ESPECIES})
                 if k in q_t:
                     aportes[a["nodo"]]["Q_t"] = q_t[k]
+        if "frac_cabecera_sf" in p and cfg["aportes"]["sf"]["nodo"] in aportes:
+            # el caudal del San Francisco crece aguas abajo (esteros y quebradas): una fracción entra en la
+            # descarga y el resto en Paso Marchant, con la misma química de fondo
+            fc = np.asarray(p["frac_cabecera_sf"], float)
+            a0 = aportes[cfg["aportes"]["sf"]["nodo"]]
+            qsf = np.asarray(a0["Q"], float)
+            a0["Q"] = fc * qsf
+            if "PMS" in usados:
+                aportes["PMS"] = dict(Q=(1.0 - fc) * qsf, comp=dict(a0["comp"]))
         m = dict(nodos={k: v for k, v in nodos.items() if k in usados}, tramos=tramos, aportes=aportes,
                  descarga=dict(nodo=cfg["nodo_descarga"],
                                Q_hid=q_hid,
@@ -349,9 +359,39 @@ class Evento:
                  decaimiento=dict(mn=p.get("k_mn", 0.0), cu=p.get("k_cu", 0.0)),
                  geom=dict(cfg.get("geom", {}), fK=p.get("fK", 1.0)),
                  dx=cfg["dx"], horas=cfg["horas"], salida_min=cfg["salida_min"], temperatura_c=cfg["temperatura_c"])
+        if "frac_residual_abajo" in p and "residual_Q" in p and any(t["id"] == "sf-c" for t in m["tramos"]):
+            self._residual_abajo(m, p)
         if lote:
             m["lote"] = lote
         return m
+
+    def _residual_abajo(self, m, p):
+        """Parte de la fuente residual entra a mitad del tramo SF-AYL → junta con el Molina (removilización de
+        Mn depositado en el lecho bajo SF-AYL): se parte sf-c en dos y se agrega un aporte con caudal diario
+        escalonado y composición de agua neutralizada. Es un aporte `carga`: la pérdida actúa sobre él."""
+        i = next(j for j, t in enumerate(m["tramos"]) if t["id"] == "sf-c")
+        t = m["tramos"][i]
+        a, b = m["nodos"][t["de"]], m["nodos"][t["a"]]
+        m["nodos"] = dict(m["nodos"], **{"SF-ABAJO": dict(lon=(a["lon"] + b["lon"]) / 2, lat=(a["lat"] + b["lat"]) / 2,
+                                                          z=(a["z"] + b["z"]) / 2, nombre="San Francisco bajo Yerba Loca (mitad)")})
+        mid = [m["nodos"]["SF-ABAJO"]["lon"], m["nodos"]["SF-ABAJO"]["lat"]]
+        t1 = dict(t, id="sf-c1", a="SF-ABAJO", coords=[t["coords"][0], mid], largo_m=t["largo_m"] / 2)
+        t2 = dict(t, id="sf-c2", de="SF-ABAJO", coords=[mid, t["coords"][-1]], largo_m=t["largo_m"] / 2)
+        m["tramos"] = m["tramos"][:i] + [t1, t2] + m["tramos"][i + 1:]
+        tr = horas(self.t0, *self.cfg["residual"]["desde"].split("T"))
+        cr = self.composicion("neutralizada", tr)
+        q0, tau = np.asarray(p["residual_Q"], float), np.asarray(p["residual_tau_h"], float)
+        ab = np.asarray(p["frac_residual_abajo"], float)
+        H = float(self.cfg["horas"])
+        q_t, h = [], tr
+        while h < H:
+            h1 = min(H, h + 24.0)
+            # media del día de q0·exp(−(t−tr)/τ)
+            media = q0 * tau * (np.exp(-(h - tr) / tau) - np.exp(-(h1 - tr) / tau)) / (h1 - h)
+            q_t.append([h, ab * media])
+            h = h1
+        m["aportes"] = dict(m["aportes"], **{"SF-ABAJO": dict(Q=0.0 * q0, Q_t=q_t, carga=True,
+                            comp=comp_descarga(cr["ph"], cr["mn"], cr["cu"], cr["so4"], self.acidez_metales(cr)))})
 
     def celda(self, modelo, punto_cfg) -> tuple[str, int]:
         """(tramo, celda) del modelo donde se observa un punto de control."""

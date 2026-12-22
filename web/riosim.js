@@ -93,7 +93,7 @@
     }
   }
 
-  function entrada(m, R, t, c, seg, F, Fd) {
+  function entrada(m, R, t, c, seg, F, Fd, fondo = false) {
     const n = t.de, ap = (m.aportes || {})[n], d = m.descarga;
     F.fill(0); Fd.fill(0);
     let Qm = 0;
@@ -102,7 +102,12 @@
       for (let s = 0; s < NS; s++) F[s] += Qu * cu[s * nxu + nxu - 1];
       Qm += Qu;
     }
-    if (ap) { const q = R.apQ[n], ca = comp(ap.comp); for (let s = 0; s < NS; s++) F[s] += q * ca[s]; Qm += q; }
+    if (ap) {     // fondo: un aporte `carga` diluye con la mezcla y no agrega masa (la pérdida actúa sobre su carga)
+      const q = R.apQ[n];
+      if (fondo && ap.carga) { for (let s = 0; s < NS; s++) F[s] += Qm > 0 ? q * F[s] / Qm : 0; }
+      else { const ca = comp(ap.comp); for (let s = 0; s < NS; s++) F[s] += q * ca[s]; }
+      Qm += q;
+    }
     if (d && d.nodo === n) {
       const mezcla = F.map(v => (Qm > 0 ? v / Qm : 0)), qh = R.sd.qHid;
       if (seg >= 0) { const x = R.sd.s[seg]; for (let s = 0; s < NS; s++) Fd[s] = x.Q * x.c[s] + (qh - x.Q) * mezcla[s]; }
@@ -127,7 +132,7 @@
       regimen(i);
       const f = {};
       for (const t of R.orden) {
-        entrada(m, R, t, f, -1, F, Fd);
+        entrada(m, R, t, f, -1, F, Fd, true);
         const h = R.h[t.id], a = new Float64Array(NS * h.nx);
         for (let s = 0; s < NS; s++) a.fill(F[s] / h.Q, s * h.nx, (s + 1) * h.nx);
         f[t.id] = a;

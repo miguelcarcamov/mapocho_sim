@@ -215,4 +215,22 @@ abajo de SF-AYL**: Mn depositado en el lecho de los ~6 km hasta la junta, que vu
 «fuente residual» del modelo está en el punto de descarga. Siguiente prueba: ubicar la fuente residual
 (o una parte) entre SF-AYL y la junta.
 
+## 10. Fuente residual bajo SF-AYL y caudal creciente (no adoptadas)
+
+Dos parámetros opcionales en `Evento.modelo` (sin efecto si no se calibran):
+- `frac_cabecera_sf`: el caudal del San Francisco crece aguas abajo, como en geociencias-sig, que lo
+  calcula como fracción del de Los Almendros (0,42) y lo hace crecer linealmente desde la cabecera.
+  En una rejilla empeora Túnel Ortiga y Paso Marchant: descartado.
+- `frac_residual_abajo`: parte de la fuente residual entra a mitad del tramo SF-AYL → junta con el
+  Molina (nuevo nodo; aporte marcado `carga`, sobre el que también actúa la pérdida). Calibrado:
+  0,65 (0,05–0,85).
+  - Resuelve el período del 08 al 18-12: RM-LA ×0,97, Los Almendros ×0,92.
+  - Empeora el resto: RM-LA ×2,33 → ×3,25, Cu en RM-LA ×2,46 → ×4,33; Los Almendros en el
+    episodio principal ×0,62; la pérdida sube casi al tope (0,086 1/h).
+  - Puntaje ×1,955 → ×1,94: no compensa. Se mantiene 3ed57f1.
+
+El problema de fondo sigue siendo que, con un caudal y una pérdida únicos para todo el evento, el
+modelo no puede reproducir a la vez el episodio principal y el período residual en la junta con el
+Molina. Hace falta un dato de caudal independiente en el San Francisco (#18).
+
 Scripts del análisis: `scripts/contraste/` (masa por episodio, perfil de k_mn, cargas en Los Almendros, balance de conductividad, prueba de caudal del San Francisco).

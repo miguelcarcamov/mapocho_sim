@@ -78,6 +78,9 @@ def test_paridad_con_caudal_escalonado():
     n = next(iter(m["aportes"]))
     q0 = float(m["aportes"][n]["Q"])
     m["aportes"][n] = dict(m["aportes"][n], Q_t=[[3.0, 2.0 * q0], [6.5, 0.5 * q0]])
+    otro = list(m["aportes"])[1]
+    m["aportes"][otro] = dict(m["aportes"][otro], carga=True, Q_t=[[4.0, 0.05]],
+                              comp=comp_descarga(5.0, mn=1100, cu=300, so4=3000))
     m["decaimiento"] = dict(mn=0.03)
     r = subprocess.run(["node", "-e", NODE, str(RAIZ / "web/riosim.js")], input=json.dumps(m),
                        capture_output=True, text=True, check=True)

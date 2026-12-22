@@ -119,7 +119,7 @@ class Red:
             self.comp_serie = [self._comp(x["comp"]) for x in self.serie]
         else:
             self.serie = []
-        self.ap = {n: dict(Q=self._v(a["Q"]), c=self._comp(a["comp"])) for n, a in modelo.get("aportes", {}).items()}
+        self.ap = {n: dict(Q=self._v(a["Q"]), c=self._comp(a["comp"]), carga=bool(a.get("carga"))) for n, a in modelo.get("aportes", {}).items()}
         dec = modelo.get("decaimiento", {})
         self.k = np.stack([self._v(dec.get(s, 0.0)) for s in ESPECIES], axis=1) / 3600.0   # (B, ns), 1/s
         # regímenes de caudal: la hidráulica se recalcula en cada cambio de un aporte con Q_t;
@@ -200,8 +200,10 @@ class Red:
         i = bisect.bisect_right(self._ini, tnow_h) - 1
         return i if i >= 0 and tnow_h < self.serie[i]["fin_h"] else -1
 
-    def _entrada(self, t, c, seg):
-        """Flujo de masa que entra al tramo t, forma (B, especies), y la parte de la descarga."""
+    def _entrada(self, t, c, seg, fondo=False):
+        """Flujo de masa que entra al tramo t, forma (B, especies), y la parte de la descarga.
+        fondo=True: un aporte marcado `carga` entra con la composición de la mezcla (diluye, no agrega masa),
+        para que el fondo no incluya su carga y la pérdida actúe sobre ella."""
         n = t["de"]
         F = np.zeros((self.B, len(ESPECIES)))
         Qm = np.zeros(self.B)
@@ -209,8 +211,12 @@ class Red:
             F += self.h[u["id"]]["Q"][:, None] * c[u["id"]][:, :, -1]
             Qm += self.h[u["id"]]["Q"]
         if n in self.ap:
-            F += self.ap[n]["Q"][:, None] * self.ap[n]["c"]
-            Qm += self.ap[n]["Q"]
+            a = self.ap[n]
+            if fondo and a["carga"]:
+                F += a["Q"][:, None] * np.where(Qm[:, None] > 0, F / np.where(Qm > 0, Qm, 1.0)[:, None], 0.0)
+            else:
+                F += a["Q"][:, None] * a["c"]
+            Qm += a["Q"]
         d = self.m.get("descarga")
         Fd = np.zeros_like(F)
         if d and d["nodo"] == n:
@@ -241,7 +247,7 @@ class Red:
             self._regimen(i)
             f = {}
             for t in self.orden:
-                F, _ = self._entrada(t, f, -1)
+                F, _ = self._entrada(t, f, -1, fondo=True)
                 f[t["id"]] = np.repeat((F / self.h[t["id"]]["Q"][:, None])[:, :, None], self.h[t["id"]]["nx"], axis=2)
             fondos.append(f)
         self._regimen(0)
