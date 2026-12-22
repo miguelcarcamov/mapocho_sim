@@ -18,7 +18,9 @@ sys.path.insert(0, str(RAIZ / "scripts")); sys.path.insert(0, str(RAIZ))
 import calibrar as C                      # noqa: E402
 from riosim.evento import Evento, horas   # noqa: E402
 
-KM, TRAMO, DIA = 90.47, "mb-3", "2026-12-02"
+# km_trazado se cuenta desde la junta con el Molina, no desde la descarga: son 30,48 km de
+# diferencia. El punto está en el km 91,12 del cauce, o sea en el km 60,64 del trazado.
+KM_TRAZADO, KM_CAUCE, TRAMO, DIA = 60.64, 91.12, "mb-3", "2026-12-02"
 MEDIDO = {"mn": 5.56, "cu": 3.98}         # mg/L totales; la nota no da la hora de la muestra
 LIM_RIEGO = 0.2                           # NCh 1333, mg/L, para Mn y Cu
 
@@ -26,12 +28,12 @@ ev = Evento(RAIZ)
 cal = json.loads((RAIZ / "data/calibracion.json").read_text())
 p = {k: np.asarray(v, dtype=float) for k, v in cal["conjunto"].items()}
 n = len(next(iter(p.values())))
-punto = dict(punto_sma="MERCEDES", tramo=TRAMO, km_trazado=KM, corto="Bocatoma Las Mercedes")
+punto = dict(punto_sma="MERCEDES", tramo=TRAMO, km_trazado=KM_TRAZADO, corto="Bocatoma Las Mercedes")
 t, y = C.simular(ev, p, n, None, [punto])
 
 h0, h1 = horas(ev.t0, DIA, "00:00"), horas(ev.t0, DIA, "23:59")
 sel = (t >= h0) & (t <= h1)
-print(f"Bocatoma del canal Las Mercedes, km {KM} del cauce (el último punto medido está en el km 29)")
+print(f"Bocatoma del canal Las Mercedes, km {KM_CAUCE} del cauce (el último punto medido está en el km 29)")
 print(f"Muestra de la SEREMI de Salud del {DIA[8:]}-{DIA[5:7]}; la hora no se conoce, así que el modelo se "
       f"resume sobre el día entero.\n")
 print(f"{'':4} {'medido':>9} {'modelo p05':>11} {'p50':>9} {'p95':>9} {'rango del día (p50)':>22}")
