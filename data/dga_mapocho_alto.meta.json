@@ -7,12 +7,18 @@
     "05720",
     "05721",
     "05722",
-    "05730060"
+    "05730060",
+    "05730058",
+    "05737020",
+    "05717005",
+    "05740010",
+    "05746001",
+    "05748001"
   ],
   "extraido": "2026-12-21",
   "sha256_txt": "278b2ff169eb49564b0b95bb4865f18398c8621e69eac136e49c843cef8d3ecd",
   "filas_base": 1549568,
-  "filas_extraidas": 20196,
+  "filas_extraidas": 34419,
   "ultima_fecha_base": "2025-12-22",
-  "sha256_extracto": "a4bdd99a10ca017224f5eedfcb1dd30c7f11f0b4756431f63df34213e6467118"
+  "sha256_extracto": "3fa3eae5d4dbd989ce6d68b2e8725254125d50b71004dec01edb87e02e912b5d"
 }

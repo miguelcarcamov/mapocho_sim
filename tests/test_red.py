@@ -106,6 +106,16 @@ def test_balance_con_serie_y_decaimiento(maipo):
     assert b["perdido"][i] > 0 and b["perdido"][ESPECIES.index("so4")] == 0
 
 
+def test_sin_descarga_el_fondo_no_decae(maipo):
+    """La pérdida actúa sobre el exceso: sin descarga el fondo mezclado queda igual y no se pierde masa."""
+    m = _modelo_serie(maipo)
+    m["descarga"] = None
+    t, h, info = Red(m).simular()
+    for x in h.values():
+        assert np.allclose(x, x[:1], rtol=1e-12, atol=1e-12)
+    assert np.all(info["balance"]["perdido"] == 0)
+
+
 def test_lote_igual_a_corridas_individuales(maipo):
     """Montecarlo vectorizado: cada variante del lote da lo mismo que corrida sola con el mismo dt."""
     qs, fs, ks = [30.0, 40.0, 55.0], [0.7, 1.0, 1.6], [0.0, 0.05, 0.2]

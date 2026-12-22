@@ -136,10 +136,36 @@ def main() -> None:
         bandas[nombre] = {v: dict(p05=r3(np.percentile(a[:, j, :], 5, axis=1)), p50=r3(np.percentile(a[:, j, :], 50, axis=1)),
                                   p95=r3(np.percentile(a[:, j, :], 95, axis=1)), mejor=r3(a[:, j, mejor]))
                           for v, a in var.items()}
+    # masa que llega al mar: exceso sobre el fondo (el fondo es estacionario, ver red.py) en la desembocadura
+    print("Masa al mar: conjunto sin pérdida (cota conservativa)")
+    imar = next(j for j, pc in enumerate(todos_puntos) if pc.get("id") == "MAR")
+    pf = {**pa, **fijos(M)}
+    mm = ev.modelo(pf, lote=M)
+    q_out = np.asarray(mm["descarga"]["Q_hid"], float) + sum(np.asarray(a_["Q"], float) for a_ in mm["aportes"].values())
+    q_out = np.broadcast_to(q_out, (M,))
+    _, ycons = simular(ev, {**pf, "k_mn": np.zeros(M), "k_cu": np.zeros(M)}, M, None, [todos_puntos[imar]])
+    dts = ev.cfg["salida_min"] * 60.0
+    serie = ev.serie_descarga(pf)
+    mar = {}
+    for esp in ("mn", "cu"):
+        i = ESPECIES.index(esp)
+        acum = lambda y: np.cumsum(q_out[None, :] * (y[:, :] - y[:1, :]) * dts, axis=0) / 1000.0    # kg, (nt, M)
+        cal, con = acum(yf[:, imar, :, i]), acum(ycons[:, 0, :, i])
+        desc = sum(np.broadcast_to(np.asarray(x["Q"], float), (M,)) * np.broadcast_to(np.asarray(x["comp"][esp], float), (M,))
+                   for x in serie) * 3600 / 1000.0
+        q = lambda v: dict(p05=float(np.percentile(v, 5)), p50=float(np.median(v)), p95=float(np.percentile(v, 95)), mejor=float(v[mejor]))
+        mar[esp] = dict(kg_descargado=q(desc), kg_mar=q(cal[-1]), kg_mar_sin_perdida=q(con[-1]),
+                        acum_kg=dict(p05=r3(np.percentile(cal[::paso], 5, axis=1)), p95=r3(np.percentile(cal[::paso], 95, axis=1)),
+                                     mejor=r3(cal[::paso, mejor]), sin_perdida=r3(con[::paso, mejor]),
+                                     sin_perdida_p95=r3(np.percentile(con[::paso], 95, axis=1))))
+        print(f"  {esp}: descargado {mar[esp]['kg_descargado']['p50']/1000:.0f} t, al mar {mar[esp]['kg_mar']['p50']/1000:.1f} t "
+              f"({mar[esp]['kg_mar']['p05']/1000:.1f}–{mar[esp]['kg_mar']['p95']/1000:.1f}); sin pérdida {mar[esp]['kg_mar_sin_perdida']['p50']/1000:.1f} t")
+
     resumen = {k: dict(nombre=ev.cfg["rangos"][k]["nombre"], min=ev.cfg["rangos"][k]["min"], max=ev.cfg["rangos"][k]["max"],
                        p05=float(np.percentile(v, 5)), p50=float(np.median(v)), p95=float(np.percentile(v, 95)),
                        mejor=float(v[mejor])) for k, v in pa.items()}
-    entradas = [RAIZ / "data" / "evento.json", RAIZ / "data" / "sma" / "mediciones.csv", RAIZ / "data" / "sma" / "descargas.csv"]
+    entradas = [RAIZ / "data" / "evento.json", RAIZ / "data" / "sma" / "mediciones.csv", RAIZ / "data" / "sma" / "descargas.csv",
+                RAIZ / "data" / "osm" / "trazado.json", RAIZ / "data" / "dga_mapocho_alto.csv"]
     out = dict(
         metodo="GLUE/ABC por rechazo en dos rondas; puntaje = RMSE en log10 de Mn (peso 1) y Cu (peso 0,5)",
         semilla=SEMILLA, n_ronda=N, aceptados=M, puntaje_mejor=float(s.min()), puntaje_corte=float(s[acept].max()),
@@ -147,7 +173,7 @@ def main() -> None:
         error_por_punto={f"{a}|{b}": dict(mejor=float(v[mejor]), mediana=float(np.median(v))) for (a, b), v in det.items()},
         parametros=resumen, mejor={k: float(v[mejor]) for k, v in pa.items()} | ev.cfg["fijos"],
         conjunto={k: [float(f"{x:.4g}") for x in v] for k, v in pa.items()},
-        t_h=[float(x) for x in th], bandas=bandas,
+        t_h=[float(x) for x in th], bandas=bandas, mar=mar,
         entradas={str(p.relative_to(RAIZ)): hashlib.sha256(p.read_bytes()).hexdigest() for p in entradas})
     (RAIZ / "data" / "calibracion.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(json.dumps(resumen, ensure_ascii=False, indent=1))

@@ -115,6 +115,8 @@
       for (let s = 0; s < NS; s++) a.fill(F[s] / h.Q, s * h.nx, (s + 1) * h.nx);
       c[t.id] = a;
     }
+    const fondo = {};                      // la pérdida de primer orden actúa sobre el exceso sobre este fondo
+    for (const id in c) fondo[id] = Float64Array.from(c[id]);
     const salida = {};
     for (const t of R.orden) { const h = R.h[t.id]; salida[t.id] = new Float64Array((nOut + 1) * NS * h.nx); salida[t.id].set(c[t.id], 0); }
 
@@ -143,7 +145,8 @@
             fl[j] = h.U * cara - h.K * dj / h.dx;
           }
           fl[0] = F[s] / h.A;                        // entrada exacta (unión conservativa)
-          for (let i = 0; i < nx; i++) b.nuevo[o + i] = (cc[o + i] - dt / h.dx * (fl[i + 1] - fl[i])) * decae[s];
+          const f0 = fondo[t.id], ds = decae[s];
+          for (let i = 0; i < nx; i++) { const v = cc[o + i] - dt / h.dx * (fl[i + 1] - fl[i]); b.nuevo[o + i] = ds === 1 ? v : f0[o + i] + (v - f0[o + i]) * ds; }
         }
       }
       for (const t of R.orden) { const tmp = c[t.id]; c[t.id] = buf[t.id].nuevo; buf[t.id].nuevo = tmp; }

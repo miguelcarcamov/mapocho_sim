@@ -25,6 +25,10 @@ Descarga: un pulso {Q, inicio_h, duracion_h, comp} o una serie
 {serie: [{inicio_h, fin_h, Q, comp}, ...]}; opcionalmente `factor` (multiplica
 todos los caudales de la descarga).
 
+Decaimiento: primer orden sobre el exceso respecto del fondo inicial de cada celda
+(c − c_fondo)·e^(−k·dt): representa la remoción del metal aportado por la descarga
+(precipitación, sorción) sin agotar el fondo natural, que ya está en equilibrio.
+
 Lote: con `lote = B` los caudales de los aportes, el `factor` de la descarga,
 el decaimiento y `fK` (multiplicador de la dispersión) pueden ser vectores de
 largo B; se simulan B variantes a la vez (para Montecarlo). El estado tiene
@@ -216,6 +220,8 @@ class Red:
         for t in self.orden:
             F, _ = self._entrada(t, c, -1)
             c[t["id"]] = np.repeat((F / self.h[t["id"]]["Q"][:, None])[:, :, None], self.h[t["id"]]["nx"], axis=2)
+        # la pérdida de primer orden actúa sobre el exceso sobre este fondo: sin descarga el estado no cambia
+        fondo = {k: v.copy() for k, v in c.items()}
 
         observar = m.get("observar")
         if observar:
@@ -248,7 +254,7 @@ class Red:
                 flujo[:, :, 0] = F_in / A[:, None]               # entrada exacta (unión conservativa)
                 nuevo = cc - dt / h["dx"] * (flujo[:, :, 1:] - flujo[:, :, :-1])
                 if hay_decaimiento:
-                    tras = nuevo * decae
+                    tras = fondo[t["id"]] + (nuevo - fondo[t["id"]]) * decae
                     balance["perdido"] += (nuevo - tras).sum(axis=2) * (A * h["dx"])[:, None]
                     nuevo = tras
                 nuevos[t["id"]] = nuevo

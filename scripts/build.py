@@ -27,7 +27,7 @@ from riosim.evento import Evento, estimar_mn_desde_ce, horas   # noqa: E402
 
 ENTRADAS = ["data/dga_mapocho_alto.csv", "data/dga_mapocho_alto.meta.json", "data/los_bronces.json",
             "data/evento.json", "data/calibracion.json", "data/sma/mediciones.csv", "data/sma/descargas.csv",
-            "data/sma/puntos.json", "data/sma/documentos.json", "web/plantilla.html", "web/riosim.js"]
+            "data/sma/puntos.json", "data/sma/documentos.json", "data/osm/trazado.json", "web/plantilla.html", "web/riosim.js"]
 BANDERA = {"": 0, "=": 0, "<": 1, ">": 3, "D": 4}    # 2 = marcado por control de calidad
 
 
@@ -110,7 +110,8 @@ def construir_evento():
     ev = Evento(RAIZ)
     cfg = ev.cfg
     cal = json.loads((RAIZ / "data/calibracion.json").read_text())
-    mejor = cal["mejor"]
+    trazado = json.loads((RAIZ / "data/osm/trazado.json").read_text())
+    mejor = cal["mejor"] | {k: v for k, v in cfg["fijos"].items() if k not in cal["mejor"]}
     t0 = ev.t0
 
     # ---- modelo calibrado para el navegador (red completa, parámetros del mejor ajuste)
@@ -120,7 +121,13 @@ def construir_evento():
     nodos_cfg = ev.nodos()
     tramos = [dict(t, largo_m=round(t["largo_m"], 1), pendiente=round(t["pendiente"], 6),
                    coords=[[round(a, 5), round(b, 5)] for a, b in t["coords"]],
-                   rio="Estero San Francisco" if t["id"].startswith("sf") else "Río Mapocho") for t in m["tramos"]]
+                   rio="Estero San Francisco" if t["id"].startswith("sf") else "Río Maipo" if t["id"].startswith("my") else "Río Mapocho")
+              for t in m["tramos"]]
+    # distancia de cada nodo desde la descarga, siguiendo el cauce
+    km_nodo, sale = {cfg["nodo_descarga"]: 0.0}, {t["de"]: t for t in m["tramos"]}
+    n_ = cfg["nodo_descarga"]
+    while n_ in sale:
+        km_nodo[sale[n_]["a"]] = km_nodo[n_] + sale[n_]["largo_m"] / 1000; n_ = sale[n_]["a"]
     modelo = dict(nodos={k: dict(lon=round(n["lon"], 5), lat=round(n["lat"], 5), z=n["z"], nombre=n["nombre"], corto=n["corto"],
                                  tipo="descarga" if k == cfg["nodo_descarga"] else "nodo", nota=n.get("nota_z", ""))
                          for k, n in nodos_cfg.items()},
@@ -198,6 +205,8 @@ def construir_evento():
         ce=ce, calibracion={k: cal[k] for k in ("metodo", "semilla", "n_ronda", "aceptados", "puntaje_mejor", "puntaje_corte",
                                                  "puntaje_mediana_ronda1", "error_por_punto", "parametros", "mejor", "t_h", "bandas")},
         ficha=dict(url=docs["url"], consultado=docs["consultado"], n_documentos=len(docs["documentos"])),
+        mar=cal["mar"], nota_mar=cfg["nota_mar"], km_nodo={k: round(v, 2) for k, v in km_nodo.items()},
+        osm=dict(fuente=trazado["fuente"], licencia=trazado["licencia"], km_total=trazado["km_total"]),
         supuestos_nodos={k: n.get("nota_z", "") for k, n in cfg["nodos"].items()})
 
 

@@ -39,6 +39,13 @@ class Evento:
         self.puntos = json.loads((self.raiz / "data" / "sma" / "puntos.json").read_text())
         self._lee_mediciones()
         self._lee_descargas()
+        tz = self.raiz / "data" / "osm" / "trazado.json"
+        self.trazado = json.loads(tz.read_text()) if tz.exists() else None
+        self._dga = None
+
+    def _en_trazado(self, km):
+        """Índice del vértice del trazado OSM más cercano a una distancia (km desde la junta SF–Molina)."""
+        return int(np.argmin(np.abs(np.asarray(self.trazado["km"]) - km)))
 
     # ---------------------------------------------------------------- datos
     def _lee_mediciones(self):
@@ -117,7 +124,12 @@ class Evento:
     def nodos(self):
         out = {}
         for k, n in self.cfg["nodos"].items():
-            lon, lat = (self.puntos[n["punto_sma"]]["lon"], self.puntos[n["punto_sma"]]["lat"]) if "punto_sma" in n else (n["lon"], n["lat"])
+            if "punto_sma" in n:
+                lon, lat = self.puntos[n["punto_sma"]]["lon"], self.puntos[n["punto_sma"]]["lat"]
+            elif "lon" in n:
+                lon, lat = n["lon"], n["lat"]
+            else:   # ubicado sobre el trazado OSM por su distancia
+                lon, lat = self.trazado["coords"][self._en_trazado(n["km_trazado"])]
             out[k] = dict(n, lon=lon, lat=lat)
         return out
 
@@ -126,6 +138,8 @@ class Evento:
         a = self.cfg["aportes"][aporte]
         if "fija" in a:
             x = dict(a["fija"])
+        elif "dga" in a:
+            x = self._fondo_dga(a)
         else:
             x = {}
             for p in ("mn", "cu", "so4"):
@@ -134,6 +148,21 @@ class Evento:
             x["ph"] = float(np.median([m["valor"] for m in self.serie(a["punto_sma"], "ph", "terreno", a["desde"], a["hasta"])]))
         alk, dic = alk_dic_desde_ph_pco2(x["ph"], 10 ** self.cfg["log10_pco2_atm"], self.cfg["temperatura_c"])
         return dict(alk=float(alk), dic=float(dic), mn=x["mn"], cu=x["cu"], so4=x["so4"], ph=x["ph"])
+
+    def _fondo_dga(self, a) -> dict:
+        """Mediana DGA nov–feb 2016–2025 en la estación del aporte; Mn supuesto si la estación no lo mide."""
+        from datetime import date
+        from . import dga
+        from .calidad import fondo
+        if self._dga is None:
+            self._dga = dga.lee(self.raiz / "data" / "dga_mapocho_alto.csv")[0]
+        f = fondo(self._dga, a["dga"], date(2016, 1, 1), date(2025, 12, 31), meses={11, 12, 1, 2})
+        x = {k: f[k][0] for k in ("ph", "mn", "cu", "so4")}
+        if x["mn"] is None:
+            x["mn"] = a["mn_supuesto"]
+        if None in x.values():
+            raise ValueError(f"faltan datos DGA en {a['dga']}: {x}")
+        return x
 
     def fuentes_descarga(self, p: dict) -> list[dict]:
         """Fuentes que llegan al río, cada una con Q(t) por bloque horario (vector del lote) y composición.
@@ -216,10 +245,20 @@ class Evento:
         cfg, nodos = self.cfg, self.nodos()
         tramos = []
         for t in cfg["tramos"]:
-            coords = [[nodos[t["de"]]["lon"], nodos[t["de"]]["lat"]]] + \
-                     [[self.puntos[v]["lon"], self.puntos[v]["lat"]] for v in t.get("pasa_por", [])] + \
-                     [[nodos[t["a"]]["lon"], nodos[t["a"]]["lat"]]]
-            L = largo_m(coords, cfg["sinuosidad"])
+            if t.get("trazado"):   # trazado real OSM: largo medido, vértices cada ~1 km para dibujar
+                i0, i1 = self._en_trazado(nodos[t["de"]]["km_trazado"]), self._en_trazado(nodos[t["a"]]["km_trazado"])
+                km = self.trazado["km"]
+                L = (km[i1] - km[i0]) * 1000
+                sel, ult = [i0], km[i0]
+                for i in range(i0 + 1, i1):
+                    if km[i] - ult >= 1.0:
+                        sel.append(i); ult = km[i]
+                coords = [self.trazado["coords"][i] for i in sel + [i1]]
+            else:
+                coords = [[nodos[t["de"]]["lon"], nodos[t["de"]]["lat"]]] + \
+                         [[self.puntos[v]["lon"], self.puntos[v]["lat"]] for v in t.get("pasa_por", [])] + \
+                         [[nodos[t["a"]]["lon"], nodos[t["a"]]["lat"]]]
+                L = largo_m(coords, cfg["sinuosidad"])
             z0, z1 = nodos[t["de"]]["z"], nodos[t["a"]]["z"]
             tramos.append(dict(id=t["id"], de=t["de"], a=t["a"], coords=coords, largo_m=L, pendiente=max((z0 - z1) / L, 1e-4)))
         if hasta:
@@ -245,7 +284,7 @@ class Evento:
         for k, a in cfg["aportes"].items():
             if a["nodo"] in usados:
                 f = self.fondo(k)
-                aportes[a["nodo"]] = dict(Q=p[f"Q_{k}"], comp={s: f[s] for s in ESPECIES})
+                aportes[a["nodo"]] = dict(Q=p.get(f"Q_{k}", cfg["fijos"].get(f"Q_{k}")), comp={s: f[s] for s in ESPECIES})
         serie = self.serie_descarga(p)
         m = dict(nodos={k: v for k, v in nodos.items() if k in usados}, tramos=tramos, aportes=aportes,
                  descarga=dict(nodo=cfg["nodo_descarga"],

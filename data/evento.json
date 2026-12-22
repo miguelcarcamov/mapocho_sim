@@ -59,7 +59,61 @@
       "z": 792,
       "nombre": "Mapocho después de Hualtatas",
       "corto": "Después Hualtatas",
-      "nota_z": "DGA 05730060"
+      "nota_z": "DGA 05730060",
+      "km_trazado": 13.6141
+    },
+    "COL": {
+      "km_trazado": 50.7669,
+      "z": 463,
+      "nombre": "Mapocho después de la junta con el Estero Colina",
+      "corto": "Mapocho Colina",
+      "nota_z": "DGA 05730058",
+      "codigo_dga": "05730058"
+    },
+    "ZAN": {
+      "km_trazado": 57.582,
+      "z": 414,
+      "nombre": "Mapocho después de la junta con el Zanjón de la Aguada",
+      "corto": "Zanjón de la Aguada",
+      "nota_z": "DGA 05737020",
+      "codigo_dga": "05737020"
+    },
+    "MAI": {
+      "km_trazado": 98.3,
+      "z": 244,
+      "nombre": "Confluencia Mapocho–Maipo",
+      "corto": "Confluencia Maipo",
+      "nota_z": "interpolada por distancia entre DGA 05737020 (414 m) y 05740010 (122 m)"
+    },
+    "CHO": {
+      "km_trazado": 127.6503,
+      "z": 122,
+      "nombre": "Maipo después de la junta con el Estero Cholqui",
+      "corto": "Maipo Cholqui",
+      "nota_z": "DGA 05740010",
+      "codigo_dga": "05740010"
+    },
+    "PUA": {
+      "km_trazado": 132.84,
+      "z": 109,
+      "nombre": "Junta con el Estero Puangue",
+      "corto": "Junta Puangue",
+      "nota_z": "interpolada entre DGA 05740010 (122 m) y 05748001 (35 m); junta ubicada en el punto del trazado más cercano a la estación Puangue en ruta 78 (7,5 km aguas arriba)"
+    },
+    "CAB": {
+      "km_trazado": 162.2441,
+      "z": 35,
+      "nombre": "Maipo en Cabimbao",
+      "corto": "Cabimbao",
+      "nota_z": "DGA 05748001",
+      "codigo_dga": "05748001"
+    },
+    "MAR": {
+      "km_trazado": 186.24,
+      "z": 0,
+      "nombre": "Desembocadura del Maipo (Llolleo)",
+      "corto": "Mar",
+      "nota_z": "nivel del mar"
     }
   },
   "tramos": [
@@ -95,6 +149,48 @@
       "id": "map-3",
       "de": "C-ARR",
       "a": "HUA"
+    },
+    {
+      "id": "mb-1",
+      "de": "HUA",
+      "a": "COL",
+      "trazado": true
+    },
+    {
+      "id": "mb-2",
+      "de": "COL",
+      "a": "ZAN",
+      "trazado": true
+    },
+    {
+      "id": "mb-3",
+      "de": "ZAN",
+      "a": "MAI",
+      "trazado": true
+    },
+    {
+      "id": "my-1",
+      "de": "MAI",
+      "a": "CHO",
+      "trazado": true
+    },
+    {
+      "id": "my-2",
+      "de": "CHO",
+      "a": "PUA",
+      "trazado": true
+    },
+    {
+      "id": "my-3",
+      "de": "PUA",
+      "a": "CAB",
+      "trazado": true
+    },
+    {
+      "id": "my-4",
+      "de": "CAB",
+      "a": "MAR",
+      "trazado": true
     }
   ],
   "aportes": {
@@ -135,6 +231,32 @@
         "so4": 79.6
       },
       "nota": "mediana DGA nov–feb 2016–2025 (estación 05722001)"
+    },
+    "col": {
+      "nodo": "COL",
+      "nombre": "Mapocho urbano hasta el Estero Colina",
+      "dga": "05730058",
+      "mn_supuesto": 0.1,
+      "nota": "Canales que devuelven agua, Estero Colina–Lampa y efluentes; composición: mediana DGA nov–feb 2016–2025 en 05730058 (el Mn no se mide ahí: 0,1 mg/L supuesto)"
+    },
+    "zan": {
+      "nodo": "ZAN",
+      "nombre": "Zanjón de la Aguada y aguas servidas tratadas",
+      "dga": "05737020",
+      "mn_supuesto": 0.1,
+      "nota": "composición: mediana DGA nov–feb en 05737020 (Mn no medido: 0,1 mg/L supuesto)"
+    },
+    "mai": {
+      "nodo": "MAI",
+      "nombre": "Río Maipo (antes del Mapocho)",
+      "dga": "05717005",
+      "nota": "composición: mediana DGA nov–feb 2016–2025 en Maipo en Naltahua"
+    },
+    "pua": {
+      "nodo": "PUA",
+      "nombre": "Estero Puangue",
+      "dga": "05746001",
+      "nota": "composición: mediana DGA nov–feb 2016–2025 en Puangue en ruta 78"
     }
   },
   "fuentes": {
@@ -219,10 +341,42 @@
       "pos": "fin",
       "corto": "Después Hualtatas",
       "nombre": "Mapocho después de la junta con el estero Hualtatas (estación DGA 05730060)"
+    },
+    {
+      "id": "COL",
+      "nombre": "Mapocho después de la junta con el Estero Colina",
+      "corto": "Mapocho Colina",
+      "tramo": "mb-1",
+      "pos": "fin"
+    },
+    {
+      "id": "MAI",
+      "nombre": "Confluencia Mapocho–Maipo",
+      "corto": "Confluencia Maipo",
+      "tramo": "mb-3",
+      "pos": "fin"
+    },
+    {
+      "id": "CAB",
+      "nombre": "Maipo en Cabimbao",
+      "corto": "Cabimbao",
+      "tramo": "my-3",
+      "pos": "fin"
+    },
+    {
+      "id": "MAR",
+      "nombre": "Desembocadura del Maipo (Llolleo)",
+      "corto": "Mar",
+      "tramo": "my-4",
+      "pos": "fin"
     }
   ],
   "fijos": {
-    "Q_arr": 1.0
+    "Q_arr": 1.0,
+    "Q_col": 4.0,
+    "Q_zan": 8.0,
+    "Q_mai": 30.0,
+    "Q_pua": 2.0
   },
   "rangos": {
     "Q_sf": {
@@ -245,7 +399,7 @@
     },
     "factor": {
       "min": 0.5,
-      "max": 2.0,
+      "max": 5.0,
       "log": true,
       "nombre": "Factor sobre el caudal de descarga informado"
     },
@@ -318,5 +472,6 @@
   "residual": {
     "desde": "2026-12-07T14:00",
     "nota": "Después de que el titular informa detenida la descarga (06-12 20:00), el río sigue con Mn de 4 a 36 mg/L en Túnel Ortiga, más de lo que explican las descargas informadas (0–26 L/s). Se representa con una fuente residual de agua neutralizada que decae exponencialmente; puede ser descarga no informada (filtraciones) o removilización de Mn depositado en el cauce: con estos datos no se distinguen."
-  }
+  },
+  "nota_mar": "Los caudales del Mapocho urbano, el Zanjón de la Aguada, el Maipo y el Puangue son supuestos de orden de magnitud (no hay aforos cargados) y no se modelan las extracciones de canales; el trazado viene de OpenStreetMap y la química de fondo de la DGA. Sirve para ver órdenes de magnitud y tiempos de viaje, no concentraciones precisas."
 }

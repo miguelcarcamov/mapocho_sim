@@ -57,6 +57,10 @@ legend{font-weight:700;font-size:14px;padding:0 4px}
 .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:4px;border:1px solid currentColor;vertical-align:1px}
 .tag.pub{color:var(--pub)}.tag.sup{color:var(--sup)}.tag.sin{color:var(--sin)}.tag.cal{color:var(--s3)}
 .panel{margin:4px 0 2px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.kpi{flex:1 1 200px;border:1px solid var(--grid);border-radius:10px;padding:8px 12px}
+.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;opacity:.8}
 input:disabled{opacity:.55}
 svg text{fill:currentColor}
 .plot{width:100%;height:auto;display:block;background:var(--surface-1);border-radius:8px}
@@ -104,6 +108,12 @@ Las mediciones del evento son las que el titular entregó a la Superintendencia 
 <div class="leyenda" id="leyev"></div>
 <div id="paneles"></div>
 <p class="mut" id="cenota"></p>
+<h3>¿Cuánto llega al mar?</h3>
+<p class="aviso" id="marAviso"></p>
+<div class="kpis" id="marKpi"></div>
+<svg id="marAcum" class="plot" viewBox="0 0 900 260" role="img" aria-label="Manganeso del derrame acumulado en la desembocadura del Maipo"></svg>
+<div class="leyenda" id="leymar"></div>
+<p class="mut" id="marNota"></p>
 <h3>Calibración del modelo</h3>
 <p class="mut" id="calnota"></p>
 <div class="scroll"><table id="tcal"></table></div>
@@ -139,7 +149,9 @@ Las mediciones del evento son las que el titular entregó a la Superintendencia 
   <div>
     <div class="fila" id="selparam" role="group" aria-label="Parámetro"></div>
     <div class="fila"><label for="selref" class="mut">Comparar con</label><select id="selref"></select><span class="mut" id="refnota"></span></div>
-    <svg id="mapa" class="plot" viewBox="0 0 900 560" role="img" aria-label="Mapa esquemático del río San Francisco y el Mapocho coloreado según el parámetro elegido"></svg>
+    <div class="kpis" id="kpimar" aria-live="polite"></div>
+    <svg id="mapa" class="plot" viewBox="0 0 900 560" role="img" aria-label="Mapa del San Francisco, el Mapocho y el Maipo hasta el mar coloreado según el parámetro elegido"></svg>
+    <p class="aviso" id="avisomar"></p>
     <div class="tiempo"><button type="button" id="play" aria-label="Reproducir">▶</button><input id="slider" type="range" min="0" value="0" aria-label="Tiempo desde el inicio de la descarga"><span id="tnow"></span></div>
     <div class="leyenda" id="leyenda"></div>
     <h3 id="titserie"></h3>
@@ -213,7 +225,7 @@ const refPorDefecto = p => Math.max(0, U[p].findIndex(u => u.id === (p === "mn" 
 
 // ---------------- cabecera
 const ult = D.procedencia.ultima_medicion;
-$("lede").textContent = `Entre el 25 de noviembre y el 20 de diciembre de 2026 la faena Los Bronces de Anglo American descargó al estero San Francisco, afluente del Mapocho, solución ácida de lixiviación (PLS) y agua «neutralizada» con manganeso y cobre. Esta página muestra las mediciones que el titular entregó a la SMA, un modelo calibrado con ellas que reconstruye la pluma entre los puntos medidos, y el historial oficial de la DGA.`;
+$("lede").textContent = `Entre el 25 de noviembre y el 20 de diciembre de 2026 la faena Los Bronces de Anglo American descargó al estero San Francisco, afluente del Mapocho, solución ácida de lixiviación (PLS) y agua «neutralizada» con manganeso y cobre. Esta página muestra las mediciones que el titular entregó a la SMA, un modelo calibrado con ellas que reconstruye la pluma entre los puntos medidos y la extrapola, con advertencia, hasta el mar, y el historial oficial de la DGA.`;
 $("chips").innerHTML = [`Mediciones SMA hasta el ${fecha(Object.values(D.evento.mediciones["RM-LA"].mn).slice(-1)[0][0].slice(0, 10))}`, `Datos DGA hasta el ${fecha(ult)}`, `Modelo 1D: ${D.modelo.tramos.length} tramos, ${nf(D.modelo.tramos.reduce((s, t) => s + t.largo_m, 0) / 1000, 0)} km`].map(t => `<span class="chip">${esc(t)}</span>`).join("");
 
 // ---------------- qué se sabe
@@ -345,6 +357,39 @@ function dibujarPaneles() {
     `<b>Manganeso estimado desde la conductividad.</b> La sonda de terreno mide la conductividad muchas más veces que el laboratorio mide Mn. Durante el evento ambas se relacionan bien: log<sub>10</sub>Mn = a + b·log<sub>10</sub>CE, ajustada con los pares medidos en la misma muestra desde el 25-11 (${Object.entries(ce).filter(([, v]) => v.usar).map(([k, v]) => `${esc(k)}: R² ${nf(v.r2, 2)}, n=${v.n}, error típico ×${nf(10 ** v.s_log10, 2)}`).join("; ")}). Se aplica solo a lecturas sobre 1,5 veces la conductividad de fondo y dentro del rango ajustado. En Yerba Loca no sirve (R² ${nf(ce["YL-ASF"]?.r2, 2)}): su conductividad no depende del derrame. El PLS conduce más por mg de Mn que el agua neutralizada, así que en los episodios de PLS (25-11, 19-12) la estimación puede quedar alta.`;
 }
 
+// --- masa al mar
+function dibujarMar() {
+  const M = EV.mar.mn, C = EV.calibracion, TH = C.t_h, A = M.acum_kg, t_ = v => v / 1000;
+  const d_ = v => nf(t_(v), t_(v) < 10 ? 1 : 0), r = x => `${d_(x.p50)} t <span class="mut">(rango ${d_(x.p05)}–${d_(x.p95)} t)</span>`;
+  $("marAviso").innerHTML = `<b>Extrapolación no validada: aguas abajo de Junta Molina no hay mediciones del evento.</b> ${esc(EV.nota_mar)}`;
+  $("marKpi").innerHTML = `<div class="kpi"><span>Mn descargado al río (informado × factor + estimado)</span><b>${r(M.kg_descargado)}</b></div>`
+    + `<div class="kpi"><span>Mn del derrame en la desembocadura al ${fechaCorta(EV.horas)}, con la pérdida calibrada</span><b>${r(M.kg_mar)}</b></div>`
+    + `<div class="kpi"><span>Lo mismo sin pérdida en el trayecto (cota superior)</span><b>${r(M.kg_mar_sin_perdida)}</b></div>`;
+  const svg = $("marAcum"), W = 900, H = 260, l = 56, rr = 150, t = 14, b = 28;
+  const hi = Math.max(...A.sin_perdida, ...A.p95, 1) * 1.08 / 1000;
+  const xx = h => l + (W - l - rr) * (h - HX0) / (HX1 - HX0), yy = v => t + (H - t - b) * (1 - v / 1000 / hi);
+  let g = "";
+  for (const v of niceTicks(0, hi, 4)) g += `<line x1="${l}" x2="${W - rr}" y1="${yy(v * 1000)}" y2="${yy(v * 1000)}" stroke="var(--grid)"/><text x="${l - 6}" y="${yy(v * 1000) + 4}" font-size="11" text-anchor="end" opacity=".75">${nf(v, hi < 5 ? 1 : 0)}</text>`;
+  for (const h of ticksDias(HX0, HX1)) g += `<text x="${xx(h)}" y="${H - 9}" font-size="11" text-anchor="middle" opacity=".75">${fechaCorta(h)}</text>`;
+  g += `<text x="${l}" y="${t - 2}" font-size="11" opacity=".75">t de Mn</text>`;
+  const ln = y => TH.map((h, i) => `${xx(h).toFixed(1)},${yy(Math.max(0, y[i])).toFixed(1)}`).join(" ");
+  g += `<polygon fill="var(--s1)" opacity=".2" points="${ln(A.p95)} ${TH.map((h, i) => `${xx(h).toFixed(1)},${yy(Math.max(0, A.p05[i])).toFixed(1)}`).reverse().join(" ")}"/>`;
+  g += `<polyline fill="none" stroke="var(--s1)" stroke-width="2" points="${ln(A.mejor)}"/>`;
+  g += `<polyline fill="none" stroke="var(--s2)" stroke-width="2" stroke-dasharray="6 4" points="${ln(A.sin_perdida)}"/>`;
+  const n = TH.length - 1;
+  g += `<text x="${xx(TH[n]) + 6}" y="${yy(A.mejor[n]) + 4}" font-size="12">con pérdida</text><text x="${xx(TH[n]) + 6}" y="${yy(A.sin_perdida[n]) + 4}" font-size="12">sin pérdida</text>`;
+  g += `<line x1="${l}" x2="${W - rr}" y1="${yy(0)}" y2="${yy(0)}" stroke="currentColor" opacity=".4"/><rect x="${l}" y="${t}" width="${W - l - rr}" height="${H - t - b}" fill="transparent" class="hit"/>`;
+  svg.innerHTML = g;
+  const hit = svg.querySelector(".hit");
+  hit.onmousemove = e => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const h = HX0 + (q.x - l) / (W - l - rr) * (HX1 - HX0), i = Math.max(0, Math.min(n, Math.round(h)));
+    if (h < 0) return hideTip();
+    showTip(e, `<b>${fechaHora(TH[i])}</b><br>Con pérdida (mejor ajuste): <b>${nf(A.mejor[i] / 1000, 1)} t</b> <span class="mut">(${nf(A.p05[i] / 1000, 1)}–${nf(A.p95[i] / 1000, 1)})</span><br>Sin pérdida: <b>${nf(A.sin_perdida[i] / 1000, 1)} t</b>`); };
+  hit.onmouseleave = hideTip;
+  $("leymar").innerHTML = `<span><span class="sw" style="background:var(--s1)"></span>con la pérdida calibrada (mejor ajuste)</span><span><span class="sw" style="background:var(--s1);opacity:.3;height:10px"></span>rango del conjunto (5–95 %)</span><span><span class="sw" style="border-top:2px dashed var(--s2);height:0;background:none"></span>sin pérdida en el trayecto (mejor ajuste)</span>`;
+  $("marNota").innerHTML = `Exceso de Mn sobre el fondo natural que cruza la desembocadura del Maipo en Llolleo, a ${nf(EV.km_nodo.MAR, 0)} km de la descarga siguiendo el cauce (trazado de OpenStreetMap). La diferencia entre las dos curvas es la incertidumbre más grande: la pérdida de Mn (precipitación y sorción en el lecho) se calibró en el tramo alto, ácido y torrentoso, y no se sabe si sigue al mismo ritmo en el Mapocho y el Maipo, con pH neutro. El Mn que se pierde no desaparece: queda en los sedimentos del cauce y puede volver a soltarse en crecidas. La masa que llega no depende de los caudales supuestos de los afluentes; la concentración en el camino sí.`;
+}
+
 // --- calibración
 function tablaCalibracion() {
   const C = EV.calibracion;
@@ -373,8 +418,8 @@ $("fdesc").insertAdjacentHTML("beforeend", CAMPOS.map(([k, n, u, lo, hi, st]) =>
   `<div class="campo"><label for="d_acidez">Acidez adicional (meq/L)<span class="tag sup">supuesto</span></label><input type="number" id="d_acidez" min="0" max="1000" step="1" value="0"><small>El modelo solo cuenta la acidez del H⁺ libre (10<sup>−pH</sup>). La acidez de metales disueltos (Fe, Al, Cu) no se publica; si la conoces, súmala aquí.</small></div>`);
 const AP = D.modelo.aportes;
 $("frios").insertAdjacentHTML("beforeend", Object.keys(AP).map(n =>
-  `<div class="campo"><label for="q_${n}">${esc(D.fondos[n].nombre)}<span class="tag ${n === "C-ARR" ? "sup" : "cal"}">${n === "C-ARR" ? "supuesto" : "calibrado"}</span></label><input type="number" id="q_${n}" min="0.05" max="200" step="0.05" value="${nf(AP[n].Q, 2).replace(",", ".")}"></div>`).join("") +
-  `<small class="mut">No hay aforos cargados para esos días: los caudales salen de la calibración (mejor ajuste) y el rango aceptado es amplio (tabla «Calibración del modelo»). El del Arrayán no afecta a ningún punto medido.</small>`);
+  { const cal_ = ["DESC", "C-YL", "C-MOL"].includes(n); return `<div class="campo"><label for="q_${n}">${esc(D.fondos[n].nombre)}<span class="tag ${cal_ ? "cal" : "sup"}">${cal_ ? "calibrado" : "supuesto"}</span></label><input type="number" id="q_${n}" min="0.05" max="500" step="0.05" value="${String(+AP[n].Q.toFixed(2))}"></div>`; }).join("") +
+  `<small class="mut">No hay aforos cargados para esos días. Los tres primeros salen de la calibración (mejor ajuste; el rango aceptado es amplio, ver «Calibración del modelo»); los demás son supuestos de orden de magnitud y no afectan a ningún punto medido. Cambian la dilución aguas abajo, no la masa que llega al mar.</small>`);
 const TAG = {pub: "publicado", sup: "supuesto", sin: "sin dato", cal: "calibrado"};
 let preset = D.descarga_por_defecto;
 const PRESETS = Object.assign({evento: {nombre: `Evento real ${fechaCorta(0)} → ${fechaCorta(D.evento.horas)} (calibrado)`}}, D.presets);
@@ -429,7 +474,7 @@ function valor(tramo, k, i) {      // valor del parámetro elegido en la celda i
   return c[o(IDX[param])];
 }
 const celdaPunto = p => p.celda;
-const PSIM = ["SF-VTO", "SF-AYL", "RM-LA", "HUA"].map(id => D.evento.puntos.find(p => p.id === id));
+const PSIM = ["SF-VTO", "RM-LA", "MAI", "MAR"].map(id => D.evento.puntos.find(p => p.id === id));
 const etiquetaT = h => preset === "evento" ? fechaHora(h) : `${nf(h, 1)} h`;
 function seriePunto(p) { const i = celdaPunto(p); return S.t_h.map((_, k) => valor(p.tramo, k, i)); }
 
@@ -477,39 +522,49 @@ function trozo(tid, f0, f1) {   // puntos de la polilínea entre las fracciones 
 }
 function dibujarMapa() {
   const u = U[param][refI]; let h = "";
-  for (const t of D.modelo.tramos) {
-    const nx = S.h[t.id].nx;
-    for (let i = 0; i < nx; i++) h += `<polyline points="${trozo(t.id, i / nx, (i + 1) / nx)}" fill="none" stroke="${color(valor(t.id, ti, i))}" stroke-width="12" stroke-linecap="butt" data-t="${t.id}" data-i="${i}"/>`;
-  }
-  // celdas sobre el umbral: borde
+  // celdas fuera de la referencia: halo rojo bajo el trazo; encima, el color del valor
   for (const t of D.modelo.tramos) {
     const nx = S.h[t.id].nx;
     for (let i = 0; i < nx; i++) if (fuera(u, valor(t.id, ti, i)))
-      h += `<polyline points="${trozo(t.id, i / nx, (i + 1) / nx)}" fill="none" stroke="var(--critical)" stroke-width="2" transform="translate(9,0)" pointer-events="none"/>`;
+      h += `<polyline points="${trozo(t.id, i / nx, (i + 1) / nx)}" fill="none" stroke="var(--critical)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`;
+  }
+  for (const t of D.modelo.tramos) {
+    const nx = S.h[t.id].nx;
+    for (let i = 0; i < nx; i++) h += `<polyline points="${trozo(t.id, i / nx, (i + 1) / nx)}" fill="none" stroke="${color(valor(t.id, ti, i))}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" data-t="${t.id}" data-i="${i}"/>`;
   }
   // puntos de monitoreo SMA
   for (const p of D.evento.puntos.filter(p => p.con_datos)) { const nx = S.h[p.tramo].nx, xy = trozo(p.tramo, (p.celda + 0.5) / nx, (p.celda + 0.5) / nx).split(" ")[0].split(",").map(Number);
     h += `<rect x="${xy[0] - 5}" y="${xy[1] - 5}" width="10" height="10" fill="var(--surface-1)" stroke="currentColor" stroke-width="2"><title>Punto de monitoreo ${esc(p.id)}: ${esc(p.nombre)}</title></rect>`; }
-  // nodos de la parte baja (cercanos entre sí): etiquetas en una fila inferior con líneas guía
-  const yb = Y(lat0) + 6, bajos = Object.entries(ND).filter(([, n]) => Y(n.lat) > Y(lat0) - (Y(lat0) - Y(lat1)) * 0.25).sort((a, b) => a[1].lon - b[1].lon);
-  const slot = (MW - 40) / Math.max(1, bajos.length);
+  // etiquetas solo en los nodos clave; el resto lleva su nombre al pasar el cursor
+  const ETQ = {DESC: [-14, 5, "end"], "C-MOL": [0, 26, "middle"], COL: [-14, 5, "end"], MAI: [0, 26, "middle"], CAB: [0, 26, "middle"], MAR: [-12, 5, "end"]};
   for (const [k, n] of Object.entries(ND)) {
-    const x = X(n.lon), y = Y(n.lat), desc = n.tipo === "descarga";
-    const ap = D.fondos[k] && !desc ? `+ ${D.fondos[k].nombre}` : "";
-    const j = bajos.findIndex(([kk]) => kk === k);
-    let lx = x + 16, ly = y + 5, anc = "start";
-    if (j >= 0) { lx = 20 + j * slot + 8; ly = yb + 48; h += `<polyline points="${x},${y + 7} ${x},${yb + 14} ${lx - 4},${yb + 30} ${lx - 4},${ly - 12}" fill="none" stroke="currentColor" opacity=".35"/>`; }
-    h += `<circle cx="${x}" cy="${y}" r="${desc ? 9 : 6}" fill="${desc ? "var(--critical)" : "var(--surface-1)"}" stroke="currentColor" stroke-width="2"/>`;
-    h += `<text x="${lx}" y="${ly}" font-size="14" font-weight="${desc ? 800 : 600}" text-anchor="${anc}"><title>${esc(n.nombre)}</title>${esc(n.corto)}</text>`;
-    if (ap) h += `<text x="${lx}" y="${ly + 17}" font-size="12" opacity=".7" text-anchor="${anc}">${esc(ap)}</text>`;
+    const x = X(n.lon), y = Y(n.lat), desc = n.tipo === "descarga", e = ETQ[k];
+    const kmn = D.evento.km_nodo[k];
+    h += `<circle cx="${x}" cy="${y}" r="${desc ? 8 : e ? 5 : 3.5}" fill="${desc ? "var(--critical)" : "var(--surface-1)"}" stroke="currentColor" stroke-width="${e ? 2 : 1.5}"><title>${esc(n.nombre)}${D.fondos[k] && !desc ? " · recibe: " + esc(D.fondos[k].nombre) : ""} · km ${nf(kmn, 0)}</title></circle>`;
+    if (e) h += `<text x="${x + e[0]}" y="${y + e[1]}" font-size="13" font-weight="${desc ? 800 : 600}" text-anchor="${e[2]}" paint-order="stroke" stroke="var(--surface-1)" stroke-width="4">${esc(n.corto)}<tspan opacity=".65" font-weight="400"> · km ${nf(kmn, 0)}</tspan></text>`;
   }
   $("mapa").innerHTML = h;
   $("tnow").textContent = etiquetaT(S.t_h[ti]);
+  indicadoresMar();
+}
+// frente sobre la referencia (solo donde la excede por el derrame) y masa llegada al mar hasta el instante elegido
+const KM0 = D.evento.km_nodo, KMT = KM0.MAR;
+const kmCelda = (t, i) => KM0[t.de] + (i + 0.5) / S.h[t.id].nx * t.largo_m / 1000;
+function indicadoresMar() {
+  const u = U[param][refI]; let frente = null;
+  for (const t of D.modelo.tramos) { const nx = S.h[t.id].nx;
+    for (let i = 0; i < nx; i++) if (fuera(u, valor(t.id, ti, i)) && !fuera(u, valor(t.id, 0, i))) frente = Math.max(frente ?? 0, kmCelda(t, i)); }
+  const ult = D.modelo.tramos.find(t => t.a === "MAR"), h = S.h[ult.id], nx = h.nx, esp = param === "cu" ? "cu" : "mn", s = R.ESPECIES.indexOf(esp), NS = R.ESPECIES.length;
+  const cAt = k => S.c[ult.id][(k * NS + s) * nx + nx - 1];
+  let kg = 0; for (let k = 1; k <= ti; k++) kg += h.Q * (cAt(k) - cAt(0)) * (S.t_h[k] - S.t_h[k - 1]) * 3600 / 1000;
+  $("kpimar").innerHTML = `<div class="kpi"><span>Frente sobre ${esc(u.nombre)} por el derrame</span><b>${frente == null ? "ninguno" : `km ${nf(frente, 0)}<span> de ${nf(KMT, 0)}</span>`}</b></div>`
+    + `<div class="kpi"><span>${esp === "cu" ? "Cobre" : "Manganeso"} del derrame que ya llegó al mar</span><b>${kg < 1 ? "0" : kg < 1000 ? `${nf(kg, 0)} kg` : `${nf(kg / 1000, kg < 1e4 ? 1 : 0)} t`}</b></div>`
+    + `<div class="kpi"><span>Fecha</span><b>${etiquetaT(S.t_h[ti])}</b></div>`;
 }
 $("mapa").addEventListener("mousemove", e => {
   const l = e.target.closest("[data-t]"); if (!l) return hideTip();
   const t = D.modelo.tramos.find(x => x.id === l.dataset.t), i = +l.dataset.i, h = S.h[t.id];
-  const km = D.modelo.tramos.slice(0, D.modelo.tramos.indexOf(t)).reduce((s, x) => s + x.largo_m, 0) / 1000 + (i + 0.5) * h.dx / 1000;
+  const km = kmCelda(t, i);
   showTip(e, `<b>${esc(t.rio)}</b>, km ${nf(km, 1)} desde la descarga<br>${esc(P[param].nombre)}: <b>${fmtV(param, valor(t.id, ti, i))}</b> ${esc(P[param].unidad)}<br><span class="mut">Q ${nf(h.Q, 1)} m³/s · v ${nf(h.U, 2)} m/s · ${etiquetaT(S.t_h[ti])}</span>`);
 });
 $("mapa").addEventListener("mouseleave", hideTip);
@@ -519,7 +574,7 @@ function dibujarLeyenda() {
   if (param === "ph") g = `<span>pH</span><svg width="200" height="26" aria-hidden="true">${[...Array(60)].map((_, i) => `<rect x="${i * 3.3}" y="2" width="3.4" height="10" fill="${color(3 + 6 * i / 59)}"/>`).join("")}${[3, 5, 7, 9].map(v => `<text x="${(v - 3) / 6 * 197}" y="24" font-size="11" text-anchor="middle">${v}</text>`).join("")}</svg>`;
   else { const [a, b] = LOG[param];
     g = `<span>${esc(P[param].nombre)} (mg/L, escala log)</span><svg width="250" height="26" aria-hidden="true">${[...Array(60)].map((_, i) => `<rect x="${12 + i * 3.7}" y="2" width="3.8" height="10" fill="${color(10 ** (a + (b - a) * i / 59))}"/>`).join("")}${[...Array(b - a + 1)].map((_, j) => `<text x="${12 + j / (b - a) * 222}" y="24" font-size="11" text-anchor="middle">${(10 ** (a + j)).toLocaleString("es-CL")}</text>`).join("")}</svg>`; }
-  $("leyenda").innerHTML = g + `<span><span class="sw" style="background:var(--critical)"></span>fuera de ${esc(u.nombre)} (${umbralTxt(u)})</span><span>● descarga · ■ punto de monitoreo SMA</span>`;
+  $("leyenda").innerHTML = g + `<span><span class="sw" style="background:var(--critical)"></span>fuera de ${esc(u.nombre)} (${umbralTxt(u)})</span><span>● descarga · ■ punto de monitoreo SMA · ○ junta o estación</span>`;
   $("refnota").textContent = `${u.tipo} · ${u.estado}`;
 }
 
@@ -664,11 +719,12 @@ const SUP = [
   "Red: tramos rectos (sinuosidad " + nf(D.modelo.sinuosidad, 2) + ") entre el punto de descarga del efluente, los puntos de monitoreo SMA y las estaciones DGA. Altitudes: estaciones DGA; las de la descarga y Paso Marchant son supuestas.",
   "El punto RCA «Río Mapocho en Los Almendros» (RM-LA) está, según sus coordenadas, en la junta del San Francisco con el Molina, unos 5 km aguas arriba de la estación DGA del mismo nombre; su dilución indica que está bajo la junta.",
   "El caudal, el ancho y la profundidad de cada tramo salen de una geometría hidráulica tipo Leopold y Maddock con coeficientes ilustrativos; la dispersión, de la fórmula de Fischer (1979) multiplicada por un factor calibrado.",
-  "Mn y Cu se pierden a una tasa de primer orden calibrada (precipitación, sorción); el sulfato se transporta como conservativo. El SO₄ del efluente no se mide: se estima con la razón SO₄/Mn en Túnel Ortiga (agua neutralizada) o del control de proceso (PLS).",
+  "Mn y Cu se pierden a una tasa de primer orden calibrada (precipitación, sorción), aplicada solo al exceso sobre el fondo natural; el sulfato se transporta como conservativo. El SO₄ del efluente no se mide: se estima con la razón SO₄/Mn en Túnel Ortiga (agua neutralizada) o del control de proceso (PLS).",
   "La acidez de la descarga es solo la del H⁺ libre; la acidez de los metales disueltos no se modela. Por eso el pH simulado durante la descarga tiende a quedar más alto que el medido.",
   "La hidráulica es permanente: el caudal máximo de la descarga se suma siempre al del río. Cuando la descarga real es menor, la dilución queda algo sobreestimada; la calibración lo compensa en parte.",
   "El caudal informado es un promedio de 14:00 a 14:00: el modelo no puede ubicar los cortes de la descarga dentro del día (por ejemplo, el 06-12 a las 08:20 el río ya estaba bajo).",
-  "Aguas abajo de RM-LA (Los Almendros DGA, Hualtatas) no hay mediciones del evento: ahí el modelo extrapola. Las bocatomas y canales no se modelan.",
+  "Aguas abajo de RM-LA no hay mediciones del evento: ahí el modelo extrapola. Desde Hualtatas hasta el mar el cauce sigue el trazado de OpenStreetMap; los caudales del Mapocho urbano, el Zanjón de la Aguada, el Maipo y el Puangue son supuestos de orden de magnitud, y su química de fondo es la mediana DGA de noviembre a febrero (2016–2025). Las bocatomas y canales no se modelan: si un canal capta agua con Mn, esa masa no llega al mar.",
+  "La geometría hidráulica (ancho, profundidad, velocidad según el caudal) usa los mismos coeficientes en todo el río; en el Mapocho canalizado de Santiago y en el Maipo trenzado la velocidad real puede ser distinta, lo que cambia el tiempo de llegada al mar.",
   "La temperatura del agua se fija en " + nf(D.modelo.temperatura_c, 0) + " °C.",
   "Los umbrales de agua potable (NCh 409) aplican al agua entregada por las plantas, no al río; se muestran como referencia.",
 ];
@@ -681,6 +737,8 @@ $("fuentes").innerHTML = `
 <li><b>${esc(dga.fuente)}</b>, <a href="${esc(dga.url)}" target="_blank" rel="noopener">${esc(dga.url)}</a>. Archivo <code>${esc(dga.archivo)}</code>, SHA-256 <code>${esc(dga.sha256_archivo.slice(0, 16))}…</code>, ${dga.filas_base.toLocaleString("es-CL")} mediciones nacionales hasta el ${fecha(dga.ultima_fecha_base)}; se usan ${dga.filas_extraidas.toLocaleString("es-CL")} de las estaciones ${dga.prefijos_estacion.join(", ")}… (extraído el ${fecha(dga.extraido)}).</li>
 <li><b>Superintendencia del Medio Ambiente, SNIFA</b>: <a href="${esc(D.evento.ficha.url)}" target="_blank" rel="noopener">medida provisional MP-016-2026</a>, ${D.evento.ficha.n_documentos} documentos (consultados el ${fecha(D.evento.ficha.consultado)}): reportes diarios del titular con planillas de monitoreo en formato SMA (laboratorio ETFA Centro de Ecología Aplicada) y balances de agua. Se descargan con <code>scripts/bajar_sma.py</code>, que respeta el límite del sitio (10 descargas por minuto), y se consolidan con <code>scripts/extraer_sma.py</code>.</li>
 <li>Coordenadas: puntos SMA (UTM 19S de las planillas) y estaciones DGA.</li>
+<li><b>Trazado del Mapocho y del Maipo hasta el mar</b>: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (licencia ODbL), relaciones del Río Mapocho y del Río Maipo obtenidas con Nominatim (<code>scripts/geometria_osm.py</code>).</li>
+<li>Química de fondo hacia el mar: estaciones DGA Mapocho después del Estero Colina (05730058) y del Zanjón de la Aguada (05737020), Maipo en Naltahua (05717005), Estero Puangue en ruta 78 (05746001), de la misma base nacional.</li>
 <li>Cifras del evento: ${Object.keys(D.referencias).map(ref).join(" · ")}.</li>
 </ul>
 <h3>Cómo reconstruir esta página</h3>
@@ -688,6 +746,7 @@ $("fuentes").innerHTML = `
 <pre><code>uv sync
 uv run python scripts/extraer_dga.py calidad_agua_historico.zip
 uv run python scripts/bajar_sma.py && uv run python scripts/extraer_sma.py
+uv run python scripts/geometria_osm.py   # trazado OSM; --local para no volver a bajarlo
 uv run python scripts/calibrar.py        # unos minutos; semilla fija
 uv run python scripts/build.py
 uv run --group dev pytest</code></pre>
@@ -695,10 +754,11 @@ uv run --group dev pytest</code></pre>
 
 // ---------------- inicio
 llenarHref(); fijarFechas(); dibujarHist();
-dibujarCaudal(); evrefI = refPorDefecto(evpar); dibujarPaneles(); tablaCalibracion();
+dibujarCaudal(); evrefI = refPorDefecto(evpar); dibujarPaneles(); dibujarMar(); tablaCalibracion();
+$("avisomar").innerHTML = `<b>Aguas abajo de Junta Molina (km ${nf(D.evento.km_nodo["C-MOL"], 0)}) no hay mediciones del evento: el modelo extrapola.</b> ${esc(D.evento.nota_mar)}`;
 llenarRef();
 aplicarPreset(preset);
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { dibujarSim(); dibujarCaudal(); dibujarPaneles(); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { dibujarSim(); dibujarCaudal(); dibujarPaneles(); dibujarMar(); });
 }
 </script>
 </body>

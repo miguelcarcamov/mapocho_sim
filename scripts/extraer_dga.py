@@ -1,4 +1,4 @@
-"""Extrae de la base nacional DGA las estaciones de la cuenca alta del Mapocho.
+"""Extrae de la base nacional DGA las estaciones del Mapocho alto y del trayecto al mar.
 
     uv run python scripts/extraer_dga.py ~/Downloads/calidad_agua_historico.zip
 
@@ -16,8 +16,12 @@ from riosim.dga import filtra
 
 RAIZ = Path(__file__).resolve().parents[1]
 # 05720 Molina, 05721 San Francisco / Yerba Loca / Plomo / Manzanito,
-# 05722 Mapocho alto y Arrayán, 05730060 Mapocho después de junta Hualtatas
-PREFIJOS = ("05720", "05721", "05722", "05730060")
+# 05722 Mapocho alto y Arrayán, 05730060 Mapocho después de junta Hualtatas.
+# Hacia el mar (fondo de la extensión al mar): Mapocho después del Estero Colina y del
+# Zanjón de la Aguada, Maipo en Naltahua (antes del Mapocho), después del Cholqui y en
+# Cabimbao, y Estero Puangue en ruta 78.
+PREFIJOS = ("05720", "05721", "05722", "05730060",
+            "05730058", "05737020", "05717005", "05740010", "05746001", "05748001")
 
 
 def sha256(p):
