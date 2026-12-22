@@ -3,6 +3,16 @@
 Autores: **Miguel Cárcamo Vásquez** y **Manuel Villalobos Cid**, Departamento de Ingeniería
 Informática (DIINF), Universidad de Santiago de Chile.
 
+El sitio tiene dos piezas que comen del mismo modelo:
+
+- **El panel** (`panel/`, en la raíz del sitio): la aplicación de Manuel Villalobos, con el mapa de
+  la cuenca, los 905 trazados de riego de la CNR, la cronología, las mediciones, el alcance al canal
+  y al mar, el impacto y la recuperación, en español, inglés y portugués. Se arma desde el
+  `web/datos.json` que produce el simulador, así que muestra siempre la calibración vigente.
+- **El simulador** (`web/`, en `/simulador` y dentro de la pestaña «Simulador» del panel): el modelo
+  de transporte corriendo en el navegador, más el análisis del evento, la vida acuática y el
+  histórico de la DGA.
+
 Página estática (`web/index.html`) con estas partes:
 
 1. **El evento según los datos entregados a la SMA** (ficha MP-016-2026 del SNIFA, 43 documentos): caudal descargado según el titular (con sus revisiones) y el no informado estimado; Mn, Cu, SO₄ y pH medidos por laboratorio ETFA en cinco puntos, comparados con el modelo calibrado; Mn estimado desde la conductividad de terreno; cuánto Mn llega al mar.
@@ -63,6 +73,8 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 | `scripts/calibrar.py` | Calibración GLUE/ABC en dos rondas contra Mn y Cu, conjunto aceptado y masa al mar |
 | `riosim/bna.py` | Importador de los XLS del BNA |
 | `web/vendor/leaflet/` | Leaflet 1.9.4 (BSD-2-Clause) sin cambios; `build.py` lo incrusta en la página. El mapa de fondo se carga de los servidores de OpenStreetMap al abrir la página |
+| `panel/` | Panel de Manuel Villalobos Cid, incorporado con su acuerdo: `panel/fuentes/` (plantilla, estilos y JavaScript), `panel/analisis/` (los cálculos que preparan sus tablas) y `panel/generar.py`, que incrusta todo en un solo `index.html`. Lee nuestro `web/datos.json` y nuestro `data/` a través de enlaces simbólicos, de modo que sus insumos y los nuestros son los mismos archivos |
+| `panel/fuentes/simulador.js` | La pestaña «Simulador» del panel: carga `/simulador` en un marco al abrirla por primera vez (`web/index.html?solo=sim` muestra solo el simulador, sin encabezado ni pestañas) |
 | `tests/` | Balance de masa, continuidad, solución analítica, topología, química, datos, paridad Python–JS, build determinista. Los escenarios Cajón del Maipo y Estero Lampa de la v1 viven aquí como casos de prueba |
 
 ## Supuestos principales
@@ -119,6 +131,13 @@ Otros análisis abiertos del mismo evento, que usamos para contrastar resultados
 
 El código (`riosim/`, `scripts/`, `web/`, `tests/`) es software libre bajo la
 [GNU General Public License v3.0 o posterior](LICENSE) (GPL-3.0-or-later).
+
+`panel/` es obra de Manuel Villalobos Cid, incluida aquí con su acuerdo como parte de este trabajo
+conjunto; se publica en los mismos términos. Trae sus propias dependencias con licencia propia:
+[D3](https://d3js.org/) (ISC, © Mike Bostock) y la tipografía DM Sans
+([SIL OFL](panel/fuentes/assets/OFL.txt)). Sus insumos de la Comisión Nacional de Riego
+(`panel/analisis/data/`) y el trazado de canales de la Asociación de Canalistas de Mallarauco
+conservan las condiciones de su fuente.
 
 Los datos de `data/` conservan las condiciones de su fuente y se citan como tales:
 

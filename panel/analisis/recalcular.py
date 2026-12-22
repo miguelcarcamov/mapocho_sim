@@ -1,0 +1,110 @@
+import math
+from pathlib import Path
+import json, os, runpy, datetime, hashlib
+os.chdir(Path(__file__).resolve().parent)
+M=json.loads(Path('web/datos.json').read_text(encoding='utf-8'))
+E=M['evento']
+for nombre,huella in M['procedencia']['entradas'].items():
+    p=Path(nombre)
+    if p.is_file() and not hashlib.sha256(p.read_bytes()).hexdigest().startswith(huella):
+        raise ValueError('Se modificó un insumo de la simulación archivada. Revise '+nombre)
+for nombre in ['analisis','mapa','anual','informe','traduccion','relieve']:
+    runpy.run_path('codigo/'+nombre+'.py')
+G={p.stem:json.loads(p.read_text(encoding='utf-8'))['rows'] for p in Path('datos_dash').glob('*.json')}
+import datetime as dt
+def iso(t):return dt.datetime.fromisoformat(t)
+assert E['ficha']['n_documentos']==43 and E['horas']==664
+assert G['pluma'][-1]['t']=='2026-12-22T06:00'
+assert E['dga_linea']['meta']['hasta']=='22-12-2026 06:44'
+assert G['descarga'][-1]['fin']=='2026-12-20T14:00'
+# Keep the source's timestamps and values alongside the 3-hour aggregates.
+G['dga_lecturas']=[dict(t=t,q_m3s=q,ce_uScm=ce,ph=ph) for t,q,ce,ph in E['dga_linea']['serie']]
+G['dga_mn']=[dict(t=t,mn_est=v,mn_lo=a,mn_hi=b) for t,v,a,b in E['dga_linea']['mn']]
+G['balance_modelo']=[dict(t=(iso(E['t0'])+dt.timedelta(hours=r['h'])).isoformat(timespec='minutes'),**r) for r in E['descarga']['no_informada']]
+G['cortes']=[dict(inicio=E['t0'],fin_mapa=G['pluma'][-1]['t'],fin_balance=G['descarga'][-1]['fin'],cese_informado='2026-12-20T23:51',fin_dga=G['dga_lecturas'][-1]['t'],fin_dga_mn=G['dga_mn'][-1]['t'],modelo=M['procedencia']['commit'],url='https://miguelcarcamov.github.io/mapocho_sim/')]
+G['fuentes'].append(dict(fuente='Simulación de Los Bronces · Miguel Cárcamo Vásquez',aporta='Estimaciones de manganeso en 13 puntos del río cada dos horas. El modelo incluye el episodio del 19 y 20 de diciembre.',periodo='24-11-2026 14:00 a 22-12-2026 06:00',registros=len(G['pluma']),url=G['cortes'][0]['url'],consultado='2026-12-22',tipo='Modelo calibrado · '+M['procedencia']['commit']))
+G['fuentes'][2]['aporta']='Caudal, conductividad y pH en Los Almendros cada 30 minutos. La concentración de manganeso se estima a partir de la conductividad.'
+G['fuentes'][2]['tipo']='DGA, datos preliminares recopilados por Minería Transparente (CC BY 4.0)'
+G['fuentes'][5]['fuente']='Prensa y antecedentes de la cronología'
+G['fuentes'][5]['aporta']='Fechas y mediciones difundidas por medios de comunicación. Cada hito enlaza las fuentes consultadas.'
+G['fuentes'].append(dict(fuente='Minería Transparente · Los Almendros',aporta='Planilla de lecturas de la DGA, recopilada por Minería Transparente y adaptada para los gráficos.',periodo=G['fuentes'][2]['periodo'],registros=E['dga_linea']['meta']['filas'],url=E['dga_linea']['meta']['recopilacion'].split(', ')[-1],consultado='2026-12-22',tipo='Recopilación bajo licencia CC BY 4.0'))
+# The regulatory balance is distinct from the calibrated input to the river model.
+for row in G['descarga']:
+ t1,t2=map(iso,(row['inicio'],row['fin']))
+ rows=[r for r in G['balance_modelo'] if row['inicio']<=r['t']<row['fin']]
+ row['q_no_informado_ls']=round(sum(r.get(k,0) for r in rows for k in ('rebalse','no_informada','residual'))*3600/(t2-t1).total_seconds(),5)
+ row['q_supuesto_ls']=0
+a=[r for r in G['balance_modelo'] if r.get('supuesta')]
+assert a[0]['t']==G['cortes'][0]['fin_balance']
+hours=(iso(G['cortes'][0]['cese_informado'])-iso(a[0]['t'])).total_seconds()/3600
+G['intervalo_estimado']=[dict(inicio=a[0]['t'],fin=G['cortes'][0]['cese_informado'],q_supuesto_ls=round(sum(r['supuesta'] for r in a)/hours,2),volumen_m3=round(sum(r['supuesta']*3.6 for r in a),2))]
+G['comparaciones'][2].update(cifra=334000/2500, titulo='Volumen informado por la empresa',texto='Cada piscina olímpica contiene 2.500 m³. La comparación usa los 334.000 m³ que figuran en el balance hasta las 14:00 del 20 de diciembre.', origen='Volumen informado por Los Bronces dividido por 2.500 m³.')
+for r in G['resumen']:
+ if r['id']=='vol_no_informado':r['origen']='Suma de las medianas de dos aportes estimados. Parte del aporte residual podría ser manganeso que vuelve al agua desde el lecho.'
+ if r['id']=='mn_mar_t':r['origen']='Manganeso por encima del nivel natural acumulado en la desembocadura hasta el 22 de diciembre a las 06:00. Mejor ajuste y percentiles 5 y 95.'
+G['oceano_resumen'][0]['texto']='Concentración inicial en el centro de la franja de mezcla costera'
+G['oceano_resumen'][1]['texto']='Distancia a la que la concentración baja de 7,98 mg/L, referencia para agua dulce'
+G['oceano_resumen'][2]['texto']='Distancia a la que la concentración baja de 0,53 mg/L, referencia para agua dulce'
+db=G
+T=next(t for t in json.load(open('data/cnr.json'))['features'] if t['attributes']['CODCAN']=='05753010001100000000000')
+lines=T['geometry']['paths']
+assert len(lines)==4 and len(lines[0])>800
+db['canal_trazado']=[dict(tramo=i+1,orden=j+1,lon=round(x,6),lat=round(y,6)) for i,k in enumerate([3,2,0,1]) for j,(x,y) in enumerate(lines[k])]
+db['canal_bocatoma']=[dict(nombre='Canal de las Mercedes',origen='Río Mapocho',codcan=T['attributes']['CODCAN'],km_rio=90.47,lon=-70.8235,lat=-33.504806,nota='Ubicación aproximada de la captación en Maipú. La distancia se mide desde la descarga en Los Bronces, siguiendo el cauce.')]
+adn='https://www.adnradio.cl/2026/12/16/contaminacion-del-mapocho-revelan-que-seremi-habria-detectado-metales-sobre-la-norma-pese-a-que-autoridad-asegura-no-tener-datos/'
+db['canal_metales']=[dict(fecha='2026-12-02',lugar='Bocatoma del canal de las Mercedes',metal=k,total_mg_L=v,referencia_riego_mg_L=r,veces_limite=round(v/r,2),fuente='ADN Radio, documento enviado a canalistas. No forma parte de la serie de la SMA.',url=adn) for k,v,r in [('Manganeso',5.56,.2),('Cobre',3.98,.2),('Hierro',31.02,5.),('Aluminio',25.24,5.)]]
+sources=[
+ ('Comisión Nacional de Riego','Trazado del canal de las Mercedes, código '+T['attributes']['CODCAN']+'. Capa de la CNR publicada por la SMA.','2020','https://ideserver.sma.gob.cl/arcgis/rest/services/IDE/Recursos_hidricos_glaciares/MapServer/3','Cartografía'),
+ ('Diario Oficial · CVE 2505294','Coordenadas de la bocatoma en una solicitud de derechos de agua publicada en el Diario Oficial.','2024','https://vlex.cl/vid/solicitud-jose-luis-benavente-1042365637','Referencia cartográfica'),
+ ('Asociación Canal de las Mercedes','Captación en el Mapocho y distribución de agua para riego en los valles de Curacaví y María Pinto.','Historia del canal','https://canaldelasmercedes.cl/historia/','Asociación de usuarios'),
+ ('ADN Radio','Valores de cuatro metales en la bocatoma según el documento difundido a los canalistas.','16-12-2026',adn,'Prensa'),
+ ('El Maipo · María Pinto','Declaraciones de la alcaldesa sobre un análisis encargado por los canalistas.','18-12-2026','https://elmaipo.cl/contaminacion-del-mapocho-primer-estudio-en-canal-de-maria-pinto-no-detecta-manganeso-pero-falta-analisis-oficial/','Prensa'),
+ ('El Diario de Curacaví','Cierre preventivo de la bocatoma del canal de las Mercedes.','20-12-2026','https://eldiariodecuracavi.cl/actualidad/ministerio-de-agricultura-decreta-emergencia-agricola-para-las-52-comunas-de-la-region-metropolitana-por-restricciones-de-riego/','Prensa local'),
+ ('Diario Financiero','Muestreo de agua de mar de la Armada y seguimiento entre Santo Domingo y Algarrobo.','21-12-2026','https://www.df.cl/regiones/valparaiso/aguas-de-color-verde-llegan-al-litora-y-encienden-preocupacion-por-los','Prensa'),
+ ('El Maipo · San Antonio','Muestras de agua y sedimentos en el río Maipo, desde Cuncumén.','22-12-2026','https://elmaipo.cl/contaminacion-del-mapocho-mundaca-encabeza-monitoreo-del-rio-maipo-en-la-provincia-de-san-antonio/','Prensa'),
+ ('Ministerio del Medio Ambiente','Importancia del estuario y del humedal de la desembocadura del Maipo para las aves playeras.','Estuario del Maipo','https://mma.gob.cl/otorgan-reconocimiento-internacional-para-el-humedal-desembocadura-y-estuario-del-rio-maipo/','Información ambiental'),
+ ('Delegación Presidencial de Valparaíso','Alcance del control del agua potable y coordinación de los estudios de la Armada y otros servicios.','21-12-2026','https://dprvalparaiso.dpr.gob.cl/2026/12/21/primeras-mediciones-realizadas-tras-vertimiento-de-agua-contaminada-desde-minera-los-bronces-dan-cuenta-que-en-la-region-de-valparaiso-el-agua-para-consumo-humano-no-tiene-nivel-de-contaminacion-que-a/','Autoridad regional')]
+for name,note,date,url,typ in sources:db['fuentes'].append(dict(fuente=name,aporta=note,periodo=date,registros=None,url=url,consultado='2026-12-22',tipo=typ))
+E=json.load(open('web/datos.json'))['evento']
+t0=datetime.datetime.fromisoformat(E['t0'])
+series=E['calibracion']['bandas']['MAR']['mn']
+acc=E['mar']['mn']['acum_kg']
+db['desembocadura']=[]
+for i,t in enumerate(E['calibracion']['t_h']):
+ rec={'t':(t0+datetime.timedelta(hours=t)).isoformat(timespec='minutes')}
+ for k in ['mejor','p05','p95']:
+  rec['mn_'+k+'_mg_L']=series[k][i]
+  rec['exceso_'+k+'_t']=round((acc[k][i] if i<len(E['calibracion']['t_h'])-1 else E['mar']['mn']['kg_mar'][k])/1000,6)
+ db['desembocadura'].append(rec)
+print('MAR',db['desembocadura'][-1],max(db['desembocadura'],key=lambda r:r['mn_mejor_mg_L']))
+print('Primeros',[(r['t'],r['mn_mejor_mg_L']) for r in db['desembocadura'] if r['mn_mejor_mg_L']>.185][:4])
+print('valores',[r for r in db['desembocadura'] if r['t'] in ('2026-12-19T00:00','2026-12-21T06:00')])
+# Cap the mass transported per unit volume at the peak excess above the modelled upstream background at the mouth.
+max_exceso=round(max(series['mejor'])-series['mejor'][0],4)
+for r in db['oceano']:
+ for k in ('mn','mn_alto','mn_bajo'):r[k]=min(max_exceso,r[k])
+ r.pop('sobre_corto');r.pop('sobre_largo')
+db['oceano_resumen']=[r for r in db['oceano_resumen'] if r['id'] in ('flujo','ancho')]
+db['oceano_resumen'].append(dict(id='c_boca',valor=max_exceso,unidad='mg/L',texto='Máxima concentración fluvial simulada menos el nivel inicial en la desembocadura. Límite superior del ejercicio de mezcla.'))
+db['supuestos_costa']=[dict(corriente_m_s=v,profundidad_m=p,flujo_pico_kg_h=500,exceso_maximo_mg_L=max_exceso,calculo='Dispersión horizontal de Okubo. El aporte se limita al exceso máximo en el río antes de la mezcla. No incluye el manganeso natural del mar.') for v,p in [(.15,5),(.05,2),(.30,10)]]
+orden=['comparaciones', 'cronologia', 'pluma', 'resumen', 'inf_plazos', 'oceano', 'inf_fallas', 'anual_escenarios', 'vida_ssd', 'parametros_sma', 'inf_exposicion', 'dga_tendencia', 'ajuste', 'umbrales', 'mapa_rio', 'documentos_sma', 'dga_linea', 'mediciones', 'recuperacion', 'vida_modelos', 'prensa', 'calibracion', 'inf_otros_metales', 'inf_mediciones', 'mapa_puntos', 'excedencias', 'simulacion', 'perfil', 'oceano_resumen', 'vida_serie', 'inf_casos', 'descarga', 'dga_clima', 'vida_ensayos', 'dga_anual', 'inf_recuperacion', 'mar', 'fuentes', 'relieve', 'inf_toxicologia', 'anual', 'dga_lecturas', 'dga_mn', 'balance_modelo', 'cortes', 'intervalo_estimado', 'canal_trazado', 'canal_bocatoma', 'canal_metales', 'desembocadura', 'supuestos_costa']
+# Reconstrucción horaria en el río frente a la bocatoma. Misma interpolación logarítmica que el mapa.
+def valor(k,h):
+    return E['calibracion']['bandas'][k]['mn']['mejor'][h]
+km=E['km_nodo']
+frac=(db['canal_bocatoma'][0]['km_rio']-km['COL'])/(km['MAI']-km['COL'])
+db['bocatoma_horaria']=[{'t':r['t'],'rio_mg_L':round(math.exp((1-frac)*math.log(valor('COL',i))+frac*math.log(valor('MAI',i))),6)} for i,r in enumerate(db['desembocadura'])]
+db['base_transporte']=[dict(q_maipo_m3s=sum(E["calibracion"]["mejor"][k] for k in ("Q_LA","Q_arr","Q_col","Q_mai","Q_pua","Q_zan")),fraccion_tramo=frac,km_col=km['COL'],km_mai=km['MAI'],fecha_cierre='2026-12-19',fuente_dispersion='https://doi.org/10.1016/0011-7471(71)90046-5')]
+orden+=['bocatoma_horaria','base_transporte']
+from actualizar22 import actualizar
+actualizar(db,E)
+from ampliar_red import cargar
+cargar(db)
+from simular_canales import simular
+simular(db)
+orden += [k for k in db if k not in orden]
+assert set(db)==set(orden)
+datos={k:db[k] for k in orden}
+destino = Path('../fuentes/conjuntos.js')
+destino.write_bytes(('window.__DATOS = '+json.dumps(datos,ensure_ascii=False,allow_nan=False,separators=(',',':'))+';\n').encode('utf-8'))
+print('Tablas preparadas',len(datos))

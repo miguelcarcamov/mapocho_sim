@@ -79,6 +79,11 @@ main>section.on{display:block;animation:entra .18s ease-out}
 #resMapa{width:100%;height:auto;background:var(--surface-1);border:1px solid var(--line);border-radius:12px}
 @media(max-width:700px){.nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:6px 8px}.nav::-webkit-scrollbar{display:none}.nav a,.nav button{font-size:13.5px;padding:6px 10px;white-space:nowrap;flex:none}}
 main{max-width:1680px;margin:0 auto;padding:6px 18px 60px}
+/* ?solo=sim: la página se reduce al simulador, para incrustarla en el panel */
+body.solo .hero,body.solo .nav,body.solo footer,body.solo main>div{display:none}
+body.solo main{max-width:none;padding:0}
+body.solo #sec-sim{border:0;box-shadow:none;background:transparent;padding:0;margin:0}
+body.solo #sec-sim>h2{display:none}
 h1{font-size:clamp(26px,4.4vw,40px);line-height:1.1;margin:22px 0 8px;font-weight:800}
 h2{font-size:24px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
 h2::before{content:"";width:6px;height:26px;border-radius:3px;background:linear-gradient(var(--acento),var(--hero-c));flex:none}
@@ -411,6 +416,8 @@ Las mediciones del evento las hizo un laboratorio acreditado por encargo del tit
 <script>
 {
 const D = __DATOS__;
+const SOLO = new URLSearchParams(location.search).get("solo") === "sim";
+if (SOLO) document.body.classList.add("solo");
 const R = window.riosim, $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nf = (x, d = 2) => x == null || !isFinite(x) ? "—" : Number(x).toLocaleString("es-CL", {minimumFractionDigits: d, maximumFractionDigits: d});
@@ -1516,7 +1523,7 @@ function dibujarResumen() {
   for (const b of document.querySelectorAll(".irsec")) b.onclick = () => { verSeccion(b.dataset.sec); scrollTo({top: 0, behavior: "smooth"}); };
 }
 respuestas();
-verSeccion(location.hash.slice(1) || "sec-resumen", false);
+verSeccion(SOLO ? "sec-sim" : location.hash.slice(1) || "sec-resumen", false);
 
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { CMc = null; for (const k in DIVc) delete DIVc[k]; RIO_DE = null; dibujarSim(); dibujarCaudal(); dibujarPaneles(); dibujarMar(); });
 }

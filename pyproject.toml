@@ -16,6 +16,8 @@ dependencies = [
 dev = ["pytest>=8"]
 descarga = ["playwright>=1.40"]
 mapa = ["pillow>=10", "mapbox-vector-tile>=2.1"]
+# versiones fijadas por el panel de Manuel Villalobos (panel/analisis/requirements.txt)
+panel = ["numpy==2.3.5", "pandas==2.2.3", "scipy==1.17.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

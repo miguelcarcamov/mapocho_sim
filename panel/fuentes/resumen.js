@@ -1,0 +1,54 @@
+(()=>{
+ const {tm,nf,MESL,icono,need}=window.LB;
+ function nodo(tipo,clase,texto){
+  const n=document.createElement(tipo);n.className=clase;
+  if(texto!=null)n.textContent=texto;
+  return n;
+ }
+ dash.draw('linea-tiempo',el=>{
+   const conjuntos=need(el,'cronologia','descarga');if(!conjuntos)return;
+   const [cr,desc]=conjuntos;
+   const qmax=d3.max(desc,r=>r.q_informado_ls);
+   el.replaceChildren();
+   for(const c of cr){
+     const f=tm(c.fecha),end=d3.timeDay.offset(f,1);
+     let qty=0,ms=0;
+     for(const r of desc){
+       const duration=Math.max(0,Math.min(+end,+tm(r.fin))-Math.max(+f,+tm(r.inicio)));
+       ms+=duration;qty+=duration*(r.q_informado_ls);
+     }
+     const q=ms?qty/ms:null;
+     const li=nodo('li','tl-item'),marca=nodo('div','tl-marca'),bar=nodo('span',ms?'tl-barra':'tl-sin');
+     if(ms)bar.style.height=Math.round(6+34*Math.sqrt(q/qmax))+'px';
+     bar.setAttribute('aria-hidden','true');marca.append(bar);
+     const cuerpo=nodo('div','tl-cuerpo'),fecha=nodo('time','tl-fecha',f.getDate()+' de '+MESL[f.getMonth()]);
+     fecha.dateTime=c.fecha;
+     const pie=nodo('div','tl-pie');
+     pie.append(nodo('span','tl-q',ms?nf(q,1)+' L/s informados'+(ms<end-f?' · hasta las 14:00':' · promedio del día'):'Sin balance de descarga'));
+     const links=nodo('div','tl-enlaces');
+     c.fuentes.forEach(({medio,url})=>{
+       const a=nodo('a','tl-fuente',medio);a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a);
+     });
+     pie.append(links);cuerpo.append(fecha,nodo('p','tl-txt',c.texto),pie);li.append(marca,cuerpo);el.append(li);
+   }
+ });
+ const explicaciones={
+  vida:['Manganeso en Túnel Ortiga','veces la referencia para la vida acuática','La muestra contenía 343 mg/L de manganeso total. La referencia para exposición prolongada es de 0,53 mg/L de manganeso disuelto. La comparación es aproximada porque solo una parte del metal está disuelta.'],
+  potable:['Agua del río en Junta Molina','veces el límite para el agua potable','La muestra del río alcanzó los 95,25 mg/L de manganeso. El límite para el agua potable es de 0,1 mg/L. La muestra se tomó en el río, antes del tratamiento.'],
+  piscinas:['Volumen declarado por la empresa','piscinas olímpicas','Los 334.000 m³ que la empresa informó hasta las 14:00 del 20 de diciembre llenarían unas 134 piscinas de 2.500 m³ cada una. La estimación de las últimas horas se explica en Cronología.'],
+  caudal:['Mayor caudal informado','piscinas olímpicas por hora','Entre el 4 y el 5 de diciembre, la descarga promedió 648 litros por segundo. A ese ritmo se llenaría una piscina olímpica en poco más de una hora.'],
+  dias_muerte:['Duración de la exposición en Junta Molina','días por encima de la referencia','Entre una muestra y la siguiente, el modelo estima cuánto varió la concentración. En total, el manganeso disuelto habría superado los 7,98 mg/L durante unas 295 horas.'],
+  plantas:['Capacidad de las plantas de agua potable','veces la concentración máxima tratable','En Junta Molina, la concentración de manganeso llegó a 95,25 mg/L. Según los antecedentes de prensa, las plantas podían tratar hasta 1,2 mg/L.'],
+  mar:['Manganeso que habría llegado al mar','toneladas de manganeso','Hasta las 06:00 del 22 de diciembre, la simulación que mejor reproduce las muestras estima unas 56 toneladas por encima del aporte natural. El intervalo central del 90 % va de 9,8 a 430,5 toneladas.']
+ };
+ dash.draw('comparaciones',el=>{
+   const D=need(el,'comparaciones');if(!D)return;
+   el.replaceChildren();
+   for(const c of D[0]){
+     const [titulo,unidad,texto]=explicaciones[c.id]||[c.titulo,c.unidad,c.texto];
+     const d=nodo('div','cmp-c'),ic=nodo('span','cmp-ic');ic.append(icono(c.icono));
+     d.append(ic,nodo('p','cmp-h',titulo),nodo('div','cmp-n',nf(c.cifra,c.formato==='coma1'||c.id==='potable'?1:0)),nodo('div','cmp-u',unidad),nodo('p','cmp-t',texto));
+     el.append(d);
+   }
+ });
+})();

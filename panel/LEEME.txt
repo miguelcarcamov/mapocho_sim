@@ -1,0 +1,98 @@
+Derrame de Los Bronces en el río Mapocho
+Miguel Cárcamo Vásquez y Manuel Villalobos Cid
+Departamento de Ingeniería Informática, Universidad de Santiago de Chile
+
+USO Y PUBLICACIÓN
+
+Descomprime el ZIP y abre index.html en el navegador. Para publicar la aplicación basta con subir ese archivo al servidor. Los mapas, los gráficos, las fuentes tipográficas y las tablas están integrados. Solo necesitas conexión para visitar los enlaces externos.
+
+CÓMO EXPLORAR EL MAPA
+
+La aplicación abre en «Todo el recorrido» a las 06:00 del 22 de diciembre de 2026. El encuadre incluye los 216,72 km desde Los Bronces hasta Llolleo, los 905 trazados geográficos de riego y la desembocadura en el Pacífico. El promedio se calcula solo en el cauce fluvial. La línea continua muestra el manganeso total simulado a la hora elegida. Los canales se dibujan con líneas punteadas. En el Resumen, para los 107 recorridos con conexión al río, el color del canal corresponde al valor calculado en su punto de referencia bajo el supuesto de que la toma permaneció abierta. El violeta identifica los trazados sin estimación fluvial para esa hora. Los colores no confirman que el derrame haya entrado al canal. El botón «Ver todo» permite recuperar la vista general después de ampliar o mover el mapa.
+
+Las flechas permiten recorrer los 14 puntos en orden, desde el origen y por las 13 ubicaciones del modelo. En el origen se usa la estimación del Túnel Ortiga, a 800 m. Después de Llolleo se pueden consultar las estimaciones marinas a 1, 2, 5 y 10 km. Son distancias desde la desembocadura, sin asignar una dirección a la corriente. La hora se mantiene al cambiar de punto. Para recorrer el río también puedes deslizar el cursor sobre el cauce, tocarlo o usar la barra de distancia. Con el foco en el mapa funcionan las flechas del teclado. Para desplazar la vista, arrastra el fondo del mapa.
+
+San Francisco, Mapocho y Maipo permiten examinar cada tramo. Las distancias se cuentan desde el inicio de la vista elegida. Los botones Mínimo y Máximo ubican los valores extremos del tramo a la hora seleccionada. La curva lateral muestra la variación del punto elegido en el tiempo. El máximo de esa curva y el máximo simultáneo del tramo miden cosas distintas.
+
+El promedio espacial pondera cada intervalo por su longitud. Si los extremos valen a y b, la media de la interpolación logarítmica es (b − a) / ln(b / a). Si son iguales se usa a. El modelo prolonga el valor de Túnel Ortiga hacia el origen durante los primeros 800 m. El promedio describe el trazado en un instante. No es una muestra de laboratorio, una media temporal ni un cálculo ponderado por caudal. Los datos se pueden descargar en perfil_fluvial.
+
+CANALES Y SIMULACIONES PRECALCULADAS
+
+En la pestaña Canales, los resultados aparecen al abrir la ficha. El directorio reúne 904 trazados de la cuenca 057 de la CNR, Cauce Unión de la Asociación de Canalistas de Mallarauco y un esquema de 5 km para Lo Matta, sin ubicación ni longitud verificadas. Son 905 recorridos cartográficos y un esquema. La inclusión en el directorio no prueba que el canal estuviera en operación o que recibiera agua del derrame.
+
+El archivo analisis/simular_canales.py calcula de antemano los 8.154 escenarios para 906 fichas y nueve metales disueltos. En la tabla se ve la concentración al paso del centro de una descarga breve por cinco puntos. En el mapa de Canales, la línea continua sigue la misma escala de manganeso total del río que el Resumen. En las líneas punteadas se usa una segunda escala para el metal disuelto seleccionado. El color representa el porcentaje de la concentración inicial que quedaría al pasar el centro de la descarga por cada lugar. El círculo marca el avance simulado. Cada tramo corresponde a un momento diferente de la simulación local. El violeta identifica componentes que no tienen una estimación local. En Alcance se usa el escenario de cierre correspondiente a la hora elegida. Los tramos sin estimación se muestran en violeta. Los 201 pasos de cada recorrido se conservan en pasos_simulados, como proporción del valor de entrada. El movimiento comienza automáticamente salvo si el dispositivo solicita reducir las animaciones. La selección de metal cambia la serie que se visualiza. Hay descargas para todas las simulaciones y para el recorrido seleccionado.
+
+La concentración de referencia de cada metal es la mediana de resultados cuantificados en Junta Molina, entre el 25 de noviembre y el 20 de diciembre (SMA, MP 536). Las muestras por debajo del límite se excluyen. En la plata solo 2 de 13 muestras se pudieron cuantificar, por lo que esta referencia es especialmente incierta. Los nueve valores de inicio son independientes, no representan una mezcla ni una muestra simultánea. Las sustancias se tratan como trazadores conservativos y se omiten reacciones y retención.
+
+Se usa el componente continuo más largo de cada registro. Se orienta desde la conexión o bocatoma más próxima cuando se pudo identificar. En caso contrario se supone el orden de los vértices. A falta de mediciones de la sección y del caudal se utilizan perfiles trapezoidales ilustrativos según el tipo de tramo, con talud 1 a 1, n de Manning de 0,025 y pendiente de 0,0005. El escenario de Las Mercedes usa una referencia de Carena. Se supone dispersión longitudinal de 5 m²/s. La tabla simulaciones_canales contiene los supuestos por ficha y la sensibilidad del tiempo al variar el caudal un 50 % con igual sección. Las simulaciones son independientes, no se deben sumar los caudales de los tramos.
+
+ESCENARIO DEL DERRAME CON CAPTACIÓN CONTINUA
+
+En el recorrido del río se analizaron 142 trazados. En 107 se pudo reconstruir un trayecto desde la captación hasta un punto interior. La simulación supone que la toma permanece abierta. Se aplica la velocidad media estimada para el tramo de destino a la ruta completa desde la toma. La tabla viajes_22 entrega los resultados precalculados al cierre de la serie, el 22 de diciembre a las 06:00. El modelo desplaza la serie del río según esa demora y supone que el agua conserva su concentración durante el trayecto. No acredita que el agua haya entrado ni permite conocer la concentración real después del cierre. El análisis detallado de Las Mercedes permite comparar el escenario abierto con varios horarios de cierre.
+
+La descarga viajes_riego incluye la hora elegida y la velocidad estimada, la concentración en el río, las distancias y la estimación condicional en cada destino. Para Las Mercedes usa el punto escogido por el usuario, inicialmente el km 21. Los demás destinos corresponden al punto medio del componente de mayor longitud de cada trazado. El camino más corto sigue las líneas de la CNR desde la toma hasta el destino, pasando solo por canales de la misma cadena de suministro. La unión se permite si la distancia de la captación al canal no supera los 250 m y los extremos de líneas están a 60 m o menos de su conexión. Los puntos sin ruta, sin estimación fluvial o sin historia previa suficiente quedan vacíos. No se suman los resultados entre ramales.
+
+El archivo analisis/data/destinos_riego.json incluye los destinos de referencia. Para regenerarlo a partir del GeoJSON incluido se puede ejecutar python analisis/rutas_riego.py con shapely 2.2.0 y pyproj 3.8.0 antes de recalcular los datos. El cálculo interactivo y los promedios se encuentran en fuentes/mapa.js.
+
+RED DE RIEGO Y MEDICIONES HASTA EL 22 DE DICIEMBRE DE 2026
+
+En la vista general, toca un canal para ver su ficha breve. La leyenda permite ocultar y mostrar los canales. La sección Canales da acceso al directorio completo. El subconjunto de 142 trazados incluye 42 trazados con captación directa y 100 ramales. Los filtros permiten explorar cada río y buscar una matriz por su nombre. La tabla comparativa conserva las 35 captaciones con estimación para que puedas volver de cualquier fila a la ficha. El gráfico y el mapa comparten el reloj. Los máximos se comparan antes y desde las 00:00 del 19 de diciembre, sin atribuirlos por completo a una sola descarga.
+
+Para 41 captaciones se pudo vincular el código del trazado con el de la bocatoma. Los datos de origen están en analisis/data/red_cnr.json y las geometrías de los canales en analisis/data/canales.geojson (longitud y latitud, WGS84). Las coordenadas se obtuvieron de los campos Este y Norte del catastro en PSAD56, huso 19 sur. El mapa simplifica las líneas. Se conservaron los códigos de la CNR como texto para no perder los ceros iniciales. Para importar los CSV en una planilla se recomienda usar punto y coma como separador, coma decimal y formato de texto en las columnas de códigos.
+
+La estimación usa el río frente a la toma, con una distancia máxima de 500 metros entre la ubicación de la captación y el recorrido representado. Se excluyeron las captaciones del Maipo aguas arriba de la confluencia y los registros sin ubicación. El canal de las Mercedes conserva la referencia del km 90,47. En los ramales, el gráfico identifica la bocatoma que sirve de referencia. Las concentraciones en el río no acreditan que el agua haya entrado al canal o llegado a un cultivo.
+
+La DGA comunicó 19 cierres. Ese comunicado no enumera las bocatomas. Las fuentes locales identifican el cierre de Las Mercedes y un cierre preventivo en el sector de Mallarauco, sin detallar el estado de cada compuerta. En Impacto > Cultivos y riego se distinguen las superficies de frutales y hortalizas de ocho comunas, las hectáreas regadas por Las Mercedes y la estimación general de la SNA. Estas superficies se superponen y no corresponden a daños comprobados.
+
+En Mediciones se pueden consultar las lecturas de Los Almendros hasta las 10:44 del 22. Incluyen caudal, pH, conductividad, turbiedad y temperatura. El mapa de manganeso llega a las 06:00 del mismo día. La comparación entre fuentes conserva las fechas de las muestras y la unidad de cada dato. El documento 44 del expediente 536 de la SMA es una carta del 21. El conjunto histórico de aguas y sedimentos del Ministerio del Medio Ambiente revisado llega a 2023.
+
+En analisis/actualizar22.py se integran las fuentes y los datos del 22. Los enlaces están en analisis/data/referencias22.json. En fuentes/red.js se generan los 11.655 valores simulados en el río a partir de los 333 pasos temporales de la aplicación y las 35 posiciones vinculadas. Se pueden descargar desde el menú de datos.
+
+ANÁLISIS DEL CANAL Y DEL MAR
+
+En Resumen y Alcance, la hora elegida permite comparar el Mapocho frente a la bocatoma, el canal, la desembocadura del Maipo y el aporte al mar. Los gráficos cubren todo el período. La línea vertical indica la hora seleccionada. Para elegir una distancia desde el mapa, usa el selector de puntos del recorrido y los botones del panel.
+
+En Alcance > Cierre de Las Mercedes, el cálculo supone un caudal de 10,16 m³/s (media histórica en Carena, CNR 1998, p. 10, según la transcripción enlazada), una sección de 10,16 m², una velocidad de 1 m/s y el cierre al comenzar el 19 de diciembre. La hora de cierre se puede comparar con otras alternativas. El caudal del día se desconoce. Si el caudal hubiese sido el doble, la masa transportada también se duplicaría con la misma concentración. El cálculo sigue el agua captada antes del cierre. Tras el cierre no hay datos suficientes para saber cuánto manganeso queda en el agua retenida en el canal.
+
+En Alcance > Mar, la configuración inicial supone una corriente de 0,15 m/s y una capa de 5 m. La concentración adicional se calcula para el agua que salió del Maipo con el desfase correspondiente a cada recorrido. El aporte se expresa sobre el valor inicial del río. Se desconoce la dirección local de las corrientes. Las estimaciones no permiten confirmar la exposición de una playa, un cultivo o una especie en particular.
+
+Los dos análisis usan la misma simulación fluvial de referencia. El escenario de riego no modifica el caudal del modelo original en la desembocadura. Por eso, las masas calculadas en estas dos rutas no deben sumarse como si fueran salidas de un único balance.
+
+Los CSV de simulación del canal y del mar y la descarga JSON recogen las opciones vigentes al descargar. Las columnas sin valor reflejan el cierre o un tiempo de viaje que comienza antes de la serie disponible.
+
+CONTENIDO
+
+• index.html es la aplicación lista para usar.
+• fuentes/ reúne la plantilla, los estilos, el código JavaScript y los recursos gráficos. Para ver la versión editable en el navegador, abre fuentes/plantilla.html.
+• datos.json contiene las tablas que exporta la aplicación, con la cronología y los escenarios de recuperación que se preparan al abrir la página.
+• analisis/data/ contiene los insumos usados de la DGA, la SMA, OpenStreetMap y la Comisión Nacional de Riego. El catálogo de documentos de la SMA incluye enlaces a los originales.
+• analisis/web/datos.json contiene los resultados y metadatos de la simulación fluvial de base. El análisis parte de esa simulación archivada. El código del modelo original está en https://github.com/miguelcarcamov/mapocho_sim
+• analisis/codigo/ contiene los cálculos del tablero. El archivo analisis/recalcular.py integra los resultados y prepara la serie horaria del río frente a la bocatoma. En fuentes/transporte.js se calculan las dos rutas. En fuentes/recorridos.js se coordinan los controles, gráficos y lecturas.
+
+EDICIÓN OPCIONAL
+
+Modifica la plantilla, los estilos o los scripts de fuentes/. Para reconstruir index.html, abre una terminal en la carpeta descomprimida y ejecuta
+
+    python generar.py
+
+Si necesitas reproducir las tablas del corte incluido, usa Python 3.12 y ejecuta
+
+    python -m pip install -r analisis/requirements.txt
+    python -X utf8 analisis/recalcular.py
+    python generar.py
+
+El segundo comando crea las tablas intermedias en analisis/datos_dash/ y reemplaza fuentes/conjuntos.js. El tercero reemplaza index.html. Para renovar la copia de datos.json después de una edición, usa la descarga de todos los datos en formato JSON desde la aplicación.
+
+FUENTES
+
+La sección Fuentes reúne las referencias y sus enlaces. Cartografía © colaboradores de OpenStreetMap (ODbL), OpenMapTiles y OpenFreeMap. Relieve de Mapzen Terrain Tiles, USGS SRTM/GMTED2010 y NOAA ETOPO1. Trazados de la Comisión Nacional de Riego y de la Asociación de Canalistas de Mallarauco (https://canalmallarauco.cl/canales/canales_mapa.geojson). Serie de la DGA recopilada por Minería Transparente (CC BY 4.0). Fuente tipográfica DM Sans bajo licencia SIL OFL en fuentes/assets/OFL.txt. Gráficos con D3, © Mike Bostock.
+
+IDIOMAS
+El selector incluye español, inglés y portugués. El navegador recuerda el idioma cuando permite almacenamiento local. Se puede abrir con ?lang=es, ?lang=en o ?lang=pt. Las traducciones se incluyen en fuentes/idiomas.js y funcionan sin internet. Se prepararon con asistencia de OPUS-MT (Helsinki-NLP/opus-mt-es-en) y Argos Translate. La referencia es la versión en español. Se conservan nombres, documentos y exportaciones originales. Las traducciones técnicas requieren revisión independiente.
+
+ESCALA DEL RÍO
+Se compara el manganeso total estimado con 0,20 mg/L para agua de riego (NCh 1333, tabla 1). Los cortes de 0,40, 1 y 10 mg/L son ayudas visuales. No son categorías oficiales de riesgo. Los colores no determinan la calidad sanitaria, la acidez ni la aptitud del agua para otros usos. Los porcentajes de dispersión de los canales conservan una escala independiente.
+https://www7.uc.cl/sw_educ/hidrologia/Capitulo_1/modulo1/nch1333.html
+
+MAR EN EL MAPA
+Los colores muestran el aporte adicional de manganeso sobre el fondo inicial del Maipo. El eje hacia el oeste es ilustrativo. Las marcas a 1, 2, 5 y 10 km usan la serie de la tabla del mar y el reloj del mapa. El sombreado lateral aplica un perfil gaussiano con la dispersión del modelo. Se resalta el eje para hacerlo visible a escala de la cuenca. Cero se muestra en blanco y el trazo discontinuo gris indica ausencia de datos. No hay mediciones locales de la dirección de la corriente en esta serie. El dibujo no identifica playas afectadas.

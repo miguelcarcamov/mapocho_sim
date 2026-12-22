@@ -1,0 +1,7107 @@
+// Catálogo local. Se conservan las claves de datos, los nombres propios y los valores de los formularios.
+(()=>{
+'use strict';
+const dic={"Simulación desde Llolleo hasta 10 km mar adentro. Se ilustra una corriente hacia el oeste porque se desconoce su dirección real.": ["Simulation from Llolleo to 10 km offshore. The westward current is illustrative because the actual direction is unknown.", "Simulação desde Llolleo até 10 km mar adentro. A corrente para oeste é ilustrativa, pois a direção real é desconhecida."], "Los puntos muestran el aporte adicional de manganeso en mg/L. El guion indica que faltan datos.": ["Points show additional manganese in mg/L. A dash indicates missing data.", "Os pontos mostram o aporte adicional de manganês em mg/L. Um traço indica dados ausentes."], "Mar · Aporte simulado de manganeso (mg/L)": ["Ocean · Simulated added manganese (mg/L)", "Mar · Aporte simulado de manganês (mg/L)"], "Rumbo ilustrativo hacia el oeste. La franja no delimita playas afectadas.": ["Illustrative westward flow. The band does not identify affected beaches.", "Sentido ilustrativo para oeste. A faixa não delimita praias afetadas."],
+"La simulación incluye la descarga del 19 de diciembre y supone que los vertidos cesaron el día 20 a las 23:51, según informó Anglo American. Los colores muestran cuánto manganeso estima el modelo en el río.": ["The simulation includes the December 19 discharge and assumes releases stopped on December 20 at 23:51, as reported by Anglo American. Colors show estimated manganese levels in the river.", "A simulação inclui o lançamento de 19 de dezembro e pressupõe que as descargas cessaram no dia 20 às 23:51, segundo a Anglo American. As cores mostram o teor estimado de manganês no rio."], "Límite de riego · 0,20 mg/L": ["Irrigation limit · 0,20 mg/L", "Limite de irrigação · 0,20 mg/L"], "Santiago · Estimación": ["Santiago · Estimate", "Santiago · Estimativa"], "veces el límite de riego": ["times the irrigation limit", "vezes o limite de irrigação"], "En el límite de riego": ["At the irrigation limit", "No limite de irrigação"], "Bajo el límite de riego": ["Below the irrigation limit", "Abaixo do limite de irrigação"], "El valor de Santiago es una simulación. No hay una medición local de manganeso para el 22 de diciembre en esta serie.": ["The Santiago value is simulated. This series contains no local manganese measurement for December 22.", "O valor de Santiago é simulado. Esta série não inclui medição local de manganês em 22 de dezembro."], "Referencia para riego · 0,20 mg/L": ["Irrigation reference · 0,20 mg/L", "Referência para irrigação · 0,20 mg/L"], "La NCh 1333 fija un máximo de 0,20 mg/L de manganeso para el agua de riego. El azul representa valores de hasta 0,20 mg/L. Desde el amarillo hasta el rojo oscuro, todos los tramos superan esa referencia. Los demás cortes solo permiten distinguir concentraciones en el mapa.": ["NCh 1333 sets a manganese limit of 0,20 mg/L for irrigation water. Blue covers values up to that limit. All shades from yellow to dark red exceed it. The other breaks help distinguish concentrations on the map.", "A NCh 1333 estabelece o limite de 0,20 mg/L de manganês para irrigação. O azul indica valores até esse limite. Do amarelo ao vermelho escuro, todos os trechos superam a referência. Os outros cortes servem para diferenciar concentrações no mapa."], "La línea continua muestra el manganeso total simulado en el río a la hora elegida. El color no indica el pH ni permite determinar si el agua es potable o apta para riego.": ["The solid line shows total manganese simulated in the river at the selected time. Its color cannot indicate pH or establish whether the water is suitable for drinking or irrigation.", "A linha contínua mostra o manganês total simulado no rio no horário escolhido. A cor não indica o pH nem determina se a água é adequada para consumo ou irrigação."], "Las líneas punteadas representan canales. En el resumen, su color supone que la captación siguió abierta. El violeta indica que no hay estimación. En la simulación local de Canales, los porcentajes tienen su propia escala.": ["Dashed lines represent canals. On the overview map, their color assumes the intake remained open. Purple means no estimate is available. Local canal simulations use a separate percentage scale.", "As linhas tracejadas representam canais. No resumo, a cor pressupõe que a captação permaneceu aberta. O roxo indica ausência de estimativa. A simulação local dos canais usa uma escala percentual própria."],
+
+ "Resumen": [
+  "Overview",
+  "Resumo"
+ ],
+ "Canales": [
+  "Canals",
+  "Canais"
+ ],
+ "Cronología": [
+  "Timeline",
+  "Cronologia"
+ ],
+ "Mediciones": [
+  "Measurements",
+  "Medições"
+ ],
+ "Alcance": [
+  "Extent",
+  "Alcance"
+ ],
+ "Impacto": [
+  "Impact",
+  "Impacto"
+ ],
+ "Recuperación": [
+  "Recovery",
+  "Recuperação"
+ ],
+ "Fuentes": [
+  "Sources",
+  "Fontes"
+ ],
+ "Descargar datos": [
+  "Download data",
+  "Baixar dados"
+ ],
+ "Muestras entregadas a la SMA": [
+  "Samples submitted to the SMA",
+  "Amostras enviadas à SMA"
+ ],
+ "Descargas al estero": [
+  "Discharges into the stream",
+  "Lançamentos no riacho"
+ ],
+ "Manganeso estimado": [
+  "Estimated manganese",
+  "Manganês estimado"
+ ],
+ "Trazado del río": [
+  "River course",
+  "Traçado do rio"
+ ],
+ "Puntos del recorrido": [
+  "Locations along the route",
+  "Pontos do percurso"
+ ],
+ "Simulación del canal": [
+  "Canal simulation",
+  "Simulação no canal"
+ ],
+ "Simulación en el mar": [
+  "Ocean simulation",
+  "Simulação no mar"
+ ],
+ "Directorio de canales y ramales": [
+  "Canal and branch directory",
+  "Cadastro de canais e ramais"
+ ],
+ "Bocatomas del recorrido": [
+  "Intakes along the route",
+  "Captações ao longo do percurso"
+ ],
+ "Promedios por tramo": [
+  "Average by reach",
+  "Média por trecho"
+ ],
+ "Escenario de riego": [
+  "Irrigation scenario",
+  "Cenário de irrigação"
+ ],
+ "Mn en el río por captación": [
+  "River Mn at each intake",
+  "Mn no rio em cada captação"
+ ],
+ "Muestreos de manganeso": [
+  "Manganese samples",
+  "Amostras de manganês"
+ ],
+ "Metales en tres puntos": [
+  "Metals at three sites",
+  "Metais em três pontos"
+ ],
+ "Superficie agrícola": [
+  "Farmland",
+  "Área agrícola"
+ ],
+ "Metales en la bocatoma": [
+  "Metals at the intake",
+  "Metais na captação"
+ ],
+ "Canal de las Mercedes": [
+  "Las Mercedes Canal",
+  "Canal Las Mercedes"
+ ],
+ "Desembocadura del Maipo": [
+  "Maipo River mouth",
+  "Foz do Maipo"
+ ],
+ "Escenarios de mezcla": [
+  "Mixing scenarios",
+  "Cenários de mistura"
+ ],
+ "Todos los datos": [
+  "All data",
+  "Todos os dados"
+ ],
+ "Derrame de Los Bronces en el río Mapocho": [
+  "Los Bronces spill in the Mapocho River",
+  "Vazamento de Los Bronces no rio Mapocho"
+ ],
+ "La simulación incluye el vertido del 19 de diciembre. La proyección de recuperación supone que Los Bronces dejó de descargar agua con metales en el estero San Francisco.": [
+  "The simulation includes the December 19 discharge. The recovery forecast assumes that Los Bronces stopped releasing water containing metals into the San Francisco stream.",
+  "A simulação inclui o lançamento de 19 de dezembro. A projeção de recuperação pressupõe que Los Bronces parou de lançar água com metais no riacho San Francisco."
+ ],
+ "Ver cronología": [
+  "View timeline",
+  "Ver cronologia"
+ ],
+ "Sigue el río con el cursor, toca el mapa o usa las flechas para recorrer los puntos.": [
+  "Follow the river with your cursor, tap the map or use the arrows to move between locations.",
+  "Siga o rio com o cursor, toque no mapa ou use as setas para percorrer os pontos."
+ ],
+ "Fecha y hora": [
+  "Date and time",
+  "Data e hora"
+ ],
+ "Última hora": [
+  "Latest time",
+  "Último horário"
+ ],
+ "Todo el recorrido": [
+  "Full route",
+  "Percurso completo"
+ ],
+ "Canales ↗": [
+  "Canals ↗",
+  "Canais ↗"
+ ],
+ "Mar": [
+  "Ocean",
+  "Mar"
+ ],
+ "Punto 1 de 14": [
+  "Point 1 of 14",
+  "Ponto 1 de 14"
+ ],
+ "Antes de Yerba Loca": [
+  "Upstream of Yerba Loca",
+  "Antes de Yerba Loca"
+ ],
+ "Punto NIL": [
+  "NIL station",
+  "Ponto NIL"
+ ],
+ "Junta con el Maipo": [
+  "Maipo confluence",
+  "Encontro com o Maipo"
+ ],
+ "Llolleo · mar": [
+  "Llolleo · ocean",
+  "Llolleo · mar"
+ ],
+ "Otro punto del cauce": [
+  "Other river location",
+  "Outro ponto do rio"
+ ],
+ "Distancia en el mar": [
+  "Distance offshore",
+  "Distância no mar"
+ ],
+ "Elegir canal": [
+  "Choose a canal",
+  "Escolher canal"
+ ],
+ "Todo el recorrido · 216,72 km": [
+  "Full route · 216,72 km",
+  "Percurso completo · 216,72 km"
+ ],
+ "Desde Los Bronces hasta el Pacífico, por el San Francisco, el Mapocho y el Maipo.": [
+  "From Los Bronces to the Pacific along the San Francisco, Mapocho and Maipo rivers.",
+  "De Los Bronces ao Pacífico, pelos rios San Francisco, Mapocho e Maipo."
+ ],
+ "Promedio en el río": [
+  "River average",
+  "Média no rio"
+ ],
+ "Mínimo": [
+  "Minimum",
+  "Mínimo"
+ ],
+ "Máximo": [
+  "Maximum",
+  "Máximo"
+ ],
+ "Ver el mar": [
+  "View ocean",
+  "Ver o mar"
+ ],
+ "Estero San Francisco": [
+  "San Francisco stream",
+  "Riacho San Francisco"
+ ],
+ "Río Mapocho": [
+  "Mapocho River",
+  "Rio Mapocho"
+ ],
+ "Río Maipo": [
+  "Maipo River",
+  "Rio Maipo"
+ ],
+ "Océano Pacífico": [
+  "Pacific Ocean",
+  "Oceano Pacífico"
+ ],
+ "Ver todo": [
+  "Fit to view",
+  "Ver tudo"
+ ],
+ "Manganeso total": [
+  "Total manganese",
+  "Manganês total"
+ ],
+ "Río": [
+  "River",
+  "Rio"
+ ],
+ "Canal si la toma siguiera abierta": [
+  "Canal if the intake stayed open",
+  "Canal com captação aberta"
+ ],
+ "Sin estimación desde el río": [
+  "No river estimate",
+  "Sem estimativa a partir do rio"
+ ],
+ "Simulación sin verificación local": [
+  "Simulation without local verification",
+  "Simulação sem verificação local"
+ ],
+ "Ver los nueve metales →": [
+  "Explore all nine metals →",
+  "Ver os nove metais →"
+ ],
+ "Distancia por el río": [
+  "Distance along the river",
+  "Distância ao longo do rio"
+ ],
+ "A esta hora, el valor más alto del tramo se estima en Junta con el Maipo. El color indica cuánto manganeso calcula el modelo en cada lugar.": [
+  "At this time, the highest value of the stretch is estimated in Junta con el Maipo. The color indicates how much manganese the model calculates in each place.",
+  "Nesta hora, o valor mais alto da parte é estimado em Junta com o Maipo. A cor indica quanto manganês calcula o modelo em cada lugar."
+ ],
+ "El río se muestra con una línea continua. En los canales punteados, el color indica el manganeso estimado en el punto de referencia si la toma siguiera abierta. El violeta indica que falta una estimación para esa hora.": [
+  "The solid line follows the river. On dashed canals, the color shows the estimated manganese level at each reference point if the intake stayed open. Purple means no estimate is available at this time.",
+  "A linha contínua representa o rio. Nos canais tracejados, a cor indica o teor de manganês estimado no ponto de referência se a captação permanecesse aberta. O roxo indica que não há estimativa para esse horário."
+ ],
+ "Cómo se calcula el promedio": [
+  "How we calculate the average",
+  "Como calculamos a média"
+ ],
+ "Punto 1 de 14 · Estero San Francisco": [
+  "Point 1 of 14 · Estero San Francisco",
+  "Ponto 1 de 14 · Estero São Francisco"
+ ],
+ "Desde Los Bronces": [
+  "From Los Bronces",
+  "A partir de Los Bronces"
+ ],
+ "No hay coincidencias. Se mantiene el trazado anterior.": [
+  "No matches. The previous route is still visible.",
+  "Nenhum resultado. O percurso anterior continua visível."
+ ],
+ "Punto del canal": [
+  "Canal location",
+  "Ponto do canal"
+ ],
+ "Entrada": [
+  "Inlet",
+  "Entrada"
+ ],
+ "Ver la ficha y comparar canales →": [
+  "View details and compare canals →",
+  "Ver detalhes e comparar canais →"
+ ],
+ "Comparar escenarios de riego →": [
+  "Compare irrigation scenarios →",
+  "Comparar cenários de irrigação →"
+ ],
+ "Explorar la mezcla en el mar →": [
+  "Explore mixing in the ocean →",
+  "Explorar a mistura no mar →"
+ ],
+ "Cómo varió en este punto": [
+  "Changes at this location",
+  "Variação neste ponto"
+ ],
+ "Máximo simulado": [
+  "Simulated peak",
+  "Máximo simulado"
+ ],
+ "Máximo medido · SMA": [
+  "Measured peak · SMA",
+  "Máximo medido · SMA"
+ ],
+ "Sin dato de la SMA": [
+  "No SMA data",
+  "Sem dados da SMA"
+ ],
+ "En el origen se usa la concentración simulada en Túnel Ortiga, 800 m aguas abajo.": [
+  "The estimate at the source uses the simulated concentration at Túnel Ortiga, 800 m downstream.",
+  "Na origem, usamos a concentração simulada em Túnel Ortiga, 800 m a jusante."
+ ],
+ "Ver el recorrido estimado": [
+  "View estimated path",
+  "Ver percurso estimado"
+ ],
+ "Estación con muestras de la SMA": [
+  "Station with SMA samples",
+  "Estação com amostras da SMA"
+ ],
+ "Punto del modelo · El triángulo marca la descarga.": [
+  "Model location · The triangle marks the discharge.",
+  "Ponto do modelo · O triângulo indica o lançamento."
+ ],
+ "Del río a los canales y al mar": [
+  "From the river to the canals and the ocean",
+  "Do rio aos canais e ao mar"
+ ],
+ "En": [
+  "The",
+  "A seção"
+ ],
+ "se pueden comparar las captaciones del río. Aquí se detalla el caso de Las Mercedes, cuya toma se cerró el 19 de diciembre. La cifra del canal supone que siguió abierta. Elige una tarjeta para ver el análisis correspondiente.": [
+  "section compares river intakes. The Las Mercedes intake closed on December 19. The estimate assumes it stayed open. Select a card for details.",
+  "permite comparar as captações. A de Las Mercedes fechou em 19 de dezembro. A estimativa pressupõe que permaneceu aberta. Selecione um cartão para ver a análise."
+ ],
+ "Mapocho en la bocatoma": [
+  "Mapocho at the intake",
+  "Mapocho na captação"
+ ],
+ "Manganeso total estimado en el río": [
+  "Estimated total manganese in the river",
+  "Manganês total estimado no rio"
+ ],
+ "Las Mercedes con la toma abierta": [
+  "Las Mercedes with the intake open",
+  "Las Mercedes com a captação aberta"
+ ],
+ "Maipo en Llolleo": [
+  "Maipo at Llolleo",
+  "Maipo em Llolleo"
+ ],
+ "Manganeso total antes de la mezcla": [
+  "Total manganese before mixing",
+  "Manganês total antes da mistura"
+ ],
+ "Aporte adicional a 5 km · 0,15 m/s": [
+  "Additional manganese at 5 km · 0,15 m/s",
+  "Aporte adicional a 5 km · 0,15 m/s"
+ ],
+ "Riego y agricultura · 22 de diciembre": [
+  "Irrigation and farming · December 22",
+  "Irrigação e agricultura · 22 de dezembro"
+ ],
+ "¿Cómo afecta el cierre de las bocatomas a los agricultores?": [
+  "How do intake closures affect farmers?",
+  "Como o fechamento das captações afeta os agricultores?"
+ ],
+ "La DGA informó que se cerraron": [
+  "The DGA reported the closure of",
+  "A DGA informou o fechamento de"
+ ],
+ "19 bocatomas": [
+  "19 intakes",
+  "19 captações"
+ ],
+ ". Curacaví y María Pinto reúnen el": [
+  ". Curacaví and María Pinto account for",
+  ". Curacaví e María Pinto concentram"
+ ],
+ "63 % de los frutales": [
+  "63% of the fruit-growing area",
+  "63% da área de fruticultura"
+ ],
+ "de las ocho comunas analizadas. Los agricultores que dependen de Las Mercedes necesitan otra fuente de agua mientras el canal siga cerrado.": [
+  "in the eight municipalities studied. Farmers who rely on Las Mercedes need an alternative source of irrigation water.",
+  "nos oito municípios analisados. Os agricultores que dependem de Las Mercedes precisam de outra fonte de água para irrigação."
+ ],
+ "Explorar los 906 registros →": [
+  "Browse all 906 records →",
+  "Explorar os 906 registros →"
+ ],
+ "Ver los cultivos de ocho comunas →": [
+  "View crops in eight municipalities →",
+  "Ver cultivos de oito municípios →"
+ ],
+ "Impacto y recuperación": [
+  "Impact and recovery",
+  "Impacto e recuperação"
+ ],
+ "Agua dulce": [
+  "Freshwater",
+  "Água doce"
+ ],
+ "Especies marinas": [
+  "Marine species",
+  "Espécies marinhas"
+ ],
+ "Plantas acuáticas": [
+  "Aquatic plants",
+  "Plantas aquáticas"
+ ],
+ "Cultivos y riego": [
+  "Crops and irrigation",
+  "Cultivos e irrigação"
+ ],
+ "Qué se registró durante el derrame": [
+  "What was recorded during the spill",
+  "Registros durante o vazamento"
+ ],
+ "Descarga de agua con metales": [
+  "Discharge of water containing metals",
+  "Lançamento de água com metais"
+ ],
+ "Es el volumen que la empresa informó en su último balance. El modelo estima por separado las horas que faltan.": [
+  "This is the volume in the company’s final report. The model estimates the remaining hours separately.",
+  "Esse é o volume do último balanço da empresa. O modelo estima separadamente as horas restantes."
+ ],
+ "Manganeso en Junta Molina": [
+  "Manganese at Junta Molina",
+  "Manganês em Junta Molina"
+ ],
+ "La concentración máxima medida fue casi 149 veces la mediana previa al derrame (0,64 mg/L).": [
+  "The highest measured concentration was almost 149 times the median before the spill (0,64 mg/L).",
+  "A concentração máxima medida foi quase 149 vezes a mediana anterior ao vazamento (0,64 mg/L)."
+ ],
+ "Límite de manganeso para riego": [
+  "Manganese limit for irrigation",
+  "Limite de manganês para irrigação"
+ ],
+ "41 de 41": [
+  "41 of 41",
+  "41 de 41"
+ ],
+ "muestras": [
+  "samples",
+  "amostras"
+ ],
+ "En Junta Molina, todas las muestras del río superaron el límite de 0,20 mg/L para riego.": [
+  "In Junta Molina, all river samples exceeded the limit of 0,20 mg/L for irrigation.",
+  "Em Junta Molina, todas as amostras do rio ultrapassaram o limite de 0,20 mg/L para irrigação."
+ ],
+ "pH en Los Almendros": [
+  "pH at Los Almendros",
+  "pH em Los Almendros"
+ ],
+ "última lectura": [
+  "last reading",
+  "última leitura"
+ ],
+ "El 19 de diciembre marcaba 4,30. El pH por sí solo no indica cuánto manganeso queda.": [
+  "On December 19th, it marked 4,30. pH alone does not indicate how much manganese remains.",
+  "Em 19 de dezembro marcava 4,30. O pH por si só não indica quanto manganês fica."
+ ],
+ "Desde la cordillera hasta el mar": [
+  "From the Andes to the ocean",
+  "Da cordilheira ao mar"
+ ],
+ "El agua desciende desde unos": [
+  "The water flows from about",
+  "A água desce de cerca de"
+ ],
+ "hasta el océano Pacífico. Más de la mitad de ese desnivel se concentra en los primeros 30 kilómetros.": [
+  "to the Pacific Ocean. More than half of this drop occurs in the first 30 kilometers.",
+  "até o oceano Pacífico. Mais da metade desse desnível ocorre nos primeiros 30 quilômetros."
+ ],
+ "Ver hasta dónde llegó el manganeso": [
+  "See how far the manganese traveled",
+  "Ver até onde o manganês chegou"
+ ],
+ "El derrame en cifras": [
+  "The spill in numbers",
+  "O vazamento em números"
+ ],
+ "Entre el 25 de noviembre y el 20 de diciembre, la mayor concentración de manganeso total se registró en Túnel Ortiga, a 800 metros de la descarga. Allí se midieron": [
+  "From November 25 to December 20, the highest total manganese concentration was recorded at Túnel Ortiga, 800 m downstream of the discharge. The sample contained",
+  "Entre 25 de novembro e 20 de dezembro, a maior concentração de manganês total foi registrada em Túnel Ortiga, 800 m após o lançamento. A amostra continha"
+ ],
+ "mg/L y en Junta Molina el máximo fue de": [
+  "mg/L. The peak at Junta Molina was",
+  "mg/L. O máximo em Junta Molina foi de"
+ ],
+ "mg/L. En este último punto, la concentración estimada de manganeso disuelto llegó a": [
+  "mg/L. At Junta Molina, estimated dissolved manganese reached",
+  "mg/L. Em Junta Molina, a concentração estimada de manganês dissolvido chegou a"
+ ],
+ "veces el valor de referencia para la exposición breve de los organismos acuáticos.": [
+  "times the reference value for short-term exposure in aquatic organisms.",
+  "vezes o valor de referência para exposição de curta duração de organismos aquáticos."
+ ],
+ "Manganeso en Túnel Ortiga": [
+  "Manganese in Túnel Ortiga",
+  "Manganês em Túnel Ortiga"
+ ],
+ "veces la referencia para la vida acuática": [
+  "times the reference for aquatic life",
+  "Às vezes a referência para a vida aquática"
+ ],
+ "La muestra contenía 343 mg/L de manganeso total. La referencia para exposición prolongada es de 0,53 mg/L de manganeso disuelto. La comparación es aproximada porque solo una parte del metal está disuelta.": [
+  "The sample contained 343 mg/L of total manganese. The reference for prolonged exposure is 0,53 mg/L dissolved manganese. Comparison is approximate because only part of the metal is dissolved.",
+  "A amostra continha 343 mg/L de manganês total. A referência para exposição prolongada é de 0,53 mg/L de manganês dissolvido. A comparação é aproximada porque apenas uma parte do metal está disuelta."
+ ],
+ "Agua del río en Junta Molina": [
+  "River water in Junta Molina",
+  "Água do rio em Junta Molina"
+ ],
+ "veces el límite para el agua potable": [
+  "times the limit for drinking water",
+  "Às vezes o limite para a água potável"
+ ],
+ "La muestra del río alcanzó los 95,25 mg/L de manganeso. El límite para el agua potable es de 0,1 mg/L. La muestra se tomó en el río, antes del tratamiento.": [
+  "The river sample reached 95,25 mg/L of manganese. The limit for drinking water is 0,1 mg/L. The sample was taken in the river before treatment.",
+  "A amostra do rio atingiu os 95,25 mg/L de manganês. O limite para a água potável é de 0,1 mg/L. A amostra foi tomada no rio, antes do tratamento."
+ ],
+ "Volumen declarado por la empresa": [
+  "Volume declared by the company",
+  "Volume declarado pela empresa"
+ ],
+ "piscinas olímpicas": [
+  "Olympic pools",
+  "piscinas olímpicas"
+ ],
+ "Mayor caudal informado": [
+  "Increased reported water flow",
+  "Maior vazão informado"
+ ],
+ "piscinas olímpicas por hora": [
+  "Olympic pools per hour",
+  "piscinas olímpicas por hora"
+ ],
+ "Entre el 4 y el 5 de diciembre, la descarga promedió 648 litros por segundo. A ese ritmo se llenaría una piscina olímpica en poco más de una hora.": [
+  "Between 4 and 5 December, the discharge averaged 648 liters per second. At that rate an Olympic swimming pool would be filled in just over an hour.",
+  "Entre 4 e 5 de dezembro, a descarga promediou 648 litros por segundo. A esse ritmo encher-se-ia uma piscina olímpica em pouco mais de uma hora."
+ ],
+ "Duración de la exposición en Junta Molina": [
+  "Duration of exposure at Junta Molina",
+  "Duração da exposição em Junta Molina"
+ ],
+ "días por encima de la referencia": [
+  "days above reference",
+  "dias acima da referência"
+ ],
+ "Entre una muestra y la siguiente, el modelo estima cuánto varió la concentración. En total, el manganeso disuelto habría superado los 7,98 mg/L durante unas 295 horas.": [
+  "Between one sample and the next, the model estimates how much the concentration varied. Overall, the dissolved manganese would have exceeded 7,98 mg/L for about 295 hours.",
+  "Entre uma amostra e a seguinte, o modelo estima quanto variou a concentração. No total, o manganês dissolvido teria superado os 7,98 mg/L durante cerca de 295 horas."
+ ],
+ "Capacidad de las plantas de agua potable": [
+  "Capacity of drinking water plants",
+  "Capacidade das plantas de água potável"
+ ],
+ "veces la concentración máxima tratable": [
+  "times the maximum treatable concentration",
+  "Às vezes a concentração máxima tratável"
+ ],
+ "En Junta Molina, la concentración de manganeso llegó a 95,25 mg/L. Según los antecedentes de prensa, las plantas podían tratar hasta 1,2 mg/L.": [
+  "Manganese reached 95,25 mg/L at Junta Molina. Press reports put the treatment plants’ capacity at up to 1,2 mg/L.",
+  "O manganês chegou a 95,25 mg/L em Junta Molina. Segundo a imprensa, as estações conseguiam tratar até 1,2 mg/L."
+ ],
+ "Manganeso que habría llegado al mar": [
+  "Manganese that would have reached the sea",
+  "Manganês que teria chegado ao mar"
+ ],
+ "toneladas de manganeso": [
+  "tonnes of manganese",
+  "toneladas de manganês"
+ ],
+ "Hasta las 06:00 del 22 de diciembre, la simulación que mejor reproduce las muestras estima unas 56 toneladas por encima del aporte natural. El intervalo central del 90 % va de 9,8 a 430,5 toneladas.": [
+  "Until 06:00 on 22 December, the simulation that best reproduces the samples estimates about 56 tonnes above the natural input. The central interval of 90 % ranges from 9,8 to 430,5 tonnes.",
+  "Até às 06:00 de 22 de Dezembro, a simulação que melhor reproduz as amostras estima cerca de 56 toneladas acima da contribuição natural. O intervalo central de 90 % é de 9,8 para 430,5 toneladas."
+ ],
+ "Cronología del derrame": [
+  "Spill timeline",
+  "Cronologia do vazamento"
+ ],
+ "El primer derrame ocurrió el 25 de noviembre de 2026. El episodio más reciente comenzó la madrugada del 19 de diciembre y duró casi 48 horas, según Anglo American.": [
+  "The first spill occurred on November 25, 2026. According to Anglo American, the most recent discharge began early on December 19 and lasted almost 48 hours.",
+  "O primeiro vazamento ocorreu em 25 de novembro de 2026. Segundo a Anglo American, o episódio mais recente começou na madrugada de 19 de dezembro e durou quase 48 horas."
+ ],
+ "Del primer derrame a las lecturas del 22 de diciembre": [
+  "From the first spill to the December 22 readings",
+  "Do primeiro vazamento às leituras de 22 de dezembro"
+ ],
+ "Las barras muestran el caudal medio de agua con metales que Los Bronces informó para cada día, en litros por segundo (L/s). El gráfico de descargas muestra por separado los aportes que el modelo estima a partir de las mediciones del río.": [
+  "The bars show the average flow rate with metals that Los Bronces reported for each day, in liters per second (L/s). The discharge chart shows separately the contributions that the model estimates from river measurements.",
+  "As barras mostram o vazão médio de água com metais que os Bronces informou para cada dia, em litros por segundo (L/s). O gráfico de descargas mostra separadamente as contribuições que o modelo estima a partir das medições do rio."
+ ],
+ "El promedio del 20 de diciembre cubre hasta las 14:00, cuando termina el balance. La empresa informó que detuvo los vertidos a las 23:51. Para los días 21 y 22 no hay cifras de descarga en ese balance.": [
+  "The December 20 average covers until 14:00, when the report ends. The company reported that it stopped the discharges at 23:51. For the 21st and 22nd days there are no discharge figures in that report.",
+  "A média de 20 de dezembro cobre até às 14:00, quando o balanço termina. A empresa informou que parou os vertidos às 23:51. Para os dias 21 e 22 não há números de descarga nesse balanço."
+ ],
+ "Informe técnico": [
+  "Technical report",
+  "Relatório técnico"
+ ],
+ "¿Cómo llegó la solución ácida al estero?": [
+  "How did the acid solution get to the stream?",
+  "Como chegou a solução ácida ao estero?"
+ ],
+ "En Los Bronces se usa una solución ácida para extraer cobre del material acumulado en un botadero. El líquido que recoge el cobre se conoce como PLS y normalmente vuelve a la planta por un circuito cerrado. Con el deshielo, las piscinas perdieron capacidad para contenerlo.": [
+  "In Los Bronces, an acid solution is used to extract copper from the material accumulated in a waste rock pile. The liquid that collects copper is known as PLS and usually returns to the plant by a closed circuit. With the thaw, the pools lost capacity to contain it.",
+  "Em Los Bronces é usada uma solução ácida para extrair cobre do material acumulado em um botadero. O líquido que recolhe o cobre é conhecido como PLS e geralmente retorna à planta por um circuito fechado. Com o degelo, as piscinas perderam capacidade para contê-lo."
+ ],
+ "Según la empresa, se acumularon 12 metros de nieve en vez de los 7 habituales y era difícil prever la magnitud del deshielo. La Superintendencia del Medio Ambiente (SMA) señaló que el permiso ambiental ya contemplaba deshielos de esa magnitud y que la empresa actuó tarde.": [
+  "According to the company, 12 meters of snow accumulated instead of the usual 7 meters and it was difficult to predict the magnitude of the thaw. The Environmental Superintendent (SMA) noted that the environmental permit already contemplated thaws of that magnitude and that the company acted late.",
+  "De acordo com a empresa, 12 metros de neve foram acumulados em vez dos 7 habituais e era difícil prever a magnitude do degelo. A Superintendência do Ambiente (SMA) apontou que a autorização ambiental já contemplava degelos dessa magnitude e que a empresa agiu tarde."
+ ],
+ "Datos y estimación": [
+  "Data and estimate",
+  "Dados e estimativas"
+ ],
+ "¿Cuánta agua con metales vertió Los Bronces al estero San Francisco?": [
+  "How much water containing metals did Los Bronces discharge into the San Francisco stream?",
+  "Quanta água com metais Los Bronces lançou no riacho San Francisco?"
+ ],
+ "Las barras azules indican cuántos litros de agua con metales por segundo declaró la empresa. En naranja aparece el aporte adicional que el modelo estima a partir de las muestras del río. La barra violeta representa las últimas horas sin balance.": [
+  "The blue bars indicate how many liters of water with metals per second the company declared. In orange appears the additional contribution that the model estimates from the samples of the river. The violet bar represents the last hours without balance.",
+  "As barras azuis indicam quantos litros de água com metais por segundo declarou a empresa. Em laranja aparece a contribuição adicional que o modelo estima a partir das amostras do rio. A barra violeta representa as últimas horas sem balanço."
+ ],
+ "¿Qué pasó el 19 y el 20 de diciembre?": [
+  "What happened on December 19 and 20?",
+  "O que aconteceu em 19 e 20 de dezembro?"
+ ],
+ "¿Qué se sabe de las últimas horas?": [
+  "What about the last few hours?",
+  "O que se sabe das últimas horas?"
+ ],
+ "¿Qué significa el aporte en naranja?": [
+  "What does the orange contribution mean?",
+  "O que significa a contribuição em laranja?"
+ ],
+ "Calidad del agua antes y durante el derrame": [
+  "Water quality before and during the spill",
+  "Qualidade da água antes e durante o vazamento"
+ ],
+ "La empresa entregó a la Superintendencia del Medio Ambiente (SMA) los resultados de las muestras que tomó en 2026. Las más recientes son del 20 de diciembre, aunque la fecha varía según el lugar y el parámetro.": [
+  "The company submitted its 2026 sampling results to the SMA. The latest samples are from December 20. Dates vary by location and parameter.",
+  "A empresa enviou à SMA os resultados das amostras de 2026. As mais recentes são de 20 de dezembro. A data varia conforme o local e o parâmetro."
+ ],
+ "¿Qué cambió en Los Almendros?": [
+  "What changed in Los Almendros?",
+  "O que mudou em Los Almendros?"
+ ],
+ "El 19 de diciembre a las 10:44, la estación registró un pH de 4,30 y una conductividad de 1.725,6 µS/cm. El 22 a las 10:44, el agua era menos ácida y conducía menos electricidad. Estas lecturas por sí solas no indican cuánto manganeso quedó en el río.": [
+  "On December 19 at 10:44, the station recorded a pH of 4,30 and a conductivity of 1.725,6 μS/cm. On 22nd at 10:44 the water was less acidic and was driving less electricity. These readings alone do not indicate how much manganese remained in the river.",
+  "Em 19 de dezembro às 10:44, a estação registrou um pH de 4,30 e uma condutividade de 1.725,6 μS/cm. O 22 às 10:44, a água era menos ácida e conduzia menos eletricidade. Estas leituras por si sós não indicam quanto manganês ficou no rio."
+ ],
+ "pH del agua": [
+  "pH of water",
+  "pH da água"
+ ],
+ "El pH subió desde 4,30": [
+  "The pH rose from 4,30",
+  "O pH subiu de 4,30"
+ ],
+ "Conductividad": [
+  "Conductivity",
+  "Condutas"
+ ],
+ "Antes registraba 1.725,6 µS/cm": [
+  "Previously, it was 1.725,6 μS/cm",
+  "Antes registrava 1.725,6 μS/cm"
+ ],
+ "Caudal del río": [
+  "River flow rate",
+  "Vazão do rio"
+ ],
+ "El 19 a las 10:44 era de 18,24 m³/s": [
+  "The 19 at 10: 44 was 18,24 m³/s",
+  "El 19 a las 10:44 era de 18,24 m³/s"
+ ],
+ "Acidez del agua": [
+  "Water acidity",
+  "Acidez da água"
+ ],
+ "Conductividad del agua": [
+  "Water conductivity",
+  "Conduta da Água"
+ ],
+ "Lecturas preliminares de la Dirección General de Aguas (DGA) cada 30 minutos, recopiladas por": [
+  "Preliminary readings by the Directorate General of Waters (DGA) every 30 minutes, compiled by",
+  "Leituras preliminares da Direcção-Geral das Águas (DGA) a cada 30 minutos, coletadas por"
+ ],
+ "bajo licencia": [
+  "under license",
+  "sob licença"
+ ],
+ ". Última lectura del 22 de diciembre de 2026 a las 10:44.": [
+  ". Last reading from December 22, 2026 at 10:44.",
+  "Última leitura de 22 de dezembro de 2026 às 10:44."
+ ],
+ "¿Cuánto cambió la calidad del agua?": [
+  "How much did water quality change?",
+  "Quanto mudou a qualidade da água?"
+ ],
+ "Elige un punto de muestreo y un parámetro para comparar la última medición con los valores registrados en ese mismo lugar antes del 25 de noviembre.": [
+  "Choose a sampling point and a parameter to compare the last measurement with the values recorded at that same location before November 25.",
+  "Escolha um ponto de amostragem e um parâmetro para comparar a última medição com os valores registados nesse mesmo local antes de 25 de novembro."
+ ],
+ "Punto": [
+  "Location",
+  "Ponto"
+ ],
+ "Parámetro": [
+  "Parameter",
+  "Parâmetro"
+ ],
+ "Cobre total": [
+  "Total copper",
+  "Cobre total"
+ ],
+ "Sulfato": [
+  "Sulphate",
+  "Sulfato"
+ ],
+ "Hierro total": [
+  "Total iron",
+  "Ferro total"
+ ],
+ "Arsénico total": [
+  "Total arsenic",
+  "Arsénico total"
+ ],
+ "Aluminio total": [
+  "Total aluminium",
+  "Alumínio total"
+ ],
+ "Zinc total": [
+  "Total Zinc",
+  "Zinco total"
+ ],
+ "Cloruro": [
+  "Chloride",
+  "Cloreto"
+ ],
+ "Registros históricos de la Dirección General de Aguas (DGA)": [
+  "Historical records of the Directorate-General for Waters (DGA)",
+  "Registos históricos da Direcção-Geral das Águas (DGA)"
+ ],
+ "Estación": [
+  "Station",
+  "Estação"
+ ],
+ "Medición": [
+  "Measurement",
+  "Medição"
+ ],
+ "¿Cómo variaron las mediciones en cada punto?": [
+  "How did the measurements vary at each point?",
+  "Como as medições variaram em cada ponto?"
+ ],
+ "Manganeso disuelto": [
+  "Dissolved manganese",
+  "Manganês dissolvido"
+ ],
+ "Comparar con": [
+  "Compare with",
+  "Comparar com"
+ ],
+ "Salvo en el gráfico de pH, cada marca del eje vertical representa diez veces el valor de la anterior. Esta escala permite comparar las concentraciones bajas con los máximos del derrame.": [
+  "Except in the pH graph, each vertical axis mark represents ten times the value of the previous one. This scale allows comparison of low concentrations with the peaks of the spill.",
+  "Salvo no gráfico de pH, cada marca do eixo vertical representa dez vezes o valor da anterior. Esta escala permite comparar as concentrações baixas com os máximos do vertido."
+ ],
+ "¿Cuántas muestras quedaron fuera de los límites?": [
+  "How many samples were out of bounds?",
+  "Quantas amostras ficaram fora dos limites?"
+ ],
+ "La tabla incluye las muestras tomadas desde el 25 de noviembre. Cuando hay un límite máximo, la tabla muestra el resultado de dividir la medición más alta por ese límite.": [
+  "The table includes the samples taken since November 25th. When there is a maximum limit, the table shows the result of dividing the highest measurement by that limit.",
+  "A tabela inclui as amostras colhidas desde 25 de novembro. Quando há um limite máximo, a tabela mostra o resultado de dividir a medida mais alta por esse limite."
+ ],
+ "Límite de referencia": [
+  "Reference limit",
+  "Limite de referência"
+ ],
+ "Valor": [
+  "Value",
+  "Valor"
+ ],
+ "Muestras": [
+  "Samples",
+  "Mostrar"
+ ],
+ "Fuera del límite": [
+  "Out of bounds",
+  "Fora do limite"
+ ],
+ "Máximo ÷ límite": [
+  "Maximum limit",
+  "Máximo ÷ limite"
+ ],
+ "Estado": [
+  "State",
+  "Estado"
+ ],
+ "¿Qué otras sustancias aumentaron en el río?": [
+  "What other substances increased in the river?",
+  "Que outras substâncias aumentaram no rio?"
+ ],
+ "Desde enero de 2026, la empresa mide 86 parámetros en cada punto. Las barras comparan el valor máximo durante el derrame con la mediana de los meses anteriores. Las más claras corresponden a sustancias que antes casi siempre estaban por debajo del límite de detección. En esos casos, el aumento real podría ser mayor.": [
+  "Since January 2026, the company measures 86 parameters at each point. Bars compare the maximum value during the spillage with the median of the previous months. Clearest ones correspond to substances that were almost always below the detection limit previously. In such cases, the actual increase could be greater.",
+  "Desde janeiro de 2026, a empresa mede 86 parâmetros em cada ponto. As barras comparam o valor máximo durante o vertido com a mediana dos meses anteriores. As mais claras correspondem a substâncias que antes quase sempre estavam abaixo do limite de detecção. Nesses casos, o aumento real poderia ser maior."
+ ],
+ "Mediciones de otras instituciones": [
+  "Measurements of other institutions",
+  "Medições de outras instituições"
+ ],
+ "Distintas instituciones tomaron muestras entre la cordillera y Quinta Normal. Como las fechas, los horarios y los métodos de análisis varían, comparar estos valores no permite seguir el recorrido de una misma descarga.": [
+  "Different institutions took samples between the mountain range and Quinta Normal. As the dates, schedules and methods of analysis vary, comparing these values does not allow to follow the path of the same download.",
+  "Distintas instituições tomaram amostras entre a cordilheira e Quinta Normal. Como as datas, os horários e os métodos de análise variam, comparar esses valores não permite seguir o percurso de uma mesma descarga."
+ ],
+ "Resultado": [
+  "Outcome",
+  "Resultado"
+ ],
+ "Referencia": [
+  "Reference",
+  "Referência"
+ ],
+ "Estimación": [
+  "estimate",
+  "Estimativa"
+ ],
+ "Manganeso estimado en Los Almendros": [
+  "Estimated Manganese in Los Almendros",
+  "Manganês estimado em Los Almendros"
+ ],
+ "A partir de la conductividad, el modelo estimó 3,45 mg/L de manganeso el 21 de diciembre a las 09:44. Ahí termina esta serie. La franja muestra la incertidumbre de la estimación. Para las horas siguientes solo hay lecturas de otros parámetros.": [
+  "Using conductivity, the model estimated 3,45 mg/L of manganese at 09:44 on December 21. The band indicates uncertainty. Later readings cover other parameters only.",
+  "Com base na condutividade, o modelo estimou 3,45 mg/L de manganês às 09:44 de 21 de dezembro. A faixa indica a incerteza. As leituras seguintes cobrem apenas outros parâmetros."
+ ],
+ "¿Cuánta agua llevaba el Mapocho en Los Almendros?": [
+  "How much water did Mapocho carry in Los Almendros?",
+  "Quanta água levava o Mapocho em Los Almendros?"
+ ],
+ "El 22 de diciembre a las 10:44, por Los Almendros pasaban 17,37 m³ de agua por segundo. Este es el caudal del río. En Cronología puedes consultar cuánto vertió la faena al estero.": [
+  "At 10:44 on December 22 the river flow at Los Almendros was 17,37 m³/s. See the timeline for the mine discharge rate.",
+  "Às 10:44 de 22 de dezembro, a vazão do rio em Los Almendros era de 17,37 m³/s. A cronologia mostra a vazão lançada pela mineradora no riacho."
+ ],
+ "¿Cuánto manganeso se midió en cada lugar?": [
+  "How much manganese was measured in each place?",
+  "Quanto manganês se mediu em cada lugar?"
+ ],
+ "Entre el 26 de noviembre y el 1 de diciembre, el manganeso pasó de": [
+  "Between November 26 and December 1, the manganese went from",
+  "Entre 26 de novembro e 1 de dezembro, o manganês passou de"
+ ],
+ "10,9 a 45,05 mg/L": [
+  "10,9 to 45,05 mg/L",
+  "10,9 a 45,05 mg/L"
+ ],
+ "en La Disputada y de": [
+  "in La Disputada y de",
+  "no La Disputada e em"
+ ],
+ "1,542 a 8,233 mg/L": [
+  "1,542 to 8,233 mg/L",
+  "1,542 a 8,233 mg/L"
+ ],
+ "en Camino El Bajo. En Junta Molina, el máximo medido los días 19 y 20 de diciembre fue de": [
+  "in Camino El Bajo. In Junta Molina, the maximum measured on 19 and 20 December was",
+  "em Caminho O Baixo. Em Junta Molina, o máximo medido nos dias 19 e 20 de dezembro foi de"
+ ],
+ ", algo más del doble de los 46,98 mg/L registrados entre el 2 y el 8. El primer período tiene 13 muestras y el segundo, solo dos. Se desconoce cuánto duraron esos máximos.": [
+  ", slightly more than twice the 46,98 mg/L recorded between 2 and 8. The first period has 13 samples and the second, only two. It is not known how long these maximums lasted.",
+  ", algo mais do dobro dos 46,98 mg/L registrados entre 2 e 8. O primeiro período tem 13 amostras e o segundo, apenas duas. Desconhece-se quanto duraram esses máximos."
+ ],
+ "Muestra": [
+  "Sample",
+  "Mostrar"
+ ],
+ "Lugar": [
+  "Place",
+  "Local"
+ ],
+ "Agua": [
+  "Water",
+  "Água"
+ ],
+ "Manganeso": [
+  "Manganese",
+  "Manganês"
+ ],
+ "Veces el límite de riego": [
+  "Multiple of the irrigation limit",
+  "Vezes o limite de irrigação"
+ ],
+ "Fuente": [
+  "Source",
+  "Fonte"
+ ],
+ "Sin cifra en mg/L": [
+  "No mg/L figure",
+  "Sem cifra em mg/L"
+ ],
+ "Bocatoma": [
+  "Water intake",
+  "Captação de água"
+ ],
+ "Documento difundido por ADN": [
+  "Document disseminated by DNA",
+  "Documento divulgado por ADN"
+ ],
+ "SNIFA · documento 29": [
+  "SNIFA · document 29",
+  "SNIFA · Documento 29"
+ ],
+ "SNIFA · muestra de las 10:44": [
+  "SNIFA · sample of 10:44",
+  "SNIFA · mostra das 10:44"
+ ],
+ "SNIFA · muestra de las 10:06": [
+  "SNIFA · sample of 10:06",
+  "SNIFA · mostra das 10:06"
+ ],
+ "Se compara cada muestra con los 0,20 mg/L de la NCh 1333 para riego. En Corral Quemado el municipio informó el resultado como múltiplo del límite. Una muestra del río no demuestra la concentración dentro de un canal cercano. Los resultados de la tabla se presentan por separado de la calibración del modelo.": [
+  "Each sample is compared to the 0,20 mg/L of NCh 1333 for irrigation. In Corral Burned the municipality reported the result as multiple of the limit. A river sample does not demonstrate the concentration within a nearby canal. The results of the table are presented separately from the calibration of the model.",
+  "Compara-se cada amostra com os 0,20 mg/L da NCh 1333 para irrigação. Em Corral Queimado o município informou o resultado como múltiplo do limite. Uma amostra do rio não demonstra a concentração dentro de um canal próximo. Os resultados da tabela são apresentados separadamente da calibração do modelo."
+ ],
+ "Consultar las estimaciones junto a las bocatomas →": [
+  "Consult estimates next to water intakes →",
+  "Consultar as estimativas junto às tomadas de água →"
+ ],
+ "¿Qué otros metales se encontraron en el agua?": [
+  "What other metals were found in the water?",
+  "Que outros metais foram encontrados na água?"
+ ],
+ "El 1 de diciembre, los nueve metales analizados en esta tabla superaron sus respectivos límites de riego en La Disputada. En Camino El Bajo, después de la confluencia con el Molina, tanto el cobre como el manganeso superaron 40 veces su límite.": [
+  "On December 1, the nine metals analyzed in this table exceeded their respective irrigation limits in La Disputada. In Camino El Bajo, after the confluence with Molina, both copper and manganese exceeded their limit 40 times.",
+  "Em 1 de dezembro, os nove metais analisados nesta tabela superaram seus respectivos limites de irrigação em La Disputada. Em Caminho El Baixo, após a confluência com o Molina, tanto o cobre como o manganês ultrapassaram 40 vezes seu limite."
+ ],
+ "Cobre": [
+  "Copper",
+  "Cobre"
+ ],
+ "Aluminio": [
+  "Aluminum",
+  "Alumínio"
+ ],
+ "Cobalto": [
+  "Cobalt",
+  "Cobalto"
+ ],
+ "Bajo el límite": [
+  "Under the limit",
+  "Sob o limite"
+ ],
+ "Hierro": [
+  "Iron",
+  "Ferro"
+ ],
+ "Zinc": [
+  "Zinc",
+  "Zinco"
+ ],
+ "Cadmio": [
+  "Cadmium",
+  "Cádmio"
+ ],
+ "Plata": [
+  "Silver",
+  "Prata"
+ ],
+ "Níquel": [
+  "Nickel",
+  "Níquel"
+ ],
+ "Cada cifra indica cuántas veces se alcanzó el límite de riego para ese metal. En Camino El Bajo, la diferencia del zinc respecto del límite es menor que la incertidumbre de la medición. Resultados de AirTestLab publicados por la": [
+  "Each figure indicates how many times the irrigation limit was reached for that metal. In Camino El Bajo, the difference in zinc from the limit is less than the uncertainty of the measurement. AirTestLab results published by the",
+  "Cada número indica quantas vezes foi atingido o limite de irrigação para esse metal. No Caminho El Baixo, a diferença do zinco em relação ao limite é menor que a incerteza da medição. Resultados da AirTestLab publicados pela"
+ ],
+ "Municipalidad de Lo Barnechea": [
+  "Municipality of Lo Barnechea",
+  "Municipalidade de Lo Barnechea"
+ ],
+ "Prensa": [
+  "Press",
+  "Imprensa"
+ ],
+ "Otras cifras publicadas": [
+  "Other figures published",
+  "Outros números publicados"
+ ],
+ "Esta tabla conserva los antecedentes publicados por otras fuentes. Algunos se repiten en la comparación anterior. Cuando se desconoce el día de la muestra, se muestra la fecha de publicación.": [
+  "This table retains the background published by other sources. Some are repeated in the previous comparison. When the day of the sample is unknown, the date of publication is shown.",
+  "Esta tabela conserva os antecedentes publicados por outras fontes. Alguns se repetem na comparação anterior. Quando o dia da amostra é desconhecido, a data de publicação é mostrada."
+ ],
+ "Fecha": [
+  "Date",
+  "Data"
+ ],
+ "Resultado (mg/L o múltiplo)": [
+  "Result (mg/L or multiple)",
+  "Resultado (mg/L ou múltiplo)"
+ ],
+ "Quién midió": [
+  "Who measured",
+  "Quem mediu"
+ ],
+ "Observaciones": [
+  "Observations",
+  "Observações"
+ ],
+ "Canales de riego": [
+  "Irrigation canals",
+  "Canais de irrigação"
+ ],
+ "En cada canal puedes ver cuánto tardaría el agua en recorrerlo y cómo se dispersarían nueve metales.": [
+  "See how long water would take to travel through each canal and how nine metals would spread.",
+  "Veja quanto tempo a água levaria para percorrer cada canal e como nove metais se dispersariam."
+ ],
+ "Descargar los 906 registros ↓": [
+  "Download all 906 records ↓",
+  "Baixar os 906 registros ↓"
+ ],
+ "Simulación hipotética": [
+  "Hypothetical simulation",
+  "Simulação hipotética"
+ ],
+ "Faltan mediciones para reconstruir el avance dentro de cada canal.": [
+  "There are too few measurements to reconstruct the spill inside each canal.",
+  "Faltam medições para reconstruir o avanço do vazamento em cada canal."
+ ],
+ "Las cifras suponen que circula agua y que los metales entran al inicio del tramo. No confirman que el derrame haya llegado a ese lugar.": [
+  "The model assumes that water is flowing and that metals enter at the start of the reach. The results cannot confirm whether the spill reached that location.",
+  "O modelo supõe que a água circula e que os metais entram no início do trecho. Os resultados não confirmam que o vazamento chegou ao local."
+ ],
+ "Buscar entre 906 registros": [
+  "Search 906 records",
+  "Pesquisar em 906 registros"
+ ],
+ "Río o sistema": [
+  "River or system",
+  "Rio ou sistema"
+ ],
+ "Toda la cuenca del Maipo": [
+  "Entire Maipo basin",
+  "Toda a bacia do Maipo"
+ ],
+ "Río Mapocho · 87": [
+  "Mapocho River · 87",
+  "Rio Mapocho · 87"
+ ],
+ "Maipo, tercera sección · 49": [
+  "Maipo, third section · 49",
+  "Maipo, terceira seção · 49"
+ ],
+ "Mallarauco · 12 canales": [
+  "Mallarauco · 12 canals",
+  "Mallarauco · 12 canais"
+ ],
+ "Primer tramo del Mapocho": [
+  "Upper Mapocho",
+  "Primeiro trecho do Mapocho"
+ ],
+ "Tercera sección del Mapocho": [
+  "Third section of the Mapocho",
+  "Terceira seção do Mapocho"
+ ],
+ "San Carlos y sus derivados": [
+  "San Carlos and its branches",
+  "San Carlos e seus ramais"
+ ],
+ "Tipo de registro": [
+  "Record type",
+  "Tipo de registro"
+ ],
+ "Todos los registros": [
+  "All records",
+  "Todos os registros"
+ ],
+ "Captaciones directas": [
+  "Direct intakes",
+  "Captações diretas"
+ ],
+ "Ramales y derivados": [
+  "Branches and offshoots",
+  "Ramais e derivações"
+ ],
+ "Con estimación en el río": [
+  "With a river estimate",
+  "Com estimativa no rio"
+ ],
+ "Con trayecto desde la toma": [
+  "With a route from the intake",
+  "Com percurso desde a captação"
+ ],
+ "Con aviso de cierre en la zona": [
+  "With a local closure notice",
+  "Com aviso de fechamento na região"
+ ],
+ "Limpiar filtros": [
+  "Clear filters",
+  "Limpar filtros"
+ ],
+ "Si la toma de Romero hubiera seguido abierta": [
+  "If Romero had been taken, he would have remained open",
+  "Se a toma de Romero tivesse seguido aberta"
+ ],
+ "· El modelo estima": [
+  "· The model estimates",
+  "· O modelo estima"
+ ],
+ "a 6,43 km de la toma. El viaje hasta ese punto tardaría 2 h 58 min. Se desconoce si ingresó agua del río.": [
+  "a 6,43 km de la toma. El viaje hasta ese punto tardaría 2 h 58 min. Se desconoce si ingresó agua del río.",
+  "a 6,43 km da toma. A viagem até esse ponto demoraria 2 h 58 min. Desconhece-se se ele entrou água do rio."
+ ],
+ "906 registros": [
+  "906 records",
+  "906 registros"
+ ],
+ "Metal disuelto": [
+  "Dissolved metal",
+  "Metal dissolvido"
+ ],
+ "Ver toda la red": [
+  "View full network",
+  "Ver toda a rede"
+ ],
+ "Río · Manganeso total (mg/L)": [
+  "River · Total manganese (mg/L)",
+  "Rio · Manganês total (mg/L)"
+ ],
+ "Canales · manganeso disuelto": [
+  "Canals · dissolved manganese",
+  "Canais · manganês dissolvido"
+ ],
+ "(% del valor inicial)": [
+  "(% of initial level)",
+  "(% do valor inicial)"
+ ],
+ "La línea continua muestra el manganeso del río a la hora indicada. En cada canal, los colores punteados muestran cuánto queda de la concentración inicial cuando el centro de la descarga pasa por cada lugar. El círculo sigue su avance. Los tramos violetas carecen de una estimación local.": [
+  "The solid line shows river manganese at the selected time. The dashes on each canal show the percentage of the initial concentration remaining as the center of the pulse passes each location. The circle follows its movement. Purple sections have no local estimate.",
+  "A linha contínua mostra o manganês no rio no horário escolhido. Nos canais, os traços coloridos indicam a porcentagem da concentração inicial que resta quando o centro da descarga passa por cada ponto. O círculo acompanha seu avanço. Os trechos em roxo não têm estimativa local."
+ ],
+ "¿Cómo cambia la concentración a lo largo del canal?": [
+  "How does the concentration change along the canal?",
+  "Como a concentração varia ao longo do canal?"
+ ],
+ "Descargar la serie del metal seleccionado ↓": [
+  "Download the selected metal series ↓",
+  "Baixar a série do metal selecionado ↓"
+ ],
+ "Descargar las 8.154 simulaciones ↓": [
+  "Download all 8.154 simulations ↓",
+  "Baixar as 8.154 simulações ↓"
+ ],
+ "Descargar los 107 escenarios con toma abierta ↓": [
+  "Download the 107 open-intake scenarios ↓",
+  "Baixar os 107 cenários com captação aberta ↓"
+ ],
+ "Qué calcula la simulación y qué se desconoce": [
+  "What the simulation estimates and what remains unknown",
+  "O que a simulação estima e o que ainda não sabemos"
+ ],
+ "El pulso representa una descarga breve. Su centro avanza con el agua y su concentración máxima disminuye al dispersarse. El cálculo empieza en el extremo del tramo dibujado, a la hora cero del ejercicio. Ese reloj es independiente de la fecha del derrame.": [
+  "The pulse represents a short discharge. Its center advances with water and its maximum concentration decreases when it is dispersed. The calculation begins at the end of the drawn stretch, at the zero hour of exercise. That clock is independent of the date of the spill.",
+  "O pulso representa uma descarga breve. O seu centro avança com a água e sua concentração máxima diminui ao se dispersar. O cálculo começa na extremidade do trecho desenhado, na hora zero do exercício. Esse relógio é independente da data do vertido."
+ ],
+ "Se usa el segmento continuo más largo de cada trazado. El sentido se orienta hacia el interior del canal si se reconoce una toma o conexión cercana. Cuando falta ese dato se usa el orden de los vértices. Para Lo Matta se ilustra un tramo hipotético de 5 km, sin ubicación geográfica.": [
+  "The longest continuous segment of each route is used. The direction is oriented towards the interior of the canal if a nearby socket or connection is recognized. When this data is missing, the order of the vertices is used. For Lo Matta a hypothetical stretch of 5 km is illustrated, without geographical location.",
+  "É usado o segmento contínuo mais longo de cada traçado. O sentido se orienta para o interior do canal se for reconhecido uma captação ou ligação próxima. Quando falta esse dado é usado a ordem dos vértices. Para Lo Matta, é ilustrada uma parcela hipotético de 5 km, sem localização geográfica."
+ ],
+ "Se usa una sección trapezoidal de talud 1 a 1. Cuando faltan aforos, el modelo supone una pendiente de 0,05 % y una rugosidad de Manning de 0,025. Estima la velocidad media como R": [
+  "A trapezoidal section of slope 1 to 1 is used. When there is a shortage of seats, the model represents a slope of 0,05 % and a roughness of Manning of 0,025. Estimates the average speed as R",
+  "Uma seção trapezoidal de talud 1 a 1. Quando faltam aforos, o modelo supõe uma pendente de 0,05 % e uma rugosidade de Manning de 0,025. Estima a velocidade média como R"
+ ],
+ "√S/n y el caudal como el área mojada multiplicada por esa velocidad. R es el radio hidráulico. Las dimensiones dependen del tipo de canal y son ilustrativas.": [
+  "The water flow as the wet area multiplied by that speed. R is the hydraulic radius. Dimensions depend on the type of canal and are illustrative.",
+  "√S/n e o vazão como a área molhada multiplicada por essa velocidade. R é o raio hidráulico. As dimensões dependem do tipo de canal e são ilustrativas."
+ ],
+ "Método de la FAO": [
+  "FAO method",
+  "Método da FAO"
+ ],
+ "En Las Mercedes se usa la": [
+  "In Las Mercedes the",
+  "Em LLas Mercedes é usada a"
+ ],
+ "media histórica de Carena": [
+  "historical media of Carena",
+  "Média histórica de Carena"
+ ],
+ "de 10,16 m³/s como referencia. La velocidad se obtiene al dividir ese caudal por la sección supuesta. Se desconoce el caudal real durante el derrame.": [
+  "of 10,16 m³/s as a reference. The flow rate divided by the assumed cross section gives the velocity. Flow during the spill is unknown.",
+  "de 10,16 m³/s como referência. A velocidade é a vazão dividida pela área da seção presumida. A vazão durante o vazamento é desconhecida."
+ ],
+ "En los 107 puntos con una ruta desde la toma se calcula por separado cuánto manganeso total habría llegado desde el río si la toma hubiera seguido abierta. Se aplica a toda la ruta la velocidad estimada para el tramo de destino y se desplaza la serie del río por el tiempo de viaje, sin pérdidas ni mezcla. La tabla de nueve metales usa otro escenario, una descarga breve al comienzo de cada tramo.": [
+  "In the 107 points with a route from the intake, it is calculated separately how much total manganese would have arrived from the river if the intake had remained open. The estimated speed for the stretch of destination is applied to the entire route and the series of the river is moved by the travel time, without loss or mixture. The nine-metal table uses another scenario, a brief discharge at the beginning of each stretch.",
+  "Nos 107 pontos com uma rota desde a toma, calcula-se separadamente quanto manganês total teria chegado desde o rio se a toma tivesse seguido aberta. Aplica-se a toda a rota a velocidade estimada para o trecho de destino e desloca-se a série do rio pelo tempo de viagem, sem perdas ou mistura. A tabela de nove metais usa outro cenário, uma descarga breve no início de cada trecho."
+ ],
+ "Los nueve metales se tratan como trazadores disueltos conservativos. Con iguales supuestos siguen la misma trayectoria. No se modelan reacciones químicas, sedimentación, adsorción, aportes laterales, compuertas ni reparto entre predios. El cálculo omite la concentración de fondo. El resultado no sirve para decidir si se puede regar.": [
+  "The nine metals are treated as dissolving conservative tracers. With equal assumptions they follow the same path. Chemical reactions, sedimentation, adsorption, lateral inputs, floodgates or distribution between properties are not modelled. The calculation omits the background concentration. The result does not serve to decide if it can be watered.",
+  "Os nove metais são tratados como traçadores dissolvidos conservativos. Com iguais pressupostos seguem a mesma trajetória. Não se modelam reações químicas, sedimentação, adsorção, contribuições laterais, comportas ou repartição entre predios. O cálculo omite a concentração de fundo. O resultado não serve para decidir se pode regar."
+ ],
+ "Consulta las referencias sobre": [
+  "Refers to references on",
+  "Consulta as referências sobre"
+ ],
+ "tiempos de viaje y dispersión del USGS": [
+  "USGS travel and dispersal times",
+  "tempo de viagem e dispersão do USGS"
+ ],
+ "y sobre": [
+  "and on",
+  "e sobre"
+ ],
+ "transporte de un pulso gaussiano": [
+  "transport of a Gaussian pulse",
+  "transporte de um pulso gaussiano"
+ ],
+ "¿Qué se sabe del derrame en este sector?": [
+  "What do we know about the spill in this area?",
+  "O que sabemos sobre o vazamento nesta região?"
+ ],
+ "Canal con captación directa · 12,74 km de trazado": [
+  "Canal with direct catch · 12,74 km of route",
+  "Canal com captação direta · 12,74 km de traçado"
+ ],
+ "Km 98,81 del recorrido": [
+  "Km 98,81 of the route",
+  "Km 98,81 do percurso"
+ ],
+ "Estado sin confirmar": [
+  "Status unconfirmed",
+  "Situação não confirmada"
+ ],
+ "No se encontró un aviso individual para este canal.": [
+  "No individual closure notice was found for this canal.",
+  "Não foi encontrado um aviso específico para este canal."
+ ],
+ "Derrame · 22 dic · 06:00": [
+  "Drain · 22 Dec · 06:00",
+  "Derrame · 22 dic · 06: 00"
+ ],
+ "Hora seleccionada": [
+  "Selected time",
+  "Horário selecionado"
+ ],
+ "Máximo antes del 19 dic": [
+  "Peak before Dec 19",
+  "Máximo antes de 19 de dez."
+ ],
+ "Máximo desde el 19 dic": [
+  "Peak from Dec 19 onward",
+  "Máximo a partir de 19 de dez."
+ ],
+ "La curva muestra el manganeso en el río junto a la bocatoma. Para saber cuánto entró al canal se necesitan datos de apertura y caudal.": [
+  "The curve shows manganese in the river at the intake. Estimating how much entered the canal requires flow and opening records.",
+  "A curva mostra o manganês no rio junto à captação. Para saber quanto entrou no canal, são necessários dados de abertura e vazão."
+ ],
+ "Ver el escenario del derrame con la toma abierta →": [
+  "View the spill scenario with the intake open →",
+  "Ver o cenário do vazamento com a captação aberta →"
+ ],
+ "Cierre de Las Mercedes →": [
+  "Las Mercedes closure →",
+  "Fechamento de Las Mercedes →"
+ ],
+ "Cultivos y riego →": [
+  "Crops and irrigation →",
+  "Cultivos e irrigação →"
+ ],
+ "Catastro, fuentes y cobertura del modelo del río": [
+  "Land, sources and coverage of the river model",
+  "Catastro, fontes e cobertura do modelo do rio"
+ ],
+ "La CNR identifica": [
+  "CNR identifies",
+  "A CNR identifica"
+ ],
+ "con código de cuenca 057. Se añadió el recorrido de Cauce Unión del mapa de la Asociación de Canalistas de Mallarauco y la ficha de Lo Matta del primer tramo del Mapocho. Algunos trazados son partes de un mismo sistema. El listado no equivale al número de captaciones ni de canales activos.": [
+  "with basin code 057. The route of Canuce Unión from the map and information about Lo Matta's first instalment have been added to its list, but some are parts for a single system as an important figure that does not mean how many catchments or active canals can be found at this stage)",
+  "Com o código de bacia 057. O percurso de Cauce União foi adicionado do mapa da Associação de Canais de Mallarauco e a ficha de Lo Matta do primeiro trecho do Mapocho. Alguns traçados são partes de um mesmo sistema. A lista não equivale ao número de captações ou de canais ativos."
+ ],
+ "Entre los": [
+  "Among the",
+  "Entre os"
+ ],
+ "del San Francisco, el Mapocho y la tercera sección del Maipo hay 42 captaciones directas y 100 ramales. Se pudieron asociar 41 bocatomas. El modelo del río permite estimar la concentración junto a 35 y simular el viaje desde la toma hasta 107 destinos, incluida la red de ramales. El": [
+  "The Mapocho and the third section of the Maipo are 42 direct and 100 branch captures. 41 water intakes could be associated. The model of the river allows to estimate the concentration next to 35 and simulate the journey from the intake up to 107 destinations, including the network of branches.",
+  "do São Francisco, o Mapocho e a terceira seção do Maipo existem 42 captações diretas e 100 ramais. Foram associadas 41 tomas de água. O modelo do rio permite estimar a concentração junto a 35 e simular a viagem desde a captação até 107 destinos, incluindo a rede de ramais."
+ ],
+ "anuncio de los 19 cierres": [
+  "announcement of the 19 closures",
+  "anúncio dos 19 encerramentos"
+ ],
+ "no individualiza cada toma.": [
+  "does not individualize each shot.",
+  "Não individualiza cada toma."
+ ],
+ "Los nombres y la estructura de los sistemas se contrastaron con la": [
+  "The names and structure of the systems were contrasted with the",
+  "Os nomes e a estrutura dos sistemas foram contrastados com a"
+ ],
+ "Junta del primer tramo": [
+  "Meeting of the first tranche",
+  "Junta da primeira fracção"
+ ],
+ ", la": [
+  ", la",
+  ", a"
+ ],
+ "Junta de la tercera sección": [
+  "Board of the third section",
+  "Junta da terceira secção"
+ ],
+ "y la": [
+  "and the",
+  "e a"
+ ],
+ ". Los nombres alternativos permiten buscar un mismo trazado por su nombre de uso local.": [
+  ". Alternative names allow searching for the same trace by their local name.",
+  "Os nomes alternativos permitem procurar um mesmo traçado pelo seu nome de uso local."
+ ],
+ "La": [
+  "The",
+  "La"
+ ],
+ "Junta de Vigilancia de la Tercera Sección": [
+  "Third Section Monitoring Board",
+  "Conselho de Vigilância da Terceira Secção"
+ ],
+ "describe aportes de agua tratada desde La Farfana y El Trebal. Su importancia varía entre las captaciones de Las Mercedes, Esperanza Alto y Mallarauco. El cálculo entre puntos del río no reproduce esas mezclas en cada compuerta.": [
+  "It describes the contributions of water treated from La Farfana and El Trebal. Its importance varies between the captures of Las Mercedes, Esperanza Alto and Mallarauco. The calculation between points of the river does not reproduce these mixtures in each gate.",
+  "Ele descreve contribuições de água tratada desde La Farfana e El Trebal. Sua importância varia entre as captações de LLas Mercedes, Esperança Alto e Mallarauco. O cálculo entre pontos do rio não reproduz essas misturas em cada porta."
+ ],
+ "La Comisión Nacional de Riego": [
+  "The National Irrigation Commission",
+  "A Comissão Nacional de Riego"
+ ],
+ "registra 6 trazados asociados al San Francisco, 87 al Mapocho y 49 a la tercera sección del Maipo. Se incluyeron los registros de estas tres fuentes en la cuenca 057. Un mismo sistema puede tener más de un trazado. El canal San Carlos aporta agua al Mapocho. Su ficha muestra una descarga local hipotética. La concentración del Mapocho queda fuera de ese cálculo.": [
+  "records 6 traces associated with San Francisco, 87 to Mapocho and 49 to the third section of the Maipo. Records of these three sources were included in the basin 057. The same system can have more than one trace. The San Carlos canal provides water to the Mapocho. Its file shows a hypothetical local discharge. The concentration of Mapocho is out of that calculation.",
+  "registra 6 traçados associados ao São Francisco, 87 ao Mapocho e 49 à terceira seção do Maipo. Foram incluídos os registros dessas três fontes na bacia 057. Um mesmo sistema pode ter mais de um traçado. O canal San Carlos traz água ao Mapocho. Sua ficha mostra uma descarga local hipotética. A concentração do Mapocho fica fora desse cálculo."
+ ],
+ "Se cruzaron los códigos de los canales de 2020 con las bocatomas de 2021. Usamos las coordenadas Este y Norte declaradas en PSAD56, huso 19 sur, y las contrastamos con el trazado de los canales. Para Las Mercedes se mantuvo el punto de referencia de la ficha individual. Las ubicaciones son aproximadas.": [
+  "The codes of the 2020 canals were crossed with the 2021 water intakes. We used the coordinates East and North declared in PSAD56, spindle 19 south, and we contrasted them with the canal layout. For Las Mercedes the reference point of the individual tab was maintained. The locations are approximate.",
+  "Os códigos dos canais de 2020 foram cruzar com as tomadas de água de 2021. Usamos as coordenadas Este e Norte declaradas em PSAD56, huso 19 sul, e as contrastamos com o traçado dos canais. Para LLas Mercedes manteve-se o ponto de referência da ficha individual. As localizações são aproximadas."
+ ],
+ "Para cada bocatoma se proyectó su ubicación sobre el río. Como criterio de esta aplicación se omitió el cálculo si faltaba una coordenada, si la separación superaba 500 m o si el punto del Maipo quedaba antes de la confluencia. Se interpoló el manganeso total entre los dos puntos vecinos de la simulación en escala logarítmica. En cada ramal se muestra la referencia de su matriz cuando se pudo identificar.": [
+  "For each water intake, its location over the river was projected. As a criterion of this application, the calculation was omitted if a coordinate was missing, if the separation exceeded 500 m or if the point of the Maipo was left before the confluence. The total manganese was interpolated between the two neighboring points of the simulation on a logarithmic scale. Each branch shows the reference of its matrix when it could be identified.",
+  "Para cada captação de água, foi projetada a sua localização sobre o rio. Como critério desta aplicação, o cálculo foi omitido se faltava uma coordenada, se a separação superava 500 m ou se o ponto do Maipo ficava antes da confluência. O manganês total foi interpolado entre os dois pontos vizinhos da simulação em escala logarítmica. Em cada ramol mostra-se a referência de sua matriz quando pôde ser identificado."
+ ],
+ "En el mapa inicial también puedes simular el viaje con la toma abierta. Hay una ruta continua hasta un punto de referencia en 107 de los 142 trazados. En cada caso se usa el punto medio de la línea más larga del trazado y se busca la conexión más corta desde la bocatoma a través de sus canales de origen. Se admiten separaciones de hasta 60 m entre extremos y trazados y de 250 m entre la toma y su canal. En Las Mercedes puedes elegir otros puntos. El tiempo de viaje depende de la velocidad que elijas. La concentración estimada en destino es la que tenía el río al entrar el agua, sin considerar pérdidas, dilución ni retención.": [
+  "In the initial map you can also simulate the trip with the open take. There is a continuous route to a reference point in 107 of the 142 routes. In each case the midpoint of the longest line of the route is used and the shortest connection is sought from the water intake through its source canals. Separations of up to 60 m between ends and lines and 250 m between the intake and its canal are allowed. In Las Mercedes you can choose other points. The travel time depends on the speed you choose. The estimated concentration in destination is that of the river when entering the water, without considering losses, dilution or retention.",
+  "No mapa inicial você também pode simular a viagem com a toma aberta. Há uma rota contínua até um ponto de referência em 107 dos 142 traçados. Em cada caso, o ponto médio da linha mais longa do traçado é usado e se busca a conexão mais curta desde a captação de água através de seus canais de origem. São permitidas separações de até 60 m entre extremos e traçados e de 250 m entre a toma e seu canal. Em LLas Mercedes podem escolher outros pontos. O tempo de viagem depende da velocidade que escolher. A concentração estimada em destino é a que tinha o rio ao entrar a água, sem considerar perdas, diluição ou retenção."
+ ],
+ "Se compara el máximo anterior al 19 con el máximo desde ese día. El cambio puede deberse a varios pulsos, la mezcla de aguas y el tiempo de tránsito. No permite atribuir toda la diferencia a una sola descarga. Se necesitarían aforos, horarios de apertura, muestras y datos de reparto para estimar cuánto llegó a cada predio.": [
+  "It compares the maximum before 19 with the maximum from that day. The change can be due to several pulses, the mixing of water and the transit time. It does not allow to attribute the whole difference to a single discharge. It would take capacity, opening hours, samples and distribution data to estimate how much it reached each site.",
+  "Compara-se o máximo acima de 19 com o máximo desde esse dia. A mudança pode ser devida a vários pulsos, a mistura de águas e o tempo de trânsito. Não permite atribuir toda a diferença a uma única descarga. São necessários aforos, horários de abertura, amostras e dados de distribuição para estimar quanto chegou a cada predio."
+ ],
+ "¿En qué puntos del río se concentra más manganeso?": [
+  "What points of the river is most manganese concentrated?",
+  "Em que pontos do rio se concentra mais manganês?"
+ ],
+ "Cada fila representa el agua del río frente a una bocatoma. Se comparan las 35 ubicaciones con estimación fluvial, incluso si se informó del cierre de la captación. El reloj corresponde al derrame y es independiente del ejercicio hipotético. Selecciona el nombre de un canal para ubicarlo en el mapa.": [
+  "Each row represents the water of the river in front of a water intake. The 35 locations are compared with river estimate, even if the catch was reported to be closed. The clock corresponds to the spill and is independent of the hypothetical exercise. Select the name of a canal to place it on the map.",
+  "Cada linha representa a água do rio em frente a uma toma de água. As 35 localizações são comparadas com estimativas fluviais, mesmo que o fecho da captação tenha sido relatado. O relógio corresponde ao vertido e é independente do exercício hipotético. Selecciona o nome de um canal para colocá-lo no mapa."
+ ],
+ "Ordenar por": [
+  "Sort by",
+  "Ordenar por"
+ ],
+ "Concentración a la hora elegida": [
+  "Concentration at chosen time",
+  "Concentração na hora escolhida"
+ ],
+ "Máximo antes del 19 de diciembre": [
+  "Maximum before 19 December",
+  "Máximo antes de 19 de Dezembro"
+ ],
+ "Máximo desde el 19 de diciembre": [
+  "Maximum since 19 December",
+  "Máximo desde 19 de dezembro"
+ ],
+ "Distancia desde Los Bronces": [
+  "Distance from Los Bronces",
+  "Distância de Los Bronces"
+ ],
+ "Origen": [
+  "Source",
+  "Origem"
+ ],
+ "Km de río": [
+  "River km",
+  "Km do rio"
+ ],
+ "Hora elegida": [
+  "Selected time",
+  "Horário escolhido"
+ ],
+ "Máximo antes del 19": [
+  "Maximum before 19",
+  "Máximo antes de 19"
+ ],
+ "Máximo desde el 19": [
+  "Maximum since 19",
+  "Máximo a partir de 19"
+ ],
+ "Las concentraciones se expresan en mg/L. Las barras comparan los valores simulados entre sí. El color no indica si el agua es apta para riego.": [
+  "Concentrations are expressed in mg/L. Bars compare simulated values to each other. Color does not indicate whether water is suitable for irrigation.",
+  "As concentrações são expressas em mg/L. As barras comparam os valores simulados entre si. A cor não indica se a água é apta para irrigação."
+ ],
+ "¿Cómo avanzó el manganeso por el río y hacia el mar?": [
+  "How did the manganese advance down the river and into the sea?",
+  "Como avançou o manganês pelo rio e para o mar?"
+ ],
+ "La barra permite comparar el río y la desembocadura a una misma hora. En": [
+  "The bar allows you to compare the river and mouth at the same time.",
+  "A barra permite comparar o rio e a desembocadura a uma mesma hora."
+ ],
+ "puedes elegir el recorrido de riego que te interesa. Las Mercedes tiene además un análisis de cierre con antecedentes de su bocatoma.": [
+  "you can choose the irrigation route that interests you. Las Mercedes also has a closure analysis with a history of its water intake.",
+  "Você pode escolher o percurso de irrigação que te interessa. LLas Mercedes também tem uma análise de fechamento com antecedentes de sua captação de água."
+ ],
+ "Sin estimación": [
+  "No estimate",
+  "Sem estimativa"
+ ],
+ "Ver todos los canales →": [
+  "View all canals →",
+  "Ver todos os canais →"
+ ],
+ "Cierre de Las Mercedes": [
+  "Las Mercedes closure",
+  "Fechamento de Las Mercedes"
+ ],
+ "Desde Los Bronces hasta la desembocadura hay 217 km de cauce. Las últimas muestras de laboratorio de la serie de la SMA se tomaron en Junta Molina, a 29,39 km del vertido. Aguas abajo, el modelo usa caudales supuestos.": [
+  "From Los Bronces to the mouth there are 217 km of riverbed. The last laboratory samples of the SMA series were taken in Junta Molina, 29,39 km from the discharge. Waters below, the model uses supposed water flows.",
+  "Desde Los Bronces até à desembocadura há 217 km de cauce. As últimas amostras laboratoriais da série da SMA foram tiradas em Junta Molina, a 29,39 km do vertido. Águas abaixo, o modelo usa fluxos de água supostos."
+ ],
+ "Modelo calibrado": [
+  "Calibrated model",
+  "Modelo calibrado"
+ ],
+ "El recorrido de la descarga": [
+  "The route of the discharge",
+  "O percurso da descarga"
+ ],
+ "La concentración cambia a medida que el agua avanza por el río. Los afluentes diluyen el manganeso y parte del metal queda retenida en el cauce. Por eso el color puede variar de un tramo a otro incluso mientras la faena sigue descargando.": [
+  "The concentration changes as the water advances through the river. The tributaries dilute the manganese and some of the metal is held back in the canal. Therefore, the color may vary from one stretch to another even while the mining operation continues to discharge.",
+  "A concentração muda à medida que a água avança pelo rio. Os afluentes diluim o manganês e parte do metal fica retida no leito. Por isso a cor pode variar de um trecho para outro mesmo enquanto a operação mineira continua descarregando."
+ ],
+ "¿Por qué no se ve todo el río en rojo?": [
+  "Why don't you see the whole river in red?",
+  "Por que não se vê todo o rio em vermelho?"
+ ],
+ "El rojo indica al menos 50 mg/L de manganeso. El 19 de diciembre a las 14:00, el modelo estimaba 353 mg/L en Túnel Ortiga y 56,8 mg/L en Junta Molina. A esa misma hora, en la confluencia con el Maipo estimaba apenas 0,51 mg/L.": [
+  "Red indicates at least 50 mg/L of manganese. On December 19 at 14:00, the model estimated 353 mg/L in Túnel Ortiga and 56,8 mg/L at Junta Molina. At the same time, at the confluence with Maipo it estimated only 0,51 mg/L.",
+  "O vermelho indica pelo menos 50 mg/L de manganês. Em 19 de dezembro às 14:00, o modelo estimava 353 mg/L em Túnel Ortiga e 56,8 mg/L em Junta Molina. A mesma hora, na confluência com o Maipo estimava apenas 0,51 mg/L."
+ ],
+ "El 22 de diciembre a las 06:00, la concentración simulada había bajado a 1,24 mg/L en Junta Molina y subido a 12,4 mg/L en la confluencia con el Maipo. La diferencia refleja el tiempo que tarda el agua en recorrer el cauce.": [
+  "At 06:00 on December 22, simulated concentrations had fallen to 1,24 mg/L at Junta Molina and risen to 12,4 mg/L at the Maipo confluence. The difference reflects travel time.",
+  "Às 06:00 de 22 de dezembro, a concentração simulada havia caído para 1,24 mg/L em Junta Molina e subido para 12,4 mg/L no encontro com o Maipo. A diferença reflete o tempo de percurso."
+ ],
+ "Junta con el Maipo, km 129": [
+  "Together with the Maipo, km 129",
+  "Junta com o Maipo, km 129"
+ ],
+ "Concentración máxima a lo largo del río": [
+  "Maximum concentration along the river",
+  "Concentração máxima ao longo do rio"
+ ],
+ "La zona gris comienza donde termina la serie de muestras. En ese tramo el modelo usa caudales estimados. Los puntos de prensa corresponden a un solo día y su ubicación es aproximada.": [
+  "The grey area begins where the series of samples ends. In this stretch the model uses estimated water flows. Press points correspond to a single day and their location is approximate.",
+  "A zona cinzenta começa onde termina a série de amostras. Nesse trecho, o modelo usa fluxos de água estimados. Os pontos de imprensa correspondem a um só dia e sua localização é aproximada."
+ ],
+ "¿Cuánto se acercan las simulaciones a las mediciones?": [
+  "How close are the simulations to the measurements?",
+  "Quanto se aproximam as simulações às medições?"
+ ],
+ "La franja azul abarca el 90 % central de las 100 simulaciones que mejor se ajustaron a los datos. Si el modelo reflejara bien la incertidumbre, esperaríamos encontrar dentro de esa franja unas 9 de cada 10 mediciones. La tabla muestra cuántas quedaron dentro en cada punto.": [
+  "The blue strip covers 90 % of the 100 simulations that best fit the data. If the model reflects uncertainty well, we would expect to find within that strip about 9 out of 10 measurements. The table shows how many were left inside each point.",
+  "A faixa azul abrange 90% das 100 simulações que melhor se ajustaram aos dados. Se o modelo reflectisse bem a incerteza, esperaríamos encontrar dentro dessa faixa 9 de cada 10 medições. A tabela mostra quantas ficaram dentro de cada ponto."
+ ],
+ "Dentro de la franja": [
+  "Inside the stripe",
+  "Dentro da faixa"
+ ],
+ "Error típico": [
+  "Typical error",
+  "Erro típico"
+ ],
+ "Sesgo": [
+  "Bias",
+  "Sesgo"
+ ],
+ "¿Se usó para calibrar?": [
+  "Was it used to calibrate?",
+  "Foi usado para medir?"
+ ],
+ "Un error típico de 2× significa que la estimación suele diferir de la medición por un factor de dos. El sesgo se calcula dividiendo cada estimación por la medición correspondiente y tomando la mediana. Un sesgo mayor que 1 indica que el modelo tiende a sobreestimar. Si es menor que 1, tiende a subestimar.": [
+  "A typical error of 2× means that the estimate usually differs from the measurement by a factor of two. The bias is calculated by dividing each estimate by the corresponding measurement and taking the median. A bias greater than 1 indicates that the model tends to overestimate. If it is less than 1, it tends to underestimate.",
+  "Um erro típico de 2× significa que a estimativa geralmente difere da medição por um fator de dois. O viés é calculado dividindo cada estimativa pela medida correspondente e tomando a mediana. Um viés maior que 1 indica que o modelo tende a sobreestimar. Se é menor que 1, tende a subestimar."
+ ],
+ "¿Cuánto manganeso habría entrado al canal con y sin cierre?": [
+  "How much manganese would I have entered the canal with and without closure?",
+  "Quanto manganês teria entrado no canal com e sem fechamento?"
+ ],
+ "El": [
+  "The",
+  "El"
+ ],
+ "19 de diciembre": [
+  "19 December",
+  "19 de Dezembro"
+ ],
+ "se cerró la bocatoma en Maipú. Se interrumpió la captación de agua del Mapocho para regar en Curacaví y María Pinto. El cierre no permite saber cuánto manganeso quedó en el agua retenida. Según la simulación, el máximo en el río frente a la bocatoma habría ocurrido dos días después, con": [
+  "The water supply in Maipú was closed. The Mapocho water collection was interrupted to water in Curacaví and María Pinto. The closure does not allow to know how much manganese was left in the water retained. According to the simulation, the maximum in the river in front of the water supply would have occurred two days later, with",
+  "A água foi fechada em Maipú. A captação de água do Mapocho foi interrompida para regar em Curacaví e Maria Pinto. O fechamento não permite saber quanto manganês ficou na água retida. Segundo a simulação, o máximo no rio frente à toma de água teria ocorrido dois dias depois, com"
+ ],
+ ". Para comparar los escenarios se usó la media histórica de Carena (10,16 m³/s) y una velocidad estimada de 1 m/s.": [
+  "To compare the scenarios, we used a historic mean of Berena (10,16 m³/s) and an estimated 1 million g.",
+  ". Para comparar los escenarios se usó la media histórica de Carena (10,16 m³/s) y una velocidad estimada de 1 m/s."
+ ],
+ "Se desconocen el caudal captado y la hora exacta del cierre.": [
+  "The water flow captured and the exact time of closure are unknown.",
+  "Desconhece-se o vazão captado e a hora exata do fechamento."
+ ],
+ "Cierre supuesto": [
+  "Assumed closure",
+  "Fechamento hipotético"
+ ],
+ "Al comenzar el 19": [
+  "At the beginning of 19th",
+  "Ao iniciar o 19"
+ ],
+ "Al mediodía del 19": [
+  "At noon on the 19th",
+  "Ao meio-dia de 19"
+ ],
+ "Al terminar el 19": [
+  "At the end of 19th",
+  "Ao terminar o 19"
+ ],
+ "Sin cierre": [
+  "No closure",
+  "Sem fechamento"
+ ],
+ "Tramo del canal": [
+  "Canal layout",
+  "Tramo do canal"
+ ],
+ "Cómo se estimó el ingreso de manganeso": [
+  "How manganese income was estimated",
+  "Como se estimou o ingresso de manganês"
+ ],
+ "Para estimar la concentración del Mapocho frente a la bocatoma (km 90,47), se interpolan en escala logarítmica los valores horarios en Colina y en la confluencia con el Maipo. La estimación puede perder aumentos breves y no representa por separado la mezcla con el Zanjón de la Aguada.": [
+  "To estimate the concentration of the Mapocho against the water intake (km 90,47), the time values are interpolated on a logarithmic scale in Colina and in the confluence with the Maipo. The estimate may lose short increments and does not represent separately the mixture with the Zanjón de la Aguada.",
+  "Para estimar a concentração do Mapocho em comparação com a toma de água (km 90,47), os valores horários em Colina e a confluência com o Maipo são interpolados em escala logarítmica. A estimativa pode perder aumentos breves e não representa separadamente a mistura com o Zanjón da Águada."
+ ],
+ "La carga adicional se calcula desde el inicio de la simulación hasta la hora elegida. Se resta el valor inicial del río, se integra el exceso positivo por hora y se multiplica por el caudal supuesto. La simulación del Maipo mantiene los caudales originales. Cambiar la captación en este ejercicio no recalcula el flujo hacia el mar. Los extremos del día permiten comparar dos posibles horarios de cierre.": [
+  "The additional load is calculated from the beginning of the simulation to the chosen time. The initial value of the river is subtracted, the positive excess per hour is integrated and multiplied by the assumed water flow. The simulation of Maipo maintains the original water flows. Changing the uptake in this exercise does not recalculate the flow to the sea. The ends of the day allow to compare two possible closing times.",
+  "A carga adicional é calculada desde o início da simulação até à hora escolhida. O valor inicial do rio é reduzido, integra-se o excesso positivo por hora e multiplica-se pelo vazão claro. A simulação do Maipo mantém os fluxos de água originais. Mudar a captação neste exercício não recalcula o fluxo para o mar. Os extremos do dia permitem comparar dois possíveis horários de encerramento."
+ ],
+ "El ejercicio supone que el agua avanza por el canal a velocidad constante, sin nuevos aportes, pérdidas ni retención. Al cerrar la compuerta deja de entrar agua desde el río. El agua que ya circulaba puede seguir avanzando. Se desconoce cuánto quedó en los ramales o llegó a los cultivos.": [
+  "The exercise supposes that the water advances through the canal at constant speed, without new contributions, losses or retention. As the gate closes, water stops entering from the river. The water that was already circulating can continue to advance. It is unknown how much remained in the branches or reached the crops.",
+  "O exercício supõe que a água avança pelo canal a velocidade constante, sem novas contribuições, perdas ou retenção. Ao fechar a porta deixa de entrar água do rio. A água que já circulava pode continuar avançando. Desconhece-se o quanto ficou nos ramais ou chegou às culturas."
+ ],
+ "Las Mercedes · El violeta indica que falta una estimación": [
+  "Las Mercedes · Violet indicates missing estimate",
+  "LLas Mercedes · O violeta indica que falta uma estimativa"
+ ],
+ "Ver en el mapa general →": [
+  "See on the general map →",
+  "Ver no mapa geral →"
+ ],
+ "Del Mapocho a los valles de Curacaví y María Pinto": [
+  "From Mapocho to the valleys of Curacaví and María Pinto",
+  "Do Mapocho aos vales de Curacaví e Maria Pinto"
+ ],
+ "El punto violeta indica el tramo elegido. La carga calculada corresponde a la entrada del canal. Para conocer la exposición de un predio se necesitan los turnos de riego, el volumen aplicado y mediciones en su ramal.": [
+  "The violet point indicates the chosen stretch. The calculated load corresponds to the canal input. To know the exposure of a site you need the irrigation shifts, the applied volume and measurements in its branch.",
+  "O ponto violeta indica o trecho escolhido. A carga calculada corresponde à entrada do canal. Para conhecer a exposição de um predio são necessários os turnos de irrigação, o volume aplicado e medições em seu ramal."
+ ],
+ "Trazado de la CNR": [
+  "Trace of the CNR",
+  "Traçado da CNR"
+ ],
+ "Ubicación de la bocatoma": [
+  "Location of the water intake",
+  "Localização da toma de água"
+ ],
+ "Asociación de Canalistas": [
+  "Association of Canalists",
+  "Associação de Canais"
+ ],
+ "¿Qué se encontró en la bocatoma?": [
+  "What was found in the water intake?",
+  "O que foi encontrado na água?"
+ ],
+ "Según un documento que difundió Radio ADN, en una muestra del": [
+  "According to a document that broadcast Radio D.N.A., in a sample of the",
+  "De acordo com um documento que difundiu a Radio DNA, em uma amostra do"
+ ],
+ "2 de diciembre": [
+  "2 December",
+  "2 de Dezembro"
+ ],
+ "se encontraron cuatro metales por encima de los límites para riego. La concentración de manganeso fue": [
+  "Four metals were found above irrigation limits.",
+  "Quatro metais foram encontrados acima dos limites para rega. A concentração de manganês foi"
+ ],
+ "27,8 veces": [
+  "27,8 times",
+  "27,8 vezes"
+ ],
+ "el límite.": [
+  "the limit.",
+  "o limite."
+ ],
+ "Las barras comparan cada concentración total con su límite de riego según la NCh 1333. Estos resultados provienen de": [
+  "The bars compare each total concentration with their irrigation limit according to NCh 1333. These results come from",
+  "As barras comparam cada concentração total com o seu limite de irrigação segundo a NCh 1333. Estes resultados provêm de"
+ ],
+ "un documento citado por ADN": [
+  "a document quoted by DNA",
+  "um documento citado por ADN"
+ ],
+ ". Se presentan separados de las mediciones que la empresa entregó a la SMA.": [
+  "They are presented separately from the measurements that the company gave to the SMA.",
+  ". Apresentam-se separados das medições que a empresa entregou à SMA."
+ ],
+ "¿Qué se sabe del agua de riego?": [
+  "What about irrigation water?",
+  "O que se sabe da água de irrigação?"
+ ],
+ "2 de diciembre · Bocatoma": [
+  "December 2 · Water supply",
+  "2 de Dezembro · Toma de água"
+ ],
+ "La muestra corresponde a la entrada del canal. Para conocer la exposición de los cultivos hay que saber si se regó ese día, en qué predios y con qué volumen de agua.": [
+  "The sample corresponds to the entrance of the canal. To know the exposure of the crops you have to know if it was watered that day, in what lands and with what volume of water.",
+  "A amostra corresponde à entrada do canal. Para conhecer a exposição das culturas, deve-se saber se esse dia foi regozijado, em que predios e com que volume de água."
+ ],
+ "Radio ADN": [
+  "DNA radius",
+  "Radio ADN"
+ ],
+ "18 de diciembre · María Pinto": [
+  "December 18 · María Pinto",
+  "18 de Dezembro · Maria Pinto"
+ ],
+ "La alcaldesa informó que un análisis encargado por los canalistas no detectó manganeso. La nota no precisa si se midió en el mismo punto ni el límite de detección del laboratorio.": [
+  "The mayor reported that an analysis commissioned by the canalers did not detect manganese. The note does not specify whether it was measured at the same point or the laboratory detection limit.",
+  "A prefeitosa informou que uma análise encomendada pelos canalistas não detectou manganês. A nota não precisa se mediu no mesmo ponto nem o limite de detecção do laboratório."
+ ],
+ "El Maipo": [
+  "El Maipo",
+  "O Maipo"
+ ],
+ "19 de diciembre · Cierre preventivo": [
+  "19 December · Pretrial closure",
+  "19 de Dezembro · Encerramento preventivo"
+ ],
+ "Se cerró la entrada de agua desde el Mapocho. El cierre limita el ingreso de agua nueva, pero no aclara qué ocurrió con el agua que ya circulaba por el canal.": [
+  "The entrance of water was closed from Mapocho. The closure limits the entry of new water, but does not clarify what happened to the water that was already circulating through the canal.",
+  "A entrada de água do Mapocho foi fechada. O fechamento limita o ingresso de água nova, mas não esclarece o que aconteceu com a água que já circulava pelo canal."
+ ],
+ "El Diario de Curacaví": [
+  "The Diary of Curacaví",
+  "O Diário de Curacaví"
+ ],
+ "¿Por qué difieren los resultados?": [
+  "Why do the results differ?",
+  "Por que diferem os resultados?"
+ ],
+ "La concentración puede cambiar con el lugar y la hora de muestreo. Que un laboratorio no detecte manganeso significa que la cantidad estaba por debajo de lo que su método podía detectar. Con estos antecedentes no se puede evaluar el agua de cada predio.": [
+  "The concentration can change with the place and time of sampling. That a laboratory does not detect manganese means that the amount was below what its method could detect. With this background the water of each site cannot be evaluated.",
+  "A concentração pode mudar com o local e a hora de amostragem. Que um laboratório não detecte manganês significa que a quantidade estava abaixo do que o seu método podia detectar. Com estes antecedentes, não se pode avaliar a água de cada predio."
+ ],
+ "Ver cultivos y límites de riego →": [
+  "See crops and irrigation limits →",
+  "Ver culturas e limites de irrigação →"
+ ],
+ "¿Cuándo habría llegado el máximo de manganeso a cada distancia?": [
+  "When would the maximum manganese have reached every distance?",
+  "Quando chegaria o máximo de manganês a cada distância?"
+ ],
+ "El agua que llega a la costa se mezcla con el mar. En las últimas 24 horas, la concentración estimada en Llolleo bajó de": [
+  "The water that reaches the coast is mixed with the sea. In the last 24 hours, the estimated concentration in Llolleo dropped from",
+  "A água que chega à costa se mistura com o mar. Nas últimas 24 horas, a concentração estimada em Llolleo desceu de"
+ ],
+ "2,30 a 1,66 mg/L": [
+  "2,30 to 1,66 mg/L",
+  "2,30 a 1,66 mg/L"
+ ],
+ ". Aun así, el Maipo habría llevado al mar unas": [
+  "Even so, the Maipo would have taken some to the sea",
+  "Mesmo assim, o Maipo teria levado ao mar uns"
+ ],
+ "de manganeso sobre el aporte natural durante esas horas.": [
+  "of manganese on the natural contribution during those hours.",
+  "de manganês sobre a contribuição natural durante essas horas."
+ ],
+ "Distancia recorrida en el mar": [
+  "Distance travelled at sea",
+  "Distância percorrida no mar"
+ ],
+ "Corriente y profundidad de mezcla": [
+  "Mixing current and depth",
+  "Corrente e profundidade de mistura"
+ ],
+ "Recorrido": [
+  "Route",
+  "Percurso"
+ ],
+ "Tiempo de viaje": [
+  "Travel time",
+  "Tempo de percurso"
+ ],
+ "Aporte a la hora elegida": [
+  "Contributions to the chosen time",
+  "Aporte à hora escolhida"
+ ],
+ "Máximo hasta esa hora": [
+  "Maximum until that hour",
+  "Máximo até essa hora"
+ ],
+ "Hora del máximo": [
+  "Maximum time",
+  "Hora do máximo"
+ ],
+ "¿A qué playas llegó?": [
+  "Which beaches did he reach?",
+  "A que praias chegou?"
+ ],
+ "Conocemos la distancia que recorrería el agua en cada escenario. Para identificar playas afectadas se necesitan la dirección real de las corrientes, las mareas, el viento y muestras de agua de mar.": [
+  "We know the distance that water would travel in each stage. To identify affected beaches we need the real direction of currents, tides, wind and sea water samples.",
+  "Conhecemos a distância que percorreria a água em cada cenário. Para identificar praias afetadas, são necessárias a direção real das correntes, as marés, o vento e as amostras de água do mar."
+ ],
+ "Cómo se estimó la mezcla en el Pacífico": [
+  "How the Mixing was Estimated in the Pacific",
+  "Como a mistura foi estimada no Pacífico"
+ ],
+ "Para cada distancia se calcula cuánto tarda el agua en recorrerla y se consulta la concentración que tenía el río al salir al mar. Se resta el nivel inicial de 0,185 mg/L. Se usa el caudal del modelo en Llolleo (64,25 m³/s) y se reparte ese exceso en una capa de agua de profundidad constante.": [
+  "The model uses travel time to look up the concentration at the river mouth, subtracts the baseline of 0,185 mg/L and spreads the excess through a layer of constant depth, using a modeled flow of 64,25 m³/s at Llolleo.",
+  "O modelo usa o tempo de viagem para consultar a concentração na foz, subtrai o nível inicial de 0,185 mg/L e distribui o excesso numa camada de profundidade constante, considerando uma vazão de 64,25 m³/s em Llolleo."
+ ],
+ "La dispersión lateral se aproxima mediante la relación de": [
+  "The lateral dispersion approaches by means of the",
+  "A dispersão lateral se aproxima mediante a relação de"
+ ],
+ ", con una desviación inicial mínima de 15 m. La concentración en el eje de la corriente se limita al exceso en el río a la hora de salida. Se omiten el fondo natural del océano y el intercambio con los sedimentos. Los tres escenarios ilustran la sensibilidad a la corriente y a la profundidad. Faltan mediciones locales para validar los resultados.": [
+  ", with a minimum initial deviation of 15 m. The concentration on the axis of the current is limited to excess in the river at the time of departure. The natural bottom of the ocean and the exchange with sediments are omitted. The three scenarios illustrate the sensitivity to current and depth. There are no local measurements to validate the results.",
+  ", com um desvio inicial mínimo de 15 m. A concentração no eixo da corrente limita-se ao excesso no rio à hora de saída. O fundo natural do oceano e o intercâmbio com os sedimentos. Os três cenários ilustram a sensibilidade à corrente e à profundidade. Faltam medidas locais para validar os resultados."
+ ],
+ "Ver el aporte al mar en el mapa →": [
+  "See the contribution to the sea on the map →",
+  "Veja a contribuição para o mar no mapa →"
+ ],
+ "El Maipo en Llolleo": [
+  "The Maipo in Llolleo",
+  "O Maipo em Llolleo"
+ ],
+ "En el río, antes de la mezcla": [
+  "In the river, before the mixture",
+  "No rio, antes da mistura"
+ ],
+ "Máximo de todo el período": [
+  "Maximum for the entire period",
+  "Máximo de todo o período"
+ ],
+ "Madrugada del 21 de diciembre": [
+  "Early morning of 21 December",
+  "Madrugada de 21 de dezembro"
+ ],
+ "Los dos valores corresponden al manganeso total en agua dulce. Las fuentes consultadas aún no entregan concentraciones medidas en mar abierto.": [
+  "The two values correspond to total manganese in freshwater. The sources consulted do not yet deliver concentrations measured in the open sea.",
+  "Os dois valores correspondem ao manganês total em água doce. As fontes consultadas ainda não entregam concentrações medidas no mar aberto."
+ ],
+ "¿Cómo cambió la concentración en la desembocadura?": [
+  "How did the concentration change at the mouth?",
+  "Como mudou a concentração na foz?"
+ ],
+ "El modelo muestra un primer aumento a finales de noviembre. El máximo simulado en Llolleo ocurrió el 21 de diciembre. Selecciona un punto en la curva para ver el recorrido del agua a esa hora en el mapa.": [
+  "The model shows an initial rise in late November. The simulated peak at Llolleo was on December 21. Select a point on the curve to see the map at that time.",
+  "O modelo mostra um primeiro aumento no fim de novembro. O pico simulado em Llolleo ocorreu em 21 de dezembro. Selecione um ponto na curva para ver o mapa naquele horário."
+ ],
+ "La línea muestra el mejor ajuste del modelo. El mapa avanza en pasos de dos horas y se abre en el momento más cercano. La concentración puede bajar aunque siga entrando manganeso al mar.": [
+  "The line shows the best fit of the model. The map moves forward in two-hour steps and opens at the nearest moment. Concentration can go down even if manganese continues to enter the sea.",
+  "A linha mostra o melhor ajuste do modelo. O mapa avança em passos de duas horas e se abre no momento mais próximo. A concentração pode descer embora continue a entrar manganês no mar."
+ ],
+ "Extrapolación": [
+  "Extrapolation",
+  "Extrapolação"
+ ],
+ "¿Cuánto manganeso pudo llegar al mar?": [
+  "How much manganese could he get to the sea?",
+  "Quanto manganês pôde chegar ao mar?"
+ ],
+ "Hasta las 06:00 del 22 de diciembre, el modelo estima que llegaron a la desembocadura": [
+  "Until 06:00 on December 22, the model estimates that they reached the mouth",
+  "Até às 06:00 de 22 de dezembro, o modelo estima que chegaram à desembocadura"
+ ],
+ "unas 56 toneladas de manganeso por encima del aporte natural": [
+  "about 56 tonnes of manganese above natural input",
+  "cerca de 56 toneladas de manganês acima da contribuição natural"
+ ],
+ ". El 90 % central de las simulaciones abarca de 9,8 a 430,5 toneladas. En unos 187 km faltan muestras de laboratorio y se desconoce cuánta agua desviaron los canales.": [
+  ". 90% of the simulations range from 9,8 to 430,5 tons. In some 187 km there are no laboratory samples and it is not known how much water the canals diverted.",
+  ". 90% das simulações são compostas por 9,8 a 430,5 toneladas. Em cerca de 187 km faltam amostras laboratoriais e desconhece-se quanta água desviaram os canais."
+ ],
+ "¿Cómo varía el aporte con la distancia?": [
+  "How does the contribution vary with distance?",
+  "Como varia a contribuição com a distância?"
+ ],
+ "El gráfico sigue el agua que salió al mar en el momento de máxima concentración. Compara cuánto aporta ese mismo volumen de agua a distintas distancias bajo los tres supuestos de mezcla.": [
+  "The chart follows the water that went out to sea at the moment of maximum concentration. Compare how much this same volume of water contributes at different distances under the three mixing assumptions.",
+  "O gráfico segue a água que saiu para o mar no momento da concentração máxima. Compara o quanto esse mesmo volume de água contribui para diferentes distâncias sob os três pressupostos de mistura."
+ ],
+ "La curva azul representa la corriente de 0,15 m/s y 5 m de profundidad. La franja muestra el intervalo entre los tres escenarios. Las distancias siguen la corriente, cuya dirección se desconoce.": [
+  "The blue curve represents the current of 0,15 m/s and 5 m depth. The strip shows the interval between the three scenarios. Distances follow the current, whose direction is unknown.",
+  "A curva azul representa a corrente de 0,15 m/s e 5 m de profundidade. A faixa mostra o intervalo entre os três cenários. As distâncias seguem a corrente, cuja direção se desconhece."
+ ],
+ "¿Qué se ha medido en la costa?": [
+  "What has been measured on the coast?",
+  "O que foi medido na costa?"
+ ],
+ "Agua y sedimentos del río": [
+  "Water and river sediments",
+  "Água e sedimentos do rio"
+ ],
+ "El 20 de diciembre, el Gobierno Regional de Valparaíso inició una campaña de muestreo en el sector de Cuncumén. Se tomaron muestras para analizar manganeso y otros metales en el bajo Maipo.": [
+  "On December 20, the Valparaíso regional government began sampling at Cuncumén to analyze manganese and other metals in the lower Maipo.",
+  "Em 20 de dezembro, o Governo Regional de Valparaíso iniciou a coleta de amostras em Cuncumén para analisar manganês e outros metais no baixo Maipo."
+ ],
+ "Agua de mar": [
+  "Seawater",
+  "Água do mar"
+ ],
+ "La Armada tomó muestras el 20 de diciembre. Se informó de vigilancia entre Santo Domingo y Algarrobo. El seguimiento de ese tramo no significa que toda esa costa esté contaminada.": [
+  "The Navy took samples on December 20. Monitoring was reported between Santo Domingo and Algarrobo. The extent of monitoring does not establish that the whole coastline was contaminated.",
+  "A Marinha coletou amostras em 20 de dezembro. Houve relatos de monitoramento entre Santo Domingo e Algarrobo. Isso não significa que todo o litoral estivesse contaminado."
+ ],
+ "Diario Financiero": [
+  "Financial Journal",
+  "Diário Financeiro"
+ ],
+ "Agua potable": [
+  "Drinking water",
+  "Água potável"
+ ],
+ "Los controles del agua que se distribuye a los hogares evalúan el suministro de la red. Para conocer el estado de las playas o de los recursos pesqueros se necesitan análisis específicos.": [
+  "Water controls distributed to households assess the supply of the network. Specific analyses are needed to determine the state of beaches or fisheries resources.",
+  "Os controlos de água distribuídos às famílias avaliam o fornecimento da rede. Para conhecer o estado das praias ou dos recursos haliêuticos, são necessárias análises específicas."
+ ],
+ "Delegación Presidencial de Valparaíso": [
+  "Presidential Delegation of Valparaiso",
+  "Delegação Presidencial de Valparaíso"
+ ],
+ "El estuario y la vida marina": [
+  "Estuary and Marine Life",
+  "O estuário e a vida marinha"
+ ],
+ "En la desembocadura se mezclan agua dulce y salada. Su humedal es un área de alimentación y descanso de": [
+  "At the mouth, fresh and salty water is mixed. Its wetland is a feeding and resting area of",
+  "Na foz misturam-se água doce e salgada. Seu humedal é uma área de alimentação e descanso de"
+ ],
+ "aves playeras migratorias": [
+  "migratory seabirds",
+  "aves playeras migratórias"
+ ],
+ ". Para evaluar el impacto hay que distinguir cuánto manganeso permanece disuelto, cuánto se deposita en el fondo y cuánto tiempo están expuestos los organismos.": [
+  "To assess the impact, it is necessary to distinguish how much manganese remains dissolved, how much is deposited in the bottom and how long the organisms are exposed.",
+  ". Para avaliar o impacto, há que distinguir quanto manganês permanece dissolvido, quanto é depositado no fundo e quanto tempo estão expostos os organismos."
+ ],
+ "Las cifras de la simulación no permiten afirmar que murieron peces, que se contaminaron mariscos o que una playa sea apta para el baño. Los ensayos disponibles sirven para revisar los efectos estudiados en distintas especies.": [
+  "The simulation figures do not allow us to claim that fish died, that seafood was contaminated or that a beach was suitable for bathing. The available tests serve to review the effects studied in different species.",
+  "Os números da simulação não permitem afirmar que morreram peixes, que contaminaram mariscos ou que uma praia seja apta para o banheiro. Os ensaios disponíveis servem para rever os efeitos estudados em diferentes espécies."
+ ],
+ "Ver ensayos con algas, anémonas, erizos y peces →": [
+  "See trials with algae, anemones, urchins and fish →",
+  "Ver ensaios com algas, anémonas, erizos e peixes →"
+ ],
+ "¿A quiénes pudo afectar el derrame?": [
+  "Who could have been affected by the spill?",
+  "A quem pôde afetar o vertido?"
+ ],
+ "Las muestras del río permiten saber qué había en el agua. Para determinar qué ocurrió con las personas, los animales o los cultivos, también necesitamos saber cuánto tiempo estuvieron expuestos y a qué concentraciones.": [
+  "The samples of the river let us know what was in the water. To determine what happened to people, animals or crops, we also need to know how long they were exposed and to what concentrations.",
+  "As amostras do rio permitem saber o que havia na água. Para determinar o que aconteceu com as pessoas, os animais ou as culturas, também precisamos saber quanto tempo estiveram expostos e quais concentrações."
+ ],
+ "Salud de las personas": [
+  "Human health",
+  "Saúde das pessoas"
+ ],
+ "Modelo 1": [
+  "Model 1",
+  "Modelo 1"
+ ],
+ "¿Qué especies son más sensibles al manganeso?": [
+  "Which species are most sensitive to manganese?",
+  "Que espécies são mais sensíveis ao manganês?"
+ ],
+ "Las fichas en rosado indican que la concentración estimada en el río igualó o superó la del ensayo. La CL50 es la concentración a la que murió la mitad de los organismos en el laboratorio. La CE50 indica que el efecto estudiado alcanzó el 50 %. Cada ficha indica cuánto duró el ensayo.": [
+  "The pink sheets indicate that the estimated concentration in the river equalled or exceeded that of the test. CL50 is the concentration at which half of the organisms died in the laboratory. CE50 indicates that the studied effect reached 50%. Each sheet indicates how long the test lasted.",
+  "As fichas de rosa indicam que a concentração estimada no rio igualou ou ultrapassou o do ensaio. A CL50 é a concentração a que morreu metade dos organismos no laboratório. A CE50 indica que o efeito estudado atingiu 50%. Cada ficha indica quanto durou o ensaio."
+ ],
+ "Exposición": [
+  "Exposure",
+  "Exposição"
+ ],
+ "Breve · efectos agudos": [
+  "Brief · acute effects",
+  "Breve · efeitos agudos"
+ ],
+ "Prolongada · otros efectos": [
+  "Extended · other effects",
+  "Prolongada · outros efeitos"
+ ],
+ "Modelos 2 y 3": [
+  "Models 2 and 3",
+  "Modelos 2 e 3"
+ ],
+ "¿Qué proporción de las especies podría verse afectada?": [
+  "What proportion of species could be affected?",
+  "Que proporção das espécies pode ser afetada?"
+ ],
+ "Cada punto representa una especie y la concentración a la que se observó un efecto en el laboratorio. Las dos curvas permiten ver cuánto cambia la estimación al usar distintos modelos. La línea naranja señala el nivel de manganeso disuelto que se estimó para el lugar elegido.": [
+  "Each point represents a species and the concentration at which an effect was observed in the laboratory. The two curves allow to see how much the estimate changes when using different models. The orange line indicates the level of dissolved manganese that was estimated for the chosen place.",
+  "Cada ponto representa uma espécie e a concentração a que se observou um efeito no laboratório. As duas curvas permitem ver o quanto muda a estimativa ao usar diferentes modelos. A linha laranja assinala o nível de manganês dissolvido que foi estimado para o local escolhido."
+ ],
+ "Curva": [
+  "Curve",
+  "Curva"
+ ],
+ "Especies": [
+  "Species",
+  "Espécies"
+ ],
+ "Concentración que afecta al 5 % (mg/L, IC 95 %)": [
+  "Concentration affecting 5 % (mg/L, 95% CI)",
+  "Concentração que afeta 5 % (mg/L, IC 95%)"
+ ],
+ "Umbral del CCME": [
+  "CCME threshold",
+  "Umbral do CCME"
+ ],
+ "Ajuste (valor p)": [
+  "Adjustment (p value)",
+  "Ajuste (valor p)"
+ ],
+ "Las dos curvas dan resultados similares, pero hay incertidumbre. Para la exposición breve se estudiaron 17 especies y uno de los intervalos de confianza va de 2,89 a 11,2 mg/L. Además, la mayoría de las especies estudiadas son de Norteamérica. Solo algunas viven en la cuenca del Maipo o tienen parientes del mismo género en Chile.": [
+  "Both curves give similar results, with considerable uncertainty. The short-term tests covered 17 species. One confidence interval spans 2,89 to 11,2 mg/L. Most species studied are North American. Only a few live in the Maipo basin or have relatives of the same genus in Chile.",
+  "As curvas dão resultados parecidos, com incerteza. Os testes de curta duração avaliaram 17 espécies. Um dos intervalos de confiança vai de 2,89 a 11,2 mg/L. A maioria das espécies é norte-americana. Poucas vivem na bacia do Maipo ou têm parentes do mesmo gênero no Chile."
+ ],
+ "Cómo varió la exposición a lo largo del tiempo": [
+  "How exposure varied over time",
+  "Como variou a exposição ao longo do tempo"
+ ],
+ "Cinco modelos": [
+  "Five models",
+  "Cinco Modelos"
+ ],
+ "Resultados por punto de muestreo": [
+  "Results per sampling point",
+  "Resultados por ponto de amostragem"
+ ],
+ "Modelo": [
+  "Model",
+  "Modelo"
+ ],
+ "Qué mide": [
+  "What's in it?",
+  "O que mede"
+ ],
+ "Unidad": [
+  "Unit",
+  "Unidade"
+ ],
+ "El cobre ya superaba la referencia canadiense antes del derrame, en parte por su presencia natural en los esteros San Francisco y Yerba Loca. Para saber cuánto cambió la exposición conjunta a ambos metales, se divide la concentración de cada uno por su valor de referencia. Luego se suman los dos resultados y se comparan con los días previos al derrame.": [
+  "Copper already exceeded the Canadian reference before the spill, partly because of its natural presence in the San Francisco and Yerba Loca estuary. To know how much the joint exposure to both metals changed, the concentration of each metal is divided by its reference value. Then the two results are added and compared with the days before the spill.",
+  "O cobre já superava a referência canadense antes do vertido, em parte por sua presença natural nos esteros São Francisco e Yerba Loca. Para saber o quanto mudou a exposição conjunta a ambos os metais, divide-se a concentração de cada um pelo seu valor de referência. Depois somam-se os dois resultados e comparam-se aos dias anteriores ao vertido."
+ ],
+ "Ensayos de laboratorio por especie": [
+  "Laboratory tests by species",
+  "Ensaios laboratoriais por espécie"
+ ],
+ "Ver los 31 ensayos y qué especies están presentes en la cuenca": [
+  "See the 31 trials and which species are present in the basin",
+  "Ver os 31 ensaios e quais espécies estão presentes na bacia"
+ ],
+ "Nombre común": [
+  "Common name",
+  "Nome comum"
+ ],
+ "Especie": [
+  "Species",
+  "Espécie"
+ ],
+ "Efecto y duración": [
+  "Effect and duration",
+  "Efeito e duração"
+ ],
+ "Mn disuelto (mg/L)": [
+  "Mn dissolved (mg/L)",
+  "Mn dissolvido (mg/L)"
+ ],
+ "Presencia": [
+  "Presence",
+  "Presença"
+ ],
+ "¿Qué se sabe de la llegada del manganeso al mar?": [
+  "What is known about the arrival of manganese in the sea?",
+  "O que se sabe da chegada do manganês ao mar?"
+ ],
+ "A la hora seleccionada, el aporte adicional a 5 km sería de 0,257 mg/L.": [
+  "At the selected time, the additional 5 km input would be 0,257 mg/L.",
+  "Na hora selecionada, a contribuição adicional para 5 km seria de 0,257 mg/L."
+ ],
+ "La concentración máxima que el modelo estima en la desembocadura es de": [
+  "The maximum concentration that the model estimates at the mouth is",
+  "A concentração máxima que o modelo estima na foz é de"
+ ],
+ ". Para evaluar a las especies marinas hay que saber cuánto metal quedó disuelto después de la mezcla con agua salada y durante cuánto tiempo estuvieron expuestas.": [
+  ". To evaluate marine species you must know how much metal was dissolved after mixing with salt water and for how long they were exposed.",
+  ". Para avaliar as espécies marinhas há que saber quanto metal ficou dissolvido após a mistura com água salgada e durante quanto tempo estiveram expostas."
+ ],
+ "Ver el análisis de la desembocadura y el mar →": [
+  "See the analysis of the mouth and sea →",
+  "Ver a análise da foz e do mar →"
+ ],
+ "Especies marinas estudiadas en laboratorio": [
+  "Marine species studied in laboratory",
+  "Espécies marinhas estudadas em laboratório"
+ ],
+ "La respuesta al manganeso disuelto varía según la especie y el tiempo de exposición. Para saber si en Llolleo se dieron condiciones similares a las de estos ensayos, habría que medir la salinidad, la concentración de manganeso disuelto y el tiempo que permaneció en el agua.": [
+  "The response to dissolved manganese varies according to species and exposure time. In order to know if conditions similar to those in these trials were given in Llolleo, salinity, dissolved manganese concentration and water time should be measured.",
+  "A resposta ao manganês dissolvido varia de acordo com a espécie e o tempo de exposição. Para saber se em Llolleo se deram condições semelhantes às desses ensaios, haveria que medir a salinidade, a concentração de manganês dissolvido e o tempo que permaneceu na água."
+ ],
+ "Anémona": [
+  "Anemone",
+  "Anémona"
+ ],
+ "Exaiptasia pallida": [
+  "Pallida exaiptasia",
+  "Exaiptasia pallida"
+ ],
+ "Fue la concentración más baja a la que se observó que las anémonas retraían los tentáculos.": [
+  "It was the lowest concentration to which it was observed that the anemones retracted the tentacles.",
+  "Foi a concentração mais baixa que se observou que as anémonas retraiam os tentáculos."
+ ],
+ "Alga verde marina": [
+  "Green seaweed",
+  "Alga verde marinha"
+ ],
+ "1,43 a 2,71 mg/L · 96 h": [
+  "1,43 to 2,71 mg/L · 96 h",
+  "1,43 a 2,71 mg/L · 96 h"
+ ],
+ "En este intervalo, las algas liberaron la mitad de las esporas que las del grupo de control.": [
+  "In this interval, algae released half of the spores from the control group.",
+  "Neste intervalo, as algas libertaram metade das esporas que as do grupo de controle."
+ ],
+ "Erizo de mar": [
+  "Sea urchin",
+  "Erizo de mar"
+ ],
+ "A esta concentración, los investigadores no observaron cambios en el desarrollo de los embriones.": [
+  "At this concentration, the researchers did not observe any changes in embryo development.",
+  "Nesta concentração, os pesquisadores não observaram mudanças no desenvolvimento dos embriões."
+ ],
+ "Mero juvenil": [
+  "Mero juvenile",
+  "Mero juvenil"
+ ],
+ "A esta concentración murió la mitad de los peces del ensayo.": [
+  "Half of the fish in the test died at this concentration.",
+  "Nesta concentração morreu metade dos peixes do ensaio."
+ ],
+ "Los resultados provienen del borrador del": [
+  "The results come from the draft",
+  "Os resultados provêm do rascunho do"
+ ],
+ "informe técnico de Australia y Nueva Zelanda sobre manganeso en agua marina": [
+  "Australia and New Zealand technical report on manganese in marine water",
+  "Relatório técnico da Austrália e da Nova Zelândia sobre manganês em água marinha"
+ ],
+ "(sección de toxicidad y tabla 1). Se desconoce si estas especies habitan en la zona de Llolleo.": [
+  "(sección de toxicidad y tabla 1). Se desconoce si estas especies habitan en la zona de Llolleo.",
+  "(secção de toxicidade e tabela 1). Desconhece-se se estas espécies vivem na zona de Llolleo."
+ ],
+ "Plantas y microalgas de agua dulce": [
+  "Fresh water plants and microalgae",
+  "Plantas e microalgas de água doce"
+ ],
+ "En la lenteja de agua se contó el número de frondas, las pequeñas estructuras que flotan en la superficie. En las microalgas se estudiaron el crecimiento y la cantidad de clorofila. Elige un punto para comparar los resultados de laboratorio con el promedio estimado en el río.": [
+  "In the water lentil the number of fronds, the small structures floating on the surface were counted. In the microalgae the growth and the amount of chlorophyll were studied. Choose a point to compare the laboratory results with the estimated average in the river.",
+  "Na lenteja de água contou-se o número de frondas, as pequenas estruturas que flutuam na superfície. Nas microalgas estudaram-se o crescimento e a quantidade de clorofila. Escolha um ponto para comparar os resultados laboratoriais com a média estimada no rio."
+ ],
+ "Punto de muestreo": [
+  "Sampling site",
+  "Ponto de amostragem"
+ ],
+ "El modelo supone que el 89 % del manganeso está disuelto. Los ensayos duraron entre 72 horas y 12 días, mientras que el promedio del río abarca 25 días. Esa diferencia impide saber, solo con estas cifras, si las plantas del río sufrieron los mismos efectos. Los ensayos provienen del Consejo Canadiense de Ministros del Medio Ambiente (CCME, 2019).": [
+  "The model assumes that 89% of manganese is dissolved. The trials lasted between 72 hours and 12 days, while the average river spans 25 days. That difference prevents us from knowing, with these figures alone, whether the river plants suffered the same effects. The trials come from the Canadian Council of Environment Ministers (CCME, 2019).",
+  "O modelo supõe que 89 % do manganês está dissolvido. Os ensaios duraram entre 72 horas e 12 dias, enquanto a média do rio abrange 25 dias. Essa diferença impede de saber, apenas com estes números, se as plantas do rio sofreram os mesmos efeitos. Os ensaios provêm do Conselho Canadense de Ministros do Ambiente (CCME, 2019)."
+ ],
+ "¿Qué está en juego si se interrumpe el riego?": [
+  "What is at stake if the irrigation is interrupted?",
+  "O que está em jogo se parar de rega?"
+ ],
+ "Curacaví y María Pinto": [
+  "Curacaví and María Pinto",
+  "Curacaví e Maria Pinto"
+ ],
+ "el canal de las Mercedes abastece cerca de 10.000 hectáreas. El cierre limita la entrada de metales desde el río y, al mismo tiempo, interrumpe el suministro de los agricultores que dependen del canal. Los predios con pozos u otras fuentes tienen más opciones para mantener el riego.": [
+  "Las Mercedes canal supplies about 10.000 hectares. The closure limits the entry of metals from the river and, at the same time, interrupts the supply of farmers who depend on the canal. Lands with wells or other sources have more options to maintain irrigation.",
+  "O canal dLas Mercedes abastece cerca de 10.000 hectares. O fechamento limita a entrada de metais do rio e, ao mesmo tempo, interrompe o fornecimento dos agricultores que dependem do canal. Os predios com poços ou outras fontes têm mais opções para manter a irrigação."
+ ],
+ "Frutales en ocho comunas": [
+  "Fruit trees in eight communes",
+  "Frutais em oito comunas"
+ ],
+ "19,8 % de la superficie frutal de la RM": [
+  "19,8 % of the fruit surface of the MR",
+  "19,8 % da superfície fruta da RM"
+ ],
+ "Hortalizas en ocho comunas": [
+  "Vegetables in eight communes",
+  "Hortalizas em oito comunas"
+ ],
+ "Entre ellas, papa, choclo, cebolla, tomate y brócoli": [
+  "Among them, potato, corn, onion, tomato and broccoli",
+  "Entre elas, papa, choclo, cebola, tomate e brócolis"
+ ],
+ "Suelo agrícola con agua": [
+  "Agricultural soil with water",
+  "Suelo agrícola com água"
+ ],
+ "$30 a $45 millones": [
+  "$30 to $45 million",
+  "$30 a $45 milhões"
+ ],
+ "Valor referencial por hectárea en pesos chilenos": [
+  "Reference value per hectare in Chilean pesos",
+  "Valor referencial por hectare em pesos chilenos"
+ ],
+ "¿Dónde se concentra la superficie agrícola?": [
+  "Where is the agricultural area concentrated?",
+  "Onde se concentra a superfície agrícola?"
+ ],
+ "Frutales": [
+  "Fruit plants",
+  "Frutales"
+ ],
+ "≈ 1.297,40 ha": [
+  "- 1.297,40 ha",
+  "≈ 1.297,40 ha"
+ ],
+ "Otras seis comunas": [
+  "Six other communes",
+  "Outras seis comunas"
+ ],
+ "Hortalizas": [
+  "Vegetables",
+  "Hortalizas"
+ ],
+ "≈ 850,9 ha": [
+  "- 850,9 ha",
+  "≈ 850,9 ha"
+ ],
+ "Curacaví y María Pinto reúnen": [
+  "Curacaví and Maria Pinto gather",
+  "Curacaví e Maria Pinto reúnem"
+ ],
+ "63,1 % de los frutales y 38,5 % de las hortalizas": [
+  "63,1 % of fruit and 38,5 % of vegetables",
+  "63,1 % das frutas e 38,5 % dos produtos hortícolas"
+ ],
+ "de las ocho comunas. María Pinto concentra la mayor superficie frutal y Curacaví la mayor superficie de hortalizas. El resto corresponde a": [
+  "María Pinto concentrates the largest fruit surface and Curacaví the largest vegetable surface. The rest corresponds to",
+  "Maria Pinto concentra a maior superfície frutal e Curacaví a maior superfície de produtos hortícolas."
+ ],
+ "El Monte, Talagante, Padre Hurtado, Peñaflor, Maipú y Pudahuel": [
+  "El Monte, Talagante, Padre Hurtado, Peñaflor, Maipú and Pudahuel",
+  "O Monte, Talagante, Padre Hurtado, Peñaflor, Maipú e Pudahuel"
+ ],
+ "Fuente: GPS Property, según": [
+  "Source: GPS Property, according to",
+  "Fonte: GPS Property, segundo"
+ ],
+ "La Tercera, 22 de diciembre": [
+  "The Third, December 22",
+  "A Terceira, 22 de Dezembro"
+ ],
+ ". Las cifras con ≈ se calcularon por diferencia a partir de los totales publicados. Las superficies comprenden cultivos de cada comuna cualquiera sea su fuente de agua. Aún se desconoce cuántas hectáreas recibieron agua con metales o sufrieron daños.": [
+  "The figures with - were calculated by difference from the totals published. The areas comprise crops of each commune regardless of their source of water. It is still unknown how many hectares received water with metals or suffered damage.",
+  "Os números com ≈ foram calculados por diferença a partir dos totais publicados. As superfícies compreendem culturas de cada comuna qualquer seja a sua fonte de água. Ainda se desconhece quantas hectares receberam água com metais ou sofreram danos."
+ ],
+ "La DGA ordenó cerrar las bocatomas desde que se notificara a sus responsables. La prohibición de distribuir el agua afectada también alcanza a los tranques y embalses. La resolución sanitaria 536 extendió la restricción de riego a todos los vegetales, incluidos los frutales.": [
+  "The DGA ordered the closure of the water intakes since the notification of those responsible. The prohibition on distributing the affected water also reaches the dams and reservoirs. Health resolution 536 extended the restriction of irrigation to all plants, including fruit trees.",
+  "A DGA ordenou que as tomadas de água fossem encerradas desde que os seus responsáveis fossem notificados. A proibição de distribuir a água afetada também atinge as cheias e barragens. A resolução sanitária 536 estendeu a restrição de irrigação a todos os vegetais, incluindo os frutos."
+ ],
+ "Resolución DGA RM 2425": [
+  "Resolution DGA RM 2425",
+  "Resolução DGA RM 2425"
+ ],
+ "Unas 32.000 hectáreas": [
+  "About 32.000 hectares",
+  "Cerca de 32.000 hectares"
+ ],
+ "Según la SNA, unos 5.000 agricultores dependen del suministro comprometido. Más del 90 % son pequeños productores. Esta estimación abarca un territorio distinto al de las ocho comunas.": [
+  "According to the SNA, some 5.000 farmers are dependent on the committed supply, more than 90% are small producers, and this estimate covers a territory other than that of the eight communes.",
+  "De acordo com a SNA, cerca de 5.000 agricultores dependem do fornecimento comprometido. Mais de 90% são pequenos produtores. Esta estimativa abrange um território diferente do das oito comunas."
+ ],
+ "La Tercera · 22 de diciembre": [
+  "La Tercera · December 22",
+  "A Terceira · 22 de Dezembro"
+ ],
+ "Mallarauco y Melipilla": [
+  "Mallarauco and Melipilla",
+  "Mallarauco e Melipilla"
+ ],
+ "El 22 se informó del cierre preventivo en Mallarauco. El abastecimiento preocupa también fuera de las ocho comunas del estudio. La nota no indica la concentración de manganeso en el canal.": [
+  "On the 22nd the preventive closure was reported in Mallarauco. The supply also concerns outside the eight communes of the study. The note does not indicate the concentration of manganese in the canal.",
+  "O 22 foi informado do fechamento preventivo em Mallarauco. O abastecimento preocupa também fora das oito comunas do estudo. A nota não indica a concentração de manganês no canal."
+ ],
+ "El Maipo · 22 de diciembre": [
+  "El Maipo · December 22",
+  "O Maipo · 22 de Dezembro"
+ ],
+ "¿Cuánto podrían perder los agricultores?": [
+  "How much could farmers lose?",
+  "Quanto os agricultores poderiam perder?"
+ ],
+ "El precio por hectárea describe el valor de la tierra con agua. Para estimar pérdidas hacen falta la superficie efectivamente afectada, los días sin riego, la etapa de cada cultivo y el rendimiento perdido. La incertidumbre sobre el agua también puede aplazar compraventas y llevar a renegociar arriendos.": [
+  "The price per hectare describes the value of the land with water. To estimate losses it takes the area actually affected, the days without irrigation, the stage of each crop and the lost yield. Uncertainty about water can also postpone sales and lead to renegotiation of leases.",
+  "O preço por hectare descreve o valor da terra com água. Para estimar perdas, a superfície efetivamente afetada, os dias sem rega, a etapa de cada cultura e o rendimento perdido. A incerteza sobre a água também pode adiar compra-vendas e levar a renegociar arriendos."
+ ],
+ "Comparar el ingreso con y sin cierre →": [
+  "Compare entry with and without closure →",
+  "Comparar o ingresso com e sem fechamento →"
+ ],
+ "Las Mercedes a la hora elegida.": [
+  "Las Mercedes at the chosen time.",
+  "LLas Mercedes na hora escolhida."
+ ],
+ "A la hora seleccionada se estiman 1,33 mg/L en el río frente a la bocatoma. En este escenario la captación ya se había detenido.": [
+  "At the selected time, 1,33 mg/L is estimated in the river in front of the water intake. In this scenario, the catchment had already stopped.",
+  "Na hora seleccionada, estima-se que 1,33 mg/L no rio contra a água. Neste cenário, a captação já foi interrompida."
+ ],
+ "Para estimar la exposición en un predio hay que identificar su fuente y turno de riego.": [
+  "To estimate the exposure in a site, it is necessary to identify its source and irrigation turn.",
+  "Para estimar a exposição em um predio há que identificar sua fonte e turno de irrigação."
+ ],
+ "¿Cuántas muestras de agua del río incumplían los requisitos para riego?": [
+  "How many water samples from the river did not meet the requirements for irrigation?",
+  "Quantas amostras de água do rio incumpliam os requisitos para rega?"
+ ],
+ "Cada barra indica qué porcentaje de las muestras quedó fuera de los límites de la norma chilena de riego (NCh 1333). Para evaluar el efecto sobre los cultivos, falta saber cuánta agua del río llegó a cada predio y cuánto metal absorbieron las plantas.": [
+  "Each bar indicates what percentage of the samples were left outside the limits of the Chilean irrigation standard (NCh 1333). To evaluate the effect on the crops, it is missing to know how much water from the river reached each site and how much metal the plants absorbed.",
+  "Cada barra indica que percentual das amostras ficou fora dos limites da norma chilena de irrigação (NCh 1333). Para avaliar o efeito sobre as culturas, falta saber quanta água do rio chegou a cada predio e quanto metal absorveram as plantas."
+ ],
+ "Se incluyen las muestras tomadas desde el 25 de noviembre. La fecha de la última muestra varía según el parámetro. Los límites figuran en la": [
+  "Samples taken since November 25 are included. The date of the last sample varies according to the parameter.",
+  "As amostras colhidas desde 25 de Novembro são incluídas. A data da última amostra varia de acordo com o parâmetro. Os limites são indicados na"
+ ],
+ "tabla 4-5 del Ministerio de Obras Públicas": [
+  "Table 4-5 of the Ministry of Public Works",
+  "Quadro 4-5 do Ministério das Obras Públicas"
+ ],
+ "¿Cómo afecta el manganeso al crecimiento de las hortalizas?": [
+  "How does manganese affect vegetable growth?",
+  "Como o manganês afeta o crescimento dos produtos hortícolas?"
+ ],
+ "En un ensayo de cuatro semanas, los investigadores cultivaron 14 hortalizas en soluciones con distintas concentraciones de manganeso. Después secaron y pesaron la parte de cada planta que crece sobre el suelo. Las fichas muestran a qué concentraciones ese peso se redujo a la mitad respecto del grupo de control.": [
+  "In a four-week trial, researchers cultivated 14 vegetables in solutions with different concentrations of manganese. They then dried and weighed the part of each plant growing on the soil. The sheets show to what concentrations that weight was reduced by half compared to the control group.",
+  "Num ensaio de quatro semanas, os investigadores cultivaram 14 produtos hortícolas em soluções com diferentes concentrações de manganês. Depois secaram e pesaram a parte de cada planta que cresce sobre o solo. As fichas mostram a que concentrações esse peso foi reduzida para metade em relação ao grupo de controlo."
+ ],
+ "Poroto, pepino y nabo": [
+  "Poroto, cucumber and turnip",
+  "Poroto, pepino e nabo"
+ ],
+ "Entre 3 y 10 ppm": [
+  "Between 3 and 10 ppm",
+  "Entre 3 e 10 ppm"
+ ],
+ "Estas tres hortalizas fueron las más sensibles del ensayo.": [
+  "These three vegetables were the most sensitive in the trial.",
+  "Estes três produtos hortícolas foram as mais sensíveis do ensaio."
+ ],
+ "Tomate y apio": [
+  "Tomato and celery",
+  "Tomate e apio"
+ ],
+ "Entre 10 y 30 ppm": [
+  "Between 10 and 30 ppm",
+  "Entre 10 e 30 ppm"
+ ],
+ "El tomate y el apio toleraron concentraciones mayores que el poroto, el pepino y el nabo antes de perder la mitad de su peso seco.": [
+  "Tomato and celery tolerated concentrations higher than poroto, cucumber, and turnip before losing half of their dry weight.",
+  "O tomate e o apio toleraram concentrações maiores que o poroto, o pepino e o nabo antes de perder metade do seu peso seco."
+ ],
+ "Lechuga, espinaca y repollo": [
+  "Lettuce, spinach and cabbage",
+  "Lechuga, espinhaca e repollo"
+ ],
+ "Entre 30 y 100 ppm": [
+  "Between 30 and 100 ppm",
+  "Entre 30 e 100 ppm"
+ ],
+ "La zanahoria y la berenjena respondieron de forma similar.": [
+  "Carrot and eggplant responded similarly.",
+  "A cenoura e a berenjena responderam de forma similar."
+ ],
+ "Rábano y pimentón": [
+  "Radishes and paprika",
+  "Rábano e pimentão"
+ ],
+ "Hasta 100 ppm": [
+  "Up to 100 ppm",
+  "Até 100 ppm"
+ ],
+ "Incluso a la concentración más alta, el peso seco disminuyó menos de un 50 %.": [
+  "Even at the highest concentration, dry weight decreased by less than 50 %.",
+  "Mesmo na concentração mais alta, o peso seco diminuiu menos de 50%."
+ ],
+ "¿Qué pasó con los cultivos regados con agua del Mapocho?": [
+  "What happened to crops watered with Mapocho water?",
+  "O que aconteceu com as culturas regadas com água do Mapocho?"
+ ],
+ "Aún faltan registros de los canales y las fechas de riego, análisis de suelo y mediciones en las partes comestibles. Con los resultados de laboratorio por sí solos no se pueden estimar las pérdidas de cosecha ni determinar si los alimentos son aptos para el consumo.": [
+  "There is still a lack of records of the canals and irrigation dates, soil analysis and measurements in the edible parts. With laboratory results alone, harvest losses cannot be estimated or whether food is fit for consumption.",
+  "Ainda faltam registros dos canais e datas de irrigação, análise de solo e medições nas partes comestíveis. Com os resultados laboratoriais por si só, não se podem estimar as perdas de colheita nem determinar se os alimentos são aptos para o consumo."
+ ],
+ "Las cifras expresan partes por millón (ppm) de manganeso en la solución del ensayo. Los límites para el agua de riego se muestran en el gráfico anterior.": [
+  "Figures express parts per million (ppm) of manganese in the test solution. Limits for irrigation water are shown in the chart above.",
+  "Os números expressam partes por milhão (ppm) de manganês na solução do ensaio. Os limites para a água de irrigação são apresentados no gráfico anterior."
+ ],
+ "Osawa e Ikeda (1974), estudio de 14 hortalizas": [
+  "Osawa and Ikeda (1974), study of 14 vegetables",
+  "Osawa e Ikeda (1974), estudo de 14 produtos hortícolas"
+ ],
+ "¿Qué implicó la alerta sanitaria?": [
+  "What did the health alert involve?",
+  "O que o alerta para a saúde implicou?"
+ ],
+ "El 19 de diciembre, el Ministerio de Salud anunció que reforzaría el control del agua, los suelos y los alimentos. Aclaró que la alerta, por sí sola, no indicaba un riesgo elevado para quienes consumían agua potable o alimentos.": [
+  "On 19 December, the Ministry of Health announced that it would strengthen control over water, soil and food, stating that the warning alone did not indicate a high risk for those who consumed drinking water or food.",
+  "Em 19 de dezembro, o Ministério da Saúde anunciou que reforçaria o controle da água, dos solos e dos alimentos. Aclarou que o alerta, por si só, não indicava um risco elevado para aqueles que consumiam água potável ou alimentos."
+ ],
+ "Leer el comunicado del Ministerio de Salud": [
+  "Read the Ministry of Health statement",
+  "Ler o comunicado do Ministério da Saúde"
+ ],
+ "¿Cómo podrían entrar en contacto las personas con los metales?": [
+  "How could people come into contact with metals?",
+  "Como as pessoas podem entrar em contato com os metais?"
+ ],
+ "Efectos de la exposición a los metales": [
+  "Effects of exposure to metals",
+  "Efeitos da exposição aos metais"
+ ],
+ "Los estudios sobre manganeso y desarrollo cognitivo o sobre arsénico y cáncer siguieron a personas que consumieron agua contaminada durante años. En el Mapocho se midieron metales en el río. Para evaluar el riesgo para la salud habría que conocer la cantidad que recibió cada persona y durante cuánto tiempo.": [
+  "Studies on manganese and cognitive development or arsenic and cancer followed people who consumed contaminated water for years. In Mapocho metals were measured in the river. To assess the risk to health, it would be necessary to know how much each person received and for how long.",
+  "Os estudos sobre manganês e desenvolvimento cognitivo ou sobre arsénio e câncer seguiram pessoas que consumiram água contaminada durante anos. No Mapocho foram medidos metais no rio. Para avaliar o risco para a saúde, haveria que conhecer a quantidade que recebeu cada pessoa e durante quanto tempo."
+ ],
+ "Efecto conocido": [
+  "Known effect",
+  "Efeito conhecido"
+ ],
+ "Antecedentes de exposición": [
+  "Background to the presentation",
+  "Antecedentes de exposição"
+ ],
+ "¿Qué falta por medir?": [
+  "What's missing to measure?",
+  "O que falta de medir?"
+ ],
+ "Los antecedentes revisados no incluyen análisis de metales en hortalizas, suelos, sedimentos, peces, invertebrados ni aves. Tampoco hay un registro de las especies que habitaban ese tramo antes del derrame que permita distinguir sus efectos de los problemas que ya afectaban al Mapocho.": [
+  "The revised background does not include analysis of metals in vegetables, soils, sediments, fish, invertebrates or birds. Nor is there a record of species that inhabited this section before the spill that allows to distinguish their effects from the problems that already affected Mapocho.",
+  "Os antecedentes revistos não incluem análise de metais em produtos hortícolas, solos, sedimentos, peixes, invertebrados ou aves. Também não há registo das espécies que habitavam esse trecho antes do aterro que permita distinguir os seus efeitos dos problemas que já afectam o Mapocho."
+ ],
+ "¿Cuánto tardaría el río en recuperarse si no hubiera más descargas?": [
+  "How long might the river take to recover if discharges stopped?",
+  "Quanto tempo o rio levaria para se recuperar se não houvesse novos lançamentos?"
+ ],
+ "Para estimar la recuperación, se supone que no hubo más vertidos después del 20 de diciembre a las 23:51.": [
+  "The recovery forecast assumes there were no further discharges after 23:51 on December 20.",
+  "A projeção de recuperação pressupõe que não houve novos lançamentos após as 23:51 de 20 de dezembro."
+ ],
+ "Según Anglo American, a esa hora terminó la descarga que comenzó el día 19. Como no hay muestras de manganeso tomadas a esa hora, se usan las últimas del día 20 como punto de partida. Estas curvas exploran posibles plazos de recuperación y se calculan por separado del mapa.": [
+  "According to Anglo American, at that time the discharge that began on the 19th. Since there are no manganese samples taken at that time, the last ones of the 20th day are used as a starting point. These curves explore possible recovery times and are calculated separately from the map.",
+  "De acordo com Anglo American, nessa hora terminou a descarga que começou no dia 19. Como não há amostras de manganês colhidas nessa hora, são usadas as últimas do dia 20 como ponto de partida. Estas curvas exploram possíveis prazos de recuperação e calculam-se separadamente do mapa."
+ ],
+ "Próximas semanas": [
+  "Coming weeks",
+  "Próximas semanas"
+ ],
+ "Proyección a un año": [
+  "One-year projection",
+  "Projeção para um ano"
+ ],
+ "Tendencias históricas": [
+  "Historical trends",
+  "Tendências históricas"
+ ],
+ "Otros derrames": [
+  "Other spills",
+  "Outros vertidos"
+ ],
+ "Escenario": [
+  "Scenario",
+  "Cenário"
+ ],
+ "¿A qué ritmo podría bajar el manganeso?": [
+  "How fast could the manganese go down?",
+  "A que ritmo poderia baixar o manganês?"
+ ],
+ "Los puntos naranjas muestran las mediciones. La línea discontinua muestra cómo podría bajar la concentración si no hubiera más descargas. Cambia el ritmo de descenso para ver cómo varían los plazos.": [
+  "The orange dots show the measurements. The discontinuous line shows how you could lower the concentration if there were no more discharges. Change the rate of descent to see how the deadlines vary.",
+  "Os pontos laranjas mostram as medições. A linha de descontínua mostra como poderá baixar a concentração se não houvesse mais choques. Muda o ritmo de descida para ver como os prazos variam."
+ ],
+ "Ritmo de descenso": [
+  "Decrease rate",
+  "Ritmo de descida"
+ ],
+ "Según las muestras del 8 al 18 de diciembre": [
+  "According to samples from 8 to 18 December",
+  "De acordo com as amostras de 8 a 18 de dezembro"
+ ],
+ "Descenso más rápido según las muestras": [
+  "Faster descent according to samples",
+  "Descenso mais rápido de acordo com as amostras"
+ ],
+ "Según el modelo calibrado": [
+  "According to the calibrated model",
+  "De acordo com o modelo calibrado"
+ ],
+ "Descenso más lento según el modelo": [
+  "Slower descent according to model",
+  "Descenso mais lento segundo o modelo"
+ ],
+ "Meses de proyección": [
+  "Months of projection",
+  "Meses de projeção"
+ ],
+ "Muestras del ajuste": [
+  "Adjustment samples",
+  "Amostras do ajuste"
+ ],
+ "Mediana previa (mg/L)": [
+  "Pre-middle (mg/L)",
+  "Mediana prévia (mg/L)"
+ ],
+ "Días para reducir el exceso a la mitad": [
+  "Days to reduce excess by half",
+  "Dias para reduzir o excesso para metade"
+ ],
+ "Descenso rápido (días)": [
+  "Rapid descent (days)",
+  "Descenso rápido (dias)"
+ ],
+ "Descenso lento (días)": [
+  "Slow descent (days)",
+  "Descenso lento (dias)"
+ ],
+ "Valor p": [
+  "P value",
+  "Valor p"
+ ],
+ "Según el modelo (días)": [
+  "According to model (days)",
+  "Segundo o modelo (dias)"
+ ],
+ "¿Por qué el nivel previo de Junta Molina es distinto al del resumen?": [
+  "Why is the previous level of Junta Molina different from that of the summary?",
+  "Por que o nível prévio de Junta Molina é diferente do do resumo?"
+ ],
+ "Para estimar la recuperación se usaron las cuatro muestras del 21 al 24 de noviembre. Su mediana fue de 0,526 mg/L. El resumen abarca 74 muestras de enero a noviembre, con una mediana de 0,64 mg/L.": [
+  "The four samples from November 21-24 were used to estimate recovery. Their median was 0,526 mg/L. The summary covers 74 samples from January to November, with a median of 0,64 mg/L .",
+  "Para estimar a recuperação foram utilizadas as quatro amostras de 21 a 24 de novembro. A mediana foi de 0,526 mg/L. O resumo abrange 74 amostras de janeiro a novembro, com uma mediana de 0,64 mg/L."
+ ],
+ "¿Qué tan seguros son estos plazos?": [
+  "How safe are these deadlines?",
+  "Que tão seguros são estes prazos?"
+ ],
+ "El ritmo de descenso se calculó con 11 días de mediciones, del 8 al 18 de diciembre. En ninguno de los cuatro puntos se puede descartar que la concentración se mantenga estable. Las muestras del 19 y el 20 permiten actualizar el punto de partida, pero hacen falta más mediciones para saber a qué ritmo baja el manganeso tras la última descarga.": [
+  "The rate of decrease was calculated with 11 days of measurements, from 8 to 18 December. At none of the four points can be ruled out that the concentration remains stable. Samples from 19 and 20 allow updating the starting point, but more measurements are needed to know at what rate the manganese drops after the last discharge.",
+  "O ritmo de descida foi calculado com 11 dias de medições, de 8 a 18 de dezembro. Em nenhum dos quatro pontos pode-se excluir que a concentração se mantenha estável. As amostras de 19 e 20 permitem atualizar o ponto de partida, mas fazem falta mais medidas para saber a que ritmo baixa o manganês após a última descarga."
+ ],
+ "Simulación": [
+  "Simulation",
+  "Simulação"
+ ],
+ "Un año sin nuevas descargas en Junta Molina": [
+  "A year without new discharges in Junta Molina",
+  "Um ano sem novas descargas em Junta Molina"
+ ],
+ "El manganeso que queda en el fondo del río puede volver al agua. Las tres curvas parten de los 95,25 mg/L medidos el 20 de diciembre y muestran qué pasaría si los sedimentos liberaran ese metal a distintas velocidades.": [
+  "The remaining manganese at the bottom of the river can return to the water. The three curves start from 95,25 mg/L measured on December 20 and show what would happen if sediment released that metal at different speeds.",
+  "El manganeso que queda en el fondo del río puede volver al agua. Las tres curvas parten de los 95,25 mg/L medidos el 20 de diciembre y muestran qué pasaría si los sedimentos liberaran ese metal a distintas velocidades."
+ ],
+ "Tiempo para liberar la mitad": [
+  "Time to free half",
+  "Tempo para libertar metade"
+ ],
+ "Aporte inicial estimado": [
+  "Estimated initial contribution",
+  "Aporte inicial estimado"
+ ],
+ "Aporte al cabo de un año": [
+  "Contribution after one year",
+  "Desporto de um ano"
+ ],
+ "Manganeso total a un año": [
+  "Total Manganese to one year",
+  "Manganês total a um ano"
+ ],
+ "Primer día con ≤ 0,53 mg/L": [
+  "First day with ≤ 0,53 mg/L",
+  "Primeiro dia com ≤ 0,53 mg/L"
+ ],
+ "Estudio de referencia": [
+  "Reference study",
+  "Estudo de referência"
+ ],
+ "Si el sedimento libera el manganeso rápido, el aporte al agua será mayor al comienzo. Si lo libera despacio, el efecto durará más. La curva gris muestra las variaciones estacionales del río.": [
+  "If the sediment releases manganese quickly, the water supply will be greater at the beginning. If it releases slowly, the effect will last longer. The gray curve shows seasonal variations of the river.",
+  "Se o sedimento liberta o manganês rápido, a contribuição para a água será maior no início. Se o libertar devagar, o efeito durará mais. A curva cinzenta mostra as variações sazonais do rio."
+ ],
+ "El cálculo actualizado estima que unas 508 toneladas de manganeso quedaron retenidas en el cauce aguas arriba de Junta Molina. La cifra incluye el episodio del 19 y 20 de diciembre. Para comprobarla harían falta muestras del sedimento. Una crecida o un nuevo vertido cambiarían las proyecciones.": [
+  "The updated estimate estimates that about 508 tons of manganese were retained in the upstream canal of Junta Molina. The figure includes the episode of December 19 and 20. To check it would require sediment samples. A flood or a new spill would change the projections.",
+  "O cálculo actualizado estima que cerca de 508 toneladas de manganês foram retidas no leito das águas acima de Junta Molina. O número inclui o episódio de 19 e 20 de dezembro. Para verificar a falta de amostras do sedimento. Uma crecida ou um novo aterro alteraria as projeções."
+ ],
+ "¿Cómo cambió la calidad del agua a lo largo de los años?": [
+  "How did water quality change over the years?",
+  "Como mudou a qualidade da água ao longo dos anos?"
+ ],
+ "Cada punto muestra la mediana de un año. La línea resume la tendencia y da poco peso a los valores extremos. La prueba de Mann–Kendall indica si hay evidencia de una tendencia sostenida. El tramo discontinuo muestra qué pasaría si esa tendencia continuara. La proyección se detiene en cero.": [
+  "Each point shows the median of a year. The line summarizes the trend and gives little weight to the extreme values. The Mann–Kendall test indicates whether there is evidence of a sustained trend. The discontinuous stretch shows what would happen if that trend continued. The projection stops at zero.",
+  "Cada ponto mostra a mediana de um ano. A linha resume a tendência e dá pouco peso aos valores extremos. O teste de Mann-Kendall indica se há evidência de uma tendência sustentada. O trecho descontínuo mostra o que aconteceria se essa tendência continuara. A projeção pára em zero."
+ ],
+ "Años de proyección": [
+  "Year of projection",
+  "Anos de projeção"
+ ],
+ "¿Cómo cambia el río según la época del año?": [
+  "How does the river change according to the time of year?",
+  "Como o rio muda de acordo com a época do ano?"
+ ],
+ "Para saber si una medición de diciembre es inusual, conviene compararla con las de otros diciembres. En cada mes, el punto indica la mediana histórica y la barra abarca el 80 % central de las mediciones.": [
+  "In order to know if a December measurement is unusual, it is appropriate to compare it with other December measurements. In each month, the point indicates the historical median and the bar covers the central 80% of the measurements.",
+  "Para saber se uma medição de Dezembro é incomum, convém comparar com as de outras Dezembros. Em cada mês, o ponto indica a mediana histórica e a barra abrange 80% central das medições."
+ ],
+ "Tendencia en todas las estaciones": [
+  "Trend in all seasons",
+  "Tendência em todas as estações"
+ ],
+ "Período": [
+  "Period",
+  "Período"
+ ],
+ "Años con datos": [
+  "Years with data",
+  "Anos com dados"
+ ],
+ "Mediana histórica": [
+  "Historical Median",
+  "Mediana histórica"
+ ],
+ "Cambio por década (IC 95 %)": [
+  "Change per decade (95%)",
+  "Alteração por década (IC 95%)"
+ ],
+ "Tendencia": [
+  "Trend",
+  "Tendência"
+ ],
+ "Volumen del primer derrame en comparación con otros accidentes mineros": [
+  "Volume of first spill compared to other mining accidents",
+  "Volume do primeiro vertido em comparação com outros acidentes mineiros"
+ ],
+ "El gráfico usa la estimación más baja de la SMA para el derrame del 25 de noviembre (6.500 m³). Las descargas posteriores quedan fuera de esta comparación. El caso del río Sonora es especialmente relevante porque allí también se derramó una solución ácida usada para extraer cobre.": [
+  "The figure uses the lowest estimate of WMA for landfill from November 25 (6.500 m ³). Later discharges are outside this comparison and with a special reference to sonora river, an acid solution used as production was shed there too",
+  "El gráfico usa la estimación más baja de la SMA para el derrame del 25 de noviembre (6.500 m³). Las descargas posteriores quedan fuera de esta comparación. El caso del río Sonora es especialmente relevante porque allí también se derramó una solución ácida usada para extraer cobre."
+ ],
+ "¿Cuánto duró el seguimiento de otros ríos?": [
+  "How long did the tracking of other rivers last?",
+  "Quanto durou o seguimento de outros rios?"
+ ],
+ "Cada barra muestra cuánto duró el estudio. El color naranja indica que, al terminar el seguimiento, los investigadores todavía observaban efectos del derrame.": [
+  "Each bar shows how long the study lasted. The orange color indicates that, at the end of the follow-up, the researchers still observed effects of the spill.",
+  "Cada barra mostra quanto durou o estudo. A cor laranja indica que, ao terminar o seguimento, os pesquisadores ainda observavam efeitos do vertido."
+ ],
+ "¿Qué podría ocurrir en el Mapocho?": [
+  "What could happen in Mapocho?",
+  "O que poderia acontecer no Mapocho?"
+ ],
+ "Parte del río": [
+  "Part of the river",
+  "Parte do rio"
+ ],
+ "Plazo esperable": [
+  "Expected deadline",
+  "Prazo previsto"
+ ],
+ "Por qué": [
+  "Por qué",
+  "Por que"
+ ],
+ "En el río Sonora, las concentraciones de metales seguían elevadas nueve años después del derrame. En el río Animas, la calidad del agua se acercó antes a los niveles previos. Los plazos varían según qué se observe en cada río.": [
+  "In the Sonora River, metal concentrations remained high nine years after the spill. In the Animas River, water quality was first brought closer to previous levels. Time frames vary according to what is observed in each river.",
+  "No rio Sonora, as concentrações de metais seguiam elevadas nove anos após o aterro. No rio Animas, a qualidade da água aproximou-se antes dos níveis prévios. Os prazos variam segundo o que se observa em cada rio."
+ ],
+ "Fuentes y metodología": [
+  "Sources and methods",
+  "Fontes e metodologia"
+ ],
+ "Las últimas muestras de manganeso que la empresa entregó a la SMA son del 20 de diciembre. El mapa llega al 22 de diciembre a las 06:00 y las lecturas de la DGA en Los Almendros, a las 10:44. El historial nacional de calidad del agua llega hasta el 22 de diciembre de 2025.": [
+  "The last samples of manganese that the company gave to the SMA are on December 20. The map arrives on December 22 at 06:00 and the readings of the DGA in Los Almendros, at 10:44. The national history of water quality arrives until December 22, 2025.",
+  "As últimas amostras de manganês que a empresa entregou à SMA são de 20 de dezembro. O mapa chega a 22 de dezembro às 06:00 e as leituras da DGA em Los Almendros, às 10:44. O histórico nacional de qualidade da água chega até 22 de dezembro de 2025."
+ ],
+ "La ficha 536 del SNIFA incluye una carta del 21 de diciembre (documento 44). En esa carta no aparece una nueva tabla de concentraciones. El archivo de aguas y sedimentos de Líneas de Base Públicas que se consultó llega a 2023, por lo que no aporta mediciones de este episodio.": [
+  "SNIFA sheet 536 includes a letter dated December 21 (document 44), which does not contain a new table of concentrations. The archive of waters and sediments of Public Base Lines that were consulted reaches 2023, so it does not provide measurements of this episode.",
+  "A ficha 536 do SNIFA inclui uma carta de 21 de dezembro (documento 44). Nessa carta não aparece uma nova tabela de concentrações. O arquivo de águas e sedimentos das Linhas de Base Públicas que se consultou chega a 2023, pelo que não fornece medições deste episódio."
+ ],
+ "¿De dónde provienen los datos?": [
+  "Where do the data come from?",
+  "De onde vêm os dados?"
+ ],
+ "Qué aporta": [
+  "What does it bring?",
+  "O que você fornece"
+ ],
+ "Registros": [
+  "Records",
+  "Registos"
+ ],
+ "Tipo": [
+  "Type",
+  "Tipo"
+ ],
+ "Fecha de consulta": [
+  "Date of consultation",
+  "Data de consulta"
+ ],
+ "Ver los 44 documentos de la ficha 536 del Sistema Nacional de Información de Fiscalización Ambiental (SNIFA)": [
+  "See the 44 documents of the National Environmental Control Information System (SNIFA) sheet 536",
+  "Ver os 44 documentos da ficha 536 do Sistema Nacional de Informação de Fiscalização Ambiental (SNIFA)"
+ ],
+ "Documento": [
+  "Document",
+  "Documento"
+ ],
+ "Criterios de análisis": [
+  "Criteria for analysis",
+  "Critérios de análise"
+ ],
+ "Análisis": [
+  "Analysis",
+  "Análise"
+ ],
+ "Uso en el análisis": [
+  "Use in analysis",
+  "Utilização na análise"
+ ],
+ "Criterio aplicado": [
+  "Criteria applied",
+  "Critério aplicado"
+ ],
+ "Caudal de la descarga": [
+  "Flow rate of discharge",
+  "Caudal da descarga"
+ ],
+ "Balance de la empresa": [
+  "Balance sheet of the company",
+  "Balanço da empresa"
+ ],
+ "En Cronología se distingue el caudal que informó la empresa del aporte adicional que estima el modelo.": [
+  "In Chronology, the water flow reported by the company is distinguished from the additional contribution estimated by the model.",
+  "Na Cronologia se distingue o vazão que informou a empresa do aporte adicional que estima o modelo."
+ ],
+ "Mediciones y simulaciones": [
+  "Measurements and simulations",
+  "Medições e simulações"
+ ],
+ "Comparación por punto": [
+  "Comparison per point",
+  "Comparação por ponto"
+ ],
+ "De las 145 mediciones de manganeso, 89 quedaron dentro de la franja que abarca el 90 % central de las simulaciones. El modelo podría subestimar la incertidumbre.": [
+  "Of the 145 measurements of manganese, 89 were within the range of 90 % central simulations.",
+  "Das 145 medições de manganês, 89 ficaram dentro da faixa que abrange 90% central das simulações. O modelo poderia subestimar a incerteza."
+ ],
+ "Solo mediciones": [
+  "Measurements only",
+  "Apenas medições"
+ ],
+ "El autor advierte que el modelo químico no representa bien los cambios de acidez durante la descarga. Por eso se excluyó el pH simulado.": [
+  "The author warns that the chemical model does not represent the acidity changes well during discharge. Therefore, the simulated pH was excluded.",
+  "O autor adverte que o modelo químico não representa bem as mudanças de acidez durante a descarga. Por isso, o pH simulado foi excluído."
+ ],
+ "Manganeso que llega al mar": [
+  "Manganese that reaches the sea",
+  "Manganeso que chega ao mar"
+ ],
+ "Estimación aproximada": [
+  "approximate estimate",
+  "Estimativa aproximada"
+ ],
+ "El modelo estima entre 9,8 y 430,5 toneladas por encima del aporte natural. El caudal de los afluentes y el manganeso que queda en el cauce influyen en el resultado.": [
+  "The model estimates between 9,8 and 430,5 tons above the natural input. The flow rate from the tributaries and the remaining manganese in the canal influence the result.",
+  "O modelo estima entre 9,8 e 430,5 toneladas acima do aporte natural. O vazão dos afluentes e o manganês que fica no leito influenciam o resultado."
+ ],
+ "Vida acuática": [
+  "Aquatic life",
+  "Vida aquática"
+ ],
+ "Análisis por especie": [
+  "Species analysis",
+  "Análise por espécie"
+ ],
+ "La sensibilidad al manganeso varía según la especie y el tiempo de exposición. También se estudió el efecto conjunto del manganeso y el cobre.": [
+  "The sensitivity to manganese varies according to species and exposure time. The joint effect of manganese and copper was also studied.",
+  "A sensibilidade ao manganês varia de acordo com a espécie e o tempo de exposição. Também foi estudado o efeito conjunto do manganês e cobre."
+ ],
+ "Cobre en el río": [
+  "Copper in the river",
+  "Cobre no rio"
+ ],
+ "Comparación con los días previos": [
+  "Comparison with previous days",
+  "Comparação com os dias anteriores"
+ ],
+ "Antes del derrame, el cobre en los esteros San Francisco y Yerba Loca ya superaba ampliamente la referencia canadiense. Se compara cuánto cambió respecto de los días anteriores.": [
+  "Before the spillage, copper in the San Francisco and Yerba Loca estuary was already well above the Canadian reference. It compares how much it changed from the previous days.",
+  "Antes do aterro, o cobre nos esteros São Francisco e Yerba Loca já superava amplamente a referência canadense. Compara-se quanto mudou em relação aos dias anteriores."
+ ],
+ "Historial de la DGA": [
+  "History of the DGA",
+  "História da DGA"
+ ],
+ "Referencia histórica": [
+  "Historical reference",
+  "Referência histórica"
+ ],
+ "La serie llega hasta 2025. Permite comparar estaciones y meses del año e identificar tendencias anteriores al derrame.": [
+  "The series reaches 2025. It allows comparing seasons and months of the year and identifying trends prior to the spill.",
+  "A série chega até 2025. Permite comparar estações e meses do ano e identificar tendências anteriores ao aterro."
+ ],
+ "Datos de prensa": [
+  "Press data",
+  "Dados de imprensa"
+ ],
+ "Referencia complementaria": [
+  "Supplementary reference",
+  "Referência complementar"
+ ],
+ "Los informes de laboratorio y las horas de muestreo no siempre están disponibles. Estas cifras se excluyeron de los cálculos.": [
+  "Laboratory reports and sampling hours are not always available; these figures were excluded from the calculations.",
+  "Os relatórios laboratoriais e as horas de amostragem nem sempre estão disponíveis. Estes números foram excluídos dos cálculos."
+ ],
+ "Otros parámetros": [
+  "Other parameters",
+  "Outros parâmetros"
+ ],
+ "Comparación por lugar": [
+  "Comparison by location",
+  "Comparação por local"
+ ],
+ "El análisis considera los parámetros que tienen al menos cinco muestras antes y cinco durante el derrame, entre otros requisitos.": [
+  "The analysis considers parameters that have at least five samples before and five during the spill, among other requirements.",
+  "A análise considera os parâmetros que têm pelo menos cinco amostras antes e cinco durante o vertido, entre outros requisitos."
+ ],
+ "Recuperación del río": [
+  "River recovery",
+  "Recuperação do rio"
+ ],
+ "Escenarios hipotéticos": [
+  "Escenarios hipotéticos",
+  "Cenário hipotéticos"
+ ],
+ "El modelo usa el ritmo de descenso estimado entre el 8 y el 18 de diciembre. Esos 11 días de mediciones no bastan para establecer un plazo fiable de recuperación.": [
+  "The model uses the rate of decrease estimated between 8 and 18 December. These 11 days of measurements are not sufficient to establish a reliable recovery period.",
+  "O modelo usa o ritmo de diminuição estimado entre 8 e 18 de dezembro. Esses 11 dias de medições não bastam para estabelecer um prazo confiável de recuperação."
+ ],
+ "Simulación de otras descargas": [
+  "Simulation of other discharges",
+  "Simulação de outras transferências"
+ ],
+ "Herramienta externa": [
+  "External tool",
+  "Ferramenta externa"
+ ],
+ "El sitio de Miguel Cárcamo permite simular otros episodios. El enlace está en los créditos.": [
+  "Miguel Cárcamo's site allows to simulate other episodes. The link is in the credits.",
+  "O site de Miguel Cárcamo permite simular outros episódios. O link está nos créditos."
+ ],
+ "Valores de referencia para cada uso del agua": [
+  "Reference values for each water use",
+  "Valores de referência para cada utilização da água"
+ ],
+ "Ver los 20 límites de referencia y su estado de verificación": [
+  "View the 20 reference limits and their verification status",
+  "Ver os 20 limites de referência e o seu estado de verificação"
+ ],
+ "Límite": [
+  "Limit",
+  "Limite"
+ ],
+ "Descripción": [
+  "Description",
+  "Descrição"
+ ],
+ "¿Cómo se ajustó el modelo?": [
+  "How did the model fit?",
+  "Como se ajustou o modelo?"
+ ],
+ "En cada ronda se probaron 1.200 combinaciones de parámetros y se eligieron las 100 que mejor reprodujeron las mediciones. La última columna muestra qué porcentaje del intervalo inicial se mantuvo tras el ajuste. Si el porcentaje se acerca al 100 %, las mediciones ayudaron poco a precisar ese parámetro.": [
+  "In each round 1.200 combinations of parameters were tested and the 100 that best reproduced the measurements were chosen. The last column shows what percentage of the initial interval was maintained after the adjustment. If the percentage is close to 100%, the measurements helped little to specify that parameter.",
+  "En cada ronda se probaron 1.200 combinaciones de parámetros y se eligieron las 100 que mejor reprodujeron las mediciones. La última columna muestra qué porcentaje del intervalo inicial se mantuvo tras el ajuste. Si el porcentaje se acerca al 100 %, las mediciones ayudaron poco a precisar ese parámetro."
+ ],
+ "Mejor ajuste": [
+  "Best fit",
+  "Melhor ajuste"
+ ],
+ "Intervalo aceptado": [
+  "Accepted interval",
+  "Intervalo aceitado"
+ ],
+ "Intervalo inicial": [
+  "Initial interval",
+  "Intervalo inicial"
+ ],
+ "Porcentaje del intervalo inicial": [
+  "Percentage of initial interval",
+  "Percentagem do intervalo inicial"
+ ],
+ "Cómo se interpretan las mediciones": [
+  "How measurements are interpreted",
+  "Como as medições são interpretadas"
+ ],
+ "La serie de mediciones del derrame proviene de los informes que Anglo American entregó a la SMA. Las mediciones de otras instituciones se presentan por separado.": [
+  "The series of measurements of the spill comes from reports that Anglo American gave to the SMA. Measurements from other institutions are presented separately.",
+  "A série de medições do vertido provém dos relatórios que Anglo American entregou à SMA. As medidas de outras instituições são apresentadas separadamente."
+ ],
+ "Para estimar la exposición de los organismos acuáticos, se consideró que el 89 % del manganeso total estaba disuelto, según la proporción observada en el río. Cuando un resultado quedó por debajo del límite de detección del laboratorio, se usó ese límite como valor de referencia.": [
+  "To estimate exposure of aquatic organisms, 89 % of total manganese was considered dissolved, according to the proportion observed in the river. When a result was below the laboratory detection limit, that limit was used as a reference value.",
+  "Para estimar a exposição dos organismos aquáticos, considerou-se que 89 % do manganês total estava dissolvido, segundo a proporção observada no rio. Quando um resultado foi inferior ao limite de detecção do laboratório, esse limite foi usado como valor de referência."
+ ],
+ "Del historial de la DGA se excluyeron 87 registros con concentraciones no positivas o un pH fuera del intervalo de 0 a 14. También se descartaron 30 valores que superaban en más de 100 veces la mediana de su estación o eran inferiores a una centésima parte de ella. En la serie entregada a la SMA se excluyeron dos errores de digitación.": [
+  "87 records with non-positive concentrations or a pH outside the range of 0 to 14 were excluded from the DGA history. 30 values were also discarded which exceeded or were less than one hundredth of the median of its station by more than 100 times. Two fingering errors were excluded in the series delivered to the SMA.",
+  "Do histórico da DGA foram excluídos 87 registros com concentrações não positivas ou pH fora do intervalo de 0 a 14. Também foram excluídos 30 valores que superavam em mais de 100 vezes a mediana de sua estação ou eram inferiores a uma centésima parte dela. Na série entregue à SMA foram excluídos dois erros de digitação."
+ ],
+ "El modelo estima la concentración de manganeso en 13 puntos. Para ajustar los parámetros se excluyeron las muestras de Junta Molina porque en la confluencia el agua aún no se ha mezclado por completo. En Los Almendros se usó una estimación a partir de la conductividad. Para asignar un color a los tramos intermedios, se interpolan las concentraciones en una escala logarítmica.": [
+  "The model estimates the concentration of manganese at 13 points. To adjust the parameters, the samples of Junta Molina were excluded because in the confluence the water has not yet been mixed completely. In Los Almendros an estimate was used from the conductivity. To assign a color to the intermediate sections, the concentrations are interpolated on a logarithmic scale.",
+  "O modelo estima a concentração de manganês em 13 pontos. Para ajustar os parâmetros foram excluídos as amostras de Junta Molina porque, na confluência, a água ainda não foi misturada por completo. Em Los Almendros utilizou-se uma estimativa a partir da condutividade. Para atribuir uma cor aos trechos intermédios, interpolam-se as concentrações em uma escala logarítmica."
+ ],
+ "Cartografía y simulación": [
+  "Cartography and simulation",
+  "Cartografia e simulação"
+ ],
+ "El relieve se calculó con": [
+  "The relief was calculated using",
+  "O relevo foi calculado com"
+ ],
+ "(22 de diciembre de 2026), con datos de elevación de USGS y NOAA. La costa, los caminos y las localidades proceden de": [
+  "(22 December 2026), with elevation data from USGS and NOAA. The coast, roads and localities come from",
+  "(22 de dezembro de 2026), com dados de elevação de USGS e NOAA. A costa, os caminhos e as localidades provêm de"
+ ],
+ ". Proyección Web Mercator.": [
+  ". Web Mercator projection.",
+  ". Projecção Web Mercator."
+ ],
+ "En la cordillera, el mapa une las estaciones del estero con líneas rectas. Desde Junta Molina sigue el cauce que registra OpenStreetMap. El trazado del canal de las Mercedes proviene de la Comisión Nacional de Riego y se muestra con una línea punteada. El círculo del canal señala el punto de referencia. En el mar se indica un recorrido hipotético sin fijar la dirección de la corriente. El mapa se actualiza en intervalos de dos horas y permite consultar 333 momentos de la simulación. Los colores representan manganeso total, mientras que los valores de referencia para la vida acuática se refieren al manganeso disuelto. La estación de control de Yerba Loca está fuera del recorrido y se puede consultar en Mediciones.": [
+  "In the mountain range, the map links the stream stations with straight lines. From Junta Molina follows the canal recorded by OpenStreetMap. The route of Las Mercedes canal comes from the National Irrigation Commission and is shown with a dotted line. The canal circle points to the reference point. At sea, a hypothetical route is indicated without fixing the direction of the current. The map is updated at intervals of two hours and allows to consult 333 moments of the simulation. The colors represent total manganese, while the reference values for aquatic life refer to the dissolved manganese. The control station of Yerba Loca is out of the route and can be consulted in Measurements.",
+  "Na cordilheira, o mapa une as estações do estero com linhas retas. Desde Junta Molina segue o cauce que registra OpenStreetMap. O traçado do canal dLas Mercedes provém da Comissão Nacional de Riego e mostra-se com uma linha punteada. O círculo do canal aponta o ponto de referência. No mar indica-se um percurso hipotético sem fixar a direção da corrente. O mapa se atualiza em intervalos de duas horas e permite consultar 333 momentos da simulação. As cores representam manganeso total, enquanto os valores de referência para a vida aquática referem-se ao mangáneso dissolvido. A estação de controle de Yerba Loca está fora do percurso e pode-se consultar em Medições."
+ ],
+ "Créditos": [
+  "Appropriations",
+  "Dotações"
+ ],
+ "Miguel Cárcamo Vásquez y Manuel Villalobos Cid": [
+  "Miguel Cárcamo Vásquez and Manuel Villalobos Cid",
+  "Miguel Cárcamo Vásquez e Manuel Villalobos Cid"
+ ],
+ "El código del modelo está disponible bajo la licencia GPL-3.0 en": [
+  "The model code is available under the GPL-3.0 license in",
+  "O código do modelo está disponível sob a licença GPL-3.0 em"
+ ],
+ ". El mapa se actualizó con la versión 3612b59 del modelo de transporte. Los datos y el simulador están en": [
+  ". The map was updated with version 3612b59 of the transport model. Data and simulator are in",
+  ". O mapa foi atualizado com a versão 3612b59 do modelo de transporte. Os dados e o simulador estão em"
+ ],
+ "el sitio original": [
+  "the original site",
+  "o site original"
+ ],
+ "↑ Volver al resumen": [
+  "↑ Back to overview",
+  "↑ Voltar ao resumo"
+ ],
+ "Secciones del informe": [
+  "Sections of report",
+  "Secções do relatório"
+ ],
+ "Abrir secciones": [
+  "Open menu",
+  "Abrir menu"
+ ],
+ "Día de la simulación": [
+  "Simulation day",
+  "Dia da simulação"
+ ],
+ "Hora de la simulación": [
+  "Simulation time",
+  "Hora da simulação"
+ ],
+ "Volver a la última hora simulada": [
+  "Return to the latest simulated time",
+  "Voltar ao último horário simulado"
+ ],
+ "Elegir qué mostrar en el mapa": [
+  "Choose what to show on the map",
+  "Escolher o que mostrar no mapa"
+ ],
+ "Recorrer los puntos en orden": [
+  "Scroll the dots in order",
+  "Recorrer os pontos em ordem"
+ ],
+ "Punto anterior": [
+  "Previous point",
+  "Ponto anterior"
+ ],
+ "Elegir punto del recorrido": [
+  "Choose route point",
+  "Escolher o ponto de visita"
+ ],
+ "Elegir distancia desde Llolleo": [
+  "Choose distance from Llolleo",
+  "Escolher a distância de Llolleo"
+ ],
+ "Siguiente punto · Túnel Ortiga": [
+  "Next point · Túnel Ortiga",
+  "Próximo ponto · Túnel Ortiga"
+ ],
+ "Filtrar por nombre del canal o ramal": [
+  "Filter by canal name or branch",
+  "Filtrar por nome do canal ou ramal"
+ ],
+ "Buscar…": [
+  "Search…",
+  "Buscar…"
+ ],
+ "Elegir canal o ramal": [
+  "Choose canal or branch",
+  "Escolher canal ou ramal"
+ ],
+ "Ubicar el mínimo en el mapa": [
+  "Place the minimum on the map",
+  "Ubicar o mínimo no mapa"
+ ],
+ "Ubicar el máximo en el mapa": [
+  "Locate maximum on the map",
+  "Ubicar o máximo no mapa"
+ ],
+ "Mapa interactivo. Selecciona un punto del río, mueve la barra de distancia o elige un canal.": [
+  "Interactive map. Select a point of the river, move the distance bar or choose a canal.",
+  "Mapa interativo. Selecciona um ponto do rio, move a barra de distância ou escolha um canal."
+ ],
+ "Relieve de la cuenca del Mapocho y el Maipo entre la cordillera y el Pacífico": [
+  "Relief from the Mapocho and Maipo basin between the mountain range and the Pacific",
+  "Relieve da bacia do Mapocho e o Maipo entre a cordilheira e o Pacífico"
+ ],
+ "Río, canales de riego y desembocadura en Llolleo": [
+  "River, irrigation canals and mouth in Llolleo",
+  "Rio, canais de irrigação e foz em Llolleo"
+ ],
+ "Interpretar los colores": [
+  "Interpreting colors",
+  "Interpretar as cores"
+ ],
+ "Ocultar canales de riego": [
+  "Hide irrigation canals",
+  "Ocultar canais de irrigação"
+ ],
+ "Acercar": [
+  "Zoom in",
+  "Ampliar"
+ ],
+ "Alejar": [
+  "Zoom out",
+  "Reduzir"
+ ],
+ "Encuadrar todo el recorrido": [
+  "Fit entire route",
+  "Enquadrar todo o percurso"
+ ],
+ "Ampliar mapa": [
+  "Expand map",
+  "Ampliar mapa"
+ ],
+ "Cerrar ficha de canal": [
+  "Close Canal Tab",
+  "Fechar a ficha de canal"
+ ],
+ "Puntos del recorrido en orden": [
+  "Points of the route in order",
+  "Pontos do percurso por ordem"
+ ],
+ "Distancia desde el inicio del tramo": [
+  "Distance from start of stage",
+  "Distância desde o início da fracção"
+ ],
+ "Retroceder dos horas": [
+  "Fall back two hours",
+  "Retroceder duas horas"
+ ],
+ "Reproducir": [
+  "Play",
+  "Reproduzir"
+ ],
+ "Avanzar dos horas": [
+  "Advance two hours",
+  "Avançar duas horas"
+ ],
+ "Fecha y hora de la simulación": [
+  "Date and time of simulation",
+  "Data e hora da simulação"
+ ],
+ "Velocidad de reproducción": [
+  "Playback speed",
+  "Velocidade de reprodução"
+ ],
+ "Detalle del punto seleccionado": [
+  "Detail of the selected point",
+  "Detalhe do ponto seleccionado"
+ ],
+ "Evolución de la estimación": [
+  "Evolution of the estimate",
+  "Evolução da estimativa"
+ ],
+ "Acerca de la simulación": [
+  "About the simulation",
+  "Sobre a simulação"
+ ],
+ "Serie temporal de manganeso simulado": [
+  "Simulated manganese time series",
+  "Série temporal de manganês simulado"
+ ],
+ "Manganeso total simulado en Los Bronces en mg/L, máximo 422,0": [
+  "Total Manganese simulated in Los Bronces in mg/L, maximum 422,0",
+  "Manganês total simulado em Los Bronces em mg/L, máximo 422,0"
+ ],
+ "Ir al 20 dic, 16:00": [
+  "Go to 20 Dec, 16:00",
+  "Ir para 20 dic, 16:00"
+ ],
+ "Resumen del derrame": [
+  "Summary of the spill",
+  "Resumo do aterro"
+ ],
+ "Altitud del curso de agua en metros desde Los Bronces hasta Llolleo.": [
+  "Altitude of the watercourse in meters from Los Bronces to Llolleo.",
+  "Altitude do curso de água em metros desde Los Bronces até Llolleo."
+ ],
+ "Cerrar": [
+  "Close",
+  "Fechar"
+ ],
+ "Punto de comparación": [
+  "Comparison point",
+  "Ponto de comparação"
+ ],
+ "Parámetro de comparación": [
+  "Comparison parameter",
+  "Parâmetro de comparação"
+ ],
+ "Estación de la DGA": [
+  "DGA station",
+  "Estação da DGA"
+ ],
+ "Umbral de comparación": [
+  "Comparison threshold",
+  "Umbral de comparação"
+ ],
+ "Punto de control": [
+  "Control point",
+  "Ponto de Controlo"
+ ],
+ "Nombre del canal, ramal o asociación": [
+  "Canal, branch or association name",
+  "Nome do canal, ramal ou associação"
+ ],
+ "Canales y ramales": [
+  "Canals and branches",
+  "Canais e ramais"
+ ],
+ "Avance simulado del pulso en el canal": [
+  "Simulated pulse advance in the canal",
+  "Avanço simulado do pulso no canal"
+ ],
+ "Reproducir simulación": [
+  "Play simulation",
+  "Reproduzir simulação"
+ ],
+ "Volver al inicio": [
+  "Restart",
+  "Voltar ao início"
+ ],
+ "Tiempo desde el ingreso hipotético al tramo": [
+  "Time from hypothetical entry to tranche",
+  "Tempo desde o rendimento hipotético ao troço"
+ ],
+ "Hora del modelo del río frente a la toma": [
+  "Time of the river model facing the intake",
+  "Hora do modelo do rio frente à toma"
+ ],
+ "Hora de la simulación en pasos de dos horas": [
+  "Simulation time in two-hour steps",
+  "Hora da simulação em passos de duas horas"
+ ],
+ "Alcance del derrame": [
+  "Extent of the spill",
+  "Âmbito do aterro"
+ ],
+ "Punto del río": [
+  "River Point",
+  "Ponto do rio"
+ ],
+ "Trazado de la Comisión Nacional de Riego desde el Mapocho hacia Curacaví y María Pinto": [
+  "Trace of the National Irrigation Commission from Mapocho to Curacaví and María Pinto",
+  "Tragido da Comissão Nacional de Riego desde o Mapocho para Curacaví e Maria Pinto"
+ ],
+ "El río Maipo y su desembocadura entre Llolleo y Santo Domingo": [
+  "The Maipo River and its mouth between Llolleo and Santo Domingo",
+  "O rio Maipo e sua foz entre Llolleo e Santo Domingo"
+ ],
+ "A quién afecta": [
+  "To whom it affects",
+  "Quem afecta"
+ ],
+ "Tipo de exposición": [
+  "Exposure type",
+  "Tipo de exposição"
+ ],
+ "Punto de muestreo de plantas": [
+  "Plant sampling point",
+  "Ponto de amostragem de plantas"
+ ],
+ "Punto de muestreo de riego": [
+  "Irrigation sampling point",
+  "Ponto de amostragem de irrigação"
+ ],
+ "Escala de tiempo": [
+  "Timescale",
+  "Escala de Tempo"
+ ],
+ "Horizonte en meses, de 1 a 3": [
+  "Horizon in months from 1 to 3",
+  "Horizonte em meses, de 1 a 3"
+ ],
+ "Años de prolongación, de 0 a 15": [
+  "Years of extension, 0 to 15",
+  "Anos de prolongamento, de 0 a 15"
+ ],
+ "Punto 3 de 5": [
+  "Point 3 of 5",
+  "Ponto 3 de 5"
+ ],
+ "Desde la descarga hasta la junta con el río Molina, donde nace el Mapocho.": [
+  "From the discharge to the junction with the Molina River, where the Mapocho is born.",
+  "Desde a descarga até a junta com o rio Molina, onde nasce o Mapocho."
+ ],
+ "Promedio del tramo": [
+  "Reach average",
+  "Média do trecho"
+ ],
+ "Paso Marchant · 10,44 km · 6,01 mg/L": [
+  "Step Marchant · 10,44 km · 6,01 mg/L",
+  "Passo Marchant · 10,44 km · 6,01 mg/L"
+ ],
+ "A esta hora, el valor más alto del tramo se estima en Los Bronces. El color indica cuánto manganeso calcula el modelo en cada lugar.": [
+  "At this time, the highest value of the stretch is estimated in Los Bronces. The color indicates how much manganese the model calculates in each place.",
+  "Nesta hora, o valor mais alto da parte é estimado em Los Bronces. A cor indica quanto manganês calcula o modelo em cada lugar."
+ ],
+ "Punto 3 de 5 · Estero San Francisco": [
+  "Point 3 of 5 · Estero San Francisco",
+  "Ponto 3 de 5 · Estero San Francisco"
+ ],
+ "El máximo se midió el 19 de diciembre a las 10:13.": [
+  "The maximum was measured on December 19 at 10:13.",
+  "O máximo foi medido em 19 de dezembro às 10:13."
+ ],
+ "Ver mediciones": [
+  "View measurements",
+  "Ver medições"
+ ],
+ "Punto anterior · Túnel Ortiga": [
+  "Previous point · Túnel Ortiga",
+  "Ponto anterior · Túnel Ortiga"
+ ],
+ "Siguiente punto · Antes de Yerba Loca": [
+  "Next point · Before Crazy Yerba",
+  "Próximo ponto · Antes de Yerba Loca"
+ ],
+ "Mostrar canales de riego": [
+  "Show irrigation canals",
+  "Mostrar canais de irrigação"
+ ],
+ "Centrar este tramo": [
+  "Center on this reach",
+  "Centralizar neste trecho"
+ ],
+ "Manganeso total simulado en Paso Marchant en mg/L, máximo 366,0": [
+  "Manganeso total simulado en Paso Marchant en mg/L, máximo 366,0",
+  "Manganeso total simulado em Passo Marchant em mg/L, máximo 366,0"
+ ],
+ "Ir al 20 dic, 18:00": [
+  "Go to 20 Dec, 18:00",
+  "Ir al 20 dic, 18:00"
+ ],
+ "Punto 6 de 8": [
+  "Point 6 of 8",
+  "Ponto 6 de 8"
+ ],
+ "Río Mapocho · 99,39 km": [
+  "Mapocho River · 99,39 km",
+  "Rio Mapocho · 99,39 km"
+ ],
+ "Desde la unión del San Francisco y el Molina hasta la confluencia con el Maipo.": [
+  "From the union of San Francisco and Molina to the confluence with the Maipo.",
+  "Desde a união de São Francisco e Molina até a confluência com o Maipo."
+ ],
+ "El Bollo": [
+  "El Bollo",
+  "O Bollo"
+ ],
+ "Las Casas de Pudahuel": [
+  "The Houses of Pudahuel",
+  "As Casas de Pudahuel"
+ ],
+ "Esperanza Alto": [
+  "Hope High",
+  "Esperança Alto"
+ ],
+ "El Paico": [
+  "El Paico",
+  "O Paico"
+ ],
+ "Punto 6 de 8 · Río Mapocho": [
+  "Point 6 of 8 · Mapocho River",
+  "Ponto 6 de 8 · Rio Mapocho"
+ ],
+ "Desde Junta Molina": [
+  "From Junta Molina",
+  "De Junta Molina"
+ ],
+ "En las muestras del 4 de diciembre, el Gobierno de Santiago registró 14,446 mg/L en el Parque de la Familia. La muestra sirve de referencia para este sector.": [
+  "In the December 4 samples, the Government of Santiago recorded 14,446 mg/L in the Family Park. The sample serves as a reference for this sector.",
+  "Nas amostras de 4 de dezembro, o governo de Santiago registrou 14,446 mg/L no Parque da Família. A amostra serve de referência para este setor."
+ ],
+ "Comparar las muestras →": [
+  "Compare samples →",
+  "Comparar as amostras →"
+ ],
+ "Punto anterior · Hualtatas": [
+  "Previous point · Hualta",
+  "Ponto anterior · Hualtatas"
+ ],
+ "Siguiente punto · Mapocho Colina": [
+  "Next point · Mapocho Hill",
+  "Próximo ponto · Mapocho Colina"
+ ],
+ "Punto NIL · km 4,80": [
+  "Point NIL · km 4,80",
+  "Ponto NIL · km 4,80"
+ ],
+ "Los Almendros · km 6,18": [
+  "Los Almendros · km 6,18",
+  "Os Almendros · km 6,18"
+ ],
+ "Hualtatas · km 14,71": [
+  "Hualta · km 14,71",
+  "Hualtatas · km 14,71"
+ ],
+ "Mapocho Colina · km 51,86": [
+  "Mapocho Hill · km 51,86",
+  "Mapocho Colina · km 51,86"
+ ],
+ "Junta con el Maipo · km 99,39": [
+  "Together with the Maipo · km 99,39",
+  "Junta com o Maipo · km 99,39"
+ ],
+ "Manganeso total simulado en Santiago en mg/L, máximo 42,7": [
+  "Total manganese simulated in Santiago in mg/L, maximum 42,7",
+  "Manganês total simulado em Santiago em mg/L, máximo 42,7"
+ ],
+ "Ir al 21 dic, 10:00": [
+  "Go to 21 Dec, 10:00",
+  "Ir al 21 dic, 10:00"
+ ],
+ "Punto 2 de 3": [
+  "Point 2 of 3",
+  "Ponto 2 de 3"
+ ],
+ "Junta con el Mapocho": [
+  "Mapocho confluence",
+  "Encontro com o Mapocho"
+ ],
+ "Tramo final del Maipo · 87,94 km": [
+  "Final stage of the Maipo · 87,94 km",
+  "Tramo final do Maipo · 87,94 km"
+ ],
+ "Desde la desembocadura del Mapocho hasta el océano Pacífico, en Llolleo.": [
+  "From the mouth of Mapocho to the Pacific Ocean, in Llolleo.",
+  "Desde a desembocadura do Mapocho até o Oceano Pacífico, em Llolleo."
+ ],
+ "A esta hora, el valor más alto del tramo se estima en la junta con el Mapocho. El color indica cuánto manganeso calcula el modelo en cada lugar.": [
+  "At this time, the highest value of the stretch is estimated on the board with Mapocho. The color indicates how much manganese the model calculates in each place.",
+  "Nesta hora, o valor mais alto da parte é estimado na junta com o Mapocho. A cor indica quanto manganês calcula o modelo em cada lugar."
+ ],
+ "Punto 2 de 3 · Río Maipo": [
+  "Point 2 of 3 · River Maipo",
+  "Ponto 2 de 3 · Rio Maipo"
+ ],
+ "Desde Junta con el Mapocho": [
+  "From Junta con el Mapocho",
+  "De Junta com o Mapocho"
+ ],
+ "En este punto no hay muestras de manganeso del derrame en la serie de la SMA.": [
+  "At this point there are no manganese samples of the spill in the SMA series.",
+  "Neste ponto não há amostras de manganês do vertido na série da SMA."
+ ],
+ "Punto anterior · Junta con el Mapocho": [
+  "Previous point · Together with Mapocho",
+  "Ponto anterior · Junta com o Mapocho"
+ ],
+ "Siguiente punto · Llolleo · mar": [
+  "Next point · Llolleo · sea",
+  "Próximo ponto · Llolleo · mar"
+ ],
+ "Junta con el Mapocho · km 0,00": [
+  "Together with Mapocho · km 0,00",
+  "Junta com o Mapocho · km 0,00"
+ ],
+ "Llolleo · mar · km 87,94": [
+  "Llolleo · sea · km 87,94",
+  "Llolleo · mar · km 87,94"
+ ],
+ "Manganeso total simulado en Cabimbao en mg/L, máximo 2,89": [
+  "Manganeso total simulado en Cabimbao en mg/L, máximo 2,89",
+  "Manganês total simulado em Cabimbao em mg/L, máximo 2,89"
+ ],
+ "Ir al 21 dic, 00:00": [
+  "Go to 21 Dec, 00:00",
+  "Ir para 21 dic, 00: 00"
+ ],
+ "Elige la distancia desde la desembocadura del Maipo.": [
+  "Choose the distance from the mouth of the Maipo.",
+  "Escolha a distância da foz do Maipo."
+ ],
+ "Mar 3 de 4": [
+  "Sea 3 of 4",
+  "Mar 3 de 4"
+ ],
+ "Océano Pacífico · Llolleo": [
+  "Pacific Ocean · Llolleo",
+  "Oceano Pacífico · Llolleo"
+ ],
+ "El Maipo llega al mar. La estimación sigue el agua en la dirección de la corriente, que se desconoce.": [
+  "The Maipo reaches the sea. The estimate follows the water in the direction of the current, which is unknown.",
+  "O Maipo chega ao mar. A estimativa segue a água na direção da corrente, que se desconhece."
+ ],
+ "Aporte al mar": [
+  "Input to sea",
+  "Categoria: Desporto do Mar"
+ ],
+ "El modelo estima cuánto manganeso agrega el río al mar. Sin muestras locales no se puede determinar la concentración total en una playa.": [
+  "The model estimates how much manganese the river adds to the sea. Without local samples the total concentration on a beach cannot be determined.",
+  "O modelo estima quanto manganês agrega o rio ao mar. Sem amostras locais não se pode determinar a concentração total em uma praia."
+ ],
+ "Cómo se estimó": [
+  "How we estimated it",
+  "Como fizemos a estimativa"
+ ],
+ "A 5 km de Llolleo": [
+  "5 km from Llolleo",
+  "A 5 km de Llolleo"
+ ],
+ "Desde Llolleo": [
+  "From Llolleo",
+  "De Llolleo"
+ ],
+ "Aporte estimado en el mar": [
+  "Estimated contribution at sea",
+  "Aporte estimado no mar"
+ ],
+ "A 5 km de Llolleo, el agua tardaría 9,3 h en llegar. El valor excluye el manganeso natural del mar.": [
+  "At 5 km from Llolleo, the water would take 9,3 h to arrive. The value excludes the natural manganese of the sea.",
+  "A 5 km de Llolleo, a água demoraria 9,3 h a chegar. O valor exclui o manganês natural do mar."
+ ],
+ "Punto anterior · 2 km de Llolleo": [
+  "Previous point · 2 km from Llolleo",
+  "Ponto anterior · 2 km de Llolleo"
+ ],
+ "Siguiente punto · 10 km de Llolleo": [
+  "Next point · 10 km from Llolleo",
+  "Próximo ponto · 10 km de Llolleo"
+ ],
+ "Punto 2 de 14": [
+  "Point 2 of 14",
+  "Ponto 2 de 14"
+ ],
+ "Túnel Ortiga · 0,80 km · 6,73 mg/L": [
+  "Túnel Ortiga · 0,80 km · 6,73 mg/L",
+  "Túnel Ortiga · 0,80 km · 6,73 mg/L"
+ ],
+ "Punto 2 de 14 · Estero San Francisco": [
+  "Point 2 of 14 · Estero San Francisco",
+  "Ponto 2 de 14 · Estero São Francisco"
+ ],
+ "El máximo se midió el 20 de diciembre a las 08:03.": [
+  "The maximum was measured on December 20 at 08:03.",
+  "El máximo se midió el 20 de diciembre a las 08:03."
+ ],
+ "Punto anterior · Los Bronces": [
+  "Previous point · Los Bronces",
+  "Ponto anterior · Os Bronces"
+ ],
+ "Siguiente punto · Paso Marchant": [
+  "Next point · Marchant step",
+  "Próximo ponto · Passo Marchant"
+ ],
+ "Manganeso total simulado en Túnel Ortiga en mg/L, máximo 422,0": [
+  "Total manganese simulated in tunnel nettle in mg/L, maximum 422,0",
+  "Manganês total simulado em Túnel Ortiga em mg/L, máximo 422,0"
+ ],
+ "Punto 3 de 14": [
+  "Point 3 of 14",
+  "Ponto 3 de 14"
+ ],
+ "Punto 3 de 14 · Estero San Francisco": [
+  "Point 3 of 14 · Estero San Francisco",
+  "Ponto 3 de 14 · Estero San Francisco"
+ ],
+ "Punto 4 de 14": [
+  "Point 4 of 14",
+  "Ponto 4 de 14"
+ ],
+ "Antes de Yerba Loca · 22,94 km · 5,16 mg/L": [
+  "Before Yerba Loca · 22,94 km · 5,16 mg/L",
+  "Antes de Yerba Loca · 22,94 km · 5,16 mg/L"
+ ],
+ "Punto 4 de 14 · Estero San Francisco": [
+  "Point 4 of 14 · Estero San Francisco",
+  "Ponto 4 de 14 · Estero São Francisco"
+ ],
+ "Punto anterior · Paso Marchant": [
+  "Previous point · Marchant step",
+  "Ponto anterior · Passo Marchant"
+ ],
+ "Siguiente punto · Junta Molina": [
+  "Next item · Junta Molina",
+  "Próximo ponto · Junta Molina"
+ ],
+ "Manganeso total simulado en Antes de Yerba Loca en mg/L, máximo 301,0": [
+  "Manganeso total simulado en Antes de Yerba Loca en mg/L, máximo 301,0",
+  "Manganês total simulado em Antes de Yerba Loca em mg/L, máximo 301,0"
+ ],
+ "Ir al 20 dic, 22:00": [
+  "Go to 20 Dec, 22:00",
+  "Ir para 20 dic, 22:00"
+ ],
+ "Punto 5 de 14": [
+  "Point 5 of 14",
+  "Ponto 5 de 14"
+ ],
+ "Punto 5 de 14 · Río Mapocho": [
+  "Point 5 of 14 · Mapocho River",
+  "Ponto 5 de 14 · Rio Mapocho"
+ ],
+ "Aquí termina la serie de la SMA. El máximo se midió el 20 de diciembre a las 10:06.": [
+  "Here the SMA series ends. The maximum was measured on December 20 at 10:06.",
+  "Aquí termina la serie de la SMA. El máximo se midió el 20 de diciembre a las 10:06."
+ ],
+ "Punto anterior · Antes de Yerba Loca": [
+  "Previous point · Before Crazy Yerba",
+  "Ponto anterior · Antes de Yerba Loca"
+ ],
+ "Siguiente punto · Punto NIL": [
+  "Next point · NIL point",
+  "Próximo ponto · Ponto NIL"
+ ],
+ "Manganeso total simulado en Junta Molina en mg/L, máximo 67,8": [
+  "Total Manganese simulated in Junta Molina in mg/L, maximum 67,8",
+  "Manganês total simulado em Junta Molina em mg/L, máximo 67,8"
+ ],
+ "Punto 6 de 14": [
+  "Point 6 of 14",
+  "Ponto 6 de 14"
+ ],
+ "Punto NIL · 34,19 km · 1,18 mg/L": [
+  "Point NIL · 34,19 km · 1,18 mg/L",
+  "Ponto NIL · 34,19 km · 1,18 mg/L"
+ ],
+ "Punto 6 de 14 · Río Mapocho": [
+  "Point 6 of 14 · Mapocho River",
+  "Ponto 6 de 14 · Rio Mapocho"
+ ],
+ "Punto anterior · Junta Molina": [
+  "Previous point · Junta Molina",
+  "Ponto anterior · Junta Molina"
+ ],
+ "Siguiente punto · Los Almendros": [
+  "Next item · Almonds",
+  "Próximo ponto · Os Almendros"
+ ],
+ "Manganeso total simulado en Punto NIL en mg/L, máximo 64,0": [
+  "Total manganese simulated in NIL point in mg/L, maximum 64,0",
+  "Manganês total simulado em Ponto NIL em mg/L, máximo 64,0"
+ ],
+ "Ir al 21 dic, 08:00": [
+  "Go to 21 Dec, 08:00",
+  "Ir al 21 dic, 08:00"
+ ],
+ "Punto 7 de 14": [
+  "Point 7 of 14",
+  "Ponto 7 de 14"
+ ],
+ "Los Almendros · 35,57 km · 1,17 mg/L": [
+  "Almonds · 35,57 km · 1,17 mg/L",
+  "Os Almendros · 35,57 km · 1,17 mg/L"
+ ],
+ "Punto 7 de 14 · Río Mapocho": [
+  "Point 7 of 14 · Mapocho River",
+  "Ponto 7 de 14 · Rio Mapocho"
+ ],
+ "La DGA midió pH, conductividad y caudal. El manganeso del mapa es una estimación.": [
+  "The DGA measured pH, conductivity and water flow. Map manganese is an estimate.",
+  "A DGA mediu pH, condutividade e vazão. O manganês do mapa é uma estimativa."
+ ],
+ "Ver lecturas de la DGA": [
+  "See DGA readings",
+  "Ver leituras da DGA"
+ ],
+ "Punto anterior · Punto NIL": [
+  "Previous point · NIL point",
+  "Ponto anterior · Ponto NIL"
+ ],
+ "Siguiente punto · El Arrayán": [
+  "Next point · The Arrayan",
+  "Próximo ponto · O Arrayán"
+ ],
+ "Manganeso total simulado en Los Almendros en mg/L, máximo 63,3": [
+  "Total Manganese simulated in Almonds in mg/L, maximum 63,3",
+  "Manganês total simulado em Los Almendros em mg/L, máximo 63,3"
+ ],
+ "Punto 8 de 14": [
+  "Point 8 of 14",
+  "Ponto 8 de 14"
+ ],
+ "El Arrayán · 39,75 km · 1,13 mg/L": [
+  "El Arrayán · 39,75 km · 1,13 mg/L",
+  "O Arrayán · 39,75 km · 1,13 mg/L"
+ ],
+ "Punto 8 de 14 · Río Mapocho": [
+  "Point 8 of 14 · Mapocho River",
+  "Ponto 8 de 14 · Rio Mapocho"
+ ],
+ "En las muestras del 4 de diciembre, el Gobierno de Santiago registró 18,772 mg/L en El Arrayán. La muestra sirve de referencia para este sector.": [
+  "In the December 4 samples, the Government of Santiago recorded 18,772 mg/L in El Arrayán. The sample serves as a reference for this sector.",
+  "Nas amostras de 4 de dezembro, o governo de Santiago registrou 18,772 mg/L em El Arrayán. A amostra serve de referência para este setor."
+ ],
+ "Punto anterior · Los Almendros": [
+  "Previous point · Almonds",
+  "Ponto anterior · Os Almendros"
+ ],
+ "Siguiente punto · Hualtatas": [
+  "Next item · Hualta",
+  "Próximo ponto · Hualtatas"
+ ],
+ "Manganeso total simulado en El Arrayán en mg/L, máximo 59,9": [
+  "Total Manganese simulated in El Arrayán in mg/L, maximum 59,9",
+  "Manganês total simulado em El Arrayán em mg/L, máximo 59,9"
+ ],
+ "Ir al 21 dic, 04:00": [
+  "Go to 21 Dec, 04:00",
+  "Ir para 21 dic, 04:00"
+ ],
+ "Punto 9 de 14": [
+  "Point 9 of 14",
+  "Ponto 9 de 14"
+ ],
+ "Hualtatas · 44,10 km · 1,04 mg/L": [
+  "Hualta · 44,10 km · 1,04 mg/L",
+  "Hualtatas · 44,10 km · 1,04 mg/L"
+ ],
+ "Punto 9 de 14 · Río Mapocho": [
+  "Point 9 of 14 · Mapocho River",
+  "Ponto 9 de 14 · Rio Mapocho"
+ ],
+ "Punto anterior · El Arrayán": [
+  "Previous point · El Arrayán",
+  "Ponto Anterior · O Arrayán"
+ ],
+ "Siguiente punto · Santiago": [
+  "Next item · Santiago",
+  "Próximo ponto · Santiago"
+ ],
+ "Manganeso total simulado en Hualtatas en mg/L, máximo 54,2": [
+  "Total manganese simulated in Hualta in mg/L, maximum 54,2",
+  "Manganês total simulado em Hualtatas em mg/L, máximo 54,2"
+ ],
+ "Punto 10 de 14": [
+  "Point 10 of 14",
+  "Ponto 10 de 14"
+ ],
+ "Punto 10 de 14 · Río Mapocho": [
+  "Point 10 of 14 · Mapocho River",
+  "Ponto 10 de 14 · Rio Mapocho"
+ ],
+ "Punto 11 de 14": [
+  "Point 11 of 14",
+  "Ponto 11 de 14"
+ ],
+ "Punto 11 de 14 · Río Mapocho": [
+  "Point 11 of 14 · Mapocho River",
+  "Ponto 11 de 14 · Rio Mapocho"
+ ],
+ "Punto anterior · Santiago": [
+  "Previous point · Santiago",
+  "Ponto anterior · Santiago"
+ ],
+ "Siguiente punto · Junta con el Maipo": [
+  "Next point · Together with the Maipo",
+  "Próximo ponto · Junta com o Maipo"
+ ],
+ "Manganeso total simulado en Mapocho Colina en mg/L, máximo 34,4": [
+  "Manganeso total simulado en Mapocho Colina en mg/L, máximo 34,4",
+  "Manganês total simulado em Mapocho Colina em mg/L, máximo 34,4"
+ ],
+ "Ir al 21 dic, 14:00": [
+  "Go to 21 Dec, 14:00",
+  "Ir para 21 dic, 14:00"
+ ],
+ "Punto 12 de 14": [
+  "Point 12 of 14",
+  "Ponto 12 de 14"
+ ],
+ "Junta con el Maipo · 128,78 km · 12,40 mg/L": [
+  "Together with Maipo · 128,78 km · 12,40 mg/L",
+  "Junta com o Maipo · 128,78 km · 12,40 mg/L"
+ ],
+ "Punto 12 de 14 · Río Maipo": [
+  "Point 12 of 14 · Maipo River",
+  "Ponto 12 de 14 · Rio Maipo"
+ ],
+ "Punto anterior · Mapocho Colina": [
+  "Previous point · Mapocho Hill",
+  "Ponto Anterior · Mapocho Colina"
+ ],
+ "Siguiente punto · Cabimbao": [
+  "Next item · Cabimbao",
+  "Próximo ponto · Cabimbao"
+ ],
+ "Manganeso total simulado en Junta con el Maipo en mg/L, máximo 12,7": [
+  "Total manganese simulated in combination with Maipo in mg/L, maximum 12,7",
+  "Manganês total simulado em Junta com o Maipo em mg/L, máximo 12,7"
+ ],
+ "Ir al 22 dic, 02:00": [
+  "Go to 22 Dec, 02:00",
+  "Ir para 22 dic, 02: 00"
+ ],
+ "Punto 13 de 14": [
+  "Point 13 of 14",
+  "Ponto 13 de 14"
+ ],
+ "Punto 13 de 14 · Río Maipo": [
+  "Point 13 of 14 · Maipo River",
+  "Ponto 13 de 14 · Rio Maipo"
+ ],
+ "Punto anterior · Junta con el Maipo": [
+  "Previous point · Together with the Maipo",
+  "Ponto anterior · Junta com o Maipo"
+ ],
+ "Punto 14 de 14": [
+  "Point 14 of 14",
+  "Ponto 14 de 14"
+ ],
+ "Llolleo · mar · 216,72 km · 1,66 mg/L": [
+  "Llolleo · sea · 216,72 km · 1,66 mg/L",
+  "Llolleo · mar · 216,72 km · 1,66 mg/L"
+ ],
+ "Punto 14 de 14 · Río Maipo": [
+  "Point 14 of 14 · Maipo River",
+  "Ponto 14 de 14 · Rio Maipo"
+ ],
+ "Es la concentración estimada en el Maipo antes de que se mezcle con el agua de mar.": [
+  "It is the estimated concentration in the Maipo before it is mixed with sea water.",
+  "É a concentração estimada no Maipo antes de mezcle com a água do mar."
+ ],
+ "Ver el análisis del mar": [
+  "See the analysis of the sea",
+  "Ver a análise do mar"
+ ],
+ "Punto anterior · Cabimbao": [
+  "Previous point · Cabimbao",
+  "Ponto anterior · Cabimbao"
+ ],
+ "Siguiente punto · Océano Pacífico": [
+  "Next point · Pacific Ocean",
+  "Próximo ponto · Oceano Pacífico"
+ ],
+ "Manganeso total simulado en Llolleo · mar en mg/L, máximo 2,3": [
+  "Manganeso total simulado en Llolleo · mar en mg/L, máximo 2,3",
+  "Manganês total simulado em Llolleo · mar em mg/L, máximo 2,3"
+ ],
+ "Ir al 21 dic, 06:00": [
+  "Go to 21 Dec, 06:00",
+  "Ir para 21 dic, 06:00"
+ ],
+ "Mar 1 de 4": [
+  "Sea 1 of 4",
+  "Mar 1 de 4"
+ ],
+ "A 1 km de Llolleo": [
+  "1 km from Llolleo",
+  "A 1 km de Llolleo"
+ ],
+ "A 1 km de Llolleo, el agua tardaría 1,9 h en llegar. El valor excluye el manganeso natural del mar.": [
+  "At 1 km from Llolleo, the water would take 1,9 h to arrive. The value excludes the natural manganese of the sea.",
+  "A 1 km de Llolleo, a água tardaria 1,9 h em chegar. O valor exclui o manganês natural do mar."
+ ],
+ "Punto anterior · Llolleo": [
+  "Previous point · Llolleo",
+  "Ponto anterior · Llolleo"
+ ],
+ "Siguiente punto · 2 km de Llolleo": [
+  "Next point · 2 km from Llolleo",
+  "Próximo ponto · 2 km de Llolleo"
+ ],
+ "Cómo leer el mapa": [
+  "How to read map",
+  "Como ler o mapa"
+ ],
+ "Cada color corresponde a una concentración de manganeso total en la fecha y hora elegidas. Los afluentes pueden diluirlo incluso mientras continúa la descarga. El azul indica la concentración más baja de la escala. Por sí solo, el color del tramo no permite saber si el agua es apta para el consumo o el riego.": [
+  "Each color corresponds to a total concentration of manganese at the chosen date and time. Tributes can dilute it even while the discharge continues. Blue indicates the lowest concentration of the scale. By itself, the color of the stretch does not allow to know if the water is suitable for consumption or irrigation.",
+  "Cada cor corresponde a uma concentração de manganês total na data e hora escolhidas. Os afluentes podem diluir mesmo enquanto continua a descarga. O azul indica a concentração mais baixa da escala. Por si só, a cor do trecho não permite saber se a água é apta para o consumo ou irrigação."
+ ],
+ "Menos de 0,53 mg/L": [
+  "Less than 0,53 mg/L",
+  "Menos de 0,53 mg/L"
+ ],
+ "De 0,53 a menos de 1,2 mg/L": [
+  "0,53 to less than 1,2 mg/L",
+  "De 0,53 a menos de 1,2 mg/L"
+ ],
+ "De 1,2 a menos de 7,98 mg/L": [
+  "1,2 to less than 7,98 mg/L",
+  "De 1,2 a menos de 7,98 mg/L"
+ ],
+ "De 7,98 a menos de 50 mg/L": [
+  "From 7,98 to less than 50 mg/L",
+  "De 7,98 a menos de 50 mg/L"
+ ],
+ "50 o más mg/L": [
+  "50 or more mg/L",
+  "50 ou mais mg/L"
+ ],
+ "Los círculos de color indican dónde se tomaron muestras. Los blancos señalan puntos donde solo hay estimaciones. El triángulo marca el lugar de la descarga.": [
+  "Color circles indicate where samples were taken. Whites point points where there are only estimates. The triangle marks the place of discharge.",
+  "Os círculos de cores indicam onde foram colhidas amostras. Os brancos assinalam pontos onde existem apenas estimativas. O triângulo marca o local da descarga."
+ ],
+ "Las líneas violetas corresponden a canales de riego. El color del trazado no representa una medición de calidad del agua. Las ondas azules marcan la desembocadura del Maipo, sin indicar la dirección ni el alcance de las corrientes marinas.": [
+  "The violet lines correspond to irrigation canals. The color of the route does not represent a measurement of water quality. The blue waves mark the mouth of the Maipo, without indicating the direction or the extent of the marine currents.",
+  "As linhas violetas correspondem a canais de irrigação. A cor do traçado não representa uma medição de qualidade da água. As ondas azuis marcam a foz do Maipo, sem indicar a direção nem o alcance das correntes marinhas."
+ ],
+ "Cómo leer las estimaciones": [
+  "How to read estimates",
+  "Como ler as estimativas"
+ ],
+ "Ríos. El promedio representa la concentración media a lo largo del tramo a la hora elegida. Cada kilómetro pesa lo mismo. Se integra la curva que une los puntos del modelo en escala logarítmica. El primer valor se prolonga desde el km 0,8 hasta el origen. El mínimo y el máximo se refieren al mismo momento.": [
+  "Rivers. The average represents the average concentration along the stretch at the chosen time. Each kilometer weighs the same. It integrates the curve that unites the points of the model in logarithmic scale. The first value extends from the km 0,8 to the origin. The minimum and the maximum refer to the same moment.",
+  "O Rios. A média representa a concentração média ao longo do troço à hora escolhida. Cada quilômetro pesa o mesmo. integra-se a curva que une os pontos do modelo em escala logarítmica. O primeiro valor se prolonga desde o km 0,8 até a origem. O mínimo e o máximo referem-se ao mesmo momento."
+ ],
+ "Canales. Se supone una captación continua. Se divide la distancia desde la toma por la velocidad estimada para el canal y se busca la concentración que tenía el río cuando habría entrado esa agua. El cálculo omite pérdidas y mezclas. No permite saber qué pasó con el agua retenida tras un cierre.": [
+  "Canals. It is assumed a continuous capture. It divides the distance from the intake by the estimated speed for the canal and seeks the concentration that the river had when it would have entered that water. The calculation omits losses and mixtures. It does not allow to know what happened with the water retained after a closure.",
+  "Canais. Supõe-se uma captação contínua. A distância é dividida desde a captação pela velocidade estimada para o canal e procura-se a concentração que tinha o rio quando essa água teria entrado. O cálculo omite perdas e misturas. Não permite saber o que aconteceu com a água retida após um fechamento."
+ ],
+ "Mar. Se estima el aporte adicional del Maipo después de la mezcla, en función del tiempo de viaje, la profundidad y la velocidad de la corriente. No hay una medición en el océano.": [
+  "Mar. The additional contribution of Maipo after mixing is estimated, depending on the travel time, depth and speed of the current. There is no measurement in the ocean.",
+  "Mar. Estima-se a contribuição adicional do Maipo após a mistura, em função do tempo de viagem, da profundidade e da velocidade da corrente. Não há uma medição no oceano."
+ ],
+ "Cada dos horas, el modelo estima la concentración de manganeso total en 13 puntos del río. Para los tramos intermedios usa los valores de los puntos vecinos.": [
+  "Every two hours, the model estimates the total manganese concentration at 13 points in the river. For intermediate stages, it uses the values of the neighboring points.",
+  "Cada duas horas, o modelo estima a concentração de manganês total em 13 pontos do rio. Para os trechos intermédios usa os valores dos pontos vizinhos."
+ ],
+ "Elige una fecha en la curva para ver el mapa de ese momento. Si seleccionas el máximo simulado, verás cuándo se alcanzó. El máximo medido corresponde a una muestra de laboratorio y puede ser de otra fecha.": [
+  "Choose a date in the curve to see the map of that moment. If you select the simulated maximum, you will see when it is reached. The maximum measured corresponds to a laboratory sample and may be of another date.",
+  "Escolha uma data na curva para ver o mapa do momento. Se seleccionar o máximo simulado, poderá ver quando foi atingido. O máximo medido corresponde a uma amostra laboratorial e poderá ser outra data."
+ ],
+ "El balance de la empresa llega hasta las 14:00 del 20 de diciembre. El modelo estima cuánto se vertió desde esa hora hasta las 23:51, cuando la empresa dice que cesó la descarga. El mapa sigue el recorrido del manganeso hasta las 06:00 del 22 de diciembre.": [
+  "The company's report runs until 14:00 on 20 December. The model estimates how much was poured from that hour until 23:51, when the company says the discharge ceased. The map follows the manganese route until 06:00 on 22 December.",
+  "O balanço da empresa chega às 14:00 de 20 de dezembro. O modelo estima o quanto se viu desde essa hora até às 23:51, quando a empresa diz que cessou a descarga. O mapa segue o percurso do manganês até às 06:00 de 22 de dezembro."
+ ],
+ "· Simulación local · Manganeso al inicio del tramo": [
+  "· Local simulation · Manganese at the beginning of the stretch",
+  "· Simulação local · Manganês no início do troço"
+ ],
+ "Tiempo para recorrer 12,74 km": [
+  "Travel time for 12,74 km",
+  "Tempo para percorrer 12,74 km"
+ ],
+ "Caudal medio supuesto": [
+  "Assumed mean flow rate",
+  "Vazão média presumida"
+ ],
+ "Velocidad estimada": [
+  "Estimated speed",
+  "Velocidade estimada"
+ ],
+ "Manganeso al final del tramo": [
+  "Manganese at the end of the stage",
+  "Manganês no final da troço"
+ ],
+ "Río Mapocho · 12,74 km": [
+  "Mapocho River · 12,74 km",
+  "Rio Mapocho · 12,74 km"
+ ],
+ "Bocatoma de Romero": [
+  "Romero's water intake",
+  "Toma de água de Romero"
+ ],
+ "Inicio": [
+  "Start",
+  "Início"
+ ],
+ "Fin": [
+  "End",
+  "Fim"
+ ],
+ "Simulación local · Manganeso a 0,13 km del inicio · 8,94 mg/L en el centro de la descarga": [
+  "Local simulation · Manganese 0,13 km from baseline · 8,94 mg/L at discharge center",
+  "Simulação local · Manganeso a 0,13 km do início · 8,94 mg/L no centro da descarga"
+ ],
+ "Para comparar los canales, se supone que en cada uno entra una descarga breve con las concentraciones de referencia de Junta Molina. Se usó la mediana de las muestras de metal disuelto que se pudieron cuantificar entre el 25 de noviembre y el 20 de diciembre de 2026 (SMA, expediente 536). Cada metal viaja con el agua y se dispersa a la misma velocidad. Los valores están en mg/L.": [
+  "To compare the canals, it is assumed that in each one a short discharge enters with the reference concentrations of Junta Molina. The median of the dissolved metal samples that could be quantified between November 25 and December 20, 2026 (SMA, file 536). Each metal travels with water and is dispersed at the same speed. The values are in mg/L.",
+  "Para comparar os canais, supõe-se que em cada um entra uma descarga breve com as concentrações de referência de Junta Molina. Foi usada a mediana das amostras de metal dissolvido que foram quantificadas entre 25 de novembro e 20 de dezembro de 2026 (SMA, expediente 536). Cada metal viaja com a água e se dispersa à mesma velocidade. Os valores estão em mg/L."
+ ],
+ "Mitad": [
+  "Half",
+  "Mitad"
+ ],
+ "Final": [
+  "Final",
+  "Fim"
+ ],
+ "El extremo más próximo a la bocatoma sirve de referencia para el inicio. Las cifras corresponden al centro de la descarga al pasar por cada punto. Solo se consideran muestras cuantificadas. En el caso de la plata, 11 de 13 resultados estaban bajo el límite de detección y la referencia se basa en solo dos muestras.": [
+  "The nearest end to the water intake serves as a reference for the start. The figures correspond to the center of the discharge when passing through each point. They are only considered quantified samples. In the case of silver, 11 out of 13 results were below the detection limit and the reference is based on only two samples.",
+  "O extremo mais próximo da colheita de água serve de referência para o início. Os valores correspondem ao centro da descarga ao passar por cada ponto. Só são considerados amostras quantificadas. No caso da prata, 11 de 13 resultados estavam sob o limite de detecção e a referência baseia-se em apenas duas amostras."
+ ],
+ "Desde el 19 dic": [
+  "Since 19 Dec",
+  "De 19 de Dezembro"
+ ],
+ "Manganeso en el río (mg/L) · Simulación": [
+  "Manganese in the river (mg/L) · Simulation",
+  "Manganês no rio (mg/L) · Simulação"
+ ],
+ "Las Manresas": [
+  "Las Manresas",
+  "As Manresas"
+ ],
+ "TUC Chiñihue y Chacón": [
+  "TUC Chiñihue and Chacón",
+  "TUC Chiñihue e Chacón"
+ ],
+ "Isla de Chocalán": [
+  "Island of Chocalán",
+  "Ilha de Chocalán"
+ ],
+ "TUC Tablones Molino El Clavo Codigua": [
+  "TUC Tables Molino El Clavo Codigua",
+  "TUC Tablones Molino El Clavo Codigua"
+ ],
+ "Propio": [
+  "Own",
+  "Propio"
+ ],
+ "Pelvín Bajo": [
+  "Low Pelvin",
+  "Pelvín Baixo"
+ ],
+ "de Los Suárez": [
+  "of Los Suárez",
+  "de Los Suárez"
+ ],
+ "Codiguano (Asilo del Medio)": [
+  "Codiguano (Middle Asylum)",
+  "Codiguano (Asilo do Meio)"
+ ],
+ "Asociación Mallarauco": [
+  "Asociación Mallarauco",
+  "Associação Mallarauco"
+ ],
+ "Collados": [
+  "Threads",
+  "Collados"
+ ],
+ "Esperanza Bajo": [
+  "Low Hope",
+  "Esperança Baixo"
+ ],
+ "TUC Castillo y Santa Cruz": [
+  "TUC Castillo and Santa Cruz",
+  "TUC Castelo e Santa Cruz"
+ ],
+ "La Colonia": [
+  "The Colony",
+  "A Colónia"
+ ],
+ "Bombilla": [
+  "Bulb",
+  "Bombilla"
+ ],
+ "Cañaveral": [
+  "Canaveral",
+  "Cañaveral"
+ ],
+ "La Fábrica": [
+  "The Factory",
+  "A Fábrica"
+ ],
+ "Unidos": [
+  "United",
+  "EUA"
+ ],
+ "Pausar simulación": [
+  "Pause simulation",
+  "Pausar simulação"
+ ],
+ "Manganeso total simulado en el río junto a la bocatoma": [
+  "Total manganese simulated in the river by the water intake",
+  "Manganês total simulado no rio junto à toma de água"
+ ],
+ "Tiempo para recorrer 77,28 km": [
+  "Time to travel 77,28 km",
+  "Tempo para percorrer 77,28 km"
+ ],
+ "Caudal medio histórico": [
+  "Historical mean flow rate",
+  "Vazão média histórica"
+ ],
+ "Si la toma de Las Mercedes hubiera seguido abierta": [
+  "If the intake of Las Mercedes had remained open",
+  "Se a captação de LLas Mercedes tivesse seguido aberta"
+ ],
+ "a 21,00 km de la toma. El viaje hasta ese punto tardaría 5 h 50 min. La toma se cerró el 19 de diciembre.": [
+  "a 21,00 km de la toma. El viaje hasta ese punto tardaría 5 h 50 min. La toma se cerró el 19 de diciembre.",
+  "a 21,00 km da toma. A viagem até esse ponto demoraria 5 h 50 min. A tomada foi fechada em 19 de dezembro."
+ ],
+ "22 registros": [
+  "22 records",
+  "22 Registos"
+ ],
+ "Río Mapocho · 77,28 km": [
+  "Mapocho River · 77,28 km",
+  "Rio Mapocho · 77,28 km"
+ ],
+ "Bocatoma de Las Mercedes": [
+  "Water supply from Las Mercedes",
+  "Toma de água dLas Mercedes"
+ ],
+ "Simulación local · Manganeso a 0,00 km del inicio · 9,84 mg/L en el centro de la descarga": [
+  "Local simulation · Manganese at 0,00 km from baseline · 9,84 mg/L at discharge center",
+  "Simulação local · Manganeso a 0,00 km do início · 9,84 mg/L no centro da descarga"
+ ],
+ "Se simula el componente más largo del trazado. Sin dirección de flujo comprobada. Se usa el orden de la cartografía como referencia. Las cifras corresponden al centro de la descarga al pasar por cada punto. Solo se consideran muestras cuantificadas. En el caso de la plata, 11 de 13 resultados estaban bajo el límite de detección y la referencia se basa en solo dos muestras.": [
+  "It simulates the longest component of the plot. No proven flow direction. The order of the cartography is used as a reference. The figures correspond to the center of the discharge when passing through each point. Only quantified samples are considered. In the case of silver, 11 out of 13 results were under the detection limit and the reference is based on only two samples.",
+  "O componente mais longo do traçado é simulado. Sem direção de fluxo comprovada. A ordem da cartografia é usada como referência. Os números correspondem ao centro da descarga ao passar por cada ponto. Só são consideradas amostras quantificadas. No caso da prata, 11 de 13 resultados estavam sob o limite de detecção e a referência baseia-se em apenas duas amostras."
+ ],
+ "Las Mercedes · Se supone un fondo de 4,75 m y una profundidad de 1,60 m. La sección mojada sería de 10,160 m². Al aumentar el caudal un 50 % con la misma sección, el viaje tardaría 14 h 19 min. Al reducirlo a la mitad, tardaría 42 h 56 min.": [
+  "Las Mercedes · A bottom of 4,75 m and a depth about 1,60 ma. Wet Section would be 10,160 sqm .By increasing water flow by 50% with the same section, it will take 14 h 19 min to get them down in half but at 42 g 56 miner",
+  "LLas Mercedes · Se supone un fondo de 4,75 m y una profundidad de 1,60 m. La sección mojada sería de 10,160 m². Al aumentar el caudal un 50 % con la misma sección, el viaje tardaría 14 h 19 min. Al reducirlo a la mitad, tardaría 42 h 56 min."
+ ],
+ "Canal con captación directa · 105,26 km de trazado": [
+  "Canal with direct catch · 105,26 km of route",
+  "Canal com captação direta · 105,26 km de traçado"
+ ],
+ "Km 90,47 del recorrido": [
+  "Km 90,47 of the route",
+  "Km 90,47 do percurso"
+ ],
+ "Cierre informado": [
+  "Informed closure",
+  "Encerramento informado"
+ ],
+ "Cierre del 19 de diciembre ·": [
+  "Closure of 19 December",
+  "Encerramento de 19 de Dezembro ·"
+ ],
+ "El Labrador": [
+  "The Labrador",
+  "O Labrador"
+ ],
+ "La curva muestra el manganeso en el río junto a la bocatoma. Para saber cuánto entró al canal se necesitan datos de apertura y caudal. En una muestra del 2 de diciembre se midieron": [
+  "The curve shows the manganese in the river next to the water intake. To know how much entered the canal you need opening data and water flow. In a sample of December 2 they were measured",
+  "A curva mostra o manganês no rio, juntamente com a captação de água. Para saber quanto entrou no canal, são necessários dados de abertura e vazão. Em uma amostra de 2 de dezembro foram medidos"
+ ],
+ "en la bocatoma.": [
+  "in the water intake.",
+  "na água."
+ ],
+ "Cauce Unión": [
+  "Cow Union",
+  "Cauce União"
+ ],
+ "Tiempo para recorrer 1,40 km": [
+  "Time to travel 1,40 km",
+  "Tempo para percorrer 1,40 km"
+ ],
+ "Sin trayectoria verificada desde el río.": [
+  "No track checked from the river.",
+  "Sem trajetória verificada desde o rio."
+ ],
+ "La simulación empieza en el canal. Se desconoce si entró agua del derrame.": [
+  "The simulation starts in the canal. It is not known if water came in from the spill.",
+  "A simulação começa no canal. Desconhece-se se entrou água do vertido."
+ ],
+ "1 registro": [
+  "1 record",
+  "1 registro"
+ ],
+ "Red de Mallarauco · 1,40 km": [
+  "Mallarauco network · 1,40 km",
+  "Rede de Mallarauco · 1,40 km"
+ ],
+ "Sin dirección de flujo comprobada. Se usa el orden de la cartografía como referencia. Las cifras corresponden al centro de la descarga al pasar por cada punto. Solo se consideran muestras cuantificadas. En el caso de la plata, 11 de 13 resultados estaban bajo el límite de detección y la referencia se basa en solo dos muestras.": [
+  "No proven flow direction. The order of the cartography is used as a reference. The figures correspond to the center of the discharge when passing through each point. They are considered only quantified samples. In the case of silver, 11 out of 13 results were below the detection limit and the reference is based on only two samples.",
+  "Sem direção de fluxo comprovada. A ordem da cartografia é usada como referência. Os números correspondem ao centro da descarga ao passar por cada ponto. Só são considerados amostras quantificadas. No caso da prata, 11 de 13 resultados estavam sob o limite de detecção e a referência baseia-se em apenas duas amostras."
+ ],
+ "Red de Mallarauco": [
+  "Mallarauco Network",
+  "Rede de Mallarauco"
+ ],
+ "Origen según la fuente · Canal Sur": [
+  "Source according to source · South Canal",
+  "Origem segundo a fonte · Canal Sul"
+ ],
+ "Sin medición local verificada": [
+  "Without verified local measurement",
+  "Sem medida local verificada"
+ ],
+ "Consultar fuente": [
+  "Consult Source",
+  "Consultar a Fonte"
+ ],
+ "Se desconoce si llegó agua de Los Bronces. La simulación empieza en el propio tramo.": [
+  "It is not known whether water came from Los Bronces. Simulation begins on the stage itself.",
+  "Desconhece-se se chegou água de Los Bronces. A simulação começa no próprio trecho."
+ ],
+ "Lo Matta": [
+  "What Matta",
+  "Lo Matta"
+ ],
+ "· Esquema sin trazado verificado · Manganeso al inicio del tramo": [
+  "· Untracked scheme verified · Manganese at the beginning of the stretch",
+  "· Esquema sem traçado verificado · Manganeso no início do trecho"
+ ],
+ "Tiempo para recorrer 5,00 km": [
+  "Time to travel 5,00 km",
+  "Tempo para percorrer 5,00 km"
+ ],
+ "La simulación empieza en el canal. Los 5 km de este esquema son supuestos.": [
+  "The simulation starts in the canal. The 5 km of this scheme is assumed.",
+  "A simulação começa no canal. Os 5 km deste esquema são supostos."
+ ],
+ "Tramo supuesto · 5,00 km": [
+  "Title · 5,00 km",
+  "Tramo claro · 5,00 km"
+ ],
+ "Esquema sin ubicación geográfica": [
+  "Outline without geographical location",
+  "Esquema sem localização geográfica"
+ ],
+ "En cada canal, los colores punteados muestran cuánto queda de la concentración inicial cuando el centro de la descarga pasa por cada lugar. El círculo sigue su avance. Los tramos violetas carecen de una estimación local.": [
+  "In each canal, the dotted colors show how much of the initial concentration remains when the center of the discharge passes through each place. The circle follows its advance. The violet stretches lack a local estimate.",
+  "Em cada canal, as cores pontuadas mostram quanto a concentração inicial fica quando o centro da descarga passa por cada local. O círculo segue seu avanço. Os trechos violetas carecem de uma estimativa local."
+ ],
+ "Lo Matta figura en la Junta del primer tramo. Un inventario histórico del MOP lo describió sin extracción. No se verificó un trazado actual. Aquí se usa una línea esquemática con longitud supuesta. Las cifras corresponden al centro de la descarga al pasar por cada punto. Solo se consideran muestras cuantificadas. En el caso de la plata, 11 de 13 resultados estaban bajo el límite de detección y la referencia se basa en solo dos muestras.": [
+  "The Matta is on the board of the first section. A historical inventory of the MOP described it without extraction. A current layout was not verified. Here a schematic line with supposed length is used. The figures correspond to the center of the discharge when passing through each point. They are only considered quantified samples. In the case of silver, 11 out of 13 results were under the detection limit and the reference is based on only two samples.",
+  "O Matta figura na Junta do primeiro trecho. Um inventário histórico do MOP descreveu-o sem extracção. Não foi verificado um traçado actual. Aqui é usada uma linha esquemática com comprimento alegado. Os números correspondem ao centro da descarga ao passar por cada ponto. Só são considerados amostras quantificadas. No caso da prata, 11 de 13 resultados estavam sob o limite de detecção e a referência baseia-se em apenas duas amostras."
+ ],
+ "Origen según la fuente · Sin trazado verificado": [
+  "Origin according to source · Not traced verified",
+  "Origem de acordo com a fonte · Sem traçado verificado"
+ ],
+ "Canal Tronco de Mallarauco": [
+  "Canal Troncón de Mallarauco",
+  "Canal Tronco de Mallarauco"
+ ],
+ "Tiempo para recorrer 15,69 km": [
+  "Time to travel 15,69 km",
+  "Tempo para percorrer 15,69 km"
+ ],
+ "Si la toma de Mallarauco hubiera seguido abierta": [
+  "If Mallarauco had been taken, it would have remained open.",
+  "Se a toma de Mallarauco tivesse seguido aberta"
+ ],
+ "a 7,90 km de la toma. El viaje hasta ese punto tardaría 2 h 32 min. Se informó un cierre preventivo en la zona.": [
+  "At 7,90 km from the seaport. The journey to that point would take about 2 h 32 min and a preventive closure was reported in this area",
+  "7,90 km da toma. A viagem até esse ponto tardaria 2 h 32 min. Foi relatado um fechamento preventivo na zona."
+ ],
+ "18 registros": [
+  "18 records",
+  "18 Registos"
+ ],
+ "Río Mapocho · 15,69 km": [
+  "Mapocho River · 15,69 km",
+  "Rio Mapocho · 15,69 km"
+ ],
+ "Bocatoma de Mallarauco": [
+  "Mallarauco water intake",
+  "Toma de água de Mallarauco"
+ ],
+ "Se simula el componente más largo del trazado. El extremo más próximo a la bocatoma sirve de referencia para el inicio. Las cifras corresponden al centro de la descarga al pasar por cada punto. Solo se consideran muestras cuantificadas. En el caso de la plata, 11 de 13 resultados estaban bajo el límite de detección y la referencia se basa en solo dos muestras.": [
+  "The longest component of the route is simulated. The nearest end to the water intake serves as a reference for the start. The figures correspond to the center of the discharge when passing through each point. They are considered only quantified samples. In the case of silver, 11 out of 13 results were below the detection limit and the reference is based on only two samples.",
+  "O componente mais longo do traçado é simulado. O extremo mais próximo da colheita de água serve de referência para o início. Os valores correspondem ao centro da descarga ao passar por cada ponto. Só são considerados amostras quantificadas. No caso da prata, 11 de 13 resultados estavam sob o limite de detecção e a referência baseia-se em apenas duas amostras."
+ ],
+ "Canal con captación directa · 17,31 km de trazado": [
+  "Canal with direct catch · 17,31 km of route",
+  "Canal com captação direta · 17,31 km de traçado"
+ ],
+ "Km 107,17 del recorrido": [
+  "Km 107,17 of the route",
+  "km 107,17 do percurso"
+ ],
+ "Cierre en la zona · 22 dic": [
+  "Closing in the area · 22 Dec",
+  "Feche na zona · 22 dic"
+ ],
+ "El aviso se refiere a la zona de Mallarauco, sin detallar cada compuerta.": [
+  "The warning refers to the area of Mallarauco, without detailing each gate.",
+  "O aviso refere-se à zona de Mallarauco, sem detalhar cada porta."
+ ],
+ "Tiempo para recorrer 15,18 km": [
+  "Time to travel 15,18 km",
+  "Tempo para percorrer 15,18 km"
+ ],
+ "17 registros": [
+  "17 records",
+  "17 Registos"
+ ],
+ "Río Maipo · primera sección · 15,18 km": [
+  "Maipo River · first section · 15,18 km",
+  "Rio Maipo · primeira seção · 15,18 km"
+ ],
+ "Río Maipo · primera sección": [
+  "Maipo River · first section",
+  "Rio Maipo · primeira seção"
+ ],
+ "Origen según la fuente · Río Maipo 1A sección": [
+  "Origin by source · River Maipo 1A section",
+  "Origem segundo a fonte · Rio Maipo 1A seção"
+ ],
+ "Tiempo para recorrer 4,53 km": [
+  "Time to travel 4,53 km",
+  "Tempo para percorrer 4,53 km"
+ ],
+ "Si la toma de TUC Castillo y Santa Cruz hubiera seguido abierta": [
+  "If the taking of TUC Castillo and Santa Cruz had remained open",
+  "Se a toma de TUC Castelo e Santa Cruz tivesse seguido aberta"
+ ],
+ "a 2,51 km de la toma. El viaje hasta ese punto tardaría 1 h 42 min. Se desconoce si ingresó agua del río.": [
+  "a 2,51 km de la toma. El viaje hasta ese punto tardaría 1 h 42 min. Se desconoce si ingresó agua del río.",
+  "2,51 km da toma. A viagem até esse ponto demoraria 1 h 42 min. Desconhece-se se ele entrou água do rio."
+ ],
+ "19 registros": [
+  "19 records",
+  "19 Registos"
+ ],
+ "Río Mapocho · 4,53 km": [
+  "Mapocho River · 4,53 km",
+  "Rio Mapocho · 4,53 km"
+ ],
+ "Bocatoma de TUC Castillo y Santa Cruz": [
+  "Water supply from TUC Castillo and Santa Cruz",
+  "Toma de água do TUC Castelo e Santa Cruz"
+ ],
+ "El extremo más cercano al canal de origen sirve de referencia para el inicio. Las cifras corresponden al centro de la descarga al pasar por cada punto. Solo se consideran muestras cuantificadas. En el caso de la plata, 11 de 13 resultados estaban bajo el límite de detección y la referencia se basa en solo dos muestras.": [
+  "The nearest end to the canal of origin serves as a reference for the start. The figures correspond to the center of the discharge when passing through each point. They are considered only quantified samples. In the case of silver, 11 out of 13 results were below the detection limit and the reference is based on only two samples.",
+  "O extremo mais próximo do canal de origem serve de referência para o início. Os valores correspondem ao centro da descarga ao passar por cada ponto. Só são considerados amostras quantificadas. No caso da prata, 11 de 13 resultados estavam sob o limite de detecção e a referência baseia-se em apenas duas amostras."
+ ],
+ "Ramal de TUC Castillo y Santa Cruz · 4,53 km de trazado": [
+  "Ramal de TUC Castillo y Santa Cruz · 4,53 km of route",
+  "Ramal de TUC Castelo e Santa Cruz · 4,53 km de traçado"
+ ],
+ "Km 98,80 del recorrido · Bocatoma de TUC Castillo y Santa Cruz": [
+  "Km 98,80 of the route · Water supply of TUC Castillo and Santa Cruz",
+  "Km 98,80 do percurso · Toma de água do TUC Castelo e Santa Cruz"
+ ],
+ "La curva corresponde al río frente a la captación de TUC Castillo y Santa Cruz. Se desconoce cuánto llegó a este ramal.": [
+  "The curve corresponds to the river opposite the capture of TUC Castillo and Santa Cruz. It is unknown how much it reached this branch.",
+  "A curva corresponde ao rio frente à captação de TUC Castillo e Santa Cruz. Desconhece-se quanto chegou a este ramal."
+ ],
+ "Tiempo para recorrer 7,24 km": [
+  "Time to travel 7,24 km",
+  "Tempo para percorrer 7,24 km"
+ ],
+ "Si la toma de Las Casas de Pudahuel hubiera seguido abierta": [
+  "If the inintake of Las Casas de Pudahuel had remained open",
+  "Se a captação de Las Casas de Pudahuel tivesse seguido aberta"
+ ],
+ "a 3,68 km de la toma. El viaje hasta ese punto tardaría 1 h 42 min. Se desconoce si ingresó agua del río.": [
+  "a 3,68 km de la toma. El viaje hasta ese punto tardaría 1 h 42 min. Se desconoce si ingresó agua del río.",
+  "a 3,68 km da toma. A viagem até esse ponto demoraria 1 h 42 min. Desconhece-se se ele entrou água do rio."
+ ],
+ "Río Mapocho · 7,24 km": [
+  "Mapocho River · 7,24 km",
+  "Rio Mapocho · 7,24 km"
+ ],
+ "Bocatoma de Las Casas de Pudahuel": [
+  "Water supply of Las Casas de Pudahuel",
+  "Toma de água de Las Casas de Pudahuel"
+ ],
+ "Canal con captación directa · 7,24 km de trazado": [
+  "Canal with direct catch · 7,24 km of track",
+  "Canal com captação direta · 7,24 km de traçado"
+ ],
+ "Km 73,36 del recorrido": [
+  "Km 73,36 of the route",
+  "km 73,36 do percurso"
+ ],
+ "Tiempo para recorrer 4,23 km": [
+  "Time to travel 4,23 km",
+  "Tempo para percorrer 4,23 km"
+ ],
+ "Río San Francisco · 4,23 km": [
+  "San Francisco River · 4,23 km",
+  "Rio San Francisco · 4,23 km"
+ ],
+ "Bocatoma de Corral Quemado": [
+  "Water intake of Corral Burned",
+  "Toma de água de Corral Queimado"
+ ],
+ "Corral Quemado · Se supone un fondo de 2,00 m y una profundidad de 0,85 m. La sección mojada sería de 2,423 m². Al aumentar el caudal un 50 % con la misma sección, el viaje tardaría 1 h 18 min. Al reducirlo a la mitad, tardaría 3 h 55 min.": [
+  "Cumal Burnado · A 2,00 m bottom and a 0,85 cm depth are assumed. The wet section would be 2,423 km ² with an increased water flow by 50% using the same Section, but it will take 1 h 18 min to have been reduced in half while 3 g 55 miner",
+  "Corral Quemado · Se supone un fondo de 2,00 m y una profundidad de 0,85 m. La sección mojada sería de 2,423 m². Al aumentar el caudal un 50 % con la misma sección, el viaje tardaría 1 h 18 min. Al reducirlo a la mitad, tardaría 3 h 55 min."
+ ],
+ "Canal con captación directa · 4,23 km de trazado": [
+  "Canal with direct catch · 4,23 km of track",
+  "Canal com captação direta · 4,23 km de traçado"
+ ],
+ "Sin una ubicación comparable en el río": [
+  "Without a comparable location on the river",
+  "Sem uma localização comparável no rio"
+ ],
+ "No se estimó la concentración. La bocatoma queda a más de 500 metros del recorrido simulado. El 1 de diciembre se midió manganeso en el río San Francisco, en el sector de Corral Quemado. El resultado equivalía a 96,8 veces el límite de riego. Se desconoce la concentración dentro del canal.": [
+  "The concentration was not estimated. The water intake is more than 500 meters from the simulated route. On December 1, Manganese was measured in the San Francisco River, in the sector of Corral Quemado. The result was 96,8 times the irrigation limit. The concentration within the canal is unknown.",
+  "Não foi estimada a concentração. A captação de água fica a mais de 500 metros do percurso simulado. Em 1 de dezembro, se mediu manganeso no rio São Francisco, no setor de Corral Quemado. O resultado equivalia a 96,8 vezes o limite de irrigação. Desconhece-se a concentração dentro do canal."
+ ],
+ "Busca un canal o ramal para ver el escenario con la toma abierta.": [
+  "Find a canal or branch to see the stage with the shot open.",
+  "Procura um canal ou ramal para ver o cenário com a captação aberta."
+ ],
+ "Sobre el río": [
+  "On the river",
+  "Sobre o rio"
+ ],
+ "Romero · 12,74 km de trazado": [
+  "Romero · 12,74 km of layout",
+  "Romero · 12,74 km de traçado"
+ ],
+ "¿Qué concentración llegaría a 6,4 km de la toma si estuviera abierta?": [
+  "What concentration would reach 6,4 km from the intake if it were open?",
+  "Que concentração chegaria a 6,4 km da toma se estivesse aberta?"
+ ],
+ "En el río, junto a la toma": [
+  "In the river by the intake",
+  "No rio junto à captação"
+ ],
+ "Con toma abierta": [
+  "With the intake open",
+  "Com a captação aberta"
+ ],
+ "El círculo señala el punto medio del tramo más largo del trazado. El cálculo considera cuánto demora en llegar el agua.": [
+  "The circle points to the midpoint of the longest stretch of the route. The calculation considers how long it takes to reach the water.",
+  "O círculo assinala o ponto médio do trecho mais longo do traçado. O cálculo considera quanto demora em chegar a água."
+ ],
+ "Canal principal": [
+  "Main canal",
+  "Canal Principal"
+ ],
+ "Si entrara agua del río": [
+  "If river water entered",
+  "Se entrasse água do rio"
+ ],
+ "A 6,4 km de la toma, con 0,60 m/s de velocidad.": [
+  "6,4 km from the outlet, with 0,60 m/s of speed.",
+  "A 6,4 km da toma, com 0,60 m/s de velocidade."
+ ],
+ "Velocidad estimada · 0,60 m/s": [
+  "Estimated speed · 0,60 m/s",
+  "Velocidade estimada · 0,60 m/s"
+ ],
+ "No hay confirmación individual de apertura o cierre. La simulación supone un flujo constante desde la toma de Romero.": [
+  "There is no individual confirmation of opening or closing. The simulation involves a constant flow since Romero's capture.",
+  "Não há confirmação individual de abertura ou fechamento. A simulação supõe um fluxo constante desde a captação de Romero."
+ ],
+ "Se desconoce cuánto manganeso llegó efectivamente a los predios.": [
+  "It is not known how much manganese actually reached the estates.",
+  "Desconhece-se quanto manganês chegou efetivamente aos predios."
+ ],
+ "Siguiente punto": [
+  "Next point",
+  "Próximo Ponto"
+ ],
+ "Concentración simulada si la toma estuviera abierta": [
+  "Simulated concentration if the shot was open",
+  "Concentração simulada se a toma estivesse aberta"
+ ],
+ "25 de noviembre": [
+  "25 November",
+  "25 de Novembro"
+ ],
+ "Un corte de luz detuvo las bombas de recirculación. Durante unas tres horas, la solución ácida que se usa para extraer cobre se desbordó y llegó al estero San Francisco.": [
+  "A power cut stopped the recirculation pumps. For about three hours, the acid solution used to extract copper overflowed and reached the San Francisco stream.",
+  "Um corte de luz parou as bombas de recirculação. Durante três horas, a solução ácida usada para extrair cobre foi tratada e chegou ao estero São Francisco."
+ ],
+ "0,0 L/s informados · promedio del día": [
+  "0,0 L/s reported daily average",
+  "0,0 L/s informados · média do dia"
+ ],
+ "26 de noviembre": [
+  "26 November",
+  "26 de Novembro"
+ ],
+ "La SMA, la autoridad sanitaria y la Dirección General de Aguas inspeccionaron las instalaciones para investigar el origen del derrame.": [
+  "The SMA, the health authority and the Water Directorate inspected the facilities to investigate the source of the spill.",
+  "A SMA, a autoridade sanitária e a Direcção-Geral das Águas inspecionaram as instalações para investigar a origem do aterro."
+ ],
+ "27 de noviembre": [
+  "27 November",
+  "27 de Novembro"
+ ],
+ "La planta de neutralización comenzó a descargar agua tratada al estero. Al inicio, el caudal rondaba los 150 litros por segundo.": [
+  "The neutralization plant began to discharge treated water to the stream. At first, the flow rate was around 150 liters per second.",
+  "A planta de neutralização começou a baixar água tratada ao estero. No início, o vazão rondava os 150 litros por segundo."
+ ],
+ "10,0 L/s informados · promedio del día": [
+  "10,0 L/s reported daily average",
+  "10,0 L/s informados · média do dia"
+ ],
+ "29 de noviembre": [
+  "29 November",
+  "29 de Novembro"
+ ],
+ "Anglo American informó a la Superintendencia del Medio Ambiente (SMA) de la descarga del día 27. El permiso ambiental exigía dar aviso en un plazo de 24 horas.": [
+  "Anglo American informed the Superintendency of the Environment (SMA) of the discharge on the 27th. The environmental permit required to give notice within 24 hours.",
+  "Anglo American informou a Superintendência do Ambiente (SMA) da descarga do dia 27. A permissão ambiental exigia dar aviso no prazo de 24 horas."
+ ],
+ "86,8 L/s informados · promedio del día": [
+  "86,8 L/s reported daily average",
+  "86,8 L/s informados · média do dia"
+ ],
+ "30 de noviembre": [
+  "30 November",
+  "30 de Novembro"
+ ],
+ "Sernageomin constató que dos piscinas estaban al 90,5 % y al 94,4 % de su capacidad. Ordenó bajar sus niveles e investigar la causa de la falla.": [
+  "Sernageomin found that two pools were 90,5 % and 94,4 % of their capacity. He ordered their levels to be lowered and investigated the cause of the failure.",
+  "Sernageomin constatou que duas piscinas estavam a 90,5 % e 94,4 % da sua capacidade. Ele comandou baixar os seus níveis e investigar a causa da falha."
+ ],
+ "129,5 L/s informados · promedio del día": [
+  "129,5 L/s reported daily average",
+  "129,5 L/s informados · média do dia"
+ ],
+ "1 de diciembre": [
+  "1 December",
+  "1 de Dezembro"
+ ],
+ "Aguas Cordillera suspendió por precaución el funcionamiento de seis de sus ocho plantas de agua potable. La empresa recurrió al río Maipo y a pozos para abastecer a Lo Barnechea, Vitacura y Las Condes.": [
+  "Aguas Cordillera suspended, as a precaution, the operation of six of its eight drinking water plants. The company used the Maipo River and wells to supply Lo Barnechea, Vitacura and Las Condes.",
+  "Águas Cordilheiras suspendeu por precaução o funcionamento de seis de suas oito plantas de água potável. A empresa recorreu ao rio Maipo e a poços para abastecer Lo Barnechea, Vitacura e Las Condes."
+ ],
+ "247,6 L/s informados · promedio del día": [
+  "247,6 L/s reported daily average",
+  "247,6 L/s informados · média do dia"
+ ],
+ "La SMA ordenó a la empresa reducir de inmediato las descargas al estero y medir a diario la calidad del agua en cinco puntos. Según un documento publicado por ADN, ese día se tomó una muestra en la bocatoma del canal de las Mercedes.": [
+  "The SMA ordered the company to immediately reduce discharges to the stream and to measure water quality daily by five points. According to a document published by DNA, a sample was taken that day in the water intake of Las Mercedes canal.",
+  "A SMA ordenou à empresa reduzir imediatamente as descargas para o estero e medir diariamente a qualidade da água em cinco pontos. De acordo com um documento publicado por DNA, esse dia tomou uma amostra na captação de água do canal dLas Mercedes."
+ ],
+ "351,8 L/s informados · promedio del día": [
+  "351,8 L/s reported daily average",
+  "351,8 L/s informados · média do dia"
+ ],
+ "ADN Radio": [
+  "DNA Radio",
+  "DNA Radio"
+ ],
+ "4 de diciembre": [
+  "4 December",
+  "4 de Dezembro"
+ ],
+ "Tras las inspecciones del 3 y 4 de diciembre, Sernageomin exigió medidas inmediatas para contener los escurrimientos y pidió informes diarios.": [
+  "Following the inspections on 3 and 4 December, Sernageomin demanded immediate measures to contain the run-off and requested daily reports.",
+  "Após as inspecções de 3 e 4 de dezembro, Sernageomin exigiu medidas imediatas para conter os escurrimentos e solicitou relatórios diários."
+ ],
+ "617,5 L/s informados · promedio del día": [
+  "617,5 L/s reported daily average",
+  "617,5 L/s informados · média do dia"
+ ],
+ "7 de diciembre": [
+  "7 December",
+  "7 de Dezembro"
+ ],
+ "La SMA exigió mantener los informes diarios hasta al menos siete días después de que cesaran las descargas. La empresa informó luego de seis vertidos los días 7, 12, 13 y 14.": [
+  "The SMA demanded to keep the daily reports for at least seven days after the discharges ceased. The company reported after six discharges on 7, 12, 13 and 14.",
+  "A SMA exigiu manter os relatórios diários até pelo menos sete dias depois de cessarem as descargas. A empresa informou após seis batimentos nos dias 7, 12, 13 e 14."
+ ],
+ "22,7 L/s informados · promedio del día": [
+  "22,7 L/s reported daily average",
+  "22,7 L/s informados · média do dia"
+ ],
+ "9 de diciembre": [
+  "9 December",
+  "9 de Dezembro"
+ ],
+ "En las gestiones del 7 y el 9 de diciembre, la empresa reconoció ante Sernageomin que el volumen de líquido superaba su capacidad de manejo hasta en 360 litros por segundo.": [
+  "In the negotiations of 7 and 9 December, the company acknowledged to Sernageomin that the volume of liquid exceeded its handling capacity by up to 360 liters per second.",
+  "Nas diligências de 7 e 9 de dezembro, a empresa reconheceu perante Sernageomin que o volume de líquido superava sua capacidade de manejo até 360 litros por segundo."
+ ],
+ "15,2 L/s informados · promedio del día": [
+  "15,2 L/s reported daily average",
+  "15,2 L/s informados · média do dia"
+ ],
+ "13 de diciembre": [
+  "13 December",
+  "13 de Dezembro"
+ ],
+ "7,0 L/s informados · promedio del día": [
+  "7,0 L/s reported daily average",
+  "7,0 L/s informados · média do dia"
+ ],
+ "16 de diciembre": [
+  "16 December",
+  "16 de Dezembro"
+ ],
+ "Sernageomin inspeccionó el tranque Pérez Caldera y constató que la estación de bombeo del sector Romana estaba fuera de servicio.": [
+  "Sernageomin inspected the Pérez Caldera Tranque and found that the pumping station in the Roman sector was out of service.",
+  "Sernageomin inspeccionou o tranque Pérez Caldera e constatou que a estação de bombeamento do setor romano estava fora de serviço."
+ ],
+ "2,4 L/s informados · promedio del día": [
+  "2,4 L/s reported daily average",
+  "2,4 L/s informados · média do dia"
+ ],
+ "17 de diciembre": [
+  "17 December",
+  "17 de Dezembro"
+ ],
+ "La SMA formuló cargos contra Anglo American por los posibles daños al agua, la entrega tardía e incompleta de información y la falta de transmisión en línea de datos del tranque Pérez Caldera.": [
+  "The SMA filed charges against Anglo American for possible damage to water, late and incomplete delivery of information and lack of online transmission of data from the Pérez Caldera Tranque.",
+  "A SMA formulou acusações contra Anglo American pelos possíveis danos à água, a entrega tardia e incompleta de informação e a falta de transmissão on-line de dados do tranque Pérez Caldera."
+ ],
+ "6,3 L/s informados · promedio del día": [
+  "6,3 L/s reported daily average",
+  "6,3 L/s informados · média do dia"
+ ],
+ "18 de diciembre": [
+  "18 December",
+  "18 de Dezembro"
+ ],
+ "Sernageomin fijó plazos para reparar las instalaciones. A las 23:00 se interrumpió el funcionamiento de la planta de neutralización.": [
+  "Sernageomin set deadlines to repair the facilities. At 23:00 the operation of the neutralization plant was interrupted.",
+  "Sernageomin fixou prazos para reparar as instalações. Às 23:00, o funcionamento da planta de neutralização foi interrompido."
+ ],
+ "4,1 L/s informados · promedio del día": [
+  "4,1 L/s reported daily average",
+  "4,1 L/s informados · média do dia"
+ ],
+ "Delegación Presidencial RM": [
+  "Presidential Delegation RM",
+  "Delegação Presidencial RM"
+ ],
+ "A las 00:15 comenzó una nueva descarga de solución ácida al estero. El Ministerio de Salud anunció una alerta sanitaria en la Región Metropolitana. El Segundo Tribunal Ambiental autorizó a la SMA a detener la extracción y el procesamiento de cobre por diez días. Las labores de emergencia y de seguridad quedaron exentas. La DGA ordenó cerrar las bocatomas que reciben agua del tramo afectado. Las Mercedes dejó de captar agua del Mapocho.": [
+  "At 00:15 a new discharge of acid solution to the stream began. The Ministry of Health announced a health alert in the Metropolitan Region. The Second Environmental Court authorized the SMA to stop the extraction and processing of copper for ten days. Emergency and safety work was exempted. The DGA ordered the closure of water intakes that receive water from the affected stretch. Las Mercedes stopped collecting water from the Mapocho.",
+  "Às 00:15 começou uma nova descarga de solução ácida ao estero. O Ministério da Saúde anunciou um alerta sanitário na Região Metropolitana. O Segundo Tribunal Ambiental autorizou a SMA a parar a extração e o processamento de cobre por dez dias. Os trabalhos de emergência e de segurança ficaram isentos. A DGA ordenou fechar as tomadas de água que recebem água do trecho afetado. LLas Mercedes deixou de captar água do Mapocho."
+ ],
+ "566,4 L/s informados · promedio del día": [
+  "566,4 L/s reported daily average",
+  "566,4 L/s informados · média do dia"
+ ],
+ "DGA · Resolución 2425": [
+  "DGA Resolution 2425",
+  "DGA · Resolução 2425"
+ ],
+ "Segundo Tribunal Ambiental": [
+  "Second Environmental Tribunal",
+  "Segundo Tribunal Ambiental"
+ ],
+ "Ministerio de Salud": [
+  "Ministry of Health",
+  "Ministério da Saúde"
+ ],
+ "20 de diciembre": [
+  "20 December",
+  "20 de Dezembro"
+ ],
+ "451,0 L/s informados · hasta las 14:00": [
+  "451,0 L/s informed · until 14:00",
+  "451,0 L/s informados · até às 14:00"
+ ],
+ "SMA · documentos 42 y 43": [
+  "SMA · documents 42 and 43",
+  "SMA · documentos 42 e 43"
+ ],
+ "Cooperativa": [
+  "Cooperative",
+  "Cooperativa"
+ ],
+ "El Maipo · San Antonio": [
+  "El Maipo · San Antonio",
+  "O Maipo · San Antonio"
+ ],
+ "21 de diciembre": [
+  "21 December",
+  "21 de Dezembro"
+ ],
+ "El Consejo de Defensa del Estado pidió al Segundo Tribunal Ambiental medidas urgentes para evitar nuevos vertidos. La DGA informó del cierre de 19 bocatomas y la Delegación Presidencial solicitó declarar una emergencia agrícola. El Ministerio del Medio Ambiente anunció que reforzaría por tres meses el monitoreo del Mapocho hasta su confluencia con el Maipo. La empresa presentó una nueva carta a la SMA.": [
+  "The State Defense Council asked the Second Environmental Court for urgent measures to prevent further discharges. The DGA reported the closure of 19 water outlets and the Presidential Delegation requested to declare an agricultural emergency. The Ministry of the Environment announced that it would strengthen the monitoring of Mapocho for three months until its confluence with the Maipo. The company submitted a new letter to the SMA.",
+  "O Conselho de Defesa do Estado pediu ao Segundo Tribunal Ambiental medidas urgentes para evitar novos choques. A DGA informou do encerramento de 19 tomadas de água e a Delegação Presidencial solicitou que fosse declarada uma emergência agrícola. O Ministério do Meio Ambiente anunciou que iria reforçar por três meses a monitorização do Mapocho até o seu encontro com o Maipo. A empresa apresentou uma nova carta à SMA."
+ ],
+ "Sin balance de descarga": [
+  "No discharge balance",
+  "Sem balanço de transferência"
+ ],
+ "SNIFA · documento 44": [
+  "SNIFA · Document 44",
+  "SNIFA · Documento 44"
+ ],
+ "22 de diciembre": [
+  "22 December",
+  "22 de Dezembro"
+ ],
+ "A las 10:44, la DGA registró un pH de 7,35 y una conductividad de 301,2 µS/cm en Los Almendros. El agua era menos ácida que el día 19. Sernageomin fijó este día como plazo para detener los vertidos al tranque Pérez Caldera, reparar cuatro bombas e instalar un respaldo eléctrico, entre otras medidas. El cierre de captaciones comprometía el riego. La Tercera informó sobre la dependencia agrícola de ocho comunas y El Maipo reportó el cierre preventivo en Mallarauco.": [
+  "At 10:44, the DGA recorded a pH of 7,35 and a conductivity of 301,2 μS/cm in Los Almendros. The water was less acidic than on the 19th. Sernageomin set this day as the deadline to stop the spills to the Pérez Caldera Tranque, repair four pumps and install an electrical backup, among other measures. The closure of the captures compromised the irrigation. The Third reported on the agricultural dependence of eight communes and El Maipo reported the preventive closure in Mallarauco.",
+  "Às 10:44, a DGA registrou um pH de 7,35 e uma condutividade de 301,2 μS/cm em Los Almendros. A água era menos ácida do que o dia 19. Sernageomin fixou este dia como prazo para parar os vertidos ao tranque Pérez Caldera, reparar quatro bombas e instalar um respaldo elétrico, entre outras medidas. O fechamento de captações comprometeva a irrigação. A Terceira informou sobre a dependência agrícola de oito comunas e El Maipo relatou o fechamento preventivo em Mallarauco."
+ ],
+ "La Tercera · Pulso": [
+  "La Tercera · Pulse",
+  "A Terceira - Pulso"
+ ],
+ "El Maipo · Mallarauco": [
+  "El Maipo · Mallarauco",
+  "O Maipo · Mallarauco"
+ ],
+ "DGA · Los Almendros": [
+  "DGA · Los Almendros",
+  "DGA · Os Almendros"
+ ],
+ "Datos de la estación": [
+  "Station data",
+  "Dados da estação"
+ ],
+ "Falla eléctrica en las bombas": [
+  "Electrical failure in pumps",
+  "Falla elétrica nas bombas"
+ ],
+ "El deshielo había dejado poco espacio en las piscinas. Cuando se cortó la luz, las bombas dejaron de funcionar y la solución ácida se desbordó. El punto por donde llegó al estero no tenía medidor de caudal.": [
+  "The thaw had left little space in the pools. When the light was cut, the pumps stopped working and the acid solution overflowed. The point where it reached the stream had no water flow meter.",
+  "O degelo tinha deixado pouco espaço nas piscinas. Quando a luz se cortou, as bombas deixaram de funcionar e a solução ácida foi tratada. O ponto por onde chegou ao estero não tinha medidor de vazão."
+ ],
+ "pH 2 a 3": [
+  "pH 2 to 3",
+  "pH 2 a 3"
+ ],
+ "La empresa dio aviso entre 12 y 16 horas después.": [
+  "The company gave notice between 12 and 16 hours later.",
+  "A empresa deu aviso entre 12 e 16 horas depois."
+ ],
+ "Desde el 27 de noviembre": [
+  "Since 27 November",
+  "Desde 27 de novembro"
+ ],
+ "Sobrecarga de la planta de neutralización": [
+  "Overload of the neutralisation plant",
+  "Sobrecarga da planta de neutralização"
+ ],
+ "La planta recibió un 47 % más de líquido del que podía procesar y solo funcionaba una de las dos líneas que añaden cal para reducir la acidez. Cuando falló el clarificador, el agua llegó al estero con sólidos en suspensión.": [
+  "The plant received 47% more liquid than it could process and only one of the two lines that added lime to reduce acidity worked. When the clarifier failed, the water came to the mat with suspended solids.",
+  "A planta recebeu 47 % mais de líquido do que podia processar e só funcionava uma das duas linhas que adicionam cal para reduzir a acidez. Quando o clarificador falhou, a água chegou ao estero com sólidos em suspensão."
+ ],
+ "agua neutralizada, con sólidos": [
+  "neutralised water, with solids",
+  "água neutralizada, com sólidos"
+ ],
+ "La empresa informó de la descarga el 29 de noviembre.": [
+  "The company reported the discharge on 29 November.",
+  "La empresa informó de la descarga el 29 de noviembre."
+ ],
+ "Nuevo derrame de solución ácida": [
+  "New acid solution spill",
+  "Novo aterro de solução ácida"
+ ],
+ "Tras una nueva falla en la planta, la solución ácida llegó al estero sin pasar por el proceso de neutralización. El agua del Mapocho adquirió un tono verdoso.": [
+  "After a new failure in the plant, the acid solution reached the stream without going through the neutralization process. Mapocho water acquired a greenish tone.",
+  "Depois de uma nova falha na planta, a solução ácida chegou ao estero sem passar pelo processo de neutralização. A água do Mapocho adquiriu um tom verdoso."
+ ],
+ "El tribunal autorizó la paralización temporal de la faena.": [
+  "The court authorized the temporary cessation of the mining operation.",
+  "O tribunal autorizou a paralisação temporária da operação mineira."
+ ],
+ "Agua con metales vertida al estero (L/s)": [
+  "Water with metals poured into the stream (L/s)",
+  "Água com metais vertida ao estero (L/s)"
+ ],
+ "Descarga informada por Los Bronces": [
+  "Discharge reported by Los Bronces",
+  "Lançamento informado por Los Bronces"
+ ],
+ "Aporte estimado a partir de las muestras": [
+  "Estimated input from samples",
+  "Aporte estimado a partir das amostras"
+ ],
+ "Horas sin balance del 20 de diciembre": [
+  "Time off on 20 December",
+  "Horas sem balanço de 20 de dezembro"
+ ],
+ "Litros de agua con metales vertidos al estero San Francisco por segundo, en promedio": [
+  "Litres of water with metals discharged to the stream San Francisco per second, on average",
+  "Litros de água com metais vertidos ao estero São Francisco por segundo, em média"
+ ],
+ "Conductividad (µS/cm)": [
+  "Conductivity (μS/cm)",
+  "Condutas (μS/cm)"
+ ],
+ "Manganeso total en Junta Molina": [
+  "Total Manganese in Junta Molina",
+  "Manganésio total em Junta Molina"
+ ],
+ "Datos de 2026": [
+  "Data for 2026",
+  "Dados de 2026"
+ ],
+ "Antes del derrame": [
+  "Before the spill",
+  "Antes do aterro"
+ ],
+ "Mediana de 74 muestras": [
+  "Median 74 samples",
+  "Média de 74 amostras"
+ ],
+ "Durante el derrame": [
+  "During the spill",
+  "Durante o aterro"
+ ],
+ "Mediana de 41 muestras": [
+  "Median of 41 samples",
+  "Média de 41 amostras"
+ ],
+ "Última medición": [
+  "Last measurement",
+  "Última medição"
+ ],
+ "Cambio respecto de la mediana previa": [
+  "Change from previous median",
+  "Alteração relativamente à mediana anterior"
+ ],
+ "Última medición dividida por la mediana previa": [
+  "Last measurement divided by previous median",
+  "Última medição dividida pela mediana prévia"
+ ],
+ "El período previo abarca de enero al 24 de noviembre de 2026. El derrame comenzó el 25 de noviembre. La última medición corresponde a una sola muestra.": [
+  "The previous period runs from January to November 24, 2026. The spill started on November 25th. The last measurement corresponds to a single sample.",
+  "El período previo abarca de enero al 24 de noviembre de 2026. El derrame comenzó el 25 de noviembre. La última medición corresponde a una sola muestra."
+ ],
+ "Estero Arrayán en La Montosa": [
+  "Estero Arrayán in La Montosa",
+  "Estero Arrayán em La Montosa"
+ ],
+ "Estero Puangue en Ruta 78": [
+  "Estero Puangue on Route 78",
+  "Estero Puangue em Rota 78"
+ ],
+ "Estero Yerba Loca antes de la confluencia con el San Francisco": [
+  "Yerba Loca estuary before the confluence with San Francisco",
+  "Estero Yerba Loca antes da confluência com o São Francisco"
+ ],
+ "Río Maipo en Cabimbao": [
+  "Maipo River in Cabimbao",
+  "Rio Maipo em Cabimbao"
+ ],
+ "Río Maipo en Naltahua": [
+  "Maipo River in Naltahua",
+  "Rio Maipo em Naltahua"
+ ],
+ "Río Mapocho en Los Almendros": [
+  "Mapocho River in Los Almendros",
+  "Rio Mapocho em Los Almendros"
+ ],
+ "Río Molina antes de la confluencia con el San Francisco": [
+  "Molina River before the confluence with San Francisco",
+  "Rio Molina antes da confluência com o São Francisco"
+ ],
+ "Río San Francisco antes del estero Yerba Loca": [
+  "San Francisco River before the Yerba Loca estuary",
+  "Rio São Francisco antes do estero Yerba Loca"
+ ],
+ "Río Mapocho en Los Almendros · Manganeso total. La última mediana anual corresponde a 2019 y fue de 0,01 mg/L. Esta estación no tiene datos de 2026 en la serie de la DGA.": [
+  "Mapocho River in Los Almendros · Total Manganese. The last annual median is for 2019 and was 0,01 mg/L. This station has no data for 2026 in the DGA series.",
+  "Rio Mapocho em Los Almendros · Manganeso total. A última mediana anual corresponde a 2019 e foi de 0,01 mg/L. Esta estação não tem dados de 2026 na série da DGA."
+ ],
+ "Manganeso total · mediana anual · escala logarítmica (mg/L)": [
+  "Total manganese · annual median · logarithmic scale (mg/L)",
+  "Manganês total · mediana anual · escala logarítmica (mg/L)"
+ ],
+ "Vida acuática, largo plazo (CCME 2019, Mn disuelto)": [
+  "Water life, long term (CCME 2019, Mn dissolved)",
+  "Vida aquática, longo prazo (CCME 2019, Mn dissolvido)"
+ ],
+ "Vida acuática, exposición corta (CCME 2019, para derrames)": [
+  "Aquatic life, short exposure (CCME 2019, for spills)",
+  "Vida aquática, exposição curta (CCME 2019, para vertidos)"
+ ],
+ "OMS (provisional)": [
+  "WHO (provisional)",
+  "OMS (provisional)"
+ ],
+ "NCh 409 agua potable": [
+  "NCh 409 drinking water",
+  "NCh 409 água potável"
+ ],
+ "NCh 1333 riego": [
+  "NCh 1333 irrigation",
+  "NCh 1333 irrigação"
+ ],
+ "Reanudar la captación de agua potable (Mn disuelto, según prensa)": [
+  "Resume drinking water collection (Mn dissolved, according to press)",
+  "Retomar a captação de água potável (Mn dissolvido, de acordo com imprensa)"
+ ],
+ "Máximo tratable por las plantas de agua potable (según prensa)": [
+  "Maximum treatable by drinking water plants (according to press)",
+  "Máximo mensurável pelas plantas de água potável (segundo imprensa)"
+ ],
+ "Referencia · 7,98 mg/L": [
+  "Reference · 7,98 mg/L",
+  "Referência · 7,98 mg/L"
+ ],
+ "Manganeso total (mg/L), escala logarítmica": [
+  "Total manganese (mg/L), logarithmic scale",
+  "Manganês total (mg/L), escala logarítmica"
+ ],
+ "verificado": [
+  "verified",
+  "verificado"
+ ],
+ "verificado (NCh409/1.Of2005, Tabla 1)": [
+  "verified (NCh409/1.Of2005, Table 1)",
+  "verificado (NCh409/1.Of2005, Tabela 1)"
+ ],
+ "dato de prensa": [
+  "press data",
+  "Dados de imprensa"
+ ],
+ "Antes Yerba Loca": [
+  "Formerly Mad Herb",
+  "Antes Yerba Loca"
+ ],
+ "Selenio": [
+  "Selenium",
+  "Selénio"
+ ],
+ "Bicarbonato": [
+  "Bicarbonate",
+  "Bicarbonato"
+ ],
+ "Plomo": [
+  "Lead",
+  "Plomo"
+ ],
+ "Acidez": [
+  "Acidity",
+  "Acidez"
+ ],
+ "Molibdeno": [
+  "Molybdenum",
+  "Molibdeno"
+ ],
+ "Arsénico": [
+  "Arsenic",
+  "Arsénico"
+ ],
+ "Carbonato": [
+  "Carbonate",
+  "Carbonato"
+ ],
+ "Bario": [
+  "Barium",
+  "Bário"
+ ],
+ "Máximo dividido por la mediana previa (escala logarítmica)": [
+  "Maximum divided by the previous median (logarithmic scale)",
+  "Máximo dividido pela mediana anterior (escala logarítmica)"
+ ],
+ "Detectado antes del derrame": [
+  "Detected before the spill",
+  "Detectado antes do vertido"
+ ],
+ "Casi siempre por debajo del límite de detección antes del derrame": [
+  "Almost always below the detection limit before spillage",
+  "Quase sempre abaixo do limite de detecção antes do vertido"
+ ],
+ "agua potable": [
+  "drinking water",
+  "água potável"
+ ],
+ "riego": [
+  "irrigation",
+  "irrigação"
+ ],
+ "reapertura de plantas": [
+  "reopening of plants",
+  "repertura de plantas"
+ ],
+ "sin fecha · Interferencia": [
+  "no date · Interference",
+  "sem data · Interferência"
+ ],
+ "Mapocho, 10:00 h": [
+  "Mapocho, 10:00 h.",
+  "Mapocho, 10:00 h"
+ ],
+ "19-12-2026 · declaración reproducida por la prensa": [
+  "19-12-2026 · statement reproduced by the press",
+  "19-12-2026 · declaração reproduzida pela imprensa"
+ ],
+ "Mapocho, El Arrayán": [
+  "Mapocho, El Arrayan",
+  "Mapocho, El Arrayán"
+ ],
+ "04-12-2026 · Gobierno Regional": [
+  "04-12-2026 · Regional Government",
+  "04-12-2026 · Governo Regional"
+ ],
+ "Río San Francisco": [
+  "San Francisco River",
+  "Rio San Francisco"
+ ],
+ "14-12-2026 · Aguas Andinas": [
+  "14-12-2026 · Andean waters",
+  "14-12-2026 · Águas Andinas"
+ ],
+ "Captación de agua potable": [
+  "Drinking water harvesting",
+  "Captação de água potável"
+ ],
+ "Mapocho, Puente Ñilhue": [
+  "Mapocho, Puente Ñilhue",
+  "Mapocho, Ponte Ñilhue"
+ ],
+ "Manganeso (mg/L), escala logarítmica": [
+  "Manganese (mg/L), logarithmic scale",
+  "Manganês (mg/L), escala logarítmica"
+ ],
+ "Informe de la Municipalidad de Lo Barnechea, tres puntos de la comuna": [
+  "Report of the Municipality of Lo Barnechea, three points of the commune",
+  "Relatório da Prefeitura de Lo Barnechea, três pontos da comuna"
+ ],
+ "Las concentraciones alcanzaron 54,5 veces el límite de riego para el manganeso, 42,1 para el cobre, 10,1 para el cadmio, 7,3 para el hierro y 6,3 para el cobalto. También se detectaron aluminio y zinc.": [
+  "Concentrations reached 54,5 times the irrigation limit for manganese, 42,1 for copper, 10,1 for cadmium, 7,3 for iron and 6,3 for cobalt. Aluminium and zinc were also detected.",
+  "As concentrações atingiram 54,5 vezes o limite de irrigação para o manganês, 42,1 para o cobre, 10,1 para o cádmio, 7,3 para o ferro e 6,3 para o cobalto. Também foram detectados alumínio e zinco."
+ ],
+ "Cobre en Los Almendros, muestra del 5 de diciembre": [
+  "Copper in Los Almendros, sample of December 5",
+  "Cobre em Los Almendros, mostra de 5 de dezembro"
+ ],
+ "Se midieron 28,37 mg/L de cobre, unas diez mil veces la concentración que alteró el olfato de los peces en ensayos de laboratorio.": [
+  "Copper was measured 28,37 mg/L, about ten thousand times the concentration that altered the smell of fish in laboratory trials.",
+  "Foram medidos 28,37 mg/L de cobre, dez mil vezes a concentração que alterou o olfato dos peixes em ensaios laboratoriais."
+ ],
+ "Salida de la planta de neutralización, 3 de diciembre": [
+  "Exit of the neutralization plant, December 3",
+  "Resultado da planta de neutralização, 3 de Dezembro"
+ ],
+ "Se registraron 1.371 mg/L de manganeso disuelto, equivalentes a 1,371 g/L.": [
+  "Dissolved manganese 1.371 mg/L equivalent to 1,371 g/L was recorded.",
+  "Foram registrados 1.371 mg/L de manganês dissolvido, equivalente a 1,371 g/L."
+ ],
+ "Descarga del 19 de diciembre comparada con la solución neutralizada anterior": [
+  "Downloaded on December 19 compared to the previously neutralized solution",
+  "Transferência de 19 de Dezembro em comparação com a solução neutralizada anterior"
+ ],
+ "Respecto de la solución neutralizada anterior, las concentraciones se multiplicaron por 215 en el caso del hierro, por 32 en el del cobre y por 16 en el del arsénico.": [
+  "For the previously neutralized solution, concentrations were multiplied by 215 for iron, 32 for copper and 16 for arsenic.",
+  "Em relação à solução neutralizada anterior, as concentrações foram multiplicadas por 215 no caso do ferro, por 32 no do cobre e por 16 no do arsénico."
+ ],
+ "Manganeso estimado a partir de la conductividad (mg/L)": [
+  "Manganese estimated from conductivity (mg/L)",
+  "Manganês estimado a partir da condutividade (mg/L)"
+ ],
+ "Caudal del río (m³/s)": [
+  "River flow rate (m³/s)",
+  "Caudal del río (m³/s)"
+ ],
+ "El Arrayán, Lo Barnechea": [
+  "The Arrayan, Lo Barnechea",
+  "El Arrayán, Lo Barnechea"
+ ],
+ "estudio encargado por el Gobierno de Santiago": [
+  "study commissioned by the Government of Santiago",
+  "Estudo encomendado pelo Governo de Santiago"
+ ],
+ "Gobierno de Santiago · 15 dic": [
+  "Government of Santiago · 15 Dec",
+  "Governo de Santiago · 15 dic"
+ ],
+ "Se desconoce la hora y si se midió manganeso total o disuelto. Se ubicó la muestra en la confluencia con el Arrayán.": [
+  "The time is unknown and whether total manganese was measured or dissolved. The sample was placed at the confluence with Arrayan.",
+  "Desconhece-se a hora e se o manganês total ou dissolvido foi medido. A amostra foi colocada na confluência com o Arrayán."
+ ],
+ "Parque de la Familia, Quinta Normal": [
+  "Family Park, Quinta Normal",
+  "Parque da Família, Quinta Normal"
+ ],
+ "Se desconoce la hora y si se midió manganeso total o disuelto.": [
+  "The time is unknown and whether total or dissolved manganese was measured.",
+  "Desconhece-se a hora e se foi medido manganês total ou dissolvido."
+ ],
+ "Puente Ñilhue, Lo Barnechea": [
+  "Puente Ñilhue, Lo Barnechea",
+  "Ponte Ñilhue, Lo Barnechea"
+ ],
+ "Anglo American (comunicado)": [
+  "Anglo American (communicated)",
+  "Anglo American"
+ ],
+ "La empresa informó el dato por la mañana. La nota no incluye el informe de laboratorio.": [
+  "The company reported the data in the morning, the note does not include the lab report.",
+  "A empresa informou os dados de manhã. A nota não inclui o relatório laboratorial."
+ ],
+ "Estero San Francisco (sin punto exacto)": [
+  "Estero San Francisco (no exact point)",
+  "Estero São Francisco (sem ponto exato)"
+ ],
+ "citado por la prensa": [
+  "quoted by the press",
+  "citado pela imprensa"
+ ],
+ "Se desconoce la ubicación exacta.": [
+  "The exact location is unknown.",
+  "Desconhece- se a localização exacta."
+ ],
+ "Río (sin punto exacto), día siguiente al 02-12": [
+  "River (no exact point), day after 02-12",
+  "Rio (sem ponto exato), dia seguinte ao 02-12"
+ ],
+ "CIPER cita a BioBio Investiga.": [
+  "CIPER cites BioBio Investigación.",
+  "CIPER cita BioBio Investiga."
+ ],
+ "Río Mapocho (sin punto exacto)": [
+  "Mapocho River (no exact point)",
+  "Rio Mapocho (sem ponto exato)"
+ ],
+ "La resolución de la SMA citada por Emol expresa el valor con coma decimal. Equivale a unos 7 mg/L.": [
+  "The resolution of the AMS cited by Emol expresses the value with decimal comma. It is equivalent to about 7 mg/L.",
+  "A resolução da SMA citada por Emol expressa o valor coma decimal. Equivale a cerca de 7 mg/L."
+ ],
+ "Río (gobernador regional)": [
+  "River (regional governor)",
+  "Rio (governador regional)"
+ ],
+ "sin punto exacto": [
+  "no exact point",
+  "sem ponto exacto"
+ ],
+ "Río San Francisco (sin punto exacto), 14-12 09:00": [
+  "San Francisco River (no exact point), 14-12 09:00",
+  "Rio São Francisco (sem ponto exato), 14-12 09:00"
+ ],
+ "Medición de Aguas Andinas; antes del episodio, 0,74 mg/L.": [
+  "Measurement of Andean Waters; before the episode, 0,74 mg/L.",
+  "Medição de Águas Andinas; antes do episódio, 0,74 mg/L."
+ ],
+ "Captación de Aguas Andinas en el Mapocho, 14-12 09:00": [
+  "Andean Water Catch at Mapocho, 14-12 09:00",
+  "Captação de Águas Andinas no Mapocho, 14-12 09:00"
+ ],
+ "Medición de Aguas Andinas; lo habitual es menos de 0,6 mg/L, el nivel que pide para reanudar la captación.": [
+  "Measurement of Andean Waters; the usual is less than 0,6 mg/L, the level you ask to resume uptake.",
+  "Medição de Águas Andinas; o habitual é menos de 0,6 mg/L, o nível que pede para retomar a captação."
+ ],
+ "Río San Francisco (Camino La Disputada y Camino a Farellones)": [
+  "San Francisco River (The Disputed Way and the Way to Farellones)",
+  "Rio São Francisco (Camino La Disputada e Caminho a Fareilhões)"
+ ],
+ "54,5 veces la norma de riego (aprox. 10,9)": [
+  "54,5 times the irrigation standard (approx. 10,9)",
+  "54,5 vezes a norma de irrigação (aprox. 10,9)"
+ ],
+ "La Tercera 2026-12-16": [
+  "The Third 2026-12-16",
+  "A Terceira 2026-12-16"
+ ],
+ "La fecha es la de publicación. Los análisis municipales incluyen muestras del 26 de noviembre. El múltiplo permite aproximar la concentración.": [
+  "The date is the date of publication. Municipal analyses include samples of November 26th. The multiple allows to approximate the concentration.",
+  "A data é a de publicação. As análises municipais incluem amostras de 26 de novembro. O múltiplo permite aproximar a concentração."
+ ],
+ "Cobre · Río San Francisco (Camino La Disputada y Camino a Farellones)": [
+  "Cobre · Río San Francisco (The Way of Disputed and Path to Farellones)",
+  "Cobre · Rio San Francisco (Camino La Disputada e Caminho a Fareilhões)"
+ ],
+ "42,1 veces la norma de riego (aprox. 8,4)": [
+  "42,1 times the irrigation standard (approx. 8,4)",
+  "42,1 vezes a norma de irrigação (aprox. 8,4)"
+ ],
+ "Mapocho en Camino El Bajo (bajo la junta San Francisco–Molina)": [
+  "Mapocho en Camino El Bajo (under the San Francisco–Molina junta)",
+  "Mapocho em Caminho El Baixo (baixo da junta São Francisco–Molina)"
+ ],
+ "7,7 veces la norma de riego (aprox. 1,5)": [
+  "7,7 times the irrigation standard (approx. 1,5)",
+  "7,7 vezes a norma de irrigação (aprox. 1,5)"
+ ],
+ "Cobre · Mapocho en Camino El Bajo (bajo la junta San Francisco–Molina)": [
+  "Copper · Mapocho in Camino El Bajo (under the San Francisco–Molina junta)",
+  "Cobre · Mapocho em Caminho El Baixo (baixo da junta São Francisco–Molina)"
+ ],
+ "9 veces la norma de riego (aprox. 1,8)": [
+  "9 times the irrigation standard (approx. 1,8)",
+  "9 vezes a norma de irrigação (aprox. 1,8)"
+ ],
+ "pH en el río Mapocho, estación Los Almendros (DGA)": [
+  "pH in the Mapocho River, Los Almendros station (DGA)",
+  "pH no rio Mapocho, Estação Los Almendros (DGA)"
+ ],
+ "Conductividad (µS/cm) en el río Mapocho, estación Los Almendros (DGA)": [
+  "Conductivity (μS/cm) on the Mapocho River, Los Almendros Station (DGA)",
+  "Conduta (μS/cm) no rio Mapocho, Estação Los Almendros (DGA)"
+ ],
+ "Mediana anual de Manganeso total en la estación elegida": [
+  "Annual average of total Manganese at the chosen station",
+  "Mediana anual de Manganeso total na estação escolhida"
+ ],
+ "Manganeso total medido en cuatro puntos del río y en el control Yerba Loca": [
+  "Total manganese measured at four points in the river and in the Mad Yerba control",
+  "Manganês total medido em quatro pontos do rio e no controle Yerba Loca"
+ ],
+ "Máximo del derrame dividido por la mediana previa, por parámetro": [
+  "Maximum effusion divided by the previous median, by parameter",
+  "Máximo do vertido dividido pela mediana prévia, por parâmetro"
+ ],
+ "Manganeso medido en cada punto según el informe, frente a los límites de referencia": [
+  "Manganese measured at each point according to the report, against the reference limits",
+  "Manganês medido em cada ponto de acordo com o relatório, em relação aos limites de referência"
+ ],
+ "Manganeso estimado a partir de la conductividad (mg/L) en el río Mapocho, estación Los Almendros (DGA)": [
+  "Manganese estimated from conductivity (mg/L) in the Mapocho River, Los Almendros station (DGA)",
+  "Manganeso estimado a partir da condutividade (mg/L) no rio Mapocho, estação Los Almendros (DGA)"
+ ],
+ "Caudal del río (m³/s) en el río Mapocho, estación Los Almendros (DGA)": [
+  "River flow (m³/s) at the Mapocho River, Los Almendros station",
+  "Caudal del río (m³/s) en el río Mapocho, estación Los Almendros (DGA)"
+ ],
+ "Aporte adicional a 1 km · 0,15 m/s": [
+  "Additional contribution at 1 km · 0,15 m/s",
+  "Aporte adicional a 1 km · 0,15 m/s"
+ ],
+ "Simulación con el mejor ajuste": [
+  "Simulation with the best fit",
+  "Simulação com o melhor ajuste"
+ ],
+ "Intervalo entre los percentiles 5 y 95": [
+  "Interval between percentiles 5 and 95",
+  "Intervalo entre os percentis 5 e 95"
+ ],
+ "fin del tramo con muestras": [
+  "End of section with samples",
+  "fim da fracção com amostras"
+ ],
+ "Mn máximo (mg/L), escala logarítmica": [
+  "Maximum Mn (mg/L), logarithmic scale",
+  "Mn máximo (mg/L), escala logarítmica"
+ ],
+ "Intervalo de las simulaciones": [
+  "Simulation interval",
+  "Intervalo das simulações"
+ ],
+ "Máximo informado a la SMA": [
+  "Maximum reported to the SMA",
+  "Máximo informado da SMA"
+ ],
+ "Dato de prensa": [
+  "Press data",
+  "Dato de imprensa"
+ ],
+ "Mediciones entregadas a la SMA": [
+  "Measurements delivered to the SMA",
+  "Medições entregues à SMA"
+ ],
+ "sí": [
+  "Yes",
+  "Sim."
+ ],
+ "no": [
+  "no",
+  "não"
+ ],
+ "Manganeso total simulado en el punto elegido": [
+  "Total manganese simulated at the chosen point",
+  "Manganês total simulado no ponto escolhido"
+ ],
+ "Manganeso máximo simulado y medido según la distancia a la descarga": [
+  "Maximum manganese simulated and measured according to the distance to discharge",
+  "Manganês máximo simulado e medido de acordo com a distância à descarga"
+ ],
+ "Manganeso total simulado y medido en el punto elegido": [
+  "Total manganese simulated and measured at the chosen point",
+  "Manganês total simulado e medido no ponto escolhido"
+ ],
+ "Captación continua": [
+  "Continuous recruitment",
+  "Captação contínua"
+ ],
+ "Manganeso adicional hasta la hora elegida": [
+  "Additional manganese up to the chosen time",
+  "Manganês adicional até à hora escolhida"
+ ],
+ "Con el cierre elegido": [
+  "With the chosen closure",
+  "Com o encerramento escolhido"
+ ],
+ "Entrada acumulada a 10,16 m³/s": [
+  "Accumulated entry at 10,16 m³/s",
+  "Entrada acumulada a 10,16 m³/s"
+ ],
+ "Diferencia por el cierre": [
+  "Difference for closure",
+  "Diferença do encerramento"
+ ],
+ "30,8 % de lo que habría entrado": [
+  "30,8 % of what would have entered",
+  "30,8 % do que teria entrado"
+ ],
+ "Manganeso total (mg/L)": [
+  "Total Manganese (mg/L)",
+  "Manganês total (mg/L)"
+ ],
+ "Río en la bocatoma": [
+  "River in the water intake",
+  "Rio na toma de água"
+ ],
+ "Con una velocidad de": [
+  "With a speed of",
+  "Com uma velocidade de"
+ ],
+ ", el agua tardaría": [
+  ", the water would take",
+  ", a água tardaria"
+ ],
+ "en recorrer 21 km. Hasta la hora elegida, el máximo estimado en este tramo sería": [
+  "to travel 21 km. Until the chosen time, the maximum estimated in this stretch would be",
+  "en recorrer 21 km. Hasta la hora elegida, el máximo estimado en este tramo sería"
+ ],
+ "(5 dic · 07:00). La curva del canal termina cuando pasa el último aporte anterior al cierre. El agua que quedó en el canal puede contener manganeso.": [
+  "(5 Dec 07:00) The canal curve ends when the last pre-closing contribution passes. The water left in the canal may contain manganese.",
+  "(5 dic · 07:00). A curva do canal termina quando passa a última contribuição anterior ao fechamento. A água que ficou no canal pode conter manganês."
+ ],
+ "El río frente a la bocatoma alcanzó un máximo estimado de": [
+  "The river facing the water intake reached an estimated maximum of",
+  "O rio frente à toma de água atingiu um máximo estimado de"
+ ],
+ "(21 dic · 13:00). En el escenario elegido, la compuerta ya estaba cerrada cuando pasó ese máximo.": [
+  "(21 Dec 13:00) On the chosen stage, the gate was already closed when that peak was passed.",
+  "(21 dic · 13:00). No cenário escolhido, a porta já estava fechada quando passou esse máximo."
+ ],
+ "Ese día se informaron": [
+  "That day they were reported",
+  "Esse dia foram relatados"
+ ],
+ "en la bocatoma. En el río, la simulación varió entre": [
+  "In the river, the simulation varied between",
+  "Na captação de água. No rio, a simulação variou entre"
+ ],
+ "4,88 y 8,22 mg/L": [
+  "4,88 and 8,22 mg/L",
+  "4,88 e 8,22 mg/L"
+ ],
+ ". La muestra cae dentro de ese rango. Sin la hora exacta de la toma, no se puede calcular el error de la estimación.": [
+  ". The sample falls within that range. Without the exact time of the intake, you cannot calculate the error of the estimate.",
+  "A amostra cai dentro desse intervalo. Sem a hora exata da toma, não se pode calcular o erro da estimativa."
+ ],
+ "Límite de riego": [
+  "Irrigation limit",
+  "Limite de irrigação"
+ ],
+ "Veces el límite": [
+  "Time limit",
+  "Veces o limite"
+ ],
+ "Hasta 1 km desde Llolleo": [
+  "Up to 1 km from Llolleo",
+  "Até 1 km de Llolleo"
+ ],
+ "Aporte a 1 km": [
+  "Contribution 1 km",
+  "Aporte a 1 km"
+ ],
+ "Exceso de manganeso sobre el aporte inicial": [
+  "Excess manganese over initial input",
+  "Excesso de manganês sobre a contribuição inicial"
+ ],
+ "Reducción por mezcla": [
+  "Reduction by mixture",
+  "Redução por mistura"
+ ],
+ "Respecto del mismo aporte al salir del río": [
+  "Regarding the same contribution when leaving the river",
+  "Quanto ao mesmo aporte ao sair do rio"
+ ],
+ "Exceso de manganeso (mg/L)": [
+  "Excess manganese (mg/L)",
+  "Excesso de manganês (mg/L)"
+ ],
+ "Salida del Maipo": [
+  "Departure from Maipo",
+  "Resultado do Maipo"
+ ],
+ "Mar a 1 km": [
+  "Sea at 1 km",
+  "Mar a 1 km"
+ ],
+ "El agua que pasaría ahora por el km 1 salió del Maipo con": [
+  "The water that would pass now by km 1 came out of the Maipo with",
+  "A água que passaria agora pelo km 1 saiu do Maipo com"
+ ],
+ "de manganeso adicional. La mezcla lo reduciría a": [
+  "additional manganese. The mixture would reduce it to",
+  "de manganês adicional. A mistura reduziria-o para"
+ ],
+ ". El mayor aporte hasta la hora elegida sería": [
+  ". The largest contribution up to the chosen time would be",
+  ". A maior contribuição para a hora escolhida seria"
+ ],
+ "(21 dic · 07:00).": [
+  "(21 Dec 07:00).",
+  "(21 dic · 07:00)."
+ ],
+ "Desembocadura": [
+  "Ambush",
+  "Desembocadura"
+ ],
+ "Pacífico": [
+  "Pacific",
+  "Pacífico"
+ ],
+ "Manganeso total en el río (mg/L)": [
+  "Total manganese in the river (mg/L)",
+  "Manganês total no rio (mg/L)"
+ ],
+ "Mn acumulado en el mar (toneladas)": [
+  "Mn accumulated at sea (tonnes)",
+  "Mn acumulado no mar (toneladas)"
+ ],
+ "Rango entre el 5 % y el 95 %": [
+  "Range between 5 % and 95 %",
+  "Intervalo entre 5 % e 95 %"
+ ],
+ "Si el río no retuviera manganeso": [
+  "If the river did not retain manganese",
+  "Se o rio não retuvera manganês"
+ ],
+ "Aporte adicional (mg/L), escala logarítmica": [
+  "Additional input (mg/L), logarithmic scale",
+  "Aporte adicional (mg/L), escala logarítmica"
+ ],
+ "Escenario central": [
+  "Central stage",
+  "Cenário central"
+ ],
+ "Intervalo de los escenarios de dilución": [
+  "Interval of dilution scenarios",
+  "Intervalo dos cenários de diluição"
+ ],
+ "Exceso de manganeso (mg/L) · Salida del Maipo y Mar a 1 km": [
+  "Excess manganese (mg/L) · Departure from Maipo and Sea at 1 km",
+  "Excesso de manganês (mg/L) · Saída do Maipo e Mar a 1 km"
+ ],
+ "Manganeso total en la desembocadura, simulación horaria en miligramos por litro": [
+  "Total manganese at the mouth, hourly simulation in milligrams per litre",
+  "Manganso total na foz, simulação horária em miligramas por litro"
+ ],
+ "Toneladas de manganeso acumuladas en la desembocadura del Maipo según el modelo": [
+  "manganese tons accumulated at the mouth of the Maipo according to the model",
+  "Toneladas de manganês acumuladas na foz do Maipo segundo o modelo"
+ ],
+ "Aporte adicional de manganeso según la distancia a la desembocadura": [
+  "Additional manganese input according to the distance to the mouth",
+  "Aporte adicional de manganês, de acordo com a distância à foz"
+ ],
+ "El máximo estimado de manganeso disuelto en Junta Molina fue de 84,7 mg/L. Ese valor igualó o superó el de 12 de los 17 ensayos. Para saber qué ocurrió con las especies del río se necesitan observaciones en terreno.": [
+  "The maximum estimated dissolved manganese in Junta Molina was 84,7 mg/L. This value equaled or exceeded 12 of the 17 trials. To know what happened to the river species, observations on the ground are needed.",
+  "O máximo estimado de manganês dissolvido em Junta Molina foi de 84,7 mg/L. Esse valor igualou ou superou o de 12 dos 17 ensaios. Para saber o que ocorreu com as espécies do rio, são necessárias observações em terreno."
+ ],
+ "Salmón coho": [
+  "Coho salmon",
+  "Salmão coho"
+ ],
+ "no está en la cuenca": [
+  "It's not in the basin.",
+  "não está na bacia"
+ ],
+ "Iguala o supera el valor del ensayo": [
+  "Matches or exceeds the test value",
+  "Iguala ou excede o valor do ensaio"
+ ],
+ "Trucha arcoíris": [
+  "Rainbow trout",
+  "Trucha arco-íris"
+ ],
+ "vive en la cuenca": [
+  "lives in the basin",
+  "vive na bacia"
+ ],
+ "Anfípodo (camarón de agua dulce)": [
+  "Amphipod (fresh water shrimp)",
+  "Anfípodo (camarão de água doce)"
+ ],
+ "Hyalella azteca": [
+  "Aztec Hyalella",
+  "Hyalella azteca"
+ ],
+ "género presente en Chile": [
+  "genus present in Chile",
+  "gênero presente no Chile"
+ ],
+ "Pulga de agua": [
+  "Water flea",
+  "Pulga de água"
+ ],
+ "Trucha de arroyo": [
+  "Creek trout",
+  "Trucha de Arroio"
+ ],
+ "Carpita cabezona (fathead minnow)": [
+  "Carpita cabazona (fathead minnow)",
+  "Carpita cabezona (fathead minnow)"
+ ],
+ "Quironómido (larva de mosquito)": [
+  "Chironomide (Moseworm larva)",
+  "Quironómido (larva de mosquito)"
+ ],
+ "Almeja de agua dulce": [
+  "Fresh water clam",
+  "Almeja de água doce"
+ ],
+ "Megalonaias nervosa": [
+  "Nervose megalonias",
+  "Megalonaias nervosas"
+ ],
+ "Pez del desierto (longfin dace)": [
+  "Desertfish (longfin dace)",
+  "Pez do deserto (longfin dace)"
+ ],
+ "Anélido": [
+  "Anelide",
+  "Anélido"
+ ],
+ "sin verificar": [
+  "Unverified",
+  "sem verificar"
+ ],
+ "Sapo": [
+  "Toad",
+  "Sapo"
+ ],
+ "Gusano tubifex": [
+  "Tubifex worm",
+  "Gusano tubifex"
+ ],
+ "Caracol de agua dulce": [
+  "Fresh water caracol",
+  "Caracol de água doce"
+ ],
+ "Isópodo acuático": [
+  "Aquatic isopod",
+  "Isópodo aquático"
+ ],
+ "Anfípodo": [
+  "Amphipod",
+  "Anfípodo"
+ ],
+ "umbral CCME: 7,98": [
+  "CCME threshold: 7,98",
+  "limiar CCME: 7,98"
+ ],
+ "máximo estimado: 84,7": [
+  "Estimated maximum: 84,7",
+  "máximo estimado: 84,7"
+ ],
+ "% de especies potencialmente afectadas": [
+  "% of potentially affected species",
+  "% de espécies potencialmente afectadas"
+ ],
+ "Curva lognormal": [
+  "Lognormal curve",
+  "Curva lognormal"
+ ],
+ "Curva loglogística (guiones)": [
+  "Logistic curve (plays)",
+  "Curva loglogística (guiões)"
+ ],
+ "Especie o género presente en la cuenca o en Chile": [
+  "Species or genus present in the basin or Chile",
+  "Espécie ou género presente na bacia ou no Chile"
+ ],
+ "Especie de laboratorio, ausente o sin verificar": [
+  "Laboratory species, absent or unverified",
+  "Espécie laboratorial, ausente ou sem verificar"
+ ],
+ "Breve (efectos agudos)": [
+  "Brief (acute effects)",
+  "Breve (efeito agudo)"
+ ],
+ "Loglogística": [
+  "Logistic",
+  "Loglogística"
+ ],
+ "Prolongada": [
+  "Extended",
+  "Prolongada"
+ ],
+ "% de especies potencialmente afectadas en cada muestra": [
+  "% of potentially affected species in each sample",
+  "% de espécies potencialmente afectadas em cada amostra"
+ ],
+ "1. Cociente con el umbral": [
+  "1. Ratio with threshold",
+  "1. Taxa do limiar"
+ ],
+ "Máximo estimado de manganeso disuelto dividido por 7,98 mg/L": [
+  "Estimated maximum dissolved manganese divided by 7,98 mg/L",
+  "Máximo estimado de manganês dissolvido dividido por 7,98 mg/L"
+ ],
+ "veces": [
+  "times",
+  "Às vezes"
+ ],
+ "Promedio de manganeso disuelto durante 25 días dividido por 0,53 mg/L": [
+  "Average dissolved manganese for 25 days divided by 0,53 mg/L",
+  "Média de manganês dissolvido durante 25 dias dividido por 0,53 mg/L"
+ ],
+ "2. Sensibilidad de especies, lognormal": [
+  "2. Species sensitivity, lognormal",
+  "2. Sensibilidade de espécies, lognormal"
+ ],
+ "Especies potencialmente afectadas por el máximo estimado": [
+  "Species potentially affected by the estimated maximum",
+  "Espécies potencialmente afectadas pelo máximo estimado"
+ ],
+ "% de especies": [
+  "% of species",
+  "% de espécies"
+ ],
+ "3. Sensibilidad de especies, loglogística": [
+  "3. Species sensitivity, loglogistics",
+  "3. Sensibilidade de espécies, loglogística"
+ ],
+ "Especies potencialmente afectadas por la concentración media": [
+  "Species potentially affected by mean concentration",
+  "Espécies potencialmente afectadas pela concentração média"
+ ],
+ "4. Exposición acumulada": [
+  "4. Cumulative exposure",
+  "4. Exposição cumulativa"
+ ],
+ "Mayor concentración media de manganeso disuelto en 96 horas consecutivas": [
+  "Higher mean concentration of dissolved manganese in 96 consecutive hours",
+  "Maior concentração média de manganês dissolvido em 96 horas consecutivas"
+ ],
+ "Tiempo estimado con más de 7,98 mg/L de manganeso disuelto": [
+  "Estimated time with more than 7,98 mg/L of dissolved manganese",
+  "Tempo estimado com mais de 7,98 mg/L de manganês dissolvido"
+ ],
+ "horas": [
+  "hours",
+  "horas"
+ ],
+ "5. Mezcla de Mn y Cu": [
+  "5. Mixture of Mn and Cu",
+  "5. Mistura de Mn e Cu"
+ ],
+ "Cambio en la exposición conjunta al manganeso y al cobre respecto del 21 al 24 de noviembre": [
+  "Cambio en la exposición conjunta al manganeso y al cobre respecto del 21 al 24 de noviembre",
+  "Alteração na exposição conjunta ao manganês e ao cobre a partir de 21 a 24 de novembro"
+ ],
+ "Corta": [
+  "Cut",
+  "Cortar"
+ ],
+ "salmón coho": [
+  "coho salmon",
+  "salmão coho"
+ ],
+ "trucha arcoíris": [
+  "rainbow trout",
+  "trucha arco-íris"
+ ],
+ "anfípodo (camarón de agua dulce)": [
+  "amphipod (fresh water shrimp)",
+  "anfípodo (camarão de água doce)"
+ ],
+ "pulga de agua": [
+  "water flea",
+  "pulga de água"
+ ],
+ "trucha de arroyo": [
+  "brook trout",
+  "trocha de corrente"
+ ],
+ "carpita cabezona (fathead minnow)": [
+  "carpita cabazona (fathead minnow)",
+  "carpita cabezona (fathead minnow)"
+ ],
+ "quironómido (larva de mosquito)": [
+  "chironomide (mosquito larva)",
+  "quironómido (larva de mosquito)"
+ ],
+ "almeja de agua dulce": [
+  "Fresh water clam",
+  "água doce"
+ ],
+ "pez del desierto (longfin dace)": [
+  "Desert fish (longfin date)",
+  "peixe do deserto (longfin dace)"
+ ],
+ "anélido": [
+  "anelide",
+  "anélido"
+ ],
+ "sapo": [
+  "toad",
+  "sapo"
+ ],
+ "gusano tubifex": [
+  "tubifex worm",
+  "minhoca tubifex"
+ ],
+ "CE50, 96 h": [
+  "EC50, 96 h",
+  "CE50, 96 h"
+ ],
+ "caracol de agua dulce": [
+  "fresh water snail",
+  "caracol de água doce"
+ ],
+ "isópodo acuático": [
+  "Aquatic isopod",
+  "isópodo aquático"
+ ],
+ "anfípodo": [
+  "anphipod",
+  "anfípodo"
+ ],
+ "Larga": [
+  "Long",
+  "Longa"
+ ],
+ "CE10 mortalidad, 35 d": [
+  "EC10 mortality, 35 d",
+  "CE10 mortalidade, 35 d"
+ ],
+ "microalga verde": [
+  "Green microalgae",
+  "microalga verde"
+ ],
+ "CE10 crecimiento, 72 h": [
+  "EC10 growth, 72 h",
+  "CE10 crescimento, 72 h"
+ ],
+ "CE10 peso, 65 d": [
+  "EC10 weight, 65 d",
+  "CE10 peso, 65 d"
+ ],
+ "CE50 clorofila, 12 d": [
+  "CE50 chlorophyll, 12 d",
+  "CE50 clorofila 12 d"
+ ],
+ "trucha café": [
+  "Coffee trout",
+  "trucha café"
+ ],
+ "CE10 peso, 62 d": [
+  "EC10 weight, 62 d",
+  "CE10 peso 62 d"
+ ],
+ "CE10 biomasa, 7 d": [
+  "EC10 biomass, 7 d",
+  "CE10 biomassa, 7 d"
+ ],
+ "CE10 crecimiento poblacional, 14 d": [
+  "EC10 population growth, 14 d",
+  "CE10 crescimento populacional, 14 d"
+ ],
+ "CE10 reproducción, 7 d": [
+  "EC10 reproduction, 7 d",
+  "CE10 reprodução, 7 d"
+ ],
+ "pez cebra": [
+  "zebrafish",
+  "peixe zebra"
+ ],
+ "CE10 mortalidad, 30 d": [
+  "EC10 mortality, 30 d",
+  "CE10 mortalidade, 30 d"
+ ],
+ "CI25 reproducción, 21 d": [
+  "CI25 reproduction, 21 d",
+  "CI25 reprodução, 21 d"
+ ],
+ "CE10 crecimiento, 30 d": [
+  "EC10 growth, 30 d",
+  "CE10 crescimento, 30 d"
+ ],
+ "CE10 mortalidad, 62 d": [
+  "EC10 mortality, 62 d",
+  "CE10 mortalidade, 62 d"
+ ],
+ "lenteja de agua": [
+  "Water lentil",
+  "lente de água"
+ ],
+ "CE10 número de frondas, 7 d": [
+  "EC10 number of fronds, 7 d",
+  "CE10 número de frondas, 7 d"
+ ],
+ "A la hora seleccionada, el aporte adicional a 1 km sería de 1,48 mg/L.": [
+  "At the selected time, the additional contribution at 1 km would be 1,48 mg/L.",
+  "Na hora seleccionada, a contribuição adicional para 1 km seria de 1,48 mg/L."
+ ],
+ "Introducida para cultivo en el sur; escapes, apenas establecida en pocos lugares. Sin registro en la cuenca del Maipo.": [
+  "Introduced for cultivation in the south; escapes, barely established in few places. No record in the Maipo basin.",
+  "Introduzida para cultivo no sul; escapes, apenas estabelecida em poucos lugares. Sem registro na bacia do Maipo."
+ ],
+ "Introducida (1905–1920) y naturalizada. Registrada en el río Maipo; no se capturaron peces en el Mapocho alto (2017–2018).": [
+  "Introduced (1905–1920) and naturalized. Registered in the Maipo River; no fish were caught in the High Mapocho (2017–2018).",
+  "Introduzida (1905–1920) e naturalizada. Registada no rio Maipo; não se capturaram peixes no Mapocho alto (2017–2018)."
+ ],
+ "La especie es norteamericana, pero el género es nativo de Chile (7 especies) y Hyalella sp. fue colectado en el Mapocho.": [
+  "The species is North American, but the genus is native to Chile (7 species) and Hyalella sp. was collected in Mapocho.",
+  "A espécie é norte-americana, mas o gênero é nativo do Chile (7 espécies) e Hyalella sp. foi coletado no Mapocho."
+ ],
+ "Sin registro de la especie en Chile. Hay Daphnia nativas, pero en lagos y embalses (aguas quietas), no en ríos de montaña.": [
+  "No record of the species in Chile. There are native Daphnia, but in lakes and reservoirs (quiet waters), not in mountain rivers.",
+  "Sem registro da espécie no Chile. Há Daphnia nativas, mas em lagos e embalses (águas quietas), não em rios de montanha."
+ ],
+ "Registrada en lagunas de Chile central (aguas quietas); sin registro en el Mapocho.": [
+  "Registered in lagoons of central Chile (quiet waters); without registration in the Mapocho.",
+  "Registrada em lagoas do Chile central (águas quietas); sem registro no Mapocho."
+ ],
+ "Introducida (~1907), rara y sin poblaciones establecidas. Sin registro en la cuenca del Maipo.": [
+  "Introduced (~1907), rare and without established populations. No record in the Maipo basin.",
+  "Introduzida (~1907), rara e sem populações estabelecidas. Sem registro na bacia do Maipo."
+ ],
+ "Pez norteamericano; no está en Chile.": [
+  "American fish; not in Chile.",
+  "Pez norte-americano; não está no Chile."
+ ],
+ "Especie norteamericana. Los quironómidos (familia) son abundantes en el Mapocho.": [
+  "North American species. Chironomids (family) are abundant in the Mapocho.",
+  "Espécie americana. Os quironómidos (família) são abundantes no Mapocho."
+ ],
+ "Almeja norteamericana; no está en Chile.": [
+  "American clam; not in Chile.",
+  "Almeja norte-americana; não está no Chile."
+ ],
+ "Pez del suroeste de EE.UU. y México; no está en Chile.": [
+  "Southwestern fish from the U.S. and Mexico; not in Chile.",
+  "Pez do sudoeste dos EUA e México; não está no Chile."
+ ],
+ "Género de anélidos microscópicos; no verificado.": [
+  "Microscopic anelid genus; not verified.",
+  "Género de anélidos microscópicos; não verificado."
+ ],
+ "Sapo de Norteamérica. En Yerba Loca viven sapos de la misma familia (sapo espinoso, sapo de rulo).": [
+  "Toads from North America. In Yerba Loca live toads from the same family (thorny toad, rulus toad).",
+  "Sapo da América do Norte. Em Yerba Loca vivem sapos da mesma família (sapo espinoso, sapo de rulo)."
+ ],
+ "Sin registro de la especie en Chile; hay gusanos oligoquetos en el Mapocho (identificados solo a familia).": [
+  "No record of the species in Chile; there are oligochete worms in the Mapocho (identified only by family).",
+  "Sem registro da espécie no Chile; há vermes oligoquetos no Mapocho (identificados apenas a família)."
+ ],
+ "Especie europea. Chile tiene caracoles Lymnaeidae nativos, sin registro en la Región Metropolitana; en el Mapocho se encontró otro caracol (Physa).": [
+  "European species. Chile has native Lymnaeidae snails, without registration in the Metropolitan Region; another snail (Physa) was found in Mapocho.",
+  "Espécie europeia. O Chile tem caracóis Lymnaeidae nativos, sem registro na Região Metropolitana; no Mapocho encontrou-se outro caracol (Physa)."
+ ],
+ "Isópodo europeo; sin registro en Chile.": [
+  "European Isopod; no registration in Chile.",
+  "Isópodo europeu; sem registro no Chile."
+ ],
+ "Anfípodo norteamericano; sin registro en Chile.": [
+  "American anthipod; no registration in Chile.",
+  "Anfípodo americano; sem registro no Chile."
+ ],
+ "Curva de sensibilidad de especies al manganeso y concentración estimada en el punto elegido": [
+  "Curve of species sensitivity to manganese and estimated concentration at the chosen point",
+  "Curva de sensibilidade de espécies ao manganês e concentração estimada no ponto escolhido"
+ ],
+ "Porcentaje de especies potencialmente afectadas en cada muestra, según dos curvas": [
+  "Percentage of potentially affected species in each sample, according to two curves",
+  "Percentagem de espécies potencialmente afetadas em cada amostra, segundo duas curvas"
+ ],
+ ", el promedio estimado de manganeso disuelto durante el derrame fue de": [
+  ", the estimated mean dissolved manganese during the stroke was",
+  ", a média estimada de manganês dissolvido durante o vertido foi de"
+ ],
+ ". Igualó o superó el valor de referencia en 3 de los 3 ensayos.": [
+  "It equaled or exceeded the reference value in 3 of the 3 tests.",
+  ". Igualó o superó el valor de referencia en 3 de los 3 ensayos."
+ ],
+ "Lenteja de agua": [
+  "Water Lens",
+  "Lenteja de água"
+ ],
+ "El ensayo registró un cambio del 10 % en el número de frondas (CE10).": [
+  "The test recorded a 10 % change in the number of fronds (CE10).",
+  "O ensaio registou uma alteração de 10 % no número de frondas (CE10)."
+ ],
+ "Microalga verde": [
+  "Green microalgae",
+  "Microalga Verde"
+ ],
+ "El ensayo registró un cambio del 10 % en el crecimiento (CE10).": [
+  "The test recorded a 10 % change in growth (EC10).",
+  "O ensaio registou uma alteração de 10% no crescimento (CE10)."
+ ],
+ "El ensayo registró un cambio del 50 % en el contenido de clorofila (CE50).": [
+  "The test recorded a 50 % change in chlorophyll content (CE50).",
+  "O ensaio registou uma alteração de 50% no conteúdo de clorofila (CE50)."
+ ],
+ "Muestras fuera de los límites para riego": [
+  "Samples outside the limits for irrigation",
+  "Amostras fora dos limites para irrigação"
+ ],
+ "Máximo de 0,20 mg/L": [
+  "Maximum 0,20 mg/L",
+  "Máximo de 0,20 mg/L"
+ ],
+ "muestras (100 %)": [
+  "samples (100 %)",
+  "amostras (100 %)"
+ ],
+ "Última muestra · 20 dic 2026 · 10:06 h": [
+  "Last sample · 20 Dec 2026 · 10:06 h",
+  "Última amostra · 20 dic 2026 · 10:06 h"
+ ],
+ "· Fuera del límite": [
+  "· Outside the limit",
+  "· Fora do limite"
+ ],
+ "25 de 31": [
+  "25 of 31",
+  "25 de 31"
+ ],
+ "muestras (80,7 %)": [
+  "samples (80,7%)",
+  "amostras (80,7 %)"
+ ],
+ "Última muestra · 12 dic 2026 · 13:51 h": [
+  "Last sample · 12 Dec 2026 · 13:51 h",
+  "Última amostra · 12 dic 2026 · 13:51 h"
+ ],
+ "· Dentro del límite": [
+  "· Within limit",
+  "· Dentro do limite"
+ ],
+ "Rango de 5,5 a 9,0": [
+  "Range 5,5 to 9,0",
+  "Intervalo de 5,5 a 9,0"
+ ],
+ "16 de 61": [
+  "16 of 61",
+  "16 de 61"
+ ],
+ "muestras (26,2 %)": [
+  "samples (26,2 %)",
+  "amostras (26,2 %)"
+ ],
+ "Abastecimiento alternativo": [
+  "Alternative supply",
+  "Abastecimento alternativo"
+ ],
+ "El 1 de diciembre, Aguas Cordillera detuvo seis plantas. Según el informe, Lo Barnechea, Vitacura y Las Condes recibieron agua del Maipo (60 %) y de pozos (40 %). El agua de las plantas detenidas no ingresó a la red.": [
+  "On 1 December, Aguas Cordillera stopped six plants, according to the report, Lo Barnechea, Vitacura and Las Condes received water from the Maipo (60%) and wells (40%).",
+  "Em 1 de dezembro, a Águas Cordilheira deteve seis plantas. De acordo com o relatório, Lo Barnechea, Vitacura e Las Condes receberam água do Maipo (60 %) e de poços (40 %). A água das plantas presas não entrou na rede."
+ ],
+ "Hortalizas regadas con agua del río": [
+  "Vegetables irrigated with river water",
+  "Hortalizas regadas com água do rio"
+ ],
+ "Faltan mediciones": [
+  "Measurements are missing",
+  "Faltam medições"
+ ],
+ "Las raíces pueden absorber metales del agua de riego. Para saber cuánto llegó a la parte comestible se necesitan análisis de las hortalizas.": [
+  "Roots can absorb metals from irrigation water. In order to know how much it reached the edible part, vegetable analysis is needed.",
+  "As raízes podem absorver metais da água de irrigação. Para saber o quanto chegou à parte comestível, são necessárias análises dos produtos hortícolas."
+ ],
+ "Contacto con el río": [
+  "Contact with the river",
+  "Contacto com o rio"
+ ],
+ "Evitar el contacto": [
+  "Avoid contact",
+  "Evitar o contacto"
+ ],
+ "Durante la emergencia se recomendó evitar el contacto con el agua del río y no usarla para beber ni para dar de beber a los animales.": [
+  "During the emergency, it was recommended to avoid contact with river water and not to use it for drinking or drinking animals.",
+  "Durante a emergência, foi recomendado evitar o contacto com a água do rio e não utilizá-la para beber ou para dar de beber aos animais."
+ ],
+ "Sedimentos y polvo": [
+  "Sediments and dust",
+  "Sedimentos e pó"
+ ],
+ "Cuando baja el caudal, parte del sedimento puede secarse y dispersarse como polvo. Faltan mediciones para estimar la exposición a los metales por esta vía.": [
+  "When the water flow drops, some of the sediment can dry and disperse as dust. Measurements are missing to estimate metal exposure by this pathway.",
+  "Quando o vazão baixa, parte do sedimento pode ser seco e disperso como pó. Faltam medições para estimar a exposição aos metais por esta via."
+ ],
+ "Agua hervida": [
+  "Boiled water",
+  "Água hervida"
+ ],
+ "Los metales permanecen": [
+  "Metals remain",
+  "Os metais permanecem"
+ ],
+ "Hervir el agua no elimina los metales disueltos.": [
+  "Boiling water does not remove dissolved metals.",
+  "Hervir a água não elimina os metais dissolvidos."
+ ],
+ "Es un nutriente necesario, pero en exceso daña el sistema nervioso. Los más sensibles son los fetos, los lactantes y los niños pequeños.": [
+  "It is a necessary nutrient, but in excess it damages the nervous system. The most sensitive are fetuses, infants and young children.",
+  "É um nutriente necessário, mas em excesso danifica o sistema nervoso. Os mais sensíveis são os fetos, os lactentes e as crianças pequenas."
+ ],
+ "La OMS propone un valor provisional de 0,08 mg/L en el agua potable para proteger a los lactantes que toman fórmula. En un estudio de 362 niños de Quebec, el grupo con mayor exposición obtuvo, en promedio, 6,2 puntos menos de coeficiente intelectual que el grupo con menor exposición.": [
+  "WHO proposes a provisional value of 0,08 mg/L in drinking water to protect formula-taking infants. In a study of 362 children in Quebec, the group with the highest exposure obtained, on average, 6,2 points less IQ than the group with lower exposure.",
+  "A OMS propõe um valor provisório de 0,08 mg/L na água potável para proteger os lactentes que tomam fórmula. Em um estudo de 362 crianças de Quebec, o grupo com maior exposição obteve, em média, 6,2 pontos menos de coeficiente intelectual do que o grupo com menor exposição."
+ ],
+ "Causa cáncer de vejiga y de pulmón.": [
+  "It causes bladder and lung cancer.",
+  "Causa cancro da bexiga e do pulmão."
+ ],
+ "Entre 1958 y 1970 se midieron cerca de 860 microgramos de arsénico por litro en el agua de Antofagasta. Años después, la mortalidad por cáncer de vejiga alcanzó 6 veces la esperada en hombres y 8,2 veces la esperada en mujeres. El riesgo seguía elevado cuatro décadas después.": [
+  "Between 1958 and 1970, about 860 micrograms of arsenic per litre were measured in Antofagasta water. Years later, mortality from bladder cancer reached 6 times the expected rate in men and 8,2 times the expected level in women. The risk remained high four decades later.",
+  "Entre 1958 e 1970, cerca de 860 microgramas de arsénio por litro foram medidos na água de Antofagasta. Anos depois, a mortalidade por câncer de bexiga atingiu 6 vezes a esperada em homens e 8,2 vezes a esperada em mulheres. O risco seguia elevado quatro décadas depois."
+ ],
+ "La exposición durante el embarazo y la infancia se asocia con alteraciones del desarrollo neurológico.": [
+  "Exposure during pregnancy and childhood is associated with changes in neurological development.",
+  "A exposição durante a gravidez e a infância está associada a alterações do desenvolvimento neurológico."
+ ],
+ "Los estudios analizaron la exposición prolongada a través de alimentos o agua. En el Mapocho, el cadmio alcanzó 10,1 veces el límite para riego. Se desconoce cuánto ingirieron las personas.": [
+  "Studies analyzed prolonged exposure through food or water. In Mapocho, cadmium reached 10,1 times the limit for irrigation. It is unknown how much people ingested.",
+  "Os estudos analisaram a exposição prolongada através de alimentos ou água. No Mapocho, o cádmio alcançou 10,1 vezes o limite para irrigação. Desconhece-se quanto as pessoas sugeriram."
+ ],
+ "Cobre y hierro": [
+  "Copper and iron",
+  "Cobre e ferro"
+ ],
+ "En estas concentraciones el efecto principal informado es sobre los cultivos y sobre la vida del río.": [
+  "In these concentrations the main reported effect is on crops and on river life.",
+  "Nestas concentrações, o efeito principal informado é sobre as culturas e a vida do rio."
+ ],
+ "El informe del Gobierno Regional identificó concentraciones de metales que podrían afectar las raíces de cultivos sensibles.": [
+  "The Regional Government report identified concentrations of metals that could affect the roots of sensitive crops.",
+  "O relatório do Governo Regional identificou concentrações de metais que podem afetar as raízes de culturas sensíveis."
+ ],
+ "En Junta Molina se midieron 94,10 mg/L de manganeso total el 19 de diciembre a las 10:44 y 95,25 mg/L el día 20 a las 10:06. La proyección toma el valor de esa última muestra como referencia para las 23:51 del día 20.": [
+  "In Junta Molina, 94,10 mg/L of total manganese was measured on December 19 at 10:44 and 95,25 mg/L on day 20 at 10:06. The projection takes the value of that last sample as a reference for the 23:51 on day 20.",
+  "Em Junta Molina foram mensuradas 94,10 mg/L de manganês total em 19 de dezembro às 10:44 e 95,25 mg/L no dia 20 às 10:06. A projeção toma o valor dessa última amostra como referência para as 23:51 do dia 20."
+ ],
+ "Exposición breve · 7,98": [
+  "Brief exposure · 7,98",
+  "Exposição breve · 7,98"
+ ],
+ "Exposición prolongada · 0,530": [
+  "Long-term exposure · 0,530",
+  "Exposição prolongada · 0,530"
+ ],
+ "nivel previo al evento: 0,526": [
+  "pre-event level: 0,526",
+  "nível anterior ao evento: 0,526"
+ ],
+ "En 126 días quedaría un 20 % por encima del nivel previo": [
+  "In 126 days, 20% would be above the previous level",
+  "Em 126 dias, 20 % ficaria acima do nível anterior"
+ ],
+ "Mn total (mg/L), escala logarítmica": [
+  "Total Mn (mg/L), logarithmic scale",
+  "Mn total (mg/L), escala logarítmica"
+ ],
+ "Sin nuevos vertidos desde las 23:51 del 20 de diciembre": [
+  "No new discharges since 23:51 on 20 December",
+  "Sem novos batimentos das 23:51 de 20 de dezembro"
+ ],
+ "Podría no disminuir": [
+  "It might not decrease",
+  "Pode não diminuir"
+ ],
+ "Proyección del manganeso si no hubiera nuevas descargas, en el punto y con el ritmo elegidos": [
+  "Projection of manganese if no new discharges, at the point and with the chosen rhythm",
+  "Projecção do manganês se não houvesse novas descargas, no ponto e com o ritmo escolhido"
+ ],
+ "ene 27": [
+  "Jan 27",
+  "eme 27"
+ ],
+ "feb 27": [
+  "Feb 27",
+  "feb 27"
+ ],
+ "mar 27": [
+  "sea 27",
+  "Mar 27"
+ ],
+ "abr 27": [
+  "Apr 27",
+  "abr 27"
+ ],
+ "may 27": [
+  "May 27",
+  "mai 27"
+ ],
+ "jun 27": [
+  "Jun 27",
+  "Jun 27"
+ ],
+ "jul 27": [
+  "Jul 27",
+  "jul 27"
+ ],
+ "ago 27": [
+  "Aug 27",
+  "ago 27"
+ ],
+ "sep 27": [
+  "Sep 27",
+  "sep 27"
+ ],
+ "oct 27": [
+  "Oct 27",
+  "oct 27"
+ ],
+ "nov 27": [
+  "Nov 27",
+  "nov 27"
+ ],
+ "dic 27": [
+  "Dec 27",
+  "dic 27"
+ ],
+ "Referencia para la vida acuática · 0,530": [
+  "Reference for aquatic life · 0,530",
+  "Referência para a vida aquática · 0,530"
+ ],
+ "Límite para riego · 0,200": [
+  "Watering limit · 0,200",
+  "Limite de irrigação · 0,200"
+ ],
+ "Rápido, como el río Animas": [
+  "Quick, like the Animas River",
+  "Rápido, como o rio Animas"
+ ],
+ "Medio, como el río Sonora": [
+  "Medium, like the Sonora River",
+  "Meio, como o rio Sonora"
+ ],
+ "Lento, como el río Arkansas": [
+  "Slow, like the Arkansas River",
+  "Lento, como o rio Arkansas"
+ ],
+ "Ciclo estacional del río sin derrame": [
+  "Seasonal river cycle without spill",
+  "Ciclo sazonal do rio sem descarga"
+ ],
+ "0,5 años": [
+  "0,5 years",
+  "0,5 años"
+ ],
+ "No alcanza ese nivel en un año": [
+  "It doesn't reach that level in a year.",
+  "Não alcança esse nível em um ano"
+ ],
+ "En el Animas el agua volvió a sus valores previos tras el deshielo siguiente, aunque hubo excedencias esporádicas durante nueve meses.": [
+  "In the Animas the water returned to its previous values after the next thaw, although there were sporadic breaks for nine months.",
+  "No Animas, a água voltou aos seus valores anteriores após o degelo seguinte, embora tenha havido excedenções esporádicas durante nove meses."
+ ],
+ "4,0 años": [
+  "4,0 years",
+  "4,0 anos"
+ ],
+ "128 días": [
+  "128 days",
+  "128 dias"
+ ],
+ "En el Sonora, que recibió una solución del mismo tipo, las concentraciones de metales seguían elevadas nueve años después.": [
+  "In Sonora, which received a solution of the same type, metal concentrations remained high nine years later.",
+  "No Sonora, que recebeu uma solução do mesmo tipo, as concentrações de metais seguiam elevadas nove anos depois."
+ ],
+ "8,0 años": [
+  "8,0 years",
+  "8,0 años"
+ ],
+ "123 días": [
+  "123 days",
+  "123 dias"
+ ],
+ "En el Arkansas la recuperación se retrasó donde quedó sedimento contaminado, y el seguimiento duró diecisiete años.": [
+  "In Arkansas recovery was delayed where sediment was contaminated, and follow-up lasted seventeen years.",
+  "No Arkansas, a recuperação se atrasou onde ficou sedimento contaminado, e o seguimento durou dezessete anos."
+ ],
+ "Manganeso proyectado a un año en Junta Molina, con tres velocidades de liberación del sedimento": [
+  "Manganese projected to one year in Junta Molina, with three speeds of release of the sediment",
+  "Manganeso projetado para um ano em Junta Molina, com três velocidades de liberação do sedimento"
+ ],
+ "Tendencia: baja (-0,41 por década, p < 0,001)": [
+  "Trend: low (-0,41 per decade, p < 0,001)",
+  "Tendência: baixa (-0,41 por década, p < 0,001)"
+ ],
+ "Mediana de cada año (mg/L)": [
+  "Median per year (mg/L)",
+  "Mediana de cada ano (mg/L)"
+ ],
+ "Mediana de cada año": [
+  "Median of each year",
+  "Mediana de cada ano"
+ ],
+ "Tendencia de Theil–Sen y proyección en línea discontinua": [
+  "Theil–Sen trend and discontinuous online projection",
+  "Tendência de Theil-Sen e projeção em linha descontínua"
+ ],
+ "ene": [
+  "Jan",
+  "ene"
+ ],
+ "feb": [
+  "Feb",
+  "feb"
+ ],
+ "mar": [
+  "sea",
+  "Mar"
+ ],
+ "may": [
+  "May",
+  "Mai"
+ ],
+ "jun": [
+  "Jun",
+  "Jun"
+ ],
+ "ago": [
+  "Aug",
+  "Ago"
+ ],
+ "sep": [
+  "Sep",
+  "sep"
+ ],
+ "oct": [
+  "Oct",
+  "oct"
+ ],
+ "Mediana mensual e intervalo entre los percentiles 10 y 90": [
+  "Median monthly and interval between 10 and 90 percentiles",
+  "Mediana mensal e intervalo entre os percentis 10 e 90"
+ ],
+ "baja": [
+  "low",
+  "baixa"
+ ],
+ "sube": [
+  "Get in.",
+  "sobe"
+ ],
+ "sin tendencia clara": [
+  "no clear trend",
+  "sem tendência clara"
+ ],
+ "Mediana anual, tendencia y su prolongación en la estación elegida": [
+  "Annual average, trend and its prolongation in the chosen season",
+  "Mediana anual, tendência e seu prolongamento na estação escolhida"
+ ],
+ "Mediana y rango habitual por mes del año en la estación elegida": [
+  "Median and usual range per month of the year at the chosen station",
+  "Mediana e faixa habitual por mês do ano na estação escolhida"
+ ],
+ "Río Choapa, Chile": [
+  "Río Choapa, Chile",
+  "Rio Choapa, Chile"
+ ],
+ "Río Blanco, Chile": [
+  "Río Blanco, Chile",
+  "Rio Branco, Chile"
+ ],
+ "Río Mapocho, Chile": [
+  "Mapocho River, Chile",
+  "Rio Mapocho, Chile"
+ ],
+ "Gold King, Estados Unidos": [
+  "Gold King, United States",
+  "Gold King, EUA"
+ ],
+ "Río Sonora, México": [
+  "Sonora River, Mexico",
+  "Rio Sonora, México"
+ ],
+ "Baia Mare, Rumania": [
+  "Baia Mare, Romania",
+  "Baia Mare, Roménia"
+ ],
+ "Aznalcóllar, España": [
+  "Aznalcóllar, Spain",
+  "Aznalcóllar, Espanha"
+ ],
+ "Mount Polley, Canadá": [
+  "Mount Polley, Canada",
+  "Mount Polley, Canadá"
+ ],
+ "Fundão (Mariana), Brasil": [
+  "Fundão (Mariana), Brazil",
+  "Fundão (Mariana), Brasil"
+ ],
+ "Volumen derramado (m³), escala logarítmica": [
+  "Spilled volume (m ³), logarithmic scale",
+  "Volumen derramado (m³), escala logarítmica"
+ ],
+ "Mapocho, primer episodio": [
+  "Mapocho, first episode",
+  "Mapocho, primeiro episódio"
+ ],
+ "Río Sonora (misma solución ácida)": [
+  "Sonora River (same acid solution)",
+  "Rio Sonora (misma solução ácida)"
+ ],
+ "Otros accidentes": [
+  "Other accidents",
+  "Outros acidentes"
+ ],
+ "0 años": [
+  "0 years",
+  "0 anos"
+ ],
+ "2 años": [
+  "2 years",
+  "2 anos"
+ ],
+ "4 años": [
+  "4 years",
+  "4 anos"
+ ],
+ "6 años": [
+  "6 years",
+  "6 anos"
+ ],
+ "8 años": [
+  "8 years",
+  "8 anos"
+ ],
+ "10 años": [
+  "10 years",
+  "10 anos"
+ ],
+ "12 años": [
+  "12 years",
+  "12 anos"
+ ],
+ "14 años": [
+  "14 years",
+  "14 anos"
+ ],
+ "16 años": [
+  "16 years",
+  "16 anos"
+ ],
+ "18 años": [
+  "18 years",
+  "18 anos"
+ ],
+ "Río Animas, EE.UU.": [
+  "Rio Animas, USA",
+  "Rio Animas, EUA."
+ ],
+ "sedimento": [
+  "sediment",
+  "sedimento"
+ ],
+ "1 año · normal tras el deshielo siguiente": [
+  "1 year · normal after thaw next",
+  "1 ano · normal após o degelo seguinte"
+ ],
+ "Río Guadiamar, España": [
+  "Guadiamar River, Spain",
+  "Rio Guadiamar, Espanha"
+ ],
+ "peces": [
+  "fish",
+  "peixes"
+ ],
+ "2 años · volvieron al tramo afectado": [
+  "2 years · returned to the affected stretch",
+  "2 anos · retornaram à parcela afetada"
+ ],
+ "invertebrados": [
+  "invertebrates",
+  "invertebrados"
+ ],
+ "5 años · recuperación solo parcial": [
+  "5 years · partial recovery only",
+  "5 anos · recuperação apenas parcial"
+ ],
+ "metales en el agua": [
+  "metals in water",
+  "metais na água"
+ ],
+ "9 años · seguían elevados": [
+  "9 years · remained high",
+  "9 años · seguían elevados"
+ ],
+ "comunidad de peces": [
+  "Community of fish",
+  "comunidade de peixes"
+ ],
+ "13 años · seguía cambiando": [
+  "13 years · kept changing",
+  "13 anos · continuou a mudar"
+ ],
+ "Río Arkansas, EE.UU.": [
+  "Arkansas River, USA",
+  "Rio Arkansas, EUA."
+ ],
+ "17 años · recuperación lenta donde quedó sedimento": [
+  "17 years · slow recovery where sediment remained",
+  "17 anos · recuperação lenta onde ficou sedimento"
+ ],
+ "Años desde el derrame": [
+  "Years since the spill",
+  "Anos desde o aterro"
+ ],
+ "Recuperación observada durante el estudio": [
+  "Recovery observed during the study",
+  "Recuperação observada durante o estudo"
+ ],
+ "Aún afectado al final del estudio": [
+  "Still affected at end of study",
+  "Ainda afetado no final do estudo"
+ ],
+ "El agua": [
+  "Water",
+  "A Água"
+ ],
+ "De semanas a meses tras el fin de las descargas": [
+  "From weeks to months after the discharges end",
+  "De semanas a meses após o fim das descargas"
+ ],
+ "El tiempo que tarda en renovarse el agua depende de la velocidad de la corriente y de que no haya nuevas descargas.": [
+  "The time it takes to renew the water depends on the speed of the current and the absence of new discharges.",
+  "O tempo que demora a renovação da água depende da velocidade da corrente e de que não haja novas descargas."
+ ],
+ "El sedimento": [
+  "The sediment",
+  "O sedimento"
+ ],
+ "Años o incluso décadas": [
+  "Years or even decades",
+  "Anos ou até décadas"
+ ],
+ "Los metales se adhieren a partículas del fondo. Si aumenta el caudal o cambia la acidez, pueden volver al agua.": [
+  "Metals stick to particles from the bottom. If the water flow increases or changes acidity, they can return to water.",
+  "Os metais aderem a partículas do fundo. Se aumentar o vazão ou alterar a acidez, podem voltar à água."
+ ],
+ "Peces, invertebrados y aves": [
+  "Fish, invertebrates and birds",
+  "Peces, invertebrados e aves"
+ ],
+ "Sin datos suficientes": [
+  "Without sufficient data",
+  "Sem dados suficientes"
+ ],
+ "Faltan estudios de las poblaciones antes y después del derrame para determinar cuánto cambiaron y si se recuperaron.": [
+  "Population studies are missing before and after the spill to determine how much they changed and whether they recovered.",
+  "Faltam estudos das populações antes e depois do aterro para determinar o quanto mudaram e se recuperaram."
+ ],
+ "La zona costera": [
+  "The coastal zone",
+  "A zona costeira"
+ ],
+ "Días en el agua y años en el sedimento": [
+  "Days in water and years in sediment",
+  "Dias na água e anos no sedimento"
+ ],
+ "La corriente puede renovar el agua costera en cuestión de días. Parte del manganeso podría permanecer en el fondo marino durante años. Faltan mediciones locales para comprobarlo.": [
+  "The current can renew the coastal water in a matter of days. Part of the manganese could remain on the seabed for years. Local measurements are missing to check.",
+  "A corrente pode renovar a água costeira em questão de dias. Parte do manganês pode permanecer no fundo marinho durante anos. Faltam medições locais para o verificar."
+ ],
+ "Suelos regados": [
+  "irrigated soils",
+  "Suelos regados"
+ ],
+ "El plazo depende de la cantidad de agua utilizada para regar, su concentración de metales, la acidez del suelo y su capacidad de drenaje.": [
+  "The time frame depends on the amount of water used to water, its concentration of metals, the acidity of the soil and its drainage capacity.",
+  "O prazo depende da quantidade de água utilizada para regar, sua concentração de metais, a acidez do solo e sua capacidade de drenagem."
+ ],
+ "Volumen derramado en otros accidentes mineros, en escala logarítmica": [
+  "Volume spilled in other mining accidents, on a logarithmic scale",
+  "Volume derramado em outros acidentes mineiros, em escala logarítmica"
+ ],
+ "Duración de los estudios sobre otros derrames": [
+  "Duration of studies on other spills",
+  "Duração dos estudos sobre outros efeitos"
+ ],
+ "SMA, SNIFA: ficha de medida provisional 536": [
+  "SMA, SNIFA: provisional measurement sheet 536",
+  "SMA, SNIFA: ficha de medida provisória 536"
+ ],
+ "Ficha 536 con 44 documentos. La carta del 21 describe el seguimiento, sin una tabla nueva de muestras en el documento visible.": [
+  "Sheet 536 with 44 documents. The letter of 21 describes the follow-up, without a new sample table in the visible document.",
+  "Ficha 536 com 44 documentos. A carta de 21 descreve o seguimento, sem uma tabela nova de amostras no documento visível."
+ ],
+ "oficial, informado por el titular": [
+  "officer, informed by the holder",
+  "oficial, informado pelo titular"
+ ],
+ "DGA, base nacional de calidad de aguas (Red Hidrométrica)": [
+  "DGA, National Water Quality Base (Hydrometric Network)",
+  "DGA, base nacional de qualidade das águas (Red Hidrométrica)"
+ ],
+ "Historial de calidad del agua en 21 estaciones del Mapocho alto y del trayecto al mar": [
+  "History of water quality in 21 stations of the High Mapocho and the way to the sea",
+  "Historial de calidad del agua en 21 estaciones del Mapocho alto y del trayecto al mar"
+ ],
+ "oficial": [
+  "Official",
+  "oficial"
+ ],
+ "DGA, Sistema Hidrométrico en Línea (datos preliminares)": [
+  "DGA, Online Hydrometric System (preliminary data)",
+  "DGA, Sistema Hidrométrico em Linha (dados preliminares)"
+ ],
+ "Caudal, conductividad y pH en Los Almendros cada 30 minutos. La concentración de manganeso se estima a partir de la conductividad.": [
+  "Flow rate, conductivity and pH in Los Almendros every 30 minutes. The concentration of manganese is estimated from conductivity.",
+  "Caudal, condutividade e pH em Los Almendros a cada 30 minutos. A concentração de manganês é estimada a partir da condutividade."
+ ],
+ "DGA, datos preliminares recopilados por Minería Transparente (CC BY 4.0)": [
+  "DGA, preliminary data collected by Transparent Mining (CC BY 4.0)",
+  "DGA, dados preliminares coletados por Minería Transparente (CC BY 4.0)"
+ ],
+ "OpenStreetMap (relaciones del Mapocho y el Maipo)": [
+  "OpenStreetMap (Mapocho and Maipo relations)",
+  "OpenStreetMap (relações do Mapocho e do Maipo)"
+ ],
+ "Trazado del río y distancias desde Hualtatas hasta el mar": [
+  "Route of the river and distances from Hualta to the sea",
+  "Traído do rio e distâncias de Hualtatas até o mar"
+ ],
+ "vigente": [
+  "in force",
+  "vigente"
+ ],
+ "datos abiertos (ODbL)": [
+  "Open data (ODbL)",
+  "dados abertos (ODbL)"
+ ],
+ "CCME (2019). Canadian Water Quality Guidelines for the Protection of Aquatic Life: Manganese. Tablas 3 y 4.": [
+  "CCME (2019). Canadian Water Quality Guidelines for the Protection of Aquatic Life: Manganese. Tables 3 and 4.",
+  "CCME (2019). Canadian Water Quality Guidelines for the Protection of Aquatic Life: Manganese. Tabelas 3 e 4."
+ ],
+ "Ensayos de toxicidad del manganeso por especie y umbrales de exposición corta y larga": [
+  "Manganese toxicity tests by species and short and long exposure thresholds",
+  "Ensaios de toxicidade do manganês por espécie e limiares de exposição curta e longa"
+ ],
+ "guía técnica extranjera": [
+  "foreign technical guide",
+  "Guia Técnico Externa"
+ ],
+ "Prensa y antecedentes de la cronología": [
+  "Press and history of the chronology",
+  "Imprensa e história da cronologia"
+ ],
+ "Fechas y mediciones difundidas por medios de comunicación. Cada hito enlaza las fuentes consultadas.": [
+  "Dates and measurements disseminated by media. Each milestone links the sources consulted.",
+  "Datas e medições difundidas por meios de comunicação social. Cada marco liga as fontes consultadas."
+ ],
+ "no oficial": [
+  "non-official",
+  "não oficial"
+ ],
+ "Repositorio riosim de Miguel Cárcamo (GPL-3.0)": [
+  "Repository of Miguel Cárcamo riosim (GPL-3.0)",
+  "Repositório riosim de Miguel Cárcamo (GPL-3.0)"
+ ],
+ "Modelo de transporte 1D, calibración, extracción y control de calidad de todos los datos anteriores": [
+  "1D transport model, calibration, extraction and quality control of all previous data",
+  "Modelo de transporte 1D, calibração, extração e controle de qualidade de todos os dados anteriores"
+ ],
+ "versión 2.0.0, commit 3612b59": [
+  "version 2.0.0, commit 3612b59",
+  "versão 2.0.0, commit 3612b59"
+ ],
+ "código abierto": [
+  "open source",
+  "código aberto"
+ ],
+ "Simulación de Los Bronces · Miguel Cárcamo Vásquez": [
+  "Simulation of Los Bronces · Miguel Cárcamo Vásquez",
+  "Simulação de Los Bronces · Miguel Cárcamo Vásquez"
+ ],
+ "Estimaciones de manganeso en 13 puntos del río cada dos horas. El modelo incluye el episodio del 19 y 20 de diciembre.": [
+  "Estimates of manganese at 13 points in the river every two hours. The model includes the episode of December 19 and 20.",
+  "Estimações de manganês em 13 pontos do rio a cada duas horas. O modelo inclui o episódio de 19 e 20 de dezembro."
+ ],
+ "Modelo calibrado · 3612b59": [
+  "Calibrated model · 3612b59",
+  "Modelo calibrado · 3612b59"
+ ],
+ "Minería Transparente · Los Almendros": [
+  "Transparent Mining · Los Almendros",
+  "Mineração Transparente · Os Almendros"
+ ],
+ "Planilla de lecturas de la DGA, recopilada por Minería Transparente y adaptada para los gráficos.": [
+  "DGA reading chart, compiled by Transparent Mining and adapted for graphics.",
+  "Plano de leituras da DGA, compilado por Mineria Transparente e adaptada para os gráficos."
+ ],
+ "Recopilación bajo licencia CC BY 4.0": [
+  "Collection under license CC BY 4.0",
+  "Recolha sob licença CC BY 4.0"
+ ],
+ "Comisión Nacional de Riego": [
+  "National Irrigation Commission",
+  "Comissão Nacional de Riego"
+ ],
+ "Trazado del canal de las Mercedes, código 05753010001100000000000. Capa de la CNR publicada por la SMA.": [
+  "Las Mercedes canal route, code 05753010001100000000000. CNR layer published by the SMA.",
+  "Traçado do canal Las Mercedes, código 05753010001100000000000. Camada da CNR publicada pela SMA."
+ ],
+ "Cartografía": [
+  "Cartography",
+  "Cartografia"
+ ],
+ "Diario Oficial · CVE 2505294": [
+  "Official Journal · CVE 2505294",
+  "Jornal Oficial · CVE 2505294"
+ ],
+ "Coordenadas de la bocatoma en una solicitud de derechos de agua publicada en el Diario Oficial.": [
+  "Water intake coordinates in a water rights application published in the Official Journal.",
+  "Coordenadas da toma de água num pedido de direitos de água publicado no Jornal Oficial."
+ ],
+ "Referencia cartográfica": [
+  "Cartographic reference",
+  "Referência cartográfica"
+ ],
+ "Asociación Canal de las Mercedes": [
+  "Asociación Canal de las Mercedes",
+  "Associação Canal dLas Mercedes"
+ ],
+ "Captación en el Mapocho y distribución de agua para riego en los valles de Curacaví y María Pinto.": [
+  "Capture in Mapocho and water distribution for irrigation in the valleys of Curacaví and María Pinto.",
+  "Captação no Mapocho e distribuição de água para rega nos vales de Curacaví e Maria Pinto."
+ ],
+ "Historia del canal": [
+  "History of the canal",
+  "História do Canal"
+ ],
+ "Asociación de usuarios": [
+  "Association of users",
+  "Associação de Utilizadores"
+ ],
+ "Valores de cuatro metales en la bocatoma según el documento difundido a los canalistas.": [
+  "Values of four metals in the water intake according to the document distributed to the canalers.",
+  "Valores de quatro metais na captação de água segundo o documento difundido aos canalistas."
+ ],
+ "El Maipo · María Pinto": [
+  "El Maipo · María Pinto",
+  "O Maipo · Maria Pinto"
+ ],
+ "Declaraciones de la alcaldesa sobre un análisis encargado por los canalistas.": [
+  "Mayor's statements about an analysis commissioned by the canalists.",
+  "Declarações da prefeitosa sobre uma análise encarregada pelos canalistas."
+ ],
+ "Cierre preventivo de la bocatoma del canal de las Mercedes.": [
+  "Precautionary closure of the water intake of Las Mercedes canal.",
+  "Feche preventiva da captação de água do canal dLas Mercedes."
+ ],
+ "Prensa local": [
+  "Local press",
+  "Imprensa local"
+ ],
+ "Muestreo de agua de mar de la Armada y seguimiento entre Santo Domingo y Algarrobo.": [
+  "Sampling of sea water from the Navy and monitoring between Santo Domingo and Algarrobo.",
+  "Amostragem de água do mar da Marinha e acompanhamento entre Santo Domingo e Algarrobo."
+ ],
+ "Muestras de agua y sedimentos en el río Maipo, desde Cuncumén.": [
+  "Water samples and sediments in the Maipo River, from Cuncumén.",
+  "Amostras de água e sedimentos no rio Maipo, desde Cuncumén."
+ ],
+ "Ministerio del Medio Ambiente": [
+  "Ministry of the Environment",
+  "Ministério do Meio Ambiente"
+ ],
+ "Importancia del estuario y del humedal de la desembocadura del Maipo para las aves playeras.": [
+  "Importance of the stream and wetland of the mouth of Maipo for beach birds.",
+  "Importação do riacho e do humedal da foz do Maipo para as aves playeras."
+ ],
+ "Estuario del Maipo": [
+  "Maipo Estuary",
+  "Estuário do Maipo"
+ ],
+ "Información ambiental": [
+  "Environmental information",
+  "Informação ambiental"
+ ],
+ "Alcance del control del agua potable y coordinación de los estudios de la Armada y otros servicios.": [
+  "Scope of drinking water control and coordination of Navy studies and other services.",
+  "Âmbito do controle da água potável e coordenação dos estudos da Marinha e outros serviços."
+ ],
+ "Autoridad regional": [
+  "Regional authority",
+  "Autoridade regional"
+ ],
+ "Delegación Presidencial RM · COGRID": [
+  "Presidential Delegation RM · COGRID",
+  "Delegação Presidencial RM · COGRID"
+ ],
+ "La DGA comunicó el cierre de 19 bocatomas. El comunicado no identifica las 19 por nombre.": [
+  "The DGA announced the closure of 19 water outlets, and the communiqué did not identify 19 by name.",
+  "A DGA comunicou o fechamento de 19 tomadas de água. O comunicado não identifica as 19 por nome."
+ ],
+ "Comunicado oficial": [
+  "Official communiqué",
+  "Comunicado oficial"
+ ],
+ "142 trazados y 41 bocatomas vinculadas por código. Cartografía histórica de los tres cursos de agua.": [
+  "142 routes and 41 intakes linked by code. Historical maps of the three watercourses.",
+  "142 traçados e 41 captações associadas por código. Cartografia histórica dos três cursos de água."
+ ],
+ "Cartografía de riego": [
+  "Irrigation mapping",
+  "Cartografia de irrigação"
+ ],
+ "DGA RM · Resolución 2425": [
+  "DGA RM · Resolution 2425",
+  "DGA RM · Resolução 2425"
+ ],
+ "Cierre de bocatomas desde la notificación y suspensión de la entrega de agua de los tramos afectados.": [
+  "Closure of water intakes from notification and suspension of delivery of water from affected sections.",
+  "Feche de tomas de água desde a notificação e suspensão da entrega de água das partes afectadas."
+ ],
+ "Resolución": [
+  "Resolution",
+  "Resolução"
+ ],
+ "La Tercera · Pulso / GPS Property": [
+  "La Tercera · Pulse / GPS Property",
+  "A Terceira · Pulso / GPS Property"
+ ],
+ "Superficie agrícola de ocho comunas, dependencia del riego y referencias de valor de la tierra.": [
+  "Agricultural area of eight communes, dependence on irrigation and land value references.",
+  "Superfície agrícola de oito comunas, dependência do rega e referências de valor da terra."
+ ],
+ "Análisis agrícola": [
+  "Agricultural analysis",
+  "Análise agrícola"
+ ],
+ "La Tercera · Nacional": [
+  "La Tercera · National",
+  "A Terceira · Nacional"
+ ],
+ "Situación de las 19 bocatomas y antecedentes de la Sociedad Nacional de Agricultura.": [
+  "Status of the 19 water intakes and background of the National Society of Agriculture.",
+  "Situação das 19 tomadas de água e antecedentes da Sociedade Nacional de Agricultura."
+ ],
+ "La Tercera · Los Bronces": [
+  "La Tercera · Los Bronces",
+  "A Terceira · Los Bronces"
+ ],
+ "La paralización y el riesgo de nuevos vertidos durante los deshielos.": [
+  "The paralysis and risk of new spills during the thaws.",
+  "A paralização e o risco de novos batimentos durante os degelos."
+ ],
+ "Cese de la captación de Las Mercedes el 19 de diciembre.": [
+  "Cessation of the Las Mercedes intake on 19 December.",
+  "Cese da captação de LLas Mercedes em 19 de dezembro."
+ ],
+ "Cierre preventivo informado en Mallarauco. La publicación no identifica cada compuerta.": [
+  "Preventive closure reported in Mallarauco. The publication does not identify each gate.",
+  "Feche preventivo informado em Mallarauco. A publicação não identifica cada porta."
+ ],
+ "Manganeso en El Arrayán y Parque de la Familia.": [
+  "Manganese in El Arrayan and Family Park.",
+  "Manganeso em El Arrayán e Parque da Família."
+ ],
+ "Muestreo regional": [
+  "Regional sampling",
+  "Amostragem regional"
+ ],
+ "AirTestLab comparó dos muestreos en tres puntos de los ríos San Francisco y Mapocho.": [
+  "AirTestLab compared two samplings at three points of the San Francisco and Mapocho Rivers.",
+  "A AirTestLab comparou duas amostras em três pontos dos rios São Francisco e Mapocho."
+ ],
+ "Informe municipal": [
+  "Municipal report",
+  "Relatório Municipal"
+ ],
+ "ADN · Camino El Bajo": [
+  "DNA · El Bajo Road",
+  "DNA · Caminho O Baixo"
+ ],
+ "Concentraciones informadas para las dos fechas de muestreo municipal.": [
+  "Informed concentrations for the two municipal sampling dates.",
+  "Concentrações informadas para as duas datas de amostragem municipal."
+ ],
+ "Ministerio del Medio Ambiente · Líneas de Base Públicas": [
+  "Ministry of the Environment · Public Base Lines",
+  "Ministério do Meio Ambiente · Linhas de Base Públicas"
+ ],
+ "La descarga de aguas, sedimentos y biota consultada contiene datos de 1993 a 2023. Queda fuera del episodio de 2026.": [
+  "The discharge of water, sediments and biota consulted contains data from 1993 to 2023. It is outside the episode of 2026.",
+  "A descarga de águas, sedimentos e biota consultada contém dados de 1993 a 2023. Fica fora do episódio de 2026."
+ ],
+ "Inventario revisado": [
+  "Revised inventory",
+  "Inventário revisto"
+ ],
+ "Plan especial de seguimiento de los ecosistemas acuáticos y evaluación de la biodiversidad.": [
+  "Special monitoring plan for aquatic ecosystems and biodiversity assessment.",
+  "Plano especial de acompanhamento dos ecossistemas aquáticos e avaliação da biodiversidade."
+ ],
+ "Seguimiento ambiental": [
+  "Environmental monitoring",
+  "Acompanhamento ambiental"
+ ],
+ "Junta de Vigilancia del Mapocho · Tercera Sección": [
+  "Mapocho Monitoring Board · Third Section",
+  "Junta de Vigilância do Mapocho · Terceira Secção"
+ ],
+ "Sentido de los aportes, secciones de riego y ubicación relativa de las captaciones.": [
+  "Sense of contributions, irrigation sections and relative location of the captures.",
+  "Sentido das contribuições, secções de irrigação e localização relativa das captações."
+ ],
+ "Cuenca del Mapocho": [
+  "Mapocho Basin",
+  "Bacia do Mapocho"
+ ],
+ "Organización de usuarios": [
+  "Organisation of users",
+  "Organização dos utilizadores"
+ ],
+ "CNR · Red de canales de la cuenca del Maipo": [
+  "CNR · Network of canals of the Maipo basin",
+  "CNR · Rede de canais da bacia do Maipo"
+ ],
+ "Cartografía y métodos": [
+  "Cartography and methods",
+  "Cartografia e métodos"
+ ],
+ "Junta de Vigilancia del primer tramo del Mapocho": [
+  "Monitoring Board of the first section of Mapocho",
+  "Junta de Vigilância do primeiro trecho do Mapocho"
+ ],
+ "Nombres de los canales y organizaciones. Incluye Lo Matta, La Dehesa y Potrerillos.": [
+  "Names of canals and organizations. Includes Lo Matta, La Dehesa and Potrerillos.",
+  "Nomes dos canais e organizações. Inclui Lo Matta, La Dehesa e Potrerillos."
+ ],
+ "Directorio": [
+  "Directory",
+  "Pasta"
+ ],
+ "Junta de Vigilancia de la tercera sección": [
+  "Monitoring Board of the third section",
+  "Junta de Vigilância da terceira secção"
+ ],
+ "Castillo, Santa Cruz, Romero, Bajo de la Esperanza, Bombilla y Mallarauco.": [
+  "Castillo, Santa Cruz, Romero, Bajo de la Esperanza, Bombilla and Mallarauco.",
+  "Castelo, Santa Cruz, Romero, Sob a Esperança, Bombilla e Mallarauco."
+ ],
+ "Descripción de los doce canales de la asociación y sus conexiones.": [
+  "Description of the twelve canals of the association and their connections.",
+  "Descrição dos doze canais da associação e suas conexões."
+ ],
+ "Red de riego": [
+  "Watering network",
+  "Rede de irrigação"
+ ],
+ "Cartografía de la Asociación de Canalistas de Mallarauco": [
+  "Cartography of the Association of Mallarauco Canalists",
+  "Cartografia da Associação de Canais de Mallarauco"
+ ],
+ "Recorrido de Cauce Unión y referencias de nombres de canales.": [
+  "Route of Union Cause and references of canal names.",
+  "Recorrido de Cauce União e referências de nomes de canais."
+ ],
+ "Mapa de la asociación": [
+  "Map of the partnership",
+  "Mapa da Associação"
+ ],
+ "MOP · Anexo de organizaciones de usuarios, registro 10": [
+  "MOP · Annex of user organisations, registration 10",
+  "MOP · Anexo de organizações de utilizadores, registo 10"
+ ],
+ "Antecedente histórico sobre Lo Matta. No acredita su operación durante el derrame.": [
+  "Historical background on Lo Matta. He doesn't prove his operation during the spill.",
+  "Antecedente histórico sobre Lo Matta. Não acredita sua operação durante o vertido."
+ ],
+ "Inventario histórico": [
+  "Historical inventory",
+  "Inventário Histórico"
+ ],
+ "USGS · Predicción del transporte en ríos": [
+  "USGS · Prediction of river transport",
+  "USGS · Previsão do transporte em rios"
+ ],
+ "Fundamentos de los tiempos de viaje y la dispersión de un trazador conservativo.": [
+  "Fundamentals of travel times and the dispersion of a conservative tracer.",
+  "Fundamentos dos tempos de viagem e a dispersão de um traçador conservativo."
+ ],
+ "Referencia metodológica": [
+  "Methodological reference",
+  "Referência metodológica"
+ ],
+ "Michigan State University · Dispersión de un pulso gaussiano": [
+  "Michigan State University · Dispersion of a Gaussian Pulse",
+  "Michigan State University · Dispersão de pulso gaussiano"
+ ],
+ "Ejemplo analítico de transporte en flujo uniforme. El tablero utiliza una versión unidimensional.": [
+  "Analytical example of uniform flow transport. The board uses a one-dimensional version.",
+  "Exemplo analítico de transporte em fluxo uniforme. O tabuleiro usa uma versão unidimensional."
+ ],
+ "FAO · Estructuras de conducción del agua": [
+  "FAO · Water-driving structures",
+  "FAO · Estruturas de condução da água"
+ ],
+ "Cálculo de velocidad y caudal mediante la ecuación de Manning, apartado 25. Las dimensiones son supuestas.": [
+  "Calculation of speed and flow rate using the Manning equation, paragraph 25. Dimensions are assumed.",
+  "Cálculo da velocidade e do vazão através da equação de Manning, no 25. As dimensões são supostas."
+ ],
+ "CNR · Proyecto Santiago Sur, 1998": [
+  "CNR · Santiago Sur Project, 1998",
+  "CNR · Projeto Santiago Sul, 1998"
+ ],
+ "Referencia histórica del canal Las Mercedes en la central Carena, p. 10.": [
+  "Historical reference of the Las Mercedes canal in the Carena station, p. 10.",
+  "Referência histórica do canal LLas Mercedes na central Carena, p. 10."
+ ],
+ "Canal Las Mercedes · serie de Carena": [
+  "Canal Las Mercedes · Carena series",
+  "Canal LLas Mercedes · série de Carena"
+ ],
+ "Transcripción de la tabla histórica de la CNR. Media de 10,16 m³/s en Carena. No corresponde a un aforo del derrame.": [
+  "Transcription of the historic table from CNR. Average at 10,16 m³/s in Berena and does not correspond to a tipple apace",
+  "Transcripción de la tabla histórica de la CNR. Media de 10,16 m³/s en Carena. No corresponde a un aforo del derrame."
+ ],
+ "Adjunto informe carta 20 de diciembre": [
+  "Attached report letter 20 December",
+  "Anexo relatório carta 20 de Dezembro"
+ ],
+ "Carta de Anglo American Sur S.A. del 21 de diciembre": [
+  "Letter from Anglo American Sur S.A. of December 21",
+  "Carta de Anglo American Sur S.A. de 21 de dezembro"
+ ],
+ "Vida acuática, largo plazo (CCME 1987)": [
+  "Water life, long term (CCME 1987)",
+  "Vida aquática, longo prazo (CCME 1987)"
+ ],
+ "referencia canadiense para la dureza normal del Mapocho (123 mg/L CaCO3)": [
+  "Canadian reference for normal hardness of Mapocho (123 mg/L CaCO3)",
+  "referência canadense para a dureza normal do Mapocho (123 mg/L CaCO3)"
+ ],
+ "uso en riego": [
+  "use in irrigation",
+  "Utilização em irrigação"
+ ],
+ "agua de consumo, salud": [
+  "drinking water, health",
+  "água de consumo, saúde"
+ ],
+ "agua potable entregada (no el río)": [
+  "drinking water delivered (not the river)",
+  "água potável entregue (não o rio)"
+ ],
+ "Vida acuática, crónico (US EPA 1986)": [
+  "Aquatic life, chronic (US EPA 1986)",
+  "Vida aquática, crónica (US EPA 1986)"
+ ],
+ "referencia estadounidense de agua dulce": [
+  "American freshwater reference",
+  "referência americana de água doce"
+ ],
+ "agua potable entregada (no el río); el límite se compara con el promedio del mes": [
+  "drinking water delivered (not the river); the limit is compared to the average of the month",
+  "água potável entregue (não o rio); o limite é comparado com a média do mês"
+ ],
+ "referencia canadiense para la dureza normal del Mapocho (123 mg/L CaCO3, pH 7,3)": [
+  "Canadian reference for normal hardness of Mapocho (123 mg/L CaCO3, pH 7,3)",
+  "referência canadense para a dureza normal do Mapocho (123 mg/L CaCO3, pH 7,3)"
+ ],
+ "referencia canadiense para derrames; dureza 123 mg/L CaCO3": [
+  "Canadian reference for spillage; hardness 123 mg/L CaCO3",
+  "referência canadense para vertidos; dureza 123 mg/L CaCO3"
+ ],
+ "condición de Aguas Andinas para reanudar sus plantas; es Mn disuelto (en el río ~90 % del total)": [
+  "condition of Andean Waters to resume its plants; is Mn dissolved (in the river ~90 % of the total)",
+  "condição de Águas Andinas para retomar suas plantas; é Mn dissolvido (no rio ~90 % do total)"
+ ],
+ "capacidad de tratamiento informada; no es norma": [
+  "informed treatment capacity; not standard",
+  "capacidade de tratamento informada; não é norma"
+ ],
+ "NSCA Maipo, áreas MP-1 y MP-2 (Mapocho)": [
+  "NSCA Maipo, MP-1 and MP-2 areas (Mapocho)",
+  "NSCA Maipo, áreas MP-1 e MP-2 (Mapocho)"
+ ],
+ "norma secundaria ambiental del río; desde la junta San Francisco–Molina": [
+  "secondary environmental standard of the river; from the San Francisco–Molina junta",
+  "norma secundária ambiental do rio; da junta São Francisco–Molina"
+ ],
+ "verificado (D.S. 53/2013 art. 5)": [
+  "(D.S. 53/2013 art. 5)",
+  "verificado (D.S. 53/2013 art. 5)"
+ ],
+ "Vida acuática (CCME y US EPA)": [
+  "Aquatic life (CCME and US EPA)",
+  "Vida aquática (CCME e US EPA)"
+ ],
+ "protección de la vida acuática en agua dulce; referencia extranjera": [
+  "protection of aquatic life in freshwater; foreign reference",
+  "Protecção da vida aquática em água doce; referência estrangeira"
+ ],
+ "verificado (NCh409/1.Of2005, Tabla 7)": [
+  "verified (NCh409/1.Of2005, Table 7)",
+  "verificado (NCh409/1.Of2005, Tabela 7)"
+ ],
+ "NSCA Maipo, área MP-1 (Mapocho alto)": [
+  "NSCA Maipo, MP-1 area (high map)",
+  "NSCA Maipo, área MP-1 (Mapocho alto)"
+ ],
+ "norma secundaria ambiental; junta San Francisco–Molina a junta Arrayán": [
+  "environmental secondary standard; San Francisco–Molina board to Arrayán board",
+  "norma secundária ambiental; junta São Francisco–Molina a junta Arrayán"
+ ],
+ "NSCA Maipo, áreas MP-2 y MA-5 (Mapocho bajo y Maipo)": [
+  "NSCA Maipo, MP-2 and MA-5 areas (Low Map and Maipo)",
+  "NSCA Maipo, áreas MP-2 e MA-5 (Mapocho baixo e Maipo)"
+ ],
+ "norma secundaria ambiental; del Arrayán al mar": [
+  "environmental secondary standard; from Arrayán to the sea",
+  "norma secundária ambiental; del Arrayán al mar"
+ ],
+ "Caudal en Los Almendros (m³/s)": [
+  "Flow at Los Almendros (m³/s)",
+  "Caudal en Los Almendros (m³/s)"
+ ],
+ "Caudal del San Francisco antes de Yerba Loca (m³/s)": [
+  "St. Francis's Flow before Mad Yerba (m³/s)",
+  "Caudal del San Francisco antes de Yerba Loca (m³/s)"
+ ],
+ "Caudal del Yerba Loca (m³/s)": [
+  "Mad Yerba flow rate (m³/s)",
+  "Caudal del Yerba Loca (m³/s)"
+ ],
+ "Multiplicador de la dispersión": [
+  "Multiplier scatter",
+  "Multiplicador da dispersão"
+ ],
+ "Factor sobre el caudal de descarga informado (agua neutralizada, 27-11 al 18-12)": [
+  "Informed discharge water flow factor (neutralised water, 27-11 to 18-12)",
+  "Fator sobre o vazão de descarga informado (água neutralizada, 27-11 a 18-12)"
+ ],
+ "Factor sobre el caudal de PLS informado (19 y 20-12)": [
+  "Factor on the reported water flow of PLS (19 and 20-12)",
+  "Fator sobre o vazão do PLS informado (19 e 20-12)"
+ ],
+ "Pérdida de Cu (1/h)": [
+  "Loss of Cu (1/h)",
+  "Perda de Cu (1/h)"
+ ],
+ "Pérdida de Mn (1/h)": [
+  "Loss of Mn (1/h)",
+  "Perda de Mn (1/h)"
+ ],
+ "Caudal neutralizado no informado, 25–27-11 (m³/s)": [
+  "Unreported neutralised flow rate, 25 ″ 27-11 (m³/s)",
+  "Caudal neutralizado no informado, 25–27-11 (m³/s)"
+ ],
+ "Caudal del rebalse (m³/s)": [
+  "Row flow (m³/s)",
+  "Caudal del rebalse (m³/s)"
+ ],
+ "Duración del rebalse (h)": [
+  "Length of overflow (h)",
+  "Duração do rebalse (h)"
+ ],
+ "Inicio del rebalse del 25-11 (h desde t0)": [
+  "Start of the 25-11 roll (h from t0)",
+  "Início do rebalse de 25-11 (h desde t0)"
+ ],
+ "Fuente residual al 07-12 (m³/s equivalentes de agua neutralizada)": [
+  "Residual source at 07-12 (m³/s neutralised water equivalent)",
+  "Fuente residual al 07-12 (m³/s equivalentes de agua neutralizada)"
+ ],
+ "Tiempo de decaimiento de la fuente residual (h)": [
+  "Time of decay of residual source (h)",
+  "Tempo de decaimento da fonte residual (h)"
+ ],
+ "Km 21 · Si la toma siguiera abierta, con el agua a 1,0 m/s.": [
+  "Km 21 · Assuming an open intake and a flow speed of 1,0 m/s.",
+  "Km 21 · Com a captação aberta e a água a 1,0 m/s."
+ ],
+ "2.700 metros de altitud": [
+  "2.700 meters above sea level",
+  "2.700 metros de altitude"
+ ],
+ "2,188 mg/L de manganeso total": [
+  "2,188 mg/L of total manganese",
+  "2,188 mg/L de manganês total"
+ ],
+ "Canal": [
+  "Canal",
+  "Canal"
+ ],
+ "Pausar": [
+  "Pause",
+  "Pausar"
+ ],
+ "Sin ruta": [
+  "No route",
+  "Sem percurso"
+ ],
+ "Solo simulación": [
+  "Simulation only",
+  "Apenas simulação"
+ ],
+ "Punto seleccionado": [
+  "Selected point",
+  "Ponto selecionado"
+ ],
+ "Sin resultados. Prueba con otro nombre.": [
+  "No matches. Try a different name.",
+  "Nenhum resultado. Tente outro nome."
+ ],
+ "Simulación hasta el 22 de diciembre de 2026 a las 06:00. Lecturas preliminares de la DGA hasta las 10:44 del mismo día. Muestras entregadas a la SMA hasta el 20 de diciembre de 2026. Histórico de la DGA hasta el 22 de diciembre de 2025. Trazado del río © colaboradores de OpenStreetMap.": [
+  "Simulation through December 22, 2026 at 06:00. Preliminary DGA readings through 10:44 that day. Samples submitted to the SMA through December 20, 2026. Historical DGA data through December 22, 2025. River course © OpenStreetMap contributors.",
+  "Simulação até as 06:00 de 22 de dezembro de 2026. Leituras preliminares da DGA até as 10:44 do mesmo dia. Amostras entregues à SMA até 20 de dezembro de 2026. Dados históricos da DGA até 22 de dezembro de 2025. Traçado do rio © colaboradores do OpenStreetMap."
+ ],
+ "Tramo final del Maipo": [
+  "Lower Maipo",
+  "Trecho final do Maipo"
+ ],
+ "Los 334.000 m³ que la empresa informó hasta las 14:00 del 20 de diciembre llenarían unas 134 piscinas de 2.500 m³ cada una. La estimación de las últimas horas se explica en Cronología.": [
+  "The 334.000 m³ reported through 14:00 on December 20 would fill about 134 pools of 2.500 m³ each. The timeline explains the estimate for the remaining hours.",
+  "Os 334.000 m³ declarados até as 14:00 de 20 de dezembro encheriam cerca de 134 piscinas de 2.500 m³ cada. A cronologia explica a estimativa das horas restantes."
+ ],
+ "El día 19, desde la medianoche hasta las 14:00, la empresa informó un promedio de 608 L/s. Entre las 14:00 del 19 y las 14:00 del 20, informó otros 41.026 m³, unos 475 L/s en promedio.": [
+  "On December 19, the company reported an average of 608 L/s from midnight to 14:00. From 14:00 that day to 14:00 on December 20, it reported a further 41.026 m³, about 475 L/s on average.",
+  "Em 19 de dezembro, a empresa informou uma média de 608 L/s entre a meia-noite e as 14:00. Das 14:00 do dia 19 às 14:00 do dia 20, informou mais 41.026 m³, em média 475 L/s."
+ ],
+ "Entre las 14:00 y las 23:51 del día 20, el modelo prolonga el último caudal informado (451 L/s) y lo ajusta por un factor de 2,17. Así estima unos 34.700 m³ de solución ácida para ese intervalo. La empresa no publicó un balance de esas horas en los documentos consultados.": [
+  "For December 20 from 14:00 to 23:51, the model multiplies the last reported rate (451 L/s) by 2,17, giving an estimated 34.700 m³ of acidic solution. The documents reviewed contain no company figures for those hours.",
+  "Entre as 14:00 e as 23:51 do dia 20, o modelo multiplica a última vazão informada (451 L/s) por 2,17 e estima 34.700 m³ de solução ácida. Os documentos consultados não trazem um balanço da empresa para essas horas."
+ ],
+ "Entre el 25 y el 27 de noviembre, el modelo estima un aporte adicional de 57.300 m³, según la mediana de las simulaciones. Desde el 7 de diciembre, el modelo estima otro aporte equivalente a 37.300 m³. Podría deberse a filtraciones o a manganeso que volvió al agua desde el lecho. Por eso no se puede sumar todo ese volumen a los 334.000 m³ declarados y atribuirlo a nuevos vertidos. Las barras muestran la simulación que mejor reproduce las muestras.": [
+  "The median simulation estimates an extra 57.300 m³ from November 25 to 27. From December 7 onward the estimated input is equivalent to a further 37.300 m³. Seepage or manganese released from the riverbed may account for part of it. Adding all of it to the reported 334.000 m³ would overstate the evidence for new discharges. The bars show the simulation that best fits the samples.",
+  "A mediana das simulações estima mais 57.300 m³ de 25 a 27 de novembro. A partir de 7 de dezembro, estima-se um aporte equivalente a 37.300 m³. Pode vir de infiltrações ou do manganês liberado pelo leito. Não se pode somar tudo aos 334.000 m³ declarados e atribuir a diferença a novos lançamentos. As barras mostram a simulação que melhor reproduz as amostras."
+ ],
+ "El modelo de transporte supone un cauce uniforme con velocidad constante y dispersión longitudinal supuesta de 5 m²/s. Para una distancia x en metros y un tiempo t en segundos, σ² = σ₀² + 2Dt y C = C₀(σ₀/σ) exp[−(x − vt)²/(2σ²)]. El ancho inicial σ₀ equivale al 6 % del tramo, con un máximo de 100 m. La concentración representa el aporte hipotético sobre un fondo de cero.": [
+  "The model assumes a uniform canal, constant velocity and longitudinal dispersion of 5 m²/s. For distance x in meters and time t in seconds, σ² = σ₀² + 2Dt and C = C₀(σ₀/σ) exp[−(x − vt)²/(2σ²)]. The initial width σ₀ is 6% of the reach, capped at 100 m. Background concentration is assumed to be zero.",
+  "O modelo supõe um canal uniforme, velocidade constante e dispersão longitudinal de 5 m²/s. Para distância x em metros e tempo t em segundos, σ² = σ₀² + 2Dt e C = C₀(σ₀/σ) exp[−(x − vt)²/(2σ²)]. A largura inicial σ₀ é 6% do trecho, limitada a 100 m. A concentração de fundo é considerada zero."
+ ],
+ "Km 21 · Se desconoce cuánto manganeso quedó tras el cierre.": [
+  "Km 21 · Manganese levels after closure are unknown.",
+  "Km 21 · Não se sabe quanto manganês restou após o fechamento."
+ ],
+ "También hay diferencias en las cifras del primer derrame. La empresa estimó que se vertieron 5.600 m³ y la SMA situó el volumen entre 6.500 y 8.500 m³. Los 334.000 m³ que figuran en el resumen corresponden a todo el período que cubre el balance de la empresa.": [
+  "Estimates for the first spill differ. The company estimated 5.600 m³ and the SMA estimated 6.500 to 8.500 m³. The 334.000 m³ in the overview cover the full reporting period.",
+  "As estimativas do primeiro vazamento diferem. A empresa estimou 5.600 m³ e a SMA, entre 6.500 e 8.500 m³. Os 334.000 m³ do resumo abrangem todo o período informado pela empresa."
+ ],
+ "Entre el 11 y el 13, Sernageomin detectó un desborde de 450 m³ en una canaleta hacia la quebrada Valenzuela. La rotura de una tubería en el túnel Dolores provocó otro derrame de 216 m³.": [
+  "Between the 11th and 13th, Sernageomin found a 450 m³ overflow toward the Valenzuela ravine. A pipe rupture in the Dolores tunnel caused another 216 m³ spill.",
+  "Entre os dias 11 e 13, o Sernageomin detectou um transbordamento de 450 m³ em direção à quebrada Valenzuela. Uma tubulação rompida no túnel Dolores causou outro vazamento de 216 m³."
+ ],
+ "En Junta Molina, la muestra de las 10:06 registró 95,25 mg/L de manganeso total. La empresa informó que entre las 14:00 del 19 y las 14:00 del 20 se vertieron 41.026 m³, en su mayoría solución ácida sin neutralizar. Según informó Anglo American al día siguiente, las descargas al estero cesaron a las 23:51. La Armada tomó muestras en el mar y el Gobierno Regional de Valparaíso inició el muestreo del bajo Maipo.": [
+  "At Junta Molina, the 10:06 sample contained 95,25 mg/L of total manganese. The company reported 41.026 m³ from 14:00 on the 19th to 14:00 on the 20th, mostly untreated acidic solution. The next day Anglo American said discharges stopped at 23:51. The Navy sampled the ocean and the Valparaíso regional government began sampling the lower Maipo.",
+  "Em Junta Molina, a amostra das 10:06 continha 95,25 mg/L de manganês total. A empresa informou 41.026 m³ entre as 14:00 do dia 19 e as 14:00 do dia 20, principalmente solução ácida sem neutralização. No dia seguinte, a Anglo American informou que os lançamentos cessaram às 23:51. A Marinha coletou amostras no mar e o Governo Regional de Valparaíso iniciou a amostragem no baixo Maipo."
+ ],
+ "904 trazados con código de cuenca 057. La pertenencia a la cuenca no implica exposición al derrame.": [
+  "904 routes in basin 057. Being in the basin does not establish exposure to the spill.",
+  "904 traçados da bacia 057. Estar na bacia não comprova exposição ao vazamento."
+ ]
+};
+const selector=document.querySelector('#idioma'),note=document.querySelector('#nota-idioma'),root=document.querySelector('.lb');
+const attributes=['aria-label','title','alt','placeholder','aria-valuetext'],saved=new WeakMap(),patterns=new Map(),num=/\d+(?:[.,]\d+)*/g;
+let lang='es',en=false;
+const pair=(a,b)=>en?a:b;
+const key=s=>s.replace(num,'#');
+for(const [s,t] of Object.entries(dic)){
+ if(!/\d/.test(s))continue;
+ const n=s.match(num).join('|');
+ if(t.every(x=>x.match(num)?.join('|')===n))patterns.set(key(s),t.map(k=>k.split(num)));
+}
+function term(s){return dic[s]?.[en?0:1]||s}
+const metals='manganeso|cobre|hierro|aluminio|plomo|cadmio|níquel|zinc|plata|cobalto|arsénico|molibdeno';
+const met=new RegExp('^('+metals+')$','i');
+function metal(s){
+ const v=term(s.charAt(0).toUpperCase()+s.slice(1).toLowerCase());
+ return /^[a-z]/.test(s)?v.toLowerCase():v;
+}
+function tr(s){
+ if(s.endsWith(' veces el límite de riego'))return s.slice(0,-'veces el límite de riego'.length)+term('veces el límite de riego');
+
+ let m;
+ if(/^\d+ (dic|nov)\b/.test(s)||/^Ir al \d+ (dic|nov)/.test(s))return s.replace('Ir al ',pair('Go to ','Ir para ')).replace(/\b(dic|nov)\b/g,x=>x==='dic'?pair('Dec','dez'):pair('Nov','nov'));
+ if((m=s.match(/^([\d.,]+) a (<? ?[\d.,]+.*)$/)))return m[1]+pair(' to ',' a ')+m[2];
+ if((m=s.match(/^(Punto|Mar) (\d+) de (\d+)(.*)$/)))return term(m[1]==='Punto'?'Punto':m[1]).replace('Location','Point')+' '+m[2]+pair(' of ',' de ')+m[3]+(m[4]?' · '+tr(m[4].replace(/^ · /,'')):'');
+ if((m=s.match(/^(Punto anterior|Siguiente punto) · (.+)$/)))return (m[1]==='Punto anterior'?term(m[1]):pair('Next point','Próximo ponto'))+' · '+term(m[2]);
+ if((m=s.match(/^Si la toma de (.+) hubiera seguido abierta$/)))return pair('If the '+m[1]+' intake had stayed open','Se a captação de '+m[1]+' permanecesse aberta');
+ if((m=s.match(/^a (.+) km de la toma\. El viaje hasta ese punto tardaría (.+?)\. (.+)$/)))return pair(m[1]+' km from the intake. Travel time would be '+m[2]+'. ','a '+m[1]+' km da captação. A viagem levaria '+m[2]+'. ')+(m[3].startsWith('La toma')?pair('The intake closed on December 19.','A captação foi fechada em 19 de dezembro.'):m[3].startsWith('Se informó')?pair('A precautionary closure was reported in the area.','Foi informado um fechamento preventivo na região.'):pair('It is unclear whether river water entered the canal.','Não se sabe se a água do rio entrou no canal.'));
+ if((m=s.match(/^A esta hora, el valor más alto del tramo se estima en (.+?)\. El color/)))return pair('The highest estimated concentration at this time is at '+term(m[1])+'. Colors show estimated manganese levels along the river.','Neste horário, a maior concentração estimada fica em '+term(m[1])+'. As cores indicam o teor estimado de manganês ao longo do rio.');
+ if((m=s.match(/^(.+) · Ver simulación$/)))return m[1]+pair(' · View simulation',' · Ver simulação');
+ if((m=s.match(/^Canales · (\S+) disuelto$/)))return pair('Canals · dissolved '+metal(m[1]),'Canais · '+metal(m[1])+' dissolvido');
+ if((m=s.match(/^Simulación local · (\S+) a (.+?) km del inicio · (.*?) mg\/L en el centro de la descarga$/)))return pair('Local simulation · '+metal(m[1])+' at '+m[2]+' km from the start · '+m[3]+' mg/L at the center of the pulse','Simulação local · '+metal(m[1])+' a '+m[2]+' km do início · '+m[3]+' mg/L no centro da descarga');
+ if((m=s.match(/^· (Simulación local|Esquema sin trazado verificado) · (\S+) al inicio del tramo$/)))return '· '+(m[1][0]==='S'?pair('Local simulation','Simulação local'):pair('Schematic route','Traçado esquemático'))+' · '+metal(m[2])+pair(' at the inlet',' no início do trecho');
+ if((m=s.match(/^(\S+) al final del tramo$/)))return metal(m[1])+pair(' at the outlet',' no fim do trecho');
+ if((m=s.match(/^(.+) · Se supone un fondo de (.+?) m y una profundidad de (.+?) m. La sección mojada sería de (.+?) m². .*viaje tardaría (.+?)\. Al reducirlo a la mitad, tardaría (.+)\.$/)))return m[1]+' · '+pair('Assuming a bed width of '+m[2]+' m and a depth of '+m[3]+' m, the wetted area would be '+m[4]+' m². With the same cross section, travel time would be '+m[5]+' at 50% higher flow and '+m[6]+' at half the flow.','Com largura de fundo de '+m[2]+' m e profundidade de '+m[3]+' m, a área molhada seria de '+m[4]+' m². Mantendo essa seção, o percurso levaria '+m[5]+' com vazão 50% maior e '+m[6]+' com metade da vazão.');
+ if((m=s.match(/^(Río Mapocho|Río Maipo|Río San Francisco|Estero San Francisco|Junta con el Maipo|Junta con el Mapocho|Todo el recorrido|Océano Pacífico|Llolleo · mar|Tramo final del Maipo|Canal punteado|Antes de Yerba Loca|Punto NIL)( · .+)$/)))return term(m[1])+m[2].replace('tercera sección',pair('third section','terceira seção')).replace('segunda sección',pair('second section','segunda seção')).replace('primera sección',pair('first section','primeira seção'));
+ if((m=s.match(/^(.+) · (km |[0-9.,]+ km · )([\d.,]+)( mg\/L)?$/)))return s.replace(m[1],term(m[1]));
+ if(!Object.hasOwn(dic,s)&&/^Desde [^.,]{1,35}$/.test(s))return pair('From ','A partir de ')+term(s.slice(6));
+ if(met.test(s))return metal(s);
+ if(Object.hasOwn(dic,s))return term(s);
+ const parts=patterns.get(key(s))?.[en?0:1];
+ if(parts){let a=s.match(num);return parts.map((p,i)=>p+(a[i]||'')).join('')}
+ if(s.includes(' · '))return s.split(' · ').map(tr).join(' · ');
+ return s.replace(/^Río /,pair('River ','Rio ')).replace(/^Estero /,pair('Stream ','Riacho ')).replace(/^Ramal de /,pair('Branch of ','Ramal de ')).replace(/^A (.+) km de Llolleo$/,pair('$1 km from Llolleo','A $1 km de Llolleo')).replace(/(\d+) registros$/,pair('$1 records','$1 registros')).replace(/(\d+) dic\b/g,pair('$1 Dec','$1 dez')).replace(/(\d+) nov\b/g,pair('$1 Nov','$1 nov')).replace('desde el ingreso hipotético',pair('after the assumed inflow','após a entrada hipotética')).replace('km desde ',pair('km from ','km de '));
+}
+function localize(v){
+ const s=v.trim().replace(/\s+/g,' ');if(!s)return v;
+ let a=tr(s);
+ if(en)a=a.replace(/\d+(?:[.,]\d+)+/g,n=>n.includes(',')||/^[0-9]{1,3}(?:\.\d{3})+$/.test(n)?n.replace(/[.,]/g,c=>c===','?'.':','):n);
+ return v.slice(0,v.indexOf(v.trim()))+a+v.slice(v.trimEnd().length);
+}
+const omit='script,style,symbol,[translate=no],#lista-red strong,#canal-vista option,[data-ejemplo],#sim-nombre,.map-label.town,#sim-encabezado b:first-child,.marca-canal';
+function change(n,k=''){
+ const t=!k,el=t?n.parentElement:n;
+ if(!el)return;
+ const val=t?n.data:el.getAttribute(k);
+ if(!val||!val.trim()||(!/[A-Za-záéíóúñÁÉÍÓÚÑ]/.test(val)&&!/[0-9][.,][0-9]/.test(val)))return;
+ const fields=saved.get(n)||{},prev=fields[k],raw=prev&&prev.to===val?prev.from:val;
+ if(!prev&&el.closest(omit))return;
+ if(t&&el.tagName==='OPTION'){if(!el.hasAttribute('value'))el.value=el.text;el.dataset.original=raw}
+ const to=lang==='es'?raw:localize(raw);
+ if(val!==to){if(t)n.data=to;else el.setAttribute(k,to)}
+ if(to!==raw||prev){fields[k]={from:raw,to};saved.set(n,fields)}
+}
+function walk(n){
+ if(n.nodeType===3){change(n);return}
+ if(n.nodeType!==1||n.matches('script,style,symbol,[translate=no]'))return;
+ const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())change(x);
+ const attrs=e=>{for(const k of attributes)if(e.hasAttribute(k))change(e,k)};
+ attrs(n);n.querySelectorAll('[aria-label],[title],[alt],[placeholder],[aria-valuetext]').forEach(attrs);
+}
+function listen(){if(lang!=='es')observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes})}
+const observer=new MutationObserver(events=>{
+ observer.disconnect();
+ try{for(const e of events){
+  if(e.type==='attributes')change(e.target,e.attributeName);
+  else if(e.type==='characterData')change(e.target);
+  else e.addedNodes.forEach(n=>{if(n.isConnected)walk(n)});
+ }}finally{listen()}
+});
+function set(l){
+ observer.disconnect();const previous=lang;
+ lang=['en','pt'].includes(l)?l:'es';en=lang==='en';selector.value=lang;
+ document.documentElement.lang=lang==='es'?'es-CL':lang;root.lang=lang;
+ document.title=(lang==='es'?'Derrame de Los Bronces en el río Mapocho':term('Derrame de Los Bronces en el río Mapocho'))+' · DIINF USACH';
+ note.hidden=lang==='es';note.textContent=lang==='es'?'':pair('This translation was prepared with machine assistance. The original report and data exports are in Spanish. All times are local to Chile.','Esta tradução contou com assistência automática. O relatório original e os dados exportados estão em espanhol. Os horários são do Chile.');
+ if(previous!==lang)walk(document.body);
+ listen();
+}
+selector.addEventListener('change',()=>{set(selector.value);try{localStorage.setItem('mapocho.lang',lang)}catch{}});
+let start='es';try{start=localStorage.getItem('mapocho.lang')||start}catch{}
+set(new URLSearchParams(location.search).get('lang')||start);
+})();

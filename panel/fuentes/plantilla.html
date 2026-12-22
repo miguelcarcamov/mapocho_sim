@@ -1,0 +1,804 @@
+<!doctype html><html lang="es-CL"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Derrame de Los Bronces en el río Mapocho · DIINF USACH</title>
+<link rel="stylesheet" href="estilo-base.css">
+<link rel="stylesheet" href="interfaz.css">
+</head><body><div id="dash-root"><svg class="lb-icons" aria-hidden="true"><defs>
+<symbol id="ic-gota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4.2 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0C6.5 10 9 7.2 12 3z"/><path d="M9.5 13.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+<symbol id="ic-tanque" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 12.5c2 0 2 1.6 4 1.6s2-1.6 4-1.6 2 1.6 4 1.6 2-1.6 4-1.6"/></symbol>
+<symbol id="ic-reloj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.2 2"/></symbol>
+<symbol id="ic-pez" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-4.5 7-6.5 10.5-6.5S20 8 21 12c-1 4-4 6.5-7.5 6.5S6 16.5 3 12z"/><path d="M3 12c1.6-1 2.6-2.4 3-3.6M3 12c1.6 1 2.6 2.4 3 3.6"/><circle cx="16.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-alerta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2 21 19.5H3L12 4.2z"/><path d="M12 10v4"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-ola" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 16.5c2.2 0 2.2-2 4.4-2s2.2 2 4.4 2 2.2-2 4.4-2 2.2 2 4.4 2"/><path d="M2.5 11c2.2 0 2.2-2 4.4-2s2.2 2 4.4 2 2.2-2 4.4-2 2.2 2 4.4 2"/></symbol>
+<symbol id="ic-mapa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+<symbol id="ic-matraz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4M10.5 3v6L5 18.2A1.8 1.8 0 0 0 6.6 21h10.8a1.8 1.8 0 0 0 1.6-2.8L13.5 9V3"/><path d="M7.6 14h8.8"/></symbol>
+<symbol id="ic-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6"/></symbol>
+<symbol id="ic-tiempo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10M7 21h10"/><path d="M8 3c0 4 4 5 4 7s-4 3-4 7M16 3c0 4-4 5-4 7s4 3 4 7"/></symbol>
+<symbol id="ic-libro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h6a2.5 2.5 0 0 1 2 1 2.5 2.5 0 0 1 2-1h6v14h-6a2.5 2.5 0 0 0-2 1 2.5 2.5 0 0 0-2-1H4z"/><path d="M12 5.5v14"/></symbol>
+<symbol id="ic-barras" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/></symbol>
+<symbol id="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5 19 12 7 19.5z"/></symbol>
+<symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol><symbol id="ic-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol><symbol id="ic-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></symbol><symbol id="ic-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol><symbol id="ic-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></symbol><symbol id="ic-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol><symbol id="ic-focus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m10 7h-3m-7 10v-3M5 12H2"/></symbol><symbol id="ic-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5v14M18 5l-9 7 9 7V5Z" fill="currentColor"/></symbol><symbol id="ic-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 5v14M6 5l9 7-9 7V5Z" fill="currentColor"/></symbol><symbol id="ic-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h3v14H7zm7 0h3v14h-3z" fill="currentColor"/></symbol><symbol id="ic-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="ic-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v-.1"/></symbol><symbol id="ic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="ic-terrain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m2 19 7-13 5 9 3-6 6 10H2Zm4-7 3 1 2-2"/></symbol><symbol id="ic-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16h18M6 15l5-6 4 3 6-8"/></symbol><symbol id="ic-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10 5 10-5-10-5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol><symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></symbol><symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="ic-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h11"/><circle cx="4" cy="6" r="2" fill="white"/><circle cx="20" cy="18" r="2" fill="white"/></symbol><symbol id="ic-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3c.2 10-1 17-10 16a7 7 0 0 1-5-10c2-4 10-3 15-6ZM3 21 15 10"/></symbol><symbol id="ic-anemona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 21c3-3 3-6 2-10h8c-1 4-1 7 2 10H6ZM8 11C7 6 2 10 3 4m7 7C5 7 11 5 8 2m4 9V3m2 8c4-4-1-5 2-9m0 9c1-5 6-1 5-7M10 17v-3m4 5v-4"/></symbol><symbol id="ic-erizo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3M2 8l4 1m12 6 4 1M8 2l1 4m6 12 1 4M2 16l4-1m12-6 4-1M8 22l1-4m6-12 1-4M9 10h.1m4 3h.1m1-4h.1m-4 6h.1"/></symbol><symbol id="ic-alga" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 22C4 19 1 12 4 10c3-1 4 7 7 8C8 11 6 4 9 3c3-2 2 10 4 13 1-7 2-15 5-13 3 3-4 9-3 14 5-8 6-6 6-4s-2 6-9 9Z"/></symbol><symbol id="ic-vaina" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20C2 8 9 4 19 4c3 7-4 15-15 16ZM19 4l2-2M6 16 16 7m-2 3a1.4 1.4 0 1 0 3 0 1.4 1.4 0 1 0-3 0m-4 4a1.4 1.4 0 1 0 3 0 1.4 1.4 0 1 0-3 0"/></symbol><symbol id="ic-tomate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 7C1 3 0 21 12 21S24 3 12 7ZM12 7l-5-3m5 3 5-3m-5 3L9 9m3-2 3 2m-3-2V2M6 14q0-2 2-3"/></symbol><symbol id="ic-lechuga" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M11 21C0 18 1 9 5 9c-2-5 4-6 5-4 1-5 8-3 7 2 7-1 6 6 3 7 1 3-4 7-9 7ZM12 21Q4 6 12 8q6 1 0 13Zm-7-9 4 4m9-5-4 6"/></symbol><symbol id="ic-rabano" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 21C8 16 2 14 5 9c2-3 11-3 14 0 3 5-4 8-7 12Zm-1-14L7 2m5 5V1m1 6 4-5M7 11h3m5 3h2"/></symbol><symbol id="ic-micro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M7 6l8 8m-8 0 8-8M4 10h14m-7-7v14M16 15c7 0 2 5 6 7"/></symbol><symbol id="ic-planta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 12c-9 2-11-8-7-8 4 0 7 4 7 8Zm0 0c0-7 8-11 9-6 2 5-5 8-9 6Zm0 0c-6-2-11 6-6 7 4 1 6-4 6-7Zm0 0c2 2-3 8 0 10m1-10c4 1 0 6 4 8"/></symbol><symbol id="ic-canal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 14V4h16v10M9 4v8m6-8v8M2 16q2.5-2 5 0t5 0 5 0 5 0M2 20q2.5-2 5 0t5 0 5 0 5 0"/></symbol></defs></svg>
+
+<div class="lb" lang="es"><header class="mast" id="cabecera">
+  <a class="brand" href="#mapa-rio"><img src="logo-diinf.png" alt="Departamento de Ingeniería Informática de la Universidad de Santiago de Chile"></a>
+  <nav class="lb-tabs" id="principal" role="tablist" aria-label="Secciones del informe"><button type="button" class="lb-tab lb-on" role="tab" aria-selected="true" aria-controls="mapa-rio" data-tab="mapa-rio"><svg class="ico" aria-hidden="true"><use href="#ic-mapa"/></svg>Resumen</button><button type="button" class="lb-tab" role="tab" aria-selected="false" aria-controls="regantes" data-tab="regantes"><svg class="ico" aria-hidden="true"><use href="#ic-flow"/></svg>Canales</button><button type="button" class="lb-tab" role="tab" aria-selected="false" aria-controls="origen" data-tab="origen"><svg class="ico" aria-hidden="true"><use href="#ic-reloj"/></svg>Cronología</button><button type="button" class="lb-tab" role="tab" aria-selected="false" aria-controls="medido" data-tab="medido"><svg class="ico" aria-hidden="true"><use href="#ic-matraz"/></svg>Mediciones</button><button type="button" class="lb-tab" role="tab" aria-selected="false" aria-controls="alcance" data-tab="alcance"><svg class="ico" aria-hidden="true"><use href="#ic-flow"/></svg>Alcance</button><button type="button" class="lb-tab" role="tab" aria-selected="false" aria-controls="afecta" data-tab="afecta"><svg class="ico" aria-hidden="true"><use href="#ic-pez"/></svg>Impacto</button><button type="button" class="lb-tab" role="tab" aria-selected="false" aria-controls="duracion" data-tab="duracion"><svg class="ico" aria-hidden="true"><use href="#ic-leaf"/></svg>Recuperación</button><button type="button" class="lb-tab" role="tab" aria-selected="false" aria-controls="simulador" data-tab="simulador"><svg class="ico" aria-hidden="true"><use href="#ic-play"/></svg>Simulador</button><button type="button" class="lb-tab" role="tab" aria-selected="false" aria-controls="fuentes" data-tab="fuentes"><svg class="ico" aria-hidden="true"><use href="#ic-libro"/></svg>Fuentes</button></nav>
+  <label class="idiomas" translate="no">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>
+    <select id="idioma" aria-label="Idioma / Language"><option value="es" lang="es">Español</option><option value="en" lang="en">English</option><option value="pt" lang="pt">Português</option></select>
+  </label>
+  <div class="export">
+    <button class="download" aria-expanded="false" aria-controls="exports" id="csv" aria-label="Descargar datos"><svg class="ico" aria-hidden="true"><use href="#ic-download"/></svg><span>Descargar datos</span></button>
+    <div class="menu-pop" hidden id="exports">
+      <strong>Descargar datos</strong>
+      <button data-csv="mediciones">Muestras entregadas a la SMA <span>CSV</span></button>
+      <button data-csv="dga_lecturas">Los Almendros · DGA <span>CSV</span></button>
+      <button data-csv="descarga">Descargas al estero <span>CSV</span></button>
+      <button data-csv="pluma">Manganeso estimado <span>CSV</span></button>
+      <button data-csv="mapa_rio">Trazado del río <span>CSV</span></button>
+      <button data-csv="mapa_puntos">Puntos del recorrido <span>CSV</span></button>
+      <button data-csv="escenario_canal">Simulación del canal <span>CSV</span></button><button data-csv="escenario_mar">Simulación en el mar <span>CSV</span></button><button data-csv="directorio_canales">Directorio de canales y ramales <span>CSV</span></button><button data-csv="red_riego">Bocatomas del recorrido <span>CSV</span></button><button data-csv="perfil_fluvial">Promedios por tramo <span>CSV</span></button><button data-csv="viajes_riego">Escenario de riego <span>CSV</span></button><button data-csv="red_mn">Mn en el río por captación <span>CSV</span></button><button data-csv="contraste_mn">Muestreos de manganeso <span>CSV</span></button><button data-csv="metales_municipales">Metales en tres puntos <span>CSV</span></button><button data-csv="agricultura">Superficie agrícola <span>CSV</span></button><button data-csv="canal_metales">Metales en la bocatoma <span>CSV</span></button><button data-csv="canal_trazado">Canal de las Mercedes <span>CSV</span></button><button data-csv="desembocadura">Desembocadura del Maipo <span>CSV</span></button><button data-csv="oceano">Escenarios de mezcla <span>CSV</span></button><button data-csv="todo">Todos los datos <span>JSON</span></button>
+    </div>
+  </div>
+  <button id="opennav" aria-controls="principal" aria-label="Abrir secciones" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#ic-menu"/></svg></button>
+</header>
+<section class="lb-sec home" id="mapa-rio">
+  <div class="headrow">
+    <div><h1>Derrame de Los Bronces en el río Mapocho</h1>
+    <p class="supuesto">La simulación incluye la descarga del 19 de diciembre y supone que los vertidos cesaron el día 20 a las 23:51, según informó Anglo American. Los colores muestran cuánto manganeso estima el modelo en el río. <button class="actualidad" data-go="datos-crono">Ver cronología</button></p></div>
+  </div>
+  <div id="explore" class="explore">
+    <div class="periodo-vista">
+  <div><h2>Manganeso estimado</h2><span id="sentido">Elige una zona y una hora para explorar la simulación.</span></div>
+  <div class="seleccion-tiempo"><label for="dia-vista">Fecha y hora</label><select id="dia-vista" aria-label="Día de la simulación"></select><select id="hora-vista" aria-label="Hora de la simulación"></select><button id="volver-final" title="Volver a la última hora simulada">Última hora</button><time id="mp-time" hidden></time></div>
+ </div>
+ <div class="primer-panel">
+  <div class="tramo-menu" aria-label="Elegir qué mostrar en el mapa" role="group">
+   <button data-vista="todo" aria-pressed="true">Todo el recorrido</button>
+   <button data-vista="sf" aria-pressed="false">San Francisco</button>
+   <button data-vista="mapocho" aria-pressed="false">Mapocho</button>
+   <button data-vista="maipo" aria-pressed="false">Maipo</button>
+   <button data-vista="red" aria-pressed="false">Canales ↗</button>
+   <button data-vista="mar" aria-pressed="false">Mar</button>
+  </div>
+  <div class="escoger-sitio">
+   <div id="navegar-puntos" role="group" aria-label="Recorrer los puntos en orden">
+    <span id="punto-label"></span>
+    <button id="punto-prev"><svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+    <select id="station" aria-label="Elegir punto del recorrido"></select>
+   <label id="mar-label" hidden>Distancia en el mar <select id="mar-vista" aria-label="Elegir distancia desde Llolleo"></select></label>
+    <button id="punto-next"><svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+   </div>
+   <div class="op-canal" hidden><label for="canal-vista" class="ley-canal">Elegir canal</label><input id="filtrar-canal" type="search" placeholder="Buscar…" aria-label="Filtrar por nombre del canal o ramal"><select id="canal-vista" aria-label="Elegir canal o ramal"></select></div>
+  </div>
+ </div>
+ 
+ <div class="vista-resumen">
+   <div class="vista-lugar"><h2 id="zona-titulo"></h2><span id="zona-bajada"></span><button type="button" id="santiago-mn" hidden><b>Santiago · Estimación</b> <strong></strong> <span></span> ↗</button></div>
+   <div id="zona-numeros"></div>
+ </div>
+ <div class="mapcard">
+      <div class="scape">
+        <div id="cuenca" tabindex="0" data-draw="mapa" data-source="mapa_rio mapa_puntos pluma oceano" role="group" aria-label="Mapa interactivo. Selecciona un punto del río, mueve la barra de distancia o elige un canal.">
+          <img class="basemap" src="assets/cuenca.webp" width="4096" height="2560" alt="Relieve de la cuenca del Mapocho y el Maipo entre la cordillera y el Pacífico" draggable="false" fetchpriority="high">
+          <svg id="water" aria-label="Río, canales de riego y desembocadura en Llolleo" role="group"></svg>
+        </div>
+        <div class="mapkey">
+          <div class="key-title">Manganeso total <span>(mg/L)</span><button data-info="leyenda" aria-label="Interpretar los colores"><svg class="ico" aria-hidden="true"><use href="#ic-info"/></svg></button></div>
+          <div class="stripes"><i style="background:#0069aa"></i><i style="background:#ecac0b"></i><i style="background:#ef5a12"></i><i style="background:#d32238"></i><i style="background:#810831"></i></div>
+          <div class="legnums"><span>0</span><span>0,20</span><span>0,40</span><span>1</span><span>10</span><span>+</span></div>
+         <div class="riego-ref">Límite de riego · 0,20 mg/L</div><div id="marca-canales"><i></i>Río<br><i></i>Canal si la toma siguiera abierta<br><i></i>Sin estimación desde el río</div><button id="toggle-red" aria-pressed="true">Canales</button>
+        </div>
+        <button id="toda-cuenca" hidden><svg class="ico" aria-hidden="true"><use href="#ic-mapa"/></svg>Ver todo</button><div class="tools">
+          <div><button id="zoomin" title="Acercar" aria-label="Acercar"><svg class="ico" aria-hidden="true"><use href="#ic-plus"/></svg></button><button id="zoomout" title="Alejar" aria-label="Alejar"><svg class="ico" aria-hidden="true"><use href="#ic-minus"/></svg></button></div>
+          <button id="zoombase" title="Centrar recorrido" aria-label="Centrar recorrido"><svg class="ico" aria-hidden="true"><use href="#ic-focus"/></svg></button>
+          <button id="expand" title="Ampliar mapa" aria-label="Ampliar mapa" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#ic-expand"/></svg></button>
+        </div>
+        <div id="tipMap" hidden></div>
+        <div id="resumen-canal" hidden><button id="rc-cerrar" aria-label="Cerrar ficha de canal"><svg class="ico" aria-hidden="true"><use href="#ic-close"/></svg></button>
+        <strong id="rc-nombre"></strong><span id="rc-origen"></span><span id="rc-datos"></span><span id="rc-mn"></span><span>Simulación sin verificación local</span><button id="rc-ver">Ver los nueve metales →</button></div>
+        <div class="credits"><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · Mapzen</div>
+      </div>
+      <div id="perfil-rio">
+  <div class="perfil-top"><label for="perfil-pos">Distancia por el río</label><output for="perfil-pos" id="perfil-valor"></output></div>
+  <div id="perfil-pasos" role="group" aria-label="Puntos del recorrido en orden"></div>
+  <div class="perfil-rail"><input type="range" min="0" step="0.01" id="perfil-pos" aria-label="Distancia desde el inicio del tramo"></div>
+  <div class="perfil-ends"><span></span><span></span></div>
+ </div>
+      <div class="playbar">
+        <div class="playbuttons">
+          <button id="prev" title="Retroceder dos horas" aria-label="Retroceder dos horas"><svg class="ico" aria-hidden="true"><use href="#ic-back"/></svg></button>
+          <button id="mp-play" title="Reproducir" aria-label="Reproducir" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#ic-play"/></svg></button>
+          <button id="next" title="Avanzar dos horas" aria-label="Avanzar dos horas"><svg class="ico" aria-hidden="true"><use href="#ic-next"/></svg></button>
+        </div>
+        
+        <div class="trackbox">
+          <input type="range" id="mp-rango" min="0" max="332" step="1" value="332" aria-label="Fecha y hora de la simulación">
+          <div class="days"><span>24 nov</span><span>30 nov</span><span>5 dic</span><span>11 dic</span><span>16 dic</span><span>22 dic</span></div>
+        </div>
+        <label class="speed"><select id="rate" aria-label="Velocidad de reproducción"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><svg class="ico" aria-hidden="true"><use href="#ic-chevron"/></svg></label>
+      </div>
+ <div id="clave-mar" class="clave-oceano"><b>Mar · Aporte simulado de manganeso (mg/L)</b><span class="gradiente-mar"><i></i><span>0</span><span>0,05</span><span>0,20</span><span>0,50</span><span>1</span><span>+</span></span><small>Rumbo ilustrativo hacia el oeste. La franja no delimita playas afectadas.</small></div><div class="map-caption"><svg class="ico" aria-hidden="true"><use href="#ic-info"/></svg><div><span id="map-status"></span> <span id="aviso-trazos"></span> <button class="actualidad" data-info="promedio">Cómo se calculó</button></div></div>
+    </div>
+    <aside class="reading" aria-label="Detalle del punto seleccionado">
+      <div class="pt-top">
+        <div class="titulo-punto"><svg class="ico" aria-hidden="true"><use href="#ic-pin"/></svg><span id="clase-punto">Punto del río</span></div>
+        <h3 id="nombre-punto"></h3>
+        <div class="pt-desc"><span id="pt-river"></span><span id="pt-km"></span></div>
+      </div>
+      <div id="zona-canal" hidden>
+  <div id="mensaje-filtro" hidden>No hay coincidencias. Se mantiene el trazado anterior.</div><div class="estimacion-abierta"><span id="titulo-canal"></span><strong id="mn-viaje"></strong><small id="referencia-viaje"></small></div>
+  <div id="viaje-grafico"></div>
+  <div class="viaje-controles"><span id="rapidez-lectura"></span><label id="dist-las">Punto del canal<select id="km-las"></select></label></div>
+  <p id="cierre-vista"></p><p id="lectura-toma"></p>
+  <button class="more" id="detalle-red">Ver la ficha y comparar canales →</button>
+ </div>
+ <div id="ficha-bocatoma" class="pt-data" hidden>
+        <b id="detalle-tit"></b>
+        <strong id="detalle-valor"></strong>
+        <div id="lectura-tramos"></div><div id="detalle-mini" aria-label="Evolución de la estimación"></div>
+        <span id="detalle-txt"></span>
+        <button class="more" data-go="canal" id="detalle-canal">Comparar escenarios de riego →</button>
+        <button class="more" data-go="mar" id="detalle-mar">Explorar la mezcla en el mar →</button>
+      </div>
+      <div class="pt-data" id="ficha-rio">
+        <div class="metric-label">Manganeso estimado<button aria-label="Acerca de la simulación" data-info="simulacion"><svg class="ico" aria-hidden="true"><use href="#ic-info"/></svg></button></div>
+        <div class="metric"><strong id="mn">—</strong> mg/L<span id="metric-when"></span></div>
+        <div id="riesgo-mn"><b></b><small>Referencia para riego · 0,20 mg/L</small></div><p class="evolucion">Cómo varió en este punto</p><div id="mini" aria-label="Serie temporal de manganeso simulado"></div>
+      </div>
+      <div class="pt-bottom">
+        <div class="peak"><span><svg class="ico" aria-hidden="true"><use href="#ic-trend"/></svg>Máximo simulado</span><button id="peakSim" title="Ir al máximo simulado"></button></div>
+        <div class="peak"><span><svg class="ico" aria-hidden="true"><use href="#ic-matraz"/></svg>Máximo medido · SMA</span><b id="peakObs"></b></div>
+        <div class="site-note" id="siteNote"></div>
+        <button class="more" id="moreData">Ver mediciones <svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+      </div>
+    </aside>
+  </div>
+  <div class="under-map"><span class="symbols"><span id="leyenda-tramo"></span></span></div>
+  <div class="puentes"><h2>Del río a los canales y al mar</h2><p>En <button data-go="regantes" class="actualidad">Canales</button> se pueden comparar las captaciones del río. Aquí se detalla el caso de Las Mercedes, cuya toma se cerró el 19 de diciembre. La cifra del canal supone que siguió abierta. Elige una tarjeta para ver el análisis correspondiente.</p></div>
+<div class="travesia" data-serie="inicio"><button data-go="canal" data-zona="toma"><span>Mapocho en la bocatoma<svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></span><strong></strong><i></i><em></em></button><button data-go="canal" data-zona="canal"><span>Las Mercedes con la toma abierta<svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></span><strong></strong><i></i><em></em></button><button data-go="mar" data-zona="rio"><span>Maipo en Llolleo<svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></span><strong></strong><i></i><em></em></button><button data-go="mar" data-zona="mar"><span>Océano Pacífico<svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></span><strong></strong><i></i><em></em></button></div>
+<div class="agro-portada">
+ <div><span>Riego y agricultura · 22 de diciembre</span><h3>¿Cómo afecta el cierre de las bocatomas a los agricultores?</h3>
+ <p>La DGA informó que se cerraron <b>19 bocatomas</b>. Curacaví y María Pinto reúnen el <b>63 % de los frutales</b> de las ocho comunas analizadas. Los agricultores que dependen de Las Mercedes necesitan otra fuente de agua mientras el canal siga cerrado.</p></div>
+ <div><button class="more" data-go="regantes">Explorar los 906 registros →</button><button class="more" data-go="af-cultivos">Ver los cultivos de ocho comunas →</button></div></div>
+<div class="quick"><strong>Impacto y recuperación</strong><button data-go="af-vida"><svg class="ico" aria-hidden="true"><use href="#ic-pez"/></svg>Agua dulce</button><button data-go="af-mar"><svg class="ico" aria-hidden="true"><use href="#ic-ola"/></svg>Especies marinas</button><button data-go="af-plantas"><svg class="ico" aria-hidden="true"><use href="#ic-planta"/></svg>Plantas acuáticas</button><button data-go="af-cultivos"><svg class="ico" aria-hidden="true"><use href="#ic-vaina"/></svg>Cultivos y riego</button><button data-go="du-meses"><svg class="ico" aria-hidden="true"><use href="#ic-tiempo"/></svg>Recuperación</button></div>
+  <div class="puentes"><h2>Qué se registró durante el derrame</h2></div><div class="overview" aria-label="Resumen del derrame">
+    <button data-go="datos-descarga"><span><svg class="ico" aria-hidden="true"><use href="#ic-gota"/></svg>Descarga de agua con metales <svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></span>
+    <b>334.000 <small>m³</small></b><em>Es el volumen que la empresa informó en su último balance. El modelo estima por separado las horas que faltan.</em></button>
+    <button data-go="datos-historico" class="comparejump"><span><svg class="ico" aria-hidden="true"><use href="#ic-matraz"/></svg>Manganeso en Junta Molina <svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></span>
+    <b>95,25 <small>mg/L</small></b><em>La concentración máxima medida fue casi 149 veces la mediana previa al derrame (0,64 mg/L).</em></button>
+    <button data-go="af-cultivos" class="fieldjump"><span><svg class="ico" aria-hidden="true"><use href="#ic-leaf"/></svg>Límite de manganeso para riego <svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></span>
+    <b>41 de 41 <small>muestras</small></b><em>En Junta Molina, todas las muestras del río superaron el límite de 0,20 mg/L para riego.</em></button>
+    <button data-go="datos-dga" class="dgajump"><span><svg class="ico" aria-hidden="true"><use href="#ic-flow"/></svg>pH en Los Almendros <svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></span>
+    <b>7,35 <small>última lectura</small></b><em>El 19 de diciembre marcaba 4,30. El pH por sí solo no indica cuánto manganeso queda.</em></button>
+  </div>
+  <section class="elevation" id="perfil-elevacion">
+    <div><h2><svg class="ico" aria-hidden="true"><use href="#ic-terrain"/></svg>Desde la cordillera hasta el mar</h2><p>El agua desciende desde unos <b>2.700 metros de altitud</b> hasta el océano Pacífico. Más de la mitad de ese desnivel se concentra en los primeros 30 kilómetros.</p><button class="more" data-go="alcance">Ver hasta dónde llegó el manganeso <svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></button></div>
+    <div data-draw="relieve" data-source="relieve"></div>
+  </section>
+  <section class="context" id="hallazgo">
+    <h2>El derrame en cifras</h2>
+    <p>Entre el 25 de noviembre y el 20 de diciembre, la mayor concentración de manganeso total se registró en Túnel Ortiga, a 800 metros de la descarga. Allí se midieron <b data-draw="kpi" data-k="mn_max"></b> mg/L y en Junta Molina el máximo fue de <b data-draw="kpi" data-k="mn_max_rmla" data-d="2"></b> mg/L. En este último punto, la concentración estimada de manganeso disuelto llegó a <b data-draw="kpi" data-k="mn_max_rio_veces_corto" data-d="1"></b> veces el valor de referencia para la exposición breve de los organismos acuáticos.</p>
+    <div class="cmp" id="comparaciones" data-draw="comparaciones" data-source="comparaciones"></div>
+  </section>
+</section>
+<dialog id="explain" aria-labelledby="info-title"><button id="close" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#ic-close"/></svg></button><h2 id="info-title"></h2><div id="info-text"></div></dialog>
+<section class="lb-sec" id="origen" hidden>
+  <h2>Cronología del derrame</h2>
+  <p class="lb-intro">El primer derrame ocurrió el 25 de noviembre de 2026. El episodio más reciente comenzó la madrugada del 19 de diciembre y duró casi 48 horas, según Anglo American.</p>
+
+<div class="lb-blq" id="datos-crono">
+    <h3><svg aria-hidden="true"><use href="#ic-reloj"/></svg>Del primer derrame a las lecturas del 22 de diciembre</h3>
+    <p class="lb-p">Las barras muestran el caudal medio de agua con metales que Los Bronces informó para cada día, en litros por segundo (L/s). El gráfico de descargas muestra por separado los aportes que el modelo estima a partir de las mediciones del río.</p>
+    <ul class="tl" data-draw="linea-tiempo" data-source="cronologia descarga"></ul>
+    <p class="lb-pie">El promedio del 20 de diciembre cubre hasta las 14:00, cuando termina el balance. La empresa informó que detuvo los vertidos a las 23:51. Para los días 21 y 22 no hay cifras de descarga en ese balance.</p>
+  </div>
+
+<div class="lb-blq" id="datos-fallas" data-embeddable>
+    <h3><svg aria-hidden="true"><use href="#ic-alerta"/></svg><span><span class="lb-sello s-dato">Informe técnico</span>¿Cómo llegó la solución ácida al estero?</span></h3>
+    <p class="lb-p">En Los Bronces se usa una solución ácida para extraer cobre del material acumulado en un botadero. El líquido que recoge el cobre se conoce como PLS y normalmente vuelve a la planta por un circuito cerrado. Con el deshielo, las piscinas perdieron capacidad para contenerlo.</p>
+    <div class="fa" data-draw="inf-fallas" data-source="inf_fallas"></div>
+    <p class="lb-pie">Según la empresa, se acumularon 12 metros de nieve en vez de los 7 habituales y era difícil prever la magnitud del deshielo. La Superintendencia del Medio Ambiente (SMA) señaló que el permiso ambiental ya contemplaba deshielos de esa magnitud y que la empresa actuó tarde.</p>
+  </div>
+
+
+
+
+
+
+
+
+
+
+<div class="lb-blq" id="datos-descarga" data-embeddable>
+    <h3><svg aria-hidden="true"><use href="#ic-barras"/></svg><span><span class="lb-sello s-modelo">Datos y estimación</span>¿Cuánta agua con metales vertió Los Bronces al estero San Francisco?</span></h3>
+    <p class="lb-p">Las barras azules indican cuántos litros de agua con metales por segundo declaró la empresa. En naranja aparece el aporte adicional que el modelo estima a partir de las muestras del río. La barra violeta representa las últimas horas sin balance.</p>
+    <p class="flow-example"><b>¿Qué pasó el 19 y el 20 de diciembre?</b> El día 19, desde la medianoche hasta las 14:00, la empresa informó un promedio de 608 L/s. Entre las 14:00 del 19 y las 14:00 del 20, informó otros 41.026 m³, unos 475 L/s en promedio.</p>
+    <p class="lb-p"><b>¿Qué se sabe de las últimas horas?</b> Entre las 14:00 y las 23:51 del día 20, el modelo prolonga el último caudal informado (451 L/s) y lo ajusta por un factor de 2,17. Así estima unos 34.700 m³ de solución ácida para ese intervalo. La empresa no publicó un balance de esas horas en los documentos consultados.</p>
+    <div class="lb-chart" data-draw="v-desc" data-source="descarga intervalo_estimado">—</div>
+    <p class="lb-pie"><b>¿Qué significa el aporte en naranja?</b> Entre el 25 y el 27 de noviembre, el modelo estima un aporte adicional de 57.300 m³, según la mediana de las simulaciones. Desde el 7 de diciembre, el modelo estima otro aporte equivalente a 37.300 m³. Podría deberse a filtraciones o a manganeso que volvió al agua desde el lecho. Por eso no se puede sumar todo ese volumen a los 334.000 m³ declarados y atribuirlo a nuevos vertidos. Las barras muestran la simulación que mejor reproduce las muestras.</p>
+  </div>
+</section>
+
+<section class="lb-sec" id="medido" hidden>
+  <h2>Calidad del agua antes y durante el derrame</h2>
+  <p class="lb-intro">La empresa entregó a la Superintendencia del Medio Ambiente (SMA) los resultados de las muestras que tomó en 2026. Las más recientes son del 20 de diciembre, aunque la fecha varía según el lugar y el parámetro.</p>
+
+<div class="lb-blq" id="datos-dga">
+  <h3><svg aria-hidden="true"><use href="#ic-ola"/></svg><span><span class="lb-sello s-dato">DGA</span>¿Qué cambió en Los Almendros?</span></h3>
+  <p class="lb-p">El 19 de diciembre a las 10:44, la estación registró un pH de 4,30 y una conductividad de 1.725,6 µS/cm. El 22 a las 10:44, el agua era menos ácida y conducía menos electricidad. Estas lecturas por sí solas no indican cuánto manganeso quedó en el río.</p>
+  <div class="metrics three"><div><span>pH del agua</span><b>7,35</b><em>El pH subió desde 4,30</em></div><div><span>Conductividad</span><b>301,2 <small>µS/cm</small></b><em>Antes registraba 1.725,6 µS/cm</em></div><div><span>Caudal del río</span><b>17,37 <small>m³/s</small></b><em>El 19 a las 10:44 era de 18,24 m³/s</em></div></div>
+  <div class="lb-dos dga-pair"><div><h4>Acidez del agua</h4><div class="lb-chart" data-draw="v-dga-ph" data-source="dga_lecturas"></div></div><div><h4>Conductividad del agua</h4><div class="lb-chart" data-draw="v-dga-ce" data-source="dga_lecturas"></div></div></div>
+  <p class="lb-pie">Lecturas preliminares de la Dirección General de Aguas (DGA) cada 30 minutos, recopiladas por <a href="https://mineriatransparente.cl/data/los-bronces/dga/datos_dga_mapocho.xlsx" target="_blank" rel="noopener">Minería Transparente</a> bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>. Última lectura del 22 de diciembre de 2026 a las 10:44.</p>
+</div>
+<div class="lb-blq" id="datos-historico" data-embeddable>
+    <h3><svg aria-hidden="true"><use href="#ic-matraz"/></svg>¿Cuánto cambió la calidad del agua?</h3>
+    <p class="lb-p">Elige un punto de muestreo y un parámetro para comparar la última medición con los valores registrados en ese mismo lugar antes del 25 de noviembre.</p>
+    <div class="lb-ctrl">
+      <label>Punto <select data-st="cmppt" data-redraw="antes" aria-label="Punto de comparación"><option value="SF-VTO">Túnel Ortiga</option><option value="SF-PMS">Paso Marchant</option><option value="SF-AYL">Antes de Yerba Loca</option><option value="RM-LA" selected>Junta Molina</option><option value="YL-ASF">Yerba Loca (control)</option></select></label>
+      <label>Parámetro <select data-st="hpar" data-redraw="v-est,v-hist,antes" aria-label="Parámetro de comparación"><option value="mn" selected>Manganeso total</option><option value="cu">Cobre total</option><option value="so4">Sulfato</option><option value="ph">pH</option><option value="fe">Hierro total</option><option value="as">Arsénico total</option><option value="al">Aluminio total</option><option value="zn">Zinc total</option><option value="cl">Cloruro</option><option value="ce">Conductividad</option></select></label>
+    </div>
+    <div data-draw="antes" aria-live="polite"></div>
+    <div class="hist-dga">
+      <h3><svg aria-hidden="true"><use href="#ic-libro"/></svg>Registros históricos de la Dirección General de Aguas (DGA)</h3>
+      <div class="lb-ctrl"><label>Estación <select data-draw="v-est" data-st="est" data-redraw="v-hist" data-source="dga_anual" aria-label="Estación de la DGA"></select></label></div>
+      <p class="lb-p" id="dga-note"></p>
+      <div class="lb-chart" data-draw="v-hist" data-source="dga_anual">—</div>
+    </div>
+  </div>
+<div class="lb-blq" id="datos-calidad" data-embeddable>
+    <h3><svg aria-hidden="true"><use href="#ic-matraz"/></svg><span><span class="lb-sello s-dato">Medición</span>¿Cómo variaron las mediciones en cada punto?</span></h3>
+    <div class="lb-ctrl">
+      <label>Parámetro <select data-st="par" data-redraw="v-umb,v-serie" aria-label="Parámetro"><option value="mn" selected>Manganeso total</option><option value="mn_dis">Manganeso disuelto</option><option value="cu">Cobre total</option><option value="so4">Sulfato</option><option value="ph">pH</option><option value="fe">Hierro total</option><option value="ce">Conductividad</option></select></label>
+      <label>Comparar con <select data-draw="v-umb" data-st="umb" data-redraw="v-serie" data-source="excedencias" aria-label="Umbral de comparación"></select></label>
+    </div>
+    <div class="lb-chart" data-draw="v-serie" data-source="mediciones excedencias">—</div>
+    <p class="lb-pie">Salvo en el gráfico de pH, cada marca del eje vertical representa diez veces el valor de la anterior. Esta escala permite comparar las concentraciones bajas con los máximos del derrame.</p>
+  </div>
+
+<div class="lb-blq" id="an-excedencias" data-embeddable>
+    <h3><svg aria-hidden="true"><use href="#ic-alerta"/></svg><span><span class="lb-sello s-dato">Mediciones</span>¿Cuántas muestras quedaron fuera de los límites?</span></h3>
+    <p class="lb-p">La tabla incluye las muestras tomadas desde el 25 de noviembre. Cuando hay un límite máximo, la tabla muestra el resultado de dividir la medición más alta por ese límite.</p>
+    <div class="lb-ctrl"><label>Parámetro <select data-st="epar" data-redraw="a-exc" aria-label="Parámetro"><option value="mn" selected>Manganeso total</option><option value="cu">Cobre total</option><option value="so4">Sulfato</option><option value="ph">pH</option><option value="fe">Hierro total</option></select></label></div>
+    <div class="lb-scroll"><table class="lb-t" data-source="excedencias" data-row-key="clave"><thead><tr><th data-field="lugar">Punto</th><th data-field="umbral">Límite de referencia</th><th class="lb-num" data-field="limite">Valor</th><th class="lb-num" data-field="n">Muestras</th><th class="lb-num" data-field="pct_fuera">Fuera del límite</th><th class="lb-num" data-field="veces_sobre">Máximo ÷ límite</th><th data-field="estado">Estado</th></tr></thead><tbody data-draw="a-exc"></tbody></table></div>
+  </div>
+
+<div class="lb-blq" id="an-parametros" data-embeddable>
+    <h3><svg aria-hidden="true"><use href="#ic-barras"/></svg><span><span class="lb-sello s-dato">Mediciones</span>¿Qué otras sustancias aumentaron en el río?</span></h3>
+    <p class="lb-p">Desde enero de 2026, la empresa mide 86 parámetros en cada punto. Las barras comparan el valor máximo durante el derrame con la mediana de los meses anteriores. Las más claras corresponden a sustancias que antes casi siempre estaban por debajo del límite de detección. En esos casos, el aumento real podría ser mayor.</p>
+    <div class="lb-ctrl"><label>Punto <select data-st="opt" data-redraw="a-otros" aria-label="Punto de control"><option value="SF-VTO">Túnel Ortiga</option><option value="SF-PMS" selected>Paso Marchant</option><option value="SF-AYL">Antes de Yerba Loca</option><option value="RM-LA">Junta Molina</option><option value="YL-ASF">Yerba Loca (control)</option></select></label></div>
+    <div class="lb-chart" data-draw="a-otros" data-source="parametros_sma">—</div>
+  </div>
+
+<div class="lb-blq" id="datos-informe" data-embeddable>
+    <h3><svg aria-hidden="true"><use href="#ic-matraz"/></svg><span><span class="lb-sello s-dato">Informe técnico</span>Mediciones de otras instituciones</span></h3>
+    <p class="lb-p">Distintas instituciones tomaron muestras entre la cordillera y Quinta Normal. Como las fechas, los horarios y los métodos de análisis varían, comparar estos valores no permite seguir el recorrido de una misma descarga.</p>
+    <div class="lb-chart" data-draw="inf-med" data-source="inf_mediciones">—</div>
+    <div class="lb-scroll"><table class="lb-t" data-source="inf_otros_metales"><thead><tr><th>Medición</th><th>Resultado</th><th>Referencia</th></tr></thead><tbody data-draw="inf-otros"></tbody></table></div>
+  </div>
+
+<div class="lb-dos lb-blq">
+    <div id="datos-linea-mn">
+      <h3><svg aria-hidden="true"><use href="#ic-gota"/></svg><span><span class="lb-sello s-modelo">Estimación</span>Manganeso estimado en Los Almendros</span></h3>
+      <p class="lb-p">A partir de la conductividad, el modelo estimó 3,45 mg/L de manganeso el 21 de diciembre a las 09:44. Ahí termina esta serie. La franja muestra la incertidumbre de la estimación. Para las horas siguientes solo hay lecturas de otros parámetros.</p>
+      <div class="lb-chart" data-draw="v-linea-mn" data-source="dga_mn">—</div>
+    </div>
+    <div id="datos-linea-q">
+      <h3><svg aria-hidden="true"><use href="#ic-ola"/></svg><span><span class="lb-sello s-dato">Medición</span>¿Cuánta agua llevaba el Mapocho en Los Almendros?</span></h3>
+      <p class="lb-p">El 22 de diciembre a las 10:44, por Los Almendros pasaban 17,37 m³ de agua por segundo. Este es el caudal del río. En Cronología puedes consultar cuánto vertió la faena al estero.</p>
+      <div class="lb-chart" data-draw="v-linea-q" data-source="dga_lecturas">—</div>
+    </div>
+  </div>
+
+<div class="lb-blq" id="datos-cruzados"><h3>¿Cuánto manganeso se midió en cada lugar?</h3>
+<p class="lb-p">Entre el 26 de noviembre y el 1 de diciembre, el manganeso pasó de <b>10,9 a 45,05 mg/L</b> en La Disputada y de <b>1,542 a 8,233 mg/L</b> en Camino El Bajo. En Junta Molina, el máximo medido los días 19 y 20 de diciembre fue de <b>95,25 mg/L</b>, algo más del doble de los 46,98 mg/L registrados entre el 2 y el 8. El primer período tiene 13 muestras y el segundo, solo dos. Se desconoce cuánto duraron esos máximos.</p>
+<div class="lb-scroll"><table class="lb-t tabla-red"><thead><tr><th>Muestra</th><th>Lugar</th><th>Agua</th><th>Manganeso</th><th>Veces el límite de riego</th><th>Fuente</th></tr></thead><tbody id="contraste-mn"></tbody></table></div>
+<p class="lb-pie">Se compara cada muestra con los 0,20 mg/L de la NCh 1333 para riego. En Corral Quemado el municipio informó el resultado como múltiplo del límite. Una muestra del río no demuestra la concentración dentro de un canal cercano. Los resultados de la tabla se presentan por separado de la calibración del modelo.</p>
+<button class="more" data-go="regantes">Consultar las estimaciones junto a las bocatomas →</button></div>
+<div class="lb-blq" id="municipal"><h3>¿Qué otros metales se encontraron en el agua?</h3>
+<p class="lb-p">El 1 de diciembre, los nueve metales analizados en esta tabla superaron sus respectivos límites de riego en La Disputada. En Camino El Bajo, después de la confluencia con el Molina, tanto el cobre como el manganeso superaron 40 veces su límite.</p>
+<div class="lb-scroll"><table class="lb-t"><thead><tr><th>Metal</th><th>La Disputada</th><th>Corral Quemado</th><th>Camino El Bajo</th></tr></thead><tbody id="tabla-municipal"></tbody></table></div>
+<p class="lb-pie">Cada cifra indica cuántas veces se alcanzó el límite de riego para ese metal. En Camino El Bajo, la diferencia del zinc respecto del límite es menor que la incertidumbre de la medición. Resultados de AirTestLab publicados por la <a target="_blank" rel="noopener noreferrer" href="https://lobarnechea.cl/Noticias/nuevo-informe-municipal-revela-que-concentracion-de-manganeso-en-la-cuenca-del-rio-mapocho-aumento-hasta-un-434-cinco-dias-despues-de-la-emergencia-ambiental/">Municipalidad de Lo Barnechea</a>.</p></div>
+<div class="lb-blq" id="datos-prensa">
+    <h3><svg aria-hidden="true"><use href="#ic-alerta"/></svg><span><span class="lb-sello s-no">Prensa</span>Otras cifras publicadas</span></h3>
+    <p class="lb-p">Esta tabla conserva los antecedentes publicados por otras fuentes. Algunos se repiten en la comparación anterior. Cuando se desconoce el día de la muestra, se muestra la fecha de publicación.</p>
+    <div class="lb-scroll"><table class="lb-t" data-source="prensa"><thead><tr><th>Fecha</th><th>Lugar</th><th class="lb-num">Resultado (mg/L o múltiplo)</th><th>Quién midió</th><th>Fuente</th><th>Observaciones</th></tr></thead><tbody data-draw="v-prensa"></tbody></table></div>
+  </div>
+</section>
+
+<section class="lb-sec zona" id="regantes" hidden>
+ <div class="dir-head"><div><h2>Canales de riego</h2><p>En cada canal puedes ver cuánto tardaría el agua en recorrerlo y cómo se dispersarían nueve metales.</p></div><button class="more" data-csv="directorio_canales">Descargar los 906 registros ↓</button></div>
+ <div class="lb-blq red-titulo">
+ <div class="alerta-pulso"><span>Simulación hipotética</span><div><b>Faltan mediciones para reconstruir el avance dentro de cada canal.</b> Las cifras suponen que circula agua y que los metales entran al inicio del tramo. No confirman que el derrame haya llegado a ese lugar.</div></div>
+ <div class="red-filtros">
+ <label>Buscar entre 906 registros<input type="search" id="buscar-red" placeholder="Nombre del canal, ramal o asociación"></label>
+ <label>Río o sistema<select id="rio-red"><option value="">Toda la cuenca del Maipo</option><option value="Mapocho">Río Mapocho · 87</option><option value="San Francisco">San Francisco · 6</option><option value="Maipo">Maipo, tercera sección · 49</option><option value="@mall">Mallarauco · 12 canales</option><option value="@primera">Primer tramo del Mapocho</option><option value="@tercera">Tercera sección del Mapocho</option><option value="@san">San Carlos y sus derivados</option></select></label>
+ <label>Tipo de registro<select id="tipo-red"><option value="todo">Todos los registros</option><option value="directo">Captaciones directas</option><option value="ramal">Ramales y derivados</option><option value="modelo">Con estimación en el río</option><option value="viaje">Con trayecto desde la toma</option><option value="cierre">Con aviso de cierre en la zona</option></select></label>
+ <button id="limpiar-red" class="more">Limpiar filtros</button></div>
+ <div class="atajos-dir" id="atajos-dir" data-rapidos></div>
+ <div id="sim-resumen"><div id="sim-encabezado"></div><div class="salida-pulso"></div><div id="sim-derrame"></div></div>
+ <div class="red-cuerpo">
+ <div><div class="red-cuenta" id="cuenta-red" aria-live="polite"></div><div id="lista-red" aria-label="Canales y ramales"></div></div>
+ <div class="red-mapa">
+ <div class="cabeza-sim"><div><b id="sim-nombre"></b><small id="sim-sub"></small></div><div class="metal-mapa"><label>Metal disuelto<select id="sim-metal"><option>Manganeso</option><option>Cobre</option><option>Aluminio</option><option>Hierro</option><option>Zinc</option><option>Cobalto</option><option>Plata</option><option>Níquel</option><option>Cadmio</option></select></label><button class="more" id="centrar-red">Ver toda la red</button></div></div>
+ <div id="claves-red"><div id="clave-red-rio"></div><div id="clave-red-local"></div></div>
+ <div id="mapared" data-draw="mapared" aria-label="Avance simulado del pulso en el canal"></div>
+ <div id="pie-sim"><div id="lectura-animada"></div>
+ <p id="texto-claves"></p>
+ <div class="control-tiempo"><button type="button" id="sim-play" aria-label="Reproducir simulación">▶</button><button id="sim-inicio" title="Volver al inicio" aria-label="Volver al inicio">↺</button><input id="sim-tiempo" type="range" min="0" max="1000" step="1" value="500" aria-label="Tiempo desde el ingreso hipotético al tramo"><output id="sim-reloj"></output></div>
+ </div></div></div>
+ <div id="sim-controles">
+ <h3>¿Cómo cambia la concentración a lo largo del canal?</h3>
+ <p class="sim-relato" id="sim-frase"></p>
+ <div class="metal-scroll"><table id="sim-tabla"></table></div>
+ <p class="nota-sim" id="sim-origen"></p>
+ <div class="sim-enlaces"><button class="more" data-csv="pulso_canal">Descargar la serie del metal seleccionado ↓</button><button class="more" data-csv="resultados_metales">Descargar las 8.154 simulaciones ↓</button><button class="more" data-csv="viajes_22">Descargar los 107 escenarios con toma abierta ↓</button></div>
+  <details><summary>Qué calcula la simulación y qué se desconoce</summary>
+ <p>El pulso representa una descarga breve. Su centro avanza con el agua y su concentración máxima disminuye al dispersarse. El cálculo empieza en el extremo del tramo dibujado, a la hora cero del ejercicio. Ese reloj es independiente de la fecha del derrame.</p>
+ <p>Se usa el segmento continuo más largo de cada trazado. El sentido se orienta hacia el interior del canal si se reconoce una toma o conexión cercana. Cuando falta ese dato se usa el orden de los vértices. Para Lo Matta se ilustra un tramo hipotético de 5 km, sin ubicación geográfica.</p>
+ <p id="seccion-hidraulica"></p>
+ <p>Se usa una sección trapezoidal de talud 1 a 1. Cuando faltan aforos, el modelo supone una pendiente de 0,05 % y una rugosidad de Manning de 0,025. Estima la velocidad media como R<sup>2/3</sup>√S/n y el caudal como el área mojada multiplicada por esa velocidad. R es el radio hidráulico. Las dimensiones dependen del tipo de canal y son ilustrativas. <a href="https://www.fao.org/fishery/docs/CDrom/FAO_Training/FAO_Training/General/x6708s/x6708s08.htm" target="_blank" rel="noopener">Método de la FAO</a>.</p>
+ <p>En Las Mercedes se usa la <a href="https://es.wikipedia.org/wiki/Canal_Las_Mercedes#Caudal_y_r%C3%A9gimen" target="_blank" rel="noopener">media histórica de Carena</a> de 10,16 m³/s como referencia. La velocidad se obtiene al dividir ese caudal por la sección supuesta. Se desconoce el caudal real durante el derrame.</p>
+ <p>En los 107 puntos con una ruta desde la toma se calcula por separado cuánto manganeso total habría llegado desde el río si la toma hubiera seguido abierta. Se aplica a toda la ruta la velocidad estimada para el tramo de destino y se desplaza la serie del río por el tiempo de viaje, sin pérdidas ni mezcla. La tabla de nueve metales usa otro escenario, una descarga breve al comienzo de cada tramo.</p>
+ <p>El modelo de transporte supone un cauce uniforme con velocidad constante y dispersión longitudinal supuesta de 5 m²/s. Para una distancia x en metros y un tiempo t en segundos, σ² = σ₀² + 2Dt y C = C₀(σ₀/σ) exp[−(x − vt)²/(2σ²)]. El ancho inicial σ₀ equivale al 6 % del tramo, con un máximo de 100 m. La concentración representa el aporte hipotético sobre un fondo de cero.</p>
+ <p>Los nueve metales se tratan como trazadores disueltos conservativos. Con iguales supuestos siguen la misma trayectoria. No se modelan reacciones químicas, sedimentación, adsorción, aportes laterales, compuertas ni reparto entre predios. El cálculo omite la concentración de fondo. El resultado no sirve para decidir si se puede regar.</p>
+ <p>Consulta las referencias sobre <a href="https://pubs.usgs.gov/publication/70019464" target="_blank" rel="noopener">tiempos de viaje y dispersión del USGS</a> y sobre <a href="https://www.egr.msu.edu/igw/testing/dispersion%20in%20uniform%20flow%20without%20teta.pdf" target="_blank" rel="noopener">transporte de un pulso gaussiano</a>.</p>
+ </details></div>
+ <div id="dosis-red"><h3>¿Qué se sabe del derrame en este sector?</h3>
+ <div id="red-info" aria-live="polite"></div>
+ <div id="reloj-derrame"><output></output><input aria-label="Hora del modelo del río frente a la toma" type="range" min="0" max="332" value="332" step="1"></div>
+ <div class="lb-chart" data-draw="serie-red" data-source="red_mn"></div>
+ <div id="red-lectura"></div><button class="abrir-viaje" id="abrir-viaje">Ver el escenario del derrame con la toma abierta →</button></div>
+ <div class="red-links"><button class="more" data-go="canal">Cierre de Las Mercedes →</button><button class="more" data-go="af-cultivos">Cultivos y riego →</button></div>
+ <details><summary>Catastro, fuentes y cobertura del modelo del río</summary>
+ <p>La CNR identifica <b>904 trazados</b> con código de cuenca 057. Se añadió el recorrido de Cauce Unión del mapa de la Asociación de Canalistas de Mallarauco y la ficha de Lo Matta del primer tramo del Mapocho. Algunos trazados son partes de un mismo sistema. El listado no equivale al número de captaciones ni de canales activos.</p>
+ <p>Entre los <b>142 trazados</b> del San Francisco, el Mapocho y la tercera sección del Maipo hay 42 captaciones directas y 100 ramales. Se pudieron asociar 41 bocatomas. El modelo del río permite estimar la concentración junto a 35 y simular el viaje desde la toma hasta 107 destinos, incluida la red de ramales. El <a href="https://dprmetropolitana.dpr.gob.cl/2026/12/21/delegacion-presidencial-rm-gestiona-emergencia-agricola-regional-por-restriccion-de-riego-en-el-rio-san-francisco/" target="_blank" rel="noopener">anuncio de los 19 cierres</a> no individualiza cada toma.</p>
+ <p>Los nombres y la estructura de los sistemas se contrastaron con la <a href="https://jmapocho.cl/usuarios/" target="_blank" rel="noopener">Junta del primer tramo</a>, la <a href="https://riomapochoterceraseccion.cl/quienes-somos/" target="_blank" rel="noopener">Junta de la tercera sección</a> y la <a href="https://canalmallarauco.cl/quienes-somos/" target="_blank" rel="noopener">Asociación de Canalistas de Mallarauco</a>. Los nombres alternativos permiten buscar un mismo trazado por su nombre de uso local.</p>
+<p class="lb-p">La <a target="_blank" rel="noopener noreferrer" href="https://riomapochoterceraseccion.cl/secciones-del-rio-mapocho/">Junta de Vigilancia de la Tercera Sección</a> describe aportes de agua tratada desde La Farfana y El Trebal. Su importancia varía entre las captaciones de Las Mercedes, Esperanza Alto y Mallarauco. El cálculo entre puntos del río no reproduce esas mezclas en cada compuerta.</p>
+ <p class="lb-p"><a href="https://ide.minagri.gob.cl/descarga-de-capas-shp/aguas-continentales/" target="_blank" rel="noopener noreferrer">La Comisión Nacional de Riego</a> registra 6 trazados asociados al San Francisco, 87 al Mapocho y 49 a la tercera sección del Maipo. Se incluyeron los registros de estas tres fuentes en la cuenca 057. Un mismo sistema puede tener más de un trazado. El canal San Carlos aporta agua al Mapocho. Su ficha muestra una descarga local hipotética. La concentración del Mapocho queda fuera de ese cálculo.</p>
+ <p class="lb-p">Se cruzaron los códigos de los canales de 2020 con las bocatomas de 2021. Usamos las coordenadas Este y Norte declaradas en PSAD56, huso 19 sur, y las contrastamos con el trazado de los canales. Para Las Mercedes se mantuvo el punto de referencia de la ficha individual. Las ubicaciones son aproximadas.</p>
+ <p class="lb-p">Para cada bocatoma se proyectó su ubicación sobre el río. Como criterio de esta aplicación se omitió el cálculo si faltaba una coordenada, si la separación superaba 500 m o si el punto del Maipo quedaba antes de la confluencia. Se interpoló el manganeso total entre los dos puntos vecinos de la simulación en escala logarítmica. En cada ramal se muestra la referencia de su matriz cuando se pudo identificar.</p><p class="lb-p">En el mapa inicial también puedes simular el viaje con la toma abierta. Hay una ruta continua hasta un punto de referencia en 107 de los 142 trazados. En cada caso se usa el punto medio de la línea más larga del trazado y se busca la conexión más corta desde la bocatoma a través de sus canales de origen. Se admiten separaciones de hasta 60 m entre extremos y trazados y de 250 m entre la toma y su canal. En Las Mercedes puedes elegir otros puntos. El tiempo de viaje depende de la velocidad que elijas. La concentración estimada en destino es la que tenía el río al entrar el agua, sin considerar pérdidas, dilución ni retención.</p>
+ <p class="lb-p">Se compara el máximo anterior al 19 con el máximo desde ese día. El cambio puede deberse a varios pulsos, la mezcla de aguas y el tiempo de tránsito. No permite atribuir toda la diferencia a una sola descarga. Se necesitarían aforos, horarios de apertura, muestras y datos de reparto para estimar cuánto llegó a cada predio.</p>
+ </details></div>
+ <div class="lb-blq" id="red-comparar">
+  <h3>¿En qué puntos del río se concentra más manganeso?</h3>
+  <p class="lb-p">Cada fila representa el agua del río frente a una bocatoma. Se comparan las 35 ubicaciones con estimación fluvial, incluso si se informó del cierre de la captación. El reloj corresponde al derrame y es independiente del ejercicio hipotético. Selecciona el nombre de un canal para ubicarlo en el mapa.</p>
+  <div class="red-ranking"><label>Ordenar por <select id="orden-red"><option value="actual">Concentración a la hora elegida</option><option value="antes">Máximo antes del 19 de diciembre</option><option value="despues">Máximo desde el 19 de diciembre</option><option value="km">Distancia desde Los Bronces</option></select></label><b id="red-hora"></b></div>
+  <div class="lb-scroll red-tabla"><table class="lb-t"><thead><tr><th>Canal</th><th>Origen</th><th>Km de río</th><th>Hora elegida</th><th>Máximo antes del 19</th><th>Máximo desde el 19</th></tr></thead><tbody id="ranking-red"></tbody></table></div>
+  <p class="lb-pie">Las concentraciones se expresan en mg/L. Las barras comparan los valores simulados entre sí. El color no indica si el agua es apta para riego.</p>
+ </div>
+</section>
+<section class="lb-sec" id="alcance" hidden>
+<h2>¿Cómo avanzó el manganeso por el río y hacia el mar?</h2>
+<p class="lb-intro">La barra permite comparar el río y la desembocadura a una misma hora. En <button class="actualidad" data-go="regantes">Canales</button> puedes elegir el recorrido de riego que te interesa. Las Mercedes tiene además un análisis de cierre con antecedentes de su bocatoma.</p>
+<div class="reloj-zona"><output></output><input type="range" min="0" max="332" value="332" step="1" aria-label="Hora de la simulación en pasos de dos horas"></div><div class="travesia" data-serie="analisis"><button data-go="canal" data-zona="toma"><span>Mapocho en la bocatoma<svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></span><strong></strong><i></i><em></em></button><button data-go="canal" data-zona="canal"><span>Canal de las Mercedes<svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></span><strong></strong><i></i><em></em></button><button data-go="mar" data-zona="rio"><span>Maipo en Llolleo<svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></span><strong></strong><i></i><em></em></button><button data-go="mar" data-zona="mar"><span>Océano Pacífico<svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></span><strong></strong><i></i><em></em></button></div><div class="lb-subtabs" role="tablist" aria-label="Alcance del derrame">
+ <button class="lb-subtab lb-on" role="tab" aria-selected="true" data-sub="recorrido">Río</button>
+ <button class="lb-subtab" data-go="regantes">Ver todos los canales →</button>
+ <button class="lb-subtab" role="tab" aria-selected="false" data-sub="canal">Cierre de Las Mercedes</button>
+ <button class="lb-subtab" role="tab" aria-selected="false" data-sub="mar">Mar</button></div><div class="lb-sub" id="recorrido"><p class="lb-p">Desde Los Bronces hasta la desembocadura hay 217 km de cauce. Las últimas muestras de laboratorio de la serie de la SMA se tomaron en Junta Molina, a 29,39 km del vertido. Aguas abajo, el modelo usa caudales supuestos.</p>
+<div class="lb-blq" id="tiempo-dias" data-embeddable>
+      <h3><svg aria-hidden="true"><use href="#ic-ola"/></svg><span><span class="lb-sello s-modelo">Modelo calibrado</span>El recorrido de la descarga</span></h3>
+      <p class="lb-p">La concentración cambia a medida que el agua avanza por el río. Los afluentes diluyen el manganeso y parte del metal queda retenida en el cauce. Por eso el color puede variar de un tramo a otro incluso mientras la faena sigue descargando.</p>
+      <p class="lb-p"><b>¿Por qué no se ve todo el río en rojo?</b> El rojo indica al menos 50 mg/L de manganeso. El 19 de diciembre a las 14:00, el modelo estimaba 353 mg/L en Túnel Ortiga y 56,8 mg/L en Junta Molina. A esa misma hora, en la confluencia con el Maipo estimaba apenas 0,51 mg/L.</p>
+      <p class="lb-p">El 22 de diciembre a las 06:00, la concentración simulada había bajado a 1,24 mg/L en Junta Molina y subido a 12,4 mg/L en la confluencia con el Maipo. La diferencia refleja el tiempo que tarda el agua en recorrer el cauce.</p>
+      <div class="lb-ctrl">
+        <label>Punto <select data-st="dpt" data-redraw="t-dias" aria-label="Punto del río"><option value="DGA-LA">Los Almendros, km 36</option><option value="C-ARR" selected>El Arrayán, km 40</option><option value="COL">Estero Colina, km 81</option><option value="MAI">Junta con el Maipo, km 129</option><option value="MAR">Desembocadura, km 217</option></select></label>
+        <label>Parámetro <select data-st="dpar" data-redraw="t-dias" aria-label="Parámetro"><option value="mn" selected>Manganeso total</option><option value="cu">Cobre total</option><option value="so4">Sulfato</option></select></label>
+      </div>
+      <div class="lb-chart" data-draw="t-dias" data-source="simulacion mediciones">—</div>
+    </div>
+
+<div class="lb-blq" id="an-perfil" data-embeddable>
+    <h3><svg aria-hidden="true"><use href="#ic-mapa"/></svg><span><span class="lb-sello s-modelo">Modelo calibrado</span>Concentración máxima a lo largo del río</span></h3>
+    <p class="lb-p">La zona gris comienza donde termina la serie de muestras. En ese tramo el modelo usa caudales estimados. Los puntos de prensa corresponden a un solo día y su ubicación es aproximada.</p>
+    <div class="lb-chart" data-draw="a-perfil" data-source="perfil prensa">—</div>
+  </div>
+
+<div class="lb-blq" id="an-modelo" data-embeddable>
+    <h3><svg aria-hidden="true"><use href="#ic-lupa"/></svg><span><span class="lb-sello s-modelo">Modelo calibrado</span>¿Cuánto se acercan las simulaciones a las mediciones?</span></h3>
+    <p class="lb-p">La franja azul abarca el 90 % central de las 100 simulaciones que mejor se ajustaron a los datos. Si el modelo reflejara bien la incertidumbre, esperaríamos encontrar dentro de esa franja unas 9 de cada 10 mediciones. La tabla muestra cuántas quedaron dentro en cada punto.</p>
+    <div class="lb-ctrl">
+      <label>Punto <select data-st="spt" data-redraw="a-sim" aria-label="Punto de control"><option value="SF-VTO">Túnel Ortiga</option><option value="SF-PMS">Paso Marchant</option><option value="SF-AYL">Antes de Yerba Loca</option><option value="RM-LA" selected>Junta Molina</option></select></label>
+      <label>Parámetro <select data-st="spar" data-redraw="a-sim" aria-label="Parámetro"><option value="mn" selected>Manganeso total</option><option value="cu">Cobre total</option><option value="so4">Sulfato</option></select></label>
+    </div>
+    <div class="lb-chart" data-draw="a-sim" data-source="simulacion mediciones">—</div>
+    <div class="lb-scroll"><table class="lb-t" data-source="ajuste" data-row-key="punto,param"><thead><tr><th data-field="lugar">Punto</th><th data-field="param">Parámetro</th><th class="lb-num" data-field="n">Muestras</th><th class="lb-num" data-field="pct_en_banda">Dentro de la franja</th><th class="lb-num" data-field="factor_error">Error típico</th><th class="lb-num" data-field="sesgo_factor">Sesgo</th><th data-field="entra_al_puntaje">¿Se usó para calibrar?</th></tr></thead><tbody data-draw="a-aj"></tbody></table></div>
+    <p class="lb-pie">Un error típico de 2× significa que la estimación suele diferir de la medición por un factor de dos. El sesgo se calcula dividiendo cada estimación por la medición correspondiente y tomando la mediana. Un sesgo mayor que 1 indica que el modelo tiende a sobreestimar. Si es menor que 1, tiende a subestimar.</p>
+  </div>
+
+</div>
+<div class="lb-sub zona" id="canal" hidden>
+ <div class="lb-blq"><h3>¿Cuánto manganeso habría entrado al canal con y sin cierre?</h3>
+ <p class="lb-p">El <b>19 de diciembre</b> se cerró la bocatoma en Maipú. Se interrumpió la captación de agua del Mapocho para regar en Curacaví y María Pinto. El cierre no permite saber cuánto manganeso quedó en el agua retenida. Según la simulación, el máximo en el río frente a la bocatoma habría ocurrido dos días después, con <b>25,58 mg/L</b>. Para comparar los escenarios se usó la media histórica de Carena (10,16 m³/s) y una velocidad estimada de 1 m/s. <b>Se desconocen el caudal captado y la hora exacta del cierre.</b></p>
+ <div class="lb-ctrl rutas-ctrl"><label>Cierre supuesto<select data-ruta="cierre"><option value="0" selected>Al comenzar el 19</option><option value="12">Al mediodía del 19</option><option value="24">Al terminar el 19</option><option value="99">Sin cierre</option></select></label><label>Tramo del canal<select data-ruta="km"><option value="0">Entrada</option><option value="5">5 km</option><option value="15">15 km</option><option value="21" selected>21 km · La Carena</option><option value="28">28 km</option><option value="50">50 km</option><option value="75">75 km</option><option value="100">100 km</option></select></label></div>
+ <div id="balance-canal" class="balance"></div>
+ <div class="lb-chart hora-curva" data-draw="onda-canal" data-source="escenario_canal"></div>
+ <p class="lb-pie" id="texto-canal"></p>
+ <details><summary>Cómo se estimó el ingreso de manganeso</summary>
+ <p class="lb-p">Para estimar la concentración del Mapocho frente a la bocatoma (km 90,47), se interpolan en escala logarítmica los valores horarios en Colina y en la confluencia con el Maipo. La estimación puede perder aumentos breves y no representa por separado la mezcla con el Zanjón de la Aguada.</p>
+ <p class="lb-p">La carga adicional se calcula desde el inicio de la simulación hasta la hora elegida. Se resta el valor inicial del río, se integra el exceso positivo por hora y se multiplica por el caudal supuesto. La simulación del Maipo mantiene los caudales originales. Cambiar la captación en este ejercicio no recalcula el flujo hacia el mar. Los extremos del día permiten comparar dos posibles horarios de cierre.</p>
+ <p class="lb-p">El ejercicio supone que el agua avanza por el canal a velocidad constante, sin nuevos aportes, pérdidas ni retención. Al cerrar la compuerta deja de entrar agua desde el río. El agua que ya circulaba puede seguir avanzando. Se desconoce cuánto quedó en los ramales o llegó a los cultivos.</p></details>
+ </div>
+ <div class="zona-top">
+  <div class="zone-map"><div id="foco-canal" data-draw="zoom-canal" data-source="canal_trazado canal_bocatoma mapa_rio" role="img" aria-label="Trazado de la Comisión Nacional de Riego desde el Mapocho hacia Curacaví y María Pinto"></div>
+   <div class="rotulo-hidrologico"></div><div class="zone-key"><span><i class="canal-key"></i>Las Mercedes · El violeta indica que falta una estimación</span><span><i class="river-key"></i>Río Mapocho</span><button class="more" id="buscar-canal">Ver en el mapa general →</button></div></div>
+  <div class="zona-nota"><h3>Del Mapocho a los valles de Curacaví y María Pinto</h3>
+    <p id="canal-origen"></p>
+    <p>El punto violeta indica el tramo elegido. La carga calculada corresponde a la entrada del canal. Para conocer la exposición de un predio se necesitan los turnos de riego, el volumen aplicado y mediciones en su ramal.</p>
+    <small><a target="_blank" rel="noopener noreferrer" href="https://ideserver.sma.gob.cl/arcgis/rest/services/IDE/Recursos_hidricos_glaciares/MapServer/3">Trazado de la CNR</a> · <a target="_blank" rel="noopener noreferrer" href="https://vlex.cl/vid/solicitud-jose-luis-benavente-1042365637">Ubicación de la bocatoma</a> · <a target="_blank" rel="noopener noreferrer" href="https://canaldelasmercedes.cl/historia/">Asociación de Canalistas</a></small>
+  </div>
+ </div>
+ <div class="lb-blq">
+   <h3><svg class="ico" aria-hidden="true"><use href="#ic-matraz"/></svg>¿Qué se encontró en la bocatoma?</h3>
+   <p class="lb-p">Según un documento que difundió Radio ADN, en una muestra del <b>2 de diciembre</b> se encontraron cuatro metales por encima de los límites para riego. La concentración de manganeso fue <b>27,8 veces</b> el límite.</p><p class="flow-example" id="contraste-toma"></p>
+   <div class="metal-table" data-draw="metales-canal" data-source="canal_metales"></div>
+   <p class="lb-pie">Las barras comparan cada concentración total con su límite de riego según la NCh 1333. Estos resultados provienen de <a target="_blank" rel="noopener noreferrer" href="https://www.adnradio.cl/2026/12/16/contaminacion-del-mapocho-revelan-que-seremi-habria-detectado-metales-sobre-la-norma-pese-a-que-autoridad-asegura-no-tener-datos/">un documento citado por ADN</a>. Se presentan separados de las mediciones que la empresa entregó a la SMA.</p>
+ </div>
+ <div class="lb-blq"><h3><svg class="ico" aria-hidden="true"><use href="#ic-reloj"/></svg>¿Qué se sabe del agua de riego?</h3>
+  <div class="hitos">
+   <article><b>2 de diciembre · Bocatoma</b><p>La muestra corresponde a la entrada del canal. Para conocer la exposición de los cultivos hay que saber si se regó ese día, en qué predios y con qué volumen de agua.</p><a target="_blank" rel="noopener noreferrer" href="https://www.adnradio.cl/2026/12/16/contaminacion-del-mapocho-revelan-que-seremi-habria-detectado-metales-sobre-la-norma-pese-a-que-autoridad-asegura-no-tener-datos/">Radio ADN</a></article>
+   <article><b>18 de diciembre · María Pinto</b><p>La alcaldesa informó que un análisis encargado por los canalistas no detectó manganeso. La nota no precisa si se midió en el mismo punto ni el límite de detección del laboratorio.</p><a target="_blank" rel="noopener noreferrer" href="https://elmaipo.cl/contaminacion-del-mapocho-primer-estudio-en-canal-de-maria-pinto-no-detecta-manganeso-pero-falta-analisis-oficial/">El Maipo</a></article>
+   <article><b>19 de diciembre · Cierre preventivo</b><p>Se cerró la entrada de agua desde el Mapocho. El cierre limita el ingreso de agua nueva, pero no aclara qué ocurrió con el agua que ya circulaba por el canal.</p><a target="_blank" rel="noopener noreferrer" href="https://eldiariodecuracavi.cl/actualidad/ministerio-de-agricultura-decreta-emergencia-agricola-para-las-52-comunas-de-la-region-metropolitana-por-restricciones-de-riego/">El Diario de Curacaví</a></article>
+  </div>
+  <p class="flow-example"><b>¿Por qué difieren los resultados?</b> La concentración puede cambiar con el lugar y la hora de muestreo. Que un laboratorio no detecte manganeso significa que la cantidad estaba por debajo de lo que su método podía detectar. Con estos antecedentes no se puede evaluar el agua de cada predio.</p>
+  <button class="more" data-go="af-cultivos">Ver cultivos y límites de riego →</button>
+ </div>
+</div>
+<div class="lb-sub zona" id="mar" hidden>
+ <div class="lb-blq"><h3>¿Cuándo habría llegado el máximo de manganeso a cada distancia?</h3>
+ <p class="lb-p">El agua que llega a la costa se mezcla con el mar. En las últimas 24 horas, la concentración estimada en Llolleo bajó de <b>2,30 a 1,66 mg/L</b>. Aun así, el Maipo habría llevado al mar unas <b>10 toneladas adicionales</b> de manganeso sobre el aporte natural durante esas horas.</p>
+ <div class="lb-ctrl rutas-ctrl"><label>Distancia recorrida en el mar<select data-ruta="mar"><option value="1">1 km</option><option value="2">2 km</option><option value="5" selected>5 km</option><option value="10">10 km</option></select></label><label>Corriente y profundidad de mezcla<select data-ruta="mezcla"><option value="1">0,05 m/s · 2 m</option><option value="0" selected>0,15 m/s · 5 m</option><option value="2">0,30 m/s · 10 m</option></select></label></div>
+ <div id="balance-mar" class="balance"></div>
+ <div class="lb-chart hora-curva" data-draw="onda-mar" data-source="escenario_mar"></div>
+ <p class="lb-pie" id="texto-mar"></p>
+ <div class="lb-scroll"><table class="lb-t dist-mar"><thead><tr><th>Recorrido</th><th>Tiempo de viaje</th><th>Aporte a la hora elegida</th><th>Máximo hasta esa hora</th><th>Hora del máximo</th></tr></thead><tbody id="tabla-mar"></tbody></table></div>
+ <p class="flow-example"><b>¿A qué playas llegó?</b> Conocemos la distancia que recorrería el agua en cada escenario. Para identificar playas afectadas se necesitan la dirección real de las corrientes, las mareas, el viento y muestras de agua de mar.</p>
+ <details><summary>Cómo se estimó la mezcla en el Pacífico</summary>
+ <p class="lb-p">Para cada distancia se calcula cuánto tarda el agua en recorrerla y se consulta la concentración que tenía el río al salir al mar. Se resta el nivel inicial de 0,185 mg/L. Se usa el caudal del modelo en Llolleo (64,25 m³/s) y se reparte ese exceso en una capa de agua de profundidad constante.</p>
+ <p class="lb-p">La dispersión lateral se aproxima mediante la relación de <a href="https://doi.org/10.1016/0011-7471(71)90046-5" target="_blank" rel="noopener noreferrer">Okubo (1971)</a>, con una desviación inicial mínima de 15 m. La concentración en el eje de la corriente se limita al exceso en el río a la hora de salida. Se omiten el fondo natural del océano y el intercambio con los sedimentos. Los tres escenarios ilustran la sensibilidad a la corriente y a la profundidad. Faltan mediciones locales para validar los resultados.</p>
+ </details></div>
+ <div class="zona-top mar-top">
+  <div class="zone-map"><div id="foco-mar" data-draw="zoom-mar" data-source="mapa_rio" role="img" aria-label="El río Maipo y su desembocadura entre Llolleo y Santo Domingo"></div>
+   <div class="clave-oceano"><b>Mar · Aporte simulado de manganeso (mg/L)</b><span class="gradiente-mar"><i></i><span>0</span><span>0,05</span><span>0,20</span><span>0,50</span><span>1</span><span>+</span></span><small>Rumbo ilustrativo hacia el oeste. La franja no delimita playas afectadas.</small></div><div class="rotulo-hidrologico"></div><div class="zone-key"><span><i class="river-key"></i>Río Maipo</span><button class="more" id="buscar-mar">Ver el aporte al mar en el mapa →</button></div></div>
+  <div class="zona-nota datos-boca">
+   <h3><svg class="ico" aria-hidden="true"><use href="#ic-ola"/></svg>El Maipo en Llolleo</h3>
+   <div class="boca-cifra"><span>Hora seleccionada</span><b id="maipo-ahora"></b><em>En el río, antes de la mezcla</em></div>
+   <div class="boca-cifra"><span>Máximo de todo el período</span><b>2,30 <small>mg/L</small></b><em>Madrugada del 21 de diciembre</em></div>
+   <p>Los dos valores corresponden al manganeso total en agua dulce. Las fuentes consultadas aún no entregan concentraciones medidas en mar abierto.</p>
+  </div>
+ </div>
+ <div class="lb-blq"><h3><svg class="ico" aria-hidden="true"><use href="#ic-trend"/></svg>¿Cómo cambió la concentración en la desembocadura?</h3>
+ <p class="lb-p">El modelo muestra un primer aumento a finales de noviembre. El máximo simulado en Llolleo ocurrió el 21 de diciembre. Selecciona un punto en la curva para ver el recorrido del agua a esa hora en el mapa.</p>
+ <div class="lb-chart" data-draw="serie-boca" data-source="desembocadura"></div>
+ <p class="lb-pie">La línea muestra el mejor ajuste del modelo. El mapa avanza en pasos de dos horas y se abre en el momento más cercano. La concentración puede bajar aunque siga entrando manganeso al mar.</p></div>
+ <div class="lb-blq" id="an-mar" data-embeddable>
+    <h3><svg aria-hidden="true"><use href="#ic-ola"/></svg><span><span class="lb-sello s-explora">Extrapolación</span>¿Cuánto manganeso pudo llegar al mar?</span></h3>
+    <p class="lb-p">Hasta las 06:00 del 22 de diciembre, el modelo estima que llegaron a la desembocadura <b>unas 56 toneladas de manganeso por encima del aporte natural</b>. El 90 % central de las simulaciones abarca de 9,8 a 430,5 toneladas. En unos 187 km faltan muestras de laboratorio y se desconoce cuánta agua desviaron los canales.</p>
+    <div class="lb-chart" data-draw="a-mar" data-source="mar">—</div>
+  </div>
+ <div class="lb-blq" id="an-oceano"><h3>¿Cómo varía el aporte con la distancia?</h3>
+ <p class="lb-p">El gráfico sigue el agua que salió al mar en el momento de máxima concentración. Compara cuánto aporta ese mismo volumen de agua a distintas distancias bajo los tres supuestos de mezcla.</p>
+ <div class="lb-chart" data-draw="oceano" data-source="oceano"></div>
+ <p class="lb-pie">La curva azul representa la corriente de 0,15 m/s y 5 m de profundidad. La franja muestra el intervalo entre los tres escenarios. Las distancias siguen la corriente, cuya dirección se desconoce.</p></div>
+ <div class="lb-blq"><h3><svg class="ico" aria-hidden="true"><use href="#ic-matraz"/></svg>¿Qué se ha medido en la costa?</h3>
+   <div class="hitos">
+   <article><b>Agua y sedimentos del río</b><p>El 20 de diciembre, el Gobierno Regional de Valparaíso inició una campaña de muestreo en el sector de Cuncumén. Se tomaron muestras para analizar manganeso y otros metales en el bajo Maipo.</p><a target="_blank" rel="noopener noreferrer" href="https://elmaipo.cl/contaminacion-del-mapocho-mundaca-encabeza-monitoreo-del-rio-maipo-en-la-provincia-de-san-antonio/">El Maipo</a></article>
+   <article><b>Agua de mar</b><p>La Armada tomó muestras el 20 de diciembre. Se informó de vigilancia entre Santo Domingo y Algarrobo. El seguimiento de ese tramo no significa que toda esa costa esté contaminada.</p><a target="_blank" rel="noopener noreferrer" href="https://www.df.cl/regiones/valparaiso/aguas-de-color-verde-llegan-al-litora-y-encienden-preocupacion-por-los">Diario Financiero</a></article>
+   <article><b>Agua potable</b><p>Los controles del agua que se distribuye a los hogares evalúan el suministro de la red. Para conocer el estado de las playas o de los recursos pesqueros se necesitan análisis específicos.</p><a target="_blank" rel="noopener noreferrer" href="https://dprvalparaiso.dpr.gob.cl/2026/12/21/primeras-mediciones-realizadas-tras-vertimiento-de-agua-contaminada-desde-minera-los-bronces-dan-cuenta-que-en-la-region-de-valparaiso-el-agua-para-consumo-humano-no-tiene-nivel-de-contaminacion-que-a/">Delegación Presidencial de Valparaíso</a></article>
+   </div>
+ </div>
+ <div class="lb-blq"><h3><svg class="ico" aria-hidden="true"><use href="#ic-pez"/></svg>El estuario y la vida marina</h3><p class="lb-p">En la desembocadura se mezclan agua dulce y salada. Su humedal es un área de alimentación y descanso de <a target="_blank" rel="noopener noreferrer" href="https://mma.gob.cl/otorgan-reconocimiento-internacional-para-el-humedal-desembocadura-y-estuario-del-rio-maipo/">aves playeras migratorias</a>. Para evaluar el impacto hay que distinguir cuánto manganeso permanece disuelto, cuánto se deposita en el fondo y cuánto tiempo están expuestos los organismos.</p><p class="lb-p">Las cifras de la simulación no permiten afirmar que murieron peces, que se contaminaron mariscos o que una playa sea apta para el baño. Los ensayos disponibles sirven para revisar los efectos estudiados en distintas especies.</p><button class="more" data-go="af-mar">Ver ensayos con algas, anémonas, erizos y peces →</button></div>
+</div></section>
+<section class="lb-sec" id="afecta" hidden>
+  <h2>¿A quiénes pudo afectar el derrame?</h2>
+  <p class="lb-intro">Las muestras del río permiten saber qué había en el agua. Para determinar qué ocurrió con las personas, los animales o los cultivos, también necesitamos saber cuánto tiempo estuvieron expuestos y a qué concentraciones.</p>
+
+  <div class="lb-subtabs" role="tablist" aria-label="A quién afecta">
+    <button class="lb-subtab lb-on" role="tab" aria-selected="true" data-sub="af-vida">Agua dulce</button>
+    <button class="lb-subtab" role="tab" aria-selected="false" data-sub="af-mar">Especies marinas</button>
+    <button class="lb-subtab" role="tab" aria-selected="false" data-sub="af-plantas">Plantas acuáticas</button>
+    <button class="lb-subtab" role="tab" aria-selected="false" data-sub="af-cultivos">Cultivos y riego</button>
+
+    <button class="lb-subtab" role="tab" aria-selected="false" data-sub="af-personas">Salud de las personas</button>
+  </div>
+  <div class="lb-sub" id="af-vida">
+<div class="lb-blq" id="vida-bichos" data-embeddable>
+    <h3><svg aria-hidden="true"><use href="#ic-pez"/></svg><span><span class="lb-sello s-modelo">Modelo 1</span>¿Qué especies son más sensibles al manganeso?</span></h3>
+    <p class="lb-p">Las fichas en rosado indican que la concentración estimada en el río igualó o superó la del ensayo. La CL50 es la concentración a la que murió la mitad de los organismos en el laboratorio. La CE50 indica que el efecto estudiado alcanzó el 50 %. Cada ficha indica cuánto duró el ensayo.</p>
+    <div class="lb-ctrl">
+      <label>Punto <select data-st="bpt" data-redraw="bichos" aria-label="Punto de control"><option value="SF-VTO">Túnel Ortiga</option><option value="SF-PMS">Paso Marchant</option><option value="SF-AYL">Antes de Yerba Loca</option><option value="RM-LA" selected>Junta Molina</option></select></label>
+      <label>Exposición <select data-st="bexp" data-redraw="bichos" aria-label="Tipo de exposición"><option value="corto" selected>Breve · efectos agudos</option><option value="largo">Prolongada · otros efectos</option></select></label>
+    </div>
+    <div data-draw="bichos" data-source="vida_ensayos vida_modelos">—</div>
+  </div>
+
+<div class="lb-blq" id="vida-ssd" data-embeddable>
+    <h3><svg aria-hidden="true"><use href="#ic-lupa"/></svg><span><span class="lb-sello s-modelo">Modelos 2 y 3</span>¿Qué proporción de las especies podría verse afectada?</span></h3>
+    <p class="lb-p">Cada punto representa una especie y la concentración a la que se observó un efecto en el laboratorio. Las dos curvas permiten ver cuánto cambia la estimación al usar distintos modelos. La línea naranja señala el nivel de manganeso disuelto que se estimó para el lugar elegido.</p>
+    <div class="lb-ctrl">
+      <label>Punto <select data-st="vpt" data-redraw="vi-ssd,vi-paf" aria-label="Punto de control"><option value="SF-VTO">Túnel Ortiga</option><option value="SF-PMS">Paso Marchant</option><option value="SF-AYL">Antes de Yerba Loca</option><option value="RM-LA" selected>Junta Molina</option></select></label>
+      <label>Exposición <select data-st="vexp" data-redraw="vi-ssd,vi-paf" aria-label="Tipo de exposición"><option value="corto" selected>Breve · efectos agudos</option><option value="largo">Prolongada · otros efectos</option></select></label>
+    </div>
+    <div class="lb-chart" data-draw="vi-ssd" data-source="vida_ensayos vida_ssd vida_modelos">—</div>
+    <div class="lb-scroll"><table class="lb-t" data-source="vida_ssd" data-row-key="clave"><thead><tr><th data-field="exposicion">Exposición</th><th data-field="modelo">Curva</th><th class="lb-num" data-field="n_especies">Especies</th><th class="lb-num" data-field="hc5">Concentración que afecta al 5 % (mg/L, IC 95 %)</th><th class="lb-num" data-field="umbral_ccme">Umbral del CCME</th><th class="lb-num" data-field="ks_p">Ajuste (valor p)</th></tr></thead><tbody data-draw="vi-ssdt"></tbody></table></div>
+    <p class="lb-pie">Las dos curvas dan resultados similares, pero hay incertidumbre. Para la exposición breve se estudiaron 17 especies y uno de los intervalos de confianza va de 2,89 a 11,2 mg/L. Además, la mayoría de las especies estudiadas son de Norteamérica. Solo algunas viven en la cuenca del Maipo o tienen parientes del mismo género en Chile.</p>
+  </div>
+
+<div class="lb-blq" id="vida-paf" data-embeddable>
+    <h3><svg aria-hidden="true"><use href="#ic-barras"/></svg><span><span class="lb-sello s-modelo">Modelos 2 y 3</span>Cómo varió la exposición a lo largo del tiempo</span></h3>
+    <div class="lb-chart" data-draw="vi-paf" data-source="vida_serie">—</div>
+  </div>
+
+<div class="lb-blq" id="vida-modelos" data-embeddable>
+    <h3><svg aria-hidden="true"><use href="#ic-pez"/></svg><span><span class="lb-sello s-modelo">Cinco modelos</span>Resultados por punto de muestreo</span></h3>
+    <div class="lb-scroll"><table class="lb-t" data-source="vida_modelos"><thead><tr><th>Modelo</th><th>Qué mide</th><th>Unidad</th><th class="lb-num">Túnel Ortiga</th><th class="lb-num">Paso Marchant</th><th class="lb-num">Antes de Yerba Loca</th><th class="lb-num">Junta Molina</th></tr></thead><tbody data-draw="vi-mod"></tbody></table></div>
+    <p class="lb-pie">El cobre ya superaba la referencia canadiense antes del derrame, en parte por su presencia natural en los esteros San Francisco y Yerba Loca. Para saber cuánto cambió la exposición conjunta a ambos metales, se divide la concentración de cada uno por su valor de referencia. Luego se suman los dos resultados y se comparan con los días previos al derrame.</p>
+  </div>
+
+<div class="lb-blq" id="vida-ensayos">
+    <h3><svg aria-hidden="true"><use href="#ic-matraz"/></svg><span><span class="lb-sello s-dato">Medición</span>Ensayos de laboratorio por especie</span></h3>
+    <details><summary>Ver los 31 ensayos y qué especies están presentes en la cuenca</summary>
+    <div class="lb-scroll"><table class="lb-t" data-source="vida_ensayos"><thead><tr><th>Exposición</th><th>Nombre común</th><th>Especie</th><th>Efecto y duración</th><th class="lb-num">Mn disuelto (mg/L)</th><th>Presencia</th></tr></thead><tbody data-draw="vi-ens"></tbody></table></div></details>
+  </div>
+  </div>
+  <div class="lb-sub" id="af-mar" hidden>
+    <div class="lb-blq">
+      <h3><svg aria-hidden="true"><use href="#ic-ola"/></svg>¿Qué se sabe de la llegada del manganeso al mar?</h3>
+      <p class="lb-p"><span id="mar-impacto"></span> La concentración máxima que el modelo estima en la desembocadura es de <b>2,30 mg/L de manganeso total en agua del río</b>. Para evaluar a las especies marinas hay que saber cuánto metal quedó disuelto después de la mezcla con agua salada y durante cuánto tiempo estuvieron expuestas.</p>
+      <button class="more" data-go="mar">Ver el análisis de la desembocadura y el mar →</button>
+    </div>
+    <div class="lb-blq">
+      <h3>Especies marinas estudiadas en laboratorio</h3>
+      <p class="lb-p">La respuesta al manganeso disuelto varía según la especie y el tiempo de exposición. Para saber si en Llolleo se dieron condiciones similares a las de estos ensayos, habría que medir la salinidad, la concentración de manganeso disuelto y el tiempo que permaneció en el agua.</p>
+      <div class="taxa">
+        <article><svg><use href="#ic-anemona"/></svg><h4>Anémona</h4><i>Exaiptasia pallida</i><b>0,46 mg/L · 24 días</b><p>Fue la concentración más baja a la que se observó que las anémonas retraían los tentáculos.</p></article>
+        <article><svg><use href="#ic-alga"/></svg><h4>Alga verde marina</h4><i>Ulva pertusa</i><b>1,43 a 2,71 mg/L · 96 h</b><p>En este intervalo, las algas liberaron la mitad de las esporas que las del grupo de control.</p></article>
+        <article><svg><use href="#ic-erizo"/></svg><h4>Erizo de mar</h4><i>Heliocidaris tuberculata</i><b>1,58 mg/L · 72 h</b><p>A esta concentración, los investigadores no observaron cambios en el desarrollo de los embriones.</p></article>
+        <article><svg><use href="#ic-pez"/></svg><h4>Mero juvenil</h4><i>Epinephelus sp.</i><b>12,2 mg/L · 96 h</b><p>A esta concentración murió la mitad de los peces del ensayo.</p></article>
+      </div>
+      <p class="lb-pie">Los resultados provienen del borrador del <a href="https://www.waterquality.gov.au/sites/default/files/documents/manganese-marine-dgvs-draft-technical-brief.pdf" target="_blank" rel="noopener">informe técnico de Australia y Nueva Zelanda sobre manganeso en agua marina</a> (sección de toxicidad y tabla 1). Se desconoce si estas especies habitan en la zona de Llolleo.</p>
+    </div>
+  </div>
+  <div class="lb-sub" id="af-plantas" hidden>
+    <div class="lb-blq">
+      <h3><svg aria-hidden="true"><use href="#ic-leaf"/></svg>Plantas y microalgas de agua dulce</h3>
+      <p class="lb-p">En la lenteja de agua se contó el número de frondas, las pequeñas estructuras que flotan en la superficie. En las microalgas se estudiaron el crecimiento y la cantidad de clorofila. Elige un punto para comparar los resultados de laboratorio con el promedio estimado en el río.</p>
+      <div class="lb-ctrl"><label>Punto de muestreo <select data-st="plantpt" data-redraw="plantas" aria-label="Punto de muestreo de plantas"><option value="SF-VTO">Túnel Ortiga</option><option value="SF-PMS">Paso Marchant</option><option value="SF-AYL">Antes de Yerba Loca</option><option value="RM-LA" selected>Junta Molina</option></select></label></div>
+      <div data-draw="plantas" aria-live="polite"></div>
+      <p class="lb-pie">El modelo supone que el 89 % del manganeso está disuelto. Los ensayos duraron entre 72 horas y 12 días, mientras que el promedio del río abarca 25 días. Esa diferencia impide saber, solo con estas cifras, si las plantas del río sufrieron los mismos efectos. Los ensayos provienen del Consejo Canadiense de Ministros del Medio Ambiente (CCME, 2019).</p>
+    </div>
+  </div>
+  <div class="lb-sub" id="af-cultivos" hidden>
+ <div class="lb-blq" id="ocho-comunas"><h3>¿Qué está en juego si se interrumpe el riego?</h3>
+ <p class="lb-p">En <b>Curacaví y María Pinto</b> el canal de las Mercedes abastece cerca de 10.000 hectáreas. El cierre limita la entrada de metales desde el río y, al mismo tiempo, interrumpe el suministro de los agricultores que dependen del canal. Los predios con pozos u otras fuentes tienen más opciones para mantener el riego.</p>
+ <div class="balance zona-agro"><article><span>Frutales en ocho comunas</span><b>10.524,16 ha</b><small>19,8 % de la superficie frutal de la RM</small></article><article><span>Hortalizas en ocho comunas</span><b>5.565,3 ha</b><small>Entre ellas, papa, choclo, cebolla, tomate y brócoli</small></article><article><span>Suelo agrícola con agua</span><b>$30 a $45 millones</b><small>Valor referencial por hectárea en pesos chilenos</small></article></div>
+ <h4>¿Dónde se concentra la superficie agrícola?</h4><div id="areas-agro"></div>
+ <p class="lb-p">Curacaví y María Pinto reúnen <b>63,1 % de los frutales y 38,5 % de las hortalizas</b> de las ocho comunas. María Pinto concentra la mayor superficie frutal y Curacaví la mayor superficie de hortalizas. El resto corresponde a <b>El Monte, Talagante, Padre Hurtado, Peñaflor, Maipú y Pudahuel</b>.</p>
+ <p class="lb-pie">Fuente: GPS Property, según <a href="https://www.latercera.com/pulso/noticia/valen-hasta-45-millones-por-hectarea-los-campos-de-ocho-comunas-de-la-rm-que-podria-complicar-la-crisis-de-los-bronces/" target="_blank" rel="noopener noreferrer">La Tercera, 22 de diciembre</a>. Las cifras con ≈ se calcularon por diferencia a partir de los totales publicados. Las superficies comprenden cultivos de cada comuna cualquiera sea su fuente de agua. Aún se desconoce cuántas hectáreas recibieron agua con metales o sufrieron daños.</p>
+ <div class="hitos"><article><b>19 bocatomas</b><p>La DGA ordenó cerrar las bocatomas desde que se notificara a sus responsables. La prohibición de distribuir el agua afectada también alcanza a los tranques y embalses. La resolución sanitaria 536 extendió la restricción de riego a todos los vegetales, incluidos los frutales.</p><a href="https://dga.mop.gob.cl/uploads/sites/13/2026/12/Res-ex-2425-1.pdf" target="_blank" rel="noopener noreferrer">Resolución DGA RM 2425</a></article>
+ <article><b>Unas 32.000 hectáreas</b><p>Según la SNA, unos 5.000 agricultores dependen del suministro comprometido. Más del 90 % son pequeños productores. Esta estimación abarca un territorio distinto al de las ocho comunas.</p><a href="https://www.latercera.com/nacional/noticia/sma-cita-nuevamente-a-ejecutivos-de-los-bronces-y-agricultores-alertan-por-posibles-perdidas-de-cultivos/" target="_blank" rel="noopener noreferrer">La Tercera · 22 de diciembre</a></article>
+ <article><b>Mallarauco y Melipilla</b><p>El 22 se informó del cierre preventivo en Mallarauco. El abastecimiento preocupa también fuera de las ocho comunas del estudio. La nota no indica la concentración de manganeso en el canal.</p><a href="https://elmaipo.cl/mallarauco-enfrenta-incertidumbre-por-el-riego-melipilla-se-suma-a-acciones-legales-contra-anglo-american/" target="_blank" rel="noopener noreferrer">El Maipo · 22 de diciembre</a></article></div>
+ <p class="lb-p"><b>¿Cuánto podrían perder los agricultores?</b> El precio por hectárea describe el valor de la tierra con agua. Para estimar pérdidas hacen falta la superficie efectivamente afectada, los días sin riego, la etapa de cada cultivo y el rendimiento perdido. La incertidumbre sobre el agua también puede aplazar compraventas y llevar a renegociar arriendos.</p>
+ <div class="red-links"><button class="more" data-go="regantes">Ver todos los canales →</button><button class="more" data-go="canal">Comparar el ingreso con y sin cierre →</button></div></div>
+ <p class="flow-example"><b>Las Mercedes a la hora elegida.</b> <span id="riego-tramo"></span> Para estimar la exposición en un predio hay que identificar su fuente y turno de riego.</p>
+ <div class="lb-blq">
+      <h3><svg aria-hidden="true"><use href="#ic-gota"/></svg>¿Cuántas muestras de agua del río incumplían los requisitos para riego?</h3>
+      <p class="lb-p">Cada barra indica qué porcentaje de las muestras quedó fuera de los límites de la norma chilena de riego (NCh 1333). Para evaluar el efecto sobre los cultivos, falta saber cuánta agua del río llegó a cada predio y cuánto metal absorbieron las plantas.</p>
+      <div class="lb-ctrl"><label>Punto de muestreo <select data-st="croppt" data-redraw="riego" aria-label="Punto de muestreo de riego"><option value="SF-VTO">Túnel Ortiga</option><option value="SF-PMS">Paso Marchant</option><option value="SF-AYL">Antes de Yerba Loca</option><option value="RM-LA" selected>Junta Molina</option></select></label></div>
+      <div data-draw="riego" aria-live="polite"></div>
+      <p class="lb-pie">Se incluyen las muestras tomadas desde el 25 de noviembre. La fecha de la última muestra varía según el parámetro. Los límites figuran en la <a href="https://repositoriodirplan.mop.gob.cl/biblioteca/server/api/core/bitstreams/bf8f20f3-e7e4-41e2-b7b4-da0640b97640/content#page=36" target="_blank" rel="noopener">tabla 4-5 del Ministerio de Obras Públicas</a>.</p>
+    </div>
+    <div class="lb-blq">
+      <h3>¿Cómo afecta el manganeso al crecimiento de las hortalizas?</h3>
+      <p class="lb-p">En un ensayo de cuatro semanas, los investigadores cultivaron 14 hortalizas en soluciones con distintas concentraciones de manganeso. Después secaron y pesaron la parte de cada planta que crece sobre el suelo. Las fichas muestran a qué concentraciones ese peso se redujo a la mitad respecto del grupo de control.</p>
+      <div class="taxa">
+        <article><svg><use href="#ic-vaina"/></svg><h4>Poroto, pepino y nabo</h4><b>Entre 3 y 10 ppm</b><p>Estas tres hortalizas fueron las más sensibles del ensayo.</p></article>
+        <article><svg><use href="#ic-tomate"/></svg><h4>Tomate y apio</h4><b>Entre 10 y 30 ppm</b><p>El tomate y el apio toleraron concentraciones mayores que el poroto, el pepino y el nabo antes de perder la mitad de su peso seco.</p></article>
+        <article><svg><use href="#ic-lechuga"/></svg><h4>Lechuga, espinaca y repollo</h4><b>Entre 30 y 100 ppm</b><p>La zanahoria y la berenjena respondieron de forma similar.</p></article>
+        <article><svg><use href="#ic-rabano"/></svg><h4>Rábano y pimentón</h4><b>Hasta 100 ppm</b><p>Incluso a la concentración más alta, el peso seco disminuyó menos de un 50 %.</p></article>
+      </div>
+      <p class="flow-example"><b>¿Qué pasó con los cultivos regados con agua del Mapocho?</b> Aún faltan registros de los canales y las fechas de riego, análisis de suelo y mediciones en las partes comestibles. Con los resultados de laboratorio por sí solos no se pueden estimar las pérdidas de cosecha ni determinar si los alimentos son aptos para el consumo.</p>
+      <p class="lb-pie">Las cifras expresan partes por millón (ppm) de manganeso en la solución del ensayo. Los límites para el agua de riego se muestran en el gráfico anterior. <a href="https://doi.org/10.2503/jjshs.43.260" target="_blank" rel="noopener">Osawa e Ikeda (1974), estudio de 14 hortalizas</a>.</p>
+    </div>
+  </div>
+  <div class="lb-sub" id="af-personas" hidden>
+    <p class="flow-example"><b>¿Qué implicó la alerta sanitaria?</b> El 19 de diciembre, el Ministerio de Salud anunció que reforzaría el control del agua, los suelos y los alimentos. Aclaró que la alerta, por sí sola, no indicaba un riesgo elevado para quienes consumían agua potable o alimentos. <a href="https://www.minsal.cl/comunicado-de-prensa-como-ministerio-de-salud-hemos-decidido-decretar-alerta-sanitaria-en-la-region-metropolitana/" target="_blank" rel="noopener">Leer el comunicado del Ministerio de Salud</a></p>
+<div class="lb-blq" id="personas-vias" data-embeddable>
+    <h3><svg aria-hidden="true"><use href="#ic-gota"/></svg><span><span class="lb-sello s-dato">Informe técnico</span>¿Cómo podrían entrar en contacto las personas con los metales?</span></h3>
+    <div class="ex" data-draw="inf-expo" data-source="inf_exposicion"></div>
+  </div>
+
+<div class="lb-blq" id="personas-tox">
+    <h3><svg aria-hidden="true"><use href="#ic-matraz"/></svg><span><span class="lb-sello s-dato">Informe técnico</span>Efectos de la exposición a los metales</span></h3>
+    <p class="lb-p">Los estudios sobre manganeso y desarrollo cognitivo o sobre arsénico y cáncer siguieron a personas que consumieron agua contaminada durante años. En el Mapocho se midieron metales en el río. Para evaluar el riesgo para la salud habría que conocer la cantidad que recibió cada persona y durante cuánto tiempo.</p>
+    <div class="lb-scroll"><table class="lb-t" data-source="inf_toxicologia"><thead><tr><th>Metal</th><th>Efecto conocido</th><th>Antecedentes de exposición</th></tr></thead><tbody data-draw="inf-tox"></tbody></table></div>
+  </div>
+
+<div class="lb-blq" id="personas-pendiente">
+    <h3><svg aria-hidden="true"><use href="#ic-lupa"/></svg>¿Qué falta por medir?</h3>
+    <p class="lb-p lb-oscuro">Los antecedentes revisados no incluyen análisis de metales en hortalizas, suelos, sedimentos, peces, invertebrados ni aves. Tampoco hay un registro de las especies que habitaban ese tramo antes del derrame que permita distinguir sus efectos de los problemas que ya afectaban al Mapocho.</p>
+    <p class="lb-p lb-oscuro">También hay diferencias en las cifras del primer derrame. La empresa estimó que se vertieron 5.600 m³ y la SMA situó el volumen entre 6.500 y 8.500 m³. Los 334.000 m³ que figuran en el resumen corresponden a todo el período que cubre el balance de la empresa.</p>
+  </div>
+  </div>
+
+</section>
+
+<section class="lb-sec" id="duracion" hidden>
+  <h2>¿Cuánto tardaría el río en recuperarse si no hubiera más descargas?</h2>
+  <p class="lb-intro"><strong>Para estimar la recuperación, se supone que no hubo más vertidos después del 20 de diciembre a las 23:51.</strong> Según Anglo American, a esa hora terminó la descarga que comenzó el día 19. Como no hay muestras de manganeso tomadas a esa hora, se usan las últimas del día 20 como punto de partida. Estas curvas exploran posibles plazos de recuperación y se calculan por separado del mapa.</p>
+
+  <div class="lb-subtabs" role="tablist" aria-label="Escala de tiempo">
+    <button class="lb-subtab lb-on" role="tab" aria-selected="true" data-sub="du-meses">Próximas semanas</button>
+    <button class="lb-subtab" role="tab" aria-selected="false" data-sub="du-anio">Proyección a un año</button>
+    <button class="lb-subtab" role="tab" aria-selected="false" data-sub="du-historia">Tendencias históricas</button>
+    <button class="lb-subtab" role="tab" aria-selected="false" data-sub="du-otros">Otros derrames</button>
+  </div>
+  <div class="lb-sub" id="du-meses">
+<div class="lb-blq" id="tiempo-meses" data-embeddable>
+      <h3><svg aria-hidden="true"><use href="#ic-tiempo"/></svg><span><span class="lb-sello s-explora">Escenario</span>¿A qué ritmo podría bajar el manganeso?</span></h3>
+      <p class="lb-p">Los puntos naranjas muestran las mediciones. La línea discontinua muestra cómo podría bajar la concentración si no hubiera más descargas. Cambia el ritmo de descenso para ver cómo varían los plazos.</p>
+      <div class="lb-ctrl">
+        <label>Punto <select data-st="mpt" data-redraw="t-meses" aria-label="Punto de control"><option value="SF-VTO">Túnel Ortiga</option><option value="SF-PMS">Paso Marchant</option><option value="SF-AYL">Antes de Yerba Loca</option><option value="RM-LA" selected>Junta Molina</option></select></label>
+        <label>Ritmo de descenso <select data-st="mritmo" data-redraw="t-meses" aria-label="Ritmo de descenso"><option value="ajuste" selected>Según las muestras del 8 al 18 de diciembre</option><option value="rapido">Descenso más rápido según las muestras</option><option value="modelo">Según el modelo calibrado</option><option value="lento">Descenso más lento según el modelo</option></select></label>
+        <label>Meses de proyección <input type="range" min="1" max="3" step="1" value="2" data-st="mhz" data-redraw="t-meses" aria-label="Horizonte en meses, de 1 a 3"></label>
+      </div>
+      <p id="last-sample" class="flow-example" aria-live="polite"></p>
+      <div class="lb-chart" data-draw="t-meses" data-source="recuperacion mediciones vida_ssd">—</div>
+      <div class="lb-scroll"><table class="lb-t" data-source="recuperacion" data-row-key="punto"><thead><tr><th data-field="lugar">Punto</th><th class="lb-num" data-field="mn_19">19 dic. (mg/L)</th><th class="lb-num" data-field="mn_inicial">20 dic. (mg/L)</th><th class="lb-num" data-field="n">Muestras del ajuste</th><th class="lb-num" data-field="fondo_previo">Mediana previa (mg/L)</th><th class="lb-num" data-field="vida_media_d">Días para reducir el exceso a la mitad</th><th class="lb-num" data-field="vida_media_rapida_d">Descenso rápido (días)</th><th data-field="vida_media_lenta_d">Descenso lento (días)</th><th class="lb-num" data-field="p_valor">Valor p</th><th class="lb-num" data-field="vida_media_modelo_d">Según el modelo (días)</th></tr></thead><tbody data-draw="t-rec"></tbody></table></div>
+      <p class="lb-pie"><b>¿Por qué el nivel previo de Junta Molina es distinto al del resumen?</b> Para estimar la recuperación se usaron las cuatro muestras del 21 al 24 de noviembre. Su mediana fue de 0,526 mg/L. El resumen abarca 74 muestras de enero a noviembre, con una mediana de 0,64 mg/L.</p>
+      <p class="lb-pie"><b>¿Qué tan seguros son estos plazos?</b> El ritmo de descenso se calculó con 11 días de mediciones, del 8 al 18 de diciembre. En ninguno de los cuatro puntos se puede descartar que la concentración se mantenga estable. Las muestras del 19 y el 20 permiten actualizar el punto de partida, pero hacen falta más mediciones para saber a qué ritmo baja el manganeso tras la última descarga.</p>
+    </div>
+  </div>
+  <div class="lb-sub" id="du-anio" hidden>
+<div class="lb-blq" id="tiempo-anual" data-embeddable>
+      <h3><svg aria-hidden="true"><use href="#ic-tiempo"/></svg><span><span class="lb-sello s-explora">Simulación</span>Un año sin nuevas descargas en Junta Molina</span></h3>
+      <p class="lb-p">El manganeso que queda en el fondo del río puede volver al agua. Las tres curvas parten de los 95,25 mg/L medidos el 20 de diciembre y muestran qué pasaría si los sedimentos liberaran ese metal a distintas velocidades.</p>
+      <div class="lb-chart" data-draw="anual" data-source="anual anual_escenarios">—</div>
+      <div class="lb-scroll"><table class="lb-t" data-source="anual_escenarios" data-row-key="id"><thead><tr><th data-field="nombre">Escenario</th><th class="lb-num" data-field="vida_media_anios">Tiempo para liberar la mitad</th><th class="lb-num" data-field="aporte_inicial">Aporte inicial estimado</th><th class="lb-num" data-field="aporte_un_anio">Aporte al cabo de un año</th><th class="lb-num" data-field="mn_un_anio">Manganeso total a un año</th><th class="lb-num" data-field="dias_bajo_umbral">Primer día con ≤ 0,53 mg/L</th><th data-field="ancla">Estudio de referencia</th></tr></thead><tbody data-draw="anual-tabla"></tbody></table></div>
+      <p class="lb-pie">Si el sedimento libera el manganeso rápido, el aporte al agua será mayor al comienzo. Si lo libera despacio, el efecto durará más. La curva gris muestra las variaciones estacionales del río.</p>
+      <p class="lb-pie">El cálculo actualizado estima que unas 508 toneladas de manganeso quedaron retenidas en el cauce aguas arriba de Junta Molina. La cifra incluye el episodio del 19 y 20 de diciembre. Para comprobarla harían falta muestras del sedimento. Una crecida o un nuevo vertido cambiarían las proyecciones.</p>
+    </div>
+  </div>
+  <div class="lb-sub" id="du-historia" hidden>
+<div class="lb-blq" id="tiempo-anios" data-embeddable>
+      <h3><svg aria-hidden="true"><use href="#ic-barras"/></svg><span><span class="lb-sello s-dato">Mediciones</span>¿Cómo cambió la calidad del agua a lo largo de los años?</span></h3>
+      <p class="lb-p">Cada punto muestra la mediana de un año. La línea resume la tendencia y da poco peso a los valores extremos. La prueba de Mann–Kendall indica si hay evidencia de una tendencia sostenida. El tramo discontinuo muestra qué pasaría si esa tendencia continuara. La proyección se detiene en cero.</p>
+      <div class="lb-ctrl">
+        <label>Parámetro <select data-st="tpar" data-redraw="t-est,t-anios,t-clima,t-tend" aria-label="Parámetro"><option value="mn">Manganeso total</option><option value="cu" selected>Cobre total</option><option value="so4">Sulfato</option><option value="ph">pH</option><option value="fe">Hierro total</option><option value="as">Arsénico total</option><option value="ce">Conductividad</option><option value="cl">Cloruro</option></select></label>
+        <label>Estación <select data-draw="t-est" data-st="estT" data-redraw="t-anios,t-clima" data-source="dga_tendencia" aria-label="Estación de la DGA"></select></label>
+        <label>Años de proyección <input type="range" min="0" max="15" step="1" value="5" data-st="thz" data-redraw="t-anios" aria-label="Años de prolongación, de 0 a 15"></label>
+      </div>
+      <div class="lb-chart" data-draw="t-anios" data-source="dga_anual dga_tendencia">—</div>
+    </div>
+
+<div class="lb-blq" id="tiempo-clima" data-embeddable>
+      <h3><svg aria-hidden="true"><use href="#ic-tiempo"/></svg><span><span class="lb-sello s-dato">Mediciones</span>¿Cómo cambia el río según la época del año?</span></h3>
+      <p class="lb-p">Para saber si una medición de diciembre es inusual, conviene compararla con las de otros diciembres. En cada mes, el punto indica la mediana histórica y la barra abarca el 80 % central de las mediciones.</p>
+      <div class="lb-chart" data-draw="t-clima" data-source="dga_clima">—</div>
+    </div>
+
+<div class="lb-blq" id="tiempo-tendencias">
+      <h3><svg aria-hidden="true"><use href="#ic-libro"/></svg>Tendencia en todas las estaciones</h3>
+      <div class="lb-scroll"><table class="lb-t" data-source="dga_tendencia" data-row-key="clave"><thead><tr><th data-field="nombre">Estación</th><th data-field="desde">Período</th><th class="lb-num" data-field="n_anios">Años con datos</th><th class="lb-num" data-field="mediana_total">Mediana histórica</th><th class="lb-num" data-field="pendiente_decada">Cambio por década (IC 95 %)</th><th class="lb-num" data-field="p_valor">Valor p</th><th data-field="lectura">Tendencia</th></tr></thead><tbody data-draw="t-tend"></tbody></table></div>
+    </div>
+  </div>
+  <div class="lb-sub" id="du-otros" hidden>
+<div class="lb-blq" id="otros-volumen" data-embeddable>
+      <h3><svg aria-hidden="true"><use href="#ic-barras"/></svg><span><span class="lb-sello s-dato">Informe técnico</span>Volumen del primer derrame en comparación con otros accidentes mineros</span></h3>
+      <p class="lb-p">El gráfico usa la estimación más baja de la SMA para el derrame del 25 de noviembre (6.500 m³). Las descargas posteriores quedan fuera de esta comparación. El caso del río Sonora es especialmente relevante porque allí también se derramó una solución ácida usada para extraer cobre.</p>
+      <div class="lb-chart" data-draw="inf-casos" data-source="inf_casos">—</div>
+    </div>
+
+<div class="lb-blq" id="otros-recuperacion" data-embeddable>
+      <h3><svg aria-hidden="true"><use href="#ic-tiempo"/></svg><span><span class="lb-sello s-dato">Informe técnico</span>¿Cuánto duró el seguimiento de otros ríos?</span></h3>
+      <p class="lb-p">Cada barra muestra cuánto duró el estudio. El color naranja indica que, al terminar el seguimiento, los investigadores todavía observaban efectos del derrame.</p>
+      <div class="lb-chart" data-draw="inf-rec" data-source="inf_recuperacion">—</div>
+    </div>
+
+<div class="lb-blq" id="otros-plazos">
+      <h3><svg aria-hidden="true"><use href="#ic-lupa"/></svg>¿Qué podría ocurrir en el Mapocho?</h3>
+      <div class="lb-scroll"><table class="lb-t" data-source="inf_plazos"><thead><tr><th>Parte del río</th><th>Plazo esperable</th><th>Por qué</th></tr></thead><tbody data-draw="inf-plazos"></tbody></table></div>
+      <p class="lb-pie">En el río Sonora, las concentraciones de metales seguían elevadas nueve años después del derrame. En el río Animas, la calidad del agua se acercó antes a los niveles previos. Los plazos varían según qué se observe en cada río.</p>
+    </div>
+  </div>
+
+</section>
+
+<section class="lb-sec" id="simulador" hidden>
+  <h2>Simulador: ¿y si la descarga hubiera sido distinta?</h2>
+  <p class="lb-intro">El modelo de transporte que produce las estimaciones de este panel se puede correr aquí mismo con otros valores: el caudal y la composición de la descarga, los caudales de cada afluente y las horas a simular. El episodio «Evento real» reconstruye el derrame tal como ocurrió; los demás son hipotéticos. Cada resultado se recalcula en el navegador, sin enviar nada a ningún servidor.</p>
+  <div class="lb-blq" data-draw="simulador">
+    <iframe id="marco-simulador" title="Simulador del transporte en el río" loading="lazy"
+            data-src="simulador/index.html?solo=sim" referrerpolicy="no-referrer"></iframe>
+    <p class="lb-pie">El simulador se abre también <a id="enlace-simulador" href="simulador/index.html" target="_blank" rel="noopener">en su propia página</a>, con el resto del análisis: el evento, la vida acuática, el histórico de la DGA y los supuestos.</p>
+  </div>
+</section>
+
+<section class="lb-sec" id="fuentes" hidden>
+  <h2>Fuentes y metodología</h2>
+  <p class="lb-intro">Las últimas muestras de manganeso que la empresa entregó a la SMA son del 20 de diciembre. El mapa llega al 22 de diciembre a las 06:00 y las lecturas de la DGA en Los Almendros, a las 10:44. El historial nacional de calidad del agua llega hasta el 22 de diciembre de 2025.</p>
+
+<p class="lb-p">La ficha 536 del SNIFA incluye una carta del 21 de diciembre (documento 44). En esa carta no aparece una nueva tabla de concentraciones. El archivo de aguas y sedimentos de Líneas de Base Públicas que se consultó llega a 2023, por lo que no aporta mediciones de este episodio.</p>
+<div class="lb-blq" id="fuentes-tabla">
+    <h3><svg aria-hidden="true"><use href="#ic-libro"/></svg>¿De dónde provienen los datos?</h3>
+    <div class="lb-scroll"><table class="lb-t" data-source="fuentes"><thead><tr><th>Fuente</th><th>Qué aporta</th><th>Período</th><th class="lb-num">Registros</th><th>Tipo</th><th>Fecha de consulta</th></tr></thead><tbody data-draw="f-fuentes"></tbody></table></div>
+    <details><summary>Ver los 44 documentos de la ficha 536 del Sistema Nacional de Información de Fiscalización Ambiental (SNIFA)</summary>
+    <div class="lb-scroll"><table class="lb-t" data-source="documentos_sma" data-row-key="n"><thead><tr><th class="lb-num" data-field="n">N.º</th><th data-field="nombre">Documento</th><th data-field="tipo">Tipo</th><th data-field="fecha">Fecha</th></tr></thead><tbody data-draw="f-docs"></tbody></table></div></details>
+  </div>
+
+<div class="lb-blq" id="fuentes-pertinencia">
+    <h3><svg aria-hidden="true"><use href="#ic-lupa"/></svg>Criterios de análisis</h3>
+    <div class="lb-scroll"><table class="lb-t"><thead><tr><th>Análisis</th><th>Uso en el análisis</th><th>Criterio aplicado</th></tr></thead><tbody>
+      <tr><td>Caudal de la descarga</td><td>Balance de la empresa</td><td>En Cronología se distingue el caudal que informó la empresa del aporte adicional que estima el modelo.</td></tr>
+      <tr><td>Mediciones y simulaciones</td><td>Comparación por punto</td><td>De las 145 mediciones de manganeso, 89 quedaron dentro de la franja que abarca el 90 % central de las simulaciones. El modelo podría subestimar la incertidumbre.</td></tr>
+      <tr><td>pH</td><td>Solo mediciones</td><td>El autor advierte que el modelo químico no representa bien los cambios de acidez durante la descarga. Por eso se excluyó el pH simulado.</td></tr>
+      <tr><td>Manganeso que llega al mar</td><td>Estimación aproximada</td><td>El modelo estima entre 9,8 y 430,5 toneladas por encima del aporte natural. El caudal de los afluentes y el manganeso que queda en el cauce influyen en el resultado.</td></tr>
+      <tr><td>Vida acuática</td><td>Análisis por especie</td><td>La sensibilidad al manganeso varía según la especie y el tiempo de exposición. También se estudió el efecto conjunto del manganeso y el cobre.</td></tr>
+      <tr><td>Cobre en el río</td><td>Comparación con los días previos</td><td>Antes del derrame, el cobre en los esteros San Francisco y Yerba Loca ya superaba ampliamente la referencia canadiense. Se compara cuánto cambió respecto de los días anteriores.</td></tr>
+      <tr><td>Historial de la DGA</td><td>Referencia histórica</td><td>La serie llega hasta 2025. Permite comparar estaciones y meses del año e identificar tendencias anteriores al derrame.</td></tr>
+      <tr><td>Datos de prensa</td><td>Referencia complementaria</td><td>Los informes de laboratorio y las horas de muestreo no siempre están disponibles. Estas cifras se excluyeron de los cálculos.</td></tr>
+      <tr><td>Otros parámetros</td><td>Comparación por lugar</td><td>El análisis considera los parámetros que tienen al menos cinco muestras antes y cinco durante el derrame, entre otros requisitos.</td></tr>
+      <tr><td>Recuperación del río</td><td>Escenarios hipotéticos</td><td>El modelo usa el ritmo de descenso estimado entre el 8 y el 18 de diciembre. Esos 11 días de mediciones no bastan para establecer un plazo fiable de recuperación.</td></tr>
+      <tr><td>Simulación de otras descargas</td><td>Herramienta externa</td><td>El sitio de Miguel Cárcamo permite simular otros episodios. El enlace está en los créditos.</td></tr>
+    </tbody></table></div>
+  </div>
+
+<div class="lb-blq" id="fuentes-umbrales">
+    <h3><svg aria-hidden="true"><use href="#ic-alerta"/></svg>Valores de referencia para cada uso del agua</h3>
+    <details><summary>Ver los 20 límites de referencia y su estado de verificación</summary>
+    <div class="lb-scroll"><table class="lb-t" data-source="umbrales"><thead><tr><th>Parámetro</th><th>Referencia</th><th class="lb-num">Límite</th><th>Descripción</th><th>Estado</th></tr></thead><tbody data-draw="f-umb"></tbody></table></div></details>
+  </div>
+
+<div class="lb-blq" id="fuentes-calibracion">
+    <h3><svg aria-hidden="true"><use href="#ic-barras"/></svg>¿Cómo se ajustó el modelo?</h3>
+    <p class="lb-p">En cada ronda se probaron 1.200 combinaciones de parámetros y se eligieron las 100 que mejor reprodujeron las mediciones. La última columna muestra qué porcentaje del intervalo inicial se mantuvo tras el ajuste. Si el porcentaje se acerca al 100 %, las mediciones ayudaron poco a precisar ese parámetro.</p>
+    <div class="lb-scroll"><table class="lb-t" data-source="calibracion" data-row-key="parametro"><thead><tr><th data-field="parametro">Parámetro</th><th class="lb-num" data-field="mejor">Mejor ajuste</th><th class="lb-num" data-field="p05">Intervalo aceptado</th><th class="lb-num" data-field="minimo_buscado">Intervalo inicial</th><th class="lb-num" data-field="amplitud">Porcentaje del intervalo inicial</th></tr></thead><tbody data-draw="f-cal"></tbody></table></div>
+  </div>
+
+<div class="lb-blq" id="fuentes-metodo">
+    <h3><svg aria-hidden="true"><use href="#ic-matraz"/></svg>Cómo se interpretan las mediciones</h3>
+    <p class="lb-p lb-oscuro">La serie de mediciones del derrame proviene de los informes que Anglo American entregó a la SMA. Las mediciones de otras instituciones se presentan por separado.</p>
+    <p class="lb-p lb-oscuro">Para estimar la exposición de los organismos acuáticos, se consideró que el 89 % del manganeso total estaba disuelto, según la proporción observada en el río. Cuando un resultado quedó por debajo del límite de detección del laboratorio, se usó ese límite como valor de referencia.</p>
+    <p class="lb-p lb-oscuro">Del historial de la DGA se excluyeron 87 registros con concentraciones no positivas o un pH fuera del intervalo de 0 a 14. También se descartaron 30 valores que superaban en más de 100 veces la mediana de su estación o eran inferiores a una centésima parte de ella. En la serie entregada a la SMA se excluyeron dos errores de digitación.</p>
+    <p class="lb-p lb-oscuro">El modelo estima la concentración de manganeso en 13 puntos. Para ajustar los parámetros se excluyeron las muestras de Junta Molina porque en la confluencia el agua aún no se ha mezclado por completo. En Los Almendros se usó una estimación a partir de la conductividad. Para asignar un color a los tramos intermedios, se interpolan las concentraciones en una escala logarítmica.</p>
+  </div>
+
+<div class="lb-blq" id="cartografia">
+    <h3>Cartografía y simulación</h3>
+    <p class="lb-p">El relieve se calculó con <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles de Mapzen</a> (22 de diciembre de 2026), con datos de elevación de USGS y NOAA. La costa, los caminos y las localidades proceden de <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, © OpenMapTiles y © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Proyección Web Mercator.</p>
+    <p class="lb-p">En la cordillera, el mapa une las estaciones del estero con líneas rectas. Desde Junta Molina sigue el cauce que registra OpenStreetMap. El trazado del canal de las Mercedes proviene de la Comisión Nacional de Riego y se muestra con una línea punteada. El círculo del canal señala el punto de referencia. En el mar se indica un recorrido hipotético sin fijar la dirección de la corriente. El mapa se actualiza en intervalos de dos horas y permite consultar 333 momentos de la simulación. Los colores representan manganeso total, mientras que los valores de referencia para la vida acuática se refieren al manganeso disuelto. La estación de control de Yerba Loca está fuera del recorrido y se puede consultar en Mediciones.</p></div>
+  <div class="lb-blq" id="creditos">
+    <h3><svg aria-hidden="true"><use href="#ic-libro"/></svg>Créditos</h3>
+    <p class="lb-p lb-oscuro"><strong class="creditname">Miguel Cárcamo Vásquez y Manuel Villalobos Cid</strong><br>Departamento de Ingeniería Informática, Universidad de Santiago de Chile</p>
+    <p class="lb-p lb-oscuro">El código del modelo está disponible bajo la licencia GPL-3.0 en <a href="https://github.com/miguelcarcamov/mapocho_sim" target="_blank" rel="noopener">github.com/miguelcarcamov/mapocho_sim</a>. El mapa se actualizó con la versión 3612b59 del modelo de transporte. Los datos y el simulador están en <a href="https://miguelcarcamov.github.io/mapocho_sim/" target="_blank" rel="noopener">el sitio original</a>.</p>
+  </div>
+</section>
+<footer class="lb-foot"><button class="backhome" data-go="mapa-rio">↑ Volver al resumen</button>
+  <div class="autor"><strong>Miguel Cárcamo Vásquez y Manuel Villalobos Cid</strong></div>
+  <p>Departamento de Ingeniería Informática, Universidad de Santiago de Chile</p>
+  <p>Simulación hasta el 22 de diciembre de 2026 a las 06:00. Lecturas preliminares de la DGA hasta las 10:44 del mismo día. Muestras entregadas a la SMA hasta el 20 de diciembre de 2026. Histórico de la DGA hasta el 22 de diciembre de 2025. Trazado del río © colaboradores de OpenStreetMap.</p>
+<p id="nota-idioma" translate="no" hidden></p></footer>
+</div>
+<script src="d3.min.js"></script>
+<script src="conjuntos.js"></script>
+<script src="recuperacion.js"></script>
+<script src="cronologia.js"></script>
+<script src="transporte.js"></script>
+<script src="runtime.js"></script>
+<script src="lib.js"></script>
+<script src="resumen.js"></script>
+<script src="mapa.js"></script>
+<script src="bichos.js"></script>
+<script src="informe.js"></script>
+<script src="vistas-datos.js"></script>
+<script src="simulador.js"></script>
+<script src="analisis.js"></script>
+<script src="comparar.js"></script>
+<script src="territorio.js"></script>
+<script src="recorridos.js"></script>
+<script src="red.js"></script>
+<script src="idiomas.js"></script>
+
+</div>
+</body>
+</html>
