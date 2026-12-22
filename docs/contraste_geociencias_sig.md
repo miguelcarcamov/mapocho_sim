@@ -266,4 +266,36 @@ Resultado, 11 días con contraste suficiente (02 al 12-12):
 
 Queda abierto obtener el dato validado de la DGA o los aforos del período.
 
+## 12. El segundo derrame del 19-12 (#8)
+
+El episodio del 19 de diciembre quedó **más grande que el pulso de noviembre en todo lo que mide el
+río**, no solo en el pH:
+
+| | Pulso principal (02–07-12) | Segundo derrame (19–21-12) |
+|---|---|---|
+| Mn en el San Francisco (máx. SMA) | 147 mg/L | **214 mg/L** |
+| Mn en Los Almendros (máx. SMA) | 47 mg/L | **95 mg/L** |
+| Mn en Los Almendros desde la CE DGA | máx. 32, mediana 20 mg/L | **máx. 55, mediana 30** |
+| Conductividad máxima | 1.401 µS/cm | **1.894 µS/cm** |
+| pH mínimo | 4,43 | **4,23** |
+
+El frente pasó por Los Almendros en 50 h, del 19-12 08:14 al 21-12 10:14 (conductividad sobre
+400 µS/cm). La comparación de máximos favorece al primer pulso, porque del segundo solo hay dos
+muestras SMA (19 y 20-12) contra trece: aun así el segundo es mayor.
+
+**Cómo lo reproduce el modelo.** Contra el Mn estimado desde la conductividad DGA, cada 30 min:
+
+| | n | sesgo mediano | RMSE log10 |
+|---|---|---|---|
+| Pulso principal | 243 | ×1,30 | 0,255 |
+| Segundo derrame | 100 | ×1,24 | **0,444** |
+
+El modelo acierta la magnitud pero cuadra los bordes: **llega unas 2 h tarde y se va unas 3 h tarde**.
+La causa es conocida y está declarada en los supuestos: el balance publicado en el SNIFA llega hasta
+las 14:00 del 20-12 y la empresa dice que detuvo las descargas a las 23:51, así que el tramo final se
+supone constante en el último caudal informado (451 L/s de PLS). No se ajustó ese supuesto a la
+conductividad DGA: sería calibrar contra el dato que sirve para verificar.
+
+Script: `scripts/contraste/segundo_derrame.py`.
+
 Scripts del análisis: `scripts/contraste/` (masa por episodio, perfil de k_mn, cargas en Los Almendros, balance de conductividad, prueba de caudal del San Francisco).

@@ -225,6 +225,10 @@ Las mediciones del evento las hizo un laboratorio acreditado por encargo del tit
 <p class="resp" id="respEvento"></p>
 <p class="mut" id="evnota"></p>
 <div class="chips" id="evchips"></div>
+<h3>El segundo derrame, del 19-12, fue el más grande</h3>
+<p class="resp" id="respSegundo"></p>
+<div class="tabla"><table id="tsegundo"></table></div>
+<p class="mut" id="segnota"></p>
 <h3>Caudal descargado al río San Francisco</h3>
 <div class="mut nota" id="qnota"></div>
 <svg id="qdesc" class="plot" viewBox="0 0 900 250" role="img" aria-label="Caudal descargado al río San Francisco por día"></svg>
@@ -444,6 +448,29 @@ $("evnota").innerHTML = `Desde el 2 de diciembre la SMA obliga al titular a mues
 $("evchips").innerHTML = [`${nMed} muestras de Mn desde el 25-11`, `${ES_PTOS.length} puntos del río + Yerba Loca como control`, `Efluente y PLS: muestra diaria`, `Caudal: reporte N° ${EV.descarga.doc} del titular`].map(t => `<span class="chip">${esc(t)}</span>`).join("");
 
 // --- caudal descargado
+function dibujarSegundo() {
+  const G = EV.segundo; if (!G) return;
+  const [a, b] = G.tramos, hh = t => `${t.slice(8, 10)}-${t.slice(5, 7)} ${t.slice(11, 16)}`;
+  $("respSegundo").innerHTML = `El episodio del 19 de diciembre superó al pulso de noviembre en todo lo que mide el río: `
+    + `<b>${nf(b.sma["SF-AYL"].max, 0)} mg/L</b> de manganeso en el San Francisco contra ${nf(a.sma["SF-AYL"].max, 0)}, `
+    + `<b>${nf(b.sma["RM-LA"].max, 0)}</b> en Los Almendros contra ${nf(a.sma["RM-LA"].max, 0)}, y un pH mínimo de `
+    + `<b>${nf(b.ph_min, 2)}</b> contra ${nf(a.ph_min, 2)}. El agua cargada pasó por Los Almendros durante `
+    + `<b>${nf(G.horas, 0)} horas</b>, desde el ${hh(G.sube)} hasta el ${hh(G.baja)}.`;
+  $("tsegundo").innerHTML = `<thead><tr><th>Episodio</th><th>Mn en el San Francisco<br><span class="mut">máximo SMA</span></th>`
+    + `<th>Mn en Los Almendros<br><span class="mut">máximo SMA</span></th><th>Mn en Los Almendros<br><span class="mut">desde la conductividad DGA</span></th>`
+    + `<th>Conductividad<br><span class="mut">máxima</span></th><th>pH<br><span class="mut">mínimo</span></th></tr></thead><tbody>`
+    + G.tramos.map((t, i) => { const peor = x => i === 1 ? `<b>${x}</b>` : x;
+      return `<tr><th>${esc(t.nombre)}<br><span class="mut">${fecha(t.desde)} al ${fecha(t.hasta)}</span></th>`
+      + `<td>${peor(nf(t.sma["SF-AYL"].max, 0) + " mg/L")}</td><td>${peor(nf(t.sma["RM-LA"].max, 0) + " mg/L")}</td>`
+      + `<td>${peor(nf(t.mn_max, 0) + " mg/L")} <span class="mut">(mediana ${nf(t.mn_mediana, 0)})</span></td>`
+      + `<td>${peor(nf(t.ce_max, 0) + " µS/cm")}</td><td class="${t.ph_min < 5 ? "sobre" : ""}">${nf(t.ph_min, 2)}</td></tr>`; }).join("") + `</tbody>`;
+  $("segnota").innerHTML = `Las muestras de la SMA del segundo episodio son solo dos (19 y 20-12) y las del pulso principal `
+    + `${a.sma["RM-LA"].n}, así que la comparación de máximos favorece al primero: aun así el segundo es mayor. `
+    + `${esc(G.nota)} El modelo acierta la magnitud del segundo pulso pero lo cuadra en los bordes: llega unas 2 h tarde y se `
+    + `va unas 3 h tarde, y el error contra la conductividad DGA es mayor que en el pulso principal `
+    + `(RMSE log10 0,44 contra 0,26; ver <code>scripts/contraste/segundo_derrame.py</code>).`;
+}
+
 function dibujarCaudal() {
   const svg = $("qdesc"), W = anchoPlot(svg, 900), H = 250, l = 56, r = 16, t = 14, b = 28, d = EV.descarga;
   const xx = h => l + (W - l - r) * (h - HX0) / (HX1 - HX0);
@@ -1369,7 +1396,7 @@ llenarHref(); fijarFechas(); dibujarHist();
 { let tmr = null;
   addEventListener("resize", () => { clearTimeout(tmr); tmr = setTimeout(() => {
     dibujarCaudal(); dibujarPaneles(); dibujarMar(); if (S) dibujarSerie(); dibujarHist(); }, 250); }); }
-dibujarCaudal(); evrefI = refPorDefecto(evpar); dibujarPaneles(); dibujarMar(); dibujarPrensa(); dibujarVida(); tablaCalibracion();
+dibujarCaudal(); dibujarSegundo(); evrefI = refPorDefecto(evpar); dibujarPaneles(); dibujarMar(); dibujarPrensa(); dibujarVida(); tablaCalibracion();
 $("avisomar").innerHTML = `<b>Aguas abajo de Junta Molina (km ${nf(D.evento.km_nodo["C-MOL"], 0)}) no hay mediciones del evento: el modelo extrapola.</b> Úsalo para ver órdenes de magnitud y tiempos de viaje, no concentraciones exactas (detalles en <a href="#sec-supuestos">Supuestos</a>).`;
 llenarRef();
 aplicarPreset(preset);

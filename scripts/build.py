@@ -371,6 +371,31 @@ def _f(x, d=6):
     return float(f"{float(x):.{d}g}")
 
 
+def segundo_derrame(ev):
+    """El episodio del 19-12 contra el pulso principal, con lo que midió el río en Los Almendros
+    (conductividad y pH DGA cada 30 min) y las muestras de la SMA. Ver scripts/contraste/segundo_derrame.py."""
+    import datetime as _dt
+    est = {e["fecha_hora"]: e["mn"] for e in ev.mn_desde_ce_dga()}
+    dga = {r["fecha_hora"]: r for r in ev.dga_linea}
+    out = []
+    for nom, de, ha in (("Pulso principal", "2026-12-02", "2026-12-08"), ("Segundo derrame", "2026-12-19", "2026-12-22")):
+        def col(campo):
+            return [r[campo] for f, r in dga.items() if r.get(campo) is not None and de <= f[:10] < ha]
+        mn = [v for f, v in est.items() if de <= f[:10] < ha]
+        sma = {pu: [(m["fecha"], _f(m["valor"], 3)) for m in ev.serie(pu, "mn") if de <= m["fecha"] < ha]
+               for pu in ("SF-AYL", "RM-LA")}
+        out.append(dict(nombre=nom, desde=de, hasta=ha, ce_max=_f(max(col("ce_uScm")), 4), ph_min=round(min(col("ph")), 2),
+                        mn_max=_f(max(mn), 3), mn_mediana=_f(float(np.median(mn)), 3),
+                        sma={k: dict(max=max(x[1] for x in v), n=len(v)) for k, v in sma.items() if v}))
+    # llegada y término del frente del segundo episodio en Los Almendros
+    ser = sorted((f, r["ce_uScm"]) for f, r in dga.items() if r.get("ce_uScm") is not None and f >= "2026-12-19")
+    sube = next((f for f, c in ser if c > 400), None)
+    baja = next((f for f, c in ser if sube and f > sube and c < 400), None)
+    horas = (_dt.datetime.fromisoformat(baja) - _dt.datetime.fromisoformat(sube)).total_seconds() / 3600 if sube and baja else None
+    return dict(tramos=out, sube=sube, baja=baja, horas=horas and round(horas, 1),
+                nota=ev.cfg["descarga_supuesta"][0]["nota"])
+
+
 def construir_evento():
     ev = Evento(RAIZ)
     cfg = ev.cfg
@@ -464,6 +489,7 @@ def construir_evento():
           for k, v in ce.items()}
     return dict(
         t0=cfg["t0"], horas=cfg["horas"], modelo=modelo, fondos=fondos, puntos=puntos, control_yl=cfg["control_yl"],
+        segundo=segundo_derrame(ev),
         mediciones=med, base=base, qc=qc, descarga=dict(ultima=ultima, doc=ev.doc_descarga, fecha_doc=fecha_doc,
         revisiones={str(k): v for k, v in sorted(revisiones.items(), key=lambda kv: int(kv[0]))},
         no_informada=no_inf, vol_no_informada_m3=dict(p05=_f(np.percentile(vol, 5), 3), p50=_f(np.median(vol), 3), p95=_f(np.percentile(vol, 95), 3)),
