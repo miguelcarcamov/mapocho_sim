@@ -12,21 +12,24 @@
   --critical:#dc3c3d;--good:#0aac23;--warn:#fbb315;
   --pub:#1b64be;--sup:#8a5a00;--sin:#a33233;
   --seq0:#cce3fd;--seq1:#84b9f3;--seq2:#338ced;--seq3:#1b64be;--seq4:#0e3d7e;
-  --div-a:#dc3c3d;--div-m:#d8d8d8;--div-b:#1b64be}
+  --div-a:#dc3c3d;--div-m:#d8d8d8;--div-b:#1b64be;
+  --cm0:#fff3c4;--cm1:#fed27a;--cm2:#fd9a44;--cm3:#ec5a2c;--cm4:#c0213f;--cm5:#6b0b4f;--cauce:#d9dde1;}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;
   --bg:#141414;--surface-1:#191919;--panel:#222629;--line:#33393e;--grid:#2a2f33;
   --text-primary:#efefef;--text-secondary:#a3abb2;
   --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;
   --pub:#6aabf1;--sup:#e0b050;--sin:#eb6263;
   --seq0:#1d3557;--seq1:#1b64be;--seq2:#338ced;--seq3:#84b9f3;--seq4:#cce3fd;
-  --div-a:#eb6263;--div-m:#4a4a4a;--div-b:#6aabf1}}
+  --div-a:#eb6263;--div-m:#4a4a4a;--div-b:#6aabf1;
+  --cm0:#3a2a4a;--cm1:#6e2a68;--cm2:#ad3060;--cm3:#e2553a;--cm4:#f79a3c;--cm5:#fde58a;--cauce:#3a4046;}}
 :root[data-theme=dark]{color-scheme:dark;
   --bg:#141414;--surface-1:#191919;--panel:#222629;--line:#33393e;--grid:#2a2f33;
   --text-primary:#efefef;--text-secondary:#a3abb2;
   --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;
   --pub:#6aabf1;--sup:#e0b050;--sin:#eb6263;
   --seq0:#1d3557;--seq1:#1b64be;--seq2:#338ced;--seq3:#84b9f3;--seq4:#cce3fd;
-  --div-a:#eb6263;--div-m:#4a4a4a;--div-b:#6aabf1}
+  --div-a:#eb6263;--div-m:#4a4a4a;--div-b:#6aabf1;
+  --cm0:#3a2a4a;--cm1:#6e2a68;--cm2:#ad3060;--cm3:#e2553a;--cm4:#f79a3c;--cm5:#fde58a;--cauce:#3a4046;}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--text-primary);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:1240px;margin:0 auto;padding:0 18px 60px}
@@ -492,11 +495,22 @@ $("selref").onchange = () => { refI = +$("selref").value; dibujarSim(); };
 function rgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
 function mezcla(a, b, f) { const A = rgb(a), B = rgb(b); return `rgb(${A.map((v, i) => Math.round(v + f * (B[i] - v))).join(",")})`; }
 function rampa(stops, f) { f = Math.max(0, Math.min(1, f)); const n = stops.length - 1, i = Math.min(n - 1, Math.floor(f * n)); return mezcla(stops[i], stops[i + 1], f * n - i); }
-const LOG = {mn: [-2, 3], cu: [-2, 3], so4: [0, 4]};
+// escala de color ajustada a la simulación: desde el fondo del río (percentil 10 al inicio) hasta el máximo simulado
+let DOMC = null;
+function dominio() {
+  if (DOMC && DOMC.p === param && DOMC.S === S) return DOMC;
+  const bg = []; let hi = 0;
+  for (const t of D.modelo.tramos) { const nx = S.h[t.id].nx;
+    for (let i = 0; i < nx; i++) { bg.push(valor(t.id, 0, i)); for (let k = 0; k < S.t_h.length; k += 2) { const v = valor(t.id, k, i); if (v > hi) hi = v; } } }
+  bg.sort((x, y) => x - y);
+  const a = Math.log10(Math.max(bg[Math.floor(bg.length * 0.1)], 1e-3)), b = Math.max(a + 1, Math.log10(Math.max(hi, 1e-3)));
+  return DOMC = {p: param, S, a, b};
+}
+const CM = () => ["--cm0", "--cm1", "--cm2", "--cm3", "--cm4", "--cm5"].map(css);
 function color(v) {
   if (param === "ph") return v < 7 ? rampa([css("--div-a"), css("--div-m")], (v - 3) / 4) : rampa([css("--div-m"), css("--div-b")], (v - 7) / 2);
-  const [a, b] = LOG[param];
-  return rampa(["--seq0", "--seq1", "--seq2", "--seq3", "--seq4"].map(css), (Math.log10(Math.max(v, 1e-6)) - a) / (b - a));
+  const {a, b} = dominio();
+  return rampa(CM(), (Math.log10(Math.max(v, 1e-6)) - a) / (b - a));
 }
 
 // ---------------- mapa
@@ -522,11 +536,12 @@ function trozo(tid, f0, f1) {   // puntos de la polilínea entre las fracciones 
 }
 function dibujarMapa() {
   const u = U[param][refI]; let h = "";
-  // celdas fuera de la referencia: halo rojo bajo el trazo; encima, el color del valor
+  // cauce completo en gris (se ve aunque el agua esté limpia); celdas fuera de la referencia: borde oscuro
+  for (const t of D.modelo.tramos) h += `<polyline points="${trozo(t.id, 0, 1)}" fill="none" stroke="var(--cauce)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`;
   for (const t of D.modelo.tramos) {
     const nx = S.h[t.id].nx;
     for (let i = 0; i < nx; i++) if (fuera(u, valor(t.id, ti, i)))
-      h += `<polyline points="${trozo(t.id, i / nx, (i + 1) / nx)}" fill="none" stroke="var(--critical)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`;
+      h += `<polyline points="${trozo(t.id, i / nx, (i + 1) / nx)}" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`;
   }
   for (const t of D.modelo.tramos) {
     const nx = S.h[t.id].nx;
@@ -572,9 +587,11 @@ function dibujarLeyenda() {
   const u = U[param][refI];
   let g;
   if (param === "ph") g = `<span>pH</span><svg width="200" height="26" aria-hidden="true">${[...Array(60)].map((_, i) => `<rect x="${i * 3.3}" y="2" width="3.4" height="10" fill="${color(3 + 6 * i / 59)}"/>`).join("")}${[3, 5, 7, 9].map(v => `<text x="${(v - 3) / 6 * 197}" y="24" font-size="11" text-anchor="middle">${v}</text>`).join("")}</svg>`;
-  else { const [a, b] = LOG[param];
-    g = `<span>${esc(P[param].nombre)} (mg/L, escala log)</span><svg width="250" height="26" aria-hidden="true">${[...Array(60)].map((_, i) => `<rect x="${12 + i * 3.7}" y="2" width="3.8" height="10" fill="${color(10 ** (a + (b - a) * i / 59))}"/>`).join("")}${[...Array(b - a + 1)].map((_, j) => `<text x="${12 + j / (b - a) * 222}" y="24" font-size="11" text-anchor="middle">${(10 ** (a + j)).toLocaleString("es-CL")}</text>`).join("")}</svg>`; }
-  $("leyenda").innerHTML = g + `<span><span class="sw" style="background:var(--critical)"></span>fuera de ${esc(u.nombre)} (${umbralTxt(u)})</span><span>● descarga · ■ punto de monitoreo SMA · ○ junta o estación</span>`;
+  else { const {a, b} = dominio(), W_ = 260, x_ = v => 12 + (Math.log10(v) - a) / (b - a) * W_;
+    const marcas = []; for (let e = Math.ceil(a); e <= Math.floor(b); e++) marcas.push(10 ** e);
+    if (b - a < 1.6) marcas.push(...[2, 5].map(k => k * 10 ** Math.floor(a)).filter(v => Math.log10(v) > a && Math.log10(v) < b));
+    g = `<span>${esc(P[param].nombre)} (mg/L, escala log ajustada a esta simulación)</span><svg width="${W_ + 30}" height="26" aria-hidden="true">${[...Array(60)].map((_, i) => `<rect x="${12 + i * W_ / 60}" y="2" width="${W_ / 60 + 0.4}" height="10" fill="${color(10 ** (a + (b - a) * (i + 0.5) / 60))}"/>`).join("")}${marcas.map(v => `<text x="${x_(v)}" y="24" font-size="11" text-anchor="middle">${v.toLocaleString("es-CL")}</text>`).join("")}</svg>`; }
+  $("leyenda").innerHTML = g + `<span><span class="sw" style="background:currentColor;height:6px;border-radius:3px"></span>contorno: fuera de ${esc(u.nombre)} (${umbralTxt(u)})</span><span>● descarga · ■ punto de monitoreo SMA · ○ junta o estación</span>`;
   $("refnota").textContent = `${u.tipo} · ${u.estado}`;
 }
 
