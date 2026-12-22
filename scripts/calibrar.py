@@ -29,7 +29,7 @@ import numpy as np
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
-from riosim.evento import Evento, muestrear  # noqa: E402
+from riosim.evento import Evento, horas, muestrear  # noqa: E402
 from riosim.quimica import ph_desde_alk_dic  # noqa: E402
 from riosim.red import ESPECIES, Red  # noqa: E402
 
@@ -68,7 +68,38 @@ def puntaje(ev, t, y, puntos):
             if pc.get("puntaje", True):     # cada (parámetro, punto) pesa igual, tenga 30 muestras o 800
                 total = total + w * r2.mean(axis=1)
                 peso += w
+    # Carga integrada en Los Almendros (DGA): Mn sobre el fondo × caudal medido, sumado en cada ventana.
+    # El error en escala log de cada instante tolera un sesgo de ×1,5 sostenido; este término no, y fija
+    # el producto factor × (1 − pérdida). Cada ventana pesa como un punto de control más.
+    for j, pc in enumerate(puntos):
+        if pc["punto_sma"] != "DGA-LA":
+            continue
+        for a, b in VENTANAS_CARGA:
+            tt, qq, vv = carga_obs(ev, a, b)
+            sim = np.stack([np.interp(tt, t, y[:, j, k, ESPECIES.index("mn")]) for k in range(y.shape[2])], axis=0)
+            fondo = FONDO_LA_MN
+            mod = (np.maximum(sim - fondo, 0) * qq[None, :]).sum(axis=1)
+            obs = (np.maximum(vv - fondo, 0) * qq).sum()
+            r2 = (np.log10(np.maximum(mod, 1e-9)) - np.log10(obs)) ** 2
+            detalle[("carga", f"DGA-LA {a[5:10]}")] = np.sqrt(r2)
+            total = total + PESO_CARGA * r2
+            peso += PESO_CARGA
     return np.sqrt(total / peso), detalle
+
+
+VENTANAS_CARGA = [("2026-12-01T00:00", "2026-12-08T00:00"), ("2026-12-19T00:00", "2026-12-22T07:00")]
+PESO_CARGA, FONDO_LA_MN = 1.0, 0.6     # mg/L: Mn en Los Almendros antes del evento
+_CARGA = {}
+
+
+def carga_obs(ev, a, b):
+    """Instantes (h), caudal DGA y Mn estimado desde la conductividad en Los Almendros entre a y b."""
+    if (a, b) not in _CARGA:
+        q = {r["fecha_hora"]: r["q_m3s"] for r in ev.dga_linea if r["q_m3s"]}
+        sel = [e for e in ev.mn_desde_ce_dga() if a <= e["fecha_hora"] < b and e["fecha_hora"] in q]
+        _CARGA[(a, b)] = (np.array([horas(ev.t0, *e["fecha_hora"].split("T")) for e in sel]),
+                          np.array([q[e["fecha_hora"]] for e in sel]), np.array([e["mn"] for e in sel]))
+    return _CARGA[(a, b)]
 
 
 def a_unidad(ev, p):

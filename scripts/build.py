@@ -262,6 +262,7 @@ def construir_evento():
         vol_pls_m3=dict(p05=_f(np.percentile(vol_pls, 5), 3), p50=_f(np.median(vol_pls), 3), p95=_f(np.percentile(vol_pls, 95), 3)),
         vol_residual_m3=dict(p05=_f(np.percentile(vol_res, 5), 3), p50=_f(np.median(vol_res), 3), p95=_f(np.percentile(vol_res, 95), 3)),
         factor=dict(p05=_f(np.percentile(C["factor"], 5), 3), p50=_f(np.median(C["factor"]), 3), p95=_f(np.percentile(C["factor"], 95), 3), mejor=_f(mejor["factor"], 3)),
+        factor_pls=dict(p05=_f(np.percentile(C["factor_pls"], 5), 3), p50=_f(np.median(C["factor_pls"]), 3), p95=_f(np.percentile(C["factor_pls"], 95), 3), mejor=_f(mejor["factor_pls"], 3)),
         vol_informado_m3=_f(informado, 4), ventana=cfg["rebalse"]["ventana"], nota_no_informada=cfg["rebalse"]["nota"],
         residual_desde=cfg["residual"]["desde"], nota_residual=cfg["residual"]["nota"]),
         fuentes={k: v["nota"] for k, v in cfg["fuentes"].items()},

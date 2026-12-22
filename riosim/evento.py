@@ -96,7 +96,7 @@ class Evento:
         self.descargas = [r for r in filas if int(r["documento"]) == ult and r["resumen"] == "0"]
 
     def composicion(self, tipo: str, t_h: float) -> dict:
-        """Muestra del efluente (o del PLS) vigente al tiempo t_h: la última anterior, o la primera."""
+        """Muestra del efluente (o del PLS) vigente al tiempo t_h: la última anterior; antes de la primera, la mediana de todas."""
         c = self.cfg["fuentes"][tipo]
         if "fija" in c:
             x = c["fija"]
@@ -108,8 +108,13 @@ class Evento:
                 muestras[(m["fecha"], m["hora"])][m["parametro"]] = m["valor"]
         claves = sorted(k for k, v in muestras.items() if {"mn", "cu", "ph"} <= set(v))
         previas = [k for k in claves if horas(self.t0, *k) <= t_h]
-        k = previas[-1] if previas else claves[0]
-        x = muestras[k]
+        if previas:
+            k = previas[-1]
+            x = muestras[k]
+        else:   # antes de la primera muestra: la mediana de todas, no la primera (que puede ser un extremo)
+            k = None
+            x = {par: float(np.median([muestras[c][par] for c in claves if par in muestras[c]]))
+                 for par in ("mn", "cu", "ph", "so4", "fe") if any(par in muestras[c] for c in claves)}
         if "so4" in x:
             so4 = x["so4"]
         elif "so4_razon_fija" in c:
@@ -118,7 +123,8 @@ class Evento:
             so4 = x["mn"] * self.razon_so4_mn(**c["so4_desde_razon"])
         fe = x.get("fe", float(np.median([v["fe"] for v in muestras.values() if "fe" in v])))
         return dict(ph=x["ph"], mn=x["mn"], cu=x["cu"], so4=so4, fe=fe,
-                    fuente=f"{pu} {k[0]} {k[1]}".strip() + ("" if previas else " (primera muestra, anterior a ella se supone igual)"))
+                    fuente=f"{pu} {k[0]} {k[1]}".strip() if previas else
+                    f"{pu}: mediana de las {len(claves)} muestras (anterior a la primera, {claves[0][0]})")
 
     def acidez_metales(self, c: dict) -> float:
         """Acidez mineral (meq/L) que liberan los metales al hidrolizarse al mezclarse con el río:
@@ -187,6 +193,7 @@ class Evento:
         - supuesta: tramos sin balance publicado (`descarga_supuesta`), con el caudal supuesto × `factor`.
         - rebalse: pulso de PLS del 25-11 (no informado): inicio, duración y caudal calibrados.
         - no_informada: agua neutralizada a caudal constante desde el fin del rebalse hasta el 27-11 14:00.
+        - factor_pls: factor propio para la descarga informada o supuesta de PLS (19 y 20-12); si falta, se usa factor.
         - residual: desde el 07-12 14:00, Q_res·exp(−(t−t_res)/τ) con composición de agua neutralizada:
           representa lo que la descarga informada no explica (filtraciones no informadas o removilización
           de Mn depositado en el cauce; con estos datos no se distinguen).
@@ -195,6 +202,8 @@ class Evento:
         H = int(cfg["horas"])
         bloques = np.arange(H, dtype=float)
         f = np.asarray(p.get("factor", 1.0), float)
+        # el PLS del 19-12 tiene su propio factor: el titular no tiene por qué subinformar igual en cada episodio
+        f_pls = np.asarray(p.get("factor_pls", p.get("factor", 1.0)), float)
         out = []
 
         def solape(a, b, ini, fin):
@@ -209,7 +218,7 @@ class Evento:
             c = self.composicion(tipo, (a + b) / 2)
             fuente = c.pop("fuente")
             out.append(dict(nombre="informada", tipo=tipo, fuente=fuente, comp=comp_descarga(c["ph"], c["mn"], c["cu"], c["so4"], self.acidez_metales(c)),
-                            crudo=c, inicio_h=a, fin_h=b, q=lambda h0, a=a, b=b, q=q: q * f * solape(h0, h0 + 1, a, b)))
+                            crudo=c, inicio_h=a, fin_h=b, q=lambda h0, a=a, b=b, q=q, ff=(f_pls if tipo == "pls" else f): q * ff * solape(h0, h0 + 1, a, b)))
         for r in cfg.get("descarga_supuesta", []):   # tramos sin balance publicado: caudal supuesto × factor
             a, b, q = horas(self.t0, *r["inicio"].split("T")), horas(self.t0, *r["fin"].split("T")), float(r["descarga_sf"]) / 1000.0
             tipo = "pls" if any(x["desde"] <= r["inicio"] < x["hasta"] for x in cfg["intervalos_pls"]) else "neutralizada"
@@ -217,7 +226,7 @@ class Evento:
             fuente = c.pop("fuente")
             out.append(dict(nombre="supuesta", tipo=tipo, fuente=fuente, crudo=c, estimado=True,
                             comp=comp_descarga(c["ph"], c["mn"], c["cu"], c["so4"], self.acidez_metales(c)),
-                            inicio_h=a, fin_h=b, q=lambda h0, a=a, b=b, q=q: q * f * solape(h0, h0 + 1, a, b)))
+                            inicio_h=a, fin_h=b, q=lambda h0, a=a, b=b, q=q, ff=(f_pls if tipo == "pls" else f): q * ff * solape(h0, h0 + 1, a, b)))
         if "rebalse_Q" in p:
             w0, w1 = (horas(self.t0, *x.split("T")) for x in cfg["rebalse"]["ventana"])
             ini = np.asarray(p["rebalse_inicio_h"], float)

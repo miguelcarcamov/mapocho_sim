@@ -87,4 +87,50 @@ solo en los instantes con dato:
    (sin pérdida y con la pérdida calibrada).
 6. Preguntar al autor de geociencias-sig cómo obtiene 329 t al mar y la masa del cuarto derrame.
 
-Scripts del análisis: `scripts/contraste/` (masa por episodio, perfil de k_mn, cargas en Los Almendros).
+## 5. La conductividad confirma el hallazgo
+
+Con la conductividad en exceso sobre el fondo (casi conservativa) se repite el balance:
+CE de terreno en SF-AYL × caudal DGA en el mismo lugar, contra CE × caudal DGA en Los Almendros
+unas 3 h después (`scripts/contraste/balance_ce.py`).
+
+- La carga de conductividad en Los Almendros es **1,85 veces** la del San Francisco (mediana de
+  22 pares; ~2,0 en el episodio principal), igual que la de Mn (1,9).
+- **Entre el San Francisco y Los Almendros el Mn se comporta como conservativo**: no hay pérdida
+  que medir en ese tramo.
+- La diferencia no viene de la relación Mn–conductividad, sino de los caudales. Con los caudales
+  DGA, el río diluye entre los dos puntos el doble de lo que muestran los datos:
+  - el caudal DGA del San Francisco (~2,8 m³/s, dato preliminar) sería la mitad del efectivo; o
+  - las muestras puntuales del San Francisco no representan toda la sección.
+- Esto queda pendiente: se nota en el período de la fuente residual (08 al 18-12), cuando el
+  modelo queda a la vez alto en el San Francisco (×1,6–1,8) y bajo en Los Almendros (×0,56).
+
+## 6. Cambios hechos en riosim
+
+1. **Carga integrada en Los Almendros en el puntaje** (`scripts/calibrar.py`): dos ventanas
+   (01 al 08-12 y 19 al 22-12), cada una con el peso de un punto de control.
+2. **Un factor por episodio**: `factor` para el agua neutralizada y `factor_pls` para el PLS del
+   19 y 20-12. Con un único factor, el modelo quedaba alto en el episodio principal
+   (×1,24–1,53 en el San Francisco) y bajo el 19-12 (×0,6–0,7).
+3. **Composición antes de la primera muestra del efluente**: la mediana de las 13 muestras
+   (1.112 mg/L de Mn), no la primera (1.381 mg/L, la más alta). La descarga principal sin factor
+   pasa de 308 a 283 t.
+
+Resultado de la recalibración:
+
+| | Antes (ec96674) | Ahora |
+|---|---|---|
+| Factor agua neutralizada | ×1,35 (0,64–2,21) | ×1,08 (0,74–2,56) |
+| Factor PLS 19-12 | (el mismo) | ×2,0 (0,83–3,57) |
+| Pérdida k_mn (1/h) | 0,035 (0,004–0,094) | 0,055 (0,003–0,092): sigue sin determinarse |
+| Carga en Los Almendros, modelo/medido | 01–08-12 ×1,58; 19–22-12 ×1,11 | ×1,20 y ×1,17 |
+| Sesgo en el San Francisco, episodio principal | ×1,24–1,53 | ×1,00–1,19 |
+| Sesgo en el San Francisco, 19-12 | ×0,62–0,72 | ×1,16–1,21 |
+| Error típico en Túnel Ortiga | ×2,11 | ×2,32 |
+| Mn descargado (mediana del conjunto) | 667 t (352–1.112) | 719 t (432–1.231) |
+| Mn al mar, con pérdida / sin pérdida | 52 / 595 t | 39 / 638 t |
+
+El ajuste punto a punto empeora un poco en el San Francisco a cambio de cerrar la masa en Los
+Almendros, donde el río está mezclado y se mide cada 30 min. El puntaje total (×1,91) no se puede
+comparar con el anterior (×2,05) porque incluye los términos de carga.
+
+Scripts del análisis: `scripts/contraste/` (masa por episodio, perfil de k_mn, cargas en Los Almendros, balance de conductividad, prueba de caudal del San Francisco).

@@ -426,7 +426,13 @@
       "min": 0.5,
       "max": 5.0,
       "log": true,
-      "nombre": "Factor sobre el caudal de descarga informado"
+      "nombre": "Factor sobre el caudal de descarga informado (agua neutralizada, 27-11 al 18-12)"
+    },
+    "factor_pls": {
+      "min": 0.5,
+      "max": 5.0,
+      "log": true,
+      "nombre": "Factor sobre el caudal de PLS informado (19 y 20-12)"
     },
     "k_mn": {
       "min": 0.0,
@@ -495,7 +501,12 @@
     "corto": "Yerba Loca (control)"
   },
   "descarga_supuesta": [
-    {"inicio": "2026-12-20T14:00", "fin": "2026-12-20T23:51", "descarga_sf": 451, "nota": "Sin balance publicado: el último reporte en el SNIFA (20-12) llega a las 14:00, y la empresa dice que detuvo las descargas a las 23:51 (comunicado del 21-12). Se supone que siguió el último caudal informado (451 L/s de PLS)."}
+    {
+      "inicio": "2026-12-20T14:00",
+      "fin": "2026-12-20T23:51",
+      "descarga_sf": 451,
+      "nota": "Sin balance publicado: el último reporte en el SNIFA (20-12) llega a las 14:00, y la empresa dice que detuvo las descargas a las 23:51 (comunicado del 21-12). Se supone que siguió el último caudal informado (451 L/s de PLS)."
+    }
   ],
   "residual": {
     "desde": "2026-12-07T14:00",
