@@ -13,7 +13,7 @@ por COD. PARAMETRO (ver riosim.calidad.CODIGOS_DGA).
 import csv
 from datetime import datetime
 
-from .calidad import CODIGOS_DGA, Medicion, control
+from .calidad import atipicos, CODIGOS_DGA, Medicion, control
 
 
 def gms(x):
@@ -70,5 +70,6 @@ def lee(path_csv):
                          parametro=p[0], fraccion=p[1], valor=valor, unidad=r["UNIDAD"].strip(),
                          indicador=r["CALIDAD"].strip(), fuente="DGA base nacional")
             meds.append(control(m))
+    atipicos(meds)
     meds.sort(key=lambda m: (m.codigo, m.parametro, m.fecha))
     return meds, est

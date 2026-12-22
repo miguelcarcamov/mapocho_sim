@@ -77,6 +77,30 @@ def control(m: Medicion) -> Medicion:
     return m
 
 
+def atipicos(meds):
+    """Marca (sin borrar) valores muy alejados de la historia de su propia estación:
+    - Mn y Cu medidos (no censurados) de 0,01 mg/L o menos (un límite de detección típico) y
+      más de 20 veces bajo la mediana de la estación: suelen ser un límite de detección
+      informado como medición;
+    - pH a más de 3 unidades de la mediana de la estación.
+    Se exige al menos 20 mediciones en la estación para tener una mediana estable."""
+    grupos = {}
+    for m in meds:
+        if not m.qc and not m.censurado:
+            grupos.setdefault((m.codigo, m.parametro, m.fraccion), []).append(m.valor)
+    med = {k: float(np.median(v)) for k, v in grupos.items() if len(v) >= 20}
+    for m in meds:
+        k = (m.codigo, m.parametro, m.fraccion)
+        if m.qc or m.censurado or k not in med:
+            continue
+        if m.parametro in ("mn", "cu") and m.valor <= 0.01 and m.valor < med[k] / 20:
+            m.qc = (f"{med[k] / m.valor:.0f} veces bajo" if m.valor > 0 else "cero, bajo") + \
+                f" la mediana de la estación ({med[k]:g}): posible límite de detección informado como medición"
+        elif m.parametro == "ph" and abs(m.valor - med[k]) > 3:
+            m.qc = f"pH a más de 3 unidades de la mediana de la estación ({med[k]:.2f})"
+    return meds
+
+
 def alcalinidad_meq(m: Medicion) -> float:
     """Alcalinidad en meq/L. Alcalinidad total se informa como mg/L CaCO3
     (SM 2320); el bicarbonato como mg/L HCO3-."""
