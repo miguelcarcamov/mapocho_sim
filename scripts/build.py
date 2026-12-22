@@ -528,6 +528,7 @@ def main():
         evento=evento, modelo=evento["modelo"], fondos=evento["fondos"], fondos_dga=fondos_dga, presets=cfg["presets"],
         descarga_por_defecto="evento", nodo_descarga="DESC",
         estaciones=series(meds, est), estaciones_sma=series_sma(Evento(RAIZ)), vida=vida_acuatica(Evento(RAIZ)), umbrales=normas.UMBRALES, parametros=normas.PARAMETROS, medidos=normas.MEDIDOS,
+        mapas=json.loads((RAIZ / "data/relieve/mapa_base.json").read_text()),
         cronologia=cfg["cronologia"], referencias=cfg["referencias"], mediciones_prensa=cfg["mediciones_prensa"],
         notas=dict(red=cfg["_nota"], caudales=cfg["_nota_caudales"], fondo=cfg["fondo"]["_nota"]),
         procedencia=dict(

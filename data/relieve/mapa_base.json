@@ -1,0 +1,99 @@
+{
+ "relieve": {
+  "fuente": "Terrain Tiles (Mapzen) en el registro de datos abiertos de AWS; elevación de SRTM (NASA), 3DEP (USGS), ETOPO1 y GMTED (NOAA/USGS)",
+  "url": "https://registry.opendata.aws/terrain-tiles/",
+  "licencia": "dominio público / sin restricciones de uso"
+ },
+ "vectores": {
+  "fuente": "OpenFreeMap (esquema OpenMapTiles), datos de OpenStreetMap",
+  "url": "https://openfreemap.org",
+  "licencia": "datos © colaboradores de OpenStreetMap, ODbL",
+  "planeta": "20261220_080001_pt",
+  "atribucion": "<a href=\"https://openfreemap.org\" target=\"_blank\">OpenFreeMap</a> <a href=\"https://www.openmaptiles.org/\" target=\"_blank\">&copy; OpenMapTiles</a> Data from <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">OpenStreetMap</a>"
+ },
+ "bajado": "2026-12-22",
+ "zoom": 12,
+ "recuadro": {
+  "oeste": -71.72,
+  "este": -70.22,
+  "sur": -33.98,
+  "norte": -33.03
+ },
+ "px": [
+  4369,
+  3319
+ ],
+ "metros_px": 31.87,
+ "azimut": 315.0,
+ "altura_luz": 45.0,
+ "exageracion": 1.35,
+ "archivo": "web/mapa_base.webp",
+ "sha256": "6370eb20f6dfedd752a7ab4bb22b2e485d4d4bb6cd4c1814939e704051dd53b2",
+ "kb": 1557,
+ "chile": {
+  "relieve": {
+   "fuente": "Terrain Tiles (Mapzen) en el registro de datos abiertos de AWS; elevación de SRTM (NASA), 3DEP (USGS), ETOPO1 y GMTED (NOAA/USGS)",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "licencia": "dominio público / sin restricciones de uso"
+  },
+  "vectores": {
+   "fuente": "OpenFreeMap (esquema OpenMapTiles), datos de OpenStreetMap",
+   "url": "https://openfreemap.org",
+   "licencia": "datos © colaboradores de OpenStreetMap, ODbL",
+   "planeta": "20261220_080001_pt",
+   "atribucion": "<a href=\"https://openfreemap.org\" target=\"_blank\">OpenFreeMap</a> <a href=\"https://www.openmaptiles.org/\" target=\"_blank\">&copy; OpenMapTiles</a> Data from <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">OpenStreetMap</a>"
+  },
+  "bajado": "2026-12-22",
+  "zoom": 7,
+  "recuadro": {
+   "oeste": -76.6,
+   "este": -65.9,
+   "sur": -56.3,
+   "norte": -17.3
+  },
+  "px": [
+   974,
+   4630
+  ],
+  "metros_px": 979.29,
+  "azimut": 315.0,
+  "altura_luz": 45.0,
+  "exageracion": 1.35,
+  "archivo": "web/mapa_chile.webp",
+  "sha256": "7050277ea94a4453e719b4c83eba300e6f7b155426cdfe44568ecef0bce1545e",
+  "kb": 280
+ },
+ "cuenca": {
+  "relieve": {
+   "fuente": "Terrain Tiles (Mapzen) en el registro de datos abiertos de AWS; elevación de SRTM (NASA), 3DEP (USGS), ETOPO1 y GMTED (NOAA/USGS)",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "licencia": "dominio público / sin restricciones de uso"
+  },
+  "vectores": {
+   "fuente": "OpenFreeMap (esquema OpenMapTiles), datos de OpenStreetMap",
+   "url": "https://openfreemap.org",
+   "licencia": "datos © colaboradores de OpenStreetMap, ODbL",
+   "planeta": "20261220_080001_pt",
+   "atribucion": "<a href=\"https://openfreemap.org\" target=\"_blank\">OpenFreeMap</a> <a href=\"https://www.openmaptiles.org/\" target=\"_blank\">&copy; OpenMapTiles</a> Data from <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\">OpenStreetMap</a>"
+  },
+  "bajado": "2026-12-22",
+  "zoom": 12,
+  "recuadro": {
+   "oeste": -71.72,
+   "este": -70.22,
+   "sur": -33.98,
+   "norte": -33.03
+  },
+  "px": [
+   4369,
+   3319
+  ],
+  "metros_px": 31.87,
+  "azimut": 315.0,
+  "altura_luz": 45.0,
+  "exageracion": 1.35,
+  "archivo": "web/mapa_base.webp",
+  "sha256": "a069218bda31177e6677b68f7fc72579d57dafa087af9fa74a4c14e0cdde8a3f",
+  "kb": 1556
+ }
+}

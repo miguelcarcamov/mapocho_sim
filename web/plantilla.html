@@ -33,7 +33,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--text-primary);font:16px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 /* encabezado */
 .hero{position:relative;color:#fff;background:radial-gradient(1200px 400px at 85% -10%,rgba(255,255,255,.14),transparent 60%),linear-gradient(120deg,var(--hero-a) 0%,var(--hero-b) 55%,var(--hero-c) 100%);padding:40px 0 70px}
-.hero-in{max-width:1240px;margin:0 auto;padding:0 22px}
+.hero-in{max-width:1680px;margin:0 auto;padding:0 22px}
 .hero-kicker{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-weight:600}
 .hero h1{font-size:clamp(28px,4.6vw,46px);line-height:1.08;margin:0 0 12px;font-weight:800;max-width:24ch;letter-spacing:-.01em}
 .hero .lede{color:rgba(255,255,255,.9);font-size:17px;max-width:80ch;margin:0 0 6px}
@@ -78,12 +78,16 @@ main>section.on{display:block;animation:entra .18s ease-out}
 .llave.pariente{border-color:color-mix(in srgb,var(--warn) 70%,var(--line));background:color-mix(in srgb,var(--warn) 30%,var(--panel))}
 #resMapa{width:100%;height:auto;background:var(--surface-1);border:1px solid var(--line);border-radius:12px}
 @media(max-width:700px){.nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:6px 8px}.nav::-webkit-scrollbar{display:none}.nav a,.nav button{font-size:13.5px;padding:6px 10px;white-space:nowrap;flex:none}}
-main{max-width:1240px;margin:0 auto;padding:6px 18px 60px}
+main{max-width:1680px;margin:0 auto;padding:6px 18px 60px}
 h1{font-size:clamp(26px,4.4vw,40px);line-height:1.1;margin:22px 0 8px;font-weight:800}
 h2{font-size:24px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
 h2::before{content:"";width:6px;height:26px;border-radius:3px;background:linear-gradient(var(--acento),var(--hero-c));flex:none}
 h3{font-size:17px;margin:22px 0 8px;color:var(--acento)}
 p{max-width:78ch}
+/* respuesta y explicación lado a lado cuando hay ancho: la línea de texto se mantiene legible
+   y la pantalla no queda a medio usar */
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:4px 26px;align-items:start}
+.par>*{margin-top:0}
 a{color:var(--acento)}
 .mut{color:var(--text-secondary);font-size:14px}
 .nota p,.nota ul{max-width:78ch;margin:6px 0}.nota li{margin:4px 0}
@@ -229,13 +233,13 @@ Las mediciones del evento las hizo un laboratorio acreditado por encargo del tit
 
 <section id="sec-evento">
 <h2>¿Qué se descargó y qué se midió en el río?</h2>
-<p class="resp" id="respEvento"></p>
-<p class="mut" id="evnota"></p>
+<div class="par"><p class="resp" id="respEvento"></p>
+<p class="mut" id="evnota"></p></div>
 <div class="chips" id="evchips"></div>
 <h3>El segundo derrame, del 19-12, fue el más grande</h3>
-<p class="resp" id="respSegundo"></p>
+<div class="par"><p class="resp" id="respSegundo"></p>
+<p class="mut" id="segnota"></p></div>
 <div class="tabla"><table id="tsegundo"></table></div>
-<p class="mut" id="segnota"></p>
 <h3>Caudal descargado al río San Francisco</h3>
 <div class="mut nota" id="qnota"></div>
 <svg id="qdesc" class="plot" viewBox="0 0 900 250" role="img" aria-label="Caudal descargado al río San Francisco por día"></svg>
@@ -265,12 +269,12 @@ Las mediciones del evento las hizo un laboratorio acreditado por encargo del tit
 
 <section id="sec-vida">
 <h2>¿A quiénes pudo afectar?</h2>
-<p class="resp" id="respVida"></p>
-<p class="mut" id="vidanota"></p>
+<div class="par"><p class="resp" id="respVida"></p>
+<p class="mut" id="vidanota"></p></div>
 <div class="contexto" id="vidactx"></div>
 <h3>El agua ácida: el otro daño, y el que agrava al manganeso</h3>
-<p class="resp" id="respPh"></p>
-<p class="mut" id="phnota"></p>
+<div class="par"><p class="resp" id="respPh"></p>
+<p class="mut" id="phnota"></p></div>
 <div class="tabla"><table id="tph"></table></div>
 <p class="mut" id="phpuntos"></p>
 <details><summary>Qué comunidad acuática se sostiene en cada rango de pH</summary>
@@ -433,7 +437,7 @@ $("chips").innerHTML = [`Mediciones SMA hasta el ${fecha(Object.values(D.evento.
 
 // ---------------- qué se sabe
 $("crono").innerHTML = D.cronologia.map(c => `<li><time datetime="${c.fecha}">${fecha(c.fecha)}</time><span>${esc(c.texto)} <span class="mut">${c.refs.map(ref).join(" · ")}</span></span></li>`).join("");
-$("tprensa").tBodies[0].innerHTML = D.mediciones_prensa.map(m => `<tr><td>${esc(m.lugar)}</td><td>${esc(P[m.param].nombre)}</td><td>${esc(m.valor)}</td><td>${ref(m.ref)}${m.nota ? `<div class="mut">${esc(m.nota)}</div>` : ""}</td></tr>`).join("");
+$("tprensa").tBodies[0].innerHTML = D.mediciones_prensa.map(m => `<tr><td>${esc(m.lugar)}</td><td>${esc((P[m.param] || D.medidos[m.param] || {nombre: m.param}).nombre)}</td><td>${esc(m.valor)}</td><td>${ref(m.ref)}${m.nota ? `<div class="mut">${esc(m.nota)}</div>` : ""}</td></tr>`).join("");
 
 // ---------------- evento (datos SMA)
 const EV = D.evento, T0 = Date.parse(EV.t0 + ":00");
@@ -950,11 +954,24 @@ function trozoLL(tid, f0, f1) {
   out.push(en(a)); for (let i = 1; i < g.acc.length - 1; i++) if (g.acc[i] > a && g.acc[i] < b) out.push([g.pts[i][1], g.pts[i][0]]); out.push(en(b));
   return out;
 }
-const MAPA = L.map("mapa", {preferCanvas: false, zoomSnap: 0.25, scrollWheelZoom: false, attributionControl: true});
-const CAPA_OSM = () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 18, crossOrigin: "anonymous",
-  attribution: '© <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>'});
-CAPA_OSM().addTo(MAPA);
+const MAPA = L.map("mapa", {preferCanvas: false, zoomSnap: 0.25, maxZoom: 13, scrollWheelZoom: false, attributionControl: true});
+// Mapa base: dos imágenes hechas en scripts/mapa_base.py (relieve de las Terrain Tiles de Mapzen,
+// agua, verde, ciudades y caminos de OpenFreeMap). Van en el repositorio, así que la página no le
+// pide teselas a ningún servidor ajeno y funciona sin conexión.
+const rect = r => L.latLngBounds([[r.sur, r.oeste], [r.norte, r.este]]);
+const CAPA_BASE = m => {
+  m.createPane("base").style.zIndex = 200;
+  for (const n of ["chile", "cuenca"]) {
+    const M = D.mapas[n];
+    if (M) L.imageOverlay(M.archivo.replace("web/", ""), rect(M.recuadro), {pane: "base", interactive: false}).addTo(m);
+  }
+  return m;
+};
+CAPA_BASE(MAPA);
 MAPA.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+MAPA.attributionControl.addAttribution('relieve: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> · '
+  + '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, '
+  + 'datos © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>');
 const CUENCA = L.latLngBounds(D.modelo.tramos.flatMap(t => t.coords.map(([lo, la]) => [la, lo]))).pad(0.06);
 const CHILE = L.latLngBounds([[-17.5, -75.5], [-56, -66.5]]);
 const sinMov = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -971,7 +988,10 @@ const Botones = L.Control.extend({onAdd() { const d = L.DomUtil.create("div", "l
 new Botones({position: "topleft"}).addTo(MAPA);
 // mapa de ubicación: Chile entero con un rectángulo de lo que se está viendo
 const MINI = L.map("minimapa", {zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false});
-CAPA_OSM().addTo(MINI); MINI.fitBounds(CHILE);
+CAPA_BASE(MINI); MINI.fitBounds(CHILE);
+// el minimapa suele armarse antes de tener tamaño: sin esto queda encuadrado para una caja de 0 px
+new ResizeObserver(() => { MINI.invalidateSize({animate: false}); MINI.fitBounds(CHILE); })
+  .observe(document.getElementById("minimapa"));
 const MARCO = L.rectangle(CUENCA, {weight: 2, color: "#dc3c3d", fill: false}).addTo(MINI);
 MAPA.on("moveend", () => MARCO.setBounds(MAPA.getBounds()));
 // capas del río: cauce gris, contorno de excedencia y una polilínea por celda
@@ -1376,6 +1396,7 @@ $("fuentes").innerHTML = `
 <li><b>Superintendencia del Medio Ambiente, SNIFA</b>: <a href="${esc(D.evento.ficha.url)}" target="_blank" rel="noopener">medida provisional MP-016-2026</a>, ${D.evento.ficha.n_documentos} documentos (consultados el ${fecha(D.evento.ficha.consultado)}): reportes diarios del titular con planillas de monitoreo en formato SMA (laboratorio ETFA Centro de Ecología Aplicada) y balances de agua. Se descargan con <code>scripts/bajar_sma.py</code>, que respeta el límite del sitio (10 descargas por minuto), y se consolidan con <code>scripts/extraer_sma.py</code>.</li>
 <li>Coordenadas: puntos SMA (UTM 19S de las planillas) y estaciones DGA.</li>
 <li><b>Trazado del Mapocho y del Maipo hasta el mar</b>: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (licencia ODbL), relaciones del Río Mapocho y del Río Maipo obtenidas con Nominatim (<code>scripts/geometria_osm.py</code>).</li>
+<li><b>Mapa base</b> (relieve, agua, bosques, ciudades y caminos): el relieve se calcula desde las <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles de Mapzen</a> en el registro de datos abiertos de AWS (elevación de SRTM/NASA, 3DEP/USGS, ETOPO1 y GMTED/NOAA, sin restricciones de uso) y lo demás de las teselas vectoriales de <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> (esquema © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>, datos © colaboradores de OpenStreetMap, ODbL; planeta ${esc(D.mapas.cuenca.vectores.planeta || "")}). Las dos imágenes se arman una vez con <code>scripts/mapa_base.py</code> y quedan en el repositorio: la página no le pide teselas a ningún servidor ajeno y el mapa funciona sin conexión (bajadas el ${fecha(D.mapas.cuenca.bajado)}).</li>
 <li>Química de fondo hacia el mar: estaciones DGA Mapocho después del Estero Colina (05730058) y del Zanjón de la Aguada (05737020), Maipo en Naltahua (05717005), Estero Puangue en ruta 78 (05746001), de la misma base nacional.</li>
 <li><b>DGA en línea</b> (Los Almendros cada 30 min, hasta el ${esc(D.evento.dga_linea.meta.hasta)}; San Francisco antes de Yerba Loca): Minería Transparente, con datos de la Dirección General de Aguas (DGA). Recopilación de <a href="https://mineriatransparente.cl/" target="_blank" rel="noopener">Minería Transparente</a> (<a href="https://github.com/estepaLabs/mineriatransparente" target="_blank" rel="noopener">repositorio</a>), licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="license noopener">CC BY 4.0</a>. Aquí se pasaron a CSV, se verificaron contra las descargas originales de la DGA y se usan para estimar el Mn desde la conductividad. Datos preliminares de la DGA.</li>
 <li>Cifras del evento: ${Object.keys(D.referencias).map(ref).join(" · ")}.</li>

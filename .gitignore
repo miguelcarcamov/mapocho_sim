@@ -6,3 +6,5 @@ data/bna/_debug/
 data/bna/*.xls
 .pytest_cache/
 data/sma/descargas/
+data/relieve/teselas/
+data/relieve/vectores/

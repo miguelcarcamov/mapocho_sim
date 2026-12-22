@@ -31,7 +31,7 @@ jobs:
       - name: Armar el sitio
         run: |
           mkdir -p _site
-          cp web/index.html web/datos.json web/riosim.js web/diinf.png _site/
+          cp web/index.html web/datos.json web/riosim.js web/diinf.png web/mapa_base.webp web/mapa_chile.webp _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

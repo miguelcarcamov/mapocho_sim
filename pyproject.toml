@@ -15,6 +15,7 @@ dependencies = [
 [dependency-groups]
 dev = ["pytest>=8"]
 descarga = ["playwright>=1.40"]
+mapa = ["pillow>=10", "mapbox-vector-tile>=2.1"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
