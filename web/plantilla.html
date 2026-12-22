@@ -968,6 +968,8 @@ const CAPA_BASE = m => {
   return m;
 };
 CAPA_BASE(MAPA);
+// fuera de la imagen de Chile no hay nada que mostrar: el mapa no deja salirse de ahí
+if (D.mapas.chile) MAPA.setMaxBounds(rect(D.mapas.chile.recuadro).pad(0.08));
 MAPA.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
 MAPA.attributionControl.addAttribution('relieve: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> · '
   + '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, '
