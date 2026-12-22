@@ -133,4 +133,38 @@ El ajuste punto a punto empeora un poco en el San Francisco a cambio de cerrar l
 Almendros, donde el río está mezclado y se mide cada 30 min. El puntaje total (×1,91) no se puede
 comparar con el anterior (×2,05) porque incluye los términos de carga.
 
+## 7. Caudal del San Francisco (issue #18)
+
+**Mezcla histórica sin derrame** (`scripts/contraste/mezcla_historica.py`): con muestras DGA del
+mismo día en el San Francisco antes del Yerba Loca, el Molina y Los Almendros, se despeja qué
+fracción del caudal de Los Almendros viene del San Francisco:
+
+| Trazador | Todo el año | Noviembre a febrero |
+|---|---|---|
+| Conductividad | 0,25 (0,19–0,36), n = 70 | 0,36 (0,24–0,48), n = 24 |
+| Sulfato | 0,28 (0,17–0,40), n = 52 | 0,40 (0,21–0,56), n = 20 |
+
+Con los caudales DGA en línea esa fracción es ~0,13 (2,8 de 22 m³/s): dos a tres veces menos.
+Coincide con el exceso de carga ×1,85 durante el evento. Los afluentes no lo explican: el Yerba
+Loca está en ~300 µS/cm y las quebradas laterales en 130–150 µS/cm. Lo más probable es que el
+caudal en línea del San Francisco (preliminar) subestime el real.
+
+**Lo que no funcionó**:
+- Dejar subir el caudal del San Francisco hasta 9 m³/s en la calibración: queda en 4,4 (1,5–7,8),
+  pero el factor sube a ×2,2 y la pérdida al tope del rango (0,087 1/h). El ajuste no mejora
+  (×1,95 contra ×1,91).
+- Fijar la pérdida en 0 y recorrer caudal × factor (`scripts/contraste/rejilla_qsf_k0.py`):
+  lo mejor queda en ×2,06.
+
+Con solo Mn, caudal, factor y pérdida se compensan entre sí y los datos no los separan. Se dejó
+la calibración anterior.
+
+**Siguiente paso**: calibrar también con sulfato, que el modelo ya transporta como conservativo y
+que la SMA mide en los cuatro puntos del San Francisco (~27 muestras cada uno). En Los Almendros,
+estimarlo cada 30 min desde la conductividad, igual que el Mn. Un trazador sin pérdida fija la
+dilución entre el San Francisco y Los Almendros sin depender de la pérdida de Mn; con eso, la
+diferencia entre Mn y sulfato mide la pérdida. Cuidado: hoy el sulfato del agua neutralizada se
+estima con la razón SO4/Mn de Túnel Ortiga, así que la entrada no es independiente del Mn (la
+razón sí lo es río abajo).
+
 Scripts del análisis: `scripts/contraste/` (masa por episodio, perfil de k_mn, cargas en Los Almendros, balance de conductividad, prueba de caudal del San Francisco).
