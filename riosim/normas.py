@@ -32,7 +32,8 @@ UMBRALES = {
         dict(id="nch409", nombre="NCh 409 agua potable", max=0.1, estado="por verificar",
              tipo="agua potable entregada (no el río)"),
         dict(id="nch1333", nombre="NCh 1333 riego", max=0.2, estado="verificado", tipo="uso en riego"),
-        dict(id="planta", nombre="Tratable en planta (prensa)", max=1.2, estado="dato de prensa",
+        dict(id="planta", nombre="Máximo tratable por las plantas de agua potable (según prensa)", corto="tratable en planta",
+             frase="sobre el máximo tratable por las plantas de agua potable", max=1.2, estado="dato de prensa",
              tipo="capacidad de tratamiento informada; no es norma"),
     ],
     "cu": [

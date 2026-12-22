@@ -223,6 +223,8 @@ const showTip = (ev, html) => { tip.innerHTML = html; tip.style.display = "block
   tip.style.left = x + "px"; tip.style.top = y + "px"; };
 const hideTip = () => { tip.style.display = "none"; };
 const umbralTxt = u => u.rango ? `${nf(u.rango[0], 1)}–${nf(u.rango[1], 1)}` : `${nf(u.max, u.max < 1 ? 2 : 1)} mg/L`;
+const excede = u => u.frase || (u.rango ? `fuera de ${u.nombre}` : `sobre ${u.nombre}`);
+const cap = t => t[0].toUpperCase() + t.slice(1);
 const fuera = (u, v) => u.rango ? (v < u.rango[0] || v > u.rango[1]) : v > u.max;
 const refPorDefecto = p => Math.max(0, U[p].findIndex(u => u.id === (p === "mn" ? "planta" : p === "ph" ? "nsca" : "nch1333")));
 
@@ -572,7 +574,7 @@ function indicadoresMar() {
   const ult = D.modelo.tramos.find(t => t.a === "MAR"), h = S.h[ult.id], nx = h.nx, esp = param === "cu" ? "cu" : "mn", s = R.ESPECIES.indexOf(esp), NS = R.ESPECIES.length;
   const cAt = k => S.c[ult.id][(k * NS + s) * nx + nx - 1];
   let kg = 0; for (let k = 1; k <= ti; k++) kg += h.Q * (cAt(k) - cAt(0)) * (S.t_h[k] - S.t_h[k - 1]) * 3600 / 1000;
-  $("kpimar").innerHTML = `<div class="kpi"><span>Frente sobre ${esc(u.nombre)} por el derrame</span><b>${frente == null ? "ninguno" : `km ${nf(frente, 0)}<span> de ${nf(KMT, 0)}</span>`}</b></div>`
+  $("kpimar").innerHTML = `<div class="kpi"><span>Frente ${esc(excede(u))} por el derrame</span><b>${frente == null ? "ninguno" : `km ${nf(frente, 0)}<span> de ${nf(KMT, 0)}</span>`}</b></div>`
     + `<div class="kpi"><span>${esp === "cu" ? "Cobre" : "Manganeso"} del derrame que ya llegó al mar</span><b>${kg < 1 ? "0" : kg < 1000 ? `${nf(kg, 0)} kg` : `${nf(kg / 1000, kg < 1e4 ? 1 : 0)} t`}</b></div>`
     + `<div class="kpi"><span>Fecha</span><b>${etiquetaT(S.t_h[ti])}</b></div>`;
 }
@@ -591,7 +593,7 @@ function dibujarLeyenda() {
     const marcas = []; for (let e = Math.ceil(a); e <= Math.floor(b); e++) marcas.push(10 ** e);
     if (b - a < 1.6) marcas.push(...[2, 5].map(k => k * 10 ** Math.floor(a)).filter(v => Math.log10(v) > a && Math.log10(v) < b));
     g = `<span>${esc(P[param].nombre)} (mg/L, escala log ajustada a esta simulación)</span><svg width="${W_ + 30}" height="26" aria-hidden="true">${[...Array(60)].map((_, i) => `<rect x="${12 + i * W_ / 60}" y="2" width="${W_ / 60 + 0.4}" height="10" fill="${color(10 ** (a + (b - a) * (i + 0.5) / 60))}"/>`).join("")}${marcas.map(v => `<text x="${x_(v)}" y="24" font-size="11" text-anchor="middle">${v.toLocaleString("es-CL")}</text>`).join("")}</svg>`; }
-  $("leyenda").innerHTML = g + `<span><span class="sw" style="background:currentColor;height:6px;border-radius:3px"></span>contorno: fuera de ${esc(u.nombre)} (${umbralTxt(u)})</span><span>● descarga · ■ punto de monitoreo SMA · ○ junta o estación</span>`;
+  $("leyenda").innerHTML = g + `<span><span class="sw" style="background:currentColor;height:6px;border-radius:3px"></span>contorno: ${esc(excede(u))} (${umbralTxt(u)})</span><span>● descarga · ■ punto de monitoreo SMA · ○ junta o estación</span>`;
   $("refnota").textContent = `${u.tipo} · ${u.estado}`;
 }
 
@@ -636,13 +638,13 @@ function niceTicks(a, b, n) { const st = 10 ** Math.floor(Math.log10((b - a) / n
 
 function dibujarSerie() {
   const u = U[param][refI], ser = PSIM.map(p => ({nombre: p.corto, largo: p.nombre, y: seriePunto(p)}));
-  const lineas = u.rango ? [{v: u.rango[0], txt: `${u.nombre} mín`}, {v: u.rango[1], txt: `${u.nombre} máx`}] : [{v: u.max, txt: u.nombre}];
+  const nc = u.corto || u.nombre, lineas = u.rango ? [{v: u.rango[0], txt: `${nc} mín`}, {v: u.rango[1], txt: `${nc} máx`}] : [{v: u.max, txt: nc}];
   $("titserie").textContent = `${P[param].nombre}${P[param].unidad ? " (" + P[param].unidad + ")" : ""} simulado en los puntos de control`;
   graficoLineas($("serie"), S.t_h, ser, {lineas, log: param !== "ph", dec: param === "ph" ? 1 : 2, marca: S.t_h[ti], fechas: preset === "evento"});
   $("leyserie").innerHTML = ser.map((s, j) => `<span><span class="sw" style="background:var(${SER[j]})"></span>${esc(s.largo)}</span>`).join("");
   // tabla
   const dt = S.t_h[1] - S.t_h[0], ph = param === "ph";
-  $("tkpi").tHead.innerHTML = `<tr><th>Punto (modelo)</th><th>Inicio</th><th>${ph ? "Mínimo" : "Máximo"}</th><th>Cuándo</th><th>Primer cruce del umbral</th><th>Horas fuera de ${esc(u.nombre)}</th></tr>`;
+  $("tkpi").tHead.innerHTML = `<tr><th>Punto (modelo)</th><th>Inicio</th><th>${ph ? "Mínimo" : "Máximo"}</th><th>Cuándo</th><th>Primer cruce del umbral</th><th>Horas ${esc(excede(u))}</th></tr>`;
   $("tkpi").tBodies[0].innerHTML = ser.map(s => {
     const y = s.y, ext = ph ? Math.min(...y) : Math.max(...y), k = y.indexOf(ext), out = y.filter(v => fuera(u, v)).length * dt;
     const ini = y.findIndex(v => fuera(u, v));
@@ -689,7 +691,7 @@ function dibujarHist() {
   for (const v of ticks) g += `<line x1="${l}" x2="${W - r}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--grid)"/><text x="${l - 6}" y="${yy(v) + 4}" font-size="11" text-anchor="end" opacity=".75">${lg ? nf(v, v < 1 ? Math.round(-Math.log10(v)) : 0) : nf(v, 1)}</text>`;
   const y0 = new Date(t0).getUTCFullYear(), y1 = new Date(t1).getUTCFullYear(), paso = Math.max(1, Math.ceil((y1 - y0 + 1) / 10));
   for (let y = y0 + 1; y <= y1; y += paso) g += `<text x="${xx(Date.UTC(y, 0, 1))}" y="${H - 12}" font-size="11" text-anchor="middle" opacity=".75">${y}</text>`;
-  for (const v of (u.rango || [u.max])) g += `<line x1="${l}" x2="${W - r}" y1="${yy(v)}" y2="${yy(v)}" stroke="currentColor" stroke-dasharray="5 4" opacity=".6"/><text x="${W - r + 6}" y="${yy(v) + 4}" font-size="11">${esc(u.nombre)} ${umbralTxt(u)}</text>`;
+  for (const v of (u.rango || [u.max])) g += `<line x1="${l}" x2="${W - r}" y1="${yy(v)}" y2="${yy(v)}" stroke="currentColor" stroke-dasharray="5 4" opacity=".6"/><text x="${W - r + 6}" y="${yy(v) + 4}" font-size="11">${esc(u.corto || u.nombre)} ${umbralTxt(u)}</text>`;
   // la línea solo une mediciones separadas por menos de un año (sin inventar continuidad)
   let tramo = [];
   const cerrar = () => { if (tramo.length > 1) g += `<polyline fill="none" stroke="var(--s1)" stroke-width="1.2" opacity=".5" points="${tramo.join(" ")}"/>`; tramo = []; };
@@ -704,14 +706,14 @@ function dibujarHist() {
     if (best && bd < 40) showTip(ev, `<b>${fecha(best[0])}</b><br>${esc(P[p].nombre)}: <b>${best[2] === 1 ? "&lt; " : ""}${fmtV(p, best[1])}</b> ${esc(P[p].unidad)}<br><span class="mut">${BAND[best[2]]}</span>`); else hideTip(); };
   svg.querySelector(".hit").onmouseleave = hideTip;
   const nq = s.length - ok.length;
-  $("leyhist").innerHTML = `<span>● medido (la línea se corta si pasa más de un año entre muestras)</span><span>○ bajo el límite de detección (se dibuja en el límite)</span><span><span class="sw" style="background:var(--critical)"></span>borde rojo: fuera de ${esc(u.nombre)}</span>${nq ? `<span>${nq} valor(es) excluidos por control de calidad</span>` : ""}`;
+  $("leyhist").innerHTML = `<span>● medido (la línea se corta si pasa más de un año entre muestras)</span><span>○ bajo el límite de detección (se dibuja en el límite)</span><span><span class="sw" style="background:var(--critical)"></span>borde rojo: ${esc(excede(u))}</span>${nq ? `<span>${nq} valor(es) excluidos por control de calidad</span>` : ""}`;
   svg.setAttribute("aria-label", `${P[p].nombre} en ${e.nombre} desde ${fecha(s[0][0])}: ${ok.length} mediciones`);
   dibujarTablaHist();
 }
 function q(v, p) { const a = v.slice().sort((x, y) => x - y), i = (a.length - 1) * p, k = Math.floor(i); return a[k] + (a[Math.min(k + 1, a.length - 1)] - a[k]) * (i - k); }
 function dibujarTablaHist() {
   const p = $("hpar").value, desde = $("hdesde").value, u = U[p][+$("href").value || 0];
-  $("thist").tHead.innerHTML = `<tr><th>Estación</th><th>n</th><th>Bajo LD</th><th>Mediana</th><th>P95</th><th>${p === "ph" ? "Mín / máx" : "Máx. detectado"}</th><th>Fuera de ${esc(u.nombre)}</th><th>Última</th></tr>`;
+  $("thist").tHead.innerHTML = `<tr><th>Estación</th><th>n</th><th>Bajo LD</th><th>Mediana</th><th>P95</th><th>${p === "ph" ? "Mín / máx" : "Máx. detectado"}</th><th>${esc(cap(excede(u)))}</th><th>Última</th></tr>`;
   let hayCens = false;
   $("thist").tBodies[0].innerHTML = codigos.map(c => {
     const s = (EST[c].series[p] || []).filter(x => x[0] >= desde && x[2] !== 2);
