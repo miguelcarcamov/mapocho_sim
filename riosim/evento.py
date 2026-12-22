@@ -184,6 +184,7 @@ class Evento:
         """Fuentes que llegan al río, cada una con Q(t) por bloque horario (vector del lote) y composición.
 
         - informada: intervalos del último balance del titular × `factor`.
+        - supuesta: tramos sin balance publicado (`descarga_supuesta`), con el caudal supuesto × `factor`.
         - rebalse: pulso de PLS del 25-11 (no informado): inicio, duración y caudal calibrados.
         - no_informada: agua neutralizada a caudal constante desde el fin del rebalse hasta el 27-11 14:00.
         - residual: desde el 07-12 14:00, Q_res·exp(−(t−t_res)/τ) con composición de agua neutralizada:
@@ -209,6 +210,14 @@ class Evento:
             fuente = c.pop("fuente")
             out.append(dict(nombre="informada", tipo=tipo, fuente=fuente, comp=comp_descarga(c["ph"], c["mn"], c["cu"], c["so4"], self.acidez_metales(c)),
                             crudo=c, inicio_h=a, fin_h=b, q=lambda h0, a=a, b=b, q=q: q * f * solape(h0, h0 + 1, a, b)))
+        for r in cfg.get("descarga_supuesta", []):   # tramos sin balance publicado: caudal supuesto × factor
+            a, b, q = horas(self.t0, *r["inicio"].split("T")), horas(self.t0, *r["fin"].split("T")), float(r["descarga_sf"]) / 1000.0
+            tipo = "pls" if any(x["desde"] <= r["inicio"] < x["hasta"] for x in cfg["intervalos_pls"]) else "neutralizada"
+            c = self.composicion(tipo, (a + b) / 2)
+            fuente = c.pop("fuente")
+            out.append(dict(nombre="supuesta", tipo=tipo, fuente=fuente, crudo=c, estimado=True,
+                            comp=comp_descarga(c["ph"], c["mn"], c["cu"], c["so4"], self.acidez_metales(c)),
+                            inicio_h=a, fin_h=b, q=lambda h0, a=a, b=b, q=q: q * f * solape(h0, h0 + 1, a, b)))
         if "rebalse_Q" in p:
             w0, w1 = (horas(self.t0, *x.split("T")) for x in cfg["rebalse"]["ventana"])
             ini = np.asarray(p["rebalse_inicio_h"], float)

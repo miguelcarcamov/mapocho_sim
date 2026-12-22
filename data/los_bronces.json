@@ -277,6 +277,51 @@
       "medio": "Infobae",
       "fecha": "2026-12-21",
       "url": "https://infobae.com/america/medio-ambiente/2026/12/21/chile-ordena-la-paralizacion-de-los-bronces-tras-un-nuevo-derrame-en-el-rio-mapocho"
+    },
+    "sma-2012": {
+      "medio": "SMA, SNIFA (reporte del 20-12)",
+      "fecha": "2026-12-21",
+      "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009400"
+    },
+    "nuevopoder-2112": {
+      "medio": "Nuevo Poder",
+      "fecha": "2026-12-21",
+      "url": "https://www.nuevopoder.cl/gobierno-descarta-por-ahora-danos-agricolas-por-contaminacion-del-mapocho-alerta-efectos-futuros/"
+    },
+    "cnn-cde-2112": {
+      "medio": "CNN Chile (CDE)",
+      "fecha": "2026-12-21",
+      "url": "https://www.cnnchile.com/pais/cde-solicita-al-segundo-tribunal-ambiental-medidas-cautelares-urgentes-contra-anglo-american-para-impedir-nuevas-descargas-en-los-bronces/"
+    },
+    "cnn-mma-2112": {
+      "medio": "CNN Chile (MMA)",
+      "fecha": "2026-12-21",
+      "url": "https://www.cnnchile.com/pais/gobierno-anuncia-tres-nuevas-medidas-ambientales-crisis-los-bronces-reforzaran-monitoreo-mapocho-tres-meses/"
+    },
+    "latercera-2112": {
+      "medio": "La Tercera",
+      "fecha": "2026-12-21",
+      "url": "https://www.latercera.com/nacional/noticia/crisis-ambiental-en-el-rio-mapocho-gobierno-asegura-que-el-agua-potable-es-segura-y-mantiene-restricciones-para-el-riego/"
+    },
+    "biobio-sna-2112": {
+      "medio": "BioBioChile (SNA)",
+      "fecha": "2026-12-21",
+      "url": "https://www.biobiochile.cl/noticias/economia/actualidad-economica/2026/12/21/mas-de-5-mil-agricultores-sin-agua-para-regar-sna-alerta-impacto-en-agro-por-crisis-de-los-bronces.shtml"
+    },
+    "biobio-mas-2112": {
+      "medio": "BioBioChile (ministro Mas)",
+      "fecha": "2026-12-21",
+      "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/21/mas-admite-que-emergencia-en-los-bronces-no-esta-contenida-y-advierte-eventuales-cortes-de-agua.shtml"
+    },
+    "biobio-sma-2112": {
+      "medio": "BioBioChile (SMA)",
+      "fecha": "2026-12-21",
+      "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/21/sma-cita-a-declarar-por-tercera-vez-a-maximos-ejecutivos-de-anglo-american-tras-crisis-en-los-bronces.shtml"
+    },
+    "dga-linea": {
+      "medio": "DGA en línea (Los Almendros)",
+      "fecha": "2026-12-22",
+      "url": "https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm"
     }
   },
   "cronologia": [
@@ -332,6 +377,39 @@
       "texto": "Madrugada: PLS sin neutralizar llega al río, unos 340 L/s. El Tribunal Ambiental autoriza a la SMA a paralizar la faena por 10 días.",
       "refs": [
         "t13-1912"
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "texto": "Según el reporte de la empresa a la SMA, entre las 14:00 del 19 y las 14:00 del 20 se descargaron 41.026 m³ (475 L/s en promedio), casi todo PLS sin neutralizar. La empresa dice que detuvo por completo las descargas a las 23:51; la SMA aún no lo constata.",
+      "refs": [
+        "sma-2012",
+        "nuevopoder-2112"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "texto": "El Consejo de Defensa del Estado pide al Tribunal Ambiental medidas cautelares por 30 días: no vaciar las piscinas de PLS 2 y 3 hacia el muro Cut Off y bombear al menos 510 L/s de lo que aflore ahí. El Ministerio del Medio Ambiente refuerza por tres meses el monitoreo acuático del Mapocho hasta el Maipo y pide registrar los daños a especies.",
+      "refs": [
+        "cnn-cde-2112",
+        "cnn-mma-2112"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "texto": "Siguen cerradas las 19 bocatomas de riego del Mapocho; la SNA dice que más de 5.000 agricultores están sin agua para regar. El ministro de Minería advierte que la emergencia «no está contenida»: si el deshielo, que sigue hasta fines de enero, supera la capacidad de tratamiento de la empresa (~4.500 m³/h), podría haber nuevos derrames. La SMA cita a declarar por tercera vez a los ejecutivos.",
+      "refs": [
+        "latercera-2112",
+        "biobio-sna-2112",
+        "biobio-mas-2112",
+        "biobio-sma-2112"
+      ]
+    },
+    {
+      "fecha": "2026-12-22",
+      "texto": "En Los Almendros la conductividad vuelve a su nivel normal desde el 21-12 a mediodía y el pH, que estuvo bajo 6,5 desde la mañana del 19-12, sube a 7,3 a las 06:44 del 22-12.",
+      "refs": [
+        "dga-linea"
       ]
     }
   ],

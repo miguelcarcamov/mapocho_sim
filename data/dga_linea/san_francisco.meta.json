@@ -2,6 +2,8 @@
  "estacion": "Río San Francisco antes junta Yerba Loca (nombre truncado en la descarga: «RIO SAN FRAN»)",
  "fuente": "DGA, Sistema Hidrométrico en Línea (datos preliminares)",
  "url_dga": "https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm",
+ "cita": "Minería Transparente, con datos de la Dirección General de Aguas (DGA)",
+ "licencia_recopilacion": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.es",
  "recopilacion": "Minería Transparente, github.com/estepaLabs/mineriatransparente, data/los-bronces/dga/originales",
  "archivo": "2026-12-19_dga_san_francisco_1-19dic.xls",
  "sha256_archivo": "866a9489d752fe22888f715dd76c196c22925e0351d91e369a6d3ae31afbdb1a",

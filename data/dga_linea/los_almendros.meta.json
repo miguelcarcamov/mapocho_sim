@@ -3,6 +3,8 @@
  "codigo_bna": "05722002-3",
  "fuente": "DGA, Sistema Hidrométrico en Línea (datos preliminares)",
  "url_dga": "https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm",
+ "cita": "Minería Transparente, con datos de la Dirección General de Aguas (DGA)",
+ "licencia_recopilacion": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.es",
  "recopilacion": "Minería Transparente, https://mineriatransparente.cl/data/los-bronces/dga/datos_dga_mapocho.xlsx",
  "verificacion": "coincide valor a valor con las descargas originales DGA del 14 al 22-12-2026 publicadas en github.com/estepaLabs/mineriatransparente",
  "archivo": "datos_dga_mapocho.xlsx",

@@ -1,7 +1,7 @@
 {
   "_nota": "Modelo del evento real con los datos entregados por el titular a la SMA (SNIFA, medida provisional MP-016-2026). Todo lo que no viene de esos datos está marcado como supuesto.",
   "t0": "2026-11-24T14:00",
-  "horas": 600,
+  "horas": 664,
   "dx": 400,
   "salida_min": 30,
   "sinuosidad": 1.25,
@@ -494,6 +494,9 @@
     "nombre": "Estero Yerba Loca antes de la junta con el San Francisco",
     "corto": "Yerba Loca (control)"
   },
+  "descarga_supuesta": [
+    {"inicio": "2026-12-20T14:00", "fin": "2026-12-20T23:51", "descarga_sf": 451, "nota": "Sin balance publicado: el último reporte en el SNIFA (20-12) llega a las 14:00, y la empresa dice que detuvo las descargas a las 23:51 (comunicado del 21-12). Se supone que siguió el último caudal informado (451 L/s de PLS)."}
+  ],
   "residual": {
     "desde": "2026-12-07T14:00",
     "nota": "Después de que el titular informa detenida la descarga (06-12 20:00), el río sigue con Mn de 4 a 36 mg/L en Túnel Ortiga, más de lo que explican las descargas informadas (0–26 L/s). Se representa con una fuente residual de agua neutralizada que decae exponencialmente; puede ser descarga no informada (filtraciones) o removilización de Mn depositado en el cauce: con estos datos no se distinguen."

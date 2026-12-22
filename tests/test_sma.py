@@ -63,7 +63,9 @@ def test_bloques_horarios_conservan_el_volumen(ev):
     no_inf = p["no_informada_Q"] * (w1 - p["rebalse_inicio_h"] - p["rebalse_duracion_h"]) * 3600
     # residual: suma por bloques del exponencial evaluado al centro de cada hora
     res = sum(p["residual_Q"] * np.exp(-(h + 0.5 - tr) / p["residual_tau_h"]) for h in range(int(np.ceil(tr)), ev.cfg["horas"])) * 3600
-    assert vol == pytest.approx(informado + rebalse + no_inf + res, rel=1e-9)
+    supuesta = sum((horas(ev.t0, *r["fin"].split("T")) - horas(ev.t0, *r["inicio"].split("T"))) * r["descarga_sf"] / 1000
+                   for r in ev.cfg.get("descarga_supuesta", [])) * 3600 * p["factor"]
+    assert vol == pytest.approx(informado + rebalse + no_inf + res + supuesta, rel=1e-9)
     # la composición de cada bloque es la mezcla ponderada por caudal
     for x in serie:
         assert sum(float(v) for v in x["partes"].values()) == pytest.approx(float(x["Q"]))

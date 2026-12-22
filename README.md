@@ -89,8 +89,16 @@ El código (`riosim/`, `scripts/`, `web/`, `tests/`) es software libre bajo la
 
 Los datos de `data/` conservan las condiciones de su fuente y se citan como tales:
 
-- `data/dga_mapocho_alto.csv`, `data/dga_linea/`: Dirección General de Aguas (MOP), datos públicos.
-  Las series en línea son preliminares y fueron recopiladas por [Minería Transparente](https://mineriatransparente.cl/).
+- `data/dga_mapocho_alto.csv`: Dirección General de Aguas (MOP), datos públicos.
+- `data/dga_linea/`: Minería Transparente, con datos de la Dirección General de Aguas (DGA).
+  Recopilación de [Minería Transparente](https://mineriatransparente.cl/)
+  ([github.com/estepaLabs/mineriatransparente](https://github.com/estepaLabs/mineriatransparente)),
+  bajo licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es); las mediciones originales son de la DGA,
+  preliminares, y mantienen sus propias condiciones. Cambios hechos aquí: se pasaron a CSV, se
+  verificaron contra las descargas originales de la DGA y se usan para estimar el Mn desde la
+  conductividad (ver `scripts/importar_dga_linea.py` y `riosim/evento.py`).
+- Cronología del 20 al 22-12-2026: hechos encontrados en la cronología de Minería Transparente y
+  verificados en cada fuente original citada en `data/los_bronces.json`.
 - `data/sma/`: Superintendencia del Medio Ambiente, SNIFA, ficha de medida provisional 536.
 - `data/osm/`: © colaboradores de OpenStreetMap, bajo la [ODbL](https://www.openstreetmap.org/copyright).
 
