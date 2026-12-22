@@ -92,6 +92,10 @@ UMBRALES = {
              tipo="referencia estadounidense de agua dulce"),
         dict(id="nch409", nombre="NCh 409 agua potable", max=0.3, estado="verificado (NCh409/1.Of2005, Tabla 1)",
              tipo="agua potable entregada (no el río); el límite se compara con el promedio del mes"),
+        dict(id="nch1333", nombre="NCh 1333 riego", max=5.0, estado="verificado", tipo="uso en riego"),
+    ],
+    "al": [
+        dict(id="nch1333", nombre="NCh 1333 riego", max=5.0, estado="verificado", tipo="uso en riego"),
     ],
     "so4": [
         dict(id="nsca_mp1", nombre="NSCA Maipo, área MP-1 (Mapocho alto)", corto="NSCA MP-1", max=150.0,
@@ -113,6 +117,7 @@ PARAMETROS = {
 # medidos pero no simulados (solo en los paneles del evento)
 MEDIDOS = {
     "fe": dict(nombre="Hierro total", unidad="mg/L", dec=2),
+    "al": dict(nombre="Aluminio total", unidad="mg/L", dec=2),
 }
 
 

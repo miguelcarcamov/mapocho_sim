@@ -52,6 +52,12 @@ SEMILLA, N, LOTE, M = 2026, int(os.environ.get("RIOSIM_N", 1200)), 200, 100
 NUCLEOS = int(os.environ.get("RIOSIM_NUCLEOS", 0)) or (os.cpu_count() or 1)
 MIN_TROZO = 25
 PESOS = {"mn": 1.0, "cu": 0.5, "so4": 1.0}   # so4: trazador sin pérdida, fija la dilución (issue #18)
+if os.environ.get("RIOSIM_PESOS"):          # "mn:1,cu:0.5" para probar otras funciones objetivo (#20)
+    PESOS = {k: float(v) for k, v in (x.split(":") for x in os.environ["RIOSIM_PESOS"].split(","))}
+# Puntos que NO entran al puntaje, además de los marcados en data/evento.json: sirven para validar
+# fuera de muestra (se simulan igual y se guardan sus bandas, pero la calibración no los ve).
+EXCLUIR = {x for x in os.environ.get("RIOSIM_EXCLUIR", "").split(",") if x}
+SALIDA = Path(os.environ.get("RIOSIM_SALIDA", RAIZ / "data" / "calibracion.json"))
 
 
 _TRABAJO = {}
@@ -115,7 +121,7 @@ def puntaje(ev, t, y, puntos):
             sim = np.stack([np.interp(tt, t, y[:, j, k, i]) for k in range(y.shape[2])], axis=0)
             r2 = (np.log10(np.maximum(sim, 1e-6)) - np.log10(v)[None, :]) ** 2
             detalle[(par, pc["punto_sma"])] = np.sqrt(r2.mean(axis=1))
-            if pc.get("puntaje", True):     # cada (parámetro, punto) pesa igual, tenga 30 muestras o 800
+            if pc.get("puntaje", True) and pc["punto_sma"] not in EXCLUIR:   # cada (parámetro, punto) pesa igual, tenga 30 muestras o 800
                 total = total + w * r2.mean(axis=1)
                 peso += w
     # Carga integrada en Los Almendros (DGA): Mn sobre el fondo × caudal medido, sumado en cada ventana.
@@ -124,6 +130,8 @@ def puntaje(ev, t, y, puntos):
     for j, pc in enumerate(puntos):
         if pc["punto_sma"] != "DGA-LA":
             continue
+        if PESO_CARGA <= 0 or "DGA-LA" in EXCLUIR or "carga" in EXCLUIR:
+            break
         for a, b in VENTANAS_CARGA:
             tt, qq, vv = carga_obs(ev, a, b)
             sim = np.stack([np.interp(tt, t, y[:, j, k, ESPECIES.index("mn")]) for k in range(y.shape[2])], axis=0)
@@ -138,7 +146,8 @@ def puntaje(ev, t, y, puntos):
 
 
 VENTANAS_CARGA = [("2026-12-01T00:00", "2026-12-08T00:00"), ("2026-12-19T00:00", "2026-12-22T07:00")]
-PESO_CARGA, FONDO_LA_MN = 1.0, 0.6     # mg/L: Mn en Los Almendros antes del evento
+PESO_CARGA = float(os.environ.get("RIOSIM_PESO_CARGA", 1.0))
+FONDO_LA_MN = 0.6      # mg/L: Mn en Los Almendros antes del evento
 _CARGA = {}
 
 
@@ -251,6 +260,7 @@ def main() -> None:
                 RAIZ / "data" / "dga_linea" / "san_francisco.csv",
                 RAIZ / "data" / "osm" / "trazado.json", RAIZ / "data" / "dga_mapocho_alto.csv"]
     out = dict(
+        objetivo=dict(pesos=PESOS, peso_carga=PESO_CARGA, excluidos=sorted(EXCLUIR), n=N),
         metodo="GLUE/ABC por rechazo en dos rondas; puntaje = media cuadrática, por punto, del RMSE en log10 de Mn (peso 1) y Cu (peso 0,5); RM-LA no entra (mezcla incompleta); en Los Almendros, Mn estimado desde la conductividad DGA en línea",
         semilla=SEMILLA, n_ronda=N, aceptados=M, puntaje_mejor=float(s.min()), puntaje_corte=float(s[acept].max()),
         puntaje_mediana_ronda1=float(np.median(s1)),
@@ -259,10 +269,10 @@ def main() -> None:
         conjunto={k: [float(f"{x:.4g}") for x in v] for k, v in pa.items()},
         t_h=[float(x) for x in th], bandas=bandas, mar=mar,
         entradas={str(p.relative_to(RAIZ)): hashlib.sha256(p.read_bytes()).hexdigest() for p in entradas})
-    (RAIZ / "data" / "calibracion.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
+    SALIDA.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(json.dumps(resumen, ensure_ascii=False, indent=1))
     print({k: round(v["mejor"], 3) for k, v in out["error_por_punto"].items()})
-    print(f"listo en {time.time() - t_ini:.0f} s -> data/calibracion.json")
+    print(f"listo en {time.time() - t_ini:.0f} s -> {SALIDA}")
 
 
 def verificar_paralelo(n=40):
