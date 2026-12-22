@@ -4,10 +4,10 @@ name: página
 # data/calibracion.json) y lo publica en GitHub Pages. Así la página muestra el
 # commit con que se construyó.
 #
-# Son dos piezas encadenadas: scripts/build.py arma web/index.html, que es el
-# simulador y el análisis; con ese mismo web/datos.json, panel/analisis/recalcular.py
-# recalcula las tablas del panel y panel/generar.py arma su index.html. El panel
-# queda en la raíz del sitio y el simulador en /simulador, incrustado en su pestaña.
+# Tres pasos encadenados: scripts/build.py arma web/datos.json; con esos datos,
+# panel/analisis/recalcular.py recalcula las tablas del panel y scripts/panel_datos.py
+# prepara el motor del simulador; panel/generar.py lo incrusta todo en un index.html.
+# El sitio es esa sola página: el panel, con el simulador en una de sus pestañas.
 on:
   push:
     branches: [master]
@@ -43,9 +43,9 @@ jobs:
         working-directory: panel
       - name: Armar el sitio
         run: |
-          mkdir -p _site/simulador
+          mkdir -p _site
           cp panel/index.html _site/
-          cp web/index.html web/datos.json web/riosim.js web/diinf.png web/mapa_base.webp web/mapa_chile.webp _site/simulador/
+          cp web/datos.json _site/          # los datos con que se armó, para quien quiera rehacerlo
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

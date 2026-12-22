@@ -10,7 +10,12 @@ la SEREMI de Salud. Todas vienen de notas de prensa que citan informes no public
 autoridad; cada valor está verificado en su propia nota y guardado en data/evento.json con su
 fuente. Ninguna informa la hora de la muestra, así que el modelo se resume sobre el día entero.
 
-    uv run python scripts/contraste/aguas_abajo.py
+    uv run python scripts/contraste/aguas_abajo.py            # solo lo imprime
+    uv run python scripts/contraste/aguas_abajo.py --guardar  # y lo deja en data/contraste_abajo.json
+
+Se guarda como dato, igual que la calibración, porque simular el conjunto aceptado en estos puntos
+toma un par de minutos y la página se arma muchas veces. Hay que volver a correrlo cuando cambie la
+calibración o cuando aparezca una medición nueva aguas abajo.
 """
 import json, sys
 from pathlib import Path
@@ -30,6 +35,8 @@ p = {k: np.asarray(v, dtype=float) for k, v in cal["conjunto"].items()}
 n = len(next(iter(p.values())))
 
 sin_datos = {q["id"]: q for q in dato["puntos_sin_datos"]}
+# el kilómetro de cada punto lo calcula scripts/build.py al armar la página
+KMS = {p["id"]: p.get("km") for p in json.loads((RAIZ / "web/datos.json").read_text())["evento"]["puntos"]}
 
 filas = [r for r in dato["prensa_aguas_abajo"] if "mn" in r and r["punto"] in sin_datos]
 puntos, orden = [], []
@@ -45,7 +52,7 @@ i_mn = C.ESPECIES.index("mn")
 print("Mediciones aguas abajo de la junta con el Molina (km 29), ninguna usada en la calibración.")
 print("Sin hora de muestreo: el modelo se resume sobre el día entero.\n")
 print(f"{'punto':22} {'fecha':11} {'medido':>8} {'p05':>7} {'p50':>7} {'p95':>7} {'mod/med':>8}  quién")
-razones = []
+razones, salida = [], []
 for r in filas:
     j = orden.index(r["punto"])
     h0, h1 = horas(ev.t0, r["fecha"], "00:00"), horas(ev.t0, r["fecha"], "23:59")
@@ -56,6 +63,11 @@ for r in filas:
     pico = y[sel][:, j, :, i_mn].max(axis=0)             # máximo del día de cada miembro
     p05, p50, p95 = np.percentile(pico, [5, 50, 95])
     razones.append(p50 / r["mn"])
+    salida.append(dict(punto=r["punto"], lugar=r["lugar"], km=KMS.get(r["punto"]),
+                       fecha=r["fecha"], medido=r["mn"], p05=round(float(p05), 3),
+                       p50=round(float(p50), 3), p95=round(float(p95), 3),
+                       razon=round(float(p50 / r["mn"]), 3), quien=r["quien"], fuente=r["fuente"],
+                       url=r["url"], nota=r.get("nota", "")))
     print(f"{sin_datos[r['punto']]['corto'][:22]:22} {r['fecha']:11} {r['mn']:8.2f} {p05:7.2f} {p50:7.2f} "
           f"{p95:7.2f} {'×' + format(p50 / r['mn'], '.2f'):>8}  {r['quien'][:38]}")
 
@@ -67,3 +79,10 @@ print(f"Todas superan el límite de riego de la NCh 1333 ({LIM_RIEGO} mg/L) por 
 print("El modelo queda alto, y no es un asunto de unidades: lo medido es Mn total y el modelo "
       "simula el disuelto, que es la fracción menor, así que la sobreestimación sería todavía "
       "mayor comparando lo mismo con lo mismo.")
+
+if "--guardar" in sys.argv:
+    destino = RAIZ / "data/contraste_abajo.json"
+    destino.write_text(json.dumps(dict(
+        calibracion=cal.get("version", cal.get("fecha", "")), sesgo=round(g, 3), error=round(e, 3),
+        filas=salida), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"\nGuardado en {destino.relative_to(RAIZ)}")

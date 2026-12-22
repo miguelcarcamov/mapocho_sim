@@ -11,6 +11,9 @@ T0 = pd.Timestamp(E['t0']); INI = pd.Timestamp('2026-11-25')  # inicio del event
 PTS = ['SF-VTO', 'SF-PMS', 'SF-AYL', 'RM-LA']                  # puntos del río con mediciones de laboratorio
 NOM = {p['id']: p['corto'] for p in E['puntos']}; NOM['YL-ASF'] = 'Yerba Loca (control)'; NOM['DESC'] = 'Descarga'
 KM = dict(E['km_nodo']); KMP = {'SF-VTO': 0.8, 'SF-PMS': KM['PMS'], 'SF-AYL': KM['C-YL'] - 0.4, 'RM-LA': KM['C-MOL'], 'DGA-LA': KM['LA'], 'C-ARR': KM['C-ARR'], 'HUA': KM['HUA'], 'NIL': KM['C-MOL'] + 12 * 0.4, 'PFA': KM['HUA'] + 48 * 0.4, 'COL': KM['COL'], 'MAI': KM['MAI'], 'CAB': KM['CAB'], 'MAR': KM['MAR']}
+# riosim exporta el km de cada punto (scripts/build.py), incluidos los que no estaban en esta
+# tabla: Camino El Bajo y la bocatoma Las Mercedes. Lo propio manda; lo exportado completa.
+KMP = {p['id']: p['km'] for p in E['puntos'] if p.get('km') is not None} | KMP
 FDIS = V['fdis']                                               # fracción disuelta del Mn en el río (0,89)
 SCRIPT = open('codigo/analisis.py', encoding='utf-8').read()
 
@@ -250,6 +253,22 @@ guardar('cronologia', [{'fecha': c['fecha'], 'texto': c['texto'], 'medio': ', '.
 pr = [{'fecha': p['fecha'], 'lugar': p['lugar'], 'valor': (f"{p['mn']}" if 'mn' in p else f"{p['mn_rango'][0]} a {p['mn_rango'][1]}"), 'mn': p.get('mn', np.mean(p.get('mn_rango', [np.nan]))), 'km': KMP.get(p['punto']), 'quien': p['quien'], 'fuente': p['fuente'], 'url': p['url'], 'nota': p['nota']} for p in E['prensa']]
 pr += [{'fecha': REF[p['ref']]['fecha'], 'lugar': p['lugar'], 'valor': p['valor'].replace(' mg/L', ''), 'mn': None, 'km': None, 'quien': 'citado por la prensa', 'fuente': f"{REF[p['ref']]['medio']} {REF[p['ref']]['fecha']}", 'url': REF[p['ref']]['url'], 'nota': p.get('nota', 'sin punto exacto')} for p in D['mediciones_prensa']]
 guardar('prensa', pr, 'web/datos.json → evento.prensa y mediciones_prensa (no son datos oficiales)')
+# Verificación fuera de la calibración: el modelo frente a las mediciones de aguas abajo de la
+# junta con el Molina, que no entraron en el ajuste (riosim, scripts/contraste/aguas_abajo.py).
+# Lo que el modelo supone que traía cada afluente antes del derrame: la mediana DGA de noviembre a
+# febrero (2016-2025). Es la línea base contra la que se mide cuánto puso el derrame.
+guardar('fondos_rio', [{'afluente': f['nombre'], 'nodo': k, 'mn': f['mn'], 'cu': f['cu'],
+                        'so4': f['so4'], 'ph': f['ph'], 'fuente': f['nota']}
+                       for k, f in E['fondos'].items()],
+        'web/datos.json → evento.fondos (medianas DGA de riosim)')
+
+CA = E.get('contraste_abajo')
+if CA:
+    guardar('aguas_abajo', [{'lugar': f['lugar'], 'km': f['km'], 'fecha': f['fecha'],
+                             'medido': f['medido'], 'p05': f['p05'], 'modelo': f['p50'], 'p95': f['p95'],
+                             'razon': f['razon'], 'quien': f['quien'], 'fuente': f['fuente'],
+                             'url': f['url']} for f in CA['filas']],
+            'web/datos.json → evento.contraste_abajo (riosim)')
 um = [{'param': par, 'referencia': u['nombre'], 'limite': (f"{u['rango'][0]} a {u['rango'][1]}" if 'rango' in u else u['max']), 'que_es': u['tipo'], 'estado': u['estado']} for par, us in D['umbrales'].items() for u in us]
 guardar('umbrales', um, 'web/datos.json → umbrales (riosim/normas.py)')
 cp = [{'parametro': v['nombre'], 'mejor': v['mejor'], 'p05': v['p05'], 'p50': v['p50'], 'p95': v['p95'], 'minimo_buscado': v['min'], 'maximo_buscado': v['max'], 'amplitud': (v['p95'] - v['p05']) / (v['max'] - v['min'])} for v in E['calibracion']['parametros'].values()]

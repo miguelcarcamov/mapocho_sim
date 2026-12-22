@@ -1,0 +1,82 @@
+{
+ "calibracion": "",
+ "sesgo": 1.752,
+ "error": 2.165,
+ "filas": [
+  {
+   "punto": "C-ARR",
+   "lugar": "El Arrayán, Lo Barnechea",
+   "km": 39.54,
+   "fecha": "2026-12-04",
+   "medido": 18.772,
+   "p05": 21.179,
+   "p50": 34.477,
+   "p95": 59.033,
+   "razon": 1.837,
+   "quien": "estudio encargado por el Gobierno de Santiago",
+   "fuente": "El Desconcierto, 17-12-2026",
+   "url": "https://eldesconcierto.cl/medio-ambiente/contaminacion-del-rio-mapocho-alertan-riesgos-hortalizas-episodios-los-bronces-n5465011",
+   "nota": "forma del Mn (total o disuelto) y hora no informadas; ubicado en la junta con el Arrayán"
+  },
+  {
+   "punto": "PFA",
+   "lugar": "Parque de la Familia, Quinta Normal",
+   "km": 63.47,
+   "fecha": "2026-12-04",
+   "medido": 14.446,
+   "p05": 13.196,
+   "p50": 26.599,
+   "p95": 47.565,
+   "razon": 1.841,
+   "quien": "estudio encargado por el Gobierno de Santiago",
+   "fuente": "El Desconcierto, 17-12-2026",
+   "url": "https://eldesconcierto.cl/medio-ambiente/contaminacion-del-rio-mapocho-alertan-riesgos-hortalizas-episodios-los-bronces-n5465011",
+   "nota": "forma del Mn y hora no informadas"
+  },
+  {
+   "punto": "EBAJO",
+   "lugar": "Camino El Bajo 17.300, Lo Barnechea",
+   "km": 39.12,
+   "fecha": "2026-11-26",
+   "medido": 1.542,
+   "p05": 1.653,
+   "p50": 6.862,
+   "p95": 25.432,
+   "razon": 4.45,
+   "quien": "AirTestLab, por encargo de la Municipalidad de Lo Barnechea",
+   "fuente": "La Tercera, 16-12-2026",
+   "url": "https://www.latercera.com/nacional/noticia/segundo-informe-de-lo-barnechea-por-rio-mapocho-concentracion-de-manganeso-registro-alza-cinco-dias-despues-de-la-emergencia/",
+   "nota": "Primera de las dos muestras del laboratorio AirTestLab por encargo de la Municipalidad de Lo Barnechea; el segundo informe compara muestras del 26-11 y del 01-12 en el mismo punto; hora y forma del Mn no informadas."
+  },
+  {
+   "punto": "EBAJO",
+   "lugar": "Camino El Bajo 17.300, Lo Barnechea",
+   "km": 39.12,
+   "fecha": "2026-12-01",
+   "medido": 8.233,
+   "p05": 5.647,
+   "p50": 9.196,
+   "p95": 15.487,
+   "razon": 1.117,
+   "quien": "AirTestLab, por encargo de la Municipalidad de Lo Barnechea",
+   "fuente": "La Tercera, 16-12-2026",
+   "url": "https://www.latercera.com/nacional/noticia/segundo-informe-de-lo-barnechea-por-rio-mapocho-concentracion-de-manganeso-registro-alza-cinco-dias-despues-de-la-emergencia/",
+   "nota": "Segunda muestra del mismo punto: el Mn subió 434 % en cinco días. Hora y forma del Mn no informadas."
+  },
+  {
+   "punto": "MERC",
+   "lugar": "Bocatoma del canal Las Mercedes",
+   "km": 91.06,
+   "fecha": "2026-12-02",
+   "medido": 5.56,
+   "p05": 2.525,
+   "p50": 5.463,
+   "p95": 12.212,
+   "razon": 0.983,
+   "quien": "SEREMI de Salud RM",
+   "fuente": "ADN Radio, 16-12-2026",
+   "url": "https://www.adnradio.cl/2026/12/16/contaminacion-del-mapocho-revelan-que-seremi-habria-detectado-metales-sobre-la-norma-pese-a-que-autoridad-asegura-no-tener-datos/",
+   "nota": "Informe del 07-12 a los canalistas de Mallarauco, no publicado por la autoridad: cuatro metales sobre la NCh 1333 de riego (Mn 5,56, Cu 3,98, Fe 31,02 y Al 25,24 mg/L). Son concentraciones totales; el modelo simula el disuelto. Hora no informada."
+  }
+ ]
+}

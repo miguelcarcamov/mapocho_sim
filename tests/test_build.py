@@ -8,7 +8,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 
 
 def _hash():
-    return {p: hashlib.sha256((RAIZ / p).read_bytes()).hexdigest() for p in ("web/datos.json", "web/index.html")}
+    return {p: hashlib.sha256((RAIZ / p).read_bytes()).hexdigest() for p in ("web/datos.json",)}
 
 
 def test_build_determinista():

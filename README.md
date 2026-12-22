@@ -3,22 +3,27 @@
 Autores: **Miguel Cárcamo Vásquez** y **Manuel Villalobos Cid**, Departamento de Ingeniería
 Informática (DIINF), Universidad de Santiago de Chile.
 
-El sitio tiene dos piezas que comen del mismo modelo:
+El sitio es una sola página estática: el panel que escribió **Manuel Villalobos**, con el mapa de la
+cuenca, los 905 trazados de riego de la CNR, la cronología, las mediciones, el alcance al canal y al
+mar, el impacto y la recuperación, en español, inglés y portugués. Sus tablas se recalculan desde el
+`web/datos.json` que produce este repositorio, así que muestra siempre la calibración vigente, y
+lleva además:
 
-- **El panel** (`panel/`, en la raíz del sitio): la aplicación de Manuel Villalobos, con el mapa de
-  la cuenca, los 905 trazados de riego de la CNR, la cronología, las mediciones, el alcance al canal
-  y al mar, el impacto y la recuperación, en español, inglés y portugués. Se arma desde el
-  `web/datos.json` que produce el simulador, así que muestra siempre la calibración vigente.
-- **El simulador** (`web/`, en `/simulador` y dentro de la pestaña «Simulador» del panel): el modelo
-  de transporte corriendo en el navegador, más el análisis del evento, la vida acuática y el
-  histórico de la DGA.
+1. **El simulador**, en su propia pestaña: el modelo de transporte corriendo en el navegador
+   (`web/riosim.js`, 0,7 s para el evento completo). «Evento real» reproduce el derrame con la
+   descarga informada a la SMA más la estimada y los parámetros calibrados, desde la descarga hasta
+   la desembocadura del Maipo (≈217 km, trazado de OpenStreetMap); los episodios hipotéticos dejan
+   ajustar una descarga constante. Dibuja sobre el mismo relieve y con la misma paleta que el resto
+   del panel, y permite descargar un video de la vista.
+2. **La verificación fuera de la calibración** (pestaña Mediciones): el modelo frente a las cinco
+   mediciones conocidas aguas abajo del último punto ajustado.
+3. **La línea base del río** (pestaña Fuentes): lo que traía cada afluente antes del derrame, según
+   la mediana histórica de la DGA, y los caudales medidos.
 
-Página estática (`web/index.html`) con estas partes:
-
-1. **El evento según los datos entregados a la SMA** (ficha MP-016-2026 del SNIFA, 43 documentos): caudal descargado según el titular (con sus revisiones) y el no informado estimado; Mn, Cu, SO₄ y pH medidos por laboratorio ETFA en cinco puntos, comparados con el modelo calibrado; Mn estimado desde la conductividad de terreno; cuánto Mn llega al mar.
-2. **Simulador**: «Evento real» reproduce el evento con la descarga informada + la estimada y los parámetros calibrados, desde la descarga hasta la desembocadura del Maipo (≈217 km, trazado de OpenStreetMap). Los episodios hipotéticos dejan ajustar una descarga constante. Corre en el navegador (`web/riosim.js`).
-3. **Monitoreo histórico DGA** desde la fecha que elija el usuario hasta la última medición publicada (la base DGA termina en dic-2025: el derrame no aparece ahí).
-4. Lo publicado en prensa, con fuente.
+**El evento según los datos entregados a la SMA** (ficha MP-016-2026 del SNIFA, 43 documentos) es la
+base de todo: caudal descargado según el titular con sus revisiones y el no informado estimado; Mn,
+Cu, SO₄ y pH medidos por laboratorio ETFA en cinco puntos, comparados con el modelo calibrado; Mn
+estimado desde la conductividad de terreno; cuánto Mn llega al mar.
 
 **Límites importantes:** aguas abajo de Junta Molina (RM-LA, km 29) no hay mediciones de laboratorio entregadas a la SMA: hasta el mar el modelo extrapola con caudales supuestos. Sí hay cinco mediciones de prensa y de organismos en cuatro puntos de ese tramo, ninguna usada en la calibración; el modelo las reproduce con un sesgo de ×1,75 y un error típico de ×2,17, el mismo orden que contra las mediciones de la SMA, y acierta en el punto más lejano (canal Las Mercedes, km 91: 5,46 modelado frente a 5,56 medidos). Ver `scripts/contraste/aguas_abajo.py`. El caudal del Mapocho en Los Almendros está medido (DGA en línea); los caudales del San Francisco y el Yerba Loca no, así que el factor sobre el caudal informado sigue poco determinado.
 
@@ -32,7 +37,7 @@ uv run python scripts/geometria_osm.py                        # trazado OSM -> d
 uv run python scripts/importar_dga_linea.py datos_dga_mapocho.xlsx   # DGA en línea, Los Almendros -> data/dga_linea/
 uv run python scripts/importar_dga_linea.py --san-francisco <descarga DGA>.xls   # DGA en línea, San Francisco
 uv run python scripts/calibrar.py                             # Montecarlo, ~7 min, semilla fija -> data/calibracion.json
-uv run python scripts/build.py                                # -> web/datos.json, web/index.html
+uv run python scripts/build.py                                # -> web/datos.json
 uv run --group dev pytest                                     # 28 tests
 ```
 
@@ -72,9 +77,9 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 | `riosim/sma.py`, `riosim/evento.py` | Lectura de planillas SMA y balances; armado del evento (descarga por hora, fondos, red, observaciones) y Mn desde conductividad |
 | `scripts/calibrar.py` | Calibración GLUE/ABC en dos rondas contra Mn y Cu, conjunto aceptado y masa al mar |
 | `riosim/bna.py` | Importador de los XLS del BNA |
-| `web/vendor/leaflet/` | Leaflet 1.9.4 (BSD-2-Clause) sin cambios; `build.py` lo incrusta en la página. El mapa de fondo se carga de los servidores de OpenStreetMap al abrir la página |
 | `panel/` | Panel de Manuel Villalobos Cid, incorporado con su acuerdo: `panel/fuentes/` (plantilla, estilos y JavaScript), `panel/analisis/` (los cálculos que preparan sus tablas) y `panel/generar.py`, que incrusta todo en un solo `index.html`. Lee nuestro `web/datos.json` y nuestro `data/` a través de enlaces simbólicos, de modo que sus insumos y los nuestros son los mismos archivos |
-| `panel/fuentes/simulador.js` | La pestaña «Simulador» del panel: carga `/simulador` en un marco al abrirla por primera vez (`web/index.html?solo=sim` muestra solo el simulador, sin encabezado ni pestañas) |
+| `panel/fuentes/simulador.js` | La pestaña «Simulador»: corre `web/riosim.js` en el navegador y dibuja sobre el relieve del panel. `scripts/panel_datos.py` le prepara la red y los episodios (277 KB de los 1.567 de `datos.json`) |
+| `scripts/contraste/` | Verificaciones del modelo contra datos que no entraron en la calibración: `aguas_abajo.py` (las cinco mediciones bajo la junta con el Molina), `duelo.py` (las 138 de geociencias-sig), el trazador de sulfato y el resto |
 | `tests/` | Balance de masa, continuidad, solución analítica, topología, química, datos, paridad Python–JS, build determinista. Los escenarios Cajón del Maipo y Estero Lampa de la v1 viven aquí como casos de prueba |
 
 ## Supuestos principales
@@ -157,5 +162,5 @@ Los datos de `data/` conservan las condiciones de su fuente y se citan como tale
 ## Integración continua
 
 - `tests`: corre `pytest` (incluida la paridad Python–JS con Node) en cada push y pull request.
-- `página`: reconstruye `web/index.html` con `scripts/build.py` y la publica en GitHub Pages en cada push a `master`.
+- `página`: encadena `scripts/build.py`, `panel/analisis/recalcular.py`, `scripts/panel_datos.py` y `panel/generar.py`, y publica el resultado en GitHub Pages en cada push a `master`.
   No recalibra: usa `data/calibracion.json`, que se regenera localmente con `scripts/calibrar.py`.

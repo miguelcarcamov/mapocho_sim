@@ -1,4 +1,7 @@
-"""Construye la página: datos DGA + modelo + fuentes -> web/datos.json -> web/index.html.
+"""Construye los datos de la página: datos DGA + modelo + fuentes -> web/datos.json.
+
+De aquí comen las dos piezas del sitio: panel/ (las tablas del panel, vía panel/analisis) y el
+simulador, que corre web/riosim.js en el navegador con lo que prepara scripts/panel_datos.py.
 
     uv run python scripts/build.py
 
@@ -28,7 +31,7 @@ from riosim.evento import Evento, estimar_mn_desde_ce, horas   # noqa: E402
 
 ENTRADAS = ["data/dga_mapocho_alto.csv", "data/dga_mapocho_alto.meta.json", "data/los_bronces.json",
             "data/evento.json", "data/calibracion.json", "data/sma/mediciones.csv", "data/sma/descargas.csv",
-            "data/sma/puntos.json", "data/sma/documentos.json", "data/osm/trazado.json", "data/dga_linea/los_almendros.csv", "data/dga_linea/san_francisco.csv", "web/plantilla.html", "web/riosim.js", "web/vendor/leaflet/leaflet.js", "web/vendor/leaflet/leaflet.css", "data/vida_acuatica.json"]
+            "data/sma/puntos.json", "data/sma/documentos.json", "data/osm/trazado.json", "data/dga_linea/los_almendros.csv", "data/dga_linea/san_francisco.csv", "web/riosim.js", "data/vida_acuatica.json"]
 BANDERA = {"": 0, "=": 0, "<": 1, ">": 3, "D": 4}    # 2 = marcado por control de calidad
 
 
@@ -436,8 +439,14 @@ def construir_evento():
     puntos = []
     for pc in cfg["puntos_control"] + cfg["puntos_sin_datos"]:
         tid, i = ev.celda(m, pc)
+        tr = next(t for t in m["tramos"] if t["id"] == tid)
+        nx = max(4, round(tr["largo_m"] / m["dx"]))
+        # km del cauce desde la descarga: el del nodo de aguas arriba más lo que avanza la celda.
+        # Lo usa el panel para ubicar cada punto sin repetir el cálculo (panel/analisis/codigo).
+        km0 = km_nodo.get(tr["de"])          # los afluentes no están sobre el cauce principal
+        km = None if km0 is None else round(km0 + (i + 0.5) / nx * tr["largo_m"] / 1000, 2)
         puntos.append(dict(id=pc.get("punto_sma", pc.get("id")), nombre=pc["nombre"], corto=pc["corto"], tramo=tid, celda=i,
-                           con_datos="punto_sma" in pc))
+                           km=km, con_datos="punto_sma" in pc))
 
     # ---- mediciones (desde el 20-11) y línea base 2026 antes del evento
     PARS = {"mn": "laboratorio", "cu": "laboratorio", "so4": "laboratorio", "ph": "terreno", "ce": "terreno",
@@ -510,7 +519,11 @@ def construir_evento():
                   inicio=ev.caudal_medido_la("2026-12-01", "2026-12-08", ev.dga_linea_sf)["mediana"],
                   fin=ev.caudal_medido_la("2026-12-12", "2026-12-19T14:00", ev.dga_linea_sf)["mediana"]), km_nodo={k: round(v, 2) for k, v in km_nodo.items()},
         osm=dict(fuente=trazado["fuente"], licencia=trazado["licencia"], km_total=trazado["km_total"]),
-        supuestos_nodos={k: n.get("nota_z", "") for k, n in cfg["nodos"].items()})
+        supuestos_nodos={k: n.get("nota_z", "") for k, n in cfg["nodos"].items()},
+        # verificación fuera de la calibración: el modelo contra las mediciones de aguas abajo
+        # (scripts/contraste/aguas_abajo.py --guardar; se rehace cuando cambia la calibración)
+        contraste_abajo=json.loads((RAIZ / "data/contraste_abajo.json").read_text())
+        if (RAIZ / "data/contraste_abajo.json").exists() else None)
 
 
 def dt_h(a, b):
@@ -539,13 +552,7 @@ def main():
     )
     js = json.dumps(datos, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     (RAIZ / "web/datos.json").write_text(js)
-    html = (RAIZ / "web/plantilla.html").read_text()
-    vend = RAIZ / "web/vendor/leaflet"
-    html = (html.replace("/*__LEAFLET_CSS__*/", (vend / "leaflet.css").read_text())
-                .replace("/*__LEAFLET_JS__*/", (vend / "leaflet.js").read_text()))
-    html = html.replace("/*__RIOSIM__*/", (RAIZ / "web/riosim.js").read_text()).replace("__DATOS__", js)
-    (RAIZ / "web/index.html").write_text(html)
-    print(f"web/datos.json ({len(js) // 1024} KB), web/index.html; última medición DGA {datos['procedencia']['ultima_medicion']}")
+    print(f"web/datos.json ({len(js) // 1024} KB); última medición DGA {datos['procedencia']['ultima_medicion']}")
     print(f"  evento: {sum(len(v) for p in evento['mediciones'].values() for v in p.values())} mediciones SMA, "
           f"no informada {evento['descarga']['vol_no_informada_m3']} m3, informada {evento['descarga']['vol_informado_m3']} m3")
     for k, f in fondos_dga.items():

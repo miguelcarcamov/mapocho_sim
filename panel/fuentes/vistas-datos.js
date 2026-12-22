@@ -105,6 +105,25 @@
     L.hover(f, x, rows.map((r) => ({ x: r.anio, rows: [String(r.anio), [uni(ST.hpar), fv(+r.mediana), COL[2]], ['muestras ese año', String(r.n)]] })));
   });
 
+  dash.draw('v-fondos', (tb) => {
+    const D = L.need(tb, 'fondos_rio'); if (!D) return;
+    const n = (x, d) => Number(x).toLocaleString('es-CL', {minimumFractionDigits: d, maximumFractionDigits: d});
+    L.tabla(tb, D[0], [{ f: (r) => r.afluente }, { f: (r) => n(r.mn, 3), num: true },
+      { f: (r) => n(r.cu, 3), num: true }, { f: (r) => n(r.so4, 1), num: true },
+      { f: (r) => n(r.ph, 2), num: true }, { f: (r) => r.fuente }]);
+  });
+
+  dash.draw('v-abajo', (tb) => {
+    const D = L.need(tb, 'aguas_abajo'); if (!D) return;
+    const n = (x, d) => Number(x).toLocaleString('es-CL', {minimumFractionDigits: d, maximumFractionDigits: d});
+    L.tabla(tb, D[0], [{ f: (r) => r.lugar }, { f: (r) => n(r.km, 0), num: true },
+      { f: (r) => r.fecha.slice(8) + '-' + r.fecha.slice(5, 7) },
+      { f: (r) => n(r.medido, 2), num: true },
+      { f: (r) => n(r.modelo, 2) + ' (' + n(r.p05, 2) + ' a ' + n(r.p95, 2) + ')', num: true },
+      { f: (r) => '×' + n(r.razon, 2), num: true },
+      { f: (r) => r.quien, url: (r) => r.url }]);
+  });
+
   dash.draw('v-prensa', (tb) => {
     const D = L.need(tb, 'prensa'); if (!D) return;
     L.tabla(tb, D[0], [{ f: (r) => r.fecha.slice(8) + '-' + r.fecha.slice(5, 7) }, { f: (r) => r.lugar }, { f: (r) => r.quien === 'citado por la prensa' ? r.valor : String(r.valor).replace(/\./g, ','), num: true }, { f: (r) => r.quien }, { f: (r) => r.fuente, url: (r) => r.url }, { f: (r) => r.nota }]);
