@@ -233,4 +233,37 @@ El problema de fondo sigue siendo que, con un caudal y una pérdida únicos para
 modelo no puede reproducir a la vez el episodio principal y el período residual en la junta con el
 Molina. Hace falta un dato de caudal independiente en el San Francisco (#18).
 
+## 11. Caudal del San Francisco medido con el sulfato (#18)
+
+El sulfato no se pierde en el trayecto, así que la mezcla en Los Almendros dice qué fracción del
+caudal viene de cada afluente, sin usar el sensor de caudal del San Francisco:
+
+    SO4_LA·Q_LA = SO4_SF·Q_SF + SO4_YL·Q_YL + SO4_MOL·(Q_LA − Q_SF − Q_YL)
+
+- `SO4_SF`: muestra SMA en SF-AYL (antes del Yerba Loca).
+- `SO4_LA`: estimado desde la conductividad DGA en línea (log-log del propio evento, r² 0,99). Es la
+  señal mejor mezclada que hay; las muestras SMA en RM-LA están en la junta misma y dan fracciones
+  casi el doble (mediana 0,40), consistente con la mezcla incompleta ya conocida.
+- `SO4_MOL` 20,5 y `SO4_YL` 107,5 mg/L: fondo DGA de los últimos 10 años, meses de deshielo.
+
+Resultado, 11 días con contraste suficiente (02 al 12-12):
+
+| | mediana | p10–p90 |
+|---|---|---|
+| Fracción del caudal de Los Almendros que viene del San Francisco | 0,20 | 0,17–0,30 |
+| Q_SF por trazador | 4,25 m³/s | 3,85–6,55 |
+| Q_SF DGA en línea esos días | 2,67 m³/s | |
+| Razón trazador / DGA en línea | ×1,60 | ×1,27–×2,83 |
+
+- **Confirma la hipótesis 1 del issue #18:** el caudal DGA en línea del San Francisco es bajo, en un
+  factor cercano al ×1,85 del balance de conductividad.
+- El Q_SF calibrado a ciegas por GLUE, **3,47 m³/s** (1,56–7,24), cae dentro del rango del trazador:
+  la calibración y un balance de masas independiente coinciden.
+- El caudal supuesto del Yerba Loca casi no influye: entre Q_YL = 0 y 1,5 m³/s, Q_SF pasa de 4,25 a
+  4,15 m³/s.
+- La razón crece con el tiempo (×1,3 el 03-12, ×2,8 el 12-12) mientras el caudal DGA baja de 3,0 a
+  1,5 m³/s y el del trazador se mantiene entre 4 y 6,6: parece deriva de la estación, no del río.
+
+Queda abierto obtener el dato validado de la DGA o los aforos del período.
+
 Scripts del análisis: `scripts/contraste/` (masa por episodio, perfil de k_mn, cargas en Los Almendros, balance de conductividad, prueba de caudal del San Francisco).

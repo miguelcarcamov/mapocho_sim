@@ -10,8 +10,13 @@ referencias de uso del agua (potable, riego) o de calidad ambiental del río.
   adenda): Mn 0,08 mg/L (provisional, 2022) y Cu 2 mg/L. Hojas técnicas:
   https://cdn.who.int/media/docs/default-source/wash-documents/water-safety-and-quality/chemical-fact-sheets-2022/manganese-fact-sheet-2022.pdf
   https://www.who.int/publications/m/item/chemical-fact-sheets--copper
-- NCh 409/1 Of.2005 (agua potable). Valores usuales citados; NO verificados
-  contra el texto oficial de la norma. Aplica al agua entregada, no al río.
+- NCh 409/1 Of.2005 (agua potable). Verificado en el texto oficial del INN:
+  https://www.ciperchile.cl/pdfs/11-2013/norovirus/NCh409.pdf
+  Tabla 1 (elementos esenciales, contenido total): Cu 2,0; Mn 0,1; Fe 0,3 mg/L.
+  Tabla 7 (parámetros organolépticos): 6,5 < pH < 8,5; sulfato 500 mg/L.
+  El límite se compara con el promedio aritmético de las muestras del mes
+  (cláusula 9.2); solo para cobre, fluoruro, nitrato y nitrito ninguna muestra
+  puntual puede pasar del doble (9.3). Aplica al agua entregada, no al río.
 - NSCA río Maipo (D.S. 53/2013, art. 5): niveles por área de vigilancia,
   verificados en la transcripción oficial del art. 5 (Tabla N°2) y de las áreas
   del art. 4 (Tabla N°1) en el D.S. 21/2023 del MMA, Diario Oficial 27-08-2024,
@@ -52,8 +57,8 @@ UMBRALES = {
         dict(id="nch1333", nombre="NCh 1333 riego", rango=(5.5, 9.0), estado="verificado", tipo="uso en riego"),
         dict(id="vida", nombre="Vida acuática (CCME y US EPA)", corto="vida acuática", rango=(6.5, 9.0), estado="verificado",
              tipo="protección de la vida acuática en agua dulce; referencia extranjera"),
-        dict(id="nch409", nombre="NCh 409 agua potable", rango=(6.5, 8.5), estado="por verificar",
-             tipo="agua potable entregada (no el río)"),
+        dict(id="nch409", nombre="NCh 409 agua potable", rango=(6.5, 8.5), estado="verificado (NCh409/1.Of2005, Tabla 7)",
+             tipo="agua potable entregada (no el río); el límite se compara con el promedio del mes"),
     ],
     "mn": [
         dict(id="vida", nombre="Vida acuática, largo plazo (CCME 2019, Mn disuelto)", corto="vida acuática", max=0.53,
@@ -63,7 +68,7 @@ UMBRALES = {
              frase="sobre el umbral de efectos severos de corto plazo", estado="verificado",
              tipo="referencia canadiense para derrames; dureza 123 mg/L CaCO3"),
         dict(id="oms", nombre="OMS (provisional)", max=0.08, estado="verificado", tipo="agua de consumo, salud"),
-        dict(id="nch409", nombre="NCh 409 agua potable", max=0.1, estado="por verificar",
+        dict(id="nch409", nombre="NCh 409 agua potable", max=0.1, estado="verificado (NCh409/1.Of2005, Tabla 1)",
              tipo="agua potable entregada (no el río)"),
         dict(id="nch1333", nombre="NCh 1333 riego", max=0.2, estado="verificado", tipo="uso en riego"),
         dict(id="reanudar", nombre="Reanudar la captación de agua potable (Mn disuelto, según prensa)", corto="reanudar captación",
@@ -79,12 +84,14 @@ UMBRALES = {
              tipo="referencia canadiense para la dureza normal del Mapocho (123 mg/L CaCO3)"),
         dict(id="nch1333", nombre="NCh 1333 riego", max=0.2, estado="verificado", tipo="uso en riego"),
         dict(id="oms", nombre="OMS", max=2.0, estado="verificado", tipo="agua de consumo, salud"),
-        dict(id="nch409", nombre="NCh 409 agua potable", max=2.0, estado="por verificar",
+        dict(id="nch409", nombre="NCh 409 agua potable", max=2.0, estado="verificado (NCh409/1.Of2005, Tabla 1)",
              tipo="agua potable entregada (no el río)"),
     ],
     "fe": [
         dict(id="vida", nombre="Vida acuática, crónico (US EPA 1986)", corto="vida acuática", max=1.0, estado="verificado",
              tipo="referencia estadounidense de agua dulce"),
+        dict(id="nch409", nombre="NCh 409 agua potable", max=0.3, estado="verificado (NCh409/1.Of2005, Tabla 1)",
+             tipo="agua potable entregada (no el río); el límite se compara con el promedio del mes"),
     ],
     "so4": [
         dict(id="nsca_mp1", nombre="NSCA Maipo, área MP-1 (Mapocho alto)", corto="NSCA MP-1", max=150.0,
@@ -92,7 +99,7 @@ UMBRALES = {
         dict(id="nsca_mp2", nombre="NSCA Maipo, áreas MP-2 y MA-5 (Mapocho bajo y Maipo)", corto="NSCA MP-2", max=380.0,
              estado="verificado (D.S. 53/2013 art. 5)", tipo="norma secundaria ambiental; del Arrayán al mar"),
         dict(id="nch1333", nombre="NCh 1333 riego", max=250.0, estado="verificado", tipo="uso en riego"),
-        dict(id="nch409", nombre="NCh 409 agua potable", max=500.0, estado="por verificar",
+        dict(id="nch409", nombre="NCh 409 agua potable", max=500.0, estado="verificado (NCh409/1.Of2005, Tabla 7)",
              tipo="agua potable entregada (no el río)"),
     ],
 }

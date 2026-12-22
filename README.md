@@ -82,7 +82,7 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 - [ ] Caudal medido del Maipo
 - [x] Referencias de vida acuática: CCME (Mn, Cu, pH) y US EPA (Fe, pH), con la dureza del Mapocho
 - [x] NSCA Maipo verificada (D.S. 53/2013 art. 5, en D.S. 21/2023, DO 27-08-2024, CVE 2535637): no regula Cu ni Mn; pH y SO₄ sí
-- [ ] Verificar NCh 409 contra el texto oficial
+- [x] NCh 409/1 Of.2005 verificada contra el texto oficial del INN: Cu 2,0, Mn 0,1 y Fe 0,3 mg/L (Tabla 1); pH 6,5–8,5 y sulfato 500 mg/L (Tabla 7); el límite se compara con el promedio del mes
 - [ ] Océano (OpenDrift / Copernicus): fuera de alcance
 
 ## Trabajos relacionados
