@@ -55,7 +55,7 @@ def main(origen):
                 fuente="DGA, Sistema Hidrométrico en Línea (datos preliminares)",
                 url_dga="https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm",
                 recopilacion="Minería Transparente, https://mineriatransparente.cl/data/los-bronces/dga/datos_dga_mapocho.xlsx",
-                verificacion="coincide valor a valor con las descargas originales DGA del 14 al 21-12-2026 publicadas en github.com/estepaLabs/mineriatransparente",
+                verificacion="coincide valor a valor con las descargas originales DGA del 14 al 22-12-2026 publicadas en github.com/estepaLabs/mineriatransparente",
                 archivo=origen.name, sha256_archivo=hashlib.sha256(origen.read_bytes()).hexdigest(),
                 filas=n, desde=str(acerca.get("Primera medición")), hasta=str(acerca.get("Última medición")),
                 sha256_csv=hashlib.sha256(out.read_bytes()).hexdigest())

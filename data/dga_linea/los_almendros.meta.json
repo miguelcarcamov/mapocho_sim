@@ -4,11 +4,11 @@
  "fuente": "DGA, Sistema Hidrométrico en Línea (datos preliminares)",
  "url_dga": "https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm",
  "recopilacion": "Minería Transparente, https://mineriatransparente.cl/data/los-bronces/dga/datos_dga_mapocho.xlsx",
- "verificacion": "coincide valor a valor con las descargas originales DGA del 14 al 21-12-2026 publicadas en github.com/estepaLabs/mineriatransparente",
+ "verificacion": "coincide valor a valor con las descargas originales DGA del 14 al 22-12-2026 publicadas en github.com/estepaLabs/mineriatransparente",
  "archivo": "datos_dga_mapocho.xlsx",
- "sha256_archivo": "d95c91f03d0d0866b796995f4a6128f5c8b101a69f0cf780661a4f30a2825f97",
- "filas": 2427,
+ "sha256_archivo": "aaabb185b4433f34d1eb203661d3b9ad0722b4054cc8a9b1f4c4ef8face7cf4b",
+ "filas": 2445,
  "desde": "01-11-2026 00:14",
- "hasta": "21-12-2026 21:44",
- "sha256_csv": "f22975c560be293581e1bf944790ff638a6e32768ebf7e525273873935d0fb75"
+ "hasta": "22-12-2026 06:44",
+ "sha256_csv": "b8caae3f1d4066723fb9500a9c987d27e701e9829cae7805586149e7f0a77605"
 }
