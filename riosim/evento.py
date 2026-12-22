@@ -42,6 +42,12 @@ class Evento:
         tz = self.raiz / "data" / "osm" / "trazado.json"
         self.trazado = json.loads(tz.read_text()) if tz.exists() else None
         self._dga = None
+        dl = self.raiz / "data" / "dga_linea" / "los_almendros.csv"
+        self.dga_linea = []
+        if dl.exists():
+            with open(dl) as fh:
+                for r in csv.DictReader(fh):
+                    self.dga_linea.append({k: (r[k] if k == "fecha_hora" else (float(r[k]) if r[k] != "" else None)) for k in r})
 
     def _en_trazado(self, km):
         """Índice del vértice del trazado OSM más cercano a una distancia (km desde la junta SF–Molina)."""
@@ -96,7 +102,7 @@ class Evento:
         pu = c["punto"]
         muestras = defaultdict(dict)
         for m in self.med:
-            if m["punto"] == pu and m["grupo"] == "laboratorio" and m["parametro"] in ("mn", "cu", "ph", "so4") and not m.get("qc"):
+            if m["punto"] == pu and m["grupo"] == "laboratorio" and m["parametro"] in ("mn", "cu", "ph", "so4", "fe") and not m.get("qc"):
                 muestras[(m["fecha"], m["hora"])][m["parametro"]] = m["valor"]
         claves = sorted(k for k, v in muestras.items() if {"mn", "cu", "ph"} <= set(v))
         previas = [k for k in claves if horas(self.t0, *k) <= t_h]
@@ -108,8 +114,16 @@ class Evento:
             so4 = x["mn"] * c["so4_razon_fija"]
         else:
             so4 = x["mn"] * self.razon_so4_mn(**c["so4_desde_razon"])
-        return dict(ph=x["ph"], mn=x["mn"], cu=x["cu"], so4=so4,
+        fe = x.get("fe", float(np.median([v["fe"] for v in muestras.values() if "fe" in v])))
+        return dict(ph=x["ph"], mn=x["mn"], cu=x["cu"], so4=so4, fe=fe,
                     fuente=f"{pu} {k[0]} {k[1]}".strip() + ("" if previas else " (primera muestra, anterior a ella se supone igual)"))
+
+    def acidez_metales(self, c: dict) -> float:
+        """Acidez mineral (meq/L) que liberan los metales al hidrolizarse al mezclarse con el río:
+        Σ carga·C/M de las especies en `acidez_metales` (Kirby y Cravotta 2005). El Mn no se cuenta:
+        en el río sigue ~90 % disuelto (datos SMA), así que no libera su acidez."""
+        M = {"fe": 55.845, "cu": 63.546, "al": 26.982, "mn": 54.938}
+        return float(sum(z * c.get(e, 0.0) / M[e] for e, z in self.cfg.get("acidez_metales", {}).items()))
 
     def razon_so4_mn(self, punto, desde, hasta) -> float:
         """Mediana de (SO4 − fondo)/(Mn − fondo) en un punto durante la descarga: ambos vienen de ella."""
@@ -191,7 +205,7 @@ class Evento:
             tipo = "pls" if any(x["desde"] <= r["inicio"] < x["hasta"] for x in cfg["intervalos_pls"]) else "neutralizada"
             c = self.composicion(tipo, (a + b) / 2)
             fuente = c.pop("fuente")
-            out.append(dict(nombre="informada", tipo=tipo, fuente=fuente, comp=comp_descarga(c["ph"], c["mn"], c["cu"], c["so4"]),
+            out.append(dict(nombre="informada", tipo=tipo, fuente=fuente, comp=comp_descarga(c["ph"], c["mn"], c["cu"], c["so4"], self.acidez_metales(c)),
                             crudo=c, inicio_h=a, fin_h=b, q=lambda h0, a=a, b=b, q=q: q * f * solape(h0, h0 + 1, a, b)))
         if "rebalse_Q" in p:
             w0, w1 = (horas(self.t0, *x.split("T")) for x in cfg["rebalse"]["ventana"])
@@ -199,18 +213,18 @@ class Evento:
             fin = ini + np.asarray(p["rebalse_duracion_h"], float)
             cp = self.composicion("pls_rebalse", w0)
             out.append(dict(nombre="rebalse", tipo="pls", fuente=cp.pop("fuente"), crudo=cp, estimado=True,
-                            comp=comp_descarga(cp["ph"], cp["mn"], cp["cu"], cp["so4"]),
+                            comp=comp_descarga(cp["ph"], cp["mn"], cp["cu"], cp["so4"], self.acidez_metales(cp)),
                             q=lambda h0: np.asarray(p["rebalse_Q"], float) * solape(h0, h0 + 1, ini, fin)))
             cn = self.composicion("neutralizada", w0)
             out.append(dict(nombre="no_informada", tipo="neutralizada", fuente=cn.pop("fuente"), crudo=cn, estimado=True,
-                            comp=comp_descarga(cn["ph"], cn["mn"], cn["cu"], cn["so4"]),
+                            comp=comp_descarga(cn["ph"], cn["mn"], cn["cu"], cn["so4"], self.acidez_metales(cn)),
                             q=lambda h0: np.asarray(p.get("no_informada_Q", 0.0), float) * solape(h0, h0 + 1, fin, w1)))
         if "residual_Q" in p:
             tr = horas(self.t0, *cfg["residual"]["desde"].split("T"))
             cr = self.composicion("neutralizada", tr)
             q0, tau = np.asarray(p["residual_Q"], float), np.asarray(p["residual_tau_h"], float)
             out.append(dict(nombre="residual", tipo="neutralizada", fuente=cr.pop("fuente"), crudo=cr, estimado=True,
-                            comp=comp_descarga(cr["ph"], cr["mn"], cr["cu"], cr["so4"]),
+                            comp=comp_descarga(cr["ph"], cr["mn"], cr["cu"], cr["so4"], self.acidez_metales(cr)),
                             q=lambda h0: q0 * np.exp(-max(0.0, h0 + 0.5 - tr) / tau) * solape(h0, h0 + 1, tr, H)))
         return out
 
@@ -280,15 +294,21 @@ class Evento:
                 keep.append(sale[hasta])
             tramos = keep
         usados = {t["de"] for t in tramos} | {t["a"] for t in tramos}
+        serie = self.serie_descarga(p)
+        q_hid = np.max(np.broadcast_arrays(*[np.asarray(x["Q"], float) for x in serie]), axis=0)
+        p = dict(p)
+        if "Q_LA" in p:   # caudal medido en Los Almendros: el Molina es lo que falta para completarlo
+            p["Q_mol"] = np.asarray(p["Q_LA"], float) - np.asarray(p["Q_sf"], float) - np.asarray(p["Q_yl"], float) - q_hid
+            if np.any(p["Q_mol"] < 0.3):
+                raise ValueError("Q_LA menor que la suma de los aportes aguas arriba del Molina")
         aportes = {}
         for k, a in cfg["aportes"].items():
             if a["nodo"] in usados:
                 f = self.fondo(k)
                 aportes[a["nodo"]] = dict(Q=p.get(f"Q_{k}", cfg["fijos"].get(f"Q_{k}")), comp={s: f[s] for s in ESPECIES})
-        serie = self.serie_descarga(p)
         m = dict(nodos={k: v for k, v in nodos.items() if k in usados}, tramos=tramos, aportes=aportes,
                  descarga=dict(nodo=cfg["nodo_descarga"],
-                               Q_hid=np.max(np.broadcast_arrays(*[np.asarray(x["Q"], float) for x in serie]), axis=0),
+                               Q_hid=q_hid,
                                serie=[dict(inicio_h=x["inicio_h"], fin_h=x["fin_h"], Q=x["Q"], comp=x["comp"]) for x in serie]),
                  decaimiento=dict(mn=p.get("k_mn", 0.0), cu=p.get("k_cu", 0.0)),
                  geom=dict(cfg.get("geom", {}), fK=p.get("fK", 1.0)),
@@ -301,6 +321,12 @@ class Evento:
         """(tramo, celda) del modelo donde se observa un punto de control."""
         t = next(t for t in modelo["tramos"] if t["id"] == punto_cfg["tramo"])
         nx = max(4, int(round(t["largo_m"] / modelo["dx"])))
+        if "fraccion" in punto_cfg or "km_trazado" in punto_cfg:
+            f = punto_cfg.get("fraccion")
+            if f is None:   # distancia sobre el trazado OSM entre los nodos del tramo
+                n = self.cfg["nodos"]
+                f = (punto_cfg["km_trazado"] - n[t["de"]]["km_trazado"]) / (n[t["a"]]["km_trazado"] - n[t["de"]]["km_trazado"])
+            return t["id"], min(nx - 1, max(0, int(f * nx)))
         if punto_cfg["pos"] == "fin":
             return t["id"], nx - 1
         if punto_cfg["pos"] == "inicio":
@@ -314,10 +340,42 @@ class Evento:
     def cfg_tramo(self, tid):
         return next(t for t in self.cfg["tramos"] if t["id"] == tid)
 
+    def caudal_medido_la(self, desde: str, hasta: str) -> dict:
+        """Caudal DGA en Los Almendros: mediana y percentiles entre dos fechas (ISO)."""
+        q = [r["q_m3s"] for r in self.dga_linea if desde <= r["fecha_hora"] < hasta and r["q_m3s"] is not None]
+        return dict(n=len(q), mediana=float(np.median(q)), p05=float(np.percentile(q, 5)), p95=float(np.percentile(q, 95)))
+
+    def mn_desde_ce_dga(self) -> list[dict]:
+        """Mn estimado en Los Almendros cada 30 min desde la conductividad DGA, con la relación
+        log10 Mn = a + b·log10 CE ajustada en RM-LA (Mn de laboratorio y CE de terreno en la misma muestra).
+        La relación describe la composición del agua (mezcla de agua del derrame y de río), no depende de
+        dónde se tome la muestra. Solo con CE ≥ 1,5 × la mediana DGA sin descarga (8 al 10-12) y dentro del
+        rango ajustado."""
+        rel = estimar_mn_desde_ce(self, ["RM-LA"])["RM-LA"]
+        fondo = float(np.median([r["ce_uScm"] for r in self.dga_linea
+                                 if "2026-12-08" <= r["fecha_hora"] < "2026-12-11" and r["ce_uScm"] is not None]))
+        out = []
+        for r in self.dga_linea:
+            ce = r["ce_uScm"]
+            if ce is None or ce < 1.5 * fondo or not (rel["ce_min"] * 0.8 <= ce <= rel["ce_max"] * 1.25):
+                continue
+            e = 10 ** (rel["a"] + rel["b"] * math.log10(ce))
+            out.append(dict(fecha_hora=r["fecha_hora"], ce=ce, mn=e, min=e / 10 ** (2 * rel["s_log10"]),
+                            max=e * 10 ** (2 * rel["s_log10"])))
+        return out
+
     def observaciones(self, parametro: str, desde_h: float = 0.0):
-        """[(punto, t_h, valor, censurado)] en los puntos de control, del laboratorio."""
+        """[(punto, t_h, valor, censurado)] en los puntos de control: laboratorio SMA, o para el punto
+        DGA-LA el Mn estimado desde la conductividad en línea."""
         out = []
         for pc in self.cfg["puntos_control"]:
+            if pc["punto_sma"] == "DGA-LA":
+                if parametro == "mn":
+                    for e in self.mn_desde_ce_dga():
+                        t = horas(self.t0, *e["fecha_hora"].split("T"))
+                        if desde_h <= t <= self.cfg["horas"]:
+                            out.append(("DGA-LA", t, e["mn"], False))
+                continue
             for m in self.serie(pc["punto_sma"], parametro):
                 t = horas(self.t0, m["fecha"], m["hora"])
                 if desde_h <= t <= self.cfg["horas"] and m["hora"]:

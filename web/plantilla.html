@@ -111,6 +111,9 @@ Las mediciones del evento son las que el titular entregó a la Superintendencia 
 <div class="leyenda" id="leyev"></div>
 <div id="paneles"></div>
 <p class="mut" id="cenota"></p>
+<h3>Mediciones de prensa aguas abajo de Junta Molina</h3>
+<p class="mut">Ninguna está en la ficha de la SMA. Se comparan con el modelo calibrado, que no las usó para ajustarse: sirven como validación independiente, con la reserva de que no se publicó la hora, el laboratorio ni si el Mn es total o disuelto.</p>
+<div class="tabla"><table id="prensaTab"></table></div>
 <h3>¿Cuánto llega al mar?</h3>
 <p class="aviso" id="marAviso"></p>
 <div class="kpis" id="marKpi"></div>
@@ -152,6 +155,9 @@ Las mediciones del evento son las que el titular entregó a la Superintendencia 
   <div>
     <div class="fila" id="selparam" role="group" aria-label="Parámetro"></div>
     <div class="fila"><label for="selref" class="mut">Comparar con</label><select id="selref"></select><span class="mut" id="refnota"></span></div>
+    <div class="fila"><label for="selesc" class="mut">Escala de color</label><select id="selesc">
+      <option value="sim">ajustada a esta simulación (más contraste)</option>
+      <option value="fija">fija, 0,01 a 1.000 mg/L (comparable entre episodios)</option></select></div>
     <div class="kpis" id="kpimar" aria-live="polite"></div>
     <svg id="mapa" class="plot" viewBox="0 0 900 560" role="img" aria-label="Mapa del San Francisco, el Mapocho y el Maipo hasta el mar coloreado según el parámetro elegido"></svg>
     <p class="aviso" id="avisomar"></p>
@@ -226,7 +232,7 @@ const umbralTxt = u => u.rango ? `${nf(u.rango[0], 1)}–${nf(u.rango[1], 1)}` :
 const excede = u => u.frase || (u.rango ? `fuera de ${u.nombre}` : `sobre ${u.nombre}`);
 const cap = t => t[0].toUpperCase() + t.slice(1);
 const fuera = (u, v) => u.rango ? (v < u.rango[0] || v > u.rango[1]) : v > u.max;
-const refPorDefecto = p => Math.max(0, U[p].findIndex(u => u.id === (p === "mn" ? "planta" : p === "ph" ? "nsca" : "nch1333")));
+const refPorDefecto = p => Math.max(0, (U[p] || []).findIndex(u => u.id === (p === "mn" ? "reanudar" : p === "ph" ? "nsca" : "nch1333")));
 
 // ---------------- cabecera
 const ult = D.procedencia.ultima_medicion;
@@ -297,49 +303,69 @@ function dibujarCaudal() {
 }
 
 // --- paneles: medido vs simulado
-const EVP = ["mn", "cu", "so4", "ph"]; let evpar = "mn", evrefI = 0;
-$("evparam").innerHTML = EVP.map(k => `<button type="button" data-p="${k}">${esc(P[k].nombre)}</button>`).join("");
+const EVP = ["mn", "cu", "so4", "ph", "fe"], PE = Object.assign({}, P, D.medidos), UE = k => U[k] || []; let evpar = "mn", evrefI = 0;
+$("evparam").innerHTML = EVP.map(k => `<button type="button" data-p="${k}">${esc(PE[k].nombre)}</button>`).join("");
 $("evparam").onclick = e => { const b = e.target.closest("button"); if (!b) return; evpar = b.dataset.p; evrefI = refPorDefecto(evpar); dibujarPaneles(); };
 $("evref").onchange = () => { evrefI = +$("evref").value; dibujarPaneles(); };
 function dibujarPaneles() {
-  const par = evpar, u = U[par][evrefI] || U[par][0], C = EV.calibracion, TH = C.t_h;
+  const par = evpar, u = UE(par)[evrefI] || UE(par)[0], C = EV.calibracion, TH = C.t_h, DIS = {mn: "mn_dis", cu: "cu_dis"}[par];
+  const DL = EV.dga_linea, banda = id => C.bandas[id] && C.bandas[id][par];
   $("evparam").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === par));
-  $("evref").innerHTML = U[par].map((x, i) => `<option value="${i}">${esc(x.nombre)} · ${umbralTxt(x)}</option>`).join(""); $("evref").value = evrefI;
+  $("evref").innerHTML = UE(par).length ? UE(par).map((x, i) => `<option value="${i}">${esc(x.nombre)} · ${umbralTxt(x)}</option>`).join("") : `<option>sin referencia cargada para el Fe</option>`; $("evref").value = evrefI;
+  // series continuas DGA (Los Almendros): Mn estimado desde la conductividad y pH medido
+  const cont = id => id !== "DGA-LA" ? [] : par === "mn" ? DL.mn.map(r => ({h: thoras(r[0]), v: r[1], lo: r[2], hi: r[3]}))
+    : par === "ph" ? DL.serie.filter(r => r[3] != null).map(r => ({h: thoras(r[0]), v: r[3]})) : [];
   const lista = ES_PTOS.map(p => ({id: p.id, nombre: p.nombre, corto: p.corto, modelo: true}))
     .concat([{id: EV.control_yl.punto_sma, nombre: EV.control_yl.nombre, corto: EV.control_yl.corto, modelo: false}]);
   const lg = par !== "ph", f = v => lg ? Math.log10(Math.max(v, 1e-3)) : v;
   // escala común a todos los paneles
   let vals = [];
   for (const p of lista) { vals = vals.concat((EV.mediciones[p.id][par] || []).filter(r => r[2] !== 2).map(r => r[1]));
-    if (p.modelo) { const B = C.bandas[p.id][par]; vals = vals.concat(B.p05, B.p95); } }
-  vals = vals.concat(u.rango || [u.max]).filter(v => isFinite(v) && (!lg || v > 0));
+    if (DIS) vals = vals.concat((EV.mediciones[p.id][DIS] || []).filter(r => r[2] === 0).map(r => r[1]));
+    vals = vals.concat(cont(p.id).filter(x => x.h >= HX0).map(x => x.v));
+    if (p.modelo && banda(p.id)) { const B = banda(p.id); vals = vals.concat(B.p05, B.p95); } }
+  vals = vals.concat(u ? (u.rango || [u.max]) : []).filter(v => isFinite(v) && (!lg || v > 0));
   let lo = Math.min(...vals.map(f)), hi = Math.max(...vals.map(f)); const pad = (hi - lo || 1) * 0.06; lo -= pad; hi += pad;
   const W = 900, H = 190, l = 56, r = 16, t = 24, b = 24;
   const xx = h => l + (W - l - r) * (h - HX0) / (HX1 - HX0), yy = v => t + (H - t - b) * (hi - f(v)) / (hi - lo);
   let html = "";
   lista.forEach((p, j) => {
     const M = (EV.mediciones[p.id][par] || []).map(r => ({h: thoras(r[0]), v: r[1], fl: r[2], iso: r[0], doc: r[3]})).filter(x => x.h >= HX0 && x.h <= HX1);
+    const MD = DIS ? (EV.mediciones[p.id][DIS] || []).map(r => ({h: thoras(r[0]), v: r[1], fl: r[2], iso: r[0], doc: r[3], dis: true})).filter(x => x.h >= HX0 && x.h <= HX1 && x.fl === 0) : [];
+    const CT = cont(p.id).filter(x => x.h >= HX0 && x.h <= HX1);
     const E = par === "mn" && EV.ce[p.id] && EV.ce[p.id].usar ? EV.ce[p.id].est.map(r => ({h: thoras(r[0]), v: r[1], lo: r[2], hi: r[3], ce: r[4], iso: r[0]})) : [];
     const bs = EV.base[p.id] && EV.base[p.id][par];
     let g = "";
     const ticks = lg ? [...Array(Math.floor(hi) - Math.ceil(lo) + 1)].map((_, i) => 10 ** (Math.ceil(lo) + i)) : niceTicks(lo, hi, 4);
     for (const v of ticks) g += `<line x1="${l}" x2="${W - r}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--grid)"/><text x="${l - 6}" y="${yy(v) + 4}" font-size="11" text-anchor="end" opacity=".75">${lg ? (v < 1 ? nf(v, Math.round(-Math.log10(v))) : nf(v, 0)) : nf(v, 0)}</text>`;
     if (j === lista.length - 1) for (const h of ticksDias(HX0, HX1)) g += `<text x="${xx(h)}" y="${H - 6}" font-size="11" text-anchor="middle" opacity=".75">${fechaCorta(h)}</text>`;
-    g += `<text x="${l}" y="15" font-size="13" font-weight="700">${esc(p.corto)} <tspan font-weight="400" opacity=".7">· ${esc(p.id)}${p.modelo ? "" : " · sin modelo: afluente sin descarga"}</tspan></text>`;
+    const sub = p.id === "RM-LA" ? " · en la junta, mezcla incompleta: no entra al ajuste" : p.id === "DGA-LA" ? " · estación DGA en línea, cada 30 min" : p.modelo ? "" : " · sin modelo: afluente sin descarga";
+    g += `<text x="${l}" y="15" font-size="13" font-weight="700">${esc(p.corto)} <tspan font-weight="400" opacity=".7">· ${esc(p.id === "DGA-LA" ? "05722002" : p.id)}${sub}</tspan></text>`;
     if (bs) g += `<line x1="${l}" x2="${W - r}" y1="${yy(bs.mediana)}" y2="${yy(bs.mediana)}" stroke="var(--s3)" stroke-width="1.5" opacity=".9"/>`;
-    for (const v of (u.rango || [u.max])) g += `<line x1="${l}" x2="${W - r}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--critical)" stroke-dasharray="5 4" opacity=".7"/>`;
-    if (p.modelo) {
-      const B = C.bandas[p.id][par];
+    for (const v of (u ? (u.rango || [u.max]) : [])) g += `<line x1="${l}" x2="${W - r}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--critical)" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (p.modelo && banda(p.id)) {
+      const B = banda(p.id);
       g += `<polygon fill="var(--s1)" opacity=".2" points="${TH.map((h, i) => `${xx(h).toFixed(1)},${yy(B.p95[i]).toFixed(1)}`).concat(TH.map((h, i) => `${xx(h).toFixed(1)},${yy(B.p05[i]).toFixed(1)}`).reverse()).join(" ")}"/>`;
       g += `<polyline fill="none" stroke="var(--s1)" stroke-width="2" points="${TH.map((h, i) => `${xx(h).toFixed(1)},${yy(B.mejor[i]).toFixed(1)}`).join(" ")}"/>`;
     }
+    // continuo DGA: línea (Mn estimado con su banda ~95 %, o pH medido); se corta si faltan más de 2 h
+    if (CT.length) {
+      const tramos_ = []; let cur = [];
+      CT.forEach((x, i) => { if (i && x.h - CT[i - 1].h > 2) { tramos_.push(cur); cur = []; } cur.push(x); }); tramos_.push(cur);
+      for (const tr of tramos_) {
+        if (tr[0].lo != null) g += `<polygon fill="var(--s2)" opacity=".18" points="${tr.map(x => `${xx(x.h).toFixed(1)},${yy(x.hi).toFixed(1)}`).concat(tr.map(x => `${xx(x.h).toFixed(1)},${yy(x.lo).toFixed(1)}`).reverse()).join(" ")}"/>`;
+        g += `<polyline fill="none" stroke="var(--s2)" stroke-width="1.5" points="${tr.map(x => `${xx(x.h).toFixed(1)},${yy(x.v).toFixed(1)}`).join(" ")}"/>`;
+      }
+    }
+    // disuelto: triángulo hueco, junto al total de la misma muestra
+    for (const x of MD) g += `<path d="M${xx(x.h).toFixed(1)},${(yy(x.v) - 5).toFixed(1)}l4.5,8h-9z" fill="var(--surface-1)" stroke="var(--s4)" stroke-width="1.6"/>`;
     for (const e of E) g += `<line x1="${xx(e.h)}" x2="${xx(e.h)}" y1="${yy(e.lo)}" y2="${yy(e.hi)}" stroke="var(--s2)" opacity=".6"/><rect x="${xx(e.h) - 4}" y="${yy(e.v) - 4}" width="8" height="8" transform="rotate(45 ${xx(e.h)} ${yy(e.v)})" fill="var(--surface-1)" stroke="var(--s2)" stroke-width="1.8"/>`;
     for (const x of M) { const cx = xx(x.h), cy = yy(x.v);
       g += x.fl === 2 ? `<path d="M${cx - 4},${cy - 4}l8,8m0,-8l-8,8" stroke="var(--critical)" stroke-width="2"/>` :
         `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4" fill="${x.fl === 1 ? "var(--surface-1)" : "currentColor"}" stroke="var(--surface-1)" stroke-width="1.5"/>${x.fl === 1 ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>` : ""}`; }
     g += `<rect x="${l}" y="${t}" width="${W - l - r}" height="${H - t - b}" fill="transparent" class="hit"/>`;
-    html += `<svg class="plot panel" viewBox="0 0 ${W} ${H}" role="img" data-j="${j}" aria-label="${esc(P[par].nombre)} en ${esc(p.nombre)}: ${M.length} mediciones${p.modelo ? " y banda del modelo" : ""}">${g}</svg>`;
-    lista[j].M = M; lista[j].E = E;
+    html += `<svg class="plot panel" viewBox="0 0 ${W} ${H}" role="img" data-j="${j}" aria-label="${esc(PE[par].nombre)} en ${esc(p.nombre)}: ${M.length} mediciones${CT.length ? `, ${CT.length} lecturas en línea` : ""}${p.modelo ? " y banda del modelo" : ""}">${g}</svg>`;
+    lista[j].M = M.concat(MD); lista[j].E = E; lista[j].CT = CT;
   });
   $("paneles").innerHTML = html;
   $("paneles").querySelectorAll("svg").forEach(svg => {
@@ -349,17 +375,45 @@ function dibujarPaneles() {
       let best = null, bd = 14;
       for (const x of p.M.concat(p.E)) { const dd_ = Math.hypot(xx(x.h) - q.x, yy(x.v) - q.y); if (dd_ < bd) { bd = dd_; best = x; } }
       let txt = "";
-      if (best && best.ce != null) txt = `<b>${fechaHora(best.h)}</b><br>Estimado desde conductividad (${nf(best.ce, 0)} µS/cm): <b>${fmtV(par, best.v)}</b> mg/L<br><span class="mut">intervalo ~95 %: ${fmtV(par, best.lo)}–${fmtV(par, best.hi)}</span>`;
-      else if (best) txt = `<b>${fechaHora(best.h)}</b><br>Medido: <b>${best.fl === 1 ? "&lt; " : ""}${fmtV(par, best.v)}</b> ${esc(P[par].unidad)}${best.fl === 2 ? "<br><span class='sobre'>excluido por control de calidad</span>" : ""}<br><span class="mut">reporte/documento N° ${esc(best.doc)}${par === "ph" ? " · pH de terreno" : " · laboratorio ETFA"}</span>`;
-      if (p.modelo && h >= 0 && h <= HX1) { const B = C.bandas[p.id][par], i = Math.max(0, Math.min(TH.length - 1, Math.round(h)));
+      if (!best && p.CT.length) { const c_ = p.CT.reduce((a, x) => Math.abs(x.h - h) < Math.abs(a.h - h) ? x : a); if (Math.abs(c_.h - h) < 1) best = c_; }
+      if (best && best.lo != null && best.ce == null && best.fl == null) txt = `<b>${fechaHora(best.h)}</b><br>Estimado desde la conductividad DGA en línea: <b>${fmtV(par, best.v)}</b> mg/L<br><span class="mut">intervalo ~95 %: ${fmtV(par, best.lo)}–${fmtV(par, best.hi)}</span>`;
+      else if (best && best.fl == null && best.ce == null) txt = `<b>${fechaHora(best.h)}</b><br>pH DGA en línea: <b>${fmtV(par, best.v)}</b><br><span class="mut">dato preliminar, sin validar por la DGA</span>`;
+      else if (best && best.ce != null) txt = `<b>${fechaHora(best.h)}</b><br>Estimado desde conductividad (${nf(best.ce, 0)} µS/cm): <b>${fmtV(par, best.v)}</b> mg/L<br><span class="mut">intervalo ~95 %: ${fmtV(par, best.lo)}–${fmtV(par, best.hi)}</span>`;
+      else if (best) txt = `<b>${fechaHora(best.h)}</b><br>${best.dis ? "Medido, fracción disuelta" : "Medido"}: <b>${best.fl === 1 ? "&lt; " : ""}${fmtV(par, best.v)}</b> ${esc(PE[par].unidad)}${best.fl === 2 ? "<br><span class='sobre'>excluido por control de calidad</span>" : ""}<br><span class="mut">reporte/documento N° ${esc(best.doc)}${par === "ph" ? " · pH de terreno" : " · laboratorio ETFA"}</span>`;
+      if (p.modelo && banda(p.id) && h >= 0 && h <= HX1) { const B = banda(p.id), i = Math.max(0, Math.min(TH.length - 1, Math.round(h)));
         txt += (txt ? "<br>" : `<b>${fechaHora(TH[i])}</b><br>`) + `Modelo: <b>${fmtV(par, B.mejor[i])}</b> <span class="mut">(rango ${fmtV(par, B.p05[i])}–${fmtV(par, B.p95[i])})</span>`; }
       if (txt) showTip(e, txt); else hideTip(); };
     hit.onmouseleave = hideTip;
   });
-  $("leyev").innerHTML = `<span>● medido (laboratorio ETFA${par === "ph" ? "; pH de terreno" : ""})</span><span>○ bajo el límite de detección</span><span style="color:var(--critical)">✕ excluido por control de calidad</span>${par === "mn" ? `<span style="color:var(--s2)">◇ estimado desde la conductividad</span>` : ""}<span><span class="sw" style="background:var(--s1)"></span>modelo, mejor ajuste</span><span><span class="sw" style="background:var(--s1);opacity:.3;height:10px"></span>rango del conjunto calibrado (5–95 %)</span><span><span class="sw" style="background:var(--s3)"></span>mediana 2026 antes del evento</span><span><span class="sw" style="border-top:2px dashed var(--critical);height:0;background:none"></span>${esc(u.nombre)} (${umbralTxt(u)})</span>`;
+  $("leyev").innerHTML = `<span>● medido (laboratorio ETFA${par === "ph" ? "; pH de terreno" : ""})</span><span>○ bajo el límite de detección</span><span style="color:var(--critical)">✕ excluido por control de calidad</span>${DIS ? `<span style="color:var(--s4)">△ fracción disuelta</span>` : ""}${par === "mn" ? `<span style="color:var(--s2)">◇ estimado desde la conductividad (muestra SMA) · — en línea DGA</span>` : par === "ph" ? `<span style="color:var(--s2)">— pH en línea DGA</span>` : ""}<span><span class="sw" style="background:var(--s1)"></span>modelo, mejor ajuste</span><span><span class="sw" style="background:var(--s1);opacity:.3;height:10px"></span>rango del conjunto calibrado (5–95 %)</span><span><span class="sw" style="background:var(--s3)"></span>mediana 2026 antes del evento</span>${u ? `<span><span class="sw" style="border-top:2px dashed var(--critical);height:0;background:none"></span>${esc(u.nombre)} (${umbralTxt(u)})</span>` : ""}`;
   const ce = EV.ce;
-  $("cenota").innerHTML = par !== "mn" ? (par === "ph" ? "El pH simulado solo cuenta la acidez del H⁺ libre; la acidez de los metales disueltos (Fe, Cu, Al) no se modela, por eso el modelo tiende a dar pH más altos que los medidos durante la descarga." : "") :
-    `<b>Manganeso estimado desde la conductividad.</b> La sonda de terreno mide la conductividad muchas más veces que el laboratorio mide Mn. Durante el evento ambas se relacionan bien: log<sub>10</sub>Mn = a + b·log<sub>10</sub>CE, ajustada con los pares medidos en la misma muestra desde el 25-11 (${Object.entries(ce).filter(([, v]) => v.usar).map(([k, v]) => `${esc(k)}: R² ${nf(v.r2, 2)}, n=${v.n}, error típico ×${nf(10 ** v.s_log10, 2)}`).join("; ")}). Se aplica solo a lecturas sobre 1,5 veces la conductividad de fondo y dentro del rango ajustado. En Yerba Loca no sirve (R² ${nf(ce["YL-ASF"]?.r2, 2)}): su conductividad no depende del derrame. El PLS conduce más por mg de Mn que el agua neutralizada, así que en los episodios de PLS (25-11, 19-12) la estimación puede quedar alta.`;
+  // fracción disuelta: mediana de disuelto/total en las muestras con ambos sobre el límite de detección
+  const fracc = DIS ? lista.map(p => { const tot = new Map((EV.mediciones[p.id][par] || []).filter(r => r[2] === 0).map(r => [r[0], r[1]]));
+    const q_ = (EV.mediciones[p.id][DIS] || []).filter(r => r[2] === 0 && tot.has(r[0])).map(r => Math.min(1.2, r[1] / tot.get(r[0])));
+    return q_.length >= 3 ? `${esc(p.corto)} ${nf(q(q_, .5) * 100, 0)} % (n=${q_.length})` : null; }).filter(Boolean) : [];
+  const notaDis = DIS ? `<p><b>Disuelto y total.</b> El laboratorio mide ${par === "mn" ? "Mn" : "Cu"} total (agua sin filtrar) y disuelto (filtrada a 0,45 µm). Mediana del disuelto sobre el total: ${fracc.join(" · ")}. ${par === "mn" ? "El Mn sigue casi todo disuelto río abajo: no precipita, así que su disminución se explica sobre todo por dilución. Las plantas de agua potable usan el Mn disuelto para decidir si captan (0,6 mg/L, según prensa)." : "Parte del Cu pasa a partículas (hidróxidos y adsorción sobre el Fe precipitado) y se deposita: en Junta Molina solo un tercio sigue disuelto. Por eso el modelo pierde Cu en el camino (k_cu) y casi nada de Mn."} El modelo simula el total.</p>` : "";
+  const notaRm = `<p><b>Junta Molina (RM-LA) y Los Almendros.</b> ${esc(EV.nota_rmla)} En Los Almendros (estación DGA 05722002, 5 km aguas abajo) el agua sí está mezclada: ese es el punto que se ajusta. Caudal medido allí durante el evento: ${nf(EV.q_la.mediana, 1)} m³/s (5–95 %: ${nf(EV.q_la.p05, 1)}–${nf(EV.q_la.p95, 1)}). Datos en línea DGA, preliminares, <a href="${esc(EV.dga_linea.meta.url_dga)}">Sistema Hidrométrico en Línea</a>, recopilados por <a href="https://mineriatransparente.cl/">Minería Transparente</a>.</p>`;
+  $("cenota").innerHTML = notaDis + (par === "fe" ? `<p><b>Hierro.</b> Solo medido, no simulado. El efluente trae ~145 mg/L de Fe (mediana del agua neutralizada y del PLS); en el río cae a decenas de mg/L porque precipita como hidróxido (el color anaranjado del estero) y arrastra Cu consigo.</p>` : "") + notaRm +
+    (par === "ph" ? `<p>${esc(EV.nota_acidez)}</p>` : "") + (par !== "mn" ? "" :
+    `<b>Manganeso estimado desde la conductividad.</b> La sonda de terreno mide la conductividad muchas más veces que el laboratorio mide Mn. Durante el evento ambas se relacionan bien: log<sub>10</sub>Mn = a + b·log<sub>10</sub>CE, ajustada con los pares medidos en la misma muestra desde el 25-11 (${Object.entries(ce).filter(([, v]) => v.usar).map(([k, v]) => `${esc(k)}: R² ${nf(v.r2, 2)}, n=${v.n}, error típico ×${nf(10 ** v.s_log10, 2)}`).join("; ")}). Se aplica solo a lecturas sobre 1,5 veces la conductividad de fondo y dentro del rango ajustado. En Yerba Loca no sirve (R² ${nf(ce["YL-ASF"]?.r2, 2)}): su conductividad no depende del derrame. El PLS conduce más por mg de Mn que el agua neutralizada, así que en los episodios de PLS (25-11, 19-12) la estimación puede quedar alta. En Los Almendros se usa la relación de Junta Molina sobre la conductividad DGA en línea (línea continua, con su banda ~95 %).`);
+}
+
+// --- validación con mediciones de prensa aguas abajo
+function dibujarPrensa() {
+  const C = EV.calibracion, TH = C.t_h;
+  const fila = x => {
+    const B = C.bandas[x.punto] && C.bandas[x.punto].mn, pto = EV.puntos.find(p => p.id === x.punto);
+    const h0 = thoras(x.fecha + "T00:00"), i0 = TH.findIndex(h => h >= h0), i1 = TH.findIndex(h => h >= h0 + 24);
+    let rango = "—", ok = "";
+    if (B && i0 >= 0) { const sl = (a) => a.slice(i0, i1 < 0 ? undefined : i1 + 1);
+      const lo = Math.min(...sl(B.p05)), hi = Math.max(...sl(B.p95)), me = sl(B.mejor);
+      rango = `${fmtV("mn", Math.min(...me))}–${fmtV("mn", Math.max(...me))} <span class="mut">(conjunto ${fmtV("mn", lo)}–${fmtV("mn", hi)})</span>`;
+      const [vlo, vhi] = x.mn_rango || [x.mn, x.mn];
+      ok = vhi < lo / 2 ? "modelo alto" : vlo > hi * 2 ? "modelo bajo" : vhi < lo || vlo > hi ? "cerca (factor &lt; 2)" : "dentro"; }
+    const med = x.mn_rango ? `${fmtV("mn", x.mn_rango[0])}–${fmtV("mn", x.mn_rango[1])}` : fmtV("mn", x.mn);
+    return `<tr><td>${esc(x.lugar)}<br><span class="mut">modelo: ${esc(pto ? pto.corto : x.punto)}</span></td><td>${fecha(x.fecha)}</td><td><b>${med}</b></td><td>${rango}</td><td>${ok}</td><td>${esc(x.quien)}. <a href="${esc(x.url)}">${esc(x.fuente)}</a><br><span class="mut">${esc(x.nota)}</span></td></tr>`;
+  };
+  $("prensaTab").innerHTML = `<thead><tr><th>Lugar</th><th>Fecha</th><th>Mn medido (mg/L)</th><th>Modelo ese día: mejor ajuste (rango)</th><th>Comparación</th><th>Fuente</th></tr></thead><tbody>${EV.prensa.map(fila).join("")}</tbody>`;
 }
 
 // --- masa al mar
@@ -492,6 +546,7 @@ function llenarRef() {
   $("selparam").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === param));
 }
 $("selref").onchange = () => { refI = +$("selref").value; dibujarSim(); };
+$("selesc").onchange = () => dibujarSim();
 
 // ---------------- escala de color
 function rgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
@@ -500,6 +555,7 @@ function rampa(stops, f) { f = Math.max(0, Math.min(1, f)); const n = stops.leng
 // escala de color ajustada a la simulación: desde el fondo del río (percentil 10 al inicio) hasta el máximo simulado
 let DOMC = null;
 function dominio() {
+  if ($("selesc").value === "fija" && param !== "ph") return {p: param, S, a: -2, b: 3};
   if (DOMC && DOMC.p === param && DOMC.S === S) return DOMC;
   const bg = []; let hi = 0;
   for (const t of D.modelo.tramos) { const nx = S.h[t.id].nx;
@@ -661,10 +717,21 @@ $("play").onclick = () => {
 };
 
 // ---------------- histórico
-const EST = D.estaciones, codigos = Object.keys(EST).sort((a, b) => (EST[b].hasta || "").localeCompare(EST[a].hasta || ""));
-$("hest").innerHTML = codigos.map(c => `<option value="${c}">${esc(EST[c].nombre)} (${EST[c].desde.slice(0, 4)}–${EST[c].hasta.slice(0, 4)})</option>`).join("");
+// estaciones de aguas arriba hacia el mar, en tres grupos; cada opción dice cuántas muestras hay del parámetro elegido
+const EST = D.estaciones, MAR_ = ["05730058", "05737020", "05717005", "05740010", "05746001", "05748001"];
+const GRUPOS = [["Cuenca alta (de Los Bronces a Hualtatas)", Object.keys(EST).filter(c => !MAR_.includes(c) && EST[c].hasta >= "2000").sort()],
+                ["Hacia el mar", MAR_.filter(c => EST[c])],
+                ["Históricas, sin datos recientes", Object.keys(EST).filter(c => !MAR_.includes(c) && EST[c].hasta < "2000").sort()]];
+const codigos = GRUPOS.flatMap(g => g[1]);
+function llenarHest() {
+  const p = $("hpar").value || "mn", v = $("hest").value;
+  $("hest").innerHTML = GRUPOS.map(([g, cs]) => `<optgroup label="${esc(g)}">${cs.map(c => { const s = EST[c].series[p] || [];
+    return `<option value="${c}">${esc(EST[c].nombre)} · ${s.length ? `${s.length} muestras ${s[0][0].slice(0, 4)}–${s[s.length - 1][0].slice(0, 4)}` : "sin muestras"}</option>`; }).join("")}</optgroup>`).join("");
+  if (v) $("hest").value = v;
+}
+llenarHest();
 $("hpar").innerHTML = Object.entries(P).map(([k, p]) => `<option value="${k}">${esc(p.nombre)}</option>`).join("");
-$("hest").value = "05722002"; $("hpar").value = "mn";
+$("hpar").value = "mn"; llenarHest(); $("hest").value = "05722002";
 const BAND = {0: "medido", 1: "bajo el límite de detección (<)", 2: "marcado por control de calidad", 3: "sobre el rango (>)", 4: "indicador 'D' (sin documentar)"};
 function fijarFechas() {
   const e = EST[$("hest").value], s = e.series[$("hpar").value] || [];
@@ -724,10 +791,10 @@ function dibujarTablaHist() {
     return `<tr${c === $("hest").value ? ' style="font-weight:700"' : ""}><td>${esc(EST[c].nombre)}</td><td>${s.length}</td><td>${nc}</td><td>${ma}${fmtV(p, q(v, .5))}</td><td>${ma}${fmtV(p, q(v, .95))}</td><td>${p === "ph" ? `${fmtV(p, Math.min(...v))} / ${fmtV(p, Math.max(...v))}` : det.length ? fmtV(p, Math.max(...det)) : "—"}</td><td class="${nf_ ? "sobre" : ""}">${nf_} de ${det.length}</td><td>${fecha(s[s.length - 1][0])}</td></tr>`; }).join("");
   $("histcens").textContent = hayCens ? "≤: hay valores bajo el límite de detección; entran con su límite, así que la mediana y el P95 son cotas superiores." : "";
 }
-["hest", "hpar"].forEach(id => $(id).onchange = () => { if (id === "hpar") llenarHref(); fijarFechas(); dibujarHist(); });
+["hest", "hpar"].forEach(id => $(id).onchange = () => { if (id === "hpar") { llenarHref(); llenarHest(); } fijarFechas(); dibujarHist(); });
 $("hdesde").onchange = () => { if ($("hdesde").value < $("hdesde").min) $("hdesde").value = $("hdesde").min; dibujarHist(); };
 $("href").onchange = dibujarHist;
-$("histnota").innerHTML = `Mediciones de la red de calidad de aguas de la DGA en la cuenca alta del Mapocho. Elige desde qué fecha ver; el gráfico llega hasta la última medición publicada. <b>La base termina el ${fecha(ult)}</b>: la DGA advierte un desfase de hasta seis meses entre la toma de la muestra y su publicación, así que el derrame todavía no aparece. Las estaciones del San Francisco junto al tranque de relaves (1974–1978) muestran cómo era el río hace 50 años.`;
+$("histnota").innerHTML = `Mediciones de la red de calidad de aguas de la DGA en el Mapocho alto y en el trayecto hasta el mar. Elige desde qué fecha ver; el gráfico llega hasta la última medición publicada. Cada estación indica cuántas muestras tiene del parámetro elegido: el Mn y el Cu se miden mucho menos que el pH (en Los Almendros, 8 muestras de Mn desde 2016). <b>La base termina el ${fecha(ult)}</b>: la DGA advierte un desfase de hasta seis meses entre la toma de la muestra y su publicación, así que el derrame todavía no aparece. Las estaciones del San Francisco junto al tranque de relaves (1974–1978) muestran cómo era el río hace 50 años.`;
 const QC = codigos.flatMap(c => EST[c].qc.map(x => ({c, ...x})));
 $("tqc").tBodies[0].innerHTML = QC.map(x => `<tr><td>${esc(EST[x.c].nombre)}</td><td>${fecha(x.fecha)}</td><td>${esc(P[x.parametro]?.nombre || x.parametro)}</td><td>${x.valor}</td><td>${esc(x.motivo)}</td></tr>`).join("") || `<tr><td colspan="5">Ninguno</td></tr>`;
 
@@ -773,7 +840,7 @@ uv run --group dev pytest</code></pre>
 
 // ---------------- inicio
 llenarHref(); fijarFechas(); dibujarHist();
-dibujarCaudal(); evrefI = refPorDefecto(evpar); dibujarPaneles(); dibujarMar(); tablaCalibracion();
+dibujarCaudal(); evrefI = refPorDefecto(evpar); dibujarPaneles(); dibujarMar(); dibujarPrensa(); tablaCalibracion();
 $("avisomar").innerHTML = `<b>Aguas abajo de Junta Molina (km ${nf(D.evento.km_nodo["C-MOL"], 0)}) no hay mediciones del evento: el modelo extrapola.</b> ${esc(D.evento.nota_mar)}`;
 llenarRef();
 aplicarPreset(preset);

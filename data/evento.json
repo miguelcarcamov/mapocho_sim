@@ -279,9 +279,10 @@
         "ph": 3.05,
         "mn": 1172.3,
         "cu": 1627.7,
-        "so4": 45147
+        "so4": 45147,
+        "fe": 148.0
       },
-      "nota": "PLS del 23-11-2026 (anexo 4 del reporte N°3, control de proceso del titular; no es ETFA)"
+      "nota": "PLS del 23-11-2026 (anexo 4 del reporte N°3, control de proceso del titular; no es ETFA); Fe = mediana de las muestras ETFA del PLS (148 mg/L), el anexo no lo informa"
     }
   },
   "intervalos_pls": [
@@ -324,16 +325,26 @@
       "tramo": "map-1",
       "pos": "inicio",
       "corto": "Junta Molina (RM-LA)",
-      "nombre": "Río Mapocho en Los Almendros (punto RCA, en la junta con el Molina)"
+      "nombre": "Río Mapocho en Los Almendros (punto RCA, en la junta con el Molina)",
+      "puntaje": false,
+      "nota": "Punto en la misma junta: su conductividad es 1,48 veces la de la estación DGA Los Almendros, 5 km aguas abajo y sin afluentes entre medio (mediana de 25 pares). La muestra no tiene el agua del Molina completamente mezclada, por eso no entra al puntaje de la calibración."
+    },
+    {
+      "punto_sma": "DGA-LA",
+      "tramo": "map-1",
+      "pos": "fin",
+      "corto": "Los Almendros (DGA)",
+      "nombre": "Río Mapocho en Los Almendros (estación DGA 05722002, en línea cada 30 min)",
+      "nota": "Mn estimado desde la conductividad en línea con la relación ajustada en RM-LA; agua mezclada"
     }
   ],
   "puntos_sin_datos": [
     {
-      "id": "LA",
-      "tramo": "map-1",
-      "pos": "fin",
-      "corto": "Los Almendros (DGA)",
-      "nombre": "Mapocho en Los Almendros (estación DGA 05722002)"
+      "id": "C-ARR",
+      "nombre": "Mapocho en la junta con el Arrayán (El Arrayán, Lo Barnechea)",
+      "corto": "El Arrayán",
+      "tramo": "map-2",
+      "pos": "fin"
     },
     {
       "id": "HUA",
@@ -369,6 +380,20 @@
       "corto": "Mar",
       "tramo": "my-4",
       "pos": "fin"
+    },
+    {
+      "id": "NIL",
+      "nombre": "Mapocho en Puente Ñilhue (Lo Barnechea)",
+      "corto": "Puente Ñilhue",
+      "tramo": "map-1",
+      "fraccion": 0.864
+    },
+    {
+      "id": "PFA",
+      "nombre": "Mapocho en el Parque de la Familia (Quinta Normal)",
+      "corto": "Parque de la Familia",
+      "tramo": "mb-1",
+      "km_trazado": 32.8
     }
   ],
   "fijos": {
@@ -379,6 +404,12 @@
     "Q_pua": 2.0
   },
   "rangos": {
+    "Q_LA": {
+      "min": 17.47,
+      "max": 24.31,
+      "nombre": "Caudal en Los Almendros (m³/s)",
+      "nota": "DGA en línea 05722002, 24-11 14:00 a 19-12 14:00: p05–p95 18.4–23.2 m³/s (n=1195), ±5 % por la curva de descarga; el Molina completa la diferencia"
+    },
     "Q_sf": {
       "min": 0.3,
       "max": 6.0,
@@ -390,12 +421,6 @@
       "max": 3.0,
       "log": true,
       "nombre": "Caudal del Yerba Loca (m³/s)"
-    },
-    "Q_mol": {
-      "min": 0.5,
-      "max": 15.0,
-      "log": true,
-      "nombre": "Caudal del Molina (m³/s)"
     },
     "factor": {
       "min": 0.5,
@@ -473,5 +498,42 @@
     "desde": "2026-12-07T14:00",
     "nota": "Después de que el titular informa detenida la descarga (06-12 20:00), el río sigue con Mn de 4 a 36 mg/L en Túnel Ortiga, más de lo que explican las descargas informadas (0–26 L/s). Se representa con una fuente residual de agua neutralizada que decae exponencialmente; puede ser descarga no informada (filtraciones) o removilización de Mn depositado en el cauce: con estos datos no se distinguen."
   },
-  "nota_mar": "Los caudales del Mapocho urbano, el Zanjón de la Aguada, el Maipo y el Puangue son supuestos de orden de magnitud (no hay aforos cargados) y no se modelan las extracciones de canales; el trazado viene de OpenStreetMap y la química de fondo de la DGA. Sirve para ver órdenes de magnitud y tiempos de viaje, no concentraciones precisas."
+  "nota_mar": "Los caudales del Mapocho urbano, el Zanjón de la Aguada, el Maipo y el Puangue son supuestos de orden de magnitud (no hay aforos cargados) y no se modelan las extracciones de canales; el trazado viene de OpenStreetMap y la química de fondo de la DGA. Sirve para ver órdenes de magnitud y tiempos de viaje, no concentraciones precisas.",
+  "acidez_metales": {},
+  "nota_acidez": "Se probó sumar a la acidez de la descarga la acidez mineral de Fe (3 meq/mmol) y Cu (2 meq/mmol) (Kirby y Cravotta 2005), entera o como fracción f liberada (0,05 a 1). Ninguna versión reproduce el pH medido en todo el río: con Fe el San Francisco, casi sin alcalinidad propia, cae a pH ~2,5 (medido 4 a 6), mientras en Los Almendros el pH sigue quedando alto. Durante la descarga el agua tiene a la vez acidez (295 mg/L CaCO3 en Túnel Ortiga) y alcalinidad (42 mg/L): está amortiguada por metales y sulfato, química que un modelo de carbonatos no representa. Se deja solo el H⁺ libre y el pH simulado durante la descarga no es confiable; el pH medido (SMA y DGA en línea) es la referencia.",
+  "prensa_aguas_abajo": [
+    {
+      "punto": "C-ARR",
+      "lugar": "El Arrayán, Lo Barnechea",
+      "fecha": "2026-12-04",
+      "mn": 18.772,
+      "quien": "estudio encargado por el Gobierno de Santiago",
+      "fuente": "El Desconcierto, 17-12-2026",
+      "url": "https://eldesconcierto.cl/medio-ambiente/contaminacion-del-rio-mapocho-alertan-riesgos-hortalizas-episodios-los-bronces-n5465011",
+      "nota": "forma del Mn (total o disuelto) y hora no informadas; ubicado en la junta con el Arrayán"
+    },
+    {
+      "punto": "PFA",
+      "lugar": "Parque de la Familia, Quinta Normal",
+      "fecha": "2026-12-04",
+      "mn": 14.446,
+      "quien": "estudio encargado por el Gobierno de Santiago",
+      "fuente": "El Desconcierto, 17-12-2026",
+      "url": "https://eldesconcierto.cl/medio-ambiente/contaminacion-del-rio-mapocho-alertan-riesgos-hortalizas-episodios-los-bronces-n5465011",
+      "nota": "forma del Mn y hora no informadas"
+    },
+    {
+      "punto": "NIL",
+      "lugar": "Puente Ñilhue, Lo Barnechea",
+      "fecha": "2026-12-18",
+      "mn_rango": [
+        0.4,
+        0.8
+      ],
+      "quien": "Anglo American (comunicado)",
+      "fuente": "Canal 9, 18-12-2026",
+      "url": "https://www.canal9.cl/episodios/2026/12/18/tras-visita-de-pdi-a-los-bronces-anglo-american-asegura-que-manganeso-disminuyo-en-el-rio-mapocho",
+      "nota": "dato de la empresa, «esta mañana»; sin informe de laboratorio publicado"
+    }
+  ]
 }

@@ -7,7 +7,7 @@ Página estática (`web/index.html`) con estas partes:
 3. **Monitoreo histórico DGA** desde la fecha que elija el usuario hasta la última medición publicada (la base DGA termina en dic-2025: el derrame no aparece ahí).
 4. Lo publicado en prensa, con fuente.
 
-**Límites importantes:** aguas abajo de Junta Molina (RM-LA, km 29) no hay mediciones del evento: hasta el mar el modelo extrapola con caudales supuestos. Las mediciones de calidad fijan la razón descarga/caudal del río, no el caudal absoluto: sin caudales medidos, el factor sobre el caudal informado queda entre ≈0,6 y ≈3,6.
+**Límites importantes:** aguas abajo de Junta Molina (RM-LA, km 29) no hay mediciones del evento: hasta el mar el modelo extrapola con caudales supuestos. El caudal del Mapocho en Los Almendros está medido (DGA en línea); los caudales del San Francisco y el Yerba Loca no, así que el factor sobre el caudal informado sigue poco determinado.
 
 ## Uso
 
@@ -16,6 +16,7 @@ uv sync                                                       # entorno fijado e
 uv run python scripts/extraer_dga.py ~/Downloads/calidad_agua_historico.zip   # solo si cambia la base DGA
 uv run python scripts/bajar_sma.py && uv run python scripts/extraer_sma.py   # documentos SNIFA -> data/sma/
 uv run python scripts/geometria_osm.py                        # trazado OSM -> data/osm/ (--local: no baja)
+uv run python scripts/importar_dga_linea.py datos_dga_mapocho.xlsx   # DGA en línea, Los Almendros -> data/dga_linea/
 uv run python scripts/calibrar.py                             # Montecarlo, ~7 min, semilla fija -> data/calibracion.json
 uv run python scripts/build.py                                # -> web/datos.json, web/index.html
 uv run --group dev pytest                                     # 28 tests
@@ -29,6 +30,7 @@ uv run --group dev pytest                                     # 28 tests
 |---|---|
 | `data/dga_mapocho_alto.csv` | Filas originales (sin cambios) de la base nacional de calidad de aguas de la DGA, descargada de https://mapas2.mop.gob.cl/, para las estaciones del Mapocho alto (05720*, 05721*, 05722*, 05730060) y del trayecto al mar (05730058, 05737020, 05717005, 05740010, 05746001, 05748001) |
 | `data/dga_mapocho_alto.meta.json` | SHA-256 del archivo descargado y del extracto, fecha de extracción, conteos |
+| `data/dga_linea/` | Estación DGA Río Mapocho en Los Almendros (05722002-3), en línea cada 30 min: caudal, conductividad, pH, turbiedad, temperatura. Datos preliminares de la DGA (Sistema Hidrométrico en Línea), recopilados por Minería Transparente; la planilla coincide con las descargas originales y su conductividad tiene r = 0,99 (log) con la medida en terreno para la SMA en Junta Molina |
 | `data/sma/` | Documentos SNIFA (`documentos.json` con URL y SHA-256; los archivos van en `descargas/`, fuera de git), mediciones consolidadas (`mediciones.csv`), caudales de cada reporte (`descargas.csv`) y coordenadas de los puntos |
 | `data/evento.json` | Red del evento, aportes, fuentes, ventana no informada, fuente residual, rangos de calibración, control de calidad, extensión al mar |
 | `data/calibracion.json` | Resultado de `calibrar.py`: parámetros aceptados, bandas por punto, masa al mar |
@@ -60,14 +62,17 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 ## Supuestos principales
 
 - Tramos rectos (sinuosidad 1,25) en la parte alta; desde Hualtatas al mar, trazado OSM. Altitud de la descarga y de Paso Marchant supuestas.
-- Caudales: los del San Francisco, Yerba Loca y Molina salen de la calibración; los de los afluentes hacia el mar son supuestos.
+- Caudales: el de Los Almendros entra en el rango medido por la DGA y el Molina es la diferencia; los del San Francisco y Yerba Loca salen de la calibración; los de los afluentes hacia el mar son supuestos.
+- Puntaje: cada (parámetro, punto) pesa igual. Junta Molina (RM-LA) no entra: su conductividad es 1,48 veces la de Los Almendros, señal de mezcla incompleta en la junta. En Los Almendros se ajusta el Mn estimado desde la conductividad en línea.
+- El modelo simula Mn y Cu totales. El Mn sigue ~90 % disuelto en el río; el Cu disuelto baja a ~1/3 del total en Junta Molina (precipita con el Fe).
 - Geometría hidráulica tipo Leopold & Maddock con coeficientes ilustrativos; dispersión de Fischer × factor calibrado. Hidráulica permanente.
 - Mn y Cu con pérdida de primer orden calibrada sobre el exceso respecto del fondo; SO₄ conservativo.
 - Descarga: intervalos del último balance del titular × factor calibrado, más rebalse de PLS y agua neutralizada no informados (25–27 nov) y una fuente residual desde el 7 dic que explica el Mn medido después del cierre informado.
-- Acidez de la descarga solo por H⁺ libre; el pH simulado tiende a quedar alto durante la descarga.
+- Acidez de la descarga solo por H⁺ libre. Sumar la acidez de Fe y Cu del efluente lleva el San Francisco a pH ~2,5 (medido 4–6): el agua está amortiguada por metales y sulfato, química fuera del modelo. El pH simulado durante la descarga no es confiable.
 
 ## Pendiente
 
-- [ ] Caudales medidos (DGA fluviométrica: San Francisco, Molina, Mapocho en Los Almendros, Maipo en Cabimbao) para fijar el factor sobre el caudal informado
-- [ ] Verificar NCh 409 y la NSCA contra el texto oficial
+- [ ] Caudal medido del San Francisco y del Maipo (identificar la estación DGA "Río San Francisco" en línea)
+- [x] NSCA Maipo verificada (D.S. 53/2013 art. 5, en D.S. 21/2023, DO 27-08-2024, CVE 2535637): no regula Cu ni Mn; pH y SO₄ sí
+- [ ] Verificar NCh 409 contra el texto oficial
 - [ ] Océano (OpenDrift / Copernicus): fuera de alcance

@@ -20,12 +20,16 @@ PARAMETROS = {
     114: "ph", 88: "mn", 87: "mn_dis", 44: "cu", 43: "cu_dis", 51: "ce",
     127: "sdt", 79: "fe", 28: "cd", 13: "as", 93: "mo", 139: "temp", 106: "od",
     131: "so4", 132: "so4", 145: "turbiedad",
+    7: "al", 6: "al_dis", 5: "alcalinidad", 35: "zn", 34: "zn_dis", 40: "cl", 110: "pb", 54: "cr", 96: "ni",
+    -2: "acidez",
 }
 POR_NOMBRE = {
     "potencial de hidrógeno": 114, "ph": 114, "manganeso total": 88, "manganeso disuelto": 87,
     "cobre total": 44, "cobre disuelto": 43, "conductividad eléctrica": 51, "sólidos disueltos totales": 127,
     "hierro total": 79, "cadmio total": 28, "arsénico total": 13, "molibdeno total": 93, "temperatura": 139,
     "oxígeno disuelto": 106, "sulfato": 131, "turbiedad": 145, "turbidez": 145,
+    "aluminio total": 7, "aluminio disuelto": 6, "alcalinidad total": 5, "cinc total": 35, "cinc disuelto": 34,
+    "cloruro": 40, "plomo total": 110, "cromo total": 54, "níquel total": 96, "acidez": -2,
 }
 INDICADOR = {"Igual": "=", "Menor a": "<", "Mayor a": ">"}
 
@@ -110,6 +114,8 @@ def lee(path: Path) -> tuple[list[MedicionSMA], dict[str, dict]]:
         try:
             pid = int(_num(r["ParametroId"]))
         except (TypeError, ValueError):     # '#N/A' en algunas planillas: se usa el nombre
+            pid = POR_NOMBRE.get(str(r["Parametro"]).strip().lower(), -1)
+        if pid == -1:   # sin id en la planilla (p. ej. Acidez): por nombre
             pid = POR_NOMBRE.get(str(r["Parametro"]).strip().lower(), -1)
         grupo = str(r.get("Grupo") or "")
         meds.append(MedicionSMA(

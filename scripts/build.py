@@ -27,7 +27,7 @@ from riosim.evento import Evento, estimar_mn_desde_ce, horas   # noqa: E402
 
 ENTRADAS = ["data/dga_mapocho_alto.csv", "data/dga_mapocho_alto.meta.json", "data/los_bronces.json",
             "data/evento.json", "data/calibracion.json", "data/sma/mediciones.csv", "data/sma/descargas.csv",
-            "data/sma/puntos.json", "data/sma/documentos.json", "data/osm/trazado.json", "web/plantilla.html", "web/riosim.js"]
+            "data/sma/puntos.json", "data/sma/documentos.json", "data/osm/trazado.json", "data/dga_linea/los_almendros.csv", "web/plantilla.html", "web/riosim.js"]
 BANDERA = {"": 0, "=": 0, "<": 1, ">": 3, "D": 4}    # 2 = marcado por control de calidad
 
 
@@ -150,7 +150,8 @@ def construir_evento():
                            con_datos="punto_sma" in pc))
 
     # ---- mediciones (desde el 20-11) y línea base 2026 antes del evento
-    PARS = {"mn": "laboratorio", "cu": "laboratorio", "so4": "laboratorio", "ph": "terreno", "ce": "terreno"}
+    PARS = {"mn": "laboratorio", "cu": "laboratorio", "so4": "laboratorio", "ph": "terreno", "ce": "terreno",
+            "mn_dis": "laboratorio", "cu_dis": "laboratorio", "fe": "laboratorio"}
     lista = [pc["punto_sma"] for pc in cfg["puntos_control"]] + [cfg["control_yl"]["punto_sma"], "Agua Neutralizada", "PLS Afluente Planta Neutralización"]
     med, base = {}, {}
     for pu in lista:
@@ -187,7 +188,12 @@ def construir_evento():
     vol_res = C["residual_Q"] * C["residual_tau_h"] * (1 - np.exp(-(cfg["horas"] - tr) / C["residual_tau_h"])) * 3600
     informado = sum((dt_h(r["inicio"], r["fin"])) * float(r["descarga_sf"] or 0) / 1000 * 3600 for r in ev.descargas)
 
-    ce = estimar_mn_desde_ce(ev, [pc["punto_sma"] for pc in cfg["puntos_control"]] + [cfg["control_yl"]["punto_sma"]])
+    ce = estimar_mn_desde_ce(ev, [pc["punto_sma"] for pc in cfg["puntos_control"] if pc["punto_sma"] != "DGA-LA"] + [cfg["control_yl"]["punto_sma"]])
+    # estación DGA en línea (Los Almendros): cada 30 min desde el 20-11, y Mn estimado desde la conductividad
+    meta_l = json.loads((RAIZ / "data/dga_linea/los_almendros.meta.json").read_text())
+    dga_linea = dict(meta=meta_l,
+                     serie=[[r["fecha_hora"], r["q_m3s"], r["ce_uScm"], r["ph"]] for r in ev.dga_linea if r["fecha_hora"] >= "2026-11-20"],
+                     mn=[[e["fecha_hora"], _f(e["mn"], 3), _f(e["min"], 3), _f(e["max"], 3)] for e in ev.mn_desde_ce_dga()])
     ce = {k: dict({a: (_f(b, 4) if isinstance(b, float) else b) for a, b in v.items() if a != "estimaciones"},
                   est=[[f"{e['fecha']}T{e['hora']}", _f(e["mn"], 3), _f(e["min"], 3), _f(e["max"], 3), _f(e["ce"], 4)] for e in v["estimaciones"]])
           for k, v in ce.items()}
@@ -205,7 +211,9 @@ def construir_evento():
         ce=ce, calibracion={k: cal[k] for k in ("metodo", "semilla", "n_ronda", "aceptados", "puntaje_mejor", "puntaje_corte",
                                                  "puntaje_mediana_ronda1", "error_por_punto", "parametros", "mejor", "t_h", "bandas")},
         ficha=dict(url=docs["url"], consultado=docs["consultado"], n_documentos=len(docs["documentos"])),
-        mar=cal["mar"], nota_mar=cfg["nota_mar"], km_nodo={k: round(v, 2) for k, v in km_nodo.items()},
+        mar=cal["mar"], nota_mar=cfg["nota_mar"], nota_acidez=cfg["nota_acidez"], prensa=cfg["prensa_aguas_abajo"],
+        dga_linea=dga_linea, nota_rmla=next(pc["nota"] for pc in cfg["puntos_control"] if pc["punto_sma"] == "RM-LA"),
+        q_la=ev.caudal_medido_la("2026-11-24T14:00", "2026-12-19T14:00"), km_nodo={k: round(v, 2) for k, v in km_nodo.items()},
         osm=dict(fuente=trazado["fuente"], licencia=trazado["licencia"], km_total=trazado["km_total"]),
         supuestos_nodos={k: n.get("nota_z", "") for k, n in cfg["nodos"].items()})
 
@@ -224,7 +232,7 @@ def main():
     datos = dict(
         evento=evento, modelo=evento["modelo"], fondos=evento["fondos"], fondos_dga=fondos_dga, presets=cfg["presets"],
         descarga_por_defecto="evento", nodo_descarga="DESC",
-        estaciones=series(meds, est), umbrales=normas.UMBRALES, parametros=normas.PARAMETROS,
+        estaciones=series(meds, est), umbrales=normas.UMBRALES, parametros=normas.PARAMETROS, medidos=normas.MEDIDOS,
         cronologia=cfg["cronologia"], referencias=cfg["referencias"], mediciones_prensa=cfg["mediciones_prensa"],
         notas=dict(red=cfg["_nota"], caudales=cfg["_nota_caudales"], fondo=cfg["fondo"]["_nota"]),
         procedencia=dict(

@@ -64,9 +64,10 @@ def puntaje(ev, t, y, puntos):
             tt, v = map(np.array, zip(*oo))
             sim = np.stack([np.interp(tt, t, y[:, j, k, i]) for k in range(y.shape[2])], axis=0)
             r2 = (np.log10(np.maximum(sim, 1e-6)) - np.log10(v)[None, :]) ** 2
-            total = total + w * r2.sum(axis=1)
-            peso += w * len(v)
             detalle[(par, pc["punto_sma"])] = np.sqrt(r2.mean(axis=1))
+            if pc.get("puntaje", True):     # cada (parámetro, punto) pesa igual, tenga 30 muestras o 800
+                total = total + w * r2.mean(axis=1)
+                peso += w
     return np.sqrt(total / peso), detalle
 
 
@@ -165,9 +166,10 @@ def main() -> None:
                        p05=float(np.percentile(v, 5)), p50=float(np.median(v)), p95=float(np.percentile(v, 95)),
                        mejor=float(v[mejor])) for k, v in pa.items()}
     entradas = [RAIZ / "data" / "evento.json", RAIZ / "data" / "sma" / "mediciones.csv", RAIZ / "data" / "sma" / "descargas.csv",
+                RAIZ / "data" / "dga_linea" / "los_almendros.csv",
                 RAIZ / "data" / "osm" / "trazado.json", RAIZ / "data" / "dga_mapocho_alto.csv"]
     out = dict(
-        metodo="GLUE/ABC por rechazo en dos rondas; puntaje = RMSE en log10 de Mn (peso 1) y Cu (peso 0,5)",
+        metodo="GLUE/ABC por rechazo en dos rondas; puntaje = media cuadrática, por punto, del RMSE en log10 de Mn (peso 1) y Cu (peso 0,5); RM-LA no entra (mezcla incompleta); en Los Almendros, Mn estimado desde la conductividad DGA en línea",
         semilla=SEMILLA, n_ronda=N, aceptados=M, puntaje_mejor=float(s.min()), puntaje_corte=float(s[acept].max()),
         puntaje_mediana_ronda1=float(np.median(s1)),
         error_por_punto={f"{a}|{b}": dict(mejor=float(v[mejor]), mediana=float(np.median(v))) for (a, b), v in det.items()},
