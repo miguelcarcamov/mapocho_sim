@@ -34,7 +34,7 @@ from riosim.quimica import ph_desde_alk_dic  # noqa: E402
 from riosim.red import ESPECIES, Red  # noqa: E402
 
 SEMILLA, N, LOTE, M = 2026, 1200, 200, 100
-PESOS = {"mn": 1.0, "cu": 0.5}
+PESOS = {"mn": 1.0, "cu": 0.5, "so4": 1.0}   # so4: trazador sin pérdida, fija la dilución (issue #18)
 
 
 def simular(ev, p, n, hasta, puntos):
@@ -57,6 +57,9 @@ def puntaje(ev, t, y, puntos):
     for par, w in PESOS.items():
         i = ESPECIES.index(par)
         obs = [o for o in ev.observaciones(par) if not o[3] and o[2] > 0]
+        if par == "so4":    # solo mientras se descargó agua neutralizada: la razón SO4/Mn del PLS no está medida
+            corte = horas(ev.t0, *ev.cfg["intervalos_pls"][0]["desde"].split("T"))
+            obs = [o for o in obs if o[1] < corte]
         for j, pc in enumerate(puntos):
             oo = [(tt, v) for pu, tt, v, _ in obs if pu == pc["punto_sma"]]
             if not oo:

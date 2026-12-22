@@ -412,9 +412,9 @@
     },
     "Q_SF": {
       "min": 1.27,
-      "max": 3.6,
+      "max": 9.0,
       "nombre": "Caudal del San Francisco antes de Yerba Loca (m³/s)",
-      "nota": "DGA en línea, 1 al 19-12: p05–p95 1.41–3.27 m³/s (n=892), ±10 %. Incluye la descarga; el caudal natural es la diferencia. El caudal bajó a la mitad desde el 11-12 y el modelo lo supone constante"
+      "nota": "DGA en línea, 1 al 19-12: p05–p95 1.41–3.27 m³/s (n=892, dato preliminar). Se deja subir hasta 9 m³/s y lo fija el sulfato, que no se pierde: en muestras DGA históricas del mismo día (conductividad y sulfato) el San Francisco aporta el 25–40 % del caudal de Los Almendros (unos 5–9 m³/s), y durante el evento la carga de conductividad en Los Almendros es 1,85 veces la del San Francisco con los caudales en línea (issue #18). Incluye la descarga; el caudal natural es la diferencia. El modelo lo supone constante"
     },
     "Q_yl": {
       "min": 0.1,

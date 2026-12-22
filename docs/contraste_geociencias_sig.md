@@ -167,4 +167,32 @@ diferencia entre Mn y sulfato mide la pérdida. Cuidado: hoy el sulfato del agua
 estima con la razón SO4/Mn de Túnel Ortiga, así que la entrada no es independiente del Mn (la
 razón sí lo es río abajo).
 
+## 8. Calibración con sulfato
+
+- El sulfato entra al puntaje (`PESOS` en `scripts/calibrar.py`, peso 1), solo hasta el 18-12
+  22:00, porque la razón SO4/Mn del PLS (38,5, control de proceso del 23-11) no está medida en el
+  río y daba ×2,75 de sulfato en Los Almendros el 19-12.
+- En Los Almendros (DGA) el sulfato se estima desde la conductividad con la relación ajustada en
+  RM-LA: R² = 0,99, error ±7 %, igual en todos los puntos.
+- El caudal del San Francisco puede subir hasta 9 m³/s.
+
+| | f3ca8cb | Con sulfato |
+|---|---|---|
+| Caudal del San Francisco (m³/s) | 2,54 (1,42–3,38), tope 3,6 | 3,47 (1,56–7,25), tope 9 |
+| Factor agua neutralizada | ×1,08 (0,74–2,56) | ×1,58 (0,80–2,65) |
+| Factor PLS 19-12 | ×2,0 (0,83–3,57) | ×2,2 (0,69–3,68) |
+| Pérdida k_mn (1/h) | 0,055 (0,003–0,092) | 0,051 (0,003–0,092) |
+| Error Mn: Túnel Ortiga / Antes Yerba Loca / RM-LA / DGA-LA | ×2,32 / ×2,11 / ×3,05 / ×2,01 | ×2,13 / ×2,00 / ×2,33 / ×2,09 |
+| Error sulfato (San Francisco, RM-LA, DGA-LA) | — | ×1,70–2,17 |
+| Carga en Los Almendros, 01-12 / 19-12 | ×1,20 / ×1,17 | ×1,46 / ×1,48 |
+| Mn descargado (mediana) | 719 t | 791 t (434–1.366) |
+| Mn al mar con / sin pérdida | 39 / 638 t | 45 / 712 t |
+
+- Mejora el ajuste del Mn en todos los puntos del San Francisco.
+- El caudal del San Francisco sigue sin quedar fijado.
+- Entre las combinaciones aceptadas, factor y caudal se correlacionan (+0,54) y factor y pérdida
+  también (+0,51): siguen compensándose.
+- Para romper eso falta un dato de caudal independiente en el San Francisco (aforo o dato
+  validado de la DGA) o un caudal variable en el tiempo (#18).
+
 Scripts del análisis: `scripts/contraste/` (masa por episodio, perfil de k_mn, cargas en Los Almendros, balance de conductividad, prueba de caudal del San Francisco).

@@ -370,13 +370,13 @@ class Evento:
         q = [r["q_m3s"] for r in (self.dga_linea if serie is None else serie) if desde <= r["fecha_hora"] < hasta and r["q_m3s"] is not None]
         return dict(n=len(q), mediana=float(np.median(q)), p05=float(np.percentile(q, 5)), p95=float(np.percentile(q, 95)))
 
-    def mn_desde_ce_dga(self) -> list[dict]:
+    def mn_desde_ce_dga(self, par: str = "mn") -> list[dict]:
         """Mn estimado en Los Almendros cada 30 min desde la conductividad DGA, con la relación
         log10 Mn = a + b·log10 CE ajustada en RM-LA (Mn de laboratorio y CE de terreno en la misma muestra).
         La relación describe la composición del agua (mezcla de agua del derrame y de río), no depende de
         dónde se tome la muestra. Solo con CE ≥ 1,5 × la mediana DGA sin descarga (8 al 10-12) y dentro del
         rango ajustado."""
-        rel = estimar_mn_desde_ce(self, ["RM-LA"])["RM-LA"]
+        rel = estimar_mn_desde_ce(self, ["RM-LA"], par=par)["RM-LA"]
         fondo = float(np.median([r["ce_uScm"] for r in self.dga_linea
                                  if "2026-12-08" <= r["fecha_hora"] < "2026-12-11" and r["ce_uScm"] is not None]))
         out = []
@@ -385,7 +385,7 @@ class Evento:
             if ce is None or ce < 1.5 * fondo or not (rel["ce_min"] * 0.8 <= ce <= rel["ce_max"] * 1.25):
                 continue
             e = 10 ** (rel["a"] + rel["b"] * math.log10(ce))
-            out.append(dict(fecha_hora=r["fecha_hora"], ce=ce, mn=e, min=e / 10 ** (2 * rel["s_log10"]),
+            out.append(dict(fecha_hora=r["fecha_hora"], ce=ce, **{par: e}, min=e / 10 ** (2 * rel["s_log10"]),
                             max=e * 10 ** (2 * rel["s_log10"])))
         return out
 
@@ -395,11 +395,11 @@ class Evento:
         out = []
         for pc in self.cfg["puntos_control"]:
             if pc["punto_sma"] == "DGA-LA":
-                if parametro == "mn":
-                    for e in self.mn_desde_ce_dga():
+                if parametro in ("mn", "so4"):   # estimados desde la conductividad en línea
+                    for e in self.mn_desde_ce_dga(parametro):
                         t = horas(self.t0, *e["fecha_hora"].split("T"))
                         if desde_h <= t <= self.cfg["horas"]:
-                            out.append(("DGA-LA", t, e["mn"], False))
+                            out.append(("DGA-LA", t, e[parametro], False))
                 continue
             for m in self.serie(pc["punto_sma"], parametro):
                 t = horas(self.t0, m["fecha"], m["hora"])
@@ -420,7 +420,7 @@ def muestrear(rangos: dict, n: int, rng: np.random.Generator) -> dict:
     return out
 
 
-def estimar_mn_desde_ce(ev: Evento, puntos: list[str], desde: str = "2026-11-25", minimo_r2: float = 0.8) -> dict:
+def estimar_mn_desde_ce(ev: Evento, puntos: list[str], desde: str = "2026-11-25", minimo_r2: float = 0.8, par: str = "mn") -> dict:
     """Relación log10(Mn) = a + b·log10(CE) por punto, ajustada con los pares medidos en la misma
     muestra (Mn de laboratorio, CE de terreno) desde `desde`. Se aplica a las lecturas de CE sin
     Mn de laboratorio. Solo se usa en puntos con R² ≥ `minimo_r2`: donde la conductividad no se
@@ -428,7 +428,7 @@ def estimar_mn_desde_ce(ev: Evento, puntos: list[str], desde: str = "2026-11-25"
     Intervalo de predicción ~95 %: ×/÷ 10^(2·s), s = desviación de los residuos."""
     out = {}
     for pu in puntos:
-        mn = {(m["fecha"], m["hora"]): m["valor"] for m in ev.serie(pu, "mn", desde=desde) if not m["censurado"]}
+        mn = {(m["fecha"], m["hora"]): m["valor"] for m in ev.serie(pu, par, desde=desde) if not m["censurado"]}
         ce = {(m["fecha"], m["hora"]): m["valor"] for m in ev.serie(pu, "ce", "terreno", desde=desde)}
         pares = [(ce[k], mn[k]) for k in mn if k in ce and ce[k] > 0]
         if len(pares) < 10:
