@@ -1,14 +1,518 @@
-// Pestaña del simulador: el motor y la interfaz viven en la página del repositorio mapocho_sim y
-// se muestran aquí dentro de un marco. Se carga recién cuando se abre la pestaña, porque pesa
-// bastante y la mayoría de las visitas no lo usa; el registro de dibujos del panel solo corre
-// sobre lo que está visible, así que sirve de disparador.
+// Pestaña «Simulador»: corre el modelo de transporte de riosim en el navegador y dibuja el
+// resultado sobre el mismo relieve, la misma proyección y la misma paleta que el mapa del resumen,
+// para que sea una parte más del panel y no una página aparte.
+//
+//   riosim.js        el motor (idéntico al de riosim/red.py; tests/test_js.py verifica la paridad)
+//   datos_riosim.js  la red, los episodios y las mediciones (scripts/panel_datos.py)
+//   window.__DATOS   los conjuntos del panel; de aquí salen mapa_rio y mapa_puntos
+//
+// El motor se vuelve a correr con cada cambio del formulario: una simulación de 48 h toma menos de
+// un segundo, así que no hace falta trabajar en segundo plano.
 (() => {
   'use strict';
-  const alto = () => Math.max(620, Math.round(window.innerHeight * 0.86));
-  window.dash.draw('simulador', (el) => {
-    const marco = el.querySelector('#marco-simulador');
-    if (!marco) return;
-    marco.style.height = alto() + 'px';
-    if (!marco.getAttribute('src')) marco.setAttribute('src', marco.dataset.src);
+  const D = window.__RIOSIM, R = window.riosim, DP = window.__DATOS;
+  if (!D || !R) return;
+
+  const $ = (s) => document.querySelector(s);
+  const nf = (x, d = 2) => Number(x).toLocaleString('es-CL', {minimumFractionDigits: d, maximumFractionDigits: d});
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+  // ---------------------------------------------------------------- datos base
+  const T0 = new Date(D.evento.t0);
+  const fechaHora = (h) => {
+    const t = new Date(T0.getTime() + h * 3600e3);
+    return `${t.getDate()} ${MES[t.getMonth()]} ${String(t.getHours()).padStart(2, '0')}:00`;
+  };
+  const CAMPOS = [
+    ['Q_ls', 'Caudal de la descarga', 'L/s', 0, 2000, 10],
+    ['duracion_h', 'Duración', 'h', 0.25, 240, 0.25],
+    ['ph', 'pH de la descarga', '', 1, 9, 0.1],
+    ['mn', 'Manganeso', 'mg/L', 0, 20000, 10],
+    ['cu', 'Cobre', 'mg/L', 0, 20000, 10],
+    ['so4', 'Sulfato', 'mg/L', 0, 100000, 100],
+  ];
+  const SELLO = {pub: ['s-dato', 'publicado'], sup: ['s-explora', 'supuesto'],
+                 sin: ['s-no', 'sin dato'], cal: ['s-modelo', 'calibrado'], tuyo: ['s-explora', 'tu valor']};
+  const PARAMS = [['mn', 'Manganeso total'], ['cu', 'Cobre total'], ['ph', 'pH'], ['so4', 'Sulfato']];
+  const IDX = {mn: 2, cu: 3, so4: 4};
+  const UNIDAD = {mn: 'mg/L', cu: 'mg/L', so4: 'mg/L', ph: ''};
+  const PRESETS = Object.assign(
+    {evento: {nombre: 'Evento real 24-11 → 22-12 (calibrado)'}}, D.presets);
+  const PUNTOS = ['SF-VTO', 'RM-LA', 'MAI', 'MAR']
+    .map((id) => D.evento.puntos.find((p) => p.id === id)).filter(Boolean);
+
+  let preset = 'evento', param = 'mn', refI = 0, ti = 0, S = null, timer = null, montado = false;
+
+  // ---------------------------------------------------------------- formulario
+  function campo(id, nombre, unidad, lo, hi, paso, valor) {
+    return `<label class="sim-campo" for="${id}"><span>${esc(nombre)}${unidad ? ` <i>(${unidad})</i>` : ''}` +
+      `<b class="lb-sello" id="${id}-sello"></b></span>` +
+      `<input type="number" id="${id}" min="${lo}" max="${hi}" step="${paso}" value="${valor}">` +
+      `<small id="${id}-nota"></small></label>`;
+  }
+
+  function construirFormulario() {
+    $('#sim-presets').innerHTML = Object.entries(PRESETS)
+      .map(([k, p]) => `<button type="button" class="sim-preset" data-k="${k}">${esc(p.nombre)}</button>`).join('');
+    $('#sim-descarga').innerHTML = CAMPOS.map(([k, n, u, lo, hi, st]) =>
+      campo('sim-d-' + k, n, u, lo, hi, st, '')).join('') +
+      campo('sim-d-acidez', 'Acidez extra', 'mmol/L', 0, 500, 1, 0);
+    $('#sim-caudales').innerHTML = Object.keys(D.modelo.aportes).map((n) =>
+      `<label class="sim-campo" for="sim-q-${n}"><span>${esc(nombreNodo(n))}</span>` +
+      `<input type="number" id="sim-q-${n}" min="0.05" max="500" step="0.1" value="${D.modelo.aportes[n].Q}"></label>`).join('');
+    $('#sim-params').innerHTML = PARAMS.map(([k, n]) =>
+      `<button type="button" class="sim-chip" data-p="${k}">${esc(n)}</button>`).join('');
+  }
+  const nombreNodo = (id) => ((D.modelo.nodos || {})[id] || {}).corto || id;
+
+  function aplicarPreset(k) {
+    preset = k;
+    const p = PRESETS[k], ev = k === 'evento';
+    for (const [c] of CAMPOS.concat([['acidez']])) {
+      const inp = $('#sim-d-' + c), sello = $('#sim-d-' + c + '-sello'), nota = $('#sim-d-' + c + '-nota');
+      if (!inp) continue;
+      inp.disabled = ev;
+      if (ev) {
+        inp.value = ''; inp.placeholder = 'serie';
+        marcar(sello, 'pub'); if (nota) nota.textContent = c === 'Q_ls'
+          ? 'serie horaria: lo informado a la SMA × el factor calibrado, más lo no informado estimado'
+          : c === 'duracion_h' ? `${fechaHora(0)} → ${fechaHora(D.evento.horas)}`
+          : 'muestra diaria del efluente o del PLS vigente en cada momento';
+        continue;
+      }
+      const v = p[c];
+      inp.placeholder = '';
+      inp.value = v ? v.v : 0;
+      marcar(sello, v ? v.fuente : 'sup');
+      if (nota) nota.textContent = v ? (v.nota || '') : 'sin acidez adicional';
+    }
+    $('#sim-horas').disabled = ev;
+    $('#sim-horasnota').textContent = ev
+      ? `Fijo en ${D.evento.horas} h: ${fechaHora(0)} → ${fechaHora(D.evento.horas)}.`
+      : 'Entre 6 y 240 horas.';
+    $('#sim-presetnota').textContent = ev
+      ? 'Reconstrucción del evento con los parámetros del mejor ajuste. Los caudales del río se pueden cambiar.'
+      : 'Escenario hipotético: una descarga constante desde la hora 0, sobre el río calibrado. Al cambiar cualquier valor pasa a ser tuyo.';
+    for (const b of document.querySelectorAll('.sim-preset')) b.setAttribute('aria-pressed', String(b.dataset.k === k));
+    ti = 0;
+    recalcular();
+  }
+  function marcar(sello, fuente) {
+    if (!sello) return;
+    const [clase, texto] = SELLO[fuente] || SELLO.sup;
+    sello.className = 'lb-sello ' + clase; sello.textContent = texto;
+  }
+
+  // ---------------------------------------------------------------- simulación
+  const num = (id) => { const v = parseFloat(($(id) || {}).value); return isFinite(v) ? v : 0; };
+
+  function recalcular() {
+    const base = preset === 'evento' ? D.evento.modelo : D.modelo;
+    const m = JSON.parse(JSON.stringify(base));
+    for (const n in m.aportes) m.aportes[n].Q = Math.max(0.05, num('#sim-q-' + n));
+    if (preset !== 'evento') {
+      m.horas = Math.min(240, Math.max(6, num('#sim-horas')));
+      m.salida_min = 10;
+      const Q = Math.max(0, num('#sim-d-Q_ls')) / 1000;
+      m.descarga = Q === 0 ? null : {
+        nodo: D.nodo_descarga, Q, inicio_h: 0,
+        duracion_h: Math.max(0.01, num('#sim-d-duracion_h')),
+        comp: R.compDescarga(num('#sim-d-ph'), num('#sim-d-mn'), num('#sim-d-cu'),
+                             num('#sim-d-so4'), num('#sim-d-acidez')),
+      };
+    }
+    const t0 = performance.now();
+    try { S = R.simular(m); S.m = m; } catch (e) {
+      $('#sim-calc').textContent = 'No se pudo simular: ' + e.message; return;
+    }
+    $('#sim-calc').textContent =
+      `Calculado en ${nf((performance.now() - t0) / 1000, 1)} s · paso de tiempo ${nf(S.dt, 0)} s.`;
+    const rango = $('#sim-rango');
+    rango.max = S.t_h.length - 1;
+    ti = Math.min(ti, S.t_h.length - 1);
+    rango.value = ti;
+    dibujarDias();
+    dibujar();
+  }
+
+  function valor(tramo, k, i) {
+    const h = S.h[tramo], c = S.c[tramo], nx = h.nx, o = (s) => (k * 5 + s) * nx + i;
+    if (param === 'ph') return R.phDesdeAlkDic(c[o(0)], c[o(1)], S.m.temperatura_c);
+    return c[o(IDX[param])];
+  }
+
+  // Valor a lo largo del cauce: para cada km, la celda del tramo que le corresponde.
+  const KM = D.evento.km_nodo;
+  function porKm() {
+    const pares = [];
+    for (const t of S.m.tramos) {
+      const nx = S.h[t.id].nx, km0 = KM[t.de] ?? 0, largo = t.largo_m / 1000;
+      for (let i = 0; i < nx; i++) pares.push([km0 + (i + 0.5) / nx * largo, t.id, i]);
+    }
+    return pares.sort((a, b) => a[0] - b[0]);
+  }
+
+  // ---------------------------------------------------------------- escala de color
+  // Los mismos cinco colores y la misma lectura que el mapa del resumen: los cortes salen de la
+  // referencia elegida, así el manganeso con el límite de riego reproduce exactamente su leyenda.
+  const COLORES = ['#0069aa', '#ecac0b', '#ef5a12', '#d32238', '#810831'];
+  const umbrales = () => (D.umbrales[param] || []);
+  const refActual = () => umbrales()[Math.min(refI, umbrales().length - 1)];
+  function cortes() {
+    const u = refActual();
+    if (param === 'ph') return [4, 5, 6, 6.5];
+    const m = u && (u.max ?? u.min) ? (u.max ?? u.min) : 0.2;
+    return [m, 2 * m, 5 * m, 50 * m];
+  }
+  function color(v) {
+    const cs = cortes();
+    if (param === 'ph') { let i = 0; while (i < cs.length && v > cs[i]) i++; return COLORES[4 - i]; }
+    let i = 0; while (i < cs.length && v > cs[i]) i++;
+    return COLORES[i];
+  }
+
+  // ---------------------------------------------------------------- mapa
+  const proj = d3.geoMercator().scale(1024 * 512 / (2 * Math.PI))
+    .translate([(512 - 306) * 512, (512 - 611) * 512]);
+  const rio = (DP.mapa_rio || []).map((p) => ({...p, xy: proj([p.lon, p.lat])}));
+  // Los mismos hitos y los mismos kilómetros que el mapa del resumen, para que las dos vistas se
+  // lean igual. PFA (Santiago) no es un nodo de la red: va por su kilómetro del cauce.
+  const HITOS = [['DESC', 0, 'Descarga'], ['RM-LA', 29.39, 'Junta Molina'], ['DGA-LA', 35.57, 'Los Almendros'],
+                 ['PFA', 63.3, 'Santiago'], ['COL', 81.25, 'Mapocho Colina'], ['MAI', 128.78, 'Junta Maipo'],
+                 ['MAR', 216.72, 'Mar']];
+
+  // Encuadre: el trazado completo centrado en la caja, con el relieve escalado igual. Lo usan el
+  // mapa de la pantalla y el video, que solo cambian de tamaño.
+  function encuadre(W, H, margen, arriba = 0, abajo = 0) {
+    const xs = rio.map((p) => p.xy[0]), ys = rio.map((p) => p.xy[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const ancho = W - 2 * margen, alto = H - 2 * margen - arriba - abajo;
+    const s = Math.min(ancho / (x1 - x0), alto / (y1 - y0));
+    const tx = margen + (ancho - (x1 - x0) * s) / 2 - x0 * s;
+    const ty = margen + arriba + (alto - (y1 - y0) * s) / 2 - y0 * s;
+    return {s, tx, ty, px: (p) => [p.xy[0] * s + tx, p.xy[1] * s + ty]};
+  }
+
+  // Etiquetas de los hitos, ya separadas cuando dos caen juntas (Junta Molina y Los Almendros
+  // distan 6 km y a esta escala se pisan): se ordenan por altura y se empujan hacia abajo.
+  function etiquetasHitos(enc, pares, k, W, sep) {
+    const es = HITOS.map(([, km, nombre]) => {
+      const [x, y] = enc.px(hitoCerca(km));
+      return {x, y, ty: y, izq: x > W * 0.72, texto: `${nombre} · ${textoValor(valorKm(pares, km, k))}`};
+    }).sort((a_, b_) => a_.ty - b_.ty);
+    for (let i = 1; i < es.length; i++)
+      if (es[i].ty - es[i - 1].ty < sep && Math.abs(es[i].x - es[i - 1].x) < 170)
+        es[i].ty = es[i - 1].ty + sep;
+    return es;
+  }
+  // Valor simulado en un kilómetro del cauce, en el paso de tiempo k.
+  function valorKm(pares, km, k) {
+    let lo = 0, hi = pares.length - 1;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (pares[mid][0] < km) lo = mid + 1; else hi = mid; }
+    const [, t, i] = pares[lo];
+    return valor(t, k, i);
+  }
+  const hitoCerca = (km) => rio.reduce((best, q) => Math.abs(q.km - km) < Math.abs(best.km - km) ? q : best, rio[0]);
+
+  function dibujarMapa() {
+    const caja = $('#sim-cuenca');
+    if (!caja || !caja.clientWidth || !rio.length) return;
+    const W = caja.clientWidth, H = caja.clientHeight;
+    const {s, tx, ty, px} = encuadre(W, H, 46);
+    const img = caja.querySelector('.basemap');
+    img.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+
+    const pares = porKm();
+    const vAt = (km) => valorKm(pares, km, ti);
+    let d = '';
+    const svg = d3.select('#sim-water').attr('viewBox', `0 0 ${W} ${H}`);
+    svg.selectAll('*').remove();
+    const g = svg.append('g');
+    for (let k = 1; k < rio.length; k++) {
+      const a = px(rio[k - 1]), b = px(rio[k]);
+      g.append('line').attr('x1', a[0]).attr('y1', a[1]).attr('x2', b[0]).attr('y2', b[1])
+        .attr('stroke', color(vAt((rio[k - 1].km + rio[k].km) / 2)))
+        .attr('stroke-width', 4.6).attr('stroke-linecap', 'round');
+    }
+    const marcas = svg.append('g');
+    for (const e of etiquetasHitos({px}, pares, ti, W, 15)) {
+      marcas.append('circle').attr('cx', e.x).attr('cy', e.y).attr('r', 4.5)
+        .attr('fill', '#fff').attr('stroke', '#163547').attr('stroke-width', 1.6);
+      if (Math.abs(e.ty - e.y) > 1)
+        marcas.append('line').attr('x1', e.x).attr('y1', e.y).attr('x2', e.x + (e.izq ? -6 : 6))
+          .attr('y2', e.ty).attr('stroke', '#16354788').attr('stroke-width', 1);
+      marcas.append('text').attr('x', e.x + (e.izq ? -8 : 8)).attr('y', e.ty + 4).attr('class', 'sim-hito')
+        .attr('text-anchor', e.izq ? 'end' : 'start').text(e.texto);
+    }
+    void d;
+  }
+  const textoValor = (v) => param === 'ph' ? `pH ${nf(v, 1)}` : `${nf(v, v < 10 ? 2 : 0)} mg/L`;
+
+  // ---------------------------------------------------------------- cifras y leyenda
+  function cifras() {
+    const u = refActual(), lim = u ? (u.max ?? u.min) : null;
+    let frente = null;
+    for (const t of S.m.tramos) {
+      const nx = S.h[t.id].nx, km0 = KM[t.de] ?? 0, largo = t.largo_m / 1000;
+      for (let i = 0; i < nx; i++) {
+        const v = valor(t.id, ti, i), v0 = valor(t.id, 0, i);
+        const fuera = lim == null ? false : (param === 'ph' ? v < lim : v > lim);
+        const antes = lim == null ? false : (param === 'ph' ? v0 < lim : v0 > lim);
+        if (fuera && (!antes || (param === 'ph' ? Math.abs(v - v0) > 0.3 : v > 1.5 * v0)))
+          frente = Math.max(frente ?? 0, km0 + (i + 0.5) / nx * largo);
+      }
+    }
+    const ult = S.m.tramos.find((t) => t.a === 'MAR');
+    let kg = 0;
+    if (ult && param !== 'ph') {
+      const h = S.h[ult.id], nx = h.nx, s = R.ESPECIES.indexOf(param === 'cu' ? 'cu' : param);
+      const cAt = (j) => S.c[ult.id][(j * 5 + s) * nx + nx - 1];
+      for (let j = 1; j <= ti; j++) kg += h.Q * (cAt(j) - cAt(0)) * (S.t_h[j] - S.t_h[j - 1]) * 3600 / 1000;
+    }
+    const masa = kg < 1 ? '0' : kg < 1000 ? `${nf(kg, 0)} kg` : `${nf(kg / 1000, kg < 1e4 ? 1 : 0)} t`;
+    $('#sim-numeros').innerHTML =
+      `<div><span>Frente sobre ${esc(u ? u.nombre : 'la referencia')}</span>` +
+      `<b>${frente == null ? 'ninguno' : `km ${nf(frente, 0)}`}</b></div>` +
+      (param === 'ph' ? '' :
+        `<div><span>${param === 'cu' ? 'Cobre' : param === 'so4' ? 'Sulfato' : 'Manganeso'} que ya llegó al mar</span><b>${masa}</b></div>`) +
+      `<div><span>Momento</span><b>${preset === 'evento' ? fechaHora(S.t_h[ti]) : `${nf(S.t_h[ti], 1)} h`}</b></div>`;
+
+    const cs = cortes();
+    $('#sim-leytitulo').innerHTML = `${esc(PARAMS.find((p) => p[0] === param)[1])} <span>(${UNIDAD[param] || 'unidades de pH'})</span>`;
+    $('#sim-leynums').innerHTML = ['0'].concat(cs.map((c) => nf(c, c < 1 ? 2 : 0))).concat('+')
+      .map((x) => `<span>${x}</span>`).join('');
+    $('#sim-leyref').textContent = u ? `${u.nombre} · ${nf(u.max ?? u.min, (u.max ?? u.min) < 1 ? 2 : 1)} ${UNIDAD[param]}` : '';
+  }
+
+  // ---------------------------------------------------------------- serie
+  function dibujarSerie() {
+    const svg = d3.select('#sim-grafico');
+    const caja = $('#sim-grafico').parentElement;
+    const W = Math.max(320, caja.clientWidth - 8), H = 300;
+    svg.attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('height', H);
+    svg.selectAll('*').remove();
+    const mg = {t: 12, r: 14, b: 28, l: 52};
+    const series = PUNTOS.map((p) => ({
+      p, v: S.t_h.map((_, k) => valor(p.tramo, k, p.celda)),
+    }));
+    const todos = series.flatMap((s) => s.v).filter((v) => isFinite(v) && v > 0);
+    const x = d3.scaleLinear().domain([0, S.t_h[S.t_h.length - 1]]).range([mg.l, W - mg.r]);
+    const log = param !== 'ph';
+    const y = (log ? d3.scaleLog().domain([Math.max(1e-4, d3.min(todos) || 1e-3), Math.max(1e-3, d3.max(todos) || 1)])
+                   : d3.scaleLinear().domain([Math.min(3, d3.min(todos) || 3), Math.max(9, d3.max(todos) || 9)]))
+      .range([H - mg.b, mg.t]).nice();
+    const ejeX = d3.axisBottom(x).ticks(6)
+      .tickFormat((h) => preset === 'evento' ? fechaHora(h).slice(0, 6) : `${h} h`);
+    svg.append('g').attr('transform', `translate(0,${H - mg.b})`).attr('class', 'sim-eje').call(ejeX);
+    svg.append('g').attr('transform', `translate(${mg.l},0)`).attr('class', 'sim-eje')
+      .call(d3.axisLeft(y).ticks(5, '~g'));
+    const u = refActual(), lim = u ? (u.max ?? u.min) : null;
+    if (lim != null && lim >= y.domain()[0] && lim <= y.domain()[1]) {
+      svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y(lim)).attr('y2', y(lim))
+        .attr('class', 'sim-umbral');
+      svg.append('text').attr('x', W - mg.r).attr('y', y(lim) - 5).attr('text-anchor', 'end')
+        .attr('class', 'sim-umbral-t').text(u.nombre);
+    }
+    const col = ['#006f68', '#ecac0b', '#ef5a12', '#810831'];
+    series.forEach((s, i) => {
+      const linea = d3.line().defined((v) => isFinite(v) && (!log || v > 0))
+        .x((_, k) => x(S.t_h[k])).y((v) => y(Math.max(v, y.domain()[0])));
+      svg.append('path').datum(s.v).attr('fill', 'none').attr('stroke', col[i % col.length])
+        .attr('stroke-width', 2).attr('d', linea);
+    });
+    svg.append('line').attr('class', 'sim-ahora')
+      .attr('x1', x(S.t_h[ti])).attr('x2', x(S.t_h[ti])).attr('y1', mg.t).attr('y2', H - mg.b);
+    $('#sim-serieley').innerHTML = series.map((s, i) =>
+      `<span><i style="background:${col[i % col.length]}"></i>${esc(s.p.corto || s.p.id)}</span>`).join('');
+    $('#sim-serienota').textContent = param === 'ph'
+      ? 'pH calculado desde la alcalinidad y el carbono inorgánico disuelto.'
+      : 'Escala logarítmica. La línea vertical marca el momento que muestra el mapa.';
+  }
+
+  // ---------------------------------------------------------------- barra de tiempo
+  function dibujarDias() {
+    const n = 6, ult = S.t_h[S.t_h.length - 1];
+    $('#sim-dias').innerHTML = Array.from({length: n}, (_, i) => {
+      const h = ult * i / (n - 1);
+      return `<span>${preset === 'evento' ? fechaHora(h).slice(0, 6) : `${nf(h, 0)} h`}</span>`;
+    }).join('');
+  }
+  function reproducir() {
+    const b = $('#sim-play'), activo = b.getAttribute('aria-pressed') === 'true';
+    b.setAttribute('aria-pressed', String(!activo));
+    clearInterval(timer);
+    if (activo) return;
+    timer = setInterval(() => {
+      ti = (ti + 1) % S.t_h.length;
+      $('#sim-rango').value = ti;
+      dibujar();
+      if (ti === S.t_h.length - 1) { clearInterval(timer); b.setAttribute('aria-pressed', 'false'); }
+    }, 90);
+  }
+
+  function dibujar() { if (!S) return; cifras(); dibujarMapa(); dibujarSerie(); }
+
+  // ---------------------------------------------------------------- video
+  // El mismo encuadre, dibujado cuadro a cuadro en un canvas y grabado con MediaRecorder. Todo
+  // ocurre en el navegador: el relieve ya está en la página, así que no se baja nada.
+  const FORMATOS = [['video/mp4;codecs=avc1.640028', 'mp4'], ['video/mp4;codecs=avc1', 'mp4'],
+                    ['video/mp4', 'mp4'], ['video/webm;codecs=vp9', 'webm'],
+                    ['video/webm;codecs=vp8', 'webm'], ['video/webm', 'webm']];
+  const formatoVideo = () => typeof MediaRecorder === 'undefined'
+    ? null : FORMATOS.find(([m]) => MediaRecorder.isTypeSupported(m));
+  let grabando = false;
+
+  function marcoVideo(g, W, H, enc, pares, k) {
+    const e = Math.max(1, Math.min(2.4, W / 1280 * 1.15));       // escala tipográfica
+    const img = $('#sim-cuenca .basemap');
+    g.fillStyle = '#e7f2f2'; g.fillRect(0, 0, W, H);
+    g.save(); g.translate(enc.tx, enc.ty); g.scale(enc.s, enc.s);
+    try { g.drawImage(img, 0, 0, 4096, 2560); } catch (_) { /* el relieve aún no carga */ }
+    g.restore();
+    // cauce
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    for (let i = 1; i < rio.length; i++) {
+      const a_ = enc.px(rio[i - 1]), b_ = enc.px(rio[i]);
+      g.beginPath(); g.moveTo(a_[0], a_[1]); g.lineTo(b_[0], b_[1]);
+      g.strokeStyle = color(valorKm(pares, (rio[i - 1].km + rio[i].km) / 2, k));
+      g.lineWidth = 4.6 * e; g.stroke();
+    }
+    // hitos
+    g.font = `650 ${12 * e}px "DM Sans", system-ui, sans-serif`; g.textBaseline = 'middle';
+    for (const et of etiquetasHitos(enc, pares, k, W, 17 * e)) {
+      g.beginPath(); g.arc(et.x, et.y, 4.5 * e, 0, 7);
+      g.fillStyle = '#fff'; g.fill(); g.lineWidth = 1.6 * e; g.strokeStyle = '#163547'; g.stroke();
+      if (Math.abs(et.ty - et.y) > 1) {
+        g.beginPath(); g.moveTo(et.x, et.y); g.lineTo(et.x + (et.izq ? -6 : 6) * e, et.ty);
+        g.lineWidth = e; g.strokeStyle = '#16354788'; g.stroke();
+      }
+      g.textAlign = et.izq ? 'right' : 'left';
+      g.lineWidth = 3.4 * e; g.strokeStyle = 'rgba(255,255,255,.85)';
+      g.strokeText(et.texto, et.x + (et.izq ? -8 : 8) * e, et.ty);
+      g.fillStyle = '#163547'; g.fillText(et.texto, et.x + (et.izq ? -8 : 8) * e, et.ty);
+    }
+    g.textAlign = 'left';
+    // cabecera
+    const pad = 16 * e;
+    g.fillStyle = 'rgba(0,112,106,.92)'; g.fillRect(0, 0, W, 64 * e);
+    g.textBaseline = 'alphabetic'; g.fillStyle = '#fff';
+    g.font = `800 ${21 * e}px "DM Sans", system-ui, sans-serif`;
+    g.fillText(`${PARAMS.find((x) => x[0] === param)[1]} · ${PRESETS[preset].nombre}`.slice(0, 80), pad, 27 * e);
+    g.font = `500 ${13 * e}px "DM Sans", system-ui, sans-serif`; g.globalAlpha = .92;
+    g.fillText('Derrame de Los Bronces · estero San Francisco, río Mapocho y Maipo · simulación riosim', pad, 49 * e);
+    g.globalAlpha = 1;
+    g.font = `800 ${26 * e}px "DM Sans", system-ui, sans-serif`; g.textAlign = 'right';
+    g.fillText(preset === 'evento' ? fechaHora(S.t_h[k]) : `${nf(S.t_h[k], 1)} h`, W - pad, 41 * e);
+    g.textAlign = 'left';
+    // leyenda, con los cortes de la referencia elegida
+    const cs = cortes(), bw = 300 * e, bh = 16 * e, bx = pad, by = H - 54 * e;
+    g.fillStyle = 'rgba(255,255,255,.94)';
+    g.fillRect(bx - 10 * e, by - 30 * e, bw + 20 * e, 72 * e);
+    g.fillStyle = '#163547'; g.font = `700 ${13 * e}px "DM Sans", system-ui, sans-serif`;
+    g.fillText(`${PARAMS.find((x) => x[0] === param)[1]} (${UNIDAD[param] || 'pH'})`, bx, by - 12 * e);
+    for (let i = 0; i < 5; i++) { g.fillStyle = COLORES[i]; g.fillRect(bx + i * bw / 5, by, bw / 5 - 2 * e, bh); }
+    g.fillStyle = '#4c606d'; g.font = `600 ${11 * e}px "DM Sans", system-ui, sans-serif`; g.textAlign = 'center';
+    ['0'].concat(cs.map((c) => nf(c, c < 1 ? 2 : 0))).forEach((x, i) => g.fillText(x, bx + i * bw / 5, by + bh + 13 * e));
+    g.textAlign = 'left';
+    const u = refActual();
+    if (u) g.fillText(`${u.nombre} · ${nf(u.max ?? u.min, (u.max ?? u.min) < 1 ? 2 : 1)}`, bx, by + bh + 27 * e);
+    // atribución
+    g.textAlign = 'right'; g.font = `500 ${11 * e}px "DM Sans", system-ui, sans-serif`;
+    const at = 'Relieve © OpenFreeMap, OpenMapTiles y colaboradores de OpenStreetMap · github.com/miguelcarcamov/mapocho_sim';
+    const aw = g.measureText(at).width + 12 * e;
+    g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(W - aw - 4, H - 20 * e, aw, 18 * e);
+    g.fillStyle = '#163547'; g.fillText(at, W - 10, H - 7 * e); g.textAlign = 'left';
+  }
+
+  async function grabarVideo() {
+    const est = $('#sim-vid-est'), prog = $('#sim-vid-prog'), btn = $('#sim-vid-btn');
+    if (grabando || !S) return;
+    const fmt = formatoVideo();
+    if (!fmt) { est.textContent = 'Este navegador no puede grabar video (MediaRecorder).'; return; }
+    const [W, H] = $('#sim-vid-res').value.split('x').map(Number);
+    const seg = +$('#sim-vid-dur').value, fps = 30, N = seg * fps;
+    grabando = true; btn.disabled = true; prog.hidden = false; prog.value = 0;
+    try {
+      const e0 = Math.max(1, Math.min(2.4, W / 1280 * 1.15));
+      // deja libre la franja de la cabecera y la de la leyenda
+      const enc = encuadre(W, H, 30 * e0, 48 * e0, 44 * e0), pares = porKm();
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const g = cv.getContext('2d');
+      const flujo = cv.captureStream(0), pista = flujo.getVideoTracks()[0];
+      const rec = new MediaRecorder(flujo, {mimeType: fmt[0], videoBitsPerSecond: W >= 1920 ? 10e6 : 6e6});
+      const trozos = [];
+      rec.ondataavailable = (ev) => ev.data.size && trozos.push(ev.data);
+      const fin = new Promise((r) => { rec.onstop = r; });
+      marcoVideo(g, W, H, enc, pares, 0); rec.start();
+      if (pista.requestFrame) pista.requestFrame();
+      const nT = S.t_h.length, t0 = performance.now();
+      for (let f = 0; f < N; f++) {
+        const k = Math.round(f / (N - 1) * (nT - 1));
+        marcoVideo(g, W, H, enc, pares, k);
+        if (pista.requestFrame) pista.requestFrame();
+        prog.value = (f + 1) / N;
+        est.textContent = `Grabando ${f + 1} de ${N} cuadros… mantén esta pestaña visible.`;
+        const espera = t0 + (f + 1) * 1000 / fps - performance.now();
+        await new Promise((r) => setTimeout(r, Math.max(0, espera)));
+      }
+      rec.stop(); await fin;
+      const blob = new Blob(trozos, {type: fmt[0].split(';')[0]});
+      const a_ = document.createElement('a');
+      a_.href = URL.createObjectURL(blob);
+      a_.download = `riosim_${param}_${preset}_${W}x${H}.${fmt[1]}`;
+      document.body.appendChild(a_); a_.click(); a_.remove();
+      setTimeout(() => URL.revokeObjectURL(a_.href), 60000);
+      est.textContent = `Listo: ${a_.download} (${nf(blob.size / 1e6, 1)} MB, ${fmt[1].toUpperCase()}).`;
+    } catch (err) {
+      est.textContent = `No se pudo grabar: ${err.message}`;
+    }
+    grabando = false; btn.disabled = false; prog.hidden = true;
+  }
+
+  // ---------------------------------------------------------------- arranque
+  function montar() {
+    construirFormulario();
+    $('#sim-presets').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (b) aplicarPreset(b.dataset.k);
+    });
+    $('#sim-params').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      param = b.dataset.p;
+      for (const x of document.querySelectorAll('.sim-chip')) x.setAttribute('aria-pressed', String(x.dataset.p === param));
+      refI = 0; llenarReferencias(); dibujar();
+    });
+    $('#sim-referencia').addEventListener('change', (e) => { refI = +e.target.value; dibujar(); });
+    $('#sim-form').addEventListener('input', (e) => {
+      if (e.target.id.startsWith('sim-d-')) marcar($('#' + e.target.id + '-sello'), 'tuyo');
+      clearTimeout(montar.t); montar.t = setTimeout(recalcular, 250);
+    });
+    $('#sim-rango').addEventListener('input', (e) => { ti = +e.target.value; dibujar(); });
+    $('#sim-play').addEventListener('click', reproducir);
+    $('#sim-vid-btn').addEventListener('click', grabarVideo);
+    {
+      const fmt = formatoVideo();
+      if (!fmt) $('#sim-vid-est').textContent = 'Este navegador no permite grabar video.';
+      else $('#sim-vid-est').textContent = `Se descargará en ${fmt[1].toUpperCase()}, con el episodio, el parámetro y la referencia que tengas elegidos. Mantén la pestaña visible mientras graba.`;
+    }
+    $('#sim-prev').addEventListener('click', () => { ti = Math.max(0, ti - 6); $('#sim-rango').value = ti; dibujar(); });
+    $('#sim-next').addEventListener('click', () => { ti = Math.min(S.t_h.length - 1, ti + 6); $('#sim-rango').value = ti; dibujar(); });
+    for (const x of document.querySelectorAll('.sim-chip')) x.setAttribute('aria-pressed', String(x.dataset.p === param));
+    llenarReferencias();
+    aplicarPreset('evento');
+  }
+  function llenarReferencias() {
+    const us = umbrales();
+    const i = us.findIndex((u) => u.id === 'nch1333');       // la referencia del mapa del resumen
+    refI = i >= 0 ? i : 0;
+    $('#sim-referencia').value = String(refI);
+    $('#sim-referencia').innerHTML = us.map((u, i) =>
+      `<option value="${i}"${i === refI ? ' selected' : ''}>${esc(u.nombre)} · ${nf(u.max ?? u.min, (u.max ?? u.min) < 1 ? 2 : 1)} ${UNIDAD[param]}</option>`).join('')
+      || '<option value="0">sin referencia</option>';
+  }
+
+  window.dash.draw('simulador', () => {
+    if (!montado) { montado = true; montar(); return; }
+    dibujar();                                  // al volver a la pestaña o al cambiar el ancho
   });
 })();

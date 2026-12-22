@@ -706,11 +706,71 @@
 
 <section class="lb-sec" id="simulador" hidden>
   <h2>Simulador: ¿y si la descarga hubiera sido distinta?</h2>
-  <p class="lb-intro">El modelo de transporte que produce las estimaciones de este panel se puede correr aquí mismo con otros valores: el caudal y la composición de la descarga, los caudales de cada afluente y las horas a simular. El episodio «Evento real» reconstruye el derrame tal como ocurrió; los demás son hipotéticos. Cada resultado se recalcula en el navegador, sin enviar nada a ningún servidor.</p>
-  <div class="lb-blq" data-draw="simulador">
-    <iframe id="marco-simulador" title="Simulador del transporte en el río" loading="lazy"
-            data-src="simulador/index.html?solo=sim" referrerpolicy="no-referrer"></iframe>
-    <p class="lb-pie">El simulador se abre también <a id="enlace-simulador" href="simulador/index.html" target="_blank" rel="noopener">en su propia página</a>, con el resto del análisis: el evento, la vida acuática, el histórico de la DGA y los supuestos.</p>
+  <p class="lb-intro">El modelo de transporte que está detrás de las cifras de este panel se puede correr aquí mismo con otros valores: el caudal y la composición de la descarga, los caudales de cada afluente y las horas a simular. El episodio «Evento real» reconstruye el derrame tal como ocurrió, con la descarga informada a la SMA más la no informada que estimó la calibración; los demás son hipotéticos. Todo se calcula en el navegador, sin enviar nada a ningún servidor.</p>
+
+  <div class="sim-grid" data-draw="simulador">
+    <form class="lb-blq sim-form" id="sim-form" onsubmit="return false">
+      <h3>Episodio</h3>
+      <div id="sim-presets" class="sim-presets" role="group" aria-label="Elegir episodio"></div>
+      <p class="lb-pie" id="sim-presetnota"></p>
+      <h3>Descarga en el estero San Francisco</h3>
+      <div id="sim-descarga" class="sim-campos"></div>
+      <h3>Caudales del río (m³/s)</h3>
+      <div id="sim-caudales" class="sim-campos"></div>
+      <h3>Simulación</h3>
+      <div class="sim-campos">
+        <label class="sim-campo"><span>Horas a simular</span>
+          <input type="number" id="sim-horas" min="6" max="240" step="6" value="48"></label>
+      </div>
+      <p class="lb-pie" id="sim-horasnota"></p>
+      <p class="lb-pie" id="sim-calc" aria-live="polite"></p>
+    </form>
+
+    <div class="mapcard sim-card">
+      <div class="sim-barra">
+        <div id="sim-params" class="sim-chips" role="group" aria-label="Elegir parámetro"></div>
+        <label class="sim-ref">Comparar con <select id="sim-referencia"></select></label>
+      </div>
+      <div id="sim-numeros"></div>
+      <div class="scape">
+        <div id="sim-cuenca" role="img" aria-label="Mapa de la cuenca con el río coloreado según la concentración simulada">
+          <img class="basemap" src="assets/cuenca.webp" width="4096" height="2560" alt="" draggable="false" loading="lazy">
+          <svg id="sim-water" aria-hidden="true"></svg>
+        </div>
+        <div class="mapkey">
+          <div class="key-title" id="sim-leytitulo">Manganeso total <span>(mg/L)</span></div>
+          <div class="stripes"><i style="background:#0069aa"></i><i style="background:#ecac0b"></i><i style="background:#ef5a12"></i><i style="background:#d32238"></i><i style="background:#810831"></i></div>
+          <div class="legnums" id="sim-leynums"></div>
+          <div class="riego-ref" id="sim-leyref"></div>
+        </div>
+      </div>
+      <div class="playbar">
+        <div class="playbuttons">
+          <button type="button" id="sim-prev" title="Retroceder" aria-label="Retroceder"><svg class="ico" aria-hidden="true"><use href="#ic-back"/></svg></button>
+          <button type="button" id="sim-play" title="Reproducir" aria-label="Reproducir" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#ic-play"/></svg></button>
+          <button type="button" id="sim-next" title="Avanzar" aria-label="Avanzar"><svg class="ico" aria-hidden="true"><use href="#ic-next"/></svg></button>
+        </div>
+        <div class="trackbox">
+          <input type="range" id="sim-rango" min="0" max="1" step="1" value="0" aria-label="Momento de la simulación">
+          <div class="days" id="sim-dias"></div>
+        </div>
+      </div>
+      <div class="sim-video">
+        <b>Descargar un video de esta vista</b>
+        <label for="sim-vid-dur">Duración <select id="sim-vid-dur"><option value="10">10 s</option><option value="20" selected>20 s</option><option value="30">30 s</option></select></label>
+        <label for="sim-vid-res">Resolución <select id="sim-vid-res"><option value="1280x720" selected>720p</option><option value="1920x1080">1080p</option></select></label>
+        <button type="button" id="sim-vid-btn"><svg class="ico" aria-hidden="true"><use href="#ic-download"/></svg>Grabar y descargar</button>
+        <progress id="sim-vid-prog" max="1" value="0" hidden></progress>
+        <span id="sim-vid-est" aria-live="polite">Se graba con el episodio, el parámetro y la referencia que tengas elegidos. Mantén la pestaña visible mientras graba.</span>
+      </div>
+    </div>
+
+    <div class="lb-blq sim-serie">
+      <h3 id="sim-serietit">Concentración en los puntos de control</h3>
+      <svg id="sim-grafico" role="img" aria-label="Serie simulada en los puntos de control"></svg>
+      <div class="sim-ley" id="sim-serieley"></div>
+      <p class="lb-pie" id="sim-serienota"></p>
+    </div>
   </div>
 </section>
 
@@ -791,6 +851,8 @@
 <script src="bichos.js"></script>
 <script src="informe.js"></script>
 <script src="vistas-datos.js"></script>
+<script src="riosim.js"></script>
+<script src="datos_riosim.js"></script>
 <script src="simulador.js"></script>
 <script src="analisis.js"></script>
 <script src="comparar.js"></script>
