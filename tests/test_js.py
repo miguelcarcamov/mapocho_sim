@@ -52,3 +52,21 @@ def test_la_pluma_de_mn_llega_a_los_almendros():
     i = ESPECIES.index("mn")
     fondo = c["map-2"][0, i, 0]
     assert c["map-2"][:, i, 0].max() > 10 * fondo
+
+
+def test_paridad_con_serie_y_decaimiento():
+    m = modelo(horas=10)
+    nodo = m["descarga"]["nodo"]
+    m["descarga"] = dict(nodo=nodo, factor=1.3, serie=[
+        dict(inicio_h=0.5, fin_h=2.0, Q=0.2, comp=comp_descarga(5.0, mn=1400, cu=600)),
+        dict(inicio_h=2.0, fin_h=3.5, Q=0.6, comp=comp_descarga(3.0, mn=1000, cu=2200, so4=50000)),
+        dict(inicio_h=5.0, fin_h=6.0, Q=0.05, comp=comp_descarga(5.0, mn=1400, cu=600))])
+    m["decaimiento"] = dict(mn=0.02, cu=0.15)
+    m["geom"] = dict(m.get("geom", {}), fK=0.5)
+    r = subprocess.run(["node", "-e", NODE, str(RAIZ / "web/riosim.js")], input=json.dumps(m),
+                       capture_output=True, text=True, check=True)
+    js = json.loads(r.stdout)
+    t, c, _ = Red(m).simular()
+    for tramo, arr in c.items():
+        a = np.array(js["c"][tramo]).reshape(arr.shape)
+        assert np.allclose(a, arr, rtol=1e-9, atol=1e-12), tramo

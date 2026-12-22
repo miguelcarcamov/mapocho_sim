@@ -38,6 +38,17 @@
   const vanLeer = r => (r + Math.abs(r)) / (1 + Math.abs(r));
   const comp = c => ESPECIES.map(s => (c && c[s] != null ? c[s] : 0));
 
+  // Igual que serie_descarga en riosim/red.py
+  function serieDescarga(d) {
+    const s = (d.serie ? d.serie.slice() : [{ inicio_h: d.inicio_h, fin_h: d.inicio_h + d.duracion_h, Q: d.Q, comp: d.comp }])
+      .sort((a, b) => a.inicio_h - b.inicio_h);
+    for (let i = 1; i < s.length; i++) if (s[i].inicio_h < s[i - 1].fin_h - 1e-9) throw new Error(`la serie de descarga se traslapa en t = ${s[i].inicio_h} h`);
+    const qHid = d.Q_hid != null ? d.Q_hid : Math.max(d.Q || 0, ...s.map(x => x.Q));
+    if (s.some(x => x.Q > qHid + 1e-12)) throw new Error("Q_hid debe ser mayor o igual que todos los caudales de la serie");
+    const f = d.factor != null ? d.factor : 1;
+    return { s: s.map(x => ({ t0: x.inicio_h, t1: x.fin_h, Q: x.Q * f, c: comp(x.comp) })), qHid: qHid * f };
+  }
+
   function preparar(m) {
     const llegan = {};
     for (const n in m.nodos) llegan[n] = [];
@@ -54,21 +65,22 @@
       for (const t of listos) { orden.push(t); hecho.add(t.id); pend.splice(pend.indexOf(t), 1); }
     }
     const g = Object.assign({}, GEOM, m.geom || {}), ap = m.aportes || {}, d = m.descarga;
+    const sd = d ? serieDescarga(d) : null, fK = g.fK != null ? g.fK : 1;
     const h = {};
     for (const t of orden) {
       let Q = llegan[t.de].reduce((s, u) => s + h[u.id].Q, 0) + (ap[t.de] ? ap[t.de].Q : 0);
-      if (d && d.nodo === t.de) Q += d.Q;
+      if (d && d.nodo === t.de) Q += sd.qHid;
       if (!(Q > 0)) throw new Error(`tramo ${t.id}: caudal nulo`);
       const L = t.largo_m, nx = Math.max(4, Math.round(L / (m.dx || 200))), dx = L / nx;
       const S = t.pendiente;
       const W = g.aW * Q ** g.bW, hh = g.ah * Q ** g.bh, A = W * hh, U = Q / A;
-      const K = 0.011 * U * U * W * W / (hh * Math.sqrt(9.81 * hh * S));
+      const K = fK * 0.011 * U * U * W * W / (hh * Math.sqrt(9.81 * hh * S));
       h[t.id] = { Q, L, nx, dx, S, W, h: hh, A, U, K };
     }
-    return { llegan, orden, h };
+    return { llegan, orden, h, sd };
   }
 
-  function entrada(m, R, t, c, activa, F, Fd) {
+  function entrada(m, R, t, c, seg, F, Fd) {
     const n = t.de, ap = (m.aportes || {})[n], d = m.descarga;
     F.fill(0); Fd.fill(0);
     let Qm = 0;
@@ -79,8 +91,9 @@
     }
     if (ap) { const ca = comp(ap.comp); for (let s = 0; s < NS; s++) F[s] += ap.Q * ca[s]; Qm += ap.Q; }
     if (d && d.nodo === n) {
-      const cd = activa ? comp(d.comp) : F.map(v => (Qm > 0 ? v / Qm : 0));
-      for (let s = 0; s < NS; s++) Fd[s] = d.Q * cd[s];
+      const mezcla = F.map(v => (Qm > 0 ? v / Qm : 0)), qh = R.sd.qHid;
+      if (seg >= 0) { const x = R.sd.s[seg]; for (let s = 0; s < NS; s++) Fd[s] = x.Q * x.c[s] + (qh - x.Q) * mezcla[s]; }
+      else for (let s = 0; s < NS; s++) Fd[s] = qh * mezcla[s];
     }
     for (let s = 0; s < NS; s++) F[s] += Fd[s];
   }
@@ -97,7 +110,7 @@
 
     let c = {};
     for (const t of R.orden) {
-      entrada(m, R, t, c, false, F, Fd);
+      entrada(m, R, t, c, -1, F, Fd);
       const h = R.h[t.id], a = new Float64Array(NS * h.nx);
       for (let s = 0; s < NS; s++) a.fill(F[s] / h.Q, s * h.nx, (s + 1) * h.nx);
       c[t.id] = a;
@@ -105,17 +118,18 @@
     const salida = {};
     for (const t of R.orden) { const h = R.h[t.id]; salida[t.id] = new Float64Array((nOut + 1) * NS * h.nx); salida[t.id].set(c[t.id], 0); }
 
-    const d = m.descarga, t0 = d ? d.inicio_h * 3600 : 0, t1 = d ? t0 + d.duracion_h * 3600 : 0;
+    const dec = m.decaimiento || {}, decae = ESPECIES.map(s => Math.exp(-(dec[s] || 0) / 3600 * dt));
+    const segmento = th => { if (R.sd) for (let i = 0; i < R.sd.s.length; i++) if (R.sd.s[i].t0 <= th && th < R.sd.s[i].t1) return i; return -1; };
     const buf = {};
     for (const t of R.orden) {
       const nx = R.h[t.id].nx;
       buf[t.id] = { g: new Float64Array(nx + 4), fl: new Float64Array(nx + 1), nuevo: new Float64Array(NS * nx) };
     }
     for (let k = 0; k < nOut * nSub; k++) {
-      const tnow = k * dt, activa = !!d && tnow >= t0 && tnow < t1;
+      const seg = segmento(k * dt / 3600);
       for (const t of R.orden) {
         const h = R.h[t.id], nx = h.nx, cc = c[t.id], b = buf[t.id], g = b.g, fl = b.fl;
-        entrada(m, R, t, c, activa, F, Fd);
+        entrada(m, R, t, c, seg, F, Fd);
         const nu = 0.5 * (1 - h.U * dt / h.dx);
         for (let s = 0; s < NS; s++) {
           const o = s * nx, cg = F[s] / h.Q;
@@ -129,7 +143,7 @@
             fl[j] = h.U * cara - h.K * dj / h.dx;
           }
           fl[0] = F[s] / h.A;                        // entrada exacta (unión conservativa)
-          for (let i = 0; i < nx; i++) b.nuevo[o + i] = cc[o + i] - dt / h.dx * (fl[i + 1] - fl[i]);
+          for (let i = 0; i < nx; i++) b.nuevo[o + i] = (cc[o + i] - dt / h.dx * (fl[i + 1] - fl[i])) * decae[s];
         }
       }
       for (const t of R.orden) { const tmp = c[t.id]; c[t.id] = buf[t.id].nuevo; buf[t.id].nuevo = tmp; }
@@ -147,6 +161,6 @@
     return { alk: -(10 ** -ph) * 1e3 - acidezExtra, dic: 0, mn, cu, so4 };
   }
 
-  const api = { ESPECIES, simular, phDesdeAlkDic, dicDesdePhAlk, constantes, compDescarga };
+  const api = { ESPECIES, simular, serieDescarga, phDesdeAlkDic, dicDesdePhAlk, constantes, compDescarga };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else raiz.riosim = api;
 })(typeof window !== "undefined" ? window : globalThis);

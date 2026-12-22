@@ -8,6 +8,8 @@ las versiones de las librerías y el commit de git).
 """
 import hashlib
 import json
+
+import numpy as np
 import subprocess
 import sys
 from datetime import date
@@ -21,9 +23,11 @@ from riosim import dga, normas                       # noqa: E402
 from riosim.calidad import fondo                     # noqa: E402
 from riosim.quimica import alk_dic_desde_ph_pco2      # noqa: E402
 from riosim.red import Red, largo_m                  # noqa: E402
+from riosim.evento import Evento, estimar_mn_desde_ce, horas   # noqa: E402
 
 ENTRADAS = ["data/dga_mapocho_alto.csv", "data/dga_mapocho_alto.meta.json", "data/los_bronces.json",
-            "web/plantilla.html", "web/riosim.js"]
+            "data/evento.json", "data/calibracion.json", "data/sma/mediciones.csv", "data/sma/descargas.csv",
+            "data/sma/puntos.json", "data/sma/documentos.json", "web/plantilla.html", "web/riosim.js"]
 BANDERA = {"": 0, "=": 0, "<": 1, ">": 3, "D": 4}    # 2 = marcado por control de calidad
 
 
@@ -97,14 +101,120 @@ def series(meds, est):
     return out
 
 
+def _f(x, d=6):
+    """Escalar numpy/py -> float redondeado (para JSON compacto y determinista)."""
+    return float(f"{float(x):.{d}g}")
+
+
+def construir_evento():
+    ev = Evento(RAIZ)
+    cfg = ev.cfg
+    cal = json.loads((RAIZ / "data/calibracion.json").read_text())
+    mejor = cal["mejor"]
+    t0 = ev.t0
+
+    # ---- modelo calibrado para el navegador (red completa, parámetros del mejor ajuste)
+    m = ev.modelo(mejor)
+    serie = [dict(inicio_h=x["inicio_h"], fin_h=x["fin_h"], Q=_f(x["Q"]), comp={k: _f(v) for k, v in x["comp"].items()})
+             for x in m["descarga"]["serie"] if float(x["Q"]) > 0]
+    nodos_cfg = ev.nodos()
+    tramos = [dict(t, largo_m=round(t["largo_m"], 1), pendiente=round(t["pendiente"], 6),
+                   coords=[[round(a, 5), round(b, 5)] for a, b in t["coords"]],
+                   rio="Estero San Francisco" if t["id"].startswith("sf") else "Río Mapocho") for t in m["tramos"]]
+    modelo = dict(nodos={k: dict(lon=round(n["lon"], 5), lat=round(n["lat"], 5), z=n["z"], nombre=n["nombre"], corto=n["corto"],
+                                 tipo="descarga" if k == cfg["nodo_descarga"] else "nodo", nota=n.get("nota_z", ""))
+                         for k, n in nodos_cfg.items()},
+                  tramos=tramos,
+                  aportes={k: dict(Q=_f(a["Q"]), comp={e: _f(v) for e, v in a["comp"].items()}) for k, a in m["aportes"].items()},
+                  descarga=dict(nodo=cfg["nodo_descarga"], Q_hid=_f(m["descarga"]["Q_hid"]), serie=serie),
+                  decaimiento={k: _f(v) for k, v in m["decaimiento"].items()}, geom={k: _f(v) for k, v in m["geom"].items()},
+                  dx=m["dx"], horas=cfg["horas"], salida_min=60, temperatura_c=cfg["temperatura_c"], sinuosidad=cfg["sinuosidad"])
+    Red(modelo)     # valida
+    fondos = {}
+    for k, a in cfg["aportes"].items():
+        f = ev.fondo(k)
+        fondos[a["nodo"]] = dict(nombre=a["nombre"], nota=a["nota"], **{x: _f(v, 4) for x, v in f.items()})
+
+    # ---- puntos de control (posición en el modelo)
+    puntos = []
+    for pc in cfg["puntos_control"] + cfg["puntos_sin_datos"]:
+        tid, i = ev.celda(m, pc)
+        puntos.append(dict(id=pc.get("punto_sma", pc.get("id")), nombre=pc["nombre"], corto=pc["corto"], tramo=tid, celda=i,
+                           con_datos="punto_sma" in pc))
+
+    # ---- mediciones (desde el 20-11) y línea base 2026 antes del evento
+    PARS = {"mn": "laboratorio", "cu": "laboratorio", "so4": "laboratorio", "ph": "terreno", "ce": "terreno"}
+    lista = [pc["punto_sma"] for pc in cfg["puntos_control"]] + [cfg["control_yl"]["punto_sma"], "Agua Neutralizada", "PLS Afluente Planta Neutralización"]
+    med, base = {}, {}
+    for pu in lista:
+        med[pu], base[pu] = {}, {}
+        for par, gr in PARS.items():
+            s_ = ev.serie(pu, par, gr, desde="2026-11-20", con_qc=True)
+            med[pu][par] = [[f"{x['fecha']}T{x['hora']}" if x["hora"] else x["fecha"], _f(x["valor"], 4),
+                             2 if x.get("qc") else 1 if x["censurado"] else 0, x["documento"]] for x in s_]
+            b = [x["valor"] for x in ev.serie(pu, par, gr, desde="2026-01-01", hasta="2026-11-24") if not x["censurado"]]
+            if b:
+                base[pu][par] = dict(n=len(b), mediana=_f(np.median(b), 4), p95=_f(np.percentile(b, 95), 4), max=_f(max(b), 4))
+    qc = [dict(punto=x["punto"], fecha=x["fecha"], hora=x["hora"], parametro=x["parametro"], valor=x["valor"], motivo=x["motivo"]) for x in ev.qc]
+
+    # ---- caudal descargado: última versión + revisiones
+    docs = json.loads((RAIZ / "data/sma/documentos.json").read_text())
+    fecha_doc = {d["n"]: d["fecha"] for d in docs["documentos"]}
+    revisiones = {}
+    for r in ev.descargas_todas:
+        if r["resumen"] == "1":
+            continue
+        revisiones.setdefault(r["documento"], []).append([r["inicio"], r["fin"], _f(float(r["descarga_sf"] or 0), 4) if r["descarga_sf"] != "" else None])
+    ultima = [dict(inicio=r["inicio"], fin=r["fin"], q_ls=_f(float(r["descarga_sf"] or 0), 4), comentario=r["comentario"])
+              for r in ev.descargas]
+    # descarga no informada estimada (25–27-11): mejor ajuste por hora y volumen del conjunto aceptado
+    w0, w1 = (horas(t0, *x.split("T")) for x in cfg["rebalse"]["ventana"])
+    C = {k: np.array(v) for k, v in cal["conjunto"].items()}
+    fin = C["rebalse_inicio_h"] + C["rebalse_duracion_h"]
+    vol = (C["rebalse_Q"] * C["rebalse_duracion_h"] + C["no_informada_Q"] * np.clip(w1 - fin, 0, None)) * 3600
+    vol_pls = C["rebalse_Q"] * C["rebalse_duracion_h"] * 3600
+    # caudal estimado (no informado) del mejor ajuste, por hora y por fuente
+    no_inf = [dict(h=x["inicio_h"], **{k: _f(float(v) * 1000, 4) for k, v in x["partes"].items() if k != "informada"})
+              for x in ev.serie_descarga(mejor) if any(k != "informada" and float(v) > 0 for k, v in x["partes"].items())]
+    tr = horas(t0, *cfg["residual"]["desde"].split("T"))
+    vol_res = C["residual_Q"] * C["residual_tau_h"] * (1 - np.exp(-(cfg["horas"] - tr) / C["residual_tau_h"])) * 3600
+    informado = sum((dt_h(r["inicio"], r["fin"])) * float(r["descarga_sf"] or 0) / 1000 * 3600 for r in ev.descargas)
+
+    ce = estimar_mn_desde_ce(ev, [pc["punto_sma"] for pc in cfg["puntos_control"]] + [cfg["control_yl"]["punto_sma"]])
+    ce = {k: dict({a: (_f(b, 4) if isinstance(b, float) else b) for a, b in v.items() if a != "estimaciones"},
+                  est=[[f"{e['fecha']}T{e['hora']}", _f(e["mn"], 3), _f(e["min"], 3), _f(e["max"], 3), _f(e["ce"], 4)] for e in v["estimaciones"]])
+          for k, v in ce.items()}
+    return dict(
+        t0=cfg["t0"], horas=cfg["horas"], modelo=modelo, fondos=fondos, puntos=puntos, control_yl=cfg["control_yl"],
+        mediciones=med, base=base, qc=qc, descarga=dict(ultima=ultima, doc=ev.doc_descarga, fecha_doc=fecha_doc,
+        revisiones={str(k): v for k, v in sorted(revisiones.items(), key=lambda kv: int(kv[0]))},
+        no_informada=no_inf, vol_no_informada_m3=dict(p05=_f(np.percentile(vol, 5), 3), p50=_f(np.median(vol), 3), p95=_f(np.percentile(vol, 95), 3)),
+        vol_pls_m3=dict(p05=_f(np.percentile(vol_pls, 5), 3), p50=_f(np.median(vol_pls), 3), p95=_f(np.percentile(vol_pls, 95), 3)),
+        vol_residual_m3=dict(p05=_f(np.percentile(vol_res, 5), 3), p50=_f(np.median(vol_res), 3), p95=_f(np.percentile(vol_res, 95), 3)),
+        factor=dict(p05=_f(np.percentile(C["factor"], 5), 3), p50=_f(np.median(C["factor"]), 3), p95=_f(np.percentile(C["factor"], 95), 3), mejor=_f(mejor["factor"], 3)),
+        vol_informado_m3=_f(informado, 4), ventana=cfg["rebalse"]["ventana"], nota_no_informada=cfg["rebalse"]["nota"],
+        residual_desde=cfg["residual"]["desde"], nota_residual=cfg["residual"]["nota"]),
+        fuentes={k: v["nota"] for k, v in cfg["fuentes"].items()},
+        ce=ce, calibracion={k: cal[k] for k in ("metodo", "semilla", "n_ronda", "aceptados", "puntaje_mejor", "puntaje_corte",
+                                                 "puntaje_mediana_ronda1", "error_por_punto", "parametros", "mejor", "t_h", "bandas")},
+        ficha=dict(url=docs["url"], consultado=docs["consultado"], n_documentos=len(docs["documentos"])),
+        supuestos_nodos={k: n.get("nota_z", "") for k, n in cfg["nodos"].items()})
+
+
+def dt_h(a, b):
+    from datetime import datetime
+    return (datetime.fromisoformat(b) - datetime.fromisoformat(a)).total_seconds() / 3600
+
+
 def main():
     cfg = json.loads((RAIZ / "data/los_bronces.json").read_text())
     meta_dga = json.loads((RAIZ / "data/dga_mapocho_alto.meta.json").read_text())
     meds, est = dga.lee(RAIZ / "data/dga_mapocho_alto.csv")
-    modelo, fondos = construir_modelo(cfg, est, meds)
+    _, fondos_dga = construir_modelo(cfg, est, meds)
+    evento = construir_evento()
     datos = dict(
-        modelo=modelo, fondos=fondos, puntos=cfg["puntos"], presets=cfg["presets"],
-        descarga_por_defecto=cfg["descarga_por_defecto"], nodo_descarga="DESC",
+        evento=evento, modelo=evento["modelo"], fondos=evento["fondos"], fondos_dga=fondos_dga, presets=cfg["presets"],
+        descarga_por_defecto="evento", nodo_descarga="DESC",
         estaciones=series(meds, est), umbrales=normas.UMBRALES, parametros=normas.PARAMETROS,
         cronologia=cfg["cronologia"], referencias=cfg["referencias"], mediciones_prensa=cfg["mediciones_prensa"],
         notas=dict(red=cfg["_nota"], caudales=cfg["_nota_caudales"], fondo=cfg["fondo"]["_nota"]),
@@ -120,7 +230,9 @@ def main():
     html = html.replace("/*__RIOSIM__*/", (RAIZ / "web/riosim.js").read_text()).replace("__DATOS__", js)
     (RAIZ / "web/index.html").write_text(html)
     print(f"web/datos.json ({len(js) // 1024} KB), web/index.html; última medición DGA {datos['procedencia']['ultima_medicion']}")
-    for k, f in fondos.items():
+    print(f"  evento: {sum(len(v) for p in evento['mediciones'].values() for v in p.values())} mediciones SMA, "
+          f"no informada {evento['descarga']['vol_no_informada_m3']} m3, informada {evento['descarga']['vol_informado_m3']} m3")
+    for k, f in fondos_dga.items():
         print(f"  fondo {k:6s} {f['estacion']}  pH {f['ph']}  alk {f['alk']} (medida {f['alk_medida']}) meq/L  Mn {f['mn']}  Cu {f['cu']}  SO4 {f['so4']}  n={f['n']}")
 
 

@@ -55,7 +55,9 @@ legend{font-weight:700;font-size:14px;padding:0 4px}
 .campo label{font-size:14px}
 .campo small{grid-column:1/-1;color:var(--text-secondary);font-size:12px;line-height:1.35}
 .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:4px;border:1px solid currentColor;vertical-align:1px}
-.tag.pub{color:var(--pub)}.tag.sup{color:var(--sup)}.tag.sin{color:var(--sin)}
+.tag.pub{color:var(--pub)}.tag.sup{color:var(--sup)}.tag.sin{color:var(--sin)}.tag.cal{color:var(--s3)}
+.panel{margin:4px 0 2px}
+input:disabled{opacity:.55}
 svg text{fill:currentColor}
 .plot{width:100%;height:auto;display:block;background:var(--surface-1);border-radius:8px}
 .tiempo{display:flex;gap:10px;align-items:center;margin:8px 0}
@@ -85,10 +87,32 @@ code{font-size:13px;background:var(--panel);padding:1px 5px;border-radius:4px}
 <p class="mut" id="lede"></p>
 <div class="chips" id="chips"></div>
 <div class="aviso"><b>Qué es y qué no es esta página</b>
-La simulación muestra órdenes de magnitud con supuestos explícitos: no es una predicción ni una medición. El historial viene de la base oficial de la DGA, que todavía no incluye mediciones del derrame (nov–dic 2026). Las cifras del evento vienen de prensa y se citan con su fuente.</div>
+Las mediciones del evento son las que el titular entregó a la Superintendencia del Medio Ambiente (laboratorio acreditado, publicadas en el SNIFA); el caudal descargado es una estimación del propio titular. La simulación reproduce esas mediciones con un modelo calibrado y muestra su rango de incertidumbre: entre los puntos medidos es una interpolación con física, aguas abajo del último punto es una extrapolación. El historial largo viene de la base oficial de la DGA, que todavía no incluye el derrame.</div>
+
+<section id="sec-evento">
+<h2>El evento según los datos entregados a la SMA</h2>
+<p class="mut" id="evnota"></p>
+<div class="chips" id="evchips"></div>
+<h3>Caudal descargado al río San Francisco</h3>
+<p class="mut" id="qnota"></p>
+<svg id="qdesc" class="plot" viewBox="0 0 900 250" role="img" aria-label="Caudal descargado al río San Francisco por día"></svg>
+<div class="leyenda" id="leyq"></div>
+<details><summary>Cómo cambió la estimación del caudal entre reportes</summary><p class="mut">Cada reporte diario del titular vuelve a calcular los días anteriores. Se muestran los días en que alguna versión difiere de la última.</p><div class="scroll"><table id="trev"></table></div></details>
+<h3>Calidad del agua: medido y simulado</h3>
+<div class="fila" id="evparam" role="group" aria-label="Parámetro"></div>
+<div class="fila"><label for="evref" class="mut">Comparar con</label><select id="evref"></select></div>
+<div class="leyenda" id="leyev"></div>
+<div id="paneles"></div>
+<p class="mut" id="cenota"></p>
+<h3>Calibración del modelo</h3>
+<p class="mut" id="calnota"></p>
+<div class="scroll"><table id="tcal"></table></div>
+<div class="scroll"><table id="terr"></table></div>
+<details><summary>Valores marcados por el control de calidad (datos SMA)</summary><div class="scroll"><table id="tqcsma"><thead><tr><th>Punto</th><th>Fecha</th><th>Parámetro</th><th>Valor</th><th>Motivo</th></tr></thead><tbody></tbody></table></div></details>
+</section>
 
 <section id="sec-sabe">
-<h2>Qué se sabe del evento</h2>
+<h2>Lo publicado en prensa</h2>
 <div class="grid2">
   <div><h3>Cronología</h3><ul class="crono" id="crono"></ul></div>
   <div><h3>Mediciones publicadas en prensa</h3>
@@ -99,16 +123,16 @@ La simulación muestra órdenes de magnitud con supuestos explícitos: no es una
 </section>
 
 <section id="sec-sim">
-<h2>Simulador de la descarga</h2>
-<p class="mut">Ajusta la descarga y los caudales: el modelo transporta la pluma río abajo, la diluye en cada confluencia y calcula el pH con la química de carbonatos. Cada valor indica su origen:
-<span class="tag pub">publicado</span> cifra de prensa con fuente, <span class="tag sup">supuesto</span> valor razonable sin dato, <span class="tag sin">sin dato</span> no hay información pública.</p>
+<h2>Simulador</h2>
+<p class="mut">El episodio «Evento real» usa la descarga informada por el titular más la no informada estimada, y los caudales y parámetros del mejor ajuste de la calibración. Los otros episodios son hipotéticos: una descarga constante que puedes ajustar. El modelo transporta la pluma río abajo, la diluye en cada confluencia y calcula el pH con la química de carbonatos. Cada valor indica su origen:
+<span class="tag pub">publicado</span> cifra con fuente, <span class="tag cal">calibrado</span> estimado con las mediciones, <span class="tag sup">supuesto</span> valor razonable sin dato, <span class="tag sin">sin dato</span> no hay información pública.</p>
 <div class="grid2">
   <form id="form" onsubmit="return false">
     <fieldset><legend>Episodio</legend><div class="fila" id="presets"></div><p class="mut" id="presetnota" style="margin:4px 0 0"></p></fieldset>
     <fieldset id="fdesc"><legend>Descarga en el río San Francisco</legend></fieldset>
     <fieldset id="frios"><legend>Caudales del río (m³/s)</legend></fieldset>
     <fieldset><legend>Simulación</legend>
-      <div class="campo"><label for="horas">Horas a simular</label><input type="number" id="horas" min="6" max="120" step="6" value="48"></div>
+      <div class="campo"><label for="horas">Horas a simular</label><input type="number" id="horas" min="6" max="240" step="6" value="48"><small id="horasnota"></small></div>
     </fieldset>
     <p class="mut" id="calc" aria-live="polite"></p>
   </form>
@@ -145,9 +169,9 @@ La simulación muestra órdenes de magnitud con supuestos explícitos: no es una
 </section>
 
 <section id="sec-fondo">
-<h2>Condición de fondo usada en la simulación</h2>
+<h2>Condición de fondo de cada aporte</h2>
 <p class="mut" id="fondonota"></p>
-<div class="scroll"><table id="tfondo"><thead><tr><th>Aporte</th><th>Estación DGA</th><th>Período</th><th>pH</th><th>Alcalinidad calculada</th><th>Alcalinidad medida</th><th>Mn</th><th>Cu</th><th>SO₄</th></tr></thead><tbody></tbody></table></div>
+<div class="scroll"><table id="tfondo"><thead><tr><th>Aporte</th><th>De dónde</th><th>Caudal calibrado</th><th>pH</th><th>Alcalinidad calculada</th><th>Mn</th><th>Cu</th><th>SO₄</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <section id="sec-supuestos">
@@ -185,15 +209,155 @@ const showTip = (ev, html) => { tip.innerHTML = html; tip.style.display = "block
 const hideTip = () => { tip.style.display = "none"; };
 const umbralTxt = u => u.rango ? `${nf(u.rango[0], 1)}–${nf(u.rango[1], 1)}` : `${nf(u.max, u.max < 1 ? 2 : 1)} mg/L`;
 const fuera = (u, v) => u.rango ? (v < u.rango[0] || v > u.rango[1]) : v > u.max;
+const refPorDefecto = p => Math.max(0, U[p].findIndex(u => u.id === (p === "mn" ? "planta" : p === "ph" ? "nsca" : "nch1333")));
 
 // ---------------- cabecera
 const ult = D.procedencia.ultima_medicion;
-$("lede").textContent = `Entre el 25 de noviembre y el 19 de diciembre de 2026 la faena Los Bronces de Anglo American descargó al estero San Francisco, afluente del Mapocho, solución ácida de lixiviación y agua "neutralizada" con manganeso. Esta página reúne lo publicado, simula cómo viaja la descarga río abajo y muestra el historial oficial de calidad del agua.`;
-$("chips").innerHTML = [`Datos DGA hasta el ${fecha(ult)}`, `${Object.keys(D.estaciones).length} estaciones DGA`, `Modelo 1D: ${D.modelo.tramos.length} tramos, ${nf(D.modelo.tramos.reduce((s, t) => s + t.largo_m, 0) / 1000, 0)} km`].map(t => `<span class="chip">${esc(t)}</span>`).join("");
+$("lede").textContent = `Entre el 25 de noviembre y el 20 de diciembre de 2026 la faena Los Bronces de Anglo American descargó al estero San Francisco, afluente del Mapocho, solución ácida de lixiviación (PLS) y agua «neutralizada» con manganeso y cobre. Esta página muestra las mediciones que el titular entregó a la SMA, un modelo calibrado con ellas que reconstruye la pluma entre los puntos medidos, y el historial oficial de la DGA.`;
+$("chips").innerHTML = [`Mediciones SMA hasta el ${fecha(Object.values(D.evento.mediciones["RM-LA"].mn).slice(-1)[0][0].slice(0, 10))}`, `Datos DGA hasta el ${fecha(ult)}`, `Modelo 1D: ${D.modelo.tramos.length} tramos, ${nf(D.modelo.tramos.reduce((s, t) => s + t.largo_m, 0) / 1000, 0)} km`].map(t => `<span class="chip">${esc(t)}</span>`).join("");
 
 // ---------------- qué se sabe
 $("crono").innerHTML = D.cronologia.map(c => `<li><time datetime="${c.fecha}">${fecha(c.fecha)}</time><span>${esc(c.texto)} <span class="mut">${c.refs.map(ref).join(" · ")}</span></span></li>`).join("");
 $("tprensa").tBodies[0].innerHTML = D.mediciones_prensa.map(m => `<tr><td>${esc(m.lugar)}</td><td>${esc(P[m.param].nombre)}</td><td>${esc(m.valor)}</td><td>${ref(m.ref)}${m.nota ? `<div class="mut">${esc(m.nota)}</div>` : ""}</td></tr>`).join("");
+
+// ---------------- evento (datos SMA)
+const EV = D.evento, T0 = Date.parse(EV.t0 + ":00");
+const thoras = iso => (Date.parse(iso.length === 10 ? iso + "T12:00:00" : iso + ":00") - T0) / 36e5;
+const dd = n => String(n).padStart(2, "0");
+const fechaHora = h => { const d = new Date(T0 + h * 36e5); return `${dd(d.getDate())}-${dd(d.getMonth() + 1)} ${dd(d.getHours())}:${dd(d.getMinutes())}`; };
+const fechaCorta = h => { const d = new Date(T0 + h * 36e5); return `${dd(d.getDate())}-${dd(d.getMonth() + 1)}`; };
+const HX0 = thoras("2026-11-21T00:00"), HX1 = EV.horas;
+const ticksDias = (a, b, paso = 2) => { const out = []; let d = new Date(T0 + a * 36e5); d.setHours(0, 0, 0, 0); if ((d - T0) / 36e5 < a) d.setDate(d.getDate() + 1);
+  for (; (d - T0) / 36e5 <= b; d.setDate(d.getDate() + 1)) if ((d.getDate() - 1) % paso === 0) out.push((d - T0) / 36e5); return out; };
+const ES_PTOS = EV.puntos.filter(p => p.con_datos);
+const nMed = Object.values(EV.mediciones).reduce((s, x) => s + (x.mn || []).filter(r => r[0] >= "2026-11-25").length, 0);
+$("evnota").innerHTML = `Desde el 2 de diciembre la SMA obliga al titular a muestrear todos los días, con un laboratorio acreditado (ETFA), el PLS, el efluente «neutralizado» y cinco puntos del río, y a informar el caudal enviado a cada destino. Los ${EV.ficha.n_documentos} documentos están en la <a href="${esc(EV.ficha.url)}" target="_blank" rel="noopener">ficha de la medida provisional MP-016-2026 en el SNIFA</a> (consultada el ${fecha(EV.ficha.consultado)}). Una planilla complementaria trae además el monitoreo de 2026 desde enero, que sirve de línea base.`;
+$("evchips").innerHTML = [`${nMed} muestras de Mn desde el 25-11`, `${ES_PTOS.length} puntos del río + Yerba Loca como control`, `Efluente y PLS: muestra diaria`, `Caudal: reporte N° ${EV.descarga.doc} del titular`].map(t => `<span class="chip">${esc(t)}</span>`).join("");
+
+// --- caudal descargado
+function dibujarCaudal() {
+  const svg = $("qdesc"), W = 900, H = 250, l = 56, r = 16, t = 14, b = 28, d = EV.descarga;
+  const xx = h => l + (W - l - r) * (h - HX0) / (HX1 - HX0);
+  const ult = d.ultima.map(x => ({a: thoras(x.inicio), b: thoras(x.fin), q: x.q_ls, c: x.comentario}));
+  const prim = {};   // primera versión publicada de cada intervalo
+  for (const [doc, filas] of Object.entries(d.revisiones)) for (const [a, b_, q] of filas) { const k = a + b_; if (q != null && !(k in prim)) prim[k] = {a: thoras(a), b: thoras(b_), q, doc}; }
+  const EST_ = [["rebalse", "--s2", "rebalse de PLS (25-11)"], ["no_informada", "--s2", "agua neutralizada no informada (25–27-11)"], ["residual", "--s4", "fuente residual (filtración o removilización)"]];
+  const ni = d.no_informada.map(x => ({a: x.h, b: x.h + 1, q: EST_.reduce((s_, [k]) => s_ + (x[k] || 0), 0), x}));
+  const hi = Math.max(100, ...ult.map(x => x.q), ...ni.map(x => x.q), ...Object.values(prim).map(x => x.q)) * 1.08;
+  const yy = q => t + (H - t - b) * (1 - q / hi);
+  let g = "";
+  for (const v of niceTicks(0, hi, 4)) g += `<line x1="${l}" x2="${W - r}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--grid)"/><text x="${l - 6}" y="${yy(v) + 4}" font-size="11" text-anchor="end" opacity=".75">${nf(v, 0)}</text>`;
+  for (const h of ticksDias(HX0, HX1)) g += `<text x="${xx(h)}" y="${H - 9}" font-size="11" text-anchor="middle" opacity=".75">${fechaCorta(h)}</text>`;
+  g += `<text x="${l}" y="${t - 2}" font-size="11" opacity=".75">L/s</text>`;
+  for (const x of ult) if (x.q > 0) g += `<rect x="${xx(x.a) + 1}" y="${yy(x.q)}" width="${Math.max(1, xx(x.b) - xx(x.a) - 2)}" height="${yy(0) - yy(x.q)}" rx="2" fill="var(--s1)"/>`;
+  // estimado (no informado): apilado sobre lo informado en esa hora
+  for (const x of ni) { let base = (ult.find(u => u.a <= x.a && x.a < u.b) || {q: 0}).q;
+    for (const [k, col] of EST_) { const q = x.x[k] || 0; if (q <= 0) continue;
+      g += `<rect x="${xx(x.a).toFixed(2)}" y="${yy(base + q).toFixed(2)}" width="${Math.max(0.8, xx(x.b) - xx(x.a)).toFixed(2)}" height="${(yy(base) - yy(base + q)).toFixed(2)}" fill="var(${col})" opacity=".85"/>`; base += q; } }
+  const pv = Object.values(prim).sort((a, b) => a.a - b.a);
+  g += `<polyline fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" opacity=".7" points="${pv.flatMap(x => [`${xx(x.a)},${yy(x.q)}`, `${xx(x.b)},${yy(x.q)}`]).join(" ")}"/>`;
+  g += `<line x1="${l}" x2="${W - r}" y1="${yy(0)}" y2="${yy(0)}" stroke="currentColor" opacity=".4"/>`;
+  g += `<rect x="${l}" y="${t}" width="${W - l - r}" height="${H - t - b}" fill="transparent" class="hit"/>`;
+  svg.innerHTML = g;
+  const hit = svg.querySelector(".hit");
+  hit.onmousemove = e => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const h = HX0 + (q.x - l) / (W - l - r) * (HX1 - HX0);
+    const u = ult.find(x => x.a <= h && h < x.b), n = ni.find(x => x.a <= h && h < x.b && x.q > 0), p0 = pv.find(x => x.a <= h && h < x.b);
+    if (!u && !n) return hideTip();
+    showTip(e, `<b>${fechaHora(h)}</b><br>` + (u ? `Informado (reporte N° ${d.doc}): <b>${nf(u.q, 0)} L/s</b>${p0 && Math.abs(p0.q - u.q) > 0.5 ? `<br><span class="mut">primera versión: ${nf(p0.q, 0)} L/s</span>` : ""}${u.c ? `<br><span class="mut">${esc(u.c.slice(0, 220))}${u.c.length > 220 ? "…" : ""}</span>` : ""}` : "")
+      + (n ? "<br>" + EST_.filter(([k]) => (n.x[k] || 0) > 0).map(([k, , t_]) => `Estimado con el modelo, ${t_}: <b>${nf(n.x[k], n.x[k] < 10 ? 1 : 0)} L/s</b>`).join("<br>") : "")); };
+  hit.onmouseleave = hideTip;
+  const v = d.vol_no_informada_m3, vp = d.vol_pls_m3, vr = d.vol_residual_m3, fa = d.factor;
+  $("leyq").innerHTML = `<span><span class="sw" style="background:var(--s1);height:10px"></span>informado por el titular (último reporte, sin el factor calibrado)</span><span><span class="sw" style="background:var(--s2);height:10px"></span>no informado 25–27-11, estimado con el modelo</span><span><span class="sw" style="background:var(--s4);height:10px"></span>fuente residual desde el 07-12, estimada</span><span><span class="sw" style="border-top:2px dashed currentColor;height:0;background:none"></span>primera versión publicada de cada día</span>`;
+  $("qnota").innerHTML = `Estimación del titular con flujómetros, cierre de balance o «criterio» cuando no hay medición, de 14:00 a 14:00. Entre el 25 y el 27 de noviembre el balance no informa caudal hacia el río («LB no cuenta con mediciones de flujómetro»), pero las mediciones muestran la descarga: primero PLS, por la razón Cu/Mn de ≈1,5, y después agua neutralizada (≈0,5). El modelo estima ese volumen no informado en <b>${nf(v.p50 / 1000, 0)} mil m³</b> (rango del conjunto calibrado ${nf(v.p05 / 1000, 0)}–${nf(v.p95 / 1000, 0)} mil m³; ${nf(vp.p50 / 1000, 1)} mil m³ de PLS en el rebalse). El volumen informado en todo el período suma ${nf(d.vol_informado_m3 / 1000, 0)} mil m³; la calibración lo corrige por un factor ${nf(fa.mejor, 2)} (rango ${nf(fa.p05, 2)}–${nf(fa.p95, 2)}). Después del 7-12 hace falta además una <b>fuente residual</b> de ${nf(vr.p50 / 1000, 0)} mil m³ equivalentes de agua neutralizada (${nf(vr.p05 / 1000, 0)}–${nf(vr.p95 / 1000, 0)}) para explicar el Mn medido: ${esc(d.nota_residual)}`;
+  // revisiones
+  const filas = {};
+  for (const [doc, fs] of Object.entries(d.revisiones)) for (const [a, b_, q] of fs) (filas[a + "|" + b_] ||= []).push([+doc, q]);
+  const difs = Object.entries(filas).filter(([, v]) => new Set(v.filter(x => x[1] != null).map(x => Math.round(x[1]))).size > 1).sort();
+  $("trev").innerHTML = `<thead><tr><th>Intervalo</th><th>Versiones (reporte N°: L/s)</th><th>Última</th></tr></thead><tbody>${difs.map(([k, v]) => { const [a, b_] = k.split("|");
+    const cambios = v.filter((x, i) => x[1] != null && (i === 0 || v[i - 1][1] == null || Math.round(v[i - 1][1]) !== Math.round(x[1])));
+    return `<tr><td>${fechaHora(thoras(a))} → ${fechaHora(thoras(b_))}</td><td>${cambios.map(x => `N° ${x[0]} (${fecha(d.fecha_doc[x[0]])}): ${nf(x[1], 0)}`).join(" → ")}</td><td>${nf(v[v.length - 1][1], 0)}</td></tr>`; }).join("")}</tbody>`;
+}
+
+// --- paneles: medido vs simulado
+const EVP = ["mn", "cu", "so4", "ph"]; let evpar = "mn", evrefI = 0;
+$("evparam").innerHTML = EVP.map(k => `<button type="button" data-p="${k}">${esc(P[k].nombre)}</button>`).join("");
+$("evparam").onclick = e => { const b = e.target.closest("button"); if (!b) return; evpar = b.dataset.p; evrefI = refPorDefecto(evpar); dibujarPaneles(); };
+$("evref").onchange = () => { evrefI = +$("evref").value; dibujarPaneles(); };
+function dibujarPaneles() {
+  const par = evpar, u = U[par][evrefI] || U[par][0], C = EV.calibracion, TH = C.t_h;
+  $("evparam").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === par));
+  $("evref").innerHTML = U[par].map((x, i) => `<option value="${i}">${esc(x.nombre)} · ${umbralTxt(x)}</option>`).join(""); $("evref").value = evrefI;
+  const lista = ES_PTOS.map(p => ({id: p.id, nombre: p.nombre, corto: p.corto, modelo: true}))
+    .concat([{id: EV.control_yl.punto_sma, nombre: EV.control_yl.nombre, corto: EV.control_yl.corto, modelo: false}]);
+  const lg = par !== "ph", f = v => lg ? Math.log10(Math.max(v, 1e-3)) : v;
+  // escala común a todos los paneles
+  let vals = [];
+  for (const p of lista) { vals = vals.concat((EV.mediciones[p.id][par] || []).filter(r => r[2] !== 2).map(r => r[1]));
+    if (p.modelo) { const B = C.bandas[p.id][par]; vals = vals.concat(B.p05, B.p95); } }
+  vals = vals.concat(u.rango || [u.max]).filter(v => isFinite(v) && (!lg || v > 0));
+  let lo = Math.min(...vals.map(f)), hi = Math.max(...vals.map(f)); const pad = (hi - lo || 1) * 0.06; lo -= pad; hi += pad;
+  const W = 900, H = 190, l = 56, r = 16, t = 24, b = 24;
+  const xx = h => l + (W - l - r) * (h - HX0) / (HX1 - HX0), yy = v => t + (H - t - b) * (hi - f(v)) / (hi - lo);
+  let html = "";
+  lista.forEach((p, j) => {
+    const M = (EV.mediciones[p.id][par] || []).map(r => ({h: thoras(r[0]), v: r[1], fl: r[2], iso: r[0], doc: r[3]})).filter(x => x.h >= HX0 && x.h <= HX1);
+    const E = par === "mn" && EV.ce[p.id] && EV.ce[p.id].usar ? EV.ce[p.id].est.map(r => ({h: thoras(r[0]), v: r[1], lo: r[2], hi: r[3], ce: r[4], iso: r[0]})) : [];
+    const bs = EV.base[p.id] && EV.base[p.id][par];
+    let g = "";
+    const ticks = lg ? [...Array(Math.floor(hi) - Math.ceil(lo) + 1)].map((_, i) => 10 ** (Math.ceil(lo) + i)) : niceTicks(lo, hi, 4);
+    for (const v of ticks) g += `<line x1="${l}" x2="${W - r}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--grid)"/><text x="${l - 6}" y="${yy(v) + 4}" font-size="11" text-anchor="end" opacity=".75">${lg ? (v < 1 ? nf(v, Math.round(-Math.log10(v))) : nf(v, 0)) : nf(v, 0)}</text>`;
+    if (j === lista.length - 1) for (const h of ticksDias(HX0, HX1)) g += `<text x="${xx(h)}" y="${H - 6}" font-size="11" text-anchor="middle" opacity=".75">${fechaCorta(h)}</text>`;
+    g += `<text x="${l}" y="15" font-size="13" font-weight="700">${esc(p.corto)} <tspan font-weight="400" opacity=".7">· ${esc(p.id)}${p.modelo ? "" : " · sin modelo: afluente sin descarga"}</tspan></text>`;
+    if (bs) g += `<line x1="${l}" x2="${W - r}" y1="${yy(bs.mediana)}" y2="${yy(bs.mediana)}" stroke="var(--s3)" stroke-width="1.5" opacity=".9"/>`;
+    for (const v of (u.rango || [u.max])) g += `<line x1="${l}" x2="${W - r}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--critical)" stroke-dasharray="5 4" opacity=".7"/>`;
+    if (p.modelo) {
+      const B = C.bandas[p.id][par];
+      g += `<polygon fill="var(--s1)" opacity=".2" points="${TH.map((h, i) => `${xx(h).toFixed(1)},${yy(B.p95[i]).toFixed(1)}`).concat(TH.map((h, i) => `${xx(h).toFixed(1)},${yy(B.p05[i]).toFixed(1)}`).reverse()).join(" ")}"/>`;
+      g += `<polyline fill="none" stroke="var(--s1)" stroke-width="2" points="${TH.map((h, i) => `${xx(h).toFixed(1)},${yy(B.mejor[i]).toFixed(1)}`).join(" ")}"/>`;
+    }
+    for (const e of E) g += `<line x1="${xx(e.h)}" x2="${xx(e.h)}" y1="${yy(e.lo)}" y2="${yy(e.hi)}" stroke="var(--s2)" opacity=".6"/><rect x="${xx(e.h) - 4}" y="${yy(e.v) - 4}" width="8" height="8" transform="rotate(45 ${xx(e.h)} ${yy(e.v)})" fill="var(--surface-1)" stroke="var(--s2)" stroke-width="1.8"/>`;
+    for (const x of M) { const cx = xx(x.h), cy = yy(x.v);
+      g += x.fl === 2 ? `<path d="M${cx - 4},${cy - 4}l8,8m0,-8l-8,8" stroke="var(--critical)" stroke-width="2"/>` :
+        `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4" fill="${x.fl === 1 ? "var(--surface-1)" : "currentColor"}" stroke="var(--surface-1)" stroke-width="1.5"/>${x.fl === 1 ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>` : ""}`; }
+    g += `<rect x="${l}" y="${t}" width="${W - l - r}" height="${H - t - b}" fill="transparent" class="hit"/>`;
+    html += `<svg class="plot panel" viewBox="0 0 ${W} ${H}" role="img" data-j="${j}" aria-label="${esc(P[par].nombre)} en ${esc(p.nombre)}: ${M.length} mediciones${p.modelo ? " y banda del modelo" : ""}">${g}</svg>`;
+    lista[j].M = M; lista[j].E = E;
+  });
+  $("paneles").innerHTML = html;
+  $("paneles").querySelectorAll("svg").forEach(svg => {
+    const p = lista[+svg.dataset.j], hit = svg.querySelector(".hit");
+    hit.onmousemove = e => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+      const h = HX0 + (q.x - l) / (W - l - r) * (HX1 - HX0);
+      let best = null, bd = 14;
+      for (const x of p.M.concat(p.E)) { const dd_ = Math.hypot(xx(x.h) - q.x, yy(x.v) - q.y); if (dd_ < bd) { bd = dd_; best = x; } }
+      let txt = "";
+      if (best && best.ce != null) txt = `<b>${fechaHora(best.h)}</b><br>Estimado desde conductividad (${nf(best.ce, 0)} µS/cm): <b>${fmtV(par, best.v)}</b> mg/L<br><span class="mut">intervalo ~95 %: ${fmtV(par, best.lo)}–${fmtV(par, best.hi)}</span>`;
+      else if (best) txt = `<b>${fechaHora(best.h)}</b><br>Medido: <b>${best.fl === 1 ? "&lt; " : ""}${fmtV(par, best.v)}</b> ${esc(P[par].unidad)}${best.fl === 2 ? "<br><span class='sobre'>excluido por control de calidad</span>" : ""}<br><span class="mut">reporte/documento N° ${esc(best.doc)}${par === "ph" ? " · pH de terreno" : " · laboratorio ETFA"}</span>`;
+      if (p.modelo && h >= 0 && h <= HX1) { const B = C.bandas[p.id][par], i = Math.max(0, Math.min(TH.length - 1, Math.round(h)));
+        txt += (txt ? "<br>" : `<b>${fechaHora(TH[i])}</b><br>`) + `Modelo: <b>${fmtV(par, B.mejor[i])}</b> <span class="mut">(rango ${fmtV(par, B.p05[i])}–${fmtV(par, B.p95[i])})</span>`; }
+      if (txt) showTip(e, txt); else hideTip(); };
+    hit.onmouseleave = hideTip;
+  });
+  $("leyev").innerHTML = `<span>● medido (laboratorio ETFA${par === "ph" ? "; pH de terreno" : ""})</span><span>○ bajo el límite de detección</span><span style="color:var(--critical)">✕ excluido por control de calidad</span>${par === "mn" ? `<span style="color:var(--s2)">◇ estimado desde la conductividad</span>` : ""}<span><span class="sw" style="background:var(--s1)"></span>modelo, mejor ajuste</span><span><span class="sw" style="background:var(--s1);opacity:.3;height:10px"></span>rango del conjunto calibrado (5–95 %)</span><span><span class="sw" style="background:var(--s3)"></span>mediana 2026 antes del evento</span><span><span class="sw" style="border-top:2px dashed var(--critical);height:0;background:none"></span>${esc(u.nombre)} (${umbralTxt(u)})</span>`;
+  const ce = EV.ce;
+  $("cenota").innerHTML = par !== "mn" ? (par === "ph" ? "El pH simulado solo cuenta la acidez del H⁺ libre; la acidez de los metales disueltos (Fe, Cu, Al) no se modela, por eso el modelo tiende a dar pH más altos que los medidos durante la descarga." : "") :
+    `<b>Manganeso estimado desde la conductividad.</b> La sonda de terreno mide la conductividad muchas más veces que el laboratorio mide Mn. Durante el evento ambas se relacionan bien: log<sub>10</sub>Mn = a + b·log<sub>10</sub>CE, ajustada con los pares medidos en la misma muestra desde el 25-11 (${Object.entries(ce).filter(([, v]) => v.usar).map(([k, v]) => `${esc(k)}: R² ${nf(v.r2, 2)}, n=${v.n}, error típico ×${nf(10 ** v.s_log10, 2)}`).join("; ")}). Se aplica solo a lecturas sobre 1,5 veces la conductividad de fondo y dentro del rango ajustado. En Yerba Loca no sirve (R² ${nf(ce["YL-ASF"]?.r2, 2)}): su conductividad no depende del derrame. El PLS conduce más por mg de Mn que el agua neutralizada, así que en los episodios de PLS (25-11, 19-12) la estimación puede quedar alta.`;
+}
+
+// --- calibración
+function tablaCalibracion() {
+  const C = EV.calibracion;
+  $("calnota").innerHTML = `Montecarlo en dos rondas (${C.n_ronda.toLocaleString("es-CL")} combinaciones cada una, semilla ${C.semilla}): se sortean los parámetros desconocidos dentro de rangos amplios, se simulan las cuatro semanas y se comparan con todas las muestras de Mn y Cu en los cuatro puntos del río (error cuadrático medio en escala log). Se aceptan las ${C.aceptados} mejores combinaciones: el rango de la tabla y las bandas de los gráficos salen de ellas. El rango no es una probabilidad formal: muestra cuánto acotan las mediciones a cada parámetro. Error típico del mejor ajuste: ×${nf(10 ** C.puntaje_mejor, 2)} (una combinación al azar: ×${nf(10 ** C.puntaje_mediana_ronda1, 1)}).`;
+  const dec = (k, v) => k.startsWith("k_") ? nf(v, 3) : k.includes("_h") ? nf(v, 1) : nf(v, 2);
+  const hora = (k, v) => k === "rebalse_inicio_h" ? ` <span class="mut">(${fechaHora(v)})</span>` : "";
+  $("tcal").innerHTML = `<thead><tr><th>Parámetro</th><th>Rango probado</th><th>Aceptados (5–95 %)</th><th>Mejor ajuste</th></tr></thead><tbody>${Object.entries(C.parametros).map(([k, x]) =>
+    `<tr><td>${esc(x.nombre)}</td><td>${dec(k, x.min)}–${dec(k, x.max)}</td><td>${dec(k, x.p05)}–${dec(k, x.p95)}</td><td><b>${dec(k, x.mejor)}</b>${hora(k, x.mejor)}</td></tr>`).join("")}</tbody>`;
+  const err = {};
+  for (const [k, v] of Object.entries(C.error_por_punto)) { const [par, pu] = k.split("|"); (err[pu] ||= {})[par] = v; }
+  $("terr").innerHTML = `<thead><tr><th>Punto</th><th>Error típico Mn (mejor / mediana del conjunto)</th><th>Error típico Cu</th></tr></thead><tbody>${ES_PTOS.map(p => `<tr><td>${esc(p.nombre)}</td>${["mn", "cu"].map(par => { const e = (err[p.id] || {})[par]; return `<td>${e ? `×${nf(10 ** e.mejor, 2)} / ×${nf(10 ** e.mediana, 2)}` : "—"}</td>`; }).join("")}</tr>`).join("")}</tbody>`;
+  $("tqcsma").tBodies[0].innerHTML = EV.qc.map(x => `<tr><td>${esc(x.punto)}</td><td>${fecha(x.fecha)} ${esc(x.hora)}</td><td>${esc(P[x.parametro]?.nombre || x.parametro)}</td><td>${nf(x.valor, 2)}</td><td>${esc(x.motivo)}</td></tr>`).join("") || `<tr><td colspan="5">Ninguno</td></tr>`;
+}
 
 // ---------------- simulador: formulario
 const CAMPOS = [
@@ -209,20 +373,27 @@ $("fdesc").insertAdjacentHTML("beforeend", CAMPOS.map(([k, n, u, lo, hi, st]) =>
   `<div class="campo"><label for="d_acidez">Acidez adicional (meq/L)<span class="tag sup">supuesto</span></label><input type="number" id="d_acidez" min="0" max="1000" step="1" value="0"><small>El modelo solo cuenta la acidez del H⁺ libre (10<sup>−pH</sup>). La acidez de metales disueltos (Fe, Al, Cu) no se publica; si la conoces, súmala aquí.</small></div>`);
 const AP = D.modelo.aportes;
 $("frios").insertAdjacentHTML("beforeend", Object.keys(AP).map(n =>
-  `<div class="campo"><label for="q_${n}">${esc(D.fondos[n].nombre)}<span class="tag sup">supuesto</span></label><input type="number" id="q_${n}" min="0.05" max="200" step="0.1" value="${AP[n].Q}"></div>`).join("") +
-  `<small class="mut">${esc(D.notas.caudales)}</small>`);
-const TAG = {pub: "publicado", sup: "supuesto", sin: "sin dato"};
+  `<div class="campo"><label for="q_${n}">${esc(D.fondos[n].nombre)}<span class="tag ${n === "C-ARR" ? "sup" : "cal"}">${n === "C-ARR" ? "supuesto" : "calibrado"}</span></label><input type="number" id="q_${n}" min="0.05" max="200" step="0.05" value="${nf(AP[n].Q, 2).replace(",", ".")}"></div>`).join("") +
+  `<small class="mut">No hay aforos cargados para esos días: los caudales salen de la calibración (mejor ajuste) y el rango aceptado es amplio (tabla «Calibración del modelo»). El del Arrayán no afecta a ningún punto medido.</small>`);
+const TAG = {pub: "publicado", sup: "supuesto", sin: "sin dato", cal: "calibrado"};
 let preset = D.descarga_por_defecto;
-$("presets").innerHTML = Object.entries(D.presets).map(([k, p]) => `<button type="button" data-k="${k}">${esc(p.nombre)}</button>`).join("");
+const PRESETS = Object.assign({evento: {nombre: `Evento real ${fechaCorta(0)} → ${fechaCorta(D.evento.horas)} (calibrado)`}}, D.presets);
+$("presets").innerHTML = Object.entries(PRESETS).map(([k, p]) => `<button type="button" data-k="${k}">${esc(p.nombre)}</button>`).join("");
 function aplicarPreset(k) {
-  preset = k; const p = D.presets[k];
+  preset = k; const p = PRESETS[k], ev = k === "evento";
   for (const [c] of CAMPOS) {
-    const v = p[c]; $("d_" + c).value = v.v;
-    const t = $("t_" + c); t.className = "tag " + v.fuente; t.textContent = TAG[v.fuente];
+    const inp = $("d_" + c), t = $("t_" + c); inp.disabled = ev;
+    if (ev) { inp.value = ""; inp.placeholder = "serie"; t.className = "tag pub"; t.textContent = "datos SMA";
+      $("n_" + c).innerHTML = c === "Q_ls" ? "serie horaria: lo informado por el titular × factor calibrado, más lo no informado estimado (ver arriba)" : c === "duracion_h" ? `${fechaHora(0)} → ${fechaHora(D.evento.horas)}` : "muestra diaria del efluente o del PLS vigente en cada momento";
+      continue; }
+    const v = p[c]; inp.value = v.v; inp.placeholder = "";
+    t.className = "tag " + v.fuente; t.textContent = TAG[v.fuente];
     $("n_" + c).innerHTML = esc(v.nota || "") + (v.ref ? " · " + ref(v.ref) : "");
   }
+  $("d_acidez").disabled = ev; $("horas").disabled = ev;
+  $("horasnota").textContent = ev ? `fijo: ${D.evento.horas} h (${fechaHora(0)} → ${fechaHora(D.evento.horas)})` : "";
   $("presets").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
-  $("presetnota").textContent = "Puedes cambiar cualquier valor; al hacerlo pasa a ser tuyo.";
+  $("presetnota").textContent = ev ? "Reconstrucción del evento con los parámetros del mejor ajuste. Los caudales del río se pueden cambiar." : "Escenario hipotético: descarga constante desde la hora 0, sobre el río calibrado. Puedes cambiar cualquier valor; al hacerlo pasa a ser tuyo.";
   recalcular();
 }
 $("presets").onclick = e => { const b = e.target.closest("button"); if (b) aplicarPreset(b.dataset.k); };
@@ -237,15 +408,18 @@ const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 
 function recalcular() {
   const m = JSON.parse(JSON.stringify(D.modelo));
   for (const n in m.aportes) m.aportes[n].Q = Math.max(0.05, num("q_" + n));
-  m.horas = Math.min(120, Math.max(6, num("horas")));
-  m.descarga = {nodo: D.nodo_descarga, Q: Math.max(0, num("d_Q_ls")) / 1000, inicio_h: 0,
-    duracion_h: Math.max(0.01, num("d_duracion_h")),
-    comp: R.compDescarga(num("d_ph"), num("d_mn"), num("d_cu"), num("d_so4"), num("d_acidez"))};
-  if (m.descarga.Q === 0) m.descarga = null;
+  if (preset !== "evento") {
+    m.horas = Math.min(240, Math.max(6, num("horas"))); m.salida_min = 10;
+    m.descarga = {nodo: D.nodo_descarga, Q: Math.max(0, num("d_Q_ls")) / 1000, inicio_h: 0,
+      duracion_h: Math.max(0.01, num("d_duracion_h")),
+      comp: R.compDescarga(num("d_ph"), num("d_mn"), num("d_cu"), num("d_so4"), num("d_acidez"))};
+    if (m.descarga.Q === 0) m.descarga = null;
+  }
   const t0 = performance.now();
   try { S = R.simular(m); S.m = m; } catch (e) { $("calc").textContent = "No se pudo simular: " + e.message; return; }
   $("calc").textContent = `Calculado en ${nf((performance.now() - t0) / 1000, 1)} s · paso de tiempo ${nf(S.dt, 0)} s.`;
   $("slider").max = S.t_h.length - 1; ti = Math.min(ti, S.t_h.length - 1); $("slider").value = ti;
+  $("slider").setAttribute("aria-label", preset === "evento" ? "Fecha y hora" : "Tiempo desde el inicio de la descarga");
   dibujarSim();
 }
 const IDX = {alk: 0, dic: 1, mn: 2, cu: 3, so4: 4};
@@ -254,12 +428,13 @@ function valor(tramo, k, i) {      // valor del parámetro elegido en la celda i
   if (param === "ph") return R.phDesdeAlkDic(c[o(0)], c[o(1)], D.modelo.temperatura_c);
   return c[o(IDX[param])];
 }
-const celdaPunto = p => p.pos === "inicio" ? 0 : S.h[p.tramo].nx - 1;
+const celdaPunto = p => p.celda;
+const PSIM = ["SF-VTO", "SF-AYL", "RM-LA", "HUA"].map(id => D.evento.puntos.find(p => p.id === id));
+const etiquetaT = h => preset === "evento" ? fechaHora(h) : `${nf(h, 1)} h`;
 function seriePunto(p) { const i = celdaPunto(p); return S.t_h.map((_, k) => valor(p.tramo, k, i)); }
 
 // ---------------- selectores de parámetro y referencia
 $("selparam").innerHTML = Object.entries(P).map(([k, p]) => `<button type="button" data-p="${k}">${esc(p.nombre)}</button>`).join("");
-const refPorDefecto = p => Math.max(0, U[p].findIndex(u => u.id === (p === "mn" ? "planta" : p === "ph" ? "nsca" : "nch1333")));
 $("selparam").onclick = e => { const b = e.target.closest("button"); if (!b) return; param = b.dataset.p; refI = refPorDefecto(param); llenarRef(); dibujarSim(); };
 function llenarRef() {
   $("selref").innerHTML = U[param].map((u, i) => `<option value="${i}">${esc(u.nombre)} · ${umbralTxt(u)}</option>`).join("");
@@ -288,23 +463,33 @@ const sc = Math.min((MW - 120) / ((lon1 - lon0) * kx), (520 - mt - mb) / (lat1 -
 const ml = (MW - (lon1 - lon0) * kx * sc) / 2, MH = Math.round((lat1 - lat0) * sc + mt + mb);
 $("mapa").setAttribute("viewBox", `0 0 ${MW} ${MH}`);
 const X = lon => ml + (lon - lon0) * kx * sc, Y = lat => mt + (lat1 - lat) * sc;
+// posición a una fracción f del largo de un tramo (polilínea en pantalla)
+const GEO = {};
+for (const t of D.modelo.tramos) { const pts = t.coords.map(([lo, la]) => [X(lo), Y(la)]), acc = [0];
+  for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  GEO[t.id] = {pts, acc, L: acc[acc.length - 1]}; }
+function trozo(tid, f0, f1) {   // puntos de la polilínea entre las fracciones f0 y f1
+  const g = GEO[tid], a = f0 * g.L, b = f1 * g.L, out = [];
+  const en = d => { let i = 1; while (i < g.acc.length - 1 && g.acc[i] < d) i++; const s_ = (d - g.acc[i - 1]) / (g.acc[i] - g.acc[i - 1] || 1);
+    return [g.pts[i - 1][0] + s_ * (g.pts[i][0] - g.pts[i - 1][0]), g.pts[i - 1][1] + s_ * (g.pts[i][1] - g.pts[i - 1][1])]; };
+  out.push(en(a)); for (let i = 1; i < g.acc.length - 1; i++) if (g.acc[i] > a && g.acc[i] < b) out.push(g.pts[i]); out.push(en(b));
+  return out.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+}
 function dibujarMapa() {
   const u = U[param][refI]; let h = "";
   for (const t of D.modelo.tramos) {
-    const nx = S.h[t.id].nx, [[x0, y0], [x1, y1]] = t.coords.map(([lo, la]) => [X(lo), Y(la)]);
-    for (let i = 0; i < nx; i++) {
-      const v = valor(t.id, ti, i), f0 = i / nx, f1 = (i + 1) / nx;
-      h += `<line x1="${(x0 + f0 * (x1 - x0)).toFixed(1)}" y1="${(y0 + f0 * (y1 - y0)).toFixed(1)}" x2="${(x0 + f1 * (x1 - x0)).toFixed(1)}" y2="${(y0 + f1 * (y1 - y0)).toFixed(1)}" stroke="${color(v)}" stroke-width="12" stroke-linecap="butt" data-t="${t.id}" data-i="${i}"/>`;
-    }
+    const nx = S.h[t.id].nx;
+    for (let i = 0; i < nx; i++) h += `<polyline points="${trozo(t.id, i / nx, (i + 1) / nx)}" fill="none" stroke="${color(valor(t.id, ti, i))}" stroke-width="12" stroke-linecap="butt" data-t="${t.id}" data-i="${i}"/>`;
   }
   // celdas sobre el umbral: borde
   for (const t of D.modelo.tramos) {
-    const nx = S.h[t.id].nx, [[x0, y0], [x1, y1]] = t.coords.map(([lo, la]) => [X(lo), Y(la)]);
-    for (let i = 0; i < nx; i++) if (fuera(u, valor(t.id, ti, i))) {
-      const f0 = i / nx, f1 = (i + 1) / nx;
-      h += `<line x1="${(x0 + f0 * (x1 - x0)).toFixed(1)}" y1="${(y0 + f0 * (y1 - y0)).toFixed(1)}" x2="${(x0 + f1 * (x1 - x0)).toFixed(1)}" y2="${(y0 + f1 * (y1 - y0)).toFixed(1)}" stroke="var(--critical)" stroke-width="2" transform="translate(9,0)" pointer-events="none"/>`;
-    }
+    const nx = S.h[t.id].nx;
+    for (let i = 0; i < nx; i++) if (fuera(u, valor(t.id, ti, i)))
+      h += `<polyline points="${trozo(t.id, i / nx, (i + 1) / nx)}" fill="none" stroke="var(--critical)" stroke-width="2" transform="translate(9,0)" pointer-events="none"/>`;
   }
+  // puntos de monitoreo SMA
+  for (const p of D.evento.puntos.filter(p => p.con_datos)) { const nx = S.h[p.tramo].nx, xy = trozo(p.tramo, (p.celda + 0.5) / nx, (p.celda + 0.5) / nx).split(" ")[0].split(",").map(Number);
+    h += `<rect x="${xy[0] - 5}" y="${xy[1] - 5}" width="10" height="10" fill="var(--surface-1)" stroke="currentColor" stroke-width="2"><title>Punto de monitoreo ${esc(p.id)}: ${esc(p.nombre)}</title></rect>`; }
   // nodos de la parte baja (cercanos entre sí): etiquetas en una fila inferior con líneas guía
   const yb = Y(lat0) + 6, bajos = Object.entries(ND).filter(([, n]) => Y(n.lat) > Y(lat0) - (Y(lat0) - Y(lat1)) * 0.25).sort((a, b) => a[1].lon - b[1].lon);
   const slot = (MW - 40) / Math.max(1, bajos.length);
@@ -315,17 +500,17 @@ function dibujarMapa() {
     let lx = x + 16, ly = y + 5, anc = "start";
     if (j >= 0) { lx = 20 + j * slot + 8; ly = yb + 48; h += `<polyline points="${x},${y + 7} ${x},${yb + 14} ${lx - 4},${yb + 30} ${lx - 4},${ly - 12}" fill="none" stroke="currentColor" opacity=".35"/>`; }
     h += `<circle cx="${x}" cy="${y}" r="${desc ? 9 : 6}" fill="${desc ? "var(--critical)" : "var(--surface-1)"}" stroke="currentColor" stroke-width="2"/>`;
-    h += `<text x="${lx}" y="${ly}" font-size="14" font-weight="${desc ? 800 : 600}" text-anchor="${anc}"><title>${esc(n.nombre)} (DGA ${n.codigo})</title>${esc(n.corto)}</text>`;
+    h += `<text x="${lx}" y="${ly}" font-size="14" font-weight="${desc ? 800 : 600}" text-anchor="${anc}"><title>${esc(n.nombre)}</title>${esc(n.corto)}</text>`;
     if (ap) h += `<text x="${lx}" y="${ly + 17}" font-size="12" opacity=".7" text-anchor="${anc}">${esc(ap)}</text>`;
   }
   $("mapa").innerHTML = h;
-  $("tnow").textContent = `${nf(S.t_h[ti], 1)} h`;
+  $("tnow").textContent = etiquetaT(S.t_h[ti]);
 }
 $("mapa").addEventListener("mousemove", e => {
-  const l = e.target.closest("line[data-t]"); if (!l) return hideTip();
+  const l = e.target.closest("[data-t]"); if (!l) return hideTip();
   const t = D.modelo.tramos.find(x => x.id === l.dataset.t), i = +l.dataset.i, h = S.h[t.id];
   const km = D.modelo.tramos.slice(0, D.modelo.tramos.indexOf(t)).reduce((s, x) => s + x.largo_m, 0) / 1000 + (i + 0.5) * h.dx / 1000;
-  showTip(e, `<b>${esc(t.rio)}</b>, km ${nf(km, 1)} desde la descarga<br>${esc(P[param].nombre)}: <b>${fmtV(param, valor(t.id, ti, i))}</b> ${esc(P[param].unidad)}<br><span class="mut">Q ${nf(h.Q, 1)} m³/s · v ${nf(h.U, 2)} m/s · a las ${nf(S.t_h[ti], 1)} h</span>`);
+  showTip(e, `<b>${esc(t.rio)}</b>, km ${nf(km, 1)} desde la descarga<br>${esc(P[param].nombre)}: <b>${fmtV(param, valor(t.id, ti, i))}</b> ${esc(P[param].unidad)}<br><span class="mut">Q ${nf(h.Q, 1)} m³/s · v ${nf(h.U, 2)} m/s · ${etiquetaT(S.t_h[ti])}</span>`);
 });
 $("mapa").addEventListener("mouseleave", hideTip);
 function dibujarLeyenda() {
@@ -334,7 +519,7 @@ function dibujarLeyenda() {
   if (param === "ph") g = `<span>pH</span><svg width="200" height="26" aria-hidden="true">${[...Array(60)].map((_, i) => `<rect x="${i * 3.3}" y="2" width="3.4" height="10" fill="${color(3 + 6 * i / 59)}"/>`).join("")}${[3, 5, 7, 9].map(v => `<text x="${(v - 3) / 6 * 197}" y="24" font-size="11" text-anchor="middle">${v}</text>`).join("")}</svg>`;
   else { const [a, b] = LOG[param];
     g = `<span>${esc(P[param].nombre)} (mg/L, escala log)</span><svg width="250" height="26" aria-hidden="true">${[...Array(60)].map((_, i) => `<rect x="${12 + i * 3.7}" y="2" width="3.8" height="10" fill="${color(10 ** (a + (b - a) * i / 59))}"/>`).join("")}${[...Array(b - a + 1)].map((_, j) => `<text x="${12 + j / (b - a) * 222}" y="24" font-size="11" text-anchor="middle">${(10 ** (a + j)).toLocaleString("es-CL")}</text>`).join("")}</svg>`; }
-  $("leyenda").innerHTML = g + `<span><span class="sw" style="background:var(--critical)"></span>fuera de ${esc(u.nombre)} (${umbralTxt(u)})</span><span>● descarga (aprox.)</span>`;
+  $("leyenda").innerHTML = g + `<span><span class="sw" style="background:var(--critical)"></span>fuera de ${esc(u.nombre)} (${umbralTxt(u)})</span><span>● descarga · ■ punto de monitoreo SMA</span>`;
   $("refnota").textContent = `${u.tipo} · ${u.estado}`;
 }
 
@@ -351,7 +536,7 @@ function graficoLineas(svg, xs, series, opt) {
   let g = "";
   const ticks = opt.log ? [...Array(Math.floor(hi) - Math.ceil(lo) + 1)].map((_, i) => 10 ** (Math.ceil(lo) + i)) : niceTicks(lo, hi, 5);
   for (const v of ticks) g += `<line x1="${l}" x2="${W - r}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--grid)"/><text x="${l - 6}" y="${yy(v) + 4}" font-size="11" text-anchor="end" opacity=".75">${opt.log ? nf(v, v < 1 ? Math.round(-Math.log10(v)) : 0) : nf(v, opt.dec)}</text>`;
-  for (const v of niceTicks(xs[0], xs[xs.length - 1], 6)) g += `<text x="${xx(v)}" y="${H - 12}" font-size="11" text-anchor="middle" opacity=".75">${nf(v, 0)} h</text>`;
+  for (const v of (opt.fechas ? ticksDias(xs[0], xs[xs.length - 1], 3) : niceTicks(xs[0], xs[xs.length - 1], 6))) g += `<text x="${xx(v)}" y="${H - 12}" font-size="11" text-anchor="middle" opacity=".75">${opt.fechas ? fechaCorta(v) : nf(v, 0) + " h"}</text>`;
   for (const ln of opt.lineas) { const y = yy(ln.v); if (y < t || y > H - b) continue;
     g += `<line x1="${l}" x2="${W - r}" y1="${y}" y2="${y}" stroke="currentColor" stroke-dasharray="5 4" opacity=".6"/><text x="${W - r + 6}" y="${y + 4}" font-size="11" opacity=".8">${esc(ln.txt)}</text>`; }
   const ends = [];
@@ -371,25 +556,25 @@ function graficoLineas(svg, xs, series, opt) {
     const x = xs[0] + (p.x - l) / (W - l - r) * (xs[xs.length - 1] - xs[0]);
     let i = 0; for (let k = 1; k < xs.length; k++) if (Math.abs(xs[k] - x) < Math.abs(xs[i] - x)) i = k;
     cur.setAttribute("x1", xx(xs[i])); cur.setAttribute("x2", xx(xs[i])); cur.setAttribute("visibility", "visible");
-    showTip(e, `<b>${nf(xs[i], 1)} h</b><br>` + series.map((s, j) => `<span class="sw" style="background:var(${SER[j]})"></span>${esc(s.nombre)}: <b>${fmtV(param, s.y[i])}</b>`).join("<br>")); };
+    showTip(e, `<b>${etiquetaT(xs[i])}</b><br>` + series.map((s, j) => `<span class="sw" style="background:var(${SER[j]})"></span>${esc(s.nombre)}: <b>${fmtV(param, s.y[i])}</b>`).join("<br>")); };
   hit.onmouseleave = () => { cur.setAttribute("visibility", "hidden"); hideTip(); };
 }
 function niceTicks(a, b, n) { const st = 10 ** Math.floor(Math.log10((b - a) / n)), err = (b - a) / n / st, s = st * (err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1);
   const out = []; for (let v = Math.ceil(a / s) * s; v <= b + 1e-9; v += s) out.push(+v.toFixed(10)); return out; }
 
 function dibujarSerie() {
-  const u = U[param][refI], ser = D.puntos.map(p => ({nombre: p.corto, largo: p.nombre, y: seriePunto(p)}));
+  const u = U[param][refI], ser = PSIM.map(p => ({nombre: p.corto, largo: p.nombre, y: seriePunto(p)}));
   const lineas = u.rango ? [{v: u.rango[0], txt: `${u.nombre} mín`}, {v: u.rango[1], txt: `${u.nombre} máx`}] : [{v: u.max, txt: u.nombre}];
   $("titserie").textContent = `${P[param].nombre}${P[param].unidad ? " (" + P[param].unidad + ")" : ""} simulado en los puntos de control`;
-  graficoLineas($("serie"), S.t_h, ser, {lineas, log: param !== "ph", dec: param === "ph" ? 1 : 2, marca: S.t_h[ti]});
+  graficoLineas($("serie"), S.t_h, ser, {lineas, log: param !== "ph", dec: param === "ph" ? 1 : 2, marca: S.t_h[ti], fechas: preset === "evento"});
   $("leyserie").innerHTML = ser.map((s, j) => `<span><span class="sw" style="background:var(${SER[j]})"></span>${esc(s.largo)}</span>`).join("");
   // tabla
   const dt = S.t_h[1] - S.t_h[0], ph = param === "ph";
-  $("tkpi").tHead.innerHTML = `<tr><th>Punto de control</th><th>Fondo</th><th>${ph ? "Mínimo" : "Máximo"}</th><th>A las</th><th>Primer cruce del umbral</th><th>Horas fuera de ${esc(u.nombre)}</th></tr>`;
+  $("tkpi").tHead.innerHTML = `<tr><th>Punto (modelo)</th><th>Inicio</th><th>${ph ? "Mínimo" : "Máximo"}</th><th>Cuándo</th><th>Primer cruce del umbral</th><th>Horas fuera de ${esc(u.nombre)}</th></tr>`;
   $("tkpi").tBodies[0].innerHTML = ser.map(s => {
     const y = s.y, ext = ph ? Math.min(...y) : Math.max(...y), k = y.indexOf(ext), out = y.filter(v => fuera(u, v)).length * dt;
     const ini = y.findIndex(v => fuera(u, v));
-    return `<tr><td>${esc(s.largo)}</td><td>${fmtV(param, y[0])}</td><td>${fmtV(param, ext)}</td><td>${nf(S.t_h[k], 1)} h</td><td>${ini < 0 ? "no cruza" : ini === 0 ? "ya fuera sin descarga" : nf(S.t_h[ini], 1) + " h"}</td><td class="${out > 0 ? "sobre" : ""}">${nf(out, 1)}</td></tr>`; }).join("");
+    return `<tr><td>${esc(s.largo)}</td><td>${fmtV(param, y[0])}</td><td>${fmtV(param, ext)}</td><td>${etiquetaT(S.t_h[k])}</td><td>${ini < 0 ? "no cruza" : ini === 0 ? "ya fuera sin descarga" : etiquetaT(S.t_h[ini])}</td><td class="${out > 0 ? "sobre" : ""}">${nf(out, 1)}</td></tr>`; }).join("");
 }
 function dibujarSim() { if (!S) return; llenarRef(); dibujarMapa(); dibujarLeyenda(); dibujarSerie(); }
 $("slider").oninput = () => { ti = +$("slider").value; dibujarMapa(); dibujarSerie(); };
@@ -473,15 +658,17 @@ const QC = codigos.flatMap(c => EST[c].qc.map(x => ({c, ...x})));
 $("tqc").tBodies[0].innerHTML = QC.map(x => `<tr><td>${esc(EST[x.c].nombre)}</td><td>${fecha(x.fecha)}</td><td>${esc(P[x.parametro]?.nombre || x.parametro)}</td><td>${x.valor}</td><td>${esc(x.motivo)}</td></tr>`).join("") || `<tr><td colspan="5">Ninguno</td></tr>`;
 
 // ---------------- fondo, supuestos, fuentes
-$("fondonota").textContent = D.notas.fondo;
-$("tfondo").tBodies[0].innerHTML = Object.values(D.fondos).map(f => `<tr><td>${esc(f.nombre)}</td><td>${f.estacion}</td><td>${fecha(f.desde)} – ${fecha(f.hasta)}</td><td>${nf(f.ph)} <span class="mut">(n=${f.n.ph})</span></td><td>${nf(f.alk, 2)} meq/L</td><td>${f.alk_medida == null ? "—" : nf(f.alk_medida, 2) + " meq/L"} <span class="mut">(n=${f.n.alk})</span></td><td>${fmtV("mn", f.mn)} <span class="mut">(n=${f.n.mn})</span></td><td>${fmtV("cu", f.cu)}</td><td>${fmtV("so4", f.so4)}</td></tr>`).join("");
+$("fondonota").textContent = "Composición de cada aporte sin derrame. Para el San Francisco y el Yerba Loca, mediana de las muestras SMA del 21 al 24 de noviembre (antes del rebalse); para el Molina y el Arrayán, que no tienen punto SMA, mediana DGA de noviembre a febrero 2016–2025. La alcalinidad y el carbono inorgánico se calculan desde el pH con pCO₂ = 10⁻³ atm. El San Francisco ya trae Mn y Cu de la faena antes del evento.";
+$("tfondo").tBodies[0].innerHTML = Object.entries(D.fondos).map(([n, f]) => `<tr><td>${esc(f.nombre)}</td><td class="mut" style="text-align:left">${esc(f.nota)}</td><td>${nf(D.modelo.aportes[n].Q, 2)} m³/s</td><td>${nf(f.ph)}</td><td>${nf(f.alk, 2)} meq/L</td><td>${fmtV("mn", f.mn)}</td><td>${fmtV("cu", f.cu)}</td><td>${fmtV("so4", f.so4)}</td></tr>`).join("");
 const SUP = [
-  D.notas.red,
-  D.modelo.nodos[D.nodo_descarga].nota,
-  "El caudal, el ancho y la profundidad de cada tramo salen de una geometría hidráulica tipo Leopold y Maddock con coeficientes ilustrativos; la dispersión, de la fórmula de Fischer (1979). La pendiente se calcula con las altitudes de las estaciones DGA.",
-  "Todas las sustancias se transportan como conservativas: no se modela la precipitación de manganeso o cobre, la sorción en sedimentos ni la desgasificación de CO₂. Para los metales, el resultado es una cota superior.",
-  "La acidez de la descarga es solo la del H⁺ libre más la acidez adicional que ingreses; la acidez de los metales disueltos no se publica. Con pH bajo, el efecto real sobre el pH del río puede ser mayor.",
-  "El caudal de la descarga se suma al del río durante toda la simulación (hidráulica permanente). Las bocatomas y canales no se modelan.",
+  "Red: tramos rectos (sinuosidad " + nf(D.modelo.sinuosidad, 2) + ") entre el punto de descarga del efluente, los puntos de monitoreo SMA y las estaciones DGA. Altitudes: estaciones DGA; las de la descarga y Paso Marchant son supuestas.",
+  "El punto RCA «Río Mapocho en Los Almendros» (RM-LA) está, según sus coordenadas, en la junta del San Francisco con el Molina, unos 5 km aguas arriba de la estación DGA del mismo nombre; su dilución indica que está bajo la junta.",
+  "El caudal, el ancho y la profundidad de cada tramo salen de una geometría hidráulica tipo Leopold y Maddock con coeficientes ilustrativos; la dispersión, de la fórmula de Fischer (1979) multiplicada por un factor calibrado.",
+  "Mn y Cu se pierden a una tasa de primer orden calibrada (precipitación, sorción); el sulfato se transporta como conservativo. El SO₄ del efluente no se mide: se estima con la razón SO₄/Mn en Túnel Ortiga (agua neutralizada) o del control de proceso (PLS).",
+  "La acidez de la descarga es solo la del H⁺ libre; la acidez de los metales disueltos no se modela. Por eso el pH simulado durante la descarga tiende a quedar más alto que el medido.",
+  "La hidráulica es permanente: el caudal máximo de la descarga se suma siempre al del río. Cuando la descarga real es menor, la dilución queda algo sobreestimada; la calibración lo compensa en parte.",
+  "El caudal informado es un promedio de 14:00 a 14:00: el modelo no puede ubicar los cortes de la descarga dentro del día (por ejemplo, el 06-12 a las 08:20 el río ya estaba bajo).",
+  "Aguas abajo de RM-LA (Los Almendros DGA, Hualtatas) no hay mediciones del evento: ahí el modelo extrapola. Las bocatomas y canales no se modelan.",
   "La temperatura del agua se fija en " + nf(D.modelo.temperatura_c, 0) + " °C.",
   "Los umbrales de agua potable (NCh 409) aplican al agua entregada por las plantas, no al río; se muestran como referencia.",
 ];
@@ -492,22 +679,26 @@ $("fuentes").innerHTML = `
 <h3>Datos</h3>
 <ul>
 <li><b>${esc(dga.fuente)}</b>, <a href="${esc(dga.url)}" target="_blank" rel="noopener">${esc(dga.url)}</a>. Archivo <code>${esc(dga.archivo)}</code>, SHA-256 <code>${esc(dga.sha256_archivo.slice(0, 16))}…</code>, ${dga.filas_base.toLocaleString("es-CL")} mediciones nacionales hasta el ${fecha(dga.ultima_fecha_base)}; se usan ${dga.filas_extraidas.toLocaleString("es-CL")} de las estaciones ${dga.prefijos_estacion.join(", ")}… (extraído el ${fecha(dga.extraido)}).</li>
-<li>Coordenadas y altitudes de los nodos: las mismas estaciones DGA.</li>
+<li><b>Superintendencia del Medio Ambiente, SNIFA</b>: <a href="${esc(D.evento.ficha.url)}" target="_blank" rel="noopener">medida provisional MP-016-2026</a>, ${D.evento.ficha.n_documentos} documentos (consultados el ${fecha(D.evento.ficha.consultado)}): reportes diarios del titular con planillas de monitoreo en formato SMA (laboratorio ETFA Centro de Ecología Aplicada) y balances de agua. Se descargan con <code>scripts/bajar_sma.py</code>, que respeta el límite del sitio (10 descargas por minuto), y se consolidan con <code>scripts/extraer_sma.py</code>.</li>
+<li>Coordenadas: puntos SMA (UTM 19S de las planillas) y estaciones DGA.</li>
 <li>Cifras del evento: ${Object.keys(D.referencias).map(ref).join(" · ")}.</li>
 </ul>
 <h3>Cómo reconstruir esta página</h3>
 <p class="mut">Código en git, commit <code>${esc(pr.commit)}</code>; Python ${esc(pr.versiones.python)}, numpy ${esc(pr.versiones.numpy)}, pyproj ${esc(pr.versiones.pyproj)} (versiones fijadas en <code>uv.lock</code>). La simulación del navegador usa el mismo algoritmo que <code>riosim/red.py</code>; un test verifica que den lo mismo.</p>
 <pre><code>uv sync
 uv run python scripts/extraer_dga.py calidad_agua_historico.zip
+uv run python scripts/bajar_sma.py && uv run python scripts/extraer_sma.py
+uv run python scripts/calibrar.py        # unos minutos; semilla fija
 uv run python scripts/build.py
 uv run --group dev pytest</code></pre>
 <details><summary>Hash de cada entrada</summary><table>${Object.entries(pr.entradas).map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td><code>${v}</code></td></tr>`).join("")}</table></details>`;
 
 // ---------------- inicio
 llenarHref(); fijarFechas(); dibujarHist();
+dibujarCaudal(); evrefI = refPorDefecto(evpar); dibujarPaneles(); tablaCalibracion();
 llenarRef();
 aplicarPreset(preset);
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { dibujarSim(); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { dibujarSim(); dibujarCaudal(); dibujarPaneles(); });
 }
 </script>
 </body>

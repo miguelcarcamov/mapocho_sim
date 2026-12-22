@@ -1,0 +1,330 @@
+"""Modelo del evento real (24-11 al 20-12-2026) con los datos entregados a la SMA.
+
+Entradas (todas en data/):
+  sma/mediciones.csv   muestras de laboratorio acreditado (ETFA) y terreno, por punto y hora
+  sma/descargas.csv    caudal estimado por el titular hacia el río San Francisco, por intervalo
+  sma/puntos.json      coordenadas de los puntos de monitoreo
+  evento.json          red, supuestos y rangos de los parámetros a calibrar
+
+El tiempo del modelo se cuenta en horas desde T0 (inicio del primer intervalo del balance).
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import json
+import math
+import statistics as st
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+from .quimica import alk_dic_desde_ph_pco2
+from .red import ESPECIES, comp_descarga, largo_m
+
+RAIZ = Path(__file__).resolve().parents[1]
+
+
+def horas(t0: dt.datetime, fecha: str, hora: str = "") -> float:
+    t = dt.datetime.fromisoformat(f"{fecha}T{hora or '12:00'}")
+    return (t - t0).total_seconds() / 3600.0
+
+
+class Evento:
+    def __init__(self, raiz: Path = RAIZ):
+        self.raiz = Path(raiz)
+        self.cfg = json.loads((self.raiz / "data" / "evento.json").read_text())
+        self.t0 = dt.datetime.fromisoformat(self.cfg["t0"])
+        self.puntos = json.loads((self.raiz / "data" / "sma" / "puntos.json").read_text())
+        self._lee_mediciones()
+        self._lee_descargas()
+
+    # ---------------------------------------------------------------- datos
+    def _lee_mediciones(self):
+        """Promedia réplicas (mismo punto, fecha, hora, parámetro, grupo). Aplica el control de calidad."""
+        g = defaultdict(list)
+        with open(self.raiz / "data" / "sma" / "mediciones.csv") as fh:
+            for r in csv.DictReader(fh):
+                g[(r["punto"], r["fecha"], r["hora"], r["parametro"], r["grupo"])].append(r)
+        self.med, self.qc = [], []
+        for (pu, f, h, pa, gr), rs in g.items():
+            cens = any(r["indicador"] != "=" for r in rs)
+            v = st.mean(float(r["valor"]) for r in rs)
+            m = dict(punto=pu, fecha=f, hora=h, parametro=pa, grupo=gr, valor=v, censurado=cens,
+                     n=len(rs), documento=rs[0]["documento"], informe=rs[0]["informe"])
+            motivo = self._control(m)
+            if motivo:
+                self.qc.append(dict(m, motivo=motivo))
+                m["qc"] = motivo
+            self.med.append(m)
+
+    def _control(self, m) -> str:
+        for regla in self.cfg["control_calidad"]:
+            if all(m.get(k) == v for k, v in regla["si"].items()):
+                return regla["motivo"]
+        if m["parametro"] == "ph" and not (0 < m["valor"] < 14):
+            return "pH fuera de 0–14"
+        return ""
+
+    def serie(self, punto, parametro, grupo="laboratorio", desde="", hasta="9999", con_qc=False):
+        out = [m for m in self.med if m["punto"] == punto and m["parametro"] == parametro and m["grupo"] == grupo
+               and desde <= m["fecha"] <= hasta and (con_qc or not m.get("qc"))]
+        return sorted(out, key=lambda m: (m["fecha"], m["hora"]))
+
+    def _lee_descargas(self):
+        with open(self.raiz / "data" / "sma" / "descargas.csv") as fh:
+            filas = list(csv.DictReader(fh))
+        self.descargas_todas = filas
+        ult = max(int(r["documento"]) for r in filas)
+        self.doc_descarga = ult
+        self.descargas = [r for r in filas if int(r["documento"]) == ult and r["resumen"] == "0"]
+
+    def composicion(self, tipo: str, t_h: float) -> dict:
+        """Muestra del efluente (o del PLS) vigente al tiempo t_h: la última anterior, o la primera."""
+        c = self.cfg["fuentes"][tipo]
+        if "fija" in c:
+            x = c["fija"]
+            return dict(x, fuente=c["nota"])
+        pu = c["punto"]
+        muestras = defaultdict(dict)
+        for m in self.med:
+            if m["punto"] == pu and m["grupo"] == "laboratorio" and m["parametro"] in ("mn", "cu", "ph", "so4") and not m.get("qc"):
+                muestras[(m["fecha"], m["hora"])][m["parametro"]] = m["valor"]
+        claves = sorted(k for k, v in muestras.items() if {"mn", "cu", "ph"} <= set(v))
+        previas = [k for k in claves if horas(self.t0, *k) <= t_h]
+        k = previas[-1] if previas else claves[0]
+        x = muestras[k]
+        if "so4" in x:
+            so4 = x["so4"]
+        elif "so4_razon_fija" in c:
+            so4 = x["mn"] * c["so4_razon_fija"]
+        else:
+            so4 = x["mn"] * self.razon_so4_mn(**c["so4_desde_razon"])
+        return dict(ph=x["ph"], mn=x["mn"], cu=x["cu"], so4=so4,
+                    fuente=f"{pu} {k[0]} {k[1]}".strip() + ("" if previas else " (primera muestra, anterior a ella se supone igual)"))
+
+    def razon_so4_mn(self, punto, desde, hasta) -> float:
+        """Mediana de (SO4 − fondo)/(Mn − fondo) en un punto durante la descarga: ambos vienen de ella."""
+        f = self.fondo("sf")
+        mn = {(m["fecha"], m["hora"]): m["valor"] for m in self.serie(punto, "mn", desde=desde, hasta=hasta)}
+        r = [(m["valor"] - f["so4"]) / (mn[(m["fecha"], m["hora"])] - f["mn"])
+             for m in self.serie(punto, "so4", desde=desde, hasta=hasta)
+             if (m["fecha"], m["hora"]) in mn and mn[(m["fecha"], m["hora"])] > 5 * f["mn"]]
+        return float(np.median(r))
+
+    # ---------------------------------------------------------------- red
+    def nodos(self):
+        out = {}
+        for k, n in self.cfg["nodos"].items():
+            lon, lat = (self.puntos[n["punto_sma"]]["lon"], self.puntos[n["punto_sma"]]["lat"]) if "punto_sma" in n else (n["lon"], n["lat"])
+            out[k] = dict(n, lon=lon, lat=lat)
+        return out
+
+    def fondo(self, aporte) -> dict:
+        """Composición del aporte: mediana antes del evento en el punto SMA indicado, o valores fijos."""
+        a = self.cfg["aportes"][aporte]
+        if "fija" in a:
+            x = dict(a["fija"])
+        else:
+            x = {}
+            for p in ("mn", "cu", "so4"):
+                v = [m["valor"] for m in self.serie(a["punto_sma"], p, desde=a["desde"], hasta=a["hasta"])]
+                x[p] = float(np.median(v))
+            x["ph"] = float(np.median([m["valor"] for m in self.serie(a["punto_sma"], "ph", "terreno", a["desde"], a["hasta"])]))
+        alk, dic = alk_dic_desde_ph_pco2(x["ph"], 10 ** self.cfg["log10_pco2_atm"], self.cfg["temperatura_c"])
+        return dict(alk=float(alk), dic=float(dic), mn=x["mn"], cu=x["cu"], so4=x["so4"], ph=x["ph"])
+
+    def fuentes_descarga(self, p: dict) -> list[dict]:
+        """Fuentes que llegan al río, cada una con Q(t) por bloque horario (vector del lote) y composición.
+
+        - informada: intervalos del último balance del titular × `factor`.
+        - rebalse: pulso de PLS del 25-11 (no informado): inicio, duración y caudal calibrados.
+        - no_informada: agua neutralizada a caudal constante desde el fin del rebalse hasta el 27-11 14:00.
+        - residual: desde el 07-12 14:00, Q_res·exp(−(t−t_res)/τ) con composición de agua neutralizada:
+          representa lo que la descarga informada no explica (filtraciones no informadas o removilización
+          de Mn depositado en el cauce; con estos datos no se distinguen).
+        """
+        cfg = self.cfg
+        H = int(cfg["horas"])
+        bloques = np.arange(H, dtype=float)
+        f = np.asarray(p.get("factor", 1.0), float)
+        out = []
+
+        def solape(a, b, ini, fin):
+            return np.clip(np.minimum(fin, b) - np.maximum(ini, a), 0, 1)
+
+        for r in self.descargas:
+            q = float(r["descarga_sf"] or 0) / 1000.0
+            if q <= 0:
+                continue
+            a, b = horas(self.t0, *r["inicio"].split("T")), horas(self.t0, *r["fin"].split("T"))
+            tipo = "pls" if any(x["desde"] <= r["inicio"] < x["hasta"] for x in cfg["intervalos_pls"]) else "neutralizada"
+            c = self.composicion(tipo, (a + b) / 2)
+            fuente = c.pop("fuente")
+            out.append(dict(nombre="informada", tipo=tipo, fuente=fuente, comp=comp_descarga(c["ph"], c["mn"], c["cu"], c["so4"]),
+                            crudo=c, inicio_h=a, fin_h=b, q=lambda h0, a=a, b=b, q=q: q * f * solape(h0, h0 + 1, a, b)))
+        if "rebalse_Q" in p:
+            w0, w1 = (horas(self.t0, *x.split("T")) for x in cfg["rebalse"]["ventana"])
+            ini = np.asarray(p["rebalse_inicio_h"], float)
+            fin = ini + np.asarray(p["rebalse_duracion_h"], float)
+            cp = self.composicion("pls_rebalse", w0)
+            out.append(dict(nombre="rebalse", tipo="pls", fuente=cp.pop("fuente"), crudo=cp, estimado=True,
+                            comp=comp_descarga(cp["ph"], cp["mn"], cp["cu"], cp["so4"]),
+                            q=lambda h0: np.asarray(p["rebalse_Q"], float) * solape(h0, h0 + 1, ini, fin)))
+            cn = self.composicion("neutralizada", w0)
+            out.append(dict(nombre="no_informada", tipo="neutralizada", fuente=cn.pop("fuente"), crudo=cn, estimado=True,
+                            comp=comp_descarga(cn["ph"], cn["mn"], cn["cu"], cn["so4"]),
+                            q=lambda h0: np.asarray(p.get("no_informada_Q", 0.0), float) * solape(h0, h0 + 1, fin, w1)))
+        if "residual_Q" in p:
+            tr = horas(self.t0, *cfg["residual"]["desde"].split("T"))
+            cr = self.composicion("neutralizada", tr)
+            q0, tau = np.asarray(p["residual_Q"], float), np.asarray(p["residual_tau_h"], float)
+            out.append(dict(nombre="residual", tipo="neutralizada", fuente=cr.pop("fuente"), crudo=cr, estimado=True,
+                            comp=comp_descarga(cr["ph"], cr["mn"], cr["cu"], cr["so4"]),
+                            q=lambda h0: q0 * np.exp(-max(0.0, h0 + 0.5 - tr) / tau) * solape(h0, h0 + 1, tr, H)))
+        return out
+
+    def serie_descarga(self, p: dict) -> list[dict]:
+        """Bloques horarios con el caudal total (vector del lote) y la composición de la mezcla de fuentes.
+        Cada bloque trae también el caudal de cada fuente (`partes`), para graficar."""
+        fuentes = self.fuentes_descarga(p)
+        serie = []
+        for h0 in range(int(self.cfg["horas"])):
+            qt = 0.0
+            masa = {e: 0.0 for e in ESPECIES}
+            partes = {}
+            for fu in fuentes:
+                q = np.asarray(fu["q"](float(h0)), float)
+                if not np.any(q > 0):
+                    continue
+                qt = qt + q
+                partes[fu["nombre"]] = partes.get(fu["nombre"], 0.0) + q
+                for e in ESPECIES:
+                    masa[e] = masa[e] + q * fu["comp"][e]
+            if not partes:
+                continue
+            qt = np.asarray(qt, float)
+            seguro = np.where(qt > 0, qt, 1.0)
+            serie.append(dict(inicio_h=float(h0), fin_h=float(h0 + 1), Q=qt,
+                              comp={e: np.asarray(masa[e], float) / seguro for e in ESPECIES}, partes=partes))
+        return serie
+
+    def modelo(self, p: dict, lote: int | None = None, hasta: str | None = None) -> dict:
+        """Diccionario para red.Red. `p` trae los parámetros (escalares o vectores si hay lote).
+        Con `hasta` = id de nodo se recorta la red (para calibrar más rápido)."""
+        cfg, nodos = self.cfg, self.nodos()
+        tramos = []
+        for t in cfg["tramos"]:
+            coords = [[nodos[t["de"]]["lon"], nodos[t["de"]]["lat"]]] + \
+                     [[self.puntos[v]["lon"], self.puntos[v]["lat"]] for v in t.get("pasa_por", [])] + \
+                     [[nodos[t["a"]]["lon"], nodos[t["a"]]["lat"]]]
+            L = largo_m(coords, cfg["sinuosidad"])
+            z0, z1 = nodos[t["de"]]["z"], nodos[t["a"]]["z"]
+            tramos.append(dict(id=t["id"], de=t["de"], a=t["a"], coords=coords, largo_m=L, pendiente=max((z0 - z1) / L, 1e-4)))
+        if hasta:
+            keep, n = [], hasta
+            ids = {t["a"]: t for t in tramos}
+            orden = []
+            while n in ids:
+                orden.append(ids[n]); n = ids[n]["de"]
+            # todo lo que drena al nodo `hasta` (y el primer tramo bajo él si se pide observar ahí)
+            sale = {t["de"]: t for t in tramos}
+            def drena(nodo):
+                while nodo in sale:
+                    if nodo == hasta:
+                        return True
+                    nodo = sale[nodo]["a"]
+                return nodo == hasta
+            keep = [t for t in tramos if drena(t["de"]) and t["de"] != hasta]
+            if hasta in sale:
+                keep.append(sale[hasta])
+            tramos = keep
+        usados = {t["de"] for t in tramos} | {t["a"] for t in tramos}
+        aportes = {}
+        for k, a in cfg["aportes"].items():
+            if a["nodo"] in usados:
+                f = self.fondo(k)
+                aportes[a["nodo"]] = dict(Q=p[f"Q_{k}"], comp={s: f[s] for s in ESPECIES})
+        serie = self.serie_descarga(p)
+        m = dict(nodos={k: v for k, v in nodos.items() if k in usados}, tramos=tramos, aportes=aportes,
+                 descarga=dict(nodo=cfg["nodo_descarga"],
+                               Q_hid=np.max(np.broadcast_arrays(*[np.asarray(x["Q"], float) for x in serie]), axis=0),
+                               serie=[dict(inicio_h=x["inicio_h"], fin_h=x["fin_h"], Q=x["Q"], comp=x["comp"]) for x in serie]),
+                 decaimiento=dict(mn=p.get("k_mn", 0.0), cu=p.get("k_cu", 0.0)),
+                 geom=dict(cfg.get("geom", {}), fK=p.get("fK", 1.0)),
+                 dx=cfg["dx"], horas=cfg["horas"], salida_min=cfg["salida_min"], temperatura_c=cfg["temperatura_c"])
+        if lote:
+            m["lote"] = lote
+        return m
+
+    def celda(self, modelo, punto_cfg) -> tuple[str, int]:
+        """(tramo, celda) del modelo donde se observa un punto de control."""
+        t = next(t for t in modelo["tramos"] if t["id"] == punto_cfg["tramo"])
+        nx = max(4, int(round(t["largo_m"] / modelo["dx"])))
+        if punto_cfg["pos"] == "fin":
+            return t["id"], nx - 1
+        if punto_cfg["pos"] == "inicio":
+            return t["id"], 0
+        # punto intermedio (vértice 'pasa_por'): fracción del largo
+        coords = t["coords"]
+        j = 1 + self.cfg_tramo(t["id"]).get("pasa_por", []).index(punto_cfg["pos"])
+        f = largo_m(coords[: j + 1], 1.0) / largo_m(coords, 1.0)
+        return t["id"], min(nx - 1, int(f * nx))
+
+    def cfg_tramo(self, tid):
+        return next(t for t in self.cfg["tramos"] if t["id"] == tid)
+
+    def observaciones(self, parametro: str, desde_h: float = 0.0):
+        """[(punto, t_h, valor, censurado)] en los puntos de control, del laboratorio."""
+        out = []
+        for pc in self.cfg["puntos_control"]:
+            for m in self.serie(pc["punto_sma"], parametro):
+                t = horas(self.t0, m["fecha"], m["hora"])
+                if desde_h <= t <= self.cfg["horas"] and m["hora"]:
+                    out.append((pc["punto_sma"], t, m["valor"], m["censurado"]))
+        return out
+
+
+def muestrear(rangos: dict, n: int, rng: np.random.Generator) -> dict:
+    """Muestras del prior: uniforme o log-uniforme según el rango."""
+    out = {}
+    for k, r in rangos.items():
+        u = rng.random(n)
+        if r.get("log"):
+            out[k] = 10 ** (math.log10(r["min"]) + u * (math.log10(r["max"]) - math.log10(r["min"])))
+        else:
+            out[k] = r["min"] + u * (r["max"] - r["min"])
+    return out
+
+
+def estimar_mn_desde_ce(ev: Evento, puntos: list[str], desde: str = "2026-11-25", minimo_r2: float = 0.8) -> dict:
+    """Relación log10(Mn) = a + b·log10(CE) por punto, ajustada con los pares medidos en la misma
+    muestra (Mn de laboratorio, CE de terreno) desde `desde`. Se aplica a las lecturas de CE sin
+    Mn de laboratorio. Solo se usa en puntos con R² ≥ `minimo_r2`: donde la conductividad no se
+    explica por el derrame (Yerba Loca) no sirve.
+    Intervalo de predicción ~95 %: ×/÷ 10^(2·s), s = desviación de los residuos."""
+    out = {}
+    for pu in puntos:
+        mn = {(m["fecha"], m["hora"]): m["valor"] for m in ev.serie(pu, "mn", desde=desde) if not m["censurado"]}
+        ce = {(m["fecha"], m["hora"]): m["valor"] for m in ev.serie(pu, "ce", "terreno", desde=desde)}
+        pares = [(ce[k], mn[k]) for k in mn if k in ce and ce[k] > 0]
+        if len(pares) < 10:
+            continue
+        x, y = np.log10([a for a, _ in pares]), np.log10([b for _, b in pares])
+        b, a = np.polyfit(x, y, 1)
+        res = y - (a + b * x)
+        s = float(np.std(res, ddof=2))
+        r2 = float(1 - np.sum(res ** 2) / np.sum((y - y.mean()) ** 2))
+        fondo_ce = float(np.median([m["valor"] for m in ev.serie(pu, "ce", "terreno", "2026-11-21", "2026-11-24")]))
+        est = []
+        for k, v in sorted(ce.items()):
+            if k in mn or v <= 0 or not k[1] or v < 1.5 * fondo_ce:     # cerca del fondo la relación no aplica
+                continue
+            if not (10 ** x.min() * 0.8 <= v <= 10 ** x.max() * 1.25):     # sin extrapolar
+                continue
+            e = 10 ** (a + b * math.log10(v))
+            est.append(dict(fecha=k[0], hora=k[1], ce=v, mn=float(e), min=float(e / 10 ** (2 * s)), max=float(e * 10 ** (2 * s))))
+        out[pu] = dict(a=float(a), b=float(b), s_log10=s, r2=r2, n=len(pares), usar=r2 >= minimo_r2, fondo_ce=fondo_ce,
+                       ce_min=float(10 ** x.min()), ce_max=float(10 ** x.max()), estimaciones=est if r2 >= minimo_r2 else [])
+    return out

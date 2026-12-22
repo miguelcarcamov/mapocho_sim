@@ -1,0 +1,173 @@
+{
+ "Agua Neutralizada": {
+  "codigo": "99-112",
+  "cuerpo": "Otro",
+  "este": 375377.0,
+  "huso": 19,
+  "lat": -33.17429,
+  "lon": -70.33665,
+  "norte": 6328595.0
+ },
+ "Aguas abajo quebrada Los Piches": {
+  "codigo": "9-269",
+  "cuerpo": "Río o quebrada",
+  "este": 374815.0,
+  "huso": 19,
+  "lat": -33.21087,
+  "lon": -70.34324,
+  "norte": 6324532.0
+ },
+ "Aguas arriba planta San Enrique": {
+  "codigo": "9-268",
+  "cuerpo": "Río o quebrada",
+  "este": 362912.0,
+  "huso": 19,
+  "lat": -33.36263,
+  "lon": -70.4735,
+  "norte": 6307541.0
+ },
+ "Estero Dolores antes Estero Plomo": {
+  "codigo": "9-11",
+  "cuerpo": "Río o quebrada",
+  "este": 375685.0,
+  "huso": 19,
+  "lat": -33.16442,
+  "lon": -70.3332,
+  "norte": 6329694.0
+ },
+ "Estero El Plomo antes Estero Dolores": {
+  "codigo": "9-10",
+  "cuerpo": "Río o quebrada",
+  "este": 375683.0,
+  "huso": 19,
+  "lat": -33.16427,
+  "lon": -70.33322,
+  "norte": 6329710.0
+ },
+ "Estero San Francisco En Vertedero 2950": {
+  "codigo": "9-9",
+  "cuerpo": "Río o quebrada",
+  "este": 375379.0,
+  "huso": 19,
+  "lat": -33.17853,
+  "lon": -70.3367,
+  "norte": 6328125.0
+ },
+ "Estero San Francisco en Ventana 1 (Entrada Tunel)": {
+  "codigo": "9-16",
+  "cuerpo": "Río o quebrada",
+  "este": 375005.34,
+  "huso": 19,
+  "lat": -33.19804,
+  "lon": -70.341,
+  "norte": 6325956.935
+ },
+ "Estero San Francisco en Ventana 4 (Salida Tunel)": {
+  "codigo": "9-18",
+  "cuerpo": "Río o quebrada",
+  "este": 374556.0,
+  "huso": 19,
+  "lat": -33.22723,
+  "lon": -70.34627,
+  "norte": 6322714.0
+ },
+ "PLS Afluente Planta Neutralización": {
+  "codigo": "99-113",
+  "cuerpo": "Otro",
+  "este": 375460.0,
+  "huso": 19,
+  "lat": -33.17652,
+  "lon": -70.3358,
+  "norte": 6328349.0
+ },
+ "Punto 2 Quebrada Valenzuela": {
+  "codigo": "9-702",
+  "cuerpo": "Río o quebrada",
+  "este": 374981.0,
+  "huso": 19,
+  "lat": -33.19272,
+  "lon": -70.34118,
+  "norte": 6326547.0
+ },
+ "Quebrada Los Piches antes Estero San Francisco": {
+  "codigo": "9-17",
+  "cuerpo": "Río o quebrada",
+  "este": 375449.0,
+  "huso": 19,
+  "lat": -33.21222,
+  "lon": -70.33646,
+  "norte": 6324390.0
+ },
+ "Quebrada Valenzuela antes Estero San Francisco": {
+  "codigo": "9-13",
+  "cuerpo": "Río o quebrada",
+  "este": 375337.807,
+  "huso": 19,
+  "lat": -33.19251,
+  "lon": -70.33735,
+  "norte": 6326574.927
+ },
+ "RM-LA": {
+  "codigo": "9-28",
+  "cuerpo": "Río o quebrada",
+  "este": 369942.0,
+  "huso": 19,
+  "lat": -33.37389,
+  "lon": -70.39812,
+  "norte": 6306389.0
+ },
+ "SF-AYL": {
+  "codigo": "9-22",
+  "cuerpo": "Río o quebrada",
+  "este": 373058.0,
+  "huso": 19,
+  "lat": -33.3409,
+  "lon": -70.36411,
+  "norte": 6310089.0
+ },
+ "SF-FPN": {
+  "codigo": "9-31",
+  "cuerpo": "Río o quebrada",
+  "este": 375300.0,
+  "huso": 19,
+  "lat": -33.1754,
+  "lon": -70.3375,
+  "norte": 6328471.0
+ },
+ "SF-PMS": {
+  "codigo": "9-87",
+  "cuerpo": "Río o quebrada",
+  "este": 374713.0,
+  "huso": 19,
+  "lat": -33.2492,
+  "lon": -70.34492,
+  "norte": 6320280.0
+ },
+ "SF-VTO": {
+  "codigo": "9-12",
+  "cuerpo": "Río o quebrada",
+  "este": 375389.0,
+  "huso": 19,
+  "lat": -33.18258,
+  "lon": -70.33665,
+  "norte": 6327676.0
+ },
+ "Vega Dolores Km 42": {
+  "codigo": "9-30",
+  "cuerpo": "Río o quebrada",
+  "este": 377274.0,
+  "huso": 19,
+  "lat": -33.15103,
+  "lon": -70.31596,
+  "norte": 6331199.0
+ },
+ "YL-ASF": {
+  "codigo": "9-23",
+  "cuerpo": "Río o quebrada",
+  "este": 373067.0,
+  "huso": 19,
+  "lat": -33.34459,
+  "lon": -70.36407,
+  "norte": 6309680.0
+ }
+}

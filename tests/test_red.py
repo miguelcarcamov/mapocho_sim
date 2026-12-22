@@ -3,7 +3,7 @@ versión 1 quedan aquí como casos de prueba."""
 import numpy as np
 import pytest
 
-from riosim.red import ESPECIES, ErrorRed, Red
+from riosim.red import ESPECIES, ErrorRed, Red, comp_descarga
 from riosim.quimica import ph_desde_alk_dic
 
 
@@ -82,3 +82,53 @@ def test_cabecera_sin_aporte(maipo):
     del m["aportes"]["AN-1"]
     with pytest.raises(ErrorRed, match="caudal nulo"):
         Red(m)
+
+
+def _modelo_serie(maipo, lote=None):
+    m = dict(maipo("MA-1"), horas=12)
+    m["descarga"] = dict(nodo=m["descarga"]["nodo"], serie=[
+        dict(inicio_h=0.5, fin_h=1.5, Q=0.05, comp=comp_descarga(3.0, mn=900, cu=500, so4=4000)),
+        dict(inicio_h=1.5, fin_h=3.0, Q=0.2, comp=comp_descarga(5.0, mn=1400, cu=600, so4=8000))])
+    m["decaimiento"] = dict(mn=0.05, cu=0.3)
+    if lote:
+        m["lote"] = lote
+    return m
+
+
+def test_balance_con_serie_y_decaimiento(maipo):
+    """entra − sale − perdido = Δmasa, por especie, con descarga variable y pérdida."""
+    red = Red(_modelo_serie(maipo))
+    _, _, info = red.simular()
+    b = info["balance"]
+    lhs = b["entra"] - b["sale"] - b["perdido"]
+    assert np.allclose(lhs, b["masa"] - b["masa0"], rtol=1e-9, atol=1e-6)
+    i = ESPECIES.index("cu")
+    assert b["perdido"][i] > 0 and b["perdido"][ESPECIES.index("so4")] == 0
+
+
+def test_lote_igual_a_corridas_individuales(maipo):
+    """Montecarlo vectorizado: cada variante del lote da lo mismo que corrida sola con el mismo dt."""
+    qs, fs, ks = [30.0, 40.0, 55.0], [0.7, 1.0, 1.6], [0.0, 0.05, 0.2]
+    base = _modelo_serie(maipo)
+    cab = next(n for n, a in base["aportes"].items() if a["Q"] == 40)
+
+    def variante(q, f, k, lote):
+        m = _modelo_serie(maipo, lote=lote)
+        m["aportes"] = {n: dict(a) for n, a in m["aportes"].items()}
+        m["aportes"][cab]["Q"] = q
+        m["descarga"]["factor"] = f
+        m["decaimiento"] = dict(mn=k)
+        return m
+
+    def dt_estable(m):
+        return min(float(np.min(0.8 / (h["U"] / h["dx"] + 2 * h["K"] / h["dx"] ** 2))) for h in Red(m).h.values())
+
+    m = variante(qs, fs, ks, 3)
+    _, c, _ = Red(m).simular()
+    dt_lote = dt_estable(m)
+    for j in range(3):
+        mj = variante([qs[j]], [fs[j]], [ks[j]], 1)
+        mj["cfl"] = 0.8 * dt_lote / dt_estable(mj)        # mismo paso de tiempo que el lote
+        _, cj, _ = Red(mj).simular()
+        for k in c:
+            assert np.allclose(cj[k][:, 0], c[k][:, j], rtol=1e-9, atol=1e-12), (j, k)

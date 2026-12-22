@@ -2,21 +2,33 @@
 
 Ecuación por tramo (A, Q, K constantes en el tramo):
 
-    dc/dt + U dc/dx = K d2c/dx2 ,   U = Q/A
+    dc/dt + U dc/dx = K d2c/dx2 - k c ,   U = Q/A
 
 Volúmenes finitos explícitos: advección MUSCL con limitador de van Leer y
-dispersión centrada. Todas las especies son conservativas (no hay
-precipitación, sorción ni desgasificación): para los metales el resultado es
-una cota superior.
+dispersión centrada. El término -k c (opcional, por especie, `decaimiento`)
+representa la pérdida de metales por precipitación o sorción; se aplica por
+separación de operadores después del transporte y la masa perdida se lleva
+en el balance. Sin `decaimiento` todas las especies son conservativas.
 
 Caudal: no se especifica por tramo. Cada nodo puede tener un `aporte`
-(cabecera o afluente, con caudal y composición) y como máximo una `descarga`
-(el derrame). El caudal de un tramo es la suma de los tramos que llegan a su
-nodo de origen más el aporte y la descarga de ese nodo, así que la
-continuidad se cumple por construcción. La descarga se incluye en el caudal
-durante toda la simulación (hidráulica permanente); fuera de su ventana
-activa trae la misma composición que la mezcla del nodo, de modo que no
-agrega masa.
+(cabecera o afluente, con caudal y composición) y como máximo una `descarga`.
+El caudal de un tramo es la suma de los tramos que llegan a su nodo de origen
+más el aporte y la descarga de ese nodo, así que la continuidad se cumple por
+construcción. La hidráulica es permanente: la descarga aporta siempre su
+caudal hidráulico `Q_hid` (por defecto el máximo de su serie). En cada
+instante entra Q(t)·comp(t) y el resto, (Q_hid − Q(t)), entra con la mezcla
+del nodo, de modo que no agrega masa. Consecuencia: cuando la descarga real es
+menor que Q_hid la dilución queda sobreestimada en un factor
+(Q_río + Q_hid)/(Q_río + Q(t)).
+
+Descarga: un pulso {Q, inicio_h, duracion_h, comp} o una serie
+{serie: [{inicio_h, fin_h, Q, comp}, ...]}; opcionalmente `factor` (multiplica
+todos los caudales de la descarga).
+
+Lote: con `lote = B` los caudales de los aportes, el `factor` de la descarga,
+el decaimiento y `fK` (multiplicador de la dispersión) pueden ser vectores de
+largo B; se simulan B variantes a la vez (para Montecarlo). El estado tiene
+forma (B, especies, celdas).
 
 Conservación exacta: el flujo de masa que entra a un tramo es exactamente la
 suma de lo que sale de los tramos que llegan (Q*c de su última celda) más
@@ -26,6 +38,8 @@ anterior, así que el orden de los tramos no importa.
 Este archivo y web/riosim.js implementan el mismo algoritmo; el test
 tests/test_js.py verifica que den lo mismo.
 """
+import bisect
+
 import numpy as np
 from pyproj import Geod
 
@@ -47,18 +61,38 @@ def largo_m(coords, sinuosidad):
     return GEOD.line_length(lons, lats) * sinuosidad
 
 
+def serie_descarga(d):
+    """Normaliza la descarga a (serie, Q_hid). La serie va ordenada y sin traslapes."""
+    if "serie" in d:
+        s = sorted(d["serie"], key=lambda x: x["inicio_h"])
+    else:
+        s = [dict(inicio_h=d["inicio_h"], fin_h=d["inicio_h"] + d["duracion_h"], Q=d["Q"], comp=d["comp"])]
+    for a, b in zip(s, s[1:]):
+        if b["inicio_h"] < a["fin_h"] - 1e-9:
+            raise ErrorRed(f"la serie de descarga se traslapa en t = {b['inicio_h']} h")
+    # Q de cada intervalo puede ser un vector (una variante por elemento del lote)
+    q_max = np.max(np.broadcast_arrays(*[np.asarray(x["Q"], dtype=float) for x in s], np.asarray(d.get("Q", 0.0), dtype=float)), axis=0)
+    q_hid = np.asarray(d["Q_hid"], dtype=float) if "Q_hid" in d else q_max
+    if np.any(q_max > q_hid + 1e-12):
+        raise ErrorRed("Q_hid debe ser mayor o igual que todos los caudales de la serie")
+    return s, q_hid
+
+
 class Red:
     """`modelo` es el mismo diccionario que usa web/riosim.js:
 
     nodos:   {id: {lon, lat, z?}}
-    tramos:  [{id, de, a, coords: [[lon, lat], ...], pendiente?}]
+    tramos:  [{id, de, a, coords: [[lon, lat], ...], pendiente?, largo_m?}]
     aportes: {nodo: {Q, comp: {especie: valor}}}
-    descarga:{nodo, Q, inicio_h, duracion_h, comp}
-    sinuosidad, dx, geom, horas, salida_min, cfl
+    descarga:{nodo, Q, inicio_h, duracion_h, comp} o {nodo, serie, Q_hid?, factor?}
+    decaimiento: {especie: k (1/h)}
+    sinuosidad, dx, geom (aW, bW, ah, bh, fK), horas, salida_min, cfl, lote
+    observar: [[tramo, celda], ...]  -> guarda solo esas celdas (Montecarlo)
     """
 
     def __init__(self, modelo):
         self.m = modelo
+        self.B = int(modelo.get("lote", 1))
         nodos, tramos = modelo["nodos"], modelo["tramos"]
         for t in tramos:
             for k in ("de", "a"):
@@ -72,7 +106,29 @@ class Red:
         self.tramos = tramos
         self.llegan = {n: [t for t in tramos if t["a"] == n] for n in nodos}
         self.orden = self._orden()
+        d = modelo.get("descarga")
+        if d:
+            self.serie, q_hid = serie_descarga(d)
+            self.f_desc = self._v(d.get("factor", 1.0))
+            self.q_hid = self._v(q_hid) * self.f_desc
+            self.q_serie = [self._v(x["Q"]) * self.f_desc for x in self.serie]
+            self.comp_serie = [self._comp(x["comp"]) for x in self.serie]
+        else:
+            self.serie = []
+        self.ap = {n: dict(Q=self._v(a["Q"]), c=self._comp(a["comp"])) for n, a in modelo.get("aportes", {}).items()}
+        dec = modelo.get("decaimiento", {})
+        self.k = np.stack([self._v(dec.get(s, 0.0)) for s in ESPECIES], axis=1) / 3600.0   # (B, ns), 1/s
         self._hidraulica()
+
+    def _v(self, x):
+        a = np.asarray(x, dtype=float).reshape(-1)
+        if a.size not in (1, self.B):
+            raise ErrorRed(f"un parámetro tiene largo {a.size} y el lote es {self.B}")
+        return np.broadcast_to(a, (self.B,)).copy()
+
+    def _comp(self, comp):
+        """Composición (B, especies); cada valor puede ser escalar o vector del lote."""
+        return np.stack([self._v(comp.get(s, 0.0)) for s in ESPECIES], axis=1)
 
     def _orden(self):
         hecho, orden, pend = set(), [], list(self.tramos)
@@ -88,14 +144,17 @@ class Red:
 
     def _hidraulica(self):
         m, g = self.m, {**GEOM, **self.m.get("geom", {})}
-        aportes, desc = m.get("aportes", {}), m.get("descarga")
+        fK = self._v(g.get("fK", 1.0))
+        desc = m.get("descarga")
         self.h = {}
         for t in self.orden:
             n = t["de"]
-            Q = sum(self.h[u["id"]]["Q"] for u in self.llegan[n]) + aportes.get(n, {}).get("Q", 0.0)
+            Q = sum((self.h[u["id"]]["Q"] for u in self.llegan[n]), np.zeros(self.B))
+            if n in self.ap:
+                Q = Q + self.ap[n]["Q"]
             if desc and desc["nodo"] == n:
-                Q += desc["Q"]
-            if Q <= 0:
+                Q = Q + self.q_hid
+            if np.any(Q <= 0):
                 raise ErrorRed(f"tramo {t['id']}: caudal nulo (falta un aporte en la cabecera {n})")
             L = t["largo_m"] if "largo_m" in t else largo_m(t["coords"], m.get("sinuosidad", 1.25))
             nx = max(4, int(round(L / m.get("dx", 200.0))))
@@ -108,30 +167,35 @@ class Red:
             W, h = g["aW"] * Q ** g["bW"], g["ah"] * Q ** g["bh"]
             A = W * h
             U = Q / A
-            K = 0.011 * U**2 * W**2 / (h * np.sqrt(9.81 * h * S))      # Fischer (1979)
+            K = fK * 0.011 * U**2 * W**2 / (h * np.sqrt(9.81 * h * S))      # Fischer (1979)
             self.h[t["id"]] = dict(Q=Q, L=L, nx=nx, dx=dx, S=S, W=W, h=h, A=A, U=U, K=K)
 
-    def _entrada(self, t, c, activa):
-        """Flujo de masa que entra al tramo t (por especie, en unidad*m3/s) y
-        el caudal correspondiente, con el estado c."""
+    def _segmento(self, tnow_h):
+        if not hasattr(self, "_ini"):
+            self._ini = [s["inicio_h"] for s in self.serie]
+        i = bisect.bisect_right(self._ini, tnow_h) - 1
+        return i if i >= 0 and tnow_h < self.serie[i]["fin_h"] else -1
+
+    def _entrada(self, t, c, seg):
+        """Flujo de masa que entra al tramo t, forma (B, especies), y la parte de la descarga."""
         n = t["de"]
-        ap = self.m.get("aportes", {}).get(n)
-        F = np.zeros(len(ESPECIES))
-        Qm = 0.0
+        F = np.zeros((self.B, len(ESPECIES)))
+        Qm = np.zeros(self.B)
         for u in self.llegan[n]:
-            F += self.h[u["id"]]["Q"] * c[u["id"]][:, -1]
+            F += self.h[u["id"]]["Q"][:, None] * c[u["id"]][:, :, -1]
             Qm += self.h[u["id"]]["Q"]
-        if ap:
-            F += ap["Q"] * np.array([ap["comp"].get(s, 0.0) for s in ESPECIES])
-            Qm += ap["Q"]
+        if n in self.ap:
+            F += self.ap[n]["Q"][:, None] * self.ap[n]["c"]
+            Qm += self.ap[n]["Q"]
         d = self.m.get("descarga")
-        Fd = np.zeros(len(ESPECIES))
+        Fd = np.zeros_like(F)
         if d and d["nodo"] == n:
-            if activa:
-                cd = np.array([d["comp"].get(s, 0.0) for s in ESPECIES])
+            mezcla = np.where(Qm[:, None] > 0, F / np.where(Qm > 0, Qm, 1.0)[:, None], 0.0)
+            if seg >= 0:
+                q = self.q_serie[seg]
+                Fd = q[:, None] * self.comp_serie[seg] + (self.q_hid - q)[:, None] * mezcla
             else:
-                cd = F / Qm if Qm > 0 else np.zeros(len(ESPECIES))
-            Fd = d["Q"] * cd
+                Fd = self.q_hid[:, None] * mezcla
         return F + Fd, Fd
 
     def simular(self):
@@ -139,64 +203,83 @@ class Red:
         cfl = m.get("cfl", 0.8)
         T = m["horas"] * 3600.0
         dt_out = m.get("salida_min", 10) * 60.0
-        dt = min(cfl / (h["U"] / h["dx"] + 2 * h["K"] / h["dx"] ** 2) for h in self.h.values())
+        dt = min(float(np.min(cfl / (h["U"] / h["dx"] + 2 * h["K"] / h["dx"] ** 2))) for h in self.h.values())
         n_sub = max(1, int(np.ceil(dt_out / dt)))
         dt = dt_out / n_sub
         n_out = int(round(T / dt_out))
-        ns = len(ESPECIES)
+        ns, B = len(ESPECIES), self.B
+        decae = np.exp(-self.k * dt)[:, :, None]          # (B, ns, 1)
+        hay_decaimiento = bool(np.any(self.k > 0))
 
         # estado inicial: régimen permanente sin descarga (fondo mezclado)
         c = {}
         for t in self.orden:
-            F, _ = self._entrada(t, c, activa=False)
-            c[t["id"]] = np.repeat((F / self.h[t["id"]]["Q"])[:, None], self.h[t["id"]]["nx"], axis=1)
+            F, _ = self._entrada(t, c, -1)
+            c[t["id"]] = np.repeat((F / self.h[t["id"]]["Q"][:, None])[:, :, None], self.h[t["id"]]["nx"], axis=2)
 
-        d = m.get("descarga")
-        t0 = d["inicio_h"] * 3600.0 if d else 0.0
-        t1 = t0 + d["duracion_h"] * 3600.0 if d else 0.0
-        salida = {t["id"]: [c[t["id"]].copy()] for t in self.orden}
-        balance = dict(entra=np.zeros(ns), sale=np.zeros(ns), descarga=np.zeros(ns),
-                       masa0=self.masa(c))
+        observar = m.get("observar")
+        if observar:
+            obs = [(o[0], int(o[1]) if o[1] >= 0 else self.h[o[0]]["nx"] + int(o[1])) for o in observar]
+            guardar = lambda: np.stack([c[tid][:, :, i] for tid, i in obs], axis=0)   # (npuntos, B, ns)
+            salida = [guardar()]
+        else:
+            salida = {t["id"]: [c[t["id"]].copy()] for t in self.orden}
+        balance = dict(entra=np.zeros((B, ns)), sale=np.zeros((B, ns)), descarga=np.zeros((B, ns)),
+                       perdido=np.zeros((B, ns)), masa0=self.masa(c))
         terminales = [t for t in self.tramos if t["a"] not in {u["de"] for u in self.tramos}]
 
         for k in range(n_out * n_sub):
-            tnow = k * dt
-            activa = d is not None and t0 <= tnow < t1
+            seg = self._segmento(k * dt / 3600.0)
             nuevos = {}
             for t in self.orden:
                 h = self.h[t["id"]]
-                F_in, Fd = self._entrada(t, c, activa)
+                F_in, Fd = self._entrada(t, c, seg)
                 cc = c[t["id"]]
                 nx = h["nx"]
-                cg = F_in / h["Q"]
-                g = np.concatenate([cg[:, None], cg[:, None], cc, cc[:, -1:], cc[:, -1:]], axis=1)
-                dd = np.diff(g, axis=1)
-                dj, djm = dd[:, 1:nx + 2], dd[:, 0:nx + 1]
+                U, K, A = h["U"][:, None, None], h["K"][:, None, None], h["A"]
+                cg = (F_in / h["Q"][:, None])[:, :, None]
+                g = np.concatenate([cg, cg, cc, cc[:, :, -1:], cc[:, :, -1:]], axis=2)
+                dd = np.diff(g, axis=2)
+                dj, djm = dd[:, :, 1:nx + 2], dd[:, :, 0:nx + 1]
                 pequeno = np.abs(dj) <= 1e-15
                 r = np.where(pequeno, 0.0, djm / np.where(pequeno, 1.0, dj))
-                cara = g[:, 1:nx + 2] + 0.5 * (1 - h["U"] * dt / h["dx"]) * _van_leer(r) * dj
-                flujo = h["U"] * cara - h["K"] * dj / h["dx"]
-                flujo[:, 0] = F_in / h["A"]                      # entrada exacta (unión conservativa)
-                nuevos[t["id"]] = cc - dt / h["dx"] * (flujo[:, 1:] - flujo[:, :-1])
+                cara = g[:, :, 1:nx + 2] + 0.5 * (1 - U * dt / h["dx"]) * _van_leer(r) * dj
+                flujo = U * cara - K * dj / h["dx"]
+                flujo[:, :, 0] = F_in / A[:, None]               # entrada exacta (unión conservativa)
+                nuevo = cc - dt / h["dx"] * (flujo[:, :, 1:] - flujo[:, :, :-1])
+                if hay_decaimiento:
+                    tras = nuevo * decae
+                    balance["perdido"] += (nuevo - tras).sum(axis=2) * (A * h["dx"])[:, None]
+                    nuevo = tras
+                nuevos[t["id"]] = nuevo
                 # cada nodo tiene un solo tramo de salida: su aporte y descarga se cuentan una vez
-                ap = m.get("aportes", {}).get(t["de"])
-                if ap:
-                    balance["entra"] += dt * ap["Q"] * np.array([ap["comp"].get(s, 0.0) for s in ESPECIES])
+                if t["de"] in self.ap:
+                    a = self.ap[t["de"]]
+                    balance["entra"] += dt * a["Q"][:, None] * a["c"]
                 balance["entra"] += dt * Fd
                 balance["descarga"] += dt * Fd
             for t in terminales:
-                balance["sale"] += dt * self.h[t["id"]]["Q"] * c[t["id"]][:, -1]
+                balance["sale"] += dt * self.h[t["id"]]["Q"][:, None] * c[t["id"]][:, :, -1]
             c = nuevos
             if (k + 1) % n_sub == 0:
-                for t in self.orden:
-                    salida[t["id"]].append(c[t["id"]].copy())
+                if observar:
+                    salida.append(guardar())
+                else:
+                    for t in self.orden:
+                        salida[t["id"]].append(c[t["id"]].copy())
         tiempos = np.arange(n_out + 1) * dt_out / 3600.0
         balance["masa"] = self.masa(c)
-        return tiempos, {k: np.array(v) for k, v in salida.items()}, dict(dt=dt, balance=balance)
+        if observar:
+            return tiempos, np.array(salida), dict(dt=dt, balance=balance)     # (nt, npuntos, B, ns)
+        campos = {k: np.array(v) for k, v in salida.items()}                   # (nt, B, ns, nx)
+        if "lote" not in m:                                                    # interfaz simple: (nt, ns, nx)
+            campos = {k: v[:, 0] for k, v in campos.items()}
+            balance = {k: v[0] for k, v in balance.items()}
+        return tiempos, campos, dict(dt=dt, balance=balance)
 
     def masa(self, c):
-        """Masa en la red por especie (unidad*m3)."""
-        return sum(c[t["id"]].sum(axis=1) * self.h[t["id"]]["A"] * self.h[t["id"]]["dx"] for t in self.tramos)
+        """Masa en la red por especie (unidad*m3), forma (B, especies)."""
+        return sum(c[t["id"]].sum(axis=2) * (self.h[t["id"]]["A"] * self.h[t["id"]]["dx"])[:, None] for t in self.tramos)
 
 
 def comp_descarga(ph, mn=0.0, cu=0.0, so4=0.0, acidez_extra=0.0):
