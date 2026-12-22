@@ -25,7 +25,7 @@ Página estática (`web/index.html`) con estas partes:
 ## Uso
 
 ```bash
-uv sync                                                       # entorno fijado en uv.lock
+uv sync                                                       # entorno fijado en uv.lock (Python 3.12, en .python-version)
 uv run python scripts/extraer_dga.py ~/Downloads/calidad_agua_historico.zip   # solo si cambia la base DGA
 uv run python scripts/bajar_sma.py && uv run python scripts/extraer_sma.py   # documentos SNIFA -> data/sma/
 uv run python scripts/geometria_osm.py                        # trazado OSM -> data/osm/ (--local: no baja)
