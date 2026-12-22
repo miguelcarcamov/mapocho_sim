@@ -298,4 +298,57 @@ conductividad DGA: sería calibrar contra el dato que sirve para verificar.
 
 Script: `scripts/contraste/segundo_derrame.py`.
 
+## 13. Los dos modelos contra las mismas mediciones (#9)
+
+geociencias-sig publica, junto a cada observación que usó para calibrar, lo que su modelo predice en
+ese punto y esa hora. `scripts/contraste/duelo.py` descarga ese archivo y puntúa los dos modelos
+contra el mismo conjunto.
+
+**Advertencia sobre el conjunto.** De sus 218 filas, 77 no son mediciones: son su propia estimación
+de Mn desde la conductividad, que da alrededor de 1,6 veces la nuestra para la misma lectura.
+Compararse contra ellas castiga el desacuerdo sobre esa conversión, no el transporte. Van aparte.
+
+Sobre las 138 mediciones reales (SMA y prensa), idénticas valor a valor en los dos repositorios:
+
+| Punto | n | riosim sesgo / error | geociencias-sig |
+|---|---|---|---|
+| Túnel Ortiga | 33 | ×0,96 / **×2,15** | ×1,00 / ×2,19 |
+| Paso Marchant | 30 | ×1,03 / **×2,14** | ×1,06 / ×2,16 |
+| Antes del Yerba Loca | 32 | ×0,97 / ×2,04 | ×0,86 / **×1,92** |
+| Los Almendros | 38 | ×0,53 / ×2,37 | ×0,83 / **×1,79** |
+| **Total** | 138 | ×0,83 / ×2,17 | ×0,92 / **×1,99** |
+
+**Su modelo ajusta mejor el manganeso.** En el estero San Francisco estamos parejos; la diferencia
+está en Los Almendros, donde nuestro modelo predice la mitad de lo medido.
+
+Hay una asimetría que conviene tener presente al leer esa fila: **nuestra calibración excluye RM-LA a
+propósito** («mezcla incompleta», ver `scripts/calibrar.py`), mientras que la suya lo usa. En ese
+punto él mide su ajuste y nosotros hacemos una predicción fuera de muestra. La comparación simétrica
+exigiría recalibrar el suyo sin ese punto, y su repositorio no tiene licencia.
+
+### Dos intentos de cerrar la brecha, los dos fallidos
+
+**1. Fijar el caudal del San Francisco en lo que dice el trazador** (rango 3,85–6,55 en vez de
+1,27–9, sección 11). El puntaje interno mejoró (0,291 → 0,285) y la predicción empeoró
+(×2,17 → ×2,26; el sesgo en Los Almendros pasó de ×0,53 a ×0,45). GLUE compensó el caudal impuesto
+subiendo Q_LA de 19,2 a 22,8 y Q_yl de 0,15 a 1,72, y bajando la pérdida de metal a menos de la
+mitad. Equifinalidad pura.
+
+**2. Muestrear mucho más**: N = 10.000 en vez de 1.200, viable desde que la calibración se reparte
+entre núcleos. El resultado es el más instructivo de los dos:
+
+| | N = 1.200 | N = 10.000 |
+|---|---|---|
+| Puntaje interno (mejor) | 0,2911 | **0,2865** |
+| Corte de aceptación | 0,3571 | **0,3269** |
+| Error contra las mediciones | **×2,17** | ×2,30 |
+
+Con ocho veces más muestras el puntaje interno mejora y **la predicción empeora**. El detalle dice por
+qué: los errores de Mn y Cu empeoraron en todos los puntos del río, mientras los dos términos de
+carga en Los Almendros mejoraron muchísimo (0,163 → 0,052 y 0,169 → 0,106). El muestreo más denso
+encontró una combinación que gana el puntaje explotando dos términos de dieciséis.
+
+**La conclusión es que el problema no es el muestreador, es el puntaje.** Es el argumento central del
+issue #20: hace falta un modelo de error explícito, y revisar qué mide realmente el puntaje actual.
+
 Scripts del análisis: `scripts/contraste/` (masa por episodio, perfil de k_mn, cargas en Los Almendros, balance de conductividad, prueba de caudal del San Francisco).

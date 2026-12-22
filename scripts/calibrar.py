@@ -44,7 +44,7 @@ from riosim.evento import Evento, horas, muestrear  # noqa: E402
 from riosim.quimica import ph_desde_alk_dic  # noqa: E402
 from riosim.red import ESPECIES, Red  # noqa: E402
 
-SEMILLA, N, LOTE, M = 2026, 1200, 200, 100
+SEMILLA, N, LOTE, M = 2026, int(os.environ.get("RIOSIM_N", 1200)), 200, 100
 # Los lotes son independientes y se reparten entre procesos. Los parámetros se sortean una sola vez
 # antes de repartir y cada lote lleva exactamente las mismas filas que en serie, así que el resultado
 # es idéntico, bit a bit, corra en uno o en dieciséis núcleos (tests/test_calibrar.py lo comprueba).
@@ -75,7 +75,7 @@ def simular(ev, p, n, hasta, puntos):
     # lote (el del miembro más restrictivo), así que partirlo distinto cambiaría los últimos decimales.
     # Trozos ni muy grandes (dejarían núcleos ociosos) ni muy chicos (numpy vectoriza peor y se
     # quema CPU de más): se reparte entre los núcleos con un piso de MIN_TROZO.
-    trozo = max(MIN_TROZO, math.ceil(n / NUCLEOS)) if NUCLEOS > 1 else LOTE
+    trozo = min(LOTE, max(MIN_TROZO, math.ceil(n / NUCLEOS))) if NUCLEOS > 1 else LOTE
     trozos = [(a, min(n, a + trozo)) for a in range(0, n, trozo)]
     # El paso de tiempo se fija una vez con TODAS las combinaciones, antes de repartir: así cada
     # miembro avanza igual en uno o en dieciséis procesos.
