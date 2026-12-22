@@ -141,7 +141,7 @@
   "descarga_por_defecto": "neutralizada",
   "presets": {
     "neutralizada": {
-      "nombre": "Agua \"neutralizada\" (27 nov – 7 dic)",
+      "nombre": "Agua «neutralizada» (27-11 a 07-12)",
       "Q_ls": {
         "v": 150,
         "fuente": "pub",
@@ -177,7 +177,7 @@
       }
     },
     "peak": {
-      "nombre": "Peak de la descarga (después del 2 dic)",
+      "nombre": "Máximo de la descarga (después del 02-12)",
       "Q_ls": {
         "v": 648,
         "fuente": "pub",
@@ -187,7 +187,7 @@
       "duracion_h": {
         "v": 48,
         "fuente": "sup",
-        "nota": "duración del peak no publicada"
+        "nota": "duración del máximo no publicada"
       },
       "ph": {
         "v": 5.0,
@@ -213,7 +213,7 @@
       }
     },
     "pls": {
-      "nombre": "PLS sin neutralizar (19 dic)",
+      "nombre": "PLS sin neutralizar (19-12)",
       "Q_ls": {
         "v": 340,
         "fuente": "pub",
@@ -223,7 +223,7 @@
       "duracion_h": {
         "v": 3,
         "fuente": "sup",
-        "nota": "duración no publicada; el rebalse del 25 nov duró ~3 h"
+        "nota": "duración no publicada; el rebalse del 25-11 duró ~3 h"
       },
       "ph": {
         "v": 2.0,
@@ -314,7 +314,7 @@
     },
     {
       "fecha": "2026-12-02",
-      "texto": "La SMA ordena detener las descargas. En los días siguientes el caudal promedio llega a un peak de 648 L/s.",
+      "texto": "La SMA ordena detener las descargas. En los días siguientes el caudal promedio llega a un máximo de 648 L/s.",
       "refs": [
         "ciper-1612"
       ]
@@ -343,7 +343,7 @@
       "ref": "emol-0912"
     },
     {
-      "lugar": "Río (sin punto exacto), día siguiente al 2 dic",
+      "lugar": "Río (sin punto exacto), día siguiente al 02-12",
       "param": "mn",
       "valor": "15,13 mg/L",
       "ref": "ciper-1612",
