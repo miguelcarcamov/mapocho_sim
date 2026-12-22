@@ -51,7 +51,7 @@ body{margin:0;background:var(--bg);color:var(--text-primary);font:16px/1.6 "Inte
 main>section{display:none}
 main>section.on{display:block;animation:entra .18s ease-out}
 @keyframes entra{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.resp{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--acento-2);border-radius:12px;padding:12px 16px;margin:0 0 14px;font-size:16px;line-height:1.55}
+.resp{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--acento-2);border-radius:12px;padding:12px 16px;margin:0 0 14px;font-size:16px;line-height:1.55}
 .resp b{color:var(--acento)}
 .bichos{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px;margin:12px 0}
 .bicho{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;font-size:13px}
@@ -1338,6 +1338,15 @@ addEventListener("hashchange", () => verSeccion(location.hash.slice(1), false));
 // enlaces internos: abren su pestaña
 for (const a of document.querySelectorAll('a[href^="#sec-"]')) a.onclick = e => { e.preventDefault(); verSeccion(a.getAttribute("href").slice(1)); scrollTo({top: 0, behavior: "smooth"}); };
 
+function respuestas() {
+  const ms = (EV.mediciones["RM-LA"].mn || []).filter(r => r[2] !== 2).map(r => r[1]), mx = Math.max(...ms);
+  const vto = Math.max(...(EV.mediciones["SF-VTO"].mn || []).filter(r => r[2] !== 2).map(r => r[1]));
+  $("respEvento").innerHTML = `El laboratorio midió en <b>cinco puntos</b> del estero y el río. El manganeso llegó a <b>${nf(vto, 0)} mg/L</b> en el primero, Túnel Ortiga, y a <b>${nf(mx, 0)} mg/L</b> en la junta con el Molina, ${nf(mx / 0.6, 0)} veces lo normal. El caudal que el titular declaró no alcanza para explicar eso: el modelo necesita ${nf(EV.descarga.factor.mejor, 1)} veces esa cifra.`;
+  const S_ = D.vida.ssd.puntos.find(r => r.punto === "Junta Molina");
+  if (S_) $("respVida").innerHTML = `En la junta con el Molina, el manganeso super\u00f3 el umbral de <b>${nf(S_.paf_corto.lognormal * 100, 0)} %</b> de las especies de ensayo en exposici\u00f3n corta y de <b>${nf(S_.paf_largo.lognormal * 100, 0)} %</b> en la larga. Con el cobre incluido son <b>todas</b>. Son especies de laboratorio, no un censo del r\u00edo: nadie fue a contar qu\u00e9 muri\u00f3.`;
+
+}
+
 // ---------------- portada
 function dibujarResumen() {
   const B = EV.calibracion.bandas, maxMn = k => B[k] ? Math.max(...B[k].mn.mejor) : null;
@@ -1352,11 +1361,6 @@ function dibujarResumen() {
     [`${sobre} de ${ms.length}`, `Muestras de ese punto por sobre el límite de 0,2 mg/L de la norma de riego (NCh 1333).`],
     [`${nf(t_(mar.kg_mar.p50), 0)} t`, `Manganeso del derrame que habría cruzado la desembocadura del Maipo al ${fechaCorta(EV.horas)}, según el modelo (rango ${nf(t_(mar.kg_mar.p05), 0)}–${nf(t_(mar.kg_mar.p95), 0)} t). Aguas abajo de la junta con el Molina no hay mediciones: es una extrapolación.`],
   ].map(([v, t]) => `<div class="kpi"><b>${v}</b><span>${t}</span></div>`).join("");
-
-  const vto = Math.max(...(EV.mediciones["SF-VTO"].mn || []).filter(r => r[2] !== 2).map(r => r[1]));
-  $("respEvento").innerHTML = `El laboratorio midió en <b>cinco puntos</b> del estero y el río. El manganeso llegó a <b>${nf(vto, 0)} mg/L</b> en el primero, Túnel Ortiga, y a <b>${nf(mx, 0)} mg/L</b> en la junta con el Molina, ${nf(mx / 0.6, 0)} veces lo normal. El caudal que el titular declaró no alcanza para explicar eso: el modelo necesita ${nf(EV.descarga.factor.mejor, 1)} veces esa cifra.`;
-  const S_ = D.vida.ssd.puntos.find(r => r.punto === "Junta Molina");
-  if (S_) $("respVida").innerHTML = `En la junta con el Molina, el manganeso super\u00f3 el umbral de <b>${nf(S_.paf_corto.lognormal * 100, 0)} %</b> de las especies de ensayo en exposici\u00f3n corta y de <b>${nf(S_.paf_largo.lognormal * 100, 0)} %</b> en la larga. Con el cobre incluido son <b>todas</b>. Son especies de laboratorio, no un censo del r\u00edo: nadie fue a contar qu\u00e9 muri\u00f3.`;
 
   // mapa esquemático: traza del río y máximo simulado en cada punto
   const svg = $("resMapa"), W = anchoPlot(svg, 900), ang = angosto(W), m = 16, dcha = ang ? 86 : 160;
@@ -1394,6 +1398,7 @@ function dibujarResumen() {
   ].map(([t, x, id]) => `<div class="ctx"><b>${esc(t)}</b><p>${esc(x)}</p><button type="button" class="irsec" data-sec="${id}">Ver →</button></div>`).join("");
   for (const b of document.querySelectorAll(".irsec")) b.onclick = () => { verSeccion(b.dataset.sec); scrollTo({top: 0, behavior: "smooth"}); };
 }
+respuestas();
 verSeccion(location.hash.slice(1) || "sec-resumen", false);
 
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { CMc = null; for (const k in DIVc) delete DIVc[k]; RIO_DE = null; dibujarSim(); dibujarCaudal(); dibujarPaneles(); dibujarMar(); });
