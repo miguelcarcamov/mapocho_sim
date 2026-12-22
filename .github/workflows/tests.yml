@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4   # para la paridad Python–JS (tests/test_js.py)
+        with:
+          node-version: "22"
+      - name: Entorno (uv.lock)
+        run: uv sync --locked --group dev
+      - name: Tests
+        run: uv run pytest -q

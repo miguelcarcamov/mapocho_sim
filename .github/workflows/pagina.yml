@@ -1,0 +1,47 @@
+name: página
+
+# Reconstruye web/index.html desde los datos del repo (sin volver a calibrar: usa
+# data/calibracion.json) y lo publica en GitHub Pages. Así la página muestra el
+# commit con que se construyó.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Construir la página
+        run: uv run python scripts/build.py
+      - name: Armar el sitio
+        run: |
+          mkdir -p _site
+          cp web/index.html web/datos.json web/riosim.js _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

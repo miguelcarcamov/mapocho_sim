@@ -79,3 +79,21 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 - [x] NSCA Maipo verificada (D.S. 53/2013 art. 5, en D.S. 21/2023, DO 27-08-2024, CVE 2535637): no regula Cu ni Mn; pH y SO₄ sí
 - [ ] Verificar NCh 409 contra el texto oficial
 - [ ] Océano (OpenDrift / Copernicus): fuera de alcance
+
+## Licencia
+
+El código (`riosim/`, `scripts/`, `web/`, `tests/`) es software libre bajo la
+[GNU General Public License v3.0 o posterior](LICENSE) (GPL-3.0-or-later).
+
+Los datos de `data/` conservan las condiciones de su fuente y se citan como tales:
+
+- `data/dga_mapocho_alto.csv`, `data/dga_linea/`: Dirección General de Aguas (MOP), datos públicos.
+  Las series en línea son preliminares y fueron recopiladas por [Minería Transparente](https://mineriatransparente.cl/).
+- `data/sma/`: Superintendencia del Medio Ambiente, SNIFA, ficha de medida provisional 536.
+- `data/osm/`: © colaboradores de OpenStreetMap, bajo la [ODbL](https://www.openstreetmap.org/copyright).
+
+## Integración continua
+
+- `tests`: corre `pytest` (incluida la paridad Python–JS con Node) en cada push y pull request.
+- `página`: reconstruye `web/index.html` con `scripts/build.py` y la publica en GitHub Pages en cada push a `master`.
+  No recalibra: usa `data/calibracion.json`, que se regenera localmente con `scripts/calibrar.py`.
