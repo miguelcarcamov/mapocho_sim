@@ -155,23 +155,25 @@
   }
 
   // ---------------------------------------------------------------- escala de color
-  // Los mismos cinco colores y la misma lectura que el mapa del resumen: los cortes salen de la
-  // referencia elegida, así el manganeso con el límite de riego reproduce exactamente su leyenda.
-  const COLORES = ['#0069aa', '#ecac0b', '#ef5a12', '#d32238', '#810831'];
+  // La misma que el mapa del resumen: continua y segura para daltonismo (escala.js).
   const umbrales = () => (D.umbrales[param] || []);
   const refActual = () => umbrales()[Math.min(refI, umbrales().length - 1)];
-  function cortes() {
-    const u = refActual();
-    if (param === 'ph') return [4, 5, 6, 6.5];
-    const m = u && (u.max ?? u.min) ? (u.max ?? u.min) : 0.2;
-    return [m, 2 * m, 5 * m, 50 * m];
+  // Las normas de concentración son un techo; las de pH, una banda entre un mínimo y un máximo.
+  function limites(u) {
+    if (!u) return {};
+    if (Array.isArray(u.rango)) return {bajo: u.rango[0], alto: u.rango[1]};
+    const alto = u.max ?? u.min;
+    return alto == null ? {} : {alto};
   }
-  function color(v) {
-    const cs = cortes();
-    if (param === 'ph') { let i = 0; while (i < cs.length && v > cs[i]) i++; return COLORES[4 - i]; }
-    let i = 0; while (i < cs.length && v > cs[i]) i++;
-    return COLORES[i];
-  }
+  const fueraDeNorma = (v, L) => (L.bajo != null && v < L.bajo) || (L.alto != null && v > L.alto);
+  const textoRef = (u) => {
+    const L = limites(u), d = window.ESCALA.dominio(param);
+    const n = (x) => nf(x, x < 1 ? 2 : 1);
+    if (L.bajo != null) return `${u.nombre} · ${n(L.bajo)} a ${n(L.alto)}`;
+    return L.alto == null ? u.nombre : `${u.nombre} · ${n(L.alto)} ${d.unidad}`;
+  };
+  const limiteRef = () => limites(refActual()).alto || 0;
+  const color = (v) => window.ESCALA.color(param, v, limiteRef());
 
   // ---------------------------------------------------------------- mapa
   const proj = d3.geoMercator().scale(1024 * 512 / (2 * Math.PI))
@@ -229,9 +231,14 @@
     let d = '';
     const svg = d3.select('#sim-water').attr('viewBox', `0 0 ${W} ${H}`);
     svg.selectAll('*').remove();
-    const g = svg.append('g');
+    // el contorno oscuro va en su propia capa, debajo: así ningún color del río, por claro que
+    // sea, se pierde contra el relieve
+    const gc = svg.append('g'), g = svg.append('g');
     for (let k = 1; k < rio.length; k++) {
       const a = px(rio[k - 1]), b = px(rio[k]);
+      gc.append('line').attr('x1', a[0]).attr('y1', a[1]).attr('x2', b[0]).attr('y2', b[1])
+        .attr('stroke', '#15242c').attr('stroke-opacity', .5)
+        .attr('stroke-width', 8).attr('stroke-linecap', 'round');
       g.append('line').attr('x1', a[0]).attr('y1', a[1]).attr('x2', b[0]).attr('y2', b[1])
         .attr('stroke', color(vAt((rio[k - 1].km + rio[k].km) / 2)))
         .attr('stroke-width', 4.6).attr('stroke-linecap', 'round');
@@ -249,17 +256,22 @@
     void d;
   }
   const textoValor = (v) => param === 'ph' ? `pH ${nf(v, 1)}` : `${nf(v, v < 10 ? 2 : 0)} mg/L`;
+  // color de una posición de la barra, para dibujar el degradado en el canvas del video
+  const colorEnFraccion = (f) => {
+    const l = limiteRef(), d = window.ESCALA.dominio(param, l);
+    return window.ESCALA.color(param, d.log ? 10 ** (Math.log10(d.min) + f * (Math.log10(d.max) - Math.log10(d.min)))
+                                            : d.min + f * (d.max - d.min), l);
+  };
 
   // ---------------------------------------------------------------- cifras y leyenda
   function cifras() {
-    const u = refActual(), lim = u ? (u.max ?? u.min) : null;
+    const u = refActual(), L = limites(u);
     let frente = null;
     for (const t of S.m.tramos) {
       const nx = S.h[t.id].nx, km0 = KM[t.de] ?? 0, largo = t.largo_m / 1000;
       for (let i = 0; i < nx; i++) {
         const v = valor(t.id, ti, i), v0 = valor(t.id, 0, i);
-        const fuera = lim == null ? false : (param === 'ph' ? v < lim : v > lim);
-        const antes = lim == null ? false : (param === 'ph' ? v0 < lim : v0 > lim);
+        const fuera = fueraDeNorma(v, L), antes = fueraDeNorma(v0, L);
         if (fuera && (!antes || (param === 'ph' ? Math.abs(v - v0) > 0.3 : v > 1.5 * v0)))
           frente = Math.max(frente ?? 0, km0 + (i + 0.5) / nx * largo);
       }
@@ -280,11 +292,27 @@
         `<span> que ya llegó al mar</span></span><b>${masa}</b></div>`) +
       `<div><span>Momento</span><b>${preset === 'evento' ? fechaHora(S.t_h[ti]) : `${nf(S.t_h[ti], 1)} h`}</b></div>`;
 
-    const cs = cortes();
-    $('#sim-leytitulo').innerHTML = `${esc(PARAMS.find((p) => p[0] === param)[1])} <span>(${UNIDAD[param] || 'unidades de pH'})</span>`;
-    $('#sim-leynums').innerHTML = ['0'].concat(cs.map((c) => nf(c, c < 1 ? 2 : 0))).concat('+')
-      .map((x) => `<span>${x}</span>`).join('');
-    $('#sim-leyref').textContent = u ? `${u.nombre} · ${nf(u.max ?? u.min, (u.max ?? u.min) < 1 ? 2 : 1)} ${UNIDAD[param]}` : '';
+    dibujarLeyenda(u);
+  }
+
+  // Leyenda continua: la barra de color con sus marcas y, encima, la referencia elegida.
+  function dibujarLeyenda(u) {
+    const E = window.ESCALA, lim = limiteRef(), d = E.dominio(param, lim);
+    $('#sim-leytitulo').innerHTML = `${esc(d.nombre)} <span>(${esc(d.unidad || 'unidades de pH')})</span>`;
+    $('#sim-escala').style.background = E.gradiente(param);
+    $('#sim-leynums').innerHTML = E.marcas(param, lim)
+      .map((m) => `<span style="left:${(m.f * 100).toFixed(1)}%">${esc(m.t)}</span>`).join('');
+    const marca = $('#sim-leymarca'), L = limites(u);
+    if (!u || (L.alto == null && L.bajo == null)) {
+      marca.hidden = true; $('#sim-leyref').textContent = ''; return;
+    }
+    marca.hidden = false;
+    // en pH la norma es una banda, y se dibuja como tal sobre la barra
+    const f0 = L.bajo != null ? E.fraccion(param, L.bajo, lim) : E.fraccion(param, L.alto, lim);
+    marca.style.left = (f0 * 100).toFixed(1) + '%';
+    marca.style.width = L.bajo != null ? ((E.fraccion(param, L.alto, lim) - f0) * 100).toFixed(1) + '%' : '';
+    marca.classList.toggle('banda', L.bajo != null);
+    $('#sim-leyref').textContent = textoRef(u);
   }
 
   // ---------------------------------------------------------------- serie
@@ -377,6 +405,7 @@
     for (let i = 1; i < rio.length; i++) {
       const a_ = enc.px(rio[i - 1]), b_ = enc.px(rio[i]);
       g.beginPath(); g.moveTo(a_[0], a_[1]); g.lineTo(b_[0], b_[1]);
+      g.strokeStyle = 'rgba(21,36,44,.55)'; g.lineWidth = 8 * e; g.stroke();
       g.strokeStyle = color(valorKm(pares, (rio[i - 1].km + rio[i].km) / 2, k));
       g.lineWidth = 4.6 * e; g.stroke();
     }
@@ -407,18 +436,29 @@
     g.font = `800 ${26 * e}px "DM Sans", system-ui, sans-serif`; g.textAlign = 'right';
     g.fillText(preset === 'evento' ? fechaHora(S.t_h[k]) : `${nf(S.t_h[k], 1)} h`, W - pad, 41 * e);
     g.textAlign = 'left';
-    // leyenda, con los cortes de la referencia elegida
-    const cs = cortes(), bw = 300 * e, bh = 16 * e, bx = pad, by = H - 54 * e;
+    // leyenda continua, con la referencia marcada sobre la barra
+    const E = window.ESCALA, limV = limiteRef(), dom = E.dominio(param, limV);
+    const bw = 300 * e, bh = 16 * e, bx = pad, by = H - 54 * e;
     g.fillStyle = 'rgba(255,255,255,.94)';
     g.fillRect(bx - 10 * e, by - 30 * e, bw + 20 * e, 72 * e);
     g.fillStyle = '#163547'; g.font = `700 ${13 * e}px "DM Sans", system-ui, sans-serif`;
-    g.fillText(`${PARAMS.find((x) => x[0] === param)[1]} (${UNIDAD[param] || 'pH'})`, bx, by - 12 * e);
-    for (let i = 0; i < 5; i++) { g.fillStyle = COLORES[i]; g.fillRect(bx + i * bw / 5, by, bw / 5 - 2 * e, bh); }
+    g.fillText(`${dom.nombre} (${dom.unidad || 'pH'})`, bx, by - 12 * e);
+    for (let i = 0; i < bw; i++) {
+      const f = i / (bw - 1);
+      g.fillStyle = colorEnFraccion(f);
+      g.fillRect(bx + i, by, 1.2, bh);
+    }
     g.fillStyle = '#4c606d'; g.font = `600 ${11 * e}px "DM Sans", system-ui, sans-serif`; g.textAlign = 'center';
-    ['0'].concat(cs.map((c) => nf(c, c < 1 ? 2 : 0))).forEach((x, i) => g.fillText(x, bx + i * bw / 5, by + bh + 13 * e));
+    for (const m of E.marcas(param, limV)) g.fillText(m.t, bx + m.f * bw, by + bh + 13 * e);
+    const u = refActual(), lim = limV || null;
+    if (lim != null) {
+      const fx = bx + E.fraccion(param, lim, limV) * bw;
+      g.strokeStyle = '#163547'; g.lineWidth = 2 * e;
+      g.beginPath(); g.moveTo(fx, by - 3 * e); g.lineTo(fx, by + bh + 3 * e); g.stroke();
+      g.textAlign = 'left';
+      g.fillText(`${u.nombre} · ${nf(lim, lim < 1 ? 2 : 1)}`, bx, by + bh + 27 * e);
+    }
     g.textAlign = 'left';
-    const u = refActual();
-    if (u) g.fillText(`${u.nombre} · ${nf(u.max ?? u.min, (u.max ?? u.min) < 1 ? 2 : 1)}`, bx, by + bh + 27 * e);
     // atribución
     g.textAlign = 'right'; g.font = `500 ${11 * e}px "DM Sans", system-ui, sans-serif`;
     const at = 'Relieve © OpenFreeMap, OpenMapTiles y colaboradores de OpenStreetMap · github.com/miguelcarcamov/mapocho_sim';
@@ -510,7 +550,7 @@
     refI = i >= 0 ? i : 0;
     $('#sim-referencia').value = String(refI);
     $('#sim-referencia').innerHTML = us.map((u, i) =>
-      `<option value="${i}"${i === refI ? ' selected' : ''}>${esc(u.nombre)} · ${nf(u.max ?? u.min, (u.max ?? u.min) < 1 ? 2 : 1)} ${UNIDAD[param]}</option>`).join('')
+      `<option value="${i}"${i === refI ? ' selected' : ''}>${esc(textoRef(u))}</option>`).join('')
       || '<option value="0">sin referencia</option>';
   }
 

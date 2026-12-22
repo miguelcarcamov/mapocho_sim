@@ -262,6 +262,15 @@ guardar('fondos_rio', [{'afluente': f['nombre'], 'nodo': k, 'mn': f['mn'], 'cu':
                        for k, f in E['fondos'].items()],
         'web/datos.json → evento.fondos (medianas DGA de riosim)')
 
+# Cuánto del metal medido viaja disuelto: pares del mismo frasco con las dos fracciones (SMA).
+FD = E.get('fraccion_disuelta') or {}
+NOMPAR = {'mn': 'Manganeso', 'cu': 'Cobre'}
+fd = [{'metal': NOMPAR[par], 'punto': NOM.get(pu, pu), 'n': x['n'], 'mediana': x['mediana'],
+       'p10': x['p10'], 'p90': x['p90']}
+      for par, v in FD.items() for pu, x in v['puntos'].items() if pu in NOM]
+if fd:
+    guardar('fraccion_disuelta', fd, 'web/datos.json → evento.fraccion_disuelta (pares total/disuelto de la SMA)')
+
 CA = E.get('contraste_abajo')
 if CA:
     guardar('aguas_abajo', [{'lugar': f['lugar'], 'km': f['km'], 'fecha': f['fecha'],

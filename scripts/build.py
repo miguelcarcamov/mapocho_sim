@@ -520,6 +520,7 @@ def construir_evento():
                   fin=ev.caudal_medido_la("2026-12-12", "2026-12-19T14:00", ev.dga_linea_sf)["mediana"]), km_nodo={k: round(v, 2) for k, v in km_nodo.items()},
         osm=dict(fuente=trazado["fuente"], licencia=trazado["licencia"], km_total=trazado["km_total"]),
         supuestos_nodos={k: n.get("nota_z", "") for k, n in cfg["nodos"].items()},
+        fraccion_disuelta=fraccion_disuelta(med),
         # verificación fuera de la calibración: el modelo contra las mediciones de aguas abajo
         # (scripts/contraste/aguas_abajo.py --guardar; se rehace cuando cambia la calibración)
         contraste_abajo=json.loads((RAIZ / "data/contraste_abajo.json").read_text())
@@ -557,6 +558,33 @@ def main():
           f"no informada {evento['descarga']['vol_no_informada_m3']} m3, informada {evento['descarga']['vol_informado_m3']} m3")
     for k, f in fondos_dga.items():
         print(f"  fondo {k:6s} {f['estacion']}  pH {f['ph']}  alk {f['alk']} (medida {f['alk_medida']}) meq/L  Mn {f['mn']}  Cu {f['cu']}  SO4 {f['so4']}  n={f['n']}")
+
+
+def fraccion_disuelta(med):
+    """Cuánto del metal medido viaja disuelto, en las muestras que traen las dos fracciones.
+
+    La SMA publica Mn y Cu totales y disueltos del mismo frasco. El modelo transporta una sola
+    especie y se ajusta contra la total, así que esta razón es lo que hay que aplicar para leer sus
+    resultados como fracción disuelta. Se calcula solo con pares del mismo instante.
+    """
+    out = {}
+    for par in ("mn", "cu"):
+        por_punto, todos = {}, []
+        for punto, series in med.items():
+            tot = {r[0]: r[1] for r in series.get(par, []) if r[2] != 2}
+            dis = {r[0]: r[1] for r in series.get(par + "_dis", []) if r[2] != 2}
+            r = sorted(dis[t] / tot[t] for t in tot if t in dis and tot[t] > 0)
+            if len(r) < 5:
+                continue
+            todos += r
+            por_punto[punto] = dict(n=len(r), mediana=_f(r[len(r) // 2], 3),
+                                    p10=_f(r[int(0.1 * len(r))], 3), p90=_f(r[min(len(r) - 1, int(0.9 * len(r)))], 3))
+        if todos:
+            todos.sort()
+            out[par] = dict(puntos=por_punto, n=len(todos), mediana=_f(todos[len(todos) // 2], 3),
+                            p10=_f(todos[int(0.1 * len(todos))], 3),
+                            p90=_f(todos[min(len(todos) - 1, int(0.9 * len(todos)))], 3))
+    return out
 
 
 def _instalado():

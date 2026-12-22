@@ -105,6 +105,13 @@
     L.hover(f, x, rows.map((r) => ({ x: r.anio, rows: [String(r.anio), [uni(ST.hpar), fv(+r.mediana), COL[2]], ['muestras ese año', String(r.n)]] })));
   });
 
+  dash.draw('v-disuelto', (tb) => {
+    const D = L.need(tb, 'fraccion_disuelta'); if (!D) return;
+    const pc = (x) => Math.round(x * 100) + ' %';
+    L.tabla(tb, D[0], [{ f: (r) => r.metal }, { f: (r) => r.punto }, { f: (r) => String(r.n), num: true },
+      { f: (r) => pc(r.mediana), num: true }, { f: (r) => pc(r.p10) + ' a ' + pc(r.p90), num: true }]);
+  });
+
   dash.draw('v-fondos', (tb) => {
     const D = L.need(tb, 'fondos_rio'); if (!D) return;
     const n = (x, d) => Number(x).toLocaleString('es-CL', {minimumFractionDigits: d, maximumFractionDigits: d});

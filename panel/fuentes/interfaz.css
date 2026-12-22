@@ -27,7 +27,7 @@ h1,.lb .lb-sec>h2{color:#112c3c;font-size:clamp(30px,2.63vw,52px);font-weight:73
 .mapcard{overflow:hidden;display:flex;flex-direction:column}
 .scape{position:relative;isolation:isolate;background:#dfe5d6;flex:1;min-height:var(--hmap);overflow:hidden}
 #cuenca{position:absolute;inset:0;overflow:hidden;cursor:grab;user-select:none;touch-action:none}
-#cuenca.panning{cursor:grabbing}.basemap,#water{position:absolute;inset:0;display:block}.basemap{transform-origin:0 0;max-width:none;pointer-events:none}#water{width:100%;height:100%;overflow:hidden}
+#cuenca.panning{cursor:grabbing}.basemap,#water{position:absolute;inset:0;display:block}.basemap{transform-origin:0 0;max-width:none;pointer-events:none;filter:saturate(.32) brightness(1.1) contrast(.92)}#water{width:100%;height:100%;overflow:hidden}
 .casing,.riverflow{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}.casing{stroke:#fff;stroke-width:9.6;filter:drop-shadow(0px 1px 1px #0f263c52)}.riverflow{stroke-width:6.3}
 .mark,.hit-label{cursor:pointer}.mark:hover,.mark:focus-visible{filter:drop-shadow(0 0 4px #00716f)}.mark:hover circle:first-child{stroke:#143649;stroke-width:2.4}
 .map-label,.label-origin,.label-chosen{font-family:"DM Sans",sans-serif;paint-order:stroke;stroke:white;stroke-width:3;stroke-linejoin:round;fill:#465755;pointer-events:none}
@@ -715,6 +715,12 @@ dialog::backdrop{background:#112e4190}dialog h2{padding-right:22px}dialog p{marg
 #tipMap{max-width:240px;white-space:normal}
 #rc-mn{font-weight:670;max-width:250px}
 #claves-red{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;background:#f8fafb;padding:12px 15px;border-bottom:1px solid #d7e1e3}
+.barra-mn{position:relative;height:9px;margin:4px 0 2px}
+.barra-mn span{position:absolute;inset:0;border-radius:4px}
+.barra-mn i{position:absolute;top:-3px;bottom:-3px;width:2px;background:#163547;transform:translateX(-1px)}
+.barra-mn i::after{content:'';position:absolute;left:-3px;top:-3px;border:4px solid transparent;border-top-color:#163547}
+.cortes-cont{position:relative;height:15px;font-size:10px;font-weight:600;color:#526d7a}
+.cortes-cont span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .franja-mn{color:#233e4e;font-variant-numeric:tabular-nums;line-height:1.3}
 .franja-mn>div:first-child{display:flex;align-items:center;gap:7px;margin-bottom:8px}
 .franja-mn b{font-size:13px;font-weight:700;flex:auto}
@@ -829,7 +835,7 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 .sim-card .scape{min-height:430px}
 #sim-cuenca{position:absolute;inset:0;overflow:hidden;background:#e7f2f2}
 #sim-cuenca .basemap,#sim-water{position:absolute;inset:0;display:block}
-#sim-cuenca .basemap{transform-origin:0 0;max-width:none;pointer-events:none}
+#sim-cuenca .basemap{transform-origin:0 0;max-width:none;pointer-events:none;filter:saturate(.32) brightness(1.1) contrast(.92)}
 #sim-water{width:100%;height:100%;overflow:hidden}
 .sim-hito{font-size:11.5px;font-weight:620;fill:#163547;paint-order:stroke;stroke:#ffffffd9;stroke-width:3.4px}
 .sim-serie svg{width:100%;height:auto}
@@ -840,6 +846,14 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 .sim-ahora{stroke:#163547;stroke-width:1.2;opacity:.45}
 .sim-ley{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--tinta2);margin-top:6px}
 .sim-ley i{display:inline-block;width:11px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.sim-barra-caja{position:relative;margin:8px 0 2px}
+.sim-escala{height:9px;border-radius:4px}
+.sim-leymarca{position:absolute;top:-3px;bottom:-3px;width:2px;background:#163547;transform:translateX(-1px)}
+.sim-leymarca.banda{background:none;border:2px solid #163547;border-radius:4px;width:auto}
+.sim-leymarca.banda::after{display:none}
+.sim-leymarca::after{content:'';position:absolute;left:-3px;top:-3px;border:4px solid transparent;border-top-color:#163547}
+.sim-leynums{position:relative;height:15px;font-size:10.5px;font-weight:600;color:#4c606d}
+.sim-leynums span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .sim-video{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px;border-top:1px solid #dee6e7;font-size:13px;color:var(--tinta2)}
 .sim-video b{font-size:13px;color:var(--tinta)}
 .sim-video select{padding:5px 8px;border:1px solid var(--linea);border-radius:7px;font:inherit;font-size:13px;margin-left:5px}

@@ -11,7 +11,18 @@ let enCanal=false,step=last, current='DESC', timer=null;
 const coloresLocales=['#0079b9','#03a79b','#f1bc27','#f36a2d','#c22241'];
 const colors=["#0069aa", "#ecac0b", "#ef5a12", "#d32238", "#810831"];
 const limiteRiego=.20, cortesRio=[limiteRiego,.40,1,10];
-const tone=v=>colors[d3.bisectLeft(cortesRio,Number(v.toFixed(10)))];
+// Escala continua y segura para daltonismo (escala.js): el color dice cuántas veces el límite de
+// riego, desde la décima parte del límite hasta cien veces el límite.
+const tone=v=>window.ESCALA.color('mn',v,limiteRiego);
+const toneQ=v=>window.ESCALA.colorQ('mn',v,limiteRiego);
+// La leyenda del mapa: la barra de color, sus marcas en múltiplos del límite y el límite señalado.
+(()=>{
+ const E=window.ESCALA,b=$('#ley-barra'),c=$('#ley-cortes');
+ if(!b||!c)return;
+ b.querySelector('span').style.background=E.gradiente('mn');
+ b.querySelector('i').style.left=(E.fraccion('mn',limiteRiego,limiteRiego)*100).toFixed(1)+'%';
+ c.innerHTML=E.marcas('mn',limiteRiego).map(m=>'<span style="left:'+(m.f*100).toFixed(1)+'%">'+m.t+'</span>').join('');
+})();
 function comparacion(v){
  const c=Number(v.toFixed(10));
  if(c<=limiteRiego)return c<limiteRiego?'Bajo el límite de riego':'En el límite de riego';
@@ -304,10 +315,8 @@ function informar(){
   const stops=[z.de,...fixed.filter(k=>k>z.de&&k<z.a),z.a],ramp=[];
   for(let j=1;j<stops.length;j++){
    const l=stops[j-1],r=stops[j],u=mnAt(row,l),v=mnAt(row,r);
-   const x=[l,...cortesRio.filter(t=>t>Math.min(u,v)&&t<Math.max(u,v)).map(t=>l+(r-l)*Math.log(t/u)/Math.log(v/u)).sort((a,b)=>a-b),r];
-   for(let i=1;i<x.length;i++){
-    const col=tone(mnAt(row,(x[i-1]+x[i])/2));for(let k of [x[i-1],x[i]])ramp.push(col+' '+(k-z.de)/(z.a-z.de)*100+'%');
-   }
+   const n=Math.max(2,Math.min(24,Math.ceil((r-l)/.5)));
+   for(let i=0;i<=n;i++){const k=l+(r-l)*i/n;ramp.push(tone(mnAt(row,k))+' '+(k-z.de)/(z.a-z.de)*100+'%')}
   }
   distancia.style.setProperty('--ribera','linear-gradient(to right,'+ramp.join(',')+')');
   $('#perfil-valor').textContent=(libre?'':nombreP(p)+' · ')+nf(avance,2)+' km · '+fmtMn(mnAt(row,p.km));
@@ -353,7 +362,7 @@ const paths=data.map(row=>{
   const count=Math.max(1,Math.ceil((b.km-a.km)/.6));
   for(let j=0;j<count;j++){
    const at=f=>[a.xy[0]+f*(b.xy[0]-a.xy[0]),a.xy[1]+f*(b.xy[1]-a.xy[1])];
-   const color=tone(mnAt(row,a.km+(b.km-a.km)*(j+.5)/count));
+   const color=toneQ(mnAt(row,a.km+(b.km-a.km)*(j+.5)/count));
    const medio=a.km+(b.km-a.km)*(j+.5)/count; const id=medio<29.39?'sf':medio<128.78?'mapocho':'maipo';if(color+id!==prev){groups.push({color,id,p:[at(j/count)]});prev=color+id}
    groups[groups.length-1].p.push(at((j+1)/count));
   }
@@ -366,7 +375,12 @@ function franjaAgua(texto,marcas,local=false){
 }
 function rotuloRio(){
  const fecha=day(step)+' · '+hour(step)+' h';
- return franjaAgua('Río · Manganeso total (mg/L) <time>'+fecha+'</time>',['≤ 0,20','> 0,20 – 0,40','> 0,40 – 1','> 1 – 10','> 10'])+'<div class="ley-riego">Límite de riego · 0,20 mg/L</div>'
+ const E=window.ESCALA,marcas=E.marcas('mn',limiteRiego);
+ const barra='<div class="barra-mn"><span style="background:'+E.gradiente('mn')+'"></span>'+
+  '<i style="left:'+(E.fraccion('mn',limiteRiego,limiteRiego)*100).toFixed(1)+'%"></i></div>'+
+  '<div class="cortes-cont">'+marcas.map(m=>'<span style="left:'+(m.f*100).toFixed(1)+'%">'+m.t+'</span>').join('')+'</div>';
+ return '<div class="franja-mn franja-rio"><div><i></i><b>Río · Manganeso total (mg/L) <time>'+fecha+
+  '</time></b></div>'+barra+'</div><div class="ley-riego">Límite de riego · 0,20 mg/L</div>'
 }
 function cauceEnMapa(svg,x,y,z,ancho){
  const capa=svg.append('g').attr('class','rio-continuo').attr('transform','translate('+x+' '+y+') scale('+z+')').attr('fill','none').attr('stroke-linejoin','round').attr('stroke-linecap','round');

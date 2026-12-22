@@ -1,0 +1,88 @@
+// Escala de color del río, compartida por el mapa del resumen y el del simulador.
+//
+// Es continua y segura para daltonismo. Para las concentraciones usa imola, de las escalas
+// científicas de Crameri: crece de forma pareja en luminosidad, así que el paso de un color al
+// siguiente significa siempre lo mismo, y quien no distingue el rojo del verde ve la misma imagen
+// que el resto. Va del azul del agua limpia al amarillo. El pH usa vik, divergente en torno al 7,
+// porque ahí lo que importa no es «más» sino «hacia qué lado»: ácido en rojo oscuro, alcalino en
+// azul, y el agua neutra casi sin color.
+//
+// Las concentraciones se reparten en logaritmo, porque el derrame cubre cinco órdenes de magnitud:
+// del fondo del río, centésimas de mg/L, a los miles de la solución sin neutralizar.
+(() => {
+  'use strict';
+
+  // Rampas de Fabio Crameri, «Scientific colour maps» (zenodo.org/records/8409685, CC BY 4.0),
+  // elegidas midiendo la distancia de cada color a los colores del relieve del mapa: imola es la
+  // que menos se confunde con el fondo, de las catorce que se probaron.
+  const IMOLA = [[26, 51, 179], [40, 78, 165], [49, 102, 154], [46, 119, 152], [40, 135, 151],
+                 [35, 151, 150], [29, 169, 149], [48, 189, 142], [101, 206, 125], [153, 222, 110],
+                 [204, 238, 102], [255, 255, 102]];
+  const VIK = [[39, 4, 8], [84, 41, 35], [128, 78, 61], [167, 111, 85], [197, 154, 132],
+               [224, 200, 188], [247, 245, 244], [188, 208, 221], [128, 166, 189], [81, 129, 160],
+               [56, 92, 122], [31, 53, 83], [2, 10, 39]];
+
+  // Dominio de cada parámetro. Las concentraciones se anclan a la referencia elegida: el color dice
+  // cuántas veces la norma, desde la décima parte del límite hasta cien veces el límite. Así la
+  // rampa entera sirve para el rango que importa, en vez de gastarse en concentraciones que el río
+  // nunca tuvo. Si no hay referencia, se usa el límite de riego del manganeso.
+  const BASE = {
+    mn: {unidad: 'mg/L', nombre: 'Manganeso total', limite: 0.2},
+    cu: {unidad: 'mg/L', nombre: 'Cobre total', limite: 0.2},
+    so4: {unidad: 'mg/L', nombre: 'Sulfato', limite: 250},
+    ph: {unidad: '', nombre: 'pH', min: 1, max: 13, log: false, rampa: VIK},
+  };
+  function dominio(param, limite) {
+    const b = BASE[param] || BASE.mn;
+    if (b.log === false) return b;
+    const l = limite > 0 ? limite : b.limite;
+    return {...b, log: true, min: l / 10, max: l * 100, limite: l};
+  }
+
+  const lim = (x, a, b) => Math.max(a, Math.min(b, x));
+
+  function interpolar(rampa, f) {
+    const x = lim(f, 0, 1) * (rampa.length - 1), i = Math.min(rampa.length - 2, Math.floor(x)), u = x - i;
+    const c = rampa[i].map((v, k) => Math.round(v + (rampa[i + 1][k] - v) * u));
+    return `rgb(${c[0]},${c[1]},${c[2]})`;
+  }
+
+  // Posición de un valor dentro del dominio, entre 0 y 1.
+  function fraccion(param, v, limite) {
+    const d = dominio(param, limite);
+    if (!isFinite(v)) return 0;
+    if (!d.log) return lim((v - d.min) / (d.max - d.min), 0, 1);
+    const a = Math.log10(d.min), b = Math.log10(d.max);
+    return lim((Math.log10(Math.max(v, d.min)) - a) / (b - a), 0, 1);
+  }
+
+  const rampaDe = (param) => (BASE[param] || BASE.mn).rampa || IMOLA;
+
+  window.ESCALA = {
+    dominio,
+    fraccion,
+    color: (param, v, limite) => interpolar(rampaDe(param), fraccion(param, v, limite)),
+    // En pasos, para que tramos vecinos con el mismo color se dibujen como uno solo. Con 48 pasos
+    // el ojo no distingue el escalón y el mapa anima holgado.
+    colorQ: (param, v, limite, n = 48) =>
+      interpolar(rampaDe(param), Math.round(fraccion(param, v, limite) * n) / n),
+    // Degradado para la leyenda, en el mismo orden en que se recorre el dominio.
+    gradiente(param) {   // el degradado no depende del dominio: es la rampa completa
+      const r = rampaDe(param);
+      return 'linear-gradient(90deg,' + r.map((_, i) => interpolar(r, i / (r.length - 1)) +
+        ' ' + Math.round(i / (r.length - 1) * 100) + '%').join(',') + ')';
+    },
+    // Marcas del eje de la leyenda: múltiplos de la referencia, o el pH de 3 a 9.
+    marcas(param, limite) {
+      const d = dominio(param, limite);
+      if (!d.log) return [1, 4, 7, 10, 13].map((v) => ({v, f: fraccion(param, v), t: String(v)}));
+      const dec = (x) => x >= 100 ? 0 : x >= 1 ? 1 : x >= 0.1 ? 2 : 3;
+      return [0.1, 1, 10, 100].map((k) => {
+        const v = d.limite * k;
+        return {v, f: fraccion(param, v, limite),
+                t: v.toLocaleString('es-CL', {minimumFractionDigits: dec(v), maximumFractionDigits: dec(v)}),
+                veces: k};
+      });
+    },
+  };
+})();

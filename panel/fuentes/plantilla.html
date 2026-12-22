@@ -85,8 +85,8 @@
         </div>
         <div class="mapkey">
           <div class="key-title">Manganeso total <span>(mg/L)</span><button data-info="leyenda" aria-label="Interpretar los colores"><svg class="ico" aria-hidden="true"><use href="#ic-info"/></svg></button></div>
-          <div class="stripes"><i style="background:#0069aa"></i><i style="background:#ecac0b"></i><i style="background:#ef5a12"></i><i style="background:#d32238"></i><i style="background:#810831"></i></div>
-          <div class="legnums"><span>0</span><span>0,20</span><span>0,40</span><span>1</span><span>10</span><span>+</span></div>
+          <div class="barra-mn" id="ley-barra"><span></span><i></i></div>
+          <div class="cortes-cont" id="ley-cortes"></div>
          <div class="riego-ref">Límite de riego · 0,20 mg/L</div><div id="marca-canales"><i></i>Río<br><i></i>Canal si la toma siguiera abierta<br><i></i>Sin estimación desde el río</div><button id="toggle-red" aria-pressed="true">Canales</button>
         </div>
         <button id="toda-cuenca" hidden><svg class="ico" aria-hidden="true"><use href="#ic-mapa"/></svg>Ver todo</button><div class="tools">
@@ -299,11 +299,17 @@
 <p class="lb-p">El 1 de diciembre, los nueve metales analizados en esta tabla superaron sus respectivos límites de riego en La Disputada. En Camino El Bajo, después de la confluencia con el Molina, tanto el cobre como el manganeso superaron 40 veces su límite.</p>
 <div class="lb-scroll"><table class="lb-t"><thead><tr><th>Metal</th><th>La Disputada</th><th>Corral Quemado</th><th>Camino El Bajo</th></tr></thead><tbody id="tabla-municipal"></tbody></table></div>
 <p class="lb-pie">Cada cifra indica cuántas veces se alcanzó el límite de riego para ese metal. En Camino El Bajo, la diferencia del zinc respecto del límite es menor que la incertidumbre de la medición. Resultados de AirTestLab publicados por la <a target="_blank" rel="noopener noreferrer" href="https://lobarnechea.cl/Noticias/nuevo-informe-municipal-revela-que-concentracion-de-manganeso-en-la-cuenca-del-rio-mapocho-aumento-hasta-un-434-cinco-dias-despues-de-la-emergencia-ambiental/">Municipalidad de Lo Barnechea</a>.</p></div>
-<div class="lb-blq" id="verificacion-abajo">
+<div class="lb-blq" id="disuelto-total">
+    <h3><svg aria-hidden="true"><use href="#ic-gota"/></svg><span><span class="lb-sello s-dato">SMA</span>¿Cuánto del metal viaja disuelto?</span></h3>
+    <p class="lb-p">El laboratorio analizó dos veces cada frasco: el metal total y el que pasa por un filtro, que es el que está disuelto en el agua. La diferencia es el metal que viaja pegado a las partículas en suspensión, y determina adónde va a parar: lo disuelto sigue el agua y lo particulado tiende a decantar en el fondo del río. Los dos metales se comportan al revés. El manganeso se mantiene disuelto todo el recorrido; el cobre, en cambio, se va pegando a las partículas a medida que avanza, y al llegar a la junta con el Molina solo un tercio sigue disuelto.</p>
+    <div class="lb-scroll"><table class="lb-t" data-source="fraccion_disuelta"><thead><tr><th>Metal</th><th>Punto</th><th class="lb-num">Pares de muestras</th><th class="lb-num">Disuelto, mediana</th><th class="lb-num">Rango habitual</th></tr></thead><tbody data-draw="v-disuelto"></tbody></table></div>
+    <p class="lb-pie">Cada fila compara las dos fracciones del mismo frasco y la misma hora. En conjunto son 189 pares para el manganeso, con una mediana del 90 % disuelto, y 78 para el cobre, con un 56 %. El modelo transporta una sola especie y se ajusta contra el total, que es lo que la autoridad publica y lo que compara el resto de este informe; para leer sus cifras como fracción disuelta hay que aplicar estas proporciones. Que el cobre viaje mayoritariamente en las partículas también explica por qué el modelo lo reproduce peor que el manganeso: trata como una pérdida gradual algo que en el río es un cambio de fase.</p>
+  </div>
+  <div class="lb-blq" id="verificacion-abajo">
     <h3><svg aria-hidden="true"><use href="#ic-lupa"/></svg><span><span class="lb-sello s-modelo">Modelo</span>¿Acierta el modelo donde nadie lo calibró?</span></h3>
     <p class="lb-p">El ajuste del modelo usa cinco puntos con muestras de laboratorio entregadas a la SMA; el último está en la junta con el Molina, en el kilómetro 29. Más abajo el modelo extrapola, y ese tramo —el que pasa por Santiago y llega al mar— es el que nadie verificó. Las cinco mediciones que se conocen más abajo no entraron en el ajuste, así que sirven de prueba independiente: ninguna hora de muestreo fue informada, de modo que el modelo se resume sobre el día entero.</p>
     <div class="lb-scroll"><table class="lb-t" data-source="aguas_abajo"><thead><tr><th>Lugar</th><th class="lb-num">km</th><th>Fecha</th><th class="lb-num">Medido (mg/L)</th><th class="lb-num">Modelo (rango)</th><th class="lb-num">Modelo / medido</th><th>Quién midió</th></tr></thead><tbody data-draw="v-abajo"></tbody></table></div>
-    <p class="lb-pie">En conjunto el modelo queda alto: sesgo de ×1,75 y error típico de ×2,17, el mismo orden que tiene frente a las mediciones de la SMA, a 62 kilómetros del último punto ajustado. El caso más desviado es la muestra más temprana, cuando pasa el frente de la contaminación y un error de pocas horas cambia mucho el resultado; el más certero es el más lejano, la bocatoma del canal Las Mercedes. La diferencia no se explica por las unidades: lo medido es manganeso total y el modelo estima el disuelto, que es la fracción menor, así que comparando lo mismo con lo mismo la sobreestimación sería mayor. Las explicaciones posibles son otras: que el modelo inyecte demasiada masa, porque el caudal del San Francisco en la descarga no está medido; que elimine poco manganeso, porque trata como una sola pérdida de primer orden lo que en el río es manganeso que se pega a las partículas y decanta; o que subestime la dilución, porque bajo Los Almendros ningún caudal está medido. Lo que no lo explica es el riego: un canal se lleva agua y metal en la misma proporción, así que baja la masa que llega al mar sin cambiar la concentración del río.</p>
+    <p class="lb-pie">En conjunto el modelo queda alto: sesgo de ×1,75 y error típico de ×2,17, el mismo orden que tiene frente a las mediciones de la SMA, a 62 kilómetros del último punto ajustado. El caso más desviado es la muestra más temprana, cuando pasa el frente de la contaminación y un error de pocas horas cambia mucho el resultado; el más certero es el más lejano, la bocatoma del canal Las Mercedes. No es un asunto de fracciones: el modelo se ajusta contra el manganeso total de la SMA, así que lo que entrega es comparable con lo medido aquí, que también es total. En las 160 muestras con las dos fracciones medidas, la disuelta es el 90 % de la total. Las explicaciones posibles son otras: que el modelo inyecte demasiada masa, porque el caudal del San Francisco en la descarga no está medido; que elimine poco manganeso, porque trata como una sola pérdida de primer orden lo que en el río es manganeso que se pega a las partículas y decanta; o que subestime la dilución, porque bajo Los Almendros ningún caudal está medido. Lo que no lo explica es el riego: un canal se lleva agua y metal en la misma proporción, así que baja la masa que llega al mar sin cambiar la concentración del río.</p>
   </div>
   <div class="lb-blq" id="datos-prensa">
     <h3><svg aria-hidden="true"><use href="#ic-alerta"/></svg><span><span class="lb-sello s-no">Prensa</span>Otras cifras publicadas</span></h3>
@@ -745,8 +751,8 @@
         </div>
         <div class="mapkey">
           <div class="key-title" id="sim-leytitulo">Manganeso total <span>(mg/L)</span></div>
-          <div class="stripes"><i style="background:#0069aa"></i><i style="background:#ecac0b"></i><i style="background:#ef5a12"></i><i style="background:#d32238"></i><i style="background:#810831"></i></div>
-          <div class="legnums" id="sim-leynums"></div>
+          <div class="sim-barra-caja"><div class="sim-escala" id="sim-escala"></div><i class="sim-leymarca" id="sim-leymarca" hidden></i></div>
+          <div class="sim-leynums" id="sim-leynums"></div>
           <div class="riego-ref" id="sim-leyref"></div>
         </div>
       </div>
@@ -852,6 +858,7 @@
 <p id="nota-idioma" translate="no" hidden></p></footer>
 </div>
 <script src="d3.min.js"></script>
+<script src="escala.js"></script>
 <script src="conjuntos.js"></script>
 <script src="recuperacion.js"></script>
 <script src="cronologia.js"></script>
