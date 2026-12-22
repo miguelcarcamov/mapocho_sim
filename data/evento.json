@@ -326,8 +326,9 @@
       "pos": "inicio",
       "corto": "Junta Molina (RM-LA)",
       "nombre": "Río Mapocho en Los Almendros (punto RCA, en la junta con el Molina)",
-      "puntaje": false,
-      "nota": "Punto en la misma junta: su conductividad es 1,48 veces la de la estación DGA Los Almendros, 5 km aguas abajo y sin afluentes entre medio (mediana de 25 pares). La muestra no tiene el agua del Molina completamente mezclada, por eso no entra al puntaje de la calibración."
+      "puntaje": true,
+      "nota": "Punto en la misma junta: su conductividad es 1,48 veces la de la estación DGA Los Almendros, 5 km aguas abajo y sin afluentes entre medio (mediana de 25 pares). La muestra no tiene el agua del Molina completamente mezclada; en vez de descartarla, la calibración divide lo medido por ese 1,48 y la compara con el agua mezclada que simula el modelo (factor_obs).",
+      "factor_obs": 1.48
     },
     {
       "punto_sma": "DGA-LA",
@@ -394,6 +395,22 @@
       "corto": "Parque de la Familia",
       "tramo": "mb-1",
       "km_trazado": 32.8
+    },
+    {
+      "id": "EBAJO",
+      "nombre": "Mapocho en Camino El Bajo 17.300 (Lo Barnechea), bajo la junta con el Molina",
+      "corto": "Camino El Bajo",
+      "tramo": "map-2",
+      "nota": "Ubicado proyectando la calle sobre el trazado OSM (Nominatim): queda a 78 m del cauce, en el km 39,1 desde la descarga, o el 85 % del tramo entre Los Almendros y la junta con el Arrayán.",
+      "fraccion": 0.851
+    },
+    {
+      "id": "MERC",
+      "nombre": "Bocatoma del canal Las Mercedes (Mapocho, sector poniente de la RM)",
+      "corto": "Canal Las Mercedes",
+      "tramo": "mb-3",
+      "km_trazado": 60.64,
+      "nota": "Coordenadas de la captación en la cartografía de canales de la Comisión Nacional de Riego, a 45 m del cauce, km 91,1 desde la descarga. El punto exacto no está confirmado: la nota de prensa asocia el sistema de Mallarauco a una captación a la altura de Peñaflor."
     }
   ],
   "fijos": {
@@ -548,6 +565,46 @@
       "fuente": "Canal 9, 18-12-2026",
       "url": "https://www.canal9.cl/episodios/2026/12/18/tras-visita-de-pdi-a-los-bronces-anglo-american-asegura-que-manganeso-disminuyo-en-el-rio-mapocho",
       "nota": "dato de la empresa, «esta mañana»; sin informe de laboratorio publicado"
+    },
+    {
+      "punto": "EBAJO",
+      "lugar": "Camino El Bajo 17.300, Lo Barnechea",
+      "fecha": "2026-11-26",
+      "mn": 1.542,
+      "quien": "AirTestLab, por encargo de la Municipalidad de Lo Barnechea",
+      "fuente": "La Tercera, 16-12-2026",
+      "url": "https://www.latercera.com/nacional/noticia/segundo-informe-de-lo-barnechea-por-rio-mapocho-concentracion-de-manganeso-registro-alza-cinco-dias-despues-de-la-emergencia/",
+      "nota": "Primera de las dos muestras del laboratorio AirTestLab por encargo de la Municipalidad de Lo Barnechea; el segundo informe compara muestras del 26-11 y del 01-12 en el mismo punto; hora y forma del Mn no informadas."
+    },
+    {
+      "punto": "EBAJO",
+      "lugar": "Camino El Bajo 17.300, Lo Barnechea",
+      "fecha": "2026-12-01",
+      "mn": 8.233,
+      "quien": "AirTestLab, por encargo de la Municipalidad de Lo Barnechea",
+      "fuente": "La Tercera, 16-12-2026",
+      "url": "https://www.latercera.com/nacional/noticia/segundo-informe-de-lo-barnechea-por-rio-mapocho-concentracion-de-manganeso-registro-alza-cinco-dias-despues-de-la-emergencia/",
+      "nota": "Segunda muestra del mismo punto: el Mn subió 434 % en cinco días. Hora y forma del Mn no informadas."
+    },
+    {
+      "punto": "MERC",
+      "lugar": "Bocatoma del canal Las Mercedes",
+      "fecha": "2026-12-02",
+      "mn": 5.56,
+      "quien": "SEREMI de Salud RM",
+      "fuente": "ADN Radio, 16-12-2026",
+      "url": "https://www.adnradio.cl/2026/12/16/contaminacion-del-mapocho-revelan-que-seremi-habria-detectado-metales-sobre-la-norma-pese-a-que-autoridad-asegura-no-tener-datos/",
+      "nota": "Informe del 07-12 a los canalistas de Mallarauco, no publicado por la autoridad: cuatro metales sobre la NCh 1333 de riego (Mn 5,56, Cu 3,98, Fe 31,02 y Al 25,24 mg/L). Son concentraciones totales; el modelo simula el disuelto. Hora no informada."
+    },
+    {
+      "punto": "DGA-LA",
+      "lugar": "Mapocho en Los Almendros",
+      "fecha": "2026-12-03",
+      "mn": 15.13,
+      "quien": "Centro de Ecología Aplicada, muestra de las 11:22 (análisis encargados por la minera)",
+      "fuente": "BioBioChile, BBCL Investiga, 08-12-2026",
+      "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/08/manganeso-12-veces-sobre-lo-tratable-y-acido-al-rio-como-los-bronces-termino-contaminando-el-mapocho.shtml",
+      "nota": "Mn disuelto, que es lo que simula el modelo; en la misma muestra el Mn total llegó a 18,73 y el cobre a 12,71 mg/L. El mismo laboratorio midió esa mañana 165 mg/L en el túnel Ortiga y 118 en Paso Marchant."
     }
   ]
 }

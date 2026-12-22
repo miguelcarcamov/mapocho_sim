@@ -118,6 +118,9 @@ def puntaje(ev, t, y, puntos):
             if not oo:
                 continue
             tt, v = map(np.array, zip(*oo))
+            # Puntos con una corrección conocida entre lo medido y lo que simula el modelo (RM-LA:
+            # la muestra se toma en la junta, con el agua del Molina sin mezclar del todo).
+            v = v / pc.get("factor_obs", 1.0)
             sim = np.stack([np.interp(tt, t, y[:, j, k, i]) for k in range(y.shape[2])], axis=0)
             r2 = (np.log10(np.maximum(sim, 1e-6)) - np.log10(v)[None, :]) ** 2
             detalle[(par, pc["punto_sma"])] = np.sqrt(r2.mean(axis=1))
