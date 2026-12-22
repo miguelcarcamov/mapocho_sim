@@ -717,6 +717,7 @@ $("play").onclick = () => {
 };
 
 // ---------------- histórico
+const ESMA = D.estaciones_sma || {}, smaDe = (c, p) => ((ESMA[c] && ESMA[c].series[p]) || []).filter(x => x[2] !== 2);
 // estaciones de aguas arriba hacia el mar, en tres grupos; cada opción dice cuántas muestras hay del parámetro elegido
 const EST = D.estaciones, MAR_ = ["05730058", "05737020", "05717005", "05740010", "05746001", "05748001"];
 const GRUPOS = [["Cuenca alta (de Los Bronces a Hualtatas)", Object.keys(EST).filter(c => !MAR_.includes(c) && EST[c].hasta >= "2000").sort()],
@@ -726,7 +727,8 @@ const codigos = GRUPOS.flatMap(g => g[1]);
 function llenarHest() {
   const p = $("hpar").value || "mn", v = $("hest").value;
   $("hest").innerHTML = GRUPOS.map(([g, cs]) => `<optgroup label="${esc(g)}">${cs.map(c => { const s = (EST[c].series[p] || []).filter(x => x[2] !== 2);
-    return `<option value="${c}">${esc(EST[c].nombre)} · ${s.length ? `${s.length} muestras ${s[0][0].slice(0, 4)}–${s[s.length - 1][0].slice(0, 4)}` : "sin muestras"}</option>`; }).join("")}</optgroup>`).join("");
+    const nsm = smaDe(c, p).length;
+    return `<option value="${c}">${esc(EST[c].nombre)} · ${s.length ? `${s.length} muestras ${s[0][0].slice(0, 4)}–${s[s.length - 1][0].slice(0, 4)}` : "sin muestras"}${nsm ? ` + ${nsm} del titular 2026 (SMA)` : ""}</option>`; }).join("")}</optgroup>`).join("");
   if (v) $("hest").value = v;
 }
 llenarHest();
@@ -735,8 +737,8 @@ $("hpar").value = "mn"; llenarHest(); $("hest").value = "05722002";
 const BAND = {0: "medido", 1: "bajo el límite de detección (<)", 2: "marcado por control de calidad", 3: "sobre el rango (>)", 4: "indicador 'D' (sin documentar)"};
 let desdeManual = false;
 function fijarFechas() {
-  const e = EST[$("hest").value], s = (e.series[$("hpar").value] || []).filter(x => x[2] !== 2);
-  const ultima = s.length ? s[s.length - 1][0] : e.hasta, primera = s.length ? s[0][0] : e.desde;
+  const e = EST[$("hest").value], s = (e.series[$("hpar").value] || []).filter(x => x[2] !== 2), sm = smaDe($("hest").value, $("hpar").value);
+  const ultima = sm.length ? sm[sm.length - 1][0] : s.length ? s[s.length - 1][0] : e.hasta, primera = s.length ? s[0][0] : sm.length ? sm[0][0] : e.desde;
   $("hdesde").min = primera; $("hdesde").max = ultima;
   if (!desdeManual || !$("hdesde").value || $("hdesde").value > ultima) {
     const recientes = s.filter(x => x[0] >= "2016-01-01").length;
@@ -753,13 +755,13 @@ function llenarHref() { const p = $("hpar").value; $("href").innerHTML = U[p].ma
   $("href").value = Math.max(0, U[p].findIndex(u => u.id === HREF[p])); }
 function dibujarHist() {
   const c = $("hest").value, p = $("hpar").value, e = EST[c], desde = $("hdesde").value, u = U[p][+$("href").value || 0];
-  const s = (e.series[p] || []).filter(x => x[0] >= desde);
+  const s = (e.series[p] || []).filter(x => x[0] >= desde), sm = smaDe(c, p).filter(x => x[0] >= desde);
   const svg = $("hist"), W = 900, H = 320, l = 60, r = 170, t = 16, b = 34;
-  if (!s.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="15">Sin mediciones de ${esc(P[p].nombre)} en este período</text>`; $("leyhist").innerHTML = ""; dibujarTablaHist(); return; }
+  if (!s.length && !sm.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="15">Sin mediciones de ${esc(P[p].nombre)} en este período</text>`; $("leyhist").innerHTML = ""; dibujarTablaHist(); return; }
   const ok = s.filter(x => x[2] !== 2), T = x => Date.parse(x[0]);
-  const ta = T(s[0]), tb = Math.max(T(s[s.length - 1]), ta + 864e5 * 30), m_ = (tb - ta) * 0.025, t0 = ta - m_, t1 = tb + m_;
+  const tods = s.concat(sm).map(T), ta = Math.min(...tods), tb = Math.max(Math.max(...tods), ta + 864e5 * 30), m_ = (tb - ta) * 0.025, t0 = ta - m_, t1 = tb + m_;
   const lg = p !== "ph", f = v => lg ? Math.log10(Math.max(v, 1e-4)) : v;
-  const vals = ok.map(x => f(x[1])).concat(u.rango ? u.rango.map(f) : [f(u.max)]);
+  const vals = ok.concat(sm).map(x => f(x[1])).concat(u.rango ? u.rango.map(f) : [f(u.max)]);
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo || 1) * 0.08; lo -= pad; hi += pad;
   const xx = d => l + (W - l - r) * (d - t0) / (t1 - t0), yy = v => t + (H - t - b) * (hi - f(v)) / (hi - lo);
   let g = "";
@@ -775,16 +777,20 @@ function dibujarHist() {
   det_.forEach((x, i) => { if (i && T(x) - T(det_[i - 1]) > 366 * 864e5) cerrar(); tramo.push(`${xx(T(x)).toFixed(1)},${yy(x[1]).toFixed(1)}`); }); cerrar();
   for (const x of ok) { const cx = xx(T(x)), cy = yy(x[1]), cen = x[2] === 1;
     g += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="${cen ? "var(--surface-1)" : "var(--s1)"}" stroke="${fuera(u, x[1]) && !cen ? "var(--critical)" : "var(--s1)"}" stroke-width="${fuera(u, x[1]) && !cen ? 2.5 : 1.5}"/>`; }
+  // monitoreo del titular (SMA): cuadrados naranjos, sin línea
+  for (const x of sm) { const cx = xx(T(x)), cy = yy(x[1]), cen = x[2] === 1, fu = fuera(u, x[1]) && !cen;
+    g += `<rect x="${(cx - 3.5).toFixed(1)}" y="${(cy - 3.5).toFixed(1)}" width="7" height="7" fill="${cen ? "var(--surface-1)" : "var(--s2)"}" stroke="${fu ? "var(--critical)" : "var(--s2)"}" stroke-width="${fu ? 2 : 1.2}"/>`; }
   g += `<rect x="${l}" y="${t}" width="${W - l - r}" height="${H - t - b}" fill="transparent" class="hit"/>`;
   svg.innerHTML = g;
   svg.querySelector(".hit").onmousemove = ev => { const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
     const q = pt.matrixTransform(svg.getScreenCTM().inverse()); let best = null, bd = 1e9;
-    for (const x of ok) { const d = Math.hypot(xx(T(x)) - q.x, (yy(x[1]) - q.y) * 0.3); if (d < bd) { bd = d; best = x; } }
-    if (best && bd < 40) showTip(ev, `<b>${fecha(best[0])}</b><br>${esc(P[p].nombre)}: <b>${best[2] === 1 ? "&lt; " : ""}${fmtV(p, best[1])}</b> ${esc(P[p].unidad)}<br><span class="mut">${BAND[best[2]]}</span>`); else hideTip(); };
+    for (const x of ok.concat(sm)) { const d = Math.hypot(xx(T(x)) - q.x, (yy(x[1]) - q.y) * 0.3); if (d < bd) { bd = d; best = x; } }
+    const deSma = best && sm.includes(best);
+    if (best && bd < 40) showTip(ev, `<b>${fecha(best[0])}</b>${deSma ? ` · monitoreo del titular (SMA), ${esc(ESMA[c].punto)}` : " · DGA"}<br>${esc(P[p].nombre)}: <b>${best[2] === 1 ? "&lt; " : ""}${fmtV(p, best[1])}</b> ${esc(P[p].unidad)}<br><span class="mut">${BAND[best[2]]}${deSma && p === "ph" ? " · pH de terreno" : ""}</span>`); else hideTip(); };
   svg.querySelector(".hit").onmouseleave = hideTip;
   const nq = s.length - ok.length;
-  $("leyhist").innerHTML = `<span>● medido (la línea une solo valores detectados y se corta si pasa más de un año entre muestras)</span><span>○ bajo el límite de detección (se dibuja en el límite)</span><span><span class="sw" style="background:var(--critical)"></span>borde rojo: ${esc(excede(u))}</span>${nq ? `<span>${nq} valor(es) excluidos por control de calidad</span>` : ""}`;
-  svg.setAttribute("aria-label", `${P[p].nombre} en ${e.nombre} desde ${fecha(s[0][0])}: ${ok.length} mediciones`);
+  $("leyhist").innerHTML = `<span>● medido (la línea une solo valores detectados y se corta si pasa más de un año entre muestras)</span><span>○ bajo el límite de detección (se dibuja en el límite)</span><span><span class="sw" style="background:var(--critical)"></span>borde rojo: ${esc(excede(u))}</span>${sm.length ? `<span style="color:var(--s2)">■ monitoreo del titular 2026 publicado por la SMA (${esc(ESMA[c].punto)}: ${esc(ESMA[c].nota)})</span>` : ""}${nq ? `<span>${nq} valor(es) excluidos por control de calidad</span>` : ""}`;
+  svg.setAttribute("aria-label", `${P[p].nombre} en ${e.nombre} desde ${fecha(desde)}: ${ok.length} mediciones DGA${sm.length ? ` y ${sm.length} del titular (SMA)` : ""}`);
   dibujarTablaHist();
 }
 function q(v, p) { const a = v.slice().sort((x, y) => x - y), i = (a.length - 1) * p, k = Math.floor(i); return a[k] + (a[Math.min(k + 1, a.length - 1)] - a[k]) * (i - k); }
@@ -792,19 +798,20 @@ function dibujarTablaHist() {
   const p = $("hpar").value, desde = $("hdesde").value, u = U[p][+$("href").value || 0];
   $("thist").tHead.innerHTML = `<tr><th>Estación</th><th>n</th><th>Bajo LD</th><th>Mediana</th><th>P95</th><th>${p === "ph" ? "Mín / máx" : "Máx. detectado"}</th><th>${esc(cap(excede(u)))}</th><th>Última</th></tr>`;
   let hayCens = false;
-  $("thist").tBodies[0].innerHTML = codigos.map(c => {
-    const s = (EST[c].series[p] || []).filter(x => x[0] >= desde && x[2] !== 2);
+  const fila = (c, s, nombre) => {
     if (!s.length) return "";
     const v = s.map(x => x[1]), det = s.filter(x => x[2] !== 1).map(x => x[1]), nc = s.length - det.length, ma = nc ? "≤ " : "";
     hayCens ||= nc > 0;
     const nf_ = det.filter(x => fuera(u, x)).length;
-    return `<tr${c === $("hest").value ? ' style="font-weight:700"' : ""}><td>${esc(EST[c].nombre)}</td><td>${s.length}</td><td>${nc}</td><td>${ma}${fmtV(p, q(v, .5))}</td><td>${ma}${fmtV(p, q(v, .95))}</td><td>${p === "ph" ? `${fmtV(p, Math.min(...v))} / ${fmtV(p, Math.max(...v))}` : det.length ? fmtV(p, Math.max(...det)) : "—"}</td><td class="${nf_ ? "sobre" : ""}">${nf_} de ${det.length}</td><td>${fecha(s[s.length - 1][0])}</td></tr>`; }).join("");
+    return `<tr${c === $("hest").value ? ' style="font-weight:700"' : ""}><td>${nombre}</td><td>${s.length}</td><td>${nc}</td><td>${ma}${fmtV(p, q(v, .5))}</td><td>${ma}${fmtV(p, q(v, .95))}</td><td>${p === "ph" ? `${fmtV(p, Math.min(...v))} / ${fmtV(p, Math.max(...v))}` : det.length ? fmtV(p, Math.max(...det)) : "—"}</td><td class="${nf_ ? "sobre" : ""}">${nf_} de ${det.length}</td><td>${fecha(s[s.length - 1][0])}</td></tr>`; };
+  $("thist").tBodies[0].innerHTML = codigos.map(c => fila(c, (EST[c].series[p] || []).filter(x => x[0] >= desde && x[2] !== 2), esc(EST[c].nombre))
+    + (ESMA[c] ? fila(c, smaDe(c, p).filter(x => x[0] >= desde), `<span style="color:var(--s2)">■</span> ${esc(ESMA[c].punto)}, titular (SMA)`) : "")).join("");
   $("histcens").textContent = hayCens ? "≤: hay valores bajo el límite de detección; entran con su límite, así que la mediana y el P95 son cotas superiores." : "";
 }
 ["hest", "hpar"].forEach(id => $(id).onchange = () => { if (id === "hpar") { llenarHref(); llenarHest(); } fijarFechas(); dibujarHist(); });
 $("hdesde").onchange = () => { desdeManual = true; if ($("hdesde").value < $("hdesde").min) $("hdesde").value = $("hdesde").min; fijarFechas(); dibujarHist(); };
 $("href").onchange = dibujarHist;
-$("histnota").innerHTML = `Mediciones de la red de calidad de aguas de la DGA en el Mapocho alto y en el trayecto hasta el mar. Elige desde qué fecha ver; el gráfico llega hasta la última medición publicada. Cada estación indica cuántas muestras tiene del parámetro elegido: el Mn y el Cu se miden mucho menos que el pH. Si desde 2016 hay menos de 30 muestras, el gráfico parte de la primera. <b>La base termina el ${fecha(ult)}</b>: la DGA advierte un desfase de hasta seis meses entre la toma de la muestra y su publicación, así que el derrame todavía no aparece. Las estaciones del San Francisco junto al tranque de relaves (1974–1978) muestran cómo era el río hace 50 años.`;
+$("histnota").innerHTML = `Mediciones de la red de calidad de aguas de la DGA en el Mapocho alto y en el trayecto hasta el mar. Elige desde qué fecha ver; el gráfico llega hasta la última medición publicada. Cada estación indica cuántas muestras tiene del parámetro elegido: el Mn y el Cu se miden mucho menos que el pH. Si desde 2016 hay menos de 30 muestras, el gráfico parte de la primera. <b>La base DGA termina el ${fecha(ult)}</b>: la DGA advierte un desfase de hasta seis meses entre la toma de la muestra y su publicación. Para 2026, incluido el derrame, en San Francisco antes de Yerba Loca, Yerba Loca y Los Almendros se agrega el monitoreo del titular publicado por la SMA (cuadrados naranjos; laboratorio ETFA, pH de terreno). En Los Almendros ese monitoreo es de Junta Molina, 5 km aguas arriba. Las estaciones del San Francisco junto al tranque de relaves (1974–1978) muestran cómo era el río hace 50 años.`;
 const QC = codigos.flatMap(c => EST[c].qc.map(x => ({c, ...x})));
 $("tqc").tBodies[0].innerHTML = QC.map(x => `<tr><td>${esc(EST[x.c].nombre)}</td><td>${fecha(x.fecha)}</td><td>${esc(P[x.parametro]?.nombre || x.parametro)}</td><td>${x.valor}</td><td>${esc(x.motivo)}</td></tr>`).join("") || `<tr><td colspan="5">Ninguno</td></tr>`;
 

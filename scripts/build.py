@@ -101,6 +101,26 @@ def series(meds, est):
     return out
 
 
+# monitoreo del titular publicado por la SMA (ficha 536), junto a la estación DGA del mismo lugar
+SMA_EN_DGA = {
+    "05721002": dict(punto="SF-AYL", nota="mismo lugar que la estación DGA"),
+    "05721001": dict(punto="YL-ASF", nota="mismo lugar que la estación DGA"),
+    "05722002": dict(punto="RM-LA", nota="Junta Molina, 5 km aguas arriba de Los Almendros y sin afluentes entre medio; la muestra no tiene el Molina del todo mezclado"),
+}
+
+
+def series_sma(ev):
+    out = {}
+    for c, x in SMA_EN_DGA.items():
+        s = {}
+        for p, gr in (("mn", "laboratorio"), ("cu", "laboratorio"), ("so4", "laboratorio"), ("ph", "terreno")):
+            v = ev.serie(x["punto"], p, gr, con_qc=True)
+            if v:
+                s[p] = [[m["fecha"], _f(m["valor"], 4), 2 if m.get("qc") else 1 if m["censurado"] else 0] for m in v]
+        out[c] = dict(punto=x["punto"], nota=x["nota"], series=s)
+    return out
+
+
 def _f(x, d=6):
     """Escalar numpy/py -> float redondeado (para JSON compacto y determinista)."""
     return float(f"{float(x):.{d}g}")
@@ -235,7 +255,7 @@ def main():
     datos = dict(
         evento=evento, modelo=evento["modelo"], fondos=evento["fondos"], fondos_dga=fondos_dga, presets=cfg["presets"],
         descarga_por_defecto="evento", nodo_descarga="DESC",
-        estaciones=series(meds, est), umbrales=normas.UMBRALES, parametros=normas.PARAMETROS, medidos=normas.MEDIDOS,
+        estaciones=series(meds, est), estaciones_sma=series_sma(Evento(RAIZ)), umbrales=normas.UMBRALES, parametros=normas.PARAMETROS, medidos=normas.MEDIDOS,
         cronologia=cfg["cronologia"], referencias=cfg["referencias"], mediciones_prensa=cfg["mediciones_prensa"],
         notas=dict(red=cfg["_nota"], caudales=cfg["_nota_caudales"], fondo=cfg["fondo"]["_nota"]),
         procedencia=dict(
