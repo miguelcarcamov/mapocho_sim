@@ -6,93 +6,148 @@
 <title>Derrame de Los Bronces: estero San Francisco y río Mapocho</title>
 <style>
 :root{color-scheme:light;
-  --bg:#ffffff;--surface-1:#ffffff;--panel:#f3f5f7;--line:#dde3e8;--grid:#e9edf0;
-  --text-primary:#191919;--text-secondary:#5e6872;
+  --bg:#eef3f5;--surface-1:#ffffff;--panel:#f2f6f8;--line:#dbe4e9;--grid:#e8eef1;
+  --text-primary:#14202b;--text-secondary:#56656f;
+  --acento:#0e7490;--acento-2:#f59e0b;--acento-suave:#e0f2f4;
+  --hero-a:#0b3c5d;--hero-b:#0e7490;--hero-c:#16a394;
   --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;
   --critical:#dc3c3d;--good:#0aac23;--warn:#fbb315;
   --pub:#1b64be;--sup:#8a5a00;--sin:#a33233;
   --seq0:#cce3fd;--seq1:#84b9f3;--seq2:#338ced;--seq3:#1b64be;--seq4:#0e3d7e;
   --div-a:#dc3c3d;--div-m:#d8d8d8;--div-b:#1b64be;
-  --cm0:#fff3c4;--cm1:#fed27a;--cm2:#fd9a44;--cm3:#ec5a2c;--cm4:#c0213f;--cm5:#6b0b4f;--cauce:#d9dde1;}
+  --cm0:#fff3c4;--cm1:#fed27a;--cm2:#fd9a44;--cm3:#ec5a2c;--cm4:#c0213f;--cm5:#6b0b4f;--cauce:#b9c6cf;
+  --sombra:0 1px 2px rgba(16,42,60,.06),0 8px 28px rgba(16,42,60,.07);}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){color-scheme:dark;
-  --bg:#141414;--surface-1:#191919;--panel:#222629;--line:#33393e;--grid:#2a2f33;
-  --text-primary:#efefef;--text-secondary:#a3abb2;
+  --bg:#0d1418;--surface-1:#151e23;--panel:#1c272d;--line:#2a3840;--grid:#233037;
+  --text-primary:#e9f0f3;--text-secondary:#9fb0b9;
+  --acento:#22b5c9;--acento-2:#fbbf24;--acento-suave:#123038;
+  --hero-a:#06263a;--hero-b:#0b5566;--hero-c:#0f7a6f;
   --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;
   --pub:#6aabf1;--sup:#e0b050;--sin:#eb6263;
   --seq0:#1d3557;--seq1:#1b64be;--seq2:#338ced;--seq3:#84b9f3;--seq4:#cce3fd;
   --div-a:#eb6263;--div-m:#4a4a4a;--div-b:#6aabf1;
-  --cm0:#3a2a4a;--cm1:#6e2a68;--cm2:#ad3060;--cm3:#e2553a;--cm4:#f79a3c;--cm5:#fde58a;--cauce:#3a4046;}}
-:root[data-theme=dark]{color-scheme:dark;
-  --bg:#141414;--surface-1:#191919;--panel:#222629;--line:#33393e;--grid:#2a2f33;
-  --text-primary:#efefef;--text-secondary:#a3abb2;
-  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;
-  --pub:#6aabf1;--sup:#e0b050;--sin:#eb6263;
-  --seq0:#1d3557;--seq1:#1b64be;--seq2:#338ced;--seq3:#84b9f3;--seq4:#cce3fd;
-  --div-a:#eb6263;--div-m:#4a4a4a;--div-b:#6aabf1;
-  --cm0:#3a2a4a;--cm1:#6e2a68;--cm2:#ad3060;--cm3:#e2553a;--cm4:#f79a3c;--cm5:#fde58a;--cauce:#3a4046;}
+  --cm0:#3a2a4a;--cm1:#6e2a68;--cm2:#ad3060;--cm3:#e2553a;--cm4:#f79a3c;--cm5:#fde58a;--cauce:#3e4b53;
+  --sombra:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.25);}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--text-primary);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:1240px;margin:0 auto;padding:0 18px 60px}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:16px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* encabezado */
+.hero{position:relative;color:#fff;background:radial-gradient(1200px 400px at 85% -10%,rgba(255,255,255,.14),transparent 60%),linear-gradient(120deg,var(--hero-a) 0%,var(--hero-b) 55%,var(--hero-c) 100%);padding:40px 0 70px}
+.hero-in{max-width:1240px;margin:0 auto;padding:0 22px}
+.hero-kicker{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-weight:600}
+.hero h1{font-size:clamp(28px,4.6vw,46px);line-height:1.08;margin:0 0 12px;font-weight:800;max-width:24ch;letter-spacing:-.01em}
+.hero .lede{color:rgba(255,255,255,.9);font-size:17px;max-width:80ch;margin:0 0 6px}
+.hero .chip{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(4px)}
+.hero a{color:#fff}
+.hero-onda{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:56px;display:block}
+.hero-onda path{fill:var(--bg)}
+/* navegación */
+.nav{position:sticky;top:0;z-index:1200;display:flex;gap:4px;flex-wrap:wrap;justify-content:center;padding:8px 12px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav a{color:var(--text-primary);text-decoration:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px}
+.nav a:hover{background:var(--acento-suave);color:var(--acento)}
+main{max-width:1240px;margin:0 auto;padding:6px 18px 60px}
 h1{font-size:clamp(26px,4.4vw,40px);line-height:1.1;margin:22px 0 8px;font-weight:800}
-h2{font-size:22px;margin:0 0 6px;font-weight:750}
-h3{font-size:16px;margin:14px 0 6px}
-p{max-width:75ch}
-a{color:var(--pub)}
+h2{font-size:24px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:26px;border-radius:3px;background:linear-gradient(var(--acento),var(--hero-c));flex:none}
+h3{font-size:17px;margin:22px 0 8px;color:var(--acento)}
+p{max-width:78ch}
+a{color:var(--acento)}
 .mut{color:var(--text-secondary);font-size:14px}
-section{border-top:1px solid var(--line);padding:24px 0}
-.aviso{border-left:4px solid var(--critical);background:var(--panel);padding:10px 14px;border-radius:0 6px 6px 0;margin:12px 0;max-width:90ch}
+section{background:var(--surface-1);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin:20px 0;box-shadow:var(--sombra)}
+@media(max-width:700px){section{padding:18px 14px;border-radius:14px}}
+.aviso{border-left:4px solid var(--critical);background:var(--panel);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0;max-width:92ch}
+main>.aviso{background:var(--surface-1);box-shadow:var(--sombra);border-radius:0 14px 14px 0}
 .aviso b{display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.chip{background:var(--panel);border-radius:999px;padding:3px 12px;font-size:13px}
-button,select,input{font:inherit;font-size:15px;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--line);border-radius:6px}
-button{min-height:40px;padding:0 12px;cursor:pointer}
-button[aria-pressed=true]{background:var(--s1);border-color:var(--s1);color:#fff}
-select,input[type=number],input[type=date]{min-height:38px;padding:0 8px}
-:focus-visible{outline:3px solid var(--s2);outline-offset:2px}
-.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
-.grid2{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:24px;align-items:start}
+.chip{background:var(--acento-suave);color:var(--text-primary);border-radius:999px;padding:4px 12px;font-size:13px}
+button,select,input{font:inherit;font-size:15px;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--line);border-radius:10px}
+button{min-height:40px;padding:0 14px;cursor:pointer;font-weight:600;transition:background .15s,border-color .15s}
+button:hover{border-color:var(--acento)}
+button[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#fff}
+select,input[type=number],input[type=date]{min-height:38px;padding:0 10px}
+:focus-visible{outline:3px solid var(--acento-2);outline-offset:2px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.grid2{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:26px;align-items:start}
 @media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
-fieldset{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 12px}
-legend{font-weight:700;font-size:14px;padding:0 4px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:var(--panel)}
+legend{font-weight:700;font-size:14px;padding:0 6px;color:var(--acento)}
 .campo{display:grid;grid-template-columns:1fr 96px;gap:4px 8px;align-items:center;margin:6px 0}
 .campo label{font-size:14px}
 .campo small{grid-column:1/-1;color:var(--text-secondary);font-size:12px;line-height:1.35}
 .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:4px;border:1px solid currentColor;vertical-align:1px}
 .tag.pub{color:var(--pub)}.tag.sup{color:var(--sup)}.tag.sin{color:var(--sin)}.tag.cal{color:var(--s3)}
 .panel{margin:4px 0 2px}
-.kpis{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
-.kpi{flex:1 1 200px;border:1px solid var(--grid);border-radius:10px;padding:8px 12px}
-.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
-.kpi span{font-size:13px;opacity:.8}
+.kpis{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+.kpi{flex:1 1 200px;background:linear-gradient(135deg,var(--acento-suave),var(--surface-1));border:1px solid var(--line);border-left:4px solid var(--acento);border-radius:12px;padding:10px 14px}
+.kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi span{font-size:13px;opacity:.85}
 input:disabled{opacity:.55}
 svg text{fill:currentColor}
-.plot{width:100%;height:auto;display:block;background:var(--surface-1);border-radius:8px}
-.tiempo{display:flex;gap:10px;align-items:center;margin:8px 0}
-.tiempo input{flex:1;accent-color:var(--s1)}
+.plot{width:100%;height:auto;display:block;background:var(--surface-1);border-radius:10px}
+.tiempo{display:flex;gap:10px;align-items:center;margin:10px 0;background:var(--panel);border-radius:12px;padding:6px 10px}
+.tiempo input{flex:1;accent-color:var(--acento)}
+#play{border-radius:999px;width:42px;padding:0;background:var(--acento);color:#fff;border-color:var(--acento)}
 #tnow{font-variant-numeric:tabular-nums;min-width:6.5em;text-align:right;font-weight:700}
 .leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13px;color:var(--text-secondary);margin:6px 0}
 .sw{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
-th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
 th:first-child,td:first-child{text-align:left}
-th{color:var(--text-secondary);font-weight:600}
+th{color:var(--text-secondary);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.03em;background:var(--panel)}
+tbody tr:hover{background:var(--acento-suave)}
 #tkpi td{white-space:nowrap}#tkpi td:first-child{white-space:normal}
-.scroll{overflow-x:auto}
+.scroll,.tabla{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+.scroll table,.tabla table{border:0}
 .sobre{color:var(--critical);font-weight:700}
-.tip{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.18);border-radius:6px;padding:6px 9px;font-size:13px;line-height:1.4;z-index:10;display:none;max-width:280px}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.18);border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.4;z-index:2000;display:none;max-width:290px}
 .crono{list-style:none;padding:0;margin:0}
-.crono li{display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
-.crono time{font-weight:700;font-variant-numeric:tabular-nums}
-details summary{cursor:pointer;font-weight:600}
+.crono li{display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.crono time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--acento)}
+details{margin:10px 0}
+details summary{cursor:pointer;font-weight:600;color:var(--acento)}
 code{font-size:13px;background:var(--panel);padding:1px 5px;border-radius:4px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* mapa */
+.mapa-caja{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sombra)}
+#mapa{height:min(68vh,600px);min-height:380px;background:var(--panel)}
+#minimapa{position:absolute;right:10px;bottom:28px;width:118px;height:190px;border:2px solid #fff;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:800;overflow:hidden;pointer-events:none}
+.mapa-botones a{width:auto!important;padding:0 10px;font-weight:700;font-size:13px}
+.leaflet-tooltip.etq{background:rgba(255,255,255,.88);border:0;box-shadow:0 1px 4px rgba(0,0,0,.25);font-weight:700;font-size:12px;padding:2px 6px;color:#14202b}
+.leaflet-tooltip.etq span{font-weight:400;opacity:.75}
+.leaflet-tooltip.etq::before{display:none}
+.punto-sma{background:#fff;border:2px solid #14202b;border-radius:2px}
+.leaflet-container{font:inherit}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}}
+/* vida acuática */
+.contexto{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.ctx{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--acento);border-radius:12px;padding:12px 14px}
+.ctx p{margin:6px 0;font-size:14px}
+.ctx:last-child{border-top-color:var(--acento-2)}
+tr.destacada{background:color-mix(in srgb,var(--s3) 9%,transparent)}
+.especies td{font-size:13.5px}
+.especies td:nth-child(3){white-space:nowrap}
+.especies td:nth-child(2){text-align:left}
+.vive{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.vive.si{background:color-mix(in srgb,var(--s3) 18%,transparent);color:color-mix(in srgb,var(--s3) 70%,var(--text-primary))}
+.vive.gen{background:color-mix(in srgb,var(--s4) 20%,transparent);color:color-mix(in srgb,var(--s4) 60%,var(--text-primary))}
+.vive.no{background:var(--panel);color:var(--text-secondary)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>/*__LEAFLET_CSS__*/</style>
 </head>
 <body>
+<header class="hero">
+  <div class="hero-in">
+    <p class="hero-kicker">Simulación con datos abiertos · SMA · DGA · OpenStreetMap</p>
+    <h1>Derrame de Los Bronces en el estero San Francisco y el río Mapocho</h1>
+    <p class="lede" id="lede"></p>
+    <div class="chips" id="chips"></div>
+  </div>
+  <svg class="hero-onda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,48 C240,80 480,16 720,40 C960,64 1200,24 1440,44 L1440,80 L0,80 Z"/></svg>
+</header>
+<nav class="nav" aria-label="Secciones">
+  <a href="#sec-evento">El evento</a><a href="#sec-vida">Vida acuática</a><a href="#sec-sim">Simulador y mapa</a><a href="#sec-hist">Histórico</a><a href="#sec-sabe">Prensa</a><a href="#sec-supuestos">Supuestos</a><a href="#sec-fuentes">Fuentes</a>
+</nav>
 <main>
-<h1>Derrame de Los Bronces en el estero San Francisco y el río Mapocho</h1>
-<p class="mut" id="lede"></p>
-<div class="chips" id="chips"></div>
 <div class="aviso"><b>Qué es y qué no es esta página</b>
 Las mediciones del evento son las que el titular entregó a la Superintendencia del Medio Ambiente (laboratorio acreditado, publicadas en el SNIFA); el caudal descargado es una estimación del propio titular. La simulación reproduce esas mediciones con un modelo calibrado y muestra su rango de incertidumbre: entre los puntos medidos es una interpolación con física, aguas abajo del último punto es una extrapolación. El historial largo viene de la base oficial de la DGA, que todavía no incluye el derrame.</div>
 
@@ -127,6 +182,20 @@ Las mediciones del evento son las que el titular entregó a la Superintendencia 
 <details><summary>Valores marcados por el control de calidad (datos SMA)</summary><div class="scroll"><table id="tqcsma"><thead><tr><th>Punto</th><th>Fecha</th><th>Parámetro</th><th>Valor</th><th>Motivo</th></tr></thead><tbody></tbody></table></div></details>
 </section>
 
+<section id="sec-vida">
+<h2>Vida acuática: qué significan los umbrales</h2>
+<p class="mut" id="vidanota"></p>
+<div class="contexto" id="vidactx"></div>
+<h3>Exposición corta: muerte en ensayos de 2 a 4 días</h3>
+<p class="mut" id="vidacortonota"></p>
+<div class="scroll"><table class="especies" id="tvidacorto"></table></div>
+<h3>Exposición larga: efectos en semanas o meses</h3>
+<p class="mut" id="vidalargonota"></p>
+<div class="scroll"><table class="especies" id="tvidalargo"></table></div>
+<ul class="mut" id="vidareservas"></ul>
+<p class="mut" id="vidafuentes"></p>
+</section>
+
 <section id="sec-sabe">
 <h2>Lo publicado en prensa</h2>
 <div class="grid2">
@@ -159,7 +228,8 @@ Las mediciones del evento son las que el titular entregó a la Superintendencia 
       <option value="sim">ajustada a esta simulación (más contraste)</option>
       <option value="fija">fija, 0,01 a 1.000 mg/L (comparable entre episodios)</option></select></div>
     <div class="kpis" id="kpimar" aria-live="polite"></div>
-    <svg id="mapa" class="plot" viewBox="0 0 900 560" role="img" aria-label="Mapa del San Francisco, el Mapocho y el Maipo hasta el mar coloreado según el parámetro elegido"></svg>
+    <div class="mapa-caja"><div id="mapa" role="img" aria-label="Mapa del San Francisco, el Mapocho y el Maipo hasta el mar, sobre OpenStreetMap, coloreado según el parámetro elegido"></div><div id="minimapa" aria-hidden="true"></div></div>
+    <p class="mut" style="margin:4px 0 0">Haz clic en el mapa para usar la rueda del ratón como zoom; los botones «Chile» y «Río» cambian la vista.</p>
     <p class="aviso" id="avisomar"></p>
     <div class="tiempo"><button type="button" id="play" aria-label="Reproducir">▶</button><input id="slider" type="range" min="0" value="0" aria-label="Tiempo desde el inicio de la descarga"><span id="tnow"></span></div>
     <div class="leyenda" id="leyenda"></div>
@@ -209,6 +279,7 @@ Las mediciones del evento son las que el titular entregó a la Superintendencia 
 </main>
 <div class="tip" id="tip" role="status"></div>
 
+<script>/*__LEAFLET_JS__*/</script>
 <script>
 /*__RIOSIM__*/
 </script>
@@ -416,6 +487,32 @@ function dibujarPrensa() {
   $("prensaTab").innerHTML = `<thead><tr><th>Lugar</th><th>Fecha</th><th>Mn medido (mg/L)</th><th>Modelo ese día: mejor ajuste (rango)</th><th>Comparación</th><th>Fuente</th></tr></thead><tbody>${EV.prensa.map(fila).join("")}</tbody>`;
 }
 
+// --- vida acuática
+function dibujarVida() {
+  const V = D.vida, F = V.fuentes, cita = ks => ks.map(k => F[k] ? `<a href="${esc(F[k].url)}">${esc(F[k].corto || F[k].nombre)}</a>` : "").filter(Boolean).join(" · ");
+  const VIVE = {si: ["si", "vive en la cuenca del Maipo"], gen: ["gen", "pariente cercano en Chile"], no: ["no", "no vive aquí"], sv: ["no", "sin verificar"]};
+  const fh = iso => fechaCorta(thoras(iso));
+  $("vidanota").innerHTML = `Los umbrales de vida acuática salen de ensayos de laboratorio con especies concretas. Aquí están todas las especies con que el ${`<a href="${esc(V.fuente.url)}">CCME (Canadá, 2019)</a>`} fijó los valores del manganeso, con dos preguntas: <b>¿vive esa especie (o una pariente) en este río?</b> y <b>¿cuánto tiempo superó el río ese valor?</b> ${esc(V.nota_ajuste)}`;
+  $("vidactx").innerHTML = V.contexto.map(([t, x, ks]) => `<div class="ctx"><b>${esc(t)}</b><p>${esc(x)}</p>${ks.length ? `<span class="mut">${cita(ks)}</span>` : ""}</div>`).join("");
+  const especie = r => `<b>${esc(cap(r.comun))}</b><br><i class="mut">${esc(r.especie)}</i>`;
+  const vive = r => { const [c, t] = VIVE[r.vive]; return `<span class="vive ${c}">${t}</span><br><span class="mut">${esc(r.vive_txt)}</span>${r.vive_fuentes.length ? `<br><span class="mut">${cita(r.vive_fuentes)}</span>` : ""}`; };
+  const hrs = h => h >= 48 ? `${nf(h / 24, 1)} días` : `${nf(h, 0)} h`;
+  $("vidacortonota").innerHTML = `CL50: concentración que mata a la mitad de los organismos en el tiempo del ensayo. Las horas sobre el valor usan el Mn disuelto estimado cada 30 min en Los Almendros (conductividad DGA en línea, desde el ${fh(V.desde)}; Mn total × ${nf(V.fdis, 2)}, la fracción disuelta medida en Junta Molina). Antes del ${fh(V.desde)} la estación no medía conductividad, así que las horas son un mínimo.`;
+  $("tvidacorto").innerHTML = `<thead><tr><th>Especie</th><th>¿Vive aquí?</th><th>Ensayo</th><th>Mn disuelto (mg/L)</th><th>Horas sobre el valor en Los Almendros</th></tr></thead><tbody>${V.corto.map(r =>
+    `<tr${r.vive === "si" ? ' class="destacada"' : ""}><td>${especie(r)}</td><td style="text-align:left">${vive(r)}</td><td>${esc(r.efecto)} ${esc(r.duracion)}</td><td><b>${fmtV("mn", r.mg_L)}</b></td><td class="${r.horas_LA > 0 ? "sobre" : ""}">${r.horas_LA > 0 ? `${hrs(r.horas_LA)}<br><span class="mut">seguidas: ${hrs(r.racha_LA)}</span>` : "0"}</td></tr>`).join("")}</tbody>`;
+  const R = V.largo_ref;
+  $("vidalargonota").innerHTML = `CE10: concentración que produce el efecto en el 10 % de los organismos. Estos ensayos duran de días a dos meses, más que el evento hasta ahora. Referencia: Mn disuelto típico tras el pulso principal en Junta Molina, mediana de ${R.n} muestras SMA del 7 al 20-12: <b>${fmtV("mn", R.mediana)} mg/L</b> (en Los Almendros probablemente cerca de dos tercios de eso, porque Junta Molina no está bien mezclada).`;
+  $("tvidalargo").innerHTML = `<thead><tr><th>Especie</th><th>¿Vive aquí?</th><th>Ensayo</th><th>Mn disuelto (mg/L)</th><th>Mn típico 7–20-12 / valor</th></tr></thead><tbody>${V.largo.map(r => { const x = R.mediana / r.mg_L;
+    return `<tr${r.vive === "si" ? ' class="destacada"' : ""}><td>${especie(r)}</td><td style="text-align:left">${vive(r)}</td><td>${esc(r.efecto)} ${esc(r.duracion)}</td><td><b>${fmtV("mn", r.mg_L)}</b>${r.ajustado ? "" : '<br><span class="mut">sin ajuste por dureza</span>'}</td><td class="${x > 1 ? "sobre" : ""}">× ${nf(x, x < 10 ? 1 : 0)}</td></tr>`; }).join("")}</tbody>`;
+  $("vidareservas").innerHTML = [
+    "Las CL50 dicen qué fracción muere en un tiempo fijo, no cuánto tarda en morir un pez a una concentración dada.",
+    "Solo considera el manganeso. Durante el evento el agua traía además cobre (mucho más tóxico para peces e invertebrados), pH ácido, hierro y aluminio; el efecto conjunto no está en estas tablas.",
+    "Casi todas las especies de ensayo son de Norteamérica o Europa. De las que viven en el Mapocho alto (larvas de efímera Andesiops, Hyalella nativas, quironómidos) y de los sapos andinos del San Francisco no hay datos de toxicidad del manganeso.",
+    "Los valores son para Mn disuelto y la dureza normal del río (123 mg/L CaCO₃). Durante el evento la dureza subió (la neutralización agrega calcio), lo que reduce algo la toxicidad.",
+  ].map(x => `<li>${esc(x)}</li>`).join("");
+  $("vidafuentes").innerHTML = `Fuentes: <a href="${esc(V.fuente.url)}">${esc(V.fuente.nombre)}</a>; presencia en Chile: ${Object.values(F).map(f => `<a href="${esc(f.url)}">${esc(f.nombre)}</a>`).join("; ")}.`;
+}
+
 // --- masa al mar
 function dibujarMar() {
   const M = EV.mar.mn, C = EV.calibracion, TH = C.t_h, A = M.acum_kg, t_ = v => v / 1000;
@@ -564,61 +661,101 @@ function dominio() {
   const a = Math.log10(Math.max(bg[Math.floor(bg.length * 0.1)], 1e-3)), b = Math.max(a + 1, Math.log10(Math.max(hi, 1e-3)));
   return DOMC = {p: param, S, a, b};
 }
-const CM = () => ["--cm0", "--cm1", "--cm2", "--cm3", "--cm4", "--cm5"].map(css);
+let CMc = null;   // colores de la escala, en caché (se recalculan al cambiar el tema)
+const CM = () => CMc || (CMc = ["--cm0", "--cm1", "--cm2", "--cm3", "--cm4", "--cm5"].map(css));
+const DIVc = {}; const cssC = v => DIVc[v] || (DIVc[v] = css(v));
 function color(v) {
-  if (param === "ph") return v < 7 ? rampa([css("--div-a"), css("--div-m")], (v - 3) / 4) : rampa([css("--div-m"), css("--div-b")], (v - 7) / 2);
+  if (param === "ph") return v < 7 ? rampa([cssC("--div-a"), cssC("--div-m")], (v - 3) / 4) : rampa([cssC("--div-m"), cssC("--div-b")], (v - 7) / 2);
   const {a, b} = dominio();
   return rampa(CM(), (Math.log10(Math.max(v, 1e-6)) - a) / (b - a));
 }
 
-// ---------------- mapa
-const ND = D.modelo.nodos, allLL = Object.values(ND);
-const lon0 = Math.min(...allLL.map(n => n.lon)), lon1 = Math.max(...allLL.map(n => n.lon));
-const lat0 = Math.min(...allLL.map(n => n.lat)), lat1 = Math.max(...allLL.map(n => n.lat));
-const kx = Math.cos((lat0 + lat1) / 2 * Math.PI / 180), MW = 900, mt = 30, mb = 120;
-const sc = Math.min((MW - 120) / ((lon1 - lon0) * kx), (520 - mt - mb) / (lat1 - lat0));
-const ml = (MW - (lon1 - lon0) * kx * sc) / 2, MH = Math.round((lat1 - lat0) * sc + mt + mb);
-$("mapa").setAttribute("viewBox", `0 0 ${MW} ${MH}`);
-const X = lon => ml + (lon - lon0) * kx * sc, Y = lat => mt + (lat1 - lat) * sc;
-// posición a una fracción f del largo de un tramo (polilínea en pantalla)
+// ---------------- mapa (Leaflet sobre OpenStreetMap)
+const ND = D.modelo.nodos;
+const kmLL = ([lo0, la0], [lo1, la1]) => Math.hypot((lo1 - lo0) * Math.cos((la0 + la1) / 2 * Math.PI / 180), la1 - la0) * 111.32;
+// posición a una fracción f del largo de un tramo, en [lat, lon]
 const GEO = {};
-for (const t of D.modelo.tramos) { const pts = t.coords.map(([lo, la]) => [X(lo), Y(la)]), acc = [0];
-  for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+for (const t of D.modelo.tramos) { const pts = t.coords, acc = [0];
+  for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + kmLL(pts[i - 1], pts[i]));
   GEO[t.id] = {pts, acc, L: acc[acc.length - 1]}; }
-function trozo(tid, f0, f1) {   // puntos de la polilínea entre las fracciones f0 y f1
+function trozoLL(tid, f0, f1) {
   const g = GEO[tid], a = f0 * g.L, b = f1 * g.L, out = [];
   const en = d => { let i = 1; while (i < g.acc.length - 1 && g.acc[i] < d) i++; const s_ = (d - g.acc[i - 1]) / (g.acc[i] - g.acc[i - 1] || 1);
-    return [g.pts[i - 1][0] + s_ * (g.pts[i][0] - g.pts[i - 1][0]), g.pts[i - 1][1] + s_ * (g.pts[i][1] - g.pts[i - 1][1])]; };
-  out.push(en(a)); for (let i = 1; i < g.acc.length - 1; i++) if (g.acc[i] > a && g.acc[i] < b) out.push(g.pts[i]); out.push(en(b));
-  return out.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+    return [g.pts[i - 1][1] + s_ * (g.pts[i][1] - g.pts[i - 1][1]), g.pts[i - 1][0] + s_ * (g.pts[i][0] - g.pts[i - 1][0])]; };
+  out.push(en(a)); for (let i = 1; i < g.acc.length - 1; i++) if (g.acc[i] > a && g.acc[i] < b) out.push([g.pts[i][1], g.pts[i][0]]); out.push(en(b));
+  return out;
 }
-function dibujarMapa() {
-  const u = U[param][refI]; let h = "";
-  // cauce completo en gris (se ve aunque el agua esté limpia); celdas fuera de la referencia: borde oscuro
-  for (const t of D.modelo.tramos) h += `<polyline points="${trozo(t.id, 0, 1)}" fill="none" stroke="var(--cauce)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`;
+const MAPA = L.map("mapa", {preferCanvas: false, zoomSnap: 0.25, scrollWheelZoom: false, attributionControl: true});
+const CAPA_OSM = () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 18,
+  attribution: '© <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>'});
+CAPA_OSM().addTo(MAPA);
+MAPA.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+const CUENCA = L.latLngBounds(D.modelo.tramos.flatMap(t => t.coords.map(([lo, la]) => [la, lo]))).pad(0.06);
+const CHILE = L.latLngBounds([[-17.5, -75.5], [-56, -66.5]]);
+const sinMov = matchMedia("(prefers-reduced-motion: reduce)").matches;
+MAPA.fitBounds(sinMov ? CUENCA : CHILE);
+// rueda del ratón: solo después de hacer clic en el mapa (para no secuestrar el desplazamiento de la página)
+MAPA.on("click", () => MAPA.scrollWheelZoom.enable()); MAPA.on("mouseout", () => MAPA.scrollWheelZoom.disable());
+// botones: ver Chile / acercar a la cuenca
+const Botones = L.Control.extend({onAdd() { const d = L.DomUtil.create("div", "leaflet-bar mapa-botones");
+  d.innerHTML = `<a href="#" role="button" data-v="chile" title="Ver dónde queda en Chile">Chile</a><a href="#" role="button" data-v="cuenca" title="Acercar al río">Río</a>`;
+  L.DomEvent.disableClickPropagation(d);
+  d.onclick = e => { e.preventDefault(); const v = e.target.dataset.v; if (!v) return;
+    (sinMov ? MAPA.fitBounds.bind(MAPA) : MAPA.flyToBounds.bind(MAPA))(v === "chile" ? CHILE : CUENCA, sinMov ? {} : {duration: 1.6}); };
+  return d; }});
+new Botones({position: "topleft"}).addTo(MAPA);
+// mapa de ubicación: Chile entero con un rectángulo de lo que se está viendo
+const MINI = L.map("minimapa", {zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false});
+CAPA_OSM().addTo(MINI); MINI.fitBounds(CHILE);
+const MARCO = L.rectangle(CUENCA, {weight: 2, color: "#dc3c3d", fill: false}).addTo(MINI);
+MAPA.on("moveend", () => MARCO.setBounds(MAPA.getBounds()));
+// capas del río: cauce gris, contorno de excedencia y una polilínea por celda
+// cada capa en su propio panel: todos los contornos quedan bajo todos los colores
+for (const [n, z] of [["cauce", 405], ["contorno", 410], ["celdas", 415], ["marcas", 620]]) MAPA.createPane(n).style.zIndex = z;
+const REND = {cauce: L.svg({pane: "cauce"}), contorno: L.svg({pane: "contorno"}), celdas: L.svg({pane: "celdas"})};
+const CAUCE = L.layerGroup().addTo(MAPA), CONT = L.layerGroup().addTo(MAPA), CELDAS = L.layerGroup().addTo(MAPA), MARCAS = L.layerGroup().addTo(MAPA);
+const LC = {};
+function armarRio() {
+  CAUCE.clearLayers(); CONT.clearLayers(); CELDAS.clearLayers();
   for (const t of D.modelo.tramos) {
-    const nx = S.h[t.id].nx;
-    for (let i = 0; i < nx; i++) if (fuera(u, valor(t.id, ti, i)))
-      h += `<polyline points="${trozo(t.id, i / nx, (i + 1) / nx)}" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`;
+    L.polyline(trozoLL(t.id, 0, 1), {color: css("--cauce"), weight: 14, opacity: 0.95, lineCap: "round", lineJoin: "round", interactive: false, pane: "cauce", renderer: REND.cauce}).addTo(CAUCE);
+    const nx = S.h[t.id].nx; LC[t.id] = [];
+    for (let i = 0; i < nx; i++) {
+      const ll = trozoLL(t.id, i / nx, (i + 1) / nx);
+      const c = L.polyline(ll, {color: css("--text-primary"), weight: 12, opacity: 0, lineCap: "round", interactive: false, pane: "contorno", renderer: REND.contorno}).addTo(CONT);
+      const f = L.polyline(ll, {color: "#ccc", weight: 7, opacity: 1, lineCap: "round", pane: "celdas", renderer: REND.celdas}).addTo(CELDAS);
+      f.on("mousemove", e => showTip(e.originalEvent, tipCelda(t, i))); f.on("mouseout", hideTip);
+      LC[t.id].push({c, f, col: null, fu: null});
+    }
   }
-  for (const t of D.modelo.tramos) {
-    const nx = S.h[t.id].nx;
-    for (let i = 0; i < nx; i++) h += `<polyline points="${trozo(t.id, i / nx, (i + 1) / nx)}" fill="none" stroke="${color(valor(t.id, ti, i))}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" data-t="${t.id}" data-i="${i}"/>`;
-  }
-  // puntos de monitoreo SMA
-  for (const p of D.evento.puntos.filter(p => p.con_datos)) { const nx = S.h[p.tramo].nx, xy = trozo(p.tramo, (p.celda + 0.5) / nx, (p.celda + 0.5) / nx).split(" ")[0].split(",").map(Number);
-    h += `<rect x="${xy[0] - 5}" y="${xy[1] - 5}" width="10" height="10" fill="var(--surface-1)" stroke="currentColor" stroke-width="2"><title>Punto de monitoreo ${esc(p.id)}: ${esc(p.nombre)}</title></rect>`; }
-  // etiquetas solo en los nodos clave; el resto lleva su nombre al pasar el cursor
-  const ETQ = {DESC: [-14, 5, "end"], "C-MOL": [0, 26, "middle"], COL: [-14, 5, "end"], MAI: [0, 26, "middle"], CAB: [0, 26, "middle"], MAR: [-12, 5, "end"]};
+  MARCAS.clearLayers();
+  const ETQ = {DESC: "left", "C-MOL": "bottom", COL: "left", MAI: "bottom", CAB: "bottom", MAR: "right"};
   for (const [k, n] of Object.entries(ND)) {
-    const x = X(n.lon), y = Y(n.lat), desc = n.tipo === "descarga", e = ETQ[k];
-    const kmn = D.evento.km_nodo[k];
-    h += `<circle cx="${x}" cy="${y}" r="${desc ? 8 : e ? 5 : 3.5}" fill="${desc ? "var(--critical)" : "var(--surface-1)"}" stroke="currentColor" stroke-width="${e ? 2 : 1.5}"><title>${esc(n.nombre)}${D.fondos[k] && !desc ? " · recibe: " + esc(D.fondos[k].nombre) : ""} · km ${nf(kmn, 0)}</title></circle>`;
-    if (e) h += `<text x="${x + e[0]}" y="${y + e[1]}" font-size="13" font-weight="${desc ? 800 : 600}" text-anchor="${e[2]}" paint-order="stroke" stroke="var(--surface-1)" stroke-width="4">${esc(n.corto)}<tspan opacity=".65" font-weight="400"> · km ${nf(kmn, 0)}</tspan></text>`;
+    const desc = n.tipo === "descarga", e = ETQ[k], kmn = D.evento.km_nodo[k];
+    const m = L.circleMarker([n.lat, n.lon], {radius: desc ? 8 : e ? 5 : 3.5, color: css("--text-primary"), weight: e ? 2 : 1.5,
+      fillColor: desc ? css("--critical") : "#fff", fillOpacity: 1, pane: "marcas"}).addTo(MARCAS);
+    m.bindTooltip(`<b>${esc(n.nombre)}</b>${kmn != null ? ` · km ${nf(kmn, 0)} desde la descarga` : ""}${n.nota ? `<br><span class="mut">${esc(n.nota)}</span>` : ""}`);
+    if (e) L.tooltip({permanent: true, direction: e, className: "etq", offset: e === "left" ? [-8, 0] : e === "right" ? [8, 0] : [0, 8], interactive: false, pane: "marcas"})
+      .setLatLng([n.lat, n.lon]).setContent(`${esc(n.corto)}${kmn != null ? ` <span>km ${nf(kmn, 0)}</span>` : ""}`).addTo(MARCAS);
   }
-  $("mapa").innerHTML = h;
+  for (const p of D.evento.puntos.filter(p => p.con_datos)) { const nx = S.h[p.tramo].nx, ll = trozoLL(p.tramo, (p.celda + 0.5) / nx, (p.celda + 0.5) / nx)[0];
+    L.marker(ll, {pane: "marcas", icon: L.divIcon({className: "punto-sma", iconSize: [12, 12]}), title: `Punto de monitoreo ${p.id}: ${p.nombre}`, keyboard: false}).addTo(MARCAS)
+      .bindTooltip(`<b>${esc(p.corto || p.id)}</b> · punto de monitoreo ${esc(p.id)}<br><span class="mut">${esc(p.nombre)}</span>`); }
+}
+let RIO_DE = null;   // la simulación con que se armaron las capas (el número de celdas depende de ella)
+function tipCelda(t, i) { const h = S.h[t.id];
+  return `<b>${esc(t.rio)}</b>, km ${nf(kmCelda(t, i), 1)} desde la descarga<br>${esc(P[param].nombre)}: <b>${fmtV(param, valor(t.id, ti, i))}</b> ${esc(P[param].unidad)}<br><span class="mut">Q ${nf(h.Q, 1)} m³/s · v ${nf(h.U, 2)} m/s · ${etiquetaT(S.t_h[ti])}</span>`; }
+let primeraVez = true;
+function dibujarMapa() {
+  if (RIO_DE !== S) { armarRio(); RIO_DE = S; }
+  const u = U[param][refI];
+  for (const t of D.modelo.tramos) { const nx = S.h[t.id].nx;
+    for (let i = 0; i < nx; i++) { const v = valor(t.id, ti, i), col = color(v), fu = fuera(u, v), x = LC[t.id][i];
+      if (x.col !== col) { x.f.setStyle({color: col}); x.col = col; }
+      if (x.fu !== fu) { x.c.setStyle({opacity: fu ? 1 : 0}); x.fu = fu; } } }
   $("tnow").textContent = etiquetaT(S.t_h[ti]);
   indicadoresMar();
+  if (primeraVez && !sinMov) { primeraVez = false; setTimeout(() => MAPA.flyToBounds(CUENCA, {duration: 2.2}), 700); }
 }
 // frente sobre la referencia (solo donde la excede por el derrame) y masa llegada al mar hasta el instante elegido
 const KM0 = D.evento.km_nodo, KMT = KM0.MAR;
@@ -634,13 +771,6 @@ function indicadoresMar() {
     + `<div class="kpi"><span>${esp === "cu" ? "Cobre" : "Manganeso"} del derrame que ya llegó al mar</span><b>${kg < 1 ? "0" : kg < 1000 ? `${nf(kg, 0)} kg` : `${nf(kg / 1000, kg < 1e4 ? 1 : 0)} t`}</b></div>`
     + `<div class="kpi"><span>Fecha</span><b>${etiquetaT(S.t_h[ti])}</b></div>`;
 }
-$("mapa").addEventListener("mousemove", e => {
-  const l = e.target.closest("[data-t]"); if (!l) return hideTip();
-  const t = D.modelo.tramos.find(x => x.id === l.dataset.t), i = +l.dataset.i, h = S.h[t.id];
-  const km = kmCelda(t, i);
-  showTip(e, `<b>${esc(t.rio)}</b>, km ${nf(km, 1)} desde la descarga<br>${esc(P[param].nombre)}: <b>${fmtV(param, valor(t.id, ti, i))}</b> ${esc(P[param].unidad)}<br><span class="mut">Q ${nf(h.Q, 1)} m³/s · v ${nf(h.U, 2)} m/s · ${etiquetaT(S.t_h[ti])}</span>`);
-});
-$("mapa").addEventListener("mouseleave", hideTip);
 function dibujarLeyenda() {
   const u = U[param][refI];
   let g;
@@ -868,11 +998,11 @@ uv run --group dev pytest</code></pre>
 
 // ---------------- inicio
 llenarHref(); fijarFechas(); dibujarHist();
-dibujarCaudal(); evrefI = refPorDefecto(evpar); dibujarPaneles(); dibujarMar(); dibujarPrensa(); tablaCalibracion();
+dibujarCaudal(); evrefI = refPorDefecto(evpar); dibujarPaneles(); dibujarMar(); dibujarPrensa(); dibujarVida(); tablaCalibracion();
 $("avisomar").innerHTML = `<b>Aguas abajo de Junta Molina (km ${nf(D.evento.km_nodo["C-MOL"], 0)}) no hay mediciones del evento: el modelo extrapola.</b> ${esc(D.evento.nota_mar)}`;
 llenarRef();
 aplicarPreset(preset);
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { dibujarSim(); dibujarCaudal(); dibujarPaneles(); dibujarMar(); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { CMc = null; for (const k in DIVc) delete DIVc[k]; RIO_DE = null; dibujarSim(); dibujarCaudal(); dibujarPaneles(); dibujarMar(); });
 }
 </script>
 </body>

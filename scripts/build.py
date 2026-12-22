@@ -27,7 +27,7 @@ from riosim.evento import Evento, estimar_mn_desde_ce, horas   # noqa: E402
 
 ENTRADAS = ["data/dga_mapocho_alto.csv", "data/dga_mapocho_alto.meta.json", "data/los_bronces.json",
             "data/evento.json", "data/calibracion.json", "data/sma/mediciones.csv", "data/sma/descargas.csv",
-            "data/sma/puntos.json", "data/sma/documentos.json", "data/osm/trazado.json", "data/dga_linea/los_almendros.csv", "data/dga_linea/san_francisco.csv", "web/plantilla.html", "web/riosim.js"]
+            "data/sma/puntos.json", "data/sma/documentos.json", "data/osm/trazado.json", "data/dga_linea/los_almendros.csv", "data/dga_linea/san_francisco.csv", "web/plantilla.html", "web/riosim.js", "web/vendor/leaflet/leaflet.js", "web/vendor/leaflet/leaflet.css", "data/vida_acuatica.json"]
 BANDERA = {"": 0, "=": 0, "<": 1, ">": 3, "D": 4}    # 2 = marcado por control de calidad
 
 
@@ -119,6 +119,43 @@ def series_sma(ev):
                 s[p] = [[m["fecha"], _f(m["valor"], 4), 2 if m.get("qc") else 1 if m["censurado"] else 0] for m in v]
         out[c] = dict(punto=x["punto"], nota=x["nota"], series=s)
     return out
+
+
+def vida_acuatica(ev):
+    """Datos de toxicidad del CCME llevados a la dureza del Mapocho, con el tiempo que el Mn disuelto
+    estimado en Los Almendros (conductividad DGA en línea × fracción disuelta medida) superó cada valor."""
+    d = json.loads((RAIZ / "data/vida_acuatica.json").read_text())
+    est = ev.mn_desde_ce_dga()
+    fdis = 0.89   # mediana disuelto/total en Junta Molina (SMA), la más cercana a Los Almendros
+    serie = [(e["fecha_hora"], e["mn"] * fdis) for e in est]
+
+    def horas_sobre(v):
+        tot = racha = mejor = 0.0
+        prev = None
+        for f, x in serie:
+            if x > v:
+                tot += 0.5
+                racha = racha + 0.5 if prev and (np.datetime64(f) - np.datetime64(prev)) <= np.timedelta64(30, "m") else 0.5
+                mejor = max(mejor, racha)
+                prev = f
+            else:
+                racha, prev = 0.0, None
+        return tot, mejor
+
+    def fila(r, pend):
+        aj = r["grupo"] in ("pez", "invertebrado", "anfibio")
+        v = r["ug_L_dureza50"] * ((d["dureza_sitio"] / d["dureza_ref"]) ** pend if aj else 1) / 1000
+        h, rch = horas_sobre(v)
+        pr = d["presencia"].get(r["especie"], ["sv", "no verificado", []])
+        return dict(r, mg_L=_f(v, 3), ajustado=aj, horas_LA=h, racha_LA=rch, vive=pr[0], vive_txt=pr[1], vive_fuentes=pr[2])
+
+    # largo plazo: Mn disuelto típico después del pulso principal (Junta Molina, SMA, del 7 al 20-12)
+    post = [m["valor"] * fdis for m in ev.serie("RM-LA", "mn", "laboratorio", "2026-12-07", "2026-12-20") if not m["censurado"]]
+    largo_ref = dict(mediana=_f(np.median(post), 3), n=len(post), desde="2026-12-07", hasta="2026-12-20", punto="RM-LA")
+    return dict(fuente=d["fuente"], nota_ajuste=d["nota_ajuste"], dureza=d["dureza_sitio"], fdis=fdis, largo_ref=largo_ref,
+                desde=serie[0][0] if serie else None, hasta=serie[-1][0] if serie else None,
+                corto=[fila(r, d["pendiente_corto"]) for r in d["corto"]], largo=[fila(r, d["pendiente_largo"]) for r in d["largo"]],
+                fuentes=d["fuentes_presencia"], contexto=d["contexto"])
 
 
 def _f(x, d=6):
@@ -255,7 +292,7 @@ def main():
     datos = dict(
         evento=evento, modelo=evento["modelo"], fondos=evento["fondos"], fondos_dga=fondos_dga, presets=cfg["presets"],
         descarga_por_defecto="evento", nodo_descarga="DESC",
-        estaciones=series(meds, est), estaciones_sma=series_sma(Evento(RAIZ)), umbrales=normas.UMBRALES, parametros=normas.PARAMETROS, medidos=normas.MEDIDOS,
+        estaciones=series(meds, est), estaciones_sma=series_sma(Evento(RAIZ)), vida=vida_acuatica(Evento(RAIZ)), umbrales=normas.UMBRALES, parametros=normas.PARAMETROS, medidos=normas.MEDIDOS,
         cronologia=cfg["cronologia"], referencias=cfg["referencias"], mediciones_prensa=cfg["mediciones_prensa"],
         notas=dict(red=cfg["_nota"], caudales=cfg["_nota_caudales"], fondo=cfg["fondo"]["_nota"]),
         procedencia=dict(
@@ -267,6 +304,9 @@ def main():
     js = json.dumps(datos, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     (RAIZ / "web/datos.json").write_text(js)
     html = (RAIZ / "web/plantilla.html").read_text()
+    vend = RAIZ / "web/vendor/leaflet"
+    html = (html.replace("/*__LEAFLET_CSS__*/", (vend / "leaflet.css").read_text())
+                .replace("/*__LEAFLET_JS__*/", (vend / "leaflet.js").read_text()))
     html = html.replace("/*__RIOSIM__*/", (RAIZ / "web/riosim.js").read_text()).replace("__DATOS__", js)
     (RAIZ / "web/index.html").write_text(html)
     print(f"web/datos.json ({len(js) // 1024} KB), web/index.html; última medición DGA {datos['procedencia']['ultima_medicion']}")

@@ -1,0 +1,504 @@
+{
+ "fuente": {
+  "nombre": "CCME (2019). Canadian Water Quality Guidelines for the Protection of Aquatic Life: Manganese. Tablas 3 y 4.",
+  "url": "https://ccme.ca/en/res/manganese-en-canadian-water-quality-guidelines-for-the-protection-of-aquatic-life.pdf"
+ },
+ "dureza_ref": 50,
+ "dureza_sitio": 123,
+ "pendiente_corto": 0.878,
+ "pendiente_largo": 0.411,
+ "nota_ajuste": "Valores de Mn disuelto normalizados por el CCME a dureza 50 mg/L CaCO3 y llevados a la dureza normal del Mapocho en Los Almendros (123 mg/L, DGA 2016–2025) con las pendientes del propio CCME: 0,878 (corto plazo) y 0,411 (largo plazo, peces e invertebrados). Las algas y plantas se normalizan por pH (7,5) y no se ajustan.",
+ "corto": [
+  {
+   "especie": "Oncorhynchus kisutch",
+   "comun": "salmón coho",
+   "grupo": "pez",
+   "duracion": "96 h",
+   "efecto": "CL50",
+   "ug_L_dureza50": 4994
+  },
+  {
+   "especie": "Oncorhynchus mykiss",
+   "comun": "trucha arcoíris",
+   "grupo": "pez",
+   "duracion": "96 h",
+   "efecto": "CL50",
+   "ug_L_dureza50": 5009
+  },
+  {
+   "especie": "Hyalella azteca",
+   "comun": "anfípodo (camarón de agua dulce)",
+   "grupo": "invertebrado",
+   "duracion": "96 h",
+   "efecto": "CL50",
+   "ug_L_dureza50": 5148
+  },
+  {
+   "especie": "Daphnia magna",
+   "comun": "pulga de agua",
+   "grupo": "invertebrado",
+   "duracion": "48 h",
+   "efecto": "CL50",
+   "ug_L_dureza50": 6149
+  },
+  {
+   "especie": "Ceriodaphnia dubia",
+   "comun": "pulga de agua",
+   "grupo": "invertebrado",
+   "duracion": "48 h",
+   "efecto": "CL50",
+   "ug_L_dureza50": 7498
+  },
+  {
+   "especie": "Salvelinus fontinalis",
+   "comun": "trucha de arroyo",
+   "grupo": "pez",
+   "duracion": "96 h",
+   "efecto": "CL50",
+   "ug_L_dureza50": 8849
+  },
+  {
+   "especie": "Pimephales promelas",
+   "comun": "carpita cabezona (fathead minnow)",
+   "grupo": "pez",
+   "duracion": "96 h",
+   "efecto": "CL50",
+   "ug_L_dureza50": 11288
+  },
+  {
+   "especie": "Chironomus tentans",
+   "comun": "quironómido (larva de mosquito)",
+   "grupo": "invertebrado",
+   "duracion": "96 h",
+   "efecto": "CL50",
+   "ug_L_dureza50": 17386
+  },
+  {
+   "especie": "Megalonaias nervosa",
+   "comun": "almeja de agua dulce",
+   "grupo": "invertebrado",
+   "duracion": "96 h",
+   "efecto": "CL50",
+   "ug_L_dureza50": 18387
+  },
+  {
+   "especie": "Lampsilis siliquoidea",
+   "comun": "almeja de agua dulce",
+   "grupo": "invertebrado",
+   "duracion": "96 h",
+   "efecto": "CL50",
+   "ug_L_dureza50": 25275
+  },
+  {
+   "especie": "Agosia chrysogaster",
+   "comun": "pez del desierto (longfin dace)",
+   "grupo": "pez",
+   "duracion": "96 h",
+   "efecto": "CL50",
+   "ug_L_dureza50": 34077
+  },
+  {
+   "especie": "Aeolosoma sp.",
+   "comun": "anélido",
+   "grupo": "invertebrado",
+   "duracion": "48 h",
+   "efecto": "CL50",
+   "ug_L_dureza50": 38124
+  },
+  {
+   "especie": "Bufo boreas boreas",
+   "comun": "sapo",
+   "grupo": "anfibio",
+   "duracion": "96 h",
+   "efecto": "CL50",
+   "ug_L_dureza50": 39568
+  },
+  {
+   "especie": "Tubifex tubifex",
+   "comun": "gusano tubifex",
+   "grupo": "invertebrado",
+   "duracion": "96 h",
+   "efecto": "CE50",
+   "ug_L_dureza50": 57631
+  },
+  {
+   "especie": "Lymnaea stagnalis",
+   "comun": "caracol de agua dulce",
+   "grupo": "invertebrado",
+   "duracion": "96 h",
+   "efecto": "CL50",
+   "ug_L_dureza50": 75146
+  },
+  {
+   "especie": "Asellus aquaticus",
+   "comun": "isópodo acuático",
+   "grupo": "invertebrado",
+   "duracion": "96 h",
+   "efecto": "CL50",
+   "ug_L_dureza50": 325674
+  },
+  {
+   "especie": "Crangonyx pseudogracilis",
+   "comun": "anfípodo",
+   "grupo": "invertebrado",
+   "duracion": "96 h",
+   "efecto": "CL50",
+   "ug_L_dureza50": 678732
+  }
+ ],
+ "largo": [
+  {
+   "especie": "Hyalella azteca",
+   "comun": "anfípodo (camarón de agua dulce)",
+   "grupo": "invertebrado",
+   "duracion": "35 d",
+   "efecto": "CE10 mortalidad",
+   "ug_L_dureza50": 283
+  },
+  {
+   "especie": "Pseudokirchneriella subcapitata",
+   "comun": "microalga verde",
+   "grupo": "alga",
+   "duracion": "72 h",
+   "efecto": "CE10 crecimiento",
+   "ug_L_dureza50": 965
+  },
+  {
+   "especie": "Salvelinus fontinalis",
+   "comun": "trucha de arroyo",
+   "grupo": "pez",
+   "duracion": "65 d",
+   "efecto": "CE10 peso",
+   "ug_L_dureza50": 1096
+  },
+  {
+   "especie": "Oncorhynchus mykiss",
+   "comun": "trucha arcoíris",
+   "grupo": "pez",
+   "duracion": "65 d",
+   "efecto": "CE10 peso",
+   "ug_L_dureza50": 1232
+  },
+  {
+   "especie": "Scenedesmus quadricauda",
+   "comun": "microalga verde",
+   "grupo": "alga",
+   "duracion": "12 d",
+   "efecto": "CE50 clorofila",
+   "ug_L_dureza50": 1868
+  },
+  {
+   "especie": "Salmo trutta",
+   "comun": "trucha café",
+   "grupo": "pez",
+   "duracion": "62 d",
+   "efecto": "CE10 peso",
+   "ug_L_dureza50": 2052
+  },
+  {
+   "especie": "Pimephales promelas",
+   "comun": "carpita cabezona (fathead minnow)",
+   "grupo": "pez",
+   "duracion": "7 d",
+   "efecto": "CE10 biomasa",
+   "ug_L_dureza50": 2223
+  },
+  {
+   "especie": "Aeolosoma sp.",
+   "comun": "anélido",
+   "grupo": "invertebrado",
+   "duracion": "14 d",
+   "efecto": "CE10 crecimiento poblacional",
+   "ug_L_dureza50": 2563
+  },
+  {
+   "especie": "Ceriodaphnia dubia",
+   "comun": "pulga de agua",
+   "grupo": "invertebrado",
+   "duracion": "7 d",
+   "efecto": "CE10 reproducción",
+   "ug_L_dureza50": 3194
+  },
+  {
+   "especie": "Danio rerio",
+   "comun": "pez cebra",
+   "grupo": "pez",
+   "duracion": "30 d",
+   "efecto": "CE10 mortalidad",
+   "ug_L_dureza50": 3555
+  },
+  {
+   "especie": "Daphnia magna",
+   "comun": "pulga de agua",
+   "grupo": "invertebrado",
+   "duracion": "21 d",
+   "efecto": "CI25 reproducción",
+   "ug_L_dureza50": 4341
+  },
+  {
+   "especie": "Lymnaea stagnalis",
+   "comun": "caracol de agua dulce",
+   "grupo": "invertebrado",
+   "duracion": "30 d",
+   "efecto": "CE10 crecimiento",
+   "ug_L_dureza50": 4612
+  },
+  {
+   "especie": "Chironomus tentans",
+   "comun": "quironómido (larva de mosquito)",
+   "grupo": "invertebrado",
+   "duracion": "62 d",
+   "efecto": "CE10 mortalidad",
+   "ug_L_dureza50": 12892
+  },
+  {
+   "especie": "Lemna minor",
+   "comun": "lenteja de agua",
+   "grupo": "planta",
+   "duracion": "7 d",
+   "efecto": "CE10 número de frondas",
+   "ug_L_dureza50": 13725
+  }
+ ],
+ "presencia": {
+  "Oncorhynchus mykiss": [
+   "si",
+   "Introducida (1905–1920) y naturalizada. Registrada en el río Maipo; no se capturaron peces en el Mapocho alto (2017–2018).",
+   [
+    "FishBase",
+    "AltoMaipo",
+    "CEA2019"
+   ]
+  ],
+  "Salmo trutta": [
+   "si",
+   "Introducida y naturalizada. El salmónido más abundante del Maipo alto y del Yeso; no se capturaron peces en el Mapocho alto.",
+   [
+    "FishBase",
+    "AltoMaipo",
+    "CEA2019"
+   ]
+  ],
+  "Oncorhynchus kisutch": [
+   "no",
+   "Introducida para cultivo en el sur; escapes, apenas establecida en pocos lugares. Sin registro en la cuenca del Maipo.",
+   [
+    "Soto2022"
+   ]
+  ],
+  "Salvelinus fontinalis": [
+   "no",
+   "Introducida (~1907), rara y sin poblaciones establecidas. Sin registro en la cuenca del Maipo.",
+   [
+    "FishBase"
+   ]
+  ],
+  "Hyalella azteca": [
+   "gen",
+   "La especie es norteamericana, pero el género es nativo de Chile (7 especies) y Hyalella sp. fue colectado en el Mapocho.",
+   [
+    "Gonzalez2003",
+    "CEA2019"
+   ]
+  ],
+  "Daphnia magna": [
+   "gen",
+   "Sin registro de la especie en Chile. Hay Daphnia nativas, pero en lagos y embalses (aguas quietas), no en ríos de montaña.",
+   [
+    "Daphniidae"
+   ]
+  ],
+  "Ceriodaphnia dubia": [
+   "gen",
+   "Registrada en lagunas de Chile central (aguas quietas); sin registro en el Mapocho.",
+   [
+    "Daphniidae"
+   ]
+  ],
+  "Chironomus tentans": [
+   "gen",
+   "Especie norteamericana. Los quironómidos (familia) son abundantes en el Mapocho.",
+   [
+    "CEA2019"
+   ]
+  ],
+  "Lymnaea stagnalis": [
+   "gen",
+   "Especie europea. Chile tiene caracoles Lymnaeidae nativos, sin registro en la Región Metropolitana; en el Mapocho se encontró otro caracol (Physa).",
+   [
+    "Lymnaeidae",
+    "CEA2019"
+   ]
+  ],
+  "Tubifex tubifex": [
+   "gen",
+   "Sin registro de la especie en Chile; hay gusanos oligoquetos en el Mapocho (identificados solo a familia).",
+   [
+    "CEA2019"
+   ]
+  ],
+  "Pimephales promelas": [
+   "no",
+   "Pez norteamericano; no está en Chile.",
+   [
+    "FishBase"
+   ]
+  ],
+  "Danio rerio": [
+   "no",
+   "Solo como pez de acuario importado; sin poblaciones silvestres en Chile.",
+   [
+    "FishBase"
+   ]
+  ],
+  "Agosia chrysogaster": [
+   "no",
+   "Pez del suroeste de EE.UU. y México; no está en Chile.",
+   [
+    "FishBase"
+   ]
+  ],
+  "Bufo boreas boreas": [
+   "no",
+   "Sapo de Norteamérica. En Yerba Loca viven sapos de la misma familia (sapo espinoso, sapo de rulo).",
+   [
+    "AmphibiaWeb"
+   ]
+  ],
+  "Megalonaias nervosa": [
+   "no",
+   "Almeja norteamericana; no está en Chile.",
+   []
+  ],
+  "Lampsilis siliquoidea": [
+   "no",
+   "Almeja norteamericana; no está en Chile.",
+   []
+  ],
+  "Asellus aquaticus": [
+   "no",
+   "Isópodo europeo; sin registro en Chile.",
+   []
+  ],
+  "Crangonyx pseudogracilis": [
+   "no",
+   "Anfípodo norteamericano; sin registro en Chile.",
+   []
+  ],
+  "Aeolosoma sp.": [
+   "sv",
+   "Género de anélidos microscópicos; no verificado.",
+   []
+  ],
+  "Pseudokirchneriella subcapitata": [
+   "sv",
+   "Microalga de laboratorio; no verificado en el Mapocho.",
+   []
+  ],
+  "Scenedesmus quadricauda": [
+   "sv",
+   "Microalga común; no verificado en el Mapocho.",
+   []
+  ],
+  "Lemna minor": [
+   "sv",
+   "Planta flotante de aguas quietas; no verificado.",
+   []
+  ]
+ },
+ "fuentes_presencia": {
+  "CEA2019": {
+   "nombre": "Centro de Ecología Aplicada (2019). Monitoreo ecosistémico del río Mapocho, informe final para Aguas Andinas",
+   "url": "https://lobarnechea.cl/wp-content/uploads/2025/11/DSS_MONITOREO-ECOSISTEMICO-RIO-MAPOCHO.pdf",
+   "corto": "CEA 2019"
+  },
+  "FishBase": {
+   "nombre": "FishBase, lista de peces de agua dulce de Chile",
+   "url": "https://www.fishbase.se/Country/CountryChecklist.php?what=list&trpp=200&c_code=152&cpresence=present&sortby=alpha2&vhabitat=fresh",
+   "corto": "FishBase"
+  },
+  "AltoMaipo": {
+   "nombre": "Plan de manejo de Trichomycterus areolatus, proyecto Alto Maipo (BID)",
+   "url": "https://ewsdata.rightsindevelopment.org/files/documents/67/IADB-CH-L1067_rRGPIfh.pdf",
+   "corto": "Plan Alto Maipo (BID)"
+  },
+  "Soto2022": {
+   "nombre": "Soto et al. (2022), Reviews in Aquaculture: salmónidos escapados en Chile",
+   "url": "https://pangea.stanford.edu/ftp/dunbar/All%20Edu%20Resources%20BOSP%20Patagonia%202023/Salmon%20Farming/Soto%20et%20al.%202022%20-%20Reviews%20in%20Aquaculture%20-Environmental%20risk%20assessment%20of%20non-native%20salmonid%20escapes%20from%20net%20pens%20in%20the.pdf",
+   "corto": "Soto et al. 2022"
+  },
+  "Gonzalez2003": {
+   "nombre": "González (2003), Revista Chilena de Historia Natural: anfípodos Hyalella de Chile",
+   "url": "https://rchn.biologiachile.cl/pdfs/2003/4/Gonzalez_2003.pdf",
+   "corto": "González 2003"
+  },
+  "Lymnaeidae": {
+   "nombre": "Artículo sobre caracoles Lymnaeidae de Chile (PubMed Central)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3436774",
+   "corto": "Lymnaeidae de Chile (PMC)"
+  },
+  "AmphibiaWeb": {
+   "nombre": "Amphibian Species of the World: Anaxyrus boreas",
+   "url": "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Bufonidae/Anaxyrus/Anaxyrus-boreas",
+   "corto": "Amphibian Species of the World"
+  },
+  "Pauta": {
+   "nombre": "Pauta, 16-12-2026: Anglo American anuncia estudios de sedimentos, biota y peces",
+   "url": "https://www.pauta.cl/actualidad/2026/12/16/anglo-american-reporta-caida-en-niveles-de-manganeso-del-rio-mapocho-y-anuncia-nuevos-estudios-ambientales.html",
+   "corto": "Pauta, 16-12-2026"
+  },
+  "Alsodes": {
+   "nombre": "MMA, ficha RCE de Alsodes tumultuosus",
+   "url": "https://clasificacionespecies.mma.gob.cl/wp-content/uploads/2019/10/Alsodes_tumultuosus.pdf",
+   "corto": "MMA, ficha RCE"
+  },
+  "GuiaLB": {
+   "nombre": "Municipalidad de Lo Barnechea, guía de flora y fauna",
+   "url": "https://lobarnechea.cl/wp-content/uploads/2025/11/WEB_FLORA-Y-FAUNA-LO-BARNECHEA.pdf",
+   "corto": "Guía de fauna de Lo Barnechea"
+  },
+  "Daphniidae": {
+   "nombre": "Lista de Daphniidae de Chile (Zootaxa, vía Plazi)",
+   "url": "https://treatment.plazi.org/id/F85F87BAFF8FFF8A11CF3D9AA13DFEE4",
+   "corto": "Daphniidae de Chile (Zootaxa)"
+  }
+ },
+ "contexto": [
+  [
+   "Mapocho alto (Los Almendros)",
+   "Sin peces en los muestreos de 2017 y 2018: «los componentes peces y reptiles están ausentes en la subcuenca alta del río Mapocho». El fondo lo dominan larvas de efímera (Andesiops), además de quironómidos y anfípodos Hyalella: son esos invertebrados los que reciben de lleno el derrame.",
+   [
+    "CEA2019"
+   ]
+  ],
+  [
+   "Mapocho bajo",
+   "Peces nativos: bagre chico (Trichomycterus areolatus, Vulnerable) y pejerrey (Basilichthys, Vulnerable; las fuentes no coinciden en si sigue presente). Introducidos: carpa, gambusia, Jenynsia.",
+   [
+    "CEA2019"
+   ]
+  ],
+  [
+   "Río Maipo",
+   "Truchas arcoíris y café (introducidas) y bagre chico; en el estuario, peces nativos vulnerables (pejerrey, puye).",
+   [
+    "AltoMaipo"
+   ]
+  ],
+  [
+   "Estero San Francisco y Yerba Loca",
+   "No se encontró inventario de peces. Viven anfibios andinos de arroyo: sapo arriero (Alsodes nodosus) y sapo espinoso (Rhinella spinulosa); en la zona de La Parva vive el sapo Alsodes tumultuosus (En Peligro), sin registro confirmado en el cauce del San Francisco. No hay datos de toxicidad del Mn para estas especies.",
+   [
+    "GuiaLB",
+    "Alsodes"
+   ]
+  ],
+  [
+   "Mortandad durante el evento",
+   "Hasta el 21-12-2026 no encontramos reportes de prensa de peces muertos. El 16-12 Anglo American anunció muestreos de sedimentos, biota de ribera y peces con el CEA y CITUC; sin resultados publicados.",
+   [
+    "Pauta"
+   ]
+  ]
+ ]
+}

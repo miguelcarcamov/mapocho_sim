@@ -36,6 +36,7 @@ uv run --group dev pytest                                     # 28 tests
 | `data/evento.json` | Red del evento, aportes, fuentes, ventana no informada, fuente residual, rangos de calibración, control de calidad, extensión al mar |
 | `data/calibracion.json` | Resultado de `calibrar.py`: parámetros aceptados, bandas por punto, masa al mar |
 | `data/osm/` | Relaciones OSM del Mapocho y el Maipo (© colaboradores de OpenStreetMap, ODbL) y el trazado unido con su distancia |
+| `data/vida_acuatica.json` | Ensayos de toxicidad del Mn por especie (CCME 2019, tablas 3 y 4), presencia de cada especie en Chile y en el río con su fuente, y contexto de la fauna del Mapocho, el Maipo y el San Francisco |
 | `data/los_bronces.json` | Red (nodos = estaciones DGA), aportes, puntos de control, presets de la descarga con su fuente (`pub` publicado / `sup` supuesto / `sin` sin dato), cronología y referencias |
 
 Para traer mediciones nuevas desde el BNA (`snia.mop.gob.cl`) hay un descargador semiautomático: el usuario marca el reCAPTCHA y el script hace el resto, en lotes de ≤10 estaciones y ventanas de <10 años.
@@ -58,6 +59,7 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 | `riosim/sma.py`, `riosim/evento.py` | Lectura de planillas SMA y balances; armado del evento (descarga por hora, fondos, red, observaciones) y Mn desde conductividad |
 | `scripts/calibrar.py` | Calibración GLUE/ABC en dos rondas contra Mn y Cu, conjunto aceptado y masa al mar |
 | `riosim/bna.py` | Importador de los XLS del BNA |
+| `web/vendor/leaflet/` | Leaflet 1.9.4 (BSD-2-Clause) sin cambios; `build.py` lo incrusta en la página. El mapa de fondo se carga de los servidores de OpenStreetMap al abrir la página |
 | `tests/` | Balance de masa, continuidad, solución analítica, topología, química, datos, paridad Python–JS, build determinista. Los escenarios Cajón del Maipo y Estero Lampa de la v1 viven aquí como casos de prueba |
 
 ## Supuestos principales
