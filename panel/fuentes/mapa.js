@@ -2,7 +2,17 @@
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s), L=window.LB, {nf,tm}=L, D=window.__DATOS;
-const data=D.pluma, last=data.length-1;
+// El mapa muestra los cuatro parámetros que calcula el modelo, no solo el manganeso. Los límites
+// salen de las referencias verificadas de riosim (datos_riosim.js), para no repetir cifras.
+const refRiego=par=>((((window.__RIOSIM||{}).umbrales)||{})[par]||[]).find(u=>u.id==='nch1333');
+const PARS={
+ mn:{clave:'pluma',nombre:'Manganeso total',titulo:'Manganeso estimado',corto:'manganeso',unidad:' mg/L'},
+ cu:{clave:'pluma_cu',nombre:'Cobre total',titulo:'Cobre estimado',corto:'cobre',unidad:' mg/L'},
+ ph:{clave:'pluma_ph',nombre:'pH',titulo:'pH estimado',corto:'pH',unidad:''},
+ so4:{clave:'pluma_so4',nombre:'Sulfato',titulo:'Sulfato estimado',corto:'sulfato',unidad:' mg/L'}};
+let PAR='mn';
+const par=()=>PARS[PAR];
+let data=D[par().clave], last=data.length-1;
 const fmt=x=>Number(x).toLocaleString('es-CL',{minimumFractionDigits:1,maximumFractionDigits:Math.abs(x)<1?3:2});
 const day=i=>{const t=tm(data[i].t);return t.getDate()+' '+L.MES[t.getMonth()]};
 const hour=i=>data[i].t.slice(-5);
@@ -10,21 +20,41 @@ const R=window.Rutas;
 let enCanal=false,step=last, current='DESC', timer=null;
 const coloresLocales=['#0079b9','#03a79b','#f1bc27','#f36a2d','#c22241'];
 const colors=["#0069aa", "#ecac0b", "#ef5a12", "#d32238", "#810831"];
-const limiteRiego=.20, cortesRio=[limiteRiego,.40,1,10];
+// En pH la norma es una banda entre un mínimo y un máximo; en los demás, un techo.
+const bandaRiego=()=>{const u=refRiego(PAR);return u&&Array.isArray(u.rango)?u.rango:null};
+const limiteDe=par=>{const u=refRiego(par);return u?(Array.isArray(u.rango)?u.rango[1]:(u.max??u.min)):.20};
+let limiteRiego=.20;   // se fija de verdad en el primer dibujo, ya cargadas las referencias
+const cortesRio=[.20,.40,1,10];
 // Escala continua y segura para daltonismo (escala.js): el color dice cuántas veces el límite de
 // riego, desde la décima parte del límite hasta cien veces el límite.
-const tone=v=>window.ESCALA.color('mn',v,limiteRiego);
-const toneQ=v=>window.ESCALA.colorQ('mn',v,limiteRiego);
+const tone=v=>window.ESCALA.color(PAR,v,limiteRiego);
+const toneQ=v=>window.ESCALA.colorQ(PAR,v,limiteRiego);
 // La leyenda del mapa: la barra de color, sus marcas en múltiplos del límite y el límite señalado.
-(()=>{
- const E=window.ESCALA,b=$('#ley-barra'),c=$('#ley-cortes');
+function pintarLeyenda(){
+ const E=window.ESCALA,b=$('#ley-barra'),c=$('#ley-cortes'),t=$('#ley-titulo'),r=$('#ley-ref');
  if(!b||!c)return;
- b.querySelector('span').style.background=E.gradiente('mn');
- b.querySelector('i').style.left=(E.fraccion('mn',limiteRiego,limiteRiego)*100).toFixed(1)+'%';
- c.innerHTML=E.marcas('mn',limiteRiego).map(m=>'<span style="left:'+(m.f*100).toFixed(1)+'%">'+m.t+'</span>').join('');
-})();
+ limiteRiego=limiteDe(PAR);
+ const u=par(),banda=bandaRiego();
+ b.querySelector('span').style.background=E.gradiente(PAR);
+ const i=b.querySelector('i');
+ const f0=banda?E.fraccion(PAR,banda[0],limiteRiego):E.fraccion(PAR,limiteRiego,limiteRiego);
+ i.style.left=(f0*100).toFixed(1)+'%';
+ i.style.width=banda?((E.fraccion(PAR,banda[1],limiteRiego)-f0)*100).toFixed(1)+'%':'';
+ i.classList.toggle('banda',!!banda);
+ c.innerHTML=E.marcas(PAR,limiteRiego).map(m=>'<span style="left:'+(m.f*100).toFixed(1)+'%">'+m.t+'</span>').join('');
+ if(t)t.innerHTML=u.nombre+(u.unidad?' <span>('+u.unidad.trim()+')</span>':'');
+ if(r)r.innerHTML=banda?'<span>Banda de riego</span> · '+nf(banda[0],1)+' – '+nf(banda[1],1)
+   :'<span>Límite de riego</span> · '+nf(limiteRiego,limiteRiego<1?2:0)+u.unidad;
+ const nota=$('#nota-mn-canales');
+ if(nota)nota.hidden=PAR==='mn';
+}
 function comparacion(v){
- const c=Number(v.toFixed(10));
+ const c=Number(v.toFixed(10)),banda=bandaRiego();
+ if(banda){
+  if(c<banda[0])return nf(banda[0]-c,1)+' unidades bajo la banda de riego';
+  if(c>banda[1])return nf(c-banda[1],1)+' unidades sobre la banda de riego';
+  return 'Dentro de la banda de riego';
+ }
  if(c<=limiteRiego)return c<limiteRiego?'Bajo el límite de riego':'En el límite de riego';
  const ratio=c/limiteRiego;
  return (ratio<1.05?(ratio<1.01?'> 1':nf(ratio,2)):nf(ratio,1))+' veces el límite de riego';
@@ -35,13 +65,17 @@ const proj=d3.geoMercator().scale(1024*512/(2*Math.PI)).translate([(512-306)*512
 const base=p=>proj([p.lon,p.lat]);
 const river=D.mapa_rio.map(p=>({...p,xy:base(p)}));
 const near=km=>river[d3.bisector(d=>d.km).center(river,km)];
+// El extremo medido por la SMA en cada punto, del parámetro que esté a la vista. En pH el extremo
+// es el valor más bajo, que es el más ácido.
+const obsDe=(id,p)=>D.mediciones.filter(r=>r.param===p&&r.punto===id&&r.t>='2026-11-25')
+ .sort((a,b)=>p==='ph'?a.valor-b.valor:b.valor-a.valor)[0];
 const points=[
  ['SF-VTO',.8,'Túnel Ortiga'],['SF-PMS',10.44,'Paso Marchant'],['SF-AYL',22.94,'Antes de Yerba Loca'],['RM-LA',29.39,'Junta Molina'],
  ['NIL',34.19,'Punto NIL'],['DGA-LA',35.57,'Los Almendros'],['C-ARR',39.75,'El Arrayán'],['HUA',44.1,'Hualtatas'],['PFA',63.3,'Santiago'],['COL',81.25,'Mapocho Colina'],
  ['MAI',128.78,'Junta con el Maipo'],['CAB',192.73,'Cabimbao'],['MAR',216.72,'Llolleo · mar']
 ].map(([id,km,name],i)=>{
  const station=D.mapa_puntos.find(p=>p.id===id);
- const obs=D.mediciones.filter(r=>r.param==='mn'&&r.punto===id&&r.t>='2026-11-25').sort((a,b)=>b.valor-a.valor)[0];
+ const obs=obsDe(id,'mn');
  const water=i<3?'Estero San Francisco':i<10?'Río Mapocho':'Río Maipo';
  const xy=i<4?base(station):near(km).xy;
  const peak=d3.maxIndex(data,d=>d[id]);
@@ -110,7 +144,7 @@ const destinos=new Map(D.destinos_riego.map(r=>[r.codigo,r]));
 let vista='todo',libre=null,mostrarRed=true,canal=D.canales.find(r=>r.nombre==='Las Mercedes'),rutaActiva=null;
 const principal=r=>canalPorId.get(r.codigo_matriz),las=r=>r.nombre==='Las Mercedes';
 const elegido=()=>vistas[vista], fluvial=()=>!!elegido(), contiene=(p,z=elegido())=>z&&p.km>=z.de-1e-6&&p.km<=z.a+1e-6;
-const fmtMn=x=>x==null?'Sin dato':nf(x,x<1?3:2)+' mg/L';
+const fmtMn=x=>x==null?'Sin dato':PAR==='ph'?nf(x,2):nf(x,x<1?3:2)+par().unidad;
 const num=x=>x==null?null:+x.toFixed(6);
 const corte=(a,b)=>a===b?a:(b-a)/Math.log(b/a);
 const lerp=(a,b,t)=>a+t*(b-a);
@@ -201,7 +235,8 @@ function promedio(row,z){
  const imax=d3.maxIndex(v),imin=d3.minIndex(v);
  return {fecha_hora:row.t,tramo:z.titulo,desde:z.origen,hasta:z.fin,longitud_km:num(z.a-z.de),promedio_espacial_mg_L:num(integral/(z.a-z.de)),min_mg_L:num(v[imin]),max_mg_L:num(v[imax]),km_min_desde_inicio:num(dist[imin]-z.de),km_max_desde_inicio:num(dist[imax]-z.de)};
 }
-const agregados=Object.fromEntries(Object.entries(vistas).map(([k,z])=>[k,data.map(r=>promedio(r,z))]));
+const calcAgregados=()=>Object.fromEntries(Object.entries(vistas).map(([k,z])=>[k,data.map(r=>promedio(r,z))]));
+let agregados=calcAgregados();
 D.perfil_fluvial=Object.values(agregados).flat();
 const listaCanal=$('#canal-vista'),filtroCanal=$('#filtrar-canal'),distancia=$('#perfil-pos'),marVista=$('#mar-vista'),kmLas=$('#km-las');
 const acentos=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -322,7 +357,7 @@ function informar(){
   $('#perfil-valor').textContent=(libre?'':nombreP(p)+' · ')+nf(avance,2)+' km · '+fmtMn(mnAt(row,p.km));
   const pmax=points.find(p=>Math.abs(p.km-(z.de+a.km_max_desde_inicio))<.01);
   const maxLugar=pmax?(pmax.id==='MAI'&&vista==='maipo'?'la junta con el Mapocho':pmax.name):(a.km_max_desde_inicio===0?z.origen:z.fin);
-  leg.textContent=a.min_mg_L===a.max_mg_L?'A esta hora se estima la misma concentración en todo el tramo.':'A esta hora, el valor más alto del tramo se estima en '+maxLugar+'. El color indica cuánto manganeso calcula el modelo en cada lugar.';
+  leg.textContent=a.min_mg_L===a.max_mg_L?'A esta hora se estima la misma concentración en todo el tramo.':'A esta hora, el valor más alto del tramo se estima en '+maxLugar+'. El color indica cuánto '+par().corto+' calcula el modelo en cada lugar.';
  }else if(vista==='red'){
   const m=principal(canal),d=rutaDe(canal),v=hidraulica.get(canal.codigo).velocidad_m_s,pr=proyeccion(canal,h,v);
   n.innerHTML=mas('En el río, junto a la toma',fmtMn(pr.enRio))+mas('Tiempo de viaje',d?nf(pr.viaje,1)+' h':'Sin ruta')+mas('Con toma abierta',fmtMn(pr.valor));
@@ -355,7 +390,7 @@ function canalChart(){
 }
 
 // Solo cambia el color al avanzar el reloj. Cada tramo continuo se pinta una sola vez.
-const paths=data.map(row=>{
+const calcPaths=()=>data.map(row=>{
  const groups=[];let prev;
  for(let i=1;i<river.length;i++){
   const a=river[i-1],b=river[i];
@@ -369,6 +404,7 @@ const paths=data.map(row=>{
  }
  return groups.map(g=>({color:g.color,id:g.id,d:path(g.p)}));
 });
+let paths=calcPaths();
 // Todas las vistas usan la misma interpolación, hora, geometría y cortes de la escala del río.
 function franjaAgua(texto,marcas,local=false){
  return '<div class="franja-mn '+(local?'franja-local':'franja-rio')+'"><div><i></i><b>'+texto+'</b></div><div class="cortes-mn">'+(local?coloresLocales:colors).map((col,j)=>'<span style="--tono:'+col+'">'+marcas[j]+'</span>').join('')+'</div></div>'
@@ -396,7 +432,7 @@ function cauceEnMapa(svg,x,y,z,ancho){
  const consultar=e=>{
   const [u,v]=d3.pointer(e,svg.node()),km=kmCercano((u-x)/z,(v-y)/z);
   const nombre=km<29.39?'San Francisco':km<128.78?'Mapocho':'Maipo';
-  tip.textContent=nombre+' · '+fmtMn(mnAt(data[step],km))+' de Mn';
+  tip.textContent=nombre+' · '+fmtMn(mnAt(data[step],km))+' de '+par().corto;
   tip.hidden=false;tip.style.left=clip(u+13,5,div.clientWidth-tip.offsetWidth-5)+'px';
   tip.style.top=clip(v-tip.offsetHeight-13,4,div.clientHeight-tip.offsetHeight-4)+'px'
  };
@@ -413,6 +449,14 @@ const mercedesTramo=cauce.selectAll('path').filter(function(){return this.getAtt
 let ultimaHoraRed='';
 function pintarCanalesResumen(){
  if(!mostrarRed&&vista!=='red')return;
+ // Los escenarios de canal y la pluma del mar están calculados solo para el manganeso: con otro
+ // parámetro se dibujan en gris, para no teñirlos con una escala que no es la suya.
+ if(PAR!=='mn'){
+  seleccionables.attr('stroke',grisCanal);mercedesTramo.attr('stroke',grisCanal);
+  resaltado.selectAll('.canal-referencia').attr('stroke',grisCanal);
+  if(canalAbierto)realceCanal.selectAll('.canal-referencia').attr('stroke',grisCanal);
+  ultimaHoraRed='';return;
+ }
  const clave=step+'-'+R.sol.km;
  if(clave!==ultimaHoraRed){
   seleccionables.attr('stroke',tonoToma);
@@ -425,6 +469,33 @@ function pintarCanalesResumen(){
  }
 }
 window.aguaEnMapa={cauceEnMapa,rotuloRio,franjaAgua,colores:colors,coloresLocales,tono:tone,proyeccion,valorToma};
+
+// Cambiar de parámetro rehace lo que depende de los valores: la serie, los máximos de cada punto
+// (en pH el extremo es el mínimo, no el máximo), los trazos del mapa y la leyenda. La geometría,
+// la hora y la selección no se tocan.
+function cambiarParametro(p){
+ if(!PARS[p]||p===PAR)return;
+ PAR=p;data=D[par().clave]||D.pluma;limiteRiego=limiteDe(p);
+ for(const q of points){
+  q.peak=p==='ph'?d3.minIndex(data,r=>r[q.id]):d3.maxIndex(data,r=>r[q.id]);
+  q.obs=obsDe(q.id,p);
+ }
+ const extremo=p==='ph'?'Mínimo':'Máximo';
+ for(const [sel,txt] of [['#rot-sim',extremo+' simulado'],['#rot-obs',extremo+' medido · SMA']]){
+  const el=$(sel);if(el)el.textContent=txt;
+ }
+ if(libre)libre.peak=p==='ph'?d3.minIndex(data,r=>mnAt(r,libre.km)):d3.maxIndex(data,r=>mnAt(r,libre.km));
+ paths=calcPaths();agregados=calcAgregados();
+ const h2=$('#titulo-parametro');if(h2)h2.textContent=par().titulo;
+ for(const el of document.querySelectorAll('.metric-label>span'))el.textContent=par().titulo;
+ const un=$('#mn-unidad');if(un)un.textContent=par().unidad.trim();
+ const fr=$('#ficha-ref'),banda=bandaRiego();
+ if(fr)fr.innerHTML=banda?'<span>Referencia para riego</span> · '+nf(banda[0],1)+' – '+nf(banda[1],1)
+   :'<span>Referencia para riego</span> · '+nf(limiteRiego,limiteRiego<1?2:0)+par().unidad;
+ pintarLeyenda();drawWater();drawChart();update();
+}
+window.cambiarParametro=cambiarParametro;
+{const sel=$('#par-vista');if(sel)sel.addEventListener('change',()=>cambiarParametro(sel.value));}
 
 function activo(d){return ['todo','red'].includes(vista)||vista===d.id||(vista==='mar'&&d.id==='maipo')}
 // Aporte sobre el fondo inicial del Maipo. Oeste es un eje ilustrativo, no una corriente observada.
@@ -868,10 +939,10 @@ function drawChart(){
  }
  const p=site(),d=p.obs, t=d?tm(d.t):null;
  $('#pt-river').textContent=vista==='todo'?'Desde Los Bronces':'Desde '+elegido().origen;$('#pt-km').textContent='km '+nf(p.km-elegido().de,2);
- $('#peakObs').textContent=d?fmt(d.valor)+' mg/L':'Sin dato de la SMA';
- $('#peakSim').textContent=fmt(mnAt(data[p.peak],p.km))+' mg/L';
+ $('#peakObs').textContent=d?fmtMn(d.valor):'Sin dato de la SMA';
+ $('#peakSim').textContent=fmtMn(mnAt(data[p.peak],p.km));
  $('#peakSim').title='Ir al '+day(p.peak)+', '+hour(p.peak);
- $('#siteNote').textContent=d?(p.id==='RM-LA'?'Aquí termina la serie de la SMA. ':'')+'El máximo se midió el '+t.getDate()+' de '+L.MESL[t.getMonth()]+' a las '+d.t.slice(-5)+'.':p.id==='DGA-LA'?'La DGA midió pH, conductividad y caudal. El manganeso del mapa es una estimación.':'En este punto no hay muestras de manganeso del derrame en la serie de la SMA.';
+ $('#siteNote').textContent=d?(p.id==='RM-LA'?'Aquí termina la serie de la SMA. ':'')+(PAR==='ph'?'El valor más ácido se midió el ':'El máximo se midió el ')+t.getDate()+' de '+L.MESL[t.getMonth()]+' a las '+d.t.slice(-5)+'.':p.id==='DGA-LA'?'La DGA midió pH, conductividad y caudal. Lo que muestra el mapa es una estimación.':'En este punto no hay muestras del derrame en la serie de la SMA.';
  $('#moreData').innerHTML=(p.id==='DGA-LA'?'Ver lecturas de la DGA':d?'Ver mediciones':'Ver el recorrido estimado')+'<svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg>';
  $('#moreData').onclick=()=>{if(p.id==='DGA-LA')return $('.dgajump').click();if(d){const par=$('[data-st=par]');par.value='mn';L.ST.par='mn';L.ST.umb='vida_corto';L.ST.cmppt=p.id;$('[data-st=cmppt]').value=p.id;L.ST.hpar='mn';$('[data-st=hpar]').value='mn'}$('[data-tab='+(d?'medido':'alcance')+']').click()};
  if(p.id==='MAR'){
@@ -890,7 +961,7 @@ function drawChart(){
  const root=$('#mini');root.replaceChildren();
  const w=root.clientWidth;if(w<30){cursor=null;return}
  const h=root.clientHeight||145, top=10,bot=h-26,left=32,right=w-6;
- const plot=d3.select(root).append('svg').attr('width',w).attr('height',h).attr('role','img').attr('aria-label','Manganeso total simulado en '+p.name+' en mg/L, máximo '+fmt(mnAt(data[p.peak],p.km)));
+ const plot=d3.select(root).append('svg').attr('width',w).attr('height',h).attr('role','img').attr('aria-label',par().nombre+' simulado en '+p.name+', '+(PAR==='ph'?'mínimo ':'máximo ')+fmt(mnAt(data[p.peak],p.km)));
  const x=d3.scaleLinear([0,last],[left,right]),y=d3.scaleLinear([0,d3.max(data,r=>mnAt(r,p.km))],[bot,top]).nice(3);
  const defs=plot.append('defs').append('linearGradient').attr('id','fadeMN').attr('x2',0).attr('y2',1);
  for(const [k,v] of [[0,.27],[1,.022]])node(defs,'stop',{offset:k,'stop-color':'#028a84','stop-opacity':v});
@@ -964,7 +1035,7 @@ $('#peakSim').onclick=()=>go(site().peak);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 R.repintar=()=>{menu();if(c.clientWidth){paint();drawChart()}update()};
 R.hora=h=>go(Math.round(h/2));
-dash.draw('mapa',()=>baseLayout());
+dash.draw('mapa',()=>{pintarLeyenda();baseLayout()});
 new ResizeObserver(()=>baseLayout()).observe(c);
 new ResizeObserver(()=>{if($('#mini').clientWidth){drawChart();update()}}).observe($('#mini'));
 document.fonts.ready.then(()=>{if(W)paint()});

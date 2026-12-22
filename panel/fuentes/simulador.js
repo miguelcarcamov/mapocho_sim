@@ -169,7 +169,7 @@
   const textoRef = (u) => {
     const L = limites(u), d = window.ESCALA.dominio(param);
     const n = (x) => nf(x, x < 1 ? 2 : 1);
-    if (L.bajo != null) return `${u.nombre} · ${n(L.bajo)} a ${n(L.alto)}`;
+    if (L.bajo != null) return `${u.nombre} · ${n(L.bajo)} – ${n(L.alto)}`;
     return L.alto == null ? u.nombre : `${u.nombre} · ${n(L.alto)} ${d.unidad}`;
   };
   const limiteRef = () => limites(refActual()).alto || 0;

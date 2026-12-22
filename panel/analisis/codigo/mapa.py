@@ -74,13 +74,14 @@ KMB = {'SF-VTO': 0.8, 'SF-PMS': KM['PMS'], 'SF-AYL': KM['C-YL'] - 0.4, 'RM-LA': 
        'MAI': KM['MAI'], 'CAB': KM['CAB'], 'MAR': KM['MAR']}
 nodos = sorted(KMB, key=lambda k: KMB[k])
 kms = np.array([KMB[n] for n in nodos])
-M = np.array([B[n]['mn']['mejor'] for n in nodos])            # nodos x tiempo
 paso = 2                                                       # cada 2 horas
-pl = []
-for j in range(0, len(th), paso):
-    col = M[:, j]
-    pl.append({'t': (T0 + pd.Timedelta(hours=float(th[j]))).strftime('%Y-%m-%dT%H:%M'), 'h': float(th[j]),
-               **{n: float(col[i]) for i, n in enumerate(nodos)}})
-guardar('pluma', pl, 'web/datos.json → evento.calibracion.bandas (Mn de la mejor corrida en 13 puntos, cada 2 horas); entre puntos el mapa interpola en escala logarítmica')
+# Una pluma por parámetro: el mapa del resumen deja elegir entre los cuatro que calcula el modelo.
+FUENTE = ('web/datos.json → evento.calibracion.bandas ({} de la mejor corrida en 13 puntos, cada 2 '
+          'horas); entre puntos el mapa interpola en escala logarítmica')
+for par, etq in [('mn', 'Mn'), ('cu', 'Cu'), ('ph', 'pH'), ('so4', 'sulfato')]:
+    M = np.array([B[n][par]['mejor'] for n in nodos])          # nodos x tiempo
+    pl = [{'t': (T0 + pd.Timedelta(hours=float(th[j]))).strftime('%Y-%m-%dT%H:%M'), 'h': float(th[j]),
+           **{n: float(M[i, j]) for i, n in enumerate(nodos)}} for j in range(0, len(th), paso)]
+    guardar('pluma' if par == 'mn' else 'pluma_' + par, pl, FUENTE.format(etq))
 print('nodos de la pluma:', [(n, round(KMB[n], 1)) for n in nodos])
 print('extremos lat/lon:', P.lat.min(), P.lat.max(), P.lon.min(), P.lon.max())

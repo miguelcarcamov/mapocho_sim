@@ -45,12 +45,12 @@
 <section class="lb-sec home" id="mapa-rio">
   <div class="headrow">
     <div><h1>Derrame de Los Bronces en el río Mapocho</h1>
-    <p class="supuesto">La simulación incluye la descarga del 19 de diciembre y supone que los vertidos cesaron el día 20 a las 23:51, según informó Anglo American. Los colores muestran cuánto manganeso estima el modelo en el río. <button class="actualidad" data-go="datos-crono">Ver cronología</button></p></div>
+    <p class="supuesto">La simulación incluye la descarga del 19 de diciembre y supone que los vertidos cesaron el día 20 a las 23:51, según informó Anglo American. Los colores muestran lo que estima el modelo en el río, para el parámetro que elijas. <button class="actualidad" data-go="datos-crono">Ver cronología</button></p></div>
   </div>
   <div id="explore" class="explore">
     <div class="periodo-vista">
-  <div><h2>Manganeso estimado</h2><span id="sentido">Elige una zona y una hora para explorar la simulación.</span></div>
-  <div class="seleccion-tiempo"><label for="dia-vista">Fecha y hora</label><select id="dia-vista" aria-label="Día de la simulación"></select><select id="hora-vista" aria-label="Hora de la simulación"></select><button id="volver-final" title="Volver a la última hora simulada">Última hora</button><time id="mp-time" hidden></time></div>
+  <div><h2 id="titulo-parametro">Manganeso estimado</h2><span id="sentido">Elige una zona y una hora para explorar la simulación.</span></div>
+  <div class="seleccion-tiempo"><label for="par-vista">Parámetro</label><select id="par-vista" aria-label="Parámetro que muestra el mapa"><option value="mn">Manganeso total</option><option value="cu">Cobre total</option><option value="ph">pH</option><option value="so4">Sulfato</option></select><label for="dia-vista">Fecha y hora</label><select id="dia-vista" aria-label="Día de la simulación"></select><select id="hora-vista" aria-label="Hora de la simulación"></select><button id="volver-final" title="Volver a la última hora simulada">Última hora</button><time id="mp-time" hidden></time></div>
  </div>
  <div class="primer-panel">
   <div class="tramo-menu" aria-label="Elegir qué mostrar en el mapa" role="group">
@@ -84,10 +84,10 @@
           <svg id="water" aria-label="Río, canales de riego y desembocadura en Llolleo" role="group"></svg>
         </div>
         <div class="mapkey">
-          <div class="key-title">Manganeso total <span>(mg/L)</span><button data-info="leyenda" aria-label="Interpretar los colores"><svg class="ico" aria-hidden="true"><use href="#ic-info"/></svg></button></div>
+          <div class="key-title"><span id="ley-titulo">Manganeso total <span>(mg/L)</span></span><button data-info="leyenda" aria-label="Interpretar los colores"><svg class="ico" aria-hidden="true"><use href="#ic-info"/></svg></button></div>
           <div class="barra-mn" id="ley-barra"><span></span><i></i></div>
           <div class="cortes-cont" id="ley-cortes"></div>
-         <div class="riego-ref">Límite de riego · 0,20 mg/L</div><div id="marca-canales"><i></i>Río<br><i></i>Canal si la toma siguiera abierta<br><i></i>Sin estimación desde el río</div><button id="toggle-red" aria-pressed="true">Canales</button>
+         <div class="riego-ref" id="ley-ref"><span>Límite de riego</span> · 0,20 mg/L</div><div id="nota-mn-canales" hidden>Los canales y el mar solo están calculados para el manganeso.</div><div id="marca-canales"><i></i>Río<br><i></i>Canal si la toma siguiera abierta<br><i></i>Sin estimación desde el río</div><button id="toggle-red" aria-pressed="true">Canales</button>
         </div>
         <button id="toda-cuenca" hidden><svg class="ico" aria-hidden="true"><use href="#ic-mapa"/></svg>Ver todo</button><div class="tools">
           <div><button id="zoomin" title="Acercar" aria-label="Acercar"><svg class="ico" aria-hidden="true"><use href="#ic-plus"/></svg></button><button id="zoomout" title="Alejar" aria-label="Alejar"><svg class="ico" aria-hidden="true"><use href="#ic-minus"/></svg></button></div>
@@ -142,13 +142,13 @@
         <button class="more" data-go="mar" id="detalle-mar">Explorar la mezcla en el mar →</button>
       </div>
       <div class="pt-data" id="ficha-rio">
-        <div class="metric-label">Manganeso estimado<button aria-label="Acerca de la simulación" data-info="simulacion"><svg class="ico" aria-hidden="true"><use href="#ic-info"/></svg></button></div>
-        <div class="metric"><strong id="mn">—</strong> mg/L<span id="metric-when"></span></div>
-        <div id="riesgo-mn"><b></b><small>Referencia para riego · 0,20 mg/L</small></div><p class="evolucion">Cómo varió en este punto</p><div id="mini" aria-label="Serie temporal de manganeso simulado"></div>
+        <div class="metric-label"><span>Manganeso estimado</span><button aria-label="Acerca de la simulación" data-info="simulacion"><svg class="ico" aria-hidden="true"><use href="#ic-info"/></svg></button></div>
+        <div class="metric"><strong id="mn">—</strong> <i id="mn-unidad">mg/L</i><span id="metric-when"></span></div>
+        <div id="riesgo-mn"><b></b><small id="ficha-ref">Referencia para riego · 0,20 mg/L</small></div><p class="evolucion">Cómo varió en este punto</p><div id="mini" aria-label="Serie temporal de manganeso simulado"></div>
       </div>
       <div class="pt-bottom">
-        <div class="peak"><span><svg class="ico" aria-hidden="true"><use href="#ic-trend"/></svg>Máximo simulado</span><button id="peakSim" title="Ir al máximo simulado"></button></div>
-        <div class="peak"><span><svg class="ico" aria-hidden="true"><use href="#ic-matraz"/></svg>Máximo medido · SMA</span><b id="peakObs"></b></div>
+        <div class="peak"><span><svg class="ico" aria-hidden="true"><use href="#ic-trend"/></svg><span id="rot-sim">Máximo simulado</span></span><button id="peakSim" title="Ir al máximo simulado"></button></div>
+        <div class="peak"><span><svg class="ico" aria-hidden="true"><use href="#ic-matraz"/></svg><span id="rot-obs">Máximo medido · SMA</span></span><b id="peakObs"></b></div>
         <div class="site-note" id="siteNote"></div>
         <button class="more" id="moreData">Ver mediciones <svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
       </div>
