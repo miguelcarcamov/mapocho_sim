@@ -37,9 +37,13 @@ body{margin:0;background:var(--bg);color:var(--text-primary);font:16px/1.6 "Inte
 .hero-kicker{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-weight:600}
 .hero h1{font-size:clamp(28px,4.6vw,46px);line-height:1.08;margin:0 0 12px;font-weight:800;max-width:24ch;letter-spacing:-.01em}
 .hero .lede{color:rgba(255,255,255,.9);font-size:17px;max-width:80ch;margin:0 0 6px}
-.hero-autores{margin:14px 0 0;font-size:14px;opacity:.9;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.hero-autores img{height:56px;width:auto;flex:none}
-@media (max-width:700px){.hero-autores img{height:42px}}
+.hero-autores{margin:14px 0 0;font-size:14px;opacity:.9}
+.hero-in{position:relative}
+.hero-logo{position:absolute;top:0;right:22px;line-height:0}
+.hero-logo img{height:92px;width:auto}
+.hero-in>*:not(.hero-logo){max-width:calc(100% - 300px)}
+@media (max-width:900px){.hero-logo{position:static;display:block;margin:0 0 18px}.hero-logo img{height:56px}
+  .hero-in>*:not(.hero-logo){max-width:none}}
 .hero .chip{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(4px)}
 .hero a{color:#fff}
 .hero-onda{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:56px;display:block}
@@ -197,11 +201,12 @@ tr.destacada{background:color-mix(in srgb,var(--s3) 9%,transparent)}
 <body>
 <header class="hero">
   <div class="hero-in">
+    <a class="hero-logo" href="https://www.diinf.usach.cl/" target="_blank" rel="noopener"><img src="diinf.png" alt="Departamento de Ingeniería Informática, Universidad de Santiago de Chile" width="694" height="236"></a>
     <p class="hero-kicker">Simulación con datos abiertos · SMA · DGA · OpenStreetMap</p>
     <h1>Derrame de Los Bronces en el estero San Francisco y el río Mapocho</h1>
     <p class="lede" id="lede"></p>
     <div class="chips" id="chips"></div>
-    <p class="hero-autores"><a href="https://www.diinf.usach.cl/" target="_blank" rel="noopener"><img src="diinf.png" alt="Departamento de Ingeniería Informática, Universidad de Santiago de Chile" width="694" height="236"></a><span>Miguel Cárcamo Vásquez y Manuel Villalobos Cid · Universidad de Santiago de Chile</span></p>
+    <p class="hero-autores">Miguel Cárcamo Vásquez y Manuel Villalobos Cid · Universidad de Santiago de Chile</p>
   </div>
   <svg class="hero-onda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,48 C240,80 480,16 720,40 C960,64 1200,24 1440,44 L1440,80 L0,80 Z"/></svg>
 </header>
