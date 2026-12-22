@@ -322,6 +322,26 @@
       "medio": "DGA en línea (Los Almendros)",
       "fecha": "2026-12-22",
       "url": "https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm"
+    },
+    "emol-1412": {
+      "medio": "Emol",
+      "fecha": "2026-12-14",
+      "url": "https://www.emol.com/noticias/Economia/2026/12/14/1219965/contaminacion-del-mapocho.html"
+    },
+    "cnn-lobarnechea": {
+      "medio": "CNN Chile",
+      "fecha": "2026-12-16",
+      "url": "https://www.cnnchile.com/pais/estudio-de-lo-barnechea-detecta-siete-metales-sobre-los-limites-para-riego-en-el-rio-mapocho-son-antecedentes-profundamente-preocupantes/"
+    },
+    "latercera-1612": {
+      "medio": "La Tercera",
+      "fecha": "2026-12-16",
+      "url": "https://www.latercera.com/nacional/noticia/estudio-de-lo-barnechea-detecta-siete-metales-por-sobre-limites-de-aguas-de-riego-en-la-cuenca-del-rio-mapocho/"
+    },
+    "sma-ficha": {
+      "medio": "SMA, ficha MP 536 (informes 38 y 41)",
+      "fecha": "2026-12-20",
+      "url": "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536"
     }
   },
   "cronologia": [
@@ -377,6 +397,13 @@
       "texto": "Madrugada: PLS sin neutralizar llega al río, unos 340 L/s. El Tribunal Ambiental autoriza a la SMA a paralizar la faena por 10 días.",
       "refs": [
         "t13-1912"
+      ]
+    },
+    {
+      "fecha": "2026-12-19",
+      "texto": "El PLS que entra a la planta el 19-12 tiene, respecto del agua neutralizada del 18-12, unas 230 veces más hierro (169 vs 0,735 mg/L), 34 veces más cobre (2.562 vs 75,85) y 19 veces más arsénico (0,134 vs 0,0071); la prensa citó ×215, ×32 y ×16. Pero la del 18-12 es la única muestra de agua neutralizada con metales bajos: frente a la mediana de las del 03 al 17-12, el hierro y el arsénico son casi iguales y el cobre es 4,4 veces mayor.",
+      "refs": [
+        "sma-ficha"
       ]
     },
     {
@@ -439,6 +466,48 @@
       "param": "mn",
       "valor": "10 mg/L",
       "ref": "emol-0912"
+    },
+    {
+      "lugar": "Río San Francisco (sin punto exacto), 14-12 09:00",
+      "param": "mn",
+      "valor": "16,93 mg/L (Mn disuelto)",
+      "ref": "emol-1412",
+      "nota": "Medición de Aguas Andinas; antes del episodio, 0,74 mg/L."
+    },
+    {
+      "lugar": "Captación de Aguas Andinas en el Mapocho, 14-12 09:00",
+      "param": "mn",
+      "valor": "8,28 mg/L",
+      "ref": "emol-1412",
+      "nota": "Medición de Aguas Andinas; lo habitual es menos de 0,6 mg/L, el nivel que pide para reanudar la captación."
+    },
+    {
+      "lugar": "Río San Francisco (Camino La Disputada y Camino a Farellones)",
+      "param": "mn",
+      "valor": "54,5 veces la norma de riego (≈10,9 mg/L)",
+      "ref": "latercera-1612",
+      "nota": "Estudio de AirTestLab encargado por la Municipalidad de Lo Barnechea; muestra del día de la emergencia (las notas no dan la fecha exacta). Múltiplos de la NCh 1333 (riego); los mg/L son ese múltiplo × el límite. En el mismo punto: Cu ×42,1, Cd ×10,1, Fe ×7,3, Co ×6,3, también Al y Zn sobre la norma, y pH 3,81."
+    },
+    {
+      "lugar": "Río San Francisco (Camino La Disputada y Camino a Farellones)",
+      "param": "cu",
+      "valor": "42,1 veces la norma de riego (≈8,4 mg/L)",
+      "ref": "latercera-1612",
+      "nota": "Estudio de AirTestLab encargado por la Municipalidad de Lo Barnechea; muestra del día de la emergencia (las notas no dan la fecha exacta). Múltiplos de la NCh 1333 (riego); los mg/L son ese múltiplo × el límite."
+    },
+    {
+      "lugar": "Mapocho en Camino El Bajo (bajo la junta San Francisco–Molina)",
+      "param": "mn",
+      "valor": "7,7 veces la norma de riego (≈1,5 mg/L)",
+      "ref": "cnn-lobarnechea",
+      "nota": "Estudio de AirTestLab encargado por la Municipalidad de Lo Barnechea; muestra del día de la emergencia (las notas no dan la fecha exacta). Múltiplos de la NCh 1333 (riego); los mg/L son ese múltiplo × el límite. En el mismo punto: Cu ×9, Cd ×8,8 (0,088 mg/L), Fe ×8,4 (42,07 mg/L); Co, Zn y Al sobre la norma."
+    },
+    {
+      "lugar": "Mapocho en Camino El Bajo (bajo la junta San Francisco–Molina)",
+      "param": "cu",
+      "valor": "9 veces la norma de riego (≈1,8 mg/L)",
+      "ref": "cnn-lobarnechea",
+      "nota": "Estudio de AirTestLab encargado por la Municipalidad de Lo Barnechea; muestra del día de la emergencia (las notas no dan la fecha exacta). Múltiplos de la NCh 1333 (riego); los mg/L son ese múltiplo × el límite."
     }
   ]
 }

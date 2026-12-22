@@ -37,6 +37,7 @@ body{margin:0;background:var(--bg);color:var(--text-primary);font:16px/1.6 "Inte
 .hero-kicker{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-weight:600}
 .hero h1{font-size:clamp(28px,4.6vw,46px);line-height:1.08;margin:0 0 12px;font-weight:800;max-width:24ch;letter-spacing:-.01em}
 .hero .lede{color:rgba(255,255,255,.9);font-size:17px;max-width:80ch;margin:0 0 6px}
+.hero-autores{margin:14px 0 0;font-size:14px;opacity:.9}
 .hero .chip{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(4px)}
 .hero a{color:#fff}
 .hero-onda{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:56px;display:block}
@@ -173,6 +174,7 @@ tr.destacada{background:color-mix(in srgb,var(--s3) 9%,transparent)}
     <h1>Derrame de Los Bronces en el estero San Francisco y el río Mapocho</h1>
     <p class="lede" id="lede"></p>
     <div class="chips" id="chips"></div>
+    <p class="hero-autores">Miguel Cárcamo Vásquez y Manuel Villalobos Cid · Departamento de Ingeniería Informática (DIINF), Universidad de Santiago de Chile</p>
   </div>
   <svg class="hero-onda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,48 C240,80 480,16 720,40 C960,64 1200,24 1440,44 L1440,80 L0,80 Z"/></svg>
 </header>
@@ -224,6 +226,17 @@ Las mediciones del evento las hizo un laboratorio acreditado por encargo del tit
 <h3>Exposición larga: efectos en semanas o meses</h3>
 <p class="mut" id="vidalargonota"></p>
 <div class="scroll"><table class="especies" id="tvidalargo"></table></div>
+<h3>¿Qué fracción de las especies de ensayo quedó expuesta?</h3>
+<p class="mut" id="ssdnota"></p>
+<svg id="ssdplot" class="plot" viewBox="0 0 900 300" role="img" aria-label="Distribución de sensibilidad de especies al manganeso disuelto, exposición corta y larga"></svg>
+<div class="leyenda" id="leyssd"></div>
+<div class="scroll"><table id="tssd"></table></div>
+<p class="mut" id="ssdreserva"></p>
+<h3>¿Cuánto tarda en recuperarse?</h3>
+<p class="mut" id="recnota"></p>
+<div class="scroll"><table id="trec"></table></div>
+<h4>Otros derrames mineros</h4>
+<ul id="analogos"></ul>
 <ul class="mut" id="vidareservas"></ul>
 <p class="mut" id="vidafuentes"></p>
 </section>
@@ -564,7 +577,42 @@ function dibujarVida() {
     "Casi todas las especies de ensayo son de Norteamérica o Europa. De las que viven en el Mapocho alto (larvas de efímera Andesiops, Hyalella nativas, quironómidos) y de los sapos andinos del San Francisco no hay datos de toxicidad del manganeso.",
     `Los valores son de Mn disuelto, ajustados a la dureza habitual del Mapocho en Los Almendros (${V.dureza} mg/L CaCO₃, DGA 2016–2025) con las fórmulas del CCME; los de algas y plantas no se ajustan. Durante el evento la dureza subió (la neutralización agrega calcio), lo que reduce algo la toxicidad.`,
   ].map(x => `<li>${esc(x)}</li>`).join("");
+  dibujarSSD(V);
+  const RC = V.recuperacion, pc = x => `${nf(x * 100, 0)} %`;
+  $("recnota").innerHTML = `Después de que paró la descarga principal (07-12) y antes de que llegara el PLS del 19-12, ¿bajaba el Mn en el río a un ritmo medible? Se ajusta una recta al logaritmo del exceso de Mn total sobre el fondo previo, con las muestras SMA del ${fechaCorta(thoras(RC.desde + "T00:00"))} al ${fechaCorta(thoras(RC.hasta + "T00:00"))}. <b>En ningún punto la tendencia es significativa</b> (p entre ${nf(Math.min(...RC.puntos.map(r => r.p)), 2)} y ${nf(Math.max(...RC.puntos.map(r => r.p)), 2)}; el intervalo del ritmo incluye el cero): las descargas informadas del 12, 13 y 14-12 volvieron a subir el Mn, y once muestras no alcanzan para separar una baja de ese ruido. Las vidas medias de la tabla son solo el valor central y <b>no sirven para proyectar cuándo vuelve el río a lo normal</b>.`;
+  $("trec").innerHTML = `<thead><tr><th>Punto</th><th>Muestras</th><th>Fondo previo (mg/L)</th><th>Ritmo de baja (1/día), IC 95 %</th><th>Vida media central</th><th>p</th><th>R²</th></tr></thead><tbody>${RC.puntos.map(r =>
+    `<tr><td>${esc(r.punto)}</td><td data-l="Muestras">${r.n}</td><td data-l="Fondo">${nf(r.fondo, 2)}</td><td data-l="Ritmo (IC 95 %)">${nf(r.k_dia, 3)} <span class="mut">(${nf(r.k_lo, 2)} a ${nf(r.k_hi, 2)})</span></td><td data-l="Vida media">${r.vida_media_d ? nf(r.vida_media_d, 0) + " días" : "—"}</td><td data-l="p">${nf(r.p, 2)}</td><td data-l="R²">${nf(r.r2, 2)}</td></tr>`).join("")}</tbody>`;
+  $("analogos").innerHTML = V.analogos.map(a => `<li><b>${esc(a.rio)}</b>, ${esc(a.evento)}. ${esc(a.hallazgo)} <span class="mut"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.fuente)}</a></span></li>`).join("")
+    + `<li class="mut">Ninguno es comparable en todo: cambian el metal dominante, el caudal, el sedimento y si la fuente se cortó. Lo que se repite es que el agua se aclara en días o semanas, y que los peces y los invertebrados vuelven en años, más lento donde queda metal en el sedimento.</li>`;
   $("vidafuentes").innerHTML = `Fuentes: <a href="${esc(V.fuente.url)}">${esc(V.fuente.nombre)}</a>; presencia en Chile: ${Object.values(F).map(f => `<a href="${esc(f.url)}">${esc(f.nombre)}</a>`).join("; ")}.`;
+}
+
+function dibujarSSD(V) {
+  const S = V.ssd, C = S.curvas, pc = x => `${nf(x * 100, 0)} %`;
+  const erf = x => { const t = 1 / (1 + 0.3275911 * Math.abs(x)), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; };
+  const F = (c, v) => 0.5 * (1 + erf((Math.log10(v) - c.centro_log10) / c.escala_log10 / Math.SQRT2));
+  const LN = C.corto.modelos.lognormal, LL = C.largo.modelos.lognormal;
+  $("ssdnota").innerHTML = `Cada punto es una especie de las tablas de arriba, ordenada por su sensibilidad; la curva (lognormal sobre el logaritmo de la concentración) es la <b>distribución de sensibilidad de especies</b>. Leída en una concentración, da la fracción de esas especies cuyo valor de efecto queda por debajo, la <b>fracción potencialmente afectada</b>. El valor que deja fuera al 5 % más sensible es <b>${fmtV("mn", LN.hc5)} mg/L</b> en exposición corta (IC 95 % ${fmtV("mn", LN.hc5_lo)}–${fmtV("mn", LN.hc5_hi)}, ${C.corto.n} especies) y <b>${fmtV("mn", LL.hc5)} mg/L</b> en exposición larga (${fmtV("mn", LL.hc5_lo)}–${fmtV("mn", LL.hc5_hi)}, ${C.largo.n} especies). Una curva log-logística da casi lo mismo, y ninguna de las dos se aleja de los datos (prueba de Kolmogorov-Smirnov, p ≥ ${nf(Math.min(LN.ks_p, LL.ks_p, C.corto.modelos.loglogistico.ks_p, C.largo.modelos.loglogistico.ks_p), 2)}).`;
+  const svg = $("ssdplot"), W = anchoPlot(svg, 900), H = 300, l = 46, rr = angosto(W) ? 12 : 110, t = 14, b = 40;
+  ponerVB(svg, W, H);
+  const lx0 = -1, lx1 = 3.5, xx = v => l + (W - l - rr) * (Math.log10(v) - lx0) / (lx1 - lx0), yy = f => t + (H - t - b) * (1 - f);
+  let g = "";
+  for (const f of [0, 0.25, 0.5, 0.75, 1]) g += `<line x1="${l}" x2="${W - rr}" y1="${yy(f)}" y2="${yy(f)}" stroke="var(--grid)"/><text x="${l - 6}" y="${yy(f) + 4}" font-size="11" text-anchor="end" opacity=".75">${f * 100}</text>`;
+  for (const e of [-1, 0, 1, 2, 3]) g += `<text x="${xx(10 ** e)}" y="${H - 22}" font-size="11" text-anchor="middle" opacity=".75">${nf(10 ** e, e < 0 ? 1 : 0)}</text>`;
+  g += `<text x="${l}" y="${t - 2}" font-size="11" opacity=".75">% de especies</text><text x="${(l + W - rr) / 2}" y="${H - 6}" font-size="11" text-anchor="middle" opacity=".75">Mn disuelto (mg/L, escala logarítmica)</text>`;
+  const curva = (c, col) => { let pts = ""; for (let i = 0; i <= 120; i++) { const v = 10 ** (lx0 + (lx1 - lx0) * i / 120); pts += `${xx(v).toFixed(1)},${yy(F(c, v)).toFixed(1)} `; } return `<polyline fill="none" stroke="${col}" stroke-width="2" points="${pts}"/>`; };
+  const puntos = (rs, col, tipo) => [...rs].sort((a, b) => a.mg_L - b.mg_L).map((r, i, a) =>
+    `<circle cx="${xx(r.mg_L)}" cy="${yy((i + 0.5) / a.length)}" r="4.5" fill="${col}" stroke="var(--surface-1)" stroke-width="2"/><circle cx="${xx(r.mg_L)}" cy="${yy((i + 0.5) / a.length)}" r="11" fill="transparent" class="pt" data-t="${esc(`<b>${cap(r.comun)}</b> <i>${r.especie}</i><br>${tipo}: ${r.efecto} ${r.duracion}, ${fmtV("mn", r.mg_L)} mg/L`)}"/>`).join("");
+  g += curva(C.corto, "var(--s2)") + curva(C.largo, "var(--s1)") + puntos(V.largo, "var(--s1)", "Exposición larga") + puntos(V.corto, "var(--s2)", "Exposición corta");
+  if (!angosto(W)) { const yl = F(C.largo, 10 ** lx1), yc = F(C.corto, 10 ** lx1);
+    g += `<text x="${W - rr + 6}" y="${yy(yl) - 6}" font-size="12">larga</text><text x="${W - rr + 6}" y="${yy(yc) + 14}" font-size="12">corta</text>`; }
+  g += `<line x1="${l}" x2="${W - rr}" y1="${yy(0)}" y2="${yy(0)}" stroke="currentColor" opacity=".4"/>`;
+  svg.innerHTML = g;
+  svg.querySelectorAll(".pt").forEach(c => { c.onmousemove = e => showTip(e, c.dataset.t); c.onmouseleave = hideTip; });
+  $("leyssd").innerHTML = `<span><span class="sw" style="background:var(--s2)"></span>exposición corta (CL50, 2 a 4 días)</span><span><span class="sw" style="background:var(--s1)"></span>exposición larga (CE10, semanas)</span>`;
+  $("tssd").innerHTML = `<thead><tr><th>Punto</th><th>Mn disuelto, peor promedio de 96 h</th><th>Especies afectadas, exposición corta</th><th>Mn disuelto típico 07–20-12</th><th>Especies afectadas, exposición larga</th></tr></thead><tbody>${S.puntos.map(r =>
+    `<tr><td>${esc(r.punto)}<br><span class="mut">${esc(r.base)}</span></td><td data-l="Peor promedio 96 h">${r.media96 != null ? fmtV("mn", r.media96) + " mg/L" : "—"}</td><td data-l="Afectadas, corto" class="${(r.paf_corto.lognormal || 0) > 0.05 ? "sobre" : ""}">${r.media96 != null ? `<b>${pc(r.paf_corto.lognormal)}</b>` : "—"}</td><td data-l="Típico 07–20-12">${r.mediana_post != null ? fmtV("mn", r.mediana_post) + " mg/L" : "—"}</td><td data-l="Afectadas, largo" class="${(r.paf_largo.lognormal || 0) > 0.05 ? "sobre" : ""}">${r.mediana_post != null ? `<b>${pc(r.paf_largo.lognormal)}</b>` : "—"}</td></tr>`).join("")}</tbody>`;
+  $("ssdreserva").innerHTML = `<b>No es el porcentaje de especies del río que murieron.</b> Son las especies de ensayo de laboratorio (casi todas de otros continentes), solo para el manganeso y sin el cobre ni la acidez, que actuaron juntos y son más tóxicos. El Mn disuelto es el total medido × ${nf(V.fdis, 2)}. En Los Almendros no se da el valor de exposición larga porque la conductividad solo estima el Mn cuando supera 1,5 veces el fondo. Cálculo propio con los datos del CCME; la idea y la presentación vienen del tablero de Manuel Villalobos Cid (DIINF, USACH), donde la curva da valores parecidos (issue #19).`;
 }
 
 // --- masa al mar
@@ -1174,6 +1222,7 @@ $("fuentes").innerHTML = `
 <ul>
 <li>Jorge Álvarez Ossandón, <a href="https://github.com/jaossandon/geociencias-sig" target="_blank" rel="noopener">geociencias-sig</a> (<a href="https://github.com/jaossandon" target="_blank" rel="noopener">github.com/jaossandon</a>): un modelo independiente del mismo derrame, del río al océano, y un análisis con imágenes Sentinel-2. Lo usamos para contrastar resultados y tomar ideas. Ese repositorio no declara licencia: para reutilizar sus archivos hay que pedir permiso al autor.</li>
 <li><a href="https://mineriatransparente.cl/" target="_blank" rel="noopener">Minería Transparente</a>: datos DGA en línea recopilados y cronología del evento.</li>
+<li>Manuel Villalobos Cid (DIINF, USACH), tablero «Derrame de Los Bronces en el río Mapocho», construido sobre una versión anterior de este modelo. De ahí vienen la curva de sensibilidad de especies, el análisis de recuperación, el catálogo de umbrales con su estado de verificación y varias mediciones independientes. Aquí se recalculan con nuestros datos y cada cifra se verificó en su fuente original; en dos casos la fuente no respaldaba lo citado y se corrigió (río Sonora y la comparación de la descarga del 19-12).</li>
 </ul>
 <h3>Cómo reconstruir esta página</h3>
 <p class="mut">Código en git, commit <code>${esc(pr.commit)}</code>; Python ${esc(pr.versiones.python)}, numpy ${esc(pr.versiones.numpy)}, pyproj ${esc(pr.versiones.pyproj)} (versiones fijadas en <code>uv.lock</code>). La simulación del navegador usa el mismo algoritmo que <code>riosim/red.py</code>; un test verifica que den lo mismo.</p>

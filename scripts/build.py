@@ -8,6 +8,7 @@ las versiones de las librerías y el commit de git).
 """
 import hashlib
 import json
+import math
 
 import numpy as np
 import subprocess
@@ -152,10 +153,150 @@ def vida_acuatica(ev):
     # largo plazo: Mn disuelto típico después del pulso principal (Junta Molina, SMA, del 7 al 20-12)
     post = [m["valor"] * fdis for m in ev.serie("RM-LA", "mn", "laboratorio", "2026-12-07", "2026-12-20") if not m["censurado"]]
     largo_ref = dict(mediana=_f(np.median(post), 3), n=len(post), desde="2026-12-07", hasta="2026-12-20", punto="RM-LA")
+    corto = [fila(r, d["pendiente_corto"]) for r in d["corto"]]
+    largo = [fila(r, d["pendiente_largo"]) for r in d["largo"]]
     return dict(fuente=d["fuente"], nota_ajuste=d["nota_ajuste"], dureza=d["dureza_sitio"], fdis=fdis, largo_ref=largo_ref,
-                desde=serie[0][0] if serie else None, hasta=serie[-1][0] if serie else None,
-                corto=[fila(r, d["pendiente_corto"]) for r in d["corto"]], largo=[fila(r, d["pendiente_largo"]) for r in d["largo"]],
-                fuentes=d["fuentes_presencia"], contexto=d["contexto"])
+                desde=serie[0][0] if serie else None, hasta=serie[-1][0] if serie else None, corto=corto, largo=largo,
+                fuentes=d["fuentes_presencia"], contexto=d["contexto"], ssd=sensibilidad_especies(ev, corto, largo, fdis, serie),
+                recuperacion=recuperacion(ev), analogos=d.get("analogos", []))
+
+
+
+def _betainc(a, b, x):
+    """Beta incompleta regularizada I_x(a, b) (fracción continua de Lentz)."""
+    if x <= 0 or x >= 1:
+        return float(x >= 1)
+    if x > (a + 1) / (a + b + 2):
+        return 1.0 - _betainc(b, a, 1.0 - x)
+    ln = math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log(1 - x)
+    c, d = 1.0, 1.0 - (a + b) * x / (a + 1)
+    d = 1.0 / (d if abs(d) > 1e-300 else 1e-300)
+    h = d
+    for m in range(1, 300):
+        for num in (m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m)), -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1))):
+            d = 1.0 + num * d
+            d = 1.0 / (d if abs(d) > 1e-300 else 1e-300)
+            c = 1.0 + num / c
+            c = c if abs(c) > 1e-300 else 1e-300
+            h *= d * c
+        if abs(d * c - 1) < 1e-12:
+            break
+    return math.exp(ln) * h / a
+
+
+def _t_p(t, gl):
+    """Valor p bilateral de la t de Student."""
+    return _betainc(gl / 2, 0.5, gl / (gl + t * t))
+
+
+def _t_q975(gl):
+    lo, hi = 1.0, 20.0
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if _t_p(mid, gl) > 0.05 else (lo, mid)
+    return (lo + hi) / 2
+
+
+def recuperacion(ev, desde="2026-12-08", hasta="2026-12-18"):
+    """Ritmo de baja del Mn en el río después del pulso principal: regresión de log(Mn − fondo previo) contra el
+    tiempo, entre el fin de la descarga principal y la llegada del PLS del 19-12. La empresa informó descargas los
+    días 12, 13 y 14, así que el exceso no baja de forma limpia: la pendiente sirve para decir si hay o no una
+    tendencia que se pueda medir, no para proyectar cuándo se vuelve al fondo."""
+    fondos = {"SF-VTO": ev.fondo("sf")["mn"], "SF-PMS": ev.fondo("sf")["mn"], "SF-AYL": ev.fondo("sf")["mn"], "RM-LA": 0.6}
+    nombres = {"SF-VTO": "Túnel Ortiga", "SF-PMS": "Paso Marchant", "SF-AYL": "Antes Yerba Loca", "RM-LA": "Junta Molina"}
+    filas = []
+    for pu, f0 in fondos.items():
+        ms = [m for m in ev.serie(pu, "mn", "laboratorio", desde, hasta) if not m["censurado"] and m["valor"] > f0]
+        t = np.array([horas(ev.t0, m["fecha"], m["hora"]) / 24 for m in ms])
+        y = np.log(np.array([m["valor"] - f0 for m in ms]))
+        n = len(t)
+        b, a = np.polyfit(t, y, 1)
+        res = y - (a + b * t)
+        se = math.sqrt(float(res @ res) / (n - 2) / float(((t - t.mean()) ** 2).sum()))
+        q = _t_q975(n - 2)
+        k = -b
+        filas.append(dict(punto=nombres[pu], n=n, fondo=_f(f0, 3), k_dia=_f(k, 3), k_lo=_f(k - q * se, 3), k_hi=_f(k + q * se, 3),
+                          vida_media_d=_f(math.log(2) / k, 3) if k > 0 else None, p=_f(_t_p(b / se, n - 2), 2),
+                          r2=_f(1 - float(res @ res) / float(((y - y.mean()) ** 2).sum()), 2)))
+    return dict(desde=desde, hasta=hasta, puntos=filas)
+
+
+def _phi(z):
+    return 0.5 * (1.0 + np.vectorize(math.erf)(np.asarray(z, float) / math.sqrt(2.0)))
+
+
+def _ks_p(dn, n):
+    """Valor p aproximado de Kolmogorov (con parámetros estimados es optimista: solo orienta)."""
+    lam = (math.sqrt(n) + 0.12 + 0.11 / math.sqrt(n)) * dn
+    return float(min(1.0, max(0.0, 2 * sum((-1) ** (k - 1) * math.exp(-2 * k * k * lam * lam) for k in range(1, 101)))))
+
+
+def ajustar_ssd(valores_mg_l, semilla=2026, n_boot=2000):
+    """Distribución de sensibilidad de especies (SSD) sobre log10 de un valor por especie: lognormal y
+    log-logística (misma media y varianza en log). HC5 (concentración que protege al 95 % de las especies)
+    con intervalo por bootstrap paramétrico; distancia de Kolmogorov-Smirnov y su valor p aproximado."""
+    x = np.sort(np.log10(np.asarray(valores_mg_l, float)))
+    n, mu, sd = len(x), float(x.mean()), float(x.std(ddof=1))
+    ll_s = sd * math.sqrt(3) / math.pi
+    cdf = {"lognormal": lambda v, m=mu, s=sd: _phi((np.asarray(v) - m) / s),
+           "loglogistico": lambda v, m=mu, s=ll_s: 1 / (1 + np.exp(-(np.asarray(v) - m) / s))}
+    q05 = {"lognormal": lambda m, s: m - 1.6448536 * s, "loglogistico": lambda m, s: m + s * math.sqrt(3) / math.pi * math.log(0.05 / 0.95)}
+    rng = np.random.default_rng(semilla)
+    out = {}
+    emp_hi, emp_lo = np.arange(1, n + 1) / n, np.arange(0, n) / n
+    for nombre, F in cdf.items():
+        f = F(x)
+        dn = float(max(np.max(emp_hi - f), np.max(f - emp_lo)))
+        boot = []
+        for _ in range(n_boot):
+            y = rng.normal(mu, sd, n) if nombre == "lognormal" else mu + ll_s * np.log(1 / rng.uniform(1e-12, 1, n) - 1) * -1
+            boot.append(q05[nombre](float(y.mean()), float(y.std(ddof=1))))
+        hc5 = 10 ** q05[nombre](mu, sd)
+        out[nombre] = dict(hc5=_f(hc5, 3), hc5_lo=_f(10 ** np.percentile(boot, 2.5), 3), hc5_hi=_f(10 ** np.percentile(boot, 97.5), 3),
+                           ks_d=_f(dn, 3), ks_p=_f(_ks_p(dn, n), 2))
+    return dict(n=n, centro_log10=_f(mu, 4), escala_log10=_f(sd, 4), log10=[_f(v, 4) for v in x], modelos=out,
+                paf=lambda c: {k: float(F(np.log10(max(c, 1e-9)))) for k, F in cdf.items()})
+
+
+def sensibilidad_especies(ev, corto, largo, fdis, serie_la):
+    """Fracción de especies de ensayo cuyo umbral queda bajo la exposición (PAF), por punto: agudo con el mayor
+    promedio de 96 h de Mn disuelto, crónico con la mediana del 07 al 20-12 (después del pulso principal).
+    El Mn disuelto es el total medido × la fracción disuelta mediana en Junta Molina."""
+    curvas = {"corto": ajustar_ssd([r["mg_L"] for r in corto]), "largo": ajustar_ssd([r["mg_L"] for r in largo])}
+
+    def media96(ts, vs):
+        if len(ts) < 2:
+            return None
+        h = np.arange(ts[0], ts[-1] + 1, 1.0)
+        c = np.interp(h, ts, vs)
+        if len(h) < 96:
+            return float(c.mean())
+        k = np.convolve(c, np.ones(96) / 96, mode="valid")
+        return float(k.max())
+
+    puntos = []
+    for pu, nombre in (("SF-VTO", "Túnel Ortiga"), ("SF-PMS", "Paso Marchant"), ("SF-AYL", "Antes Yerba Loca"), ("RM-LA", "Junta Molina")):
+        ms = [m for m in ev.serie(pu, "mn", "laboratorio", "2026-11-24", "2026-12-22") if not m["censurado"] and m["hora"]]
+        ts = [horas(ev.t0, m["fecha"], m["hora"]) for m in ms]
+        vs = [m["valor"] * fdis for m in ms]
+        orden = np.argsort(ts)
+        ts, vs = list(np.array(ts)[orden]), list(np.array(vs)[orden])
+        post = [m["valor"] * fdis for m in ms if "2026-12-07" <= m["fecha"] <= "2026-12-20"]
+        puntos.append((nombre, "muestras SMA", media96(ts, vs), float(np.median(post)) if post else None, len(ms)))
+    if serie_la:
+        ts = [horas(ev.t0, *f.split("T")) for f, _ in serie_la]
+        post = [v for f, v in serie_la if "2026-12-07" <= f[:10] <= "2026-12-20"]
+        # sin mediana crónica: la conductividad solo da Mn sobre 1,5 × el fondo, así que esa mediana saldría sesgada
+        puntos.append(("Los Almendros (DGA)", "conductividad cada 30 min", media96(ts, [v for _, v in serie_la]), None, len(serie_la)))
+    filas = []
+    for nombre, base, m96, med, n in puntos:
+        pc = curvas["corto"]["paf"](m96) if m96 else {}
+        pl = curvas["largo"]["paf"](med) if med else {}
+        filas.append(dict(punto=nombre, base=base, n=n, media96=_f(m96, 3) if m96 else None, mediana_post=_f(med, 3) if med else None,
+                          paf_corto={k: _f(v, 3) for k, v in pc.items()}, paf_largo={k: _f(v, 3) for k, v in pl.items()}))
+    for c in curvas.values():
+        c.pop("paf")
+    return dict(curvas=curvas, puntos=filas)
 
 
 def _f(x, d=6):

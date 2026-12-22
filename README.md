@@ -1,5 +1,8 @@
 # riosim — derrame de Los Bronces en el estero San Francisco y el río Mapocho
 
+Autores: **Miguel Cárcamo Vásquez** y **Manuel Villalobos Cid**, Departamento de Ingeniería
+Informática (DIINF), Universidad de Santiago de Chile.
+
 Página estática (`web/index.html`) con estas partes:
 
 1. **El evento según los datos entregados a la SMA** (ficha MP-016-2026 del SNIFA, 43 documentos): caudal descargado según el titular (con sus revisiones) y el no informado estimado; Mn, Cu, SO₄ y pH medidos por laboratorio ETFA en cinco puntos, comparados con el modelo calibrado; Mn estimado desde la conductividad de terreno; cuánto Mn llega al mar.
@@ -100,6 +103,14 @@ Otros análisis abiertos del mismo evento, que usamos para contrastar resultados
 - [Minería Transparente](https://mineriatransparente.cl/)
   ([github.com/estepaLabs/mineriatransparente](https://github.com/estepaLabs/mineriatransparente)):
   recopilación de los datos DGA en línea y cronología del evento (ver Licencia).
+- Manuel Villalobos Cid (DIINF, USACH), tablero «Derrame de Los Bronces en el río Mapocho»,
+  construido sobre una versión anterior de este modelo. Integramos de ahí la curva de sensibilidad
+  de especies (SSD) para el Mn, el análisis de recuperación con su advertencia de no significancia,
+  casos comparables y mediciones independientes (Aguas Andinas, Lo Barnechea). Todo se recalculó
+  con nuestros datos o se verificó en la fuente original. Dos cifras no se sostenían y se corrigieron:
+  el estudio del río Sonora (Jara-Marini et al. 2026) no encontró metales más altos en organismos de
+  sitios afectados, y las razones Fe ×215, Cu ×32, As ×16 de la descarga del 19-12 se calculan contra
+  la única muestra de agua neutralizada con metales bajos (la del 18-12).
 
 ## Licencia
 
