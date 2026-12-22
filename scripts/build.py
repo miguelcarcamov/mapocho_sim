@@ -258,11 +258,26 @@ def ajustar_ssd(valores_mg_l, semilla=2026, n_boot=2000):
                 paf=lambda c: {k: float(F(np.log10(max(c, 1e-9)))) for k, F in cdf.items()})
 
 
+def especies_cobre(dureza):
+    """Valores de toxicidad del cobre (US EPA 1984, tablas 2 y 3) llevados a la dureza del sitio, en mg/L de Cu total."""
+    c = json.loads((RAIZ / "data/vida_acuatica.json").read_text())["cobre"]
+    ag = [dict(comun=r["comun"], especie=r["especie"], efecto="CL50/CE50", duracion="48–96 h",
+               mg_L=_f(r["ug_L_dureza50"] * (dureza / c["dureza_ref"]) ** c["pendiente_agudo"] / 1000, 3)) for r in c["agudo"]]
+    cr = [dict(comun=r["comun"], especie=r["especie"], efecto="valor crónico", duracion="ciclo de vida o primeras etapas",
+               mg_L=_f(math.exp(np.mean([math.log(v * (dureza / h) ** c["pendiente_cronico"]) for v, h in r["ensayos"]])) / 1000, 3))
+          for r in c["cronico"]]
+    return dict(fuente=c["fuente"], agudo=ag, cronico=cr)
+
+
 def sensibilidad_especies(ev, corto, largo, fdis, serie_la):
-    """Fracción de especies de ensayo cuyo umbral queda bajo la exposición (PAF), por punto: agudo con el mayor
-    promedio de 96 h de Mn disuelto, crónico con la mediana del 07 al 20-12 (después del pulso principal).
-    El Mn disuelto es el total medido × la fracción disuelta mediana en Junta Molina."""
-    curvas = {"corto": ajustar_ssd([r["mg_L"] for r in corto]), "largo": ajustar_ssd([r["mg_L"] for r in largo])}
+    """Fracción de especies de ensayo cuyo umbral queda bajo la exposición (PAF), por punto y metal: agudo con el mayor
+    promedio de 96 h, crónico con la mediana del 07 al 20-12 (después del pulso principal). Mn disuelto (total × la
+    fracción disuelta mediana en Junta Molina); Cu total, como en los ensayos de la EPA. Mezcla Mn + Cu por adición de
+    respuestas (modos de acción independientes): msPAF = 1 − (1 − PAF_Mn)(1 − PAF_Cu)."""
+    dureza = json.loads((RAIZ / "data/vida_acuatica.json").read_text())["dureza_sitio"]
+    cu = especies_cobre(dureza)
+    curvas = {"corto": ajustar_ssd([r["mg_L"] for r in corto]), "largo": ajustar_ssd([r["mg_L"] for r in largo]),
+              "cu_corto": ajustar_ssd([r["mg_L"] for r in cu["agudo"]]), "cu_largo": ajustar_ssd([r["mg_L"] for r in cu["cronico"]])}
 
     def media96(ts, vs):
         if len(ts) < 2:
@@ -274,29 +289,41 @@ def sensibilidad_especies(ev, corto, largo, fdis, serie_la):
         k = np.convolve(c, np.ones(96) / 96, mode="valid")
         return float(k.max())
 
+    def exposicion(pu, par, f):
+        ms = sorted((m for m in ev.serie(pu, par, "laboratorio", "2026-11-24", "2026-12-22") if not m["censurado"] and m["hora"]),
+                    key=lambda m: horas(ev.t0, m["fecha"], m["hora"]))
+        ts = [horas(ev.t0, m["fecha"], m["hora"]) for m in ms]
+        post = [m["valor"] * f for m in ms if "2026-12-07" <= m["fecha"] <= "2026-12-20"]
+        return media96(ts, [m["valor"] * f for m in ms]), (float(np.median(post)) if post else None), len(ms)
+
     puntos = []
     for pu, nombre in (("SF-VTO", "Túnel Ortiga"), ("SF-PMS", "Paso Marchant"), ("SF-AYL", "Antes Yerba Loca"), ("RM-LA", "Junta Molina")):
-        ms = [m for m in ev.serie(pu, "mn", "laboratorio", "2026-11-24", "2026-12-22") if not m["censurado"] and m["hora"]]
-        ts = [horas(ev.t0, m["fecha"], m["hora"]) for m in ms]
-        vs = [m["valor"] * fdis for m in ms]
-        orden = np.argsort(ts)
-        ts, vs = list(np.array(ts)[orden]), list(np.array(vs)[orden])
-        post = [m["valor"] * fdis for m in ms if "2026-12-07" <= m["fecha"] <= "2026-12-20"]
-        puntos.append((nombre, "muestras SMA", media96(ts, vs), float(np.median(post)) if post else None, len(ms)))
+        mn96, mnmed, n = exposicion(pu, "mn", fdis)
+        cu96, cumed, _ = exposicion(pu, "cu", 1.0)
+        puntos.append((nombre, "muestras SMA", mn96, mnmed, n, cu96, cumed))
     if serie_la:
         ts = [horas(ev.t0, *f.split("T")) for f, _ in serie_la]
-        post = [v for f, v in serie_la if "2026-12-07" <= f[:10] <= "2026-12-20"]
-        # sin mediana crónica: la conductividad solo da Mn sobre 1,5 × el fondo, así que esa mediana saldría sesgada
-        puntos.append(("Los Almendros (DGA)", "conductividad cada 30 min", media96(ts, [v for _, v in serie_la]), None, len(serie_la)))
+        # sin mediana crónica: la conductividad solo da Mn sobre 1,5 × el fondo, así que esa mediana saldría sesgada; sin Cu continuo
+        puntos.append(("Los Almendros (DGA)", "conductividad cada 30 min", media96(ts, [v for _, v in serie_la]), None, len(serie_la), None, None))
+
+    def paf(curva, x):
+        return curvas[curva]["paf"](x)["lognormal"] if x else None
+
+    def mezcla(a, b):
+        return None if a is None or b is None else 1 - (1 - a) * (1 - b)
+
     filas = []
-    for nombre, base, m96, med, n in puntos:
-        pc = curvas["corto"]["paf"](m96) if m96 else {}
-        pl = curvas["largo"]["paf"](med) if med else {}
-        filas.append(dict(punto=nombre, base=base, n=n, media96=_f(m96, 3) if m96 else None, mediana_post=_f(med, 3) if med else None,
-                          paf_corto={k: _f(v, 3) for k, v in pc.items()}, paf_largo={k: _f(v, 3) for k, v in pl.items()}))
+    for nombre, base, m96, med, n, c96, cmed in puntos:
+        pc, pl = curvas["corto"]["paf"](m96) if m96 else {}, curvas["largo"]["paf"](med) if med else {}
+        cc, cl = paf("cu_corto", c96), paf("cu_largo", cmed)
+        r = lambda x: _f(x, 3) if x is not None else None
+        filas.append(dict(punto=nombre, base=base, n=n, media96=r(m96), mediana_post=r(med),
+                          paf_corto={k: _f(v, 3) for k, v in pc.items()}, paf_largo={k: _f(v, 3) for k, v in pl.items()},
+                          cu_media96=r(c96), cu_mediana_post=r(cmed), cu_paf_corto=r(cc), cu_paf_largo=r(cl),
+                          mspaf_corto=r(mezcla(pc.get("lognormal"), cc)), mspaf_largo=r(mezcla(pl.get("lognormal"), cl))))
     for c in curvas.values():
         c.pop("paf")
-    return dict(curvas=curvas, puntos=filas)
+    return dict(curvas=curvas, puntos=filas, cobre=cu)
 
 
 def _f(x, d=6):

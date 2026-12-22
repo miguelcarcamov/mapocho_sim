@@ -339,9 +339,14 @@
       "url": "https://www.latercera.com/nacional/noticia/estudio-de-lo-barnechea-detecta-siete-metales-por-sobre-limites-de-aguas-de-riego-en-la-cuenca-del-rio-mapocho/"
     },
     "sma-ficha": {
-      "medio": "SMA, ficha MP 536 (informes 38 y 41)",
+      "medio": "SMA, ficha MP 536 (informe 38)",
       "fecha": "2026-12-20",
       "url": "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536"
+    },
+    "chv-1912": {
+      "medio": "Chilevisión",
+      "fecha": "2026-12-19",
+      "url": "https://www.chilevision.cl/noticias/nacional/sma-ordena-paralizar-las-faenas-de-los-bronces-por-10-dias-corridos-tras-nuevo-derrame-toxico/"
     }
   },
   "cronologia": [
@@ -401,8 +406,9 @@
     },
     {
       "fecha": "2026-12-19",
-      "texto": "El PLS que entra a la planta el 19-12 tiene, respecto del agua neutralizada del 18-12, unas 230 veces más hierro (169 vs 0,735 mg/L), 34 veces más cobre (2.562 vs 75,85) y 19 veces más arsénico (0,134 vs 0,0071); la prensa citó ×215, ×32 y ×16. Pero la del 18-12 es la única muestra de agua neutralizada con metales bajos: frente a la mediana de las del 03 al 17-12, el hierro y el arsénico son casi iguales y el cobre es 4,4 veces mayor.",
+      "texto": "La resolución que autoriza paralizar la faena compara el PLS (pH 3,6) con la solución neutralizada (pH 5,2): 215 veces más hierro, 32 veces más cobre y 16 veces más arsénico. Son las muestras del 18-12 a la entrada y a la salida de la planta (informe 38 de la SMA: Fe 158 vs 0,735 mg/L, Cu 2.424 vs 75,85, As 0,116 vs 0,0071). El manganeso, en cambio, sale casi igual (1.267 vs 1.034 mg/L): la neutralización a pH 5 no lo retiene. Y la del 18-12 es la única muestra de agua neutralizada con metales bajos: en las del 03 al 17-12 la mediana de hierro es 162 mg/L, casi lo mismo que el PLS.",
       "refs": [
+        "chv-1912",
         "sma-ficha"
       ]
     },

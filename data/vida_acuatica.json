@@ -503,25 +503,496 @@
   ],
   "analogos": [
     {
+      "rio": "Animas (Colorado, EE. UU.)",
+      "evento": "Gold King, 2015: ~11.400 m³ de drenaje ácido de una mina abandonada",
+      "hallazgo": "El agua volvió a sus niveles previos en semanas; los metales que quedaron en el sedimento se removieron con el deshielo de 2016, y al terminar ese deshielo sedimento y agua estaban en niveles previos (≈1 año).",
+      "fuente": "US EPA 2017, análisis de transporte y destino de metales",
+      "url": "https://www.epa.gov/node/167963"
+    },
+    {
       "rio": "Guadiamar (España)",
       "evento": "rotura de la presa de relaves de Aznalcóllar, 1998 (6 hm³)",
-      "hallazgo": "Los tramos afectados volvieron a tener peces dentro de 2 años, colonizados sobre todo desde tramos no afectados aguas arriba y abajo.",
+      "hallazgo": "Hubo peces en los tramos afectados dentro de 2 años, pero 13 años después cada sitio seguía su propia trayectoria y la recolonización «sigue en curso».",
       "fuente": "De Miguel et al. 2015, River Research and Applications",
       "url": "https://researchonline.ljmu.ac.uk/id/eprint/3392/"
     },
     {
-      "rio": "Arkansas (Colorado, EE. UU.)",
-      "evento": "contaminación minera crónica; 17 años de seguimiento tras la remediación",
-      "hallazgo": "La recuperación más rápida fue donde se eliminaron las fuentes puntuales; en algunas estaciones los invertebrados tardaron más porque quedó metal en el sedimento.",
-      "fuente": "Clements, Vieira y Church 2010, Journal of Applied Ecology",
-      "url": "https://www.usgs.gov/publications/quantifying-restoration-success-and-recovery-a-metal-polluted-stream-a-17-year"
+      "rio": "Guadiamar (España)",
+      "evento": "mismo derrame, invertebrados del fondo",
+      "hallazgo": "La comunidad de macroinvertebrados quedó empobrecida en todos los sitios afectados y tras cinco años se había recuperado solo un poco.",
+      "fuente": "Solà Ortega 2004, tesis doctoral, Universitat de Barcelona",
+      "url": "https://hdl.handle.net/2445/35298"
     },
     {
       "rio": "Sonora (México)",
-      "evento": "derrame de ~40.000 m³ de solución ácida de cobre de Buenavista del Cobre, 2014",
-      "hallazgo": "En plantas y peces muestreados en 2014–2015, la acumulación de metales fue en general parecida en sitios afectados y no afectados; el plomo en peces superó normas internacionales.",
-      "fuente": "Jara-Marini et al. 2026, Rev. Int. Contam. Ambient. 42: 381–391",
-      "url": "https://www.scielo.org.mx/pdf/rica/v42/0188-4999-rica-42-55688.pdf"
+      "evento": "Buenavista del Cobre, 2014: ~40.000 m³ de solución ácida de cobre",
+      "hallazgo": "Muestras de 2021 con aluminio, hierro, mercurio y algo de manganeso sobre los criterios en todo el río: «ocho años después … persistencia de la contaminación del agua superficial». En cambio, plantas y peces muestreados en 2014–2015 acumulaban metales en niveles parecidos en sitios afectados y no afectados.",
+      "fuente": "Semarnat 2023, Dictamen diagnóstico ambiental; Jara-Marini et al. 2026, Rev. Int. Contam. Ambient.",
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/859786/Ri_o_Sonora_28_07_23_.pdf"
+    },
+    {
+      "rio": "Arkansas (Colorado, EE. UU.)",
+      "evento": "contaminación minera crónica; 17 años de seguimiento tras la remediación",
+      "hallazgo": "La recuperación más rápida fue donde se eliminaron las fuentes puntuales; donde quedó metal en el sedimento, los invertebrados tardaron bastante más.",
+      "fuente": "Clements, Vieira y Church 2010, Journal of Applied Ecology",
+      "url": "https://www.usgs.gov/publications/quantifying-restoration-success-and-recovery-a-metal-polluted-stream-a-17-year"
     }
-  ]
+  ],
+  "cobre": {
+    "fuente": {
+      "nombre": "US EPA 1985, Ambient Water Quality Criteria for Copper – 1984 (EPA 440/5-84-031), tablas 2 y 3",
+      "url": "https://www.epa.gov/sites/default/files/2019-03/documents/ambient-wqc-copper-1984.pdf"
+    },
+    "_nota": "Agudo: valor medio agudo por especie (CL50/CE50 de 48–96 h) a dureza 50 mg/L CaCO3, tabla 3 (53 especies de agua dulce, 41 géneros), llevado a la dureza del sitio con la pendiente aguda de la EPA (0,9422). Crónico: valores crónicos de la tabla 2 (ciclo de vida o primeras etapas), cada uno llevado a la dureza del sitio con la pendiente crónica del criterio (0,8545) y promediado geométricamente por especie; el del salmón chinook es '<7,4' y se usa 7,4. Cobre total, como se expresaban los ensayos de 1984. Transcrito de las imágenes del documento escaneado.",
+    "dureza_ref": 50,
+    "pendiente_agudo": 0.9422,
+    "pendiente_cronico": 0.8545,
+    "agudo": [
+      {
+        "comun": "mosca de piedra",
+        "especie": "Acroneuria lycorias",
+        "ug_L_dureza50": 10240
+      },
+      {
+        "comun": "tricóptero",
+        "especie": "sin identificar",
+        "ug_L_dureza50": 6200
+      },
+      {
+        "comun": "lubina blanca",
+        "especie": "Morone americanus",
+        "ug_L_dureza50": 5860
+      },
+      {
+        "comun": "caballito del diablo",
+        "especie": "sin identificar",
+        "ug_L_dureza50": 4600
+      },
+      {
+        "comun": "anguila americana",
+        "especie": "Anguilla rostrata",
+        "ug_L_dureza50": 4305
+      },
+      {
+        "comun": "cangrejo de río",
+        "especie": "Procambarus clarkii",
+        "ug_L_dureza50": 1990
+      },
+      {
+        "comun": "caracol",
+        "especie": "Campeloma decisum",
+        "ug_L_dureza50": 1877
+      },
+      {
+        "comun": "cangrejo de río",
+        "especie": "Orconectes rusticus",
+        "ug_L_dureza50": 1397
+      },
+      {
+        "comun": "caracol",
+        "especie": "Amnicola sp.",
+        "ug_L_dureza50": 900.0
+      },
+      {
+        "comun": "pez sol",
+        "especie": "Lepomis gibbosus",
+        "ug_L_dureza50": 640.9
+      },
+      {
+        "comun": "pez sol de agallas azules",
+        "especie": "Lepomis macrochirus",
+        "ug_L_dureza50": 1017
+      },
+      {
+        "comun": "killi",
+        "especie": "Fundulus diaphanus",
+        "ug_L_dureza50": 790.6
+      },
+      {
+        "comun": "tilapia",
+        "especie": "Tilapia mossambica",
+        "ug_L_dureza50": 684.3
+      },
+      {
+        "comun": "carpita",
+        "especie": "Notropis chrysocephalus",
+        "ug_L_dureza50": 331.8
+      },
+      {
+        "comun": "oligoqueto",
+        "especie": "Lumbriculus variegatus",
+        "ug_L_dureza50": 242.7
+      },
+      {
+        "comun": "gambusia",
+        "especie": "Gambusia affinis",
+        "ug_L_dureza50": 196.1
+      },
+      {
+        "comun": "caracol",
+        "especie": "Goniobasis livescens",
+        "ug_L_dureza50": 166.2
+      },
+      {
+        "comun": "carpa dorada",
+        "especie": "Carassius auratus",
+        "ug_L_dureza50": 157.1
+      },
+      {
+        "comun": "carpa común",
+        "especie": "Cyprinus carpio",
+        "ug_L_dureza50": 156.8
+      },
+      {
+        "comun": "dardo",
+        "especie": "Etheostoma caeruleum",
+        "ug_L_dureza50": 86.67
+      },
+      {
+        "comun": "dardo",
+        "especie": "Etheostoma spectabile",
+        "ug_L_dureza50": 230.2
+      },
+      {
+        "comun": "briozoo",
+        "especie": "Pectinatella magnifica",
+        "ug_L_dureza50": 135.0
+      },
+      {
+        "comun": "carpita",
+        "especie": "Acrocheilus alutaceus",
+        "ug_L_dureza50": 133.0
+      },
+      {
+        "comun": "guppy",
+        "especie": "Poecilia reticulata",
+        "ug_L_dureza50": 124.6
+      },
+      {
+        "comun": "trucha de arroyo",
+        "especie": "Salvelinus fontinalis",
+        "ug_L_dureza50": 110.4
+      },
+      {
+        "comun": "carpita",
+        "especie": "Pimephales notatus",
+        "ug_L_dureza50": 72.16
+      },
+      {
+        "comun": "carpita cabezona",
+        "especie": "Pimephales promelas",
+        "ug_L_dureza50": 115.5
+      },
+      {
+        "comun": "oligoqueto",
+        "especie": "Nais sp.",
+        "ug_L_dureza50": 90.0
+      },
+      {
+        "comun": "salmón coho",
+        "especie": "Oncorhynchus kisutch",
+        "ug_L_dureza50": 70.25
+      },
+      {
+        "comun": "salmón rojo",
+        "especie": "Oncorhynchus nerka",
+        "ug_L_dureza50": 233.8
+      },
+      {
+        "comun": "salmón chinook",
+        "especie": "Oncorhynchus tshawytscha",
+        "ug_L_dureza50": 42.26
+      },
+      {
+        "comun": "carpita",
+        "especie": "Rhinichthys atratulus",
+        "ug_L_dureza50": 86.67
+      },
+      {
+        "comun": "carpita",
+        "especie": "Semotilus atromaculatus",
+        "ug_L_dureza50": 83.97
+      },
+      {
+        "comun": "trucha degollada",
+        "especie": "Salmo clarkii",
+        "ug_L_dureza50": 66.26
+      },
+      {
+        "comun": "trucha arcoíris",
+        "especie": "Salmo gairdneri (Oncorhynchus mykiss)",
+        "ug_L_dureza50": 42.5
+      },
+      {
+        "comun": "salmón del Atlántico",
+        "especie": "Salmo salar",
+        "ug_L_dureza50": 196.6
+      },
+      {
+        "comun": "carpita",
+        "especie": "Campostoma anomalum",
+        "ug_L_dureza50": 78.55
+      },
+      {
+        "comun": "quironómido",
+        "especie": "Chironomus tentans",
+        "ug_L_dureza50": 197.2
+      },
+      {
+        "comun": "quironómido",
+        "especie": "Chironomus sp.",
+        "ug_L_dureza50": 30.0
+      },
+      {
+        "comun": "bagre",
+        "especie": "Ictalurus nebulosus",
+        "ug_L_dureza50": 69.81
+      },
+      {
+        "comun": "caracol",
+        "especie": "Gyraulus circumstriatus",
+        "ug_L_dureza50": 56.21
+      },
+      {
+        "comun": "oligoqueto",
+        "especie": "Limnodrilus hoffmeisteri",
+        "ug_L_dureza50": 53.08
+      },
+      {
+        "comun": "caracol",
+        "especie": "Physa heterostropha",
+        "ug_L_dureza50": 35.91
+      },
+      {
+        "comun": "caracol",
+        "especie": "Physa integra",
+        "ug_L_dureza50": 43.07
+      },
+      {
+        "comun": "briozoo",
+        "especie": "Lophopodella carteri",
+        "ug_L_dureza50": 37.05
+      },
+      {
+        "comun": "briozoo",
+        "especie": "Plumatella emarginata",
+        "ug_L_dureza50": 37.05
+      },
+      {
+        "comun": "anfípodo",
+        "especie": "Gammarus pseudolimnaeus",
+        "ug_L_dureza50": 22.09
+      },
+      {
+        "comun": "anfípodo",
+        "especie": "Gammarus pulex",
+        "ug_L_dureza50": 28.79
+      },
+      {
+        "comun": "pulga de agua",
+        "especie": "Ceriodaphnia reticulata",
+        "ug_L_dureza50": 18.77
+      },
+      {
+        "comun": "pulga de agua",
+        "especie": "Daphnia magna",
+        "ug_L_dureza50": 21.17
+      },
+      {
+        "comun": "pulga de agua",
+        "especie": "Daphnia pulex",
+        "ug_L_dureza50": 25.42
+      },
+      {
+        "comun": "pulga de agua",
+        "especie": "Daphnia pulicaria",
+        "ug_L_dureza50": 9.263
+      },
+      {
+        "comun": "carpita",
+        "especie": "Ptychocheilus oregonensis",
+        "ug_L_dureza50": 16.74
+      }
+    ],
+    "cronico": [
+      {
+        "comun": "caracol",
+        "especie": "Campeloma decisum",
+        "ensayos": [
+          [
+            10.88,
+            45
+          ]
+        ]
+      },
+      {
+        "comun": "caracol",
+        "especie": "Physa integra",
+        "ensayos": [
+          [
+            10.88,
+            45
+          ]
+        ]
+      },
+      {
+        "comun": "pulga de agua",
+        "especie": "Daphnia magna",
+        "ensayos": [
+          [
+            13.63,
+            51
+          ],
+          [
+            29.33,
+            104
+          ],
+          [
+            9.525,
+            211
+          ]
+        ]
+      },
+      {
+        "comun": "anfípodo",
+        "especie": "Gammarus pseudolimnaeus",
+        "ensayos": [
+          [
+            6.066,
+            45
+          ]
+        ]
+      },
+      {
+        "comun": "tricóptero",
+        "especie": "Clistoronia magnifica",
+        "ensayos": [
+          [
+            10.39,
+            26
+          ]
+        ]
+      },
+      {
+        "comun": "salmón chinook",
+        "especie": "Oncorhynchus tshawytscha",
+        "ensayos": [
+          [
+            7.4,
+            23
+          ]
+        ]
+      },
+      {
+        "comun": "trucha arcoíris",
+        "especie": "Salmo gairdneri (Oncorhynchus mykiss)",
+        "ensayos": [
+          [
+            19.01,
+            45.4
+          ]
+        ]
+      },
+      {
+        "comun": "trucha café",
+        "especie": "Salmo trutta",
+        "ensayos": [
+          [
+            30.83,
+            45.4
+          ]
+        ]
+      },
+      {
+        "comun": "trucha de arroyo",
+        "especie": "Salvelinus fontinalis",
+        "ensayos": [
+          [
+            12.86,
+            45
+          ],
+          [
+            31.15,
+            45.4
+          ],
+          [
+            3.873,
+            37.5
+          ]
+        ]
+      },
+      {
+        "comun": "trucha de lago",
+        "especie": "Salvelinus namaycush",
+        "ensayos": [
+          [
+            30.51,
+            45.4
+          ]
+        ]
+      },
+      {
+        "comun": "lucio",
+        "especie": "Esox lucius",
+        "ensayos": [
+          [
+            60.36,
+            45.4
+          ]
+        ]
+      },
+      {
+        "comun": "carpita",
+        "especie": "Pimephales notatus",
+        "ensayos": [
+          [
+            8.798,
+            194
+          ]
+        ]
+      },
+      {
+        "comun": "carpita cabezona",
+        "especie": "Pimephales promelas",
+        "ensayos": [
+          [
+            21.87,
+            198
+          ],
+          [
+            13.97,
+            30
+          ],
+          [
+            27.71,
+            200
+          ],
+          [
+            18.53,
+            45
+          ]
+        ]
+      },
+      {
+        "comun": "chupador blanco",
+        "especie": "Catostomus commersoni",
+        "ensayos": [
+          [
+            20.88,
+            45.4
+          ]
+        ]
+      },
+      {
+        "comun": "pez sol de agallas azules",
+        "especie": "Lepomis macrochirus",
+        "ensayos": [
+          [
+            28.98,
+            45
+          ]
+        ]
+      }
+    ]
+  }
 }

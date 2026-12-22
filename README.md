@@ -107,10 +107,9 @@ Otros análisis abiertos del mismo evento, que usamos para contrastar resultados
   construido sobre una versión anterior de este modelo. Integramos de ahí la curva de sensibilidad
   de especies (SSD) para el Mn, el análisis de recuperación con su advertencia de no significancia,
   casos comparables y mediciones independientes (Aguas Andinas, Lo Barnechea). Todo se recalculó
-  con nuestros datos o se verificó en la fuente original. Dos cifras no se sostenían y se corrigieron:
-  el estudio del río Sonora (Jara-Marini et al. 2026) no encontró metales más altos en organismos de
-  sitios afectados, y las razones Fe ×215, Cu ×32, As ×16 de la descarga del 19-12 se calculan contra
-  la única muestra de agua neutralizada con metales bajos (la del 18-12).
+  con nuestros datos o se verificó en la fuente original (casos comparables: EPA, Semarnat,
+  De Miguel et al., Solà, Clements et al.; razones Fe ×215, Cu ×32, As ×16: PLS y agua neutralizada
+  del 18-12, informe 38 de la SMA).
 
 ## Licencia
 
