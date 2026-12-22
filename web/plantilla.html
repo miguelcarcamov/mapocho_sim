@@ -881,9 +881,9 @@ function marcoVideo(g, W, H, fondo, celdas, k) {
   const I = calcIndicadores(k), cajas = [[`Frente ${excede(u)}`, I.frente == null ? "ninguno" : `km ${nf(I.frente, 0)} de ${nf(KMT, 0)}`], [`${I.esp === "cu" ? "Cobre" : "Manganeso"} llegado al mar`, txtKg(I.kg)]];
   let cy = 76 * esc_;
   for (const [t, v] of cajas) { const w = 300 * esc_, h = 50 * esc_;
-    g.fillStyle = "rgba(255,255,255,.92)"; g.fillRect(W - w - pad, cy, w, h); g.fillStyle = "#0e7490"; g.fillRect(W - w - pad, cy, 4 * esc_, h);
-    g.fillStyle = "#56656f"; g.font = `500 ${12 * esc_}px system-ui, sans-serif`; g.fillText(cap(t).slice(0, 48), W - w - pad + 12 * esc_, cy + 18 * esc_);
-    g.fillStyle = "#14202b"; g.font = `800 ${19 * esc_}px system-ui, sans-serif`; g.fillText(v, W - w - pad + 12 * esc_, cy + 41 * esc_); cy += h + 8 * esc_; }
+    g.fillStyle = "rgba(255,255,255,.92)"; g.fillRect(pad, cy, w, h); g.fillStyle = "#0e7490"; g.fillRect(pad, cy, 4 * esc_, h);
+    g.fillStyle = "#56656f"; g.font = `500 ${12 * esc_}px system-ui, sans-serif`; g.fillText(cap(t).slice(0, 48), pad + 12 * esc_, cy + 18 * esc_);
+    g.fillStyle = "#14202b"; g.font = `800 ${19 * esc_}px system-ui, sans-serif`; g.fillText(v, pad + 12 * esc_, cy + 41 * esc_); cy += h + 8 * esc_; }
   // barra de colores grande, abajo a la izquierda
   const bw = 380 * esc_, bh = 18 * esc_, x0 = W - pad - bw - 24 * esc_, bx = x0 + 12 * esc_, byy = H - 104 * esc_;
   g.fillStyle = "rgba(255,255,255,.94)"; g.fillRect(x0, H - 150 * esc_, bw + 24 * esc_, 124 * esc_);
