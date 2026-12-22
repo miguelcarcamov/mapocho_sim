@@ -724,11 +724,17 @@ const GRUPOS = [["Cuenca alta (de Los Bronces a Hualtatas)", Object.keys(EST).fi
                 ["Hacia el mar", MAR_.filter(c => EST[c])],
                 ["Históricas, sin datos recientes", Object.keys(EST).filter(c => !MAR_.includes(c) && EST[c].hasta < "2000").sort()]];
 const codigos = GRUPOS.flatMap(g => g[1]);
+function tramosAnios(s) {
+  const a = [...new Set(s.map(x => +x[0].slice(0, 4)))].sort((x, y) => x - y), out = [];
+  for (const y of a) { const u_ = out[out.length - 1]; if (u_ && y === u_[1] + 1) u_[1] = y; else out.push([y, y]); }
+  return out;
+}
+const txtTramos = s => tramosAnios(s).map(([a, b]) => a === b ? `${a}` : `${a}–${b}`).join(", ");
 function llenarHest() {
   const p = $("hpar").value || "mn", v = $("hest").value;
   $("hest").innerHTML = GRUPOS.map(([g, cs]) => `<optgroup label="${esc(g)}">${cs.map(c => { const s = (EST[c].series[p] || []).filter(x => x[2] !== 2);
     const nsm = smaDe(c, p).length;
-    return `<option value="${c}">${esc(EST[c].nombre)} · ${s.length ? `${s.length} muestras ${s[0][0].slice(0, 4)}–${s[s.length - 1][0].slice(0, 4)}` : "sin muestras"}${nsm ? ` + ${nsm} del titular 2026 (SMA)` : ""}</option>`; }).join("")}</optgroup>`).join("");
+    return `<option value="${c}">${esc(EST[c].nombre)} · ${s.length ? `${s.length} muestras (${txtTramos(s)})` : "sin muestras"}${nsm ? ` + ${nsm} del titular 2026 (SMA)` : ""}</option>`; }).join("")}</optgroup>`).join("");
   if (v) $("hest").value = v;
 }
 llenarHest();
@@ -748,7 +754,7 @@ function fijarFechas() {
   $("hhasta").textContent = fecha(ultima);
   const n = s.filter(x => x[0] >= $("hdesde").value).length;
   $("hdesdenota").textContent = !desdeManual && $("hdesde").value === primera && primera < "2016-01-01"
-    ? `desde la primera muestra: solo hay ${s.filter(x => x[0] >= "2016-01-01").length} desde 2016` : `${n} muestras en el período`;
+    ? `desde la primera muestra: solo hay ${s.filter(x => x[0] >= "2016-01-01").length} desde 2016 · años con muestras DGA: ${txtTramos(s)}` : `${n} muestras DGA en el período · años con muestras: ${txtTramos(s.filter(x => x[0] >= $("hdesde").value))}`;
 }
 const HREF = {mn: "oms", cu: "nch1333", ph: "nsca", so4: "nch1333"};
 function llenarHref() { const p = $("hpar").value; $("href").innerHTML = U[p].map((u, i) => `<option value="${i}">${esc(u.nombre)} · ${umbralTxt(u)}</option>`).join("");
@@ -770,16 +776,21 @@ function dibujarHist() {
   const y0 = new Date(t0).getUTCFullYear(), y1 = new Date(t1).getUTCFullYear(), paso = Math.max(1, Math.ceil((y1 - y0 + 1) / 10));
   for (let y = y0 + 1; y <= y1; y += paso) g += `<text x="${xx(Date.UTC(y, 0, 1))}" y="${H - 12}" font-size="11" text-anchor="middle" opacity=".75">${y}</text>`;
   for (const v of (u.rango || [u.max])) g += `<line x1="${l}" x2="${W - r}" y1="${yy(v)}" y2="${yy(v)}" stroke="currentColor" stroke-dasharray="5 4" opacity=".6"/><text x="${W - r + 6}" y="${yy(v) + 4}" font-size="11">${esc(u.corto || u.nombre)} ${u.rango ? (v === u.rango[0] ? "mín. " : "máx. ") + nf(v, 1) : umbralTxt(u)}</text>`;
+  // huecos de más de 2 años sin muestras DGA en el período: se marcan para que no parezcan datos continuos
+  for (let i = 1; i < ok.length; i++) { const g0 = T(ok[i - 1]), g1 = T(ok[i]);
+    if (g1 - g0 > 2 * 365.25 * 864e5) { const x0 = xx(g0) + 6, x1 = xx(g1) - 6;
+      g += `<rect x="${x0}" y="${t}" width="${Math.max(0, x1 - x0)}" height="${H - t - b}" fill="var(--grid)" opacity=".55"/>`;
+      if (x1 - x0 > 60) g += `<text x="${(x0 + x1) / 2}" y="${t + 14}" font-size="11" text-anchor="middle" opacity=".8">sin muestras DGA</text><text x="${(x0 + x1) / 2}" y="${t + 28}" font-size="11" text-anchor="middle" opacity=".8">${new Date(g0).getUTCFullYear()}–${new Date(g1).getUTCFullYear()}</text>`; } }
   // la línea solo une mediciones separadas por menos de un año (sin inventar continuidad)
   let tramo = [];
   const cerrar = () => { if (tramo.length > 1) g += `<polyline fill="none" stroke="var(--s1)" stroke-width="1.2" opacity=".5" points="${tramo.join(" ")}"/>`; tramo = []; };
   const det_ = ok.filter(x => x[2] !== 1);   // los valores bajo el límite de detección no entran a la línea
   det_.forEach((x, i) => { if (i && T(x) - T(det_[i - 1]) > 366 * 864e5) cerrar(); tramo.push(`${xx(T(x)).toFixed(1)},${yy(x[1]).toFixed(1)}`); }); cerrar();
-  for (const x of ok) { const cx = xx(T(x)), cy = yy(x[1]), cen = x[2] === 1;
-    g += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="${cen ? "var(--surface-1)" : "var(--s1)"}" stroke="${fuera(u, x[1]) && !cen ? "var(--critical)" : "var(--s1)"}" stroke-width="${fuera(u, x[1]) && !cen ? 2.5 : 1.5}"/>`; }
   // monitoreo del titular (SMA): cuadrados naranjos, sin línea
   for (const x of sm) { const cx = xx(T(x)), cy = yy(x[1]), cen = x[2] === 1, fu = fuera(u, x[1]) && !cen;
     g += `<rect x="${(cx - 3.5).toFixed(1)}" y="${(cy - 3.5).toFixed(1)}" width="7" height="7" fill="${cen ? "var(--surface-1)" : "var(--s2)"}" stroke="${fu ? "var(--critical)" : "var(--s2)"}" stroke-width="${fu ? 2 : 1.2}"/>`; }
+  for (const x of ok) { const cx = xx(T(x)), cy = yy(x[1]), cen = x[2] === 1;
+    g += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="${cen ? "var(--surface-1)" : "var(--s1)"}" stroke="${fuera(u, x[1]) && !cen ? "var(--critical)" : "var(--s1)"}" stroke-width="${fuera(u, x[1]) && !cen ? 2.5 : 1.5}"/>`; }
   g += `<rect x="${l}" y="${t}" width="${W - l - r}" height="${H - t - b}" fill="transparent" class="hit"/>`;
   svg.innerHTML = g;
   svg.querySelector(".hit").onmousemove = ev => { const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
