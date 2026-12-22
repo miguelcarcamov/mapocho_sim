@@ -272,6 +272,11 @@
       "medio": "REDIMIN",
       "fecha": "2026-12-14",
       "url": "https://www.redimin.cl/los-bronces-que-sustancia-llego-al-rio-mapocho-y-por-que-se-utiliza-para-extraer-cobre"
+    },
+    "infobae-2112": {
+      "medio": "Infobae",
+      "fecha": "2026-12-21",
+      "url": "https://infobae.com/america/medio-ambiente/2026/12/21/chile-ordena-la-paralizacion-de-los-bronces-tras-un-nuevo-derrame-en-el-rio-mapocho"
     }
   },
   "cronologia": [
@@ -300,10 +305,11 @@
     },
     {
       "fecha": "2026-12-01",
-      "texto": "Aguas Cordillera detiene preventivamente 6 de sus 8 plantas de agua potable (Lo Barnechea, Vitacura, Las Condes).",
+      "texto": "Aguas Cordillera, filial de Aguas Andinas, detiene preventivamente 6 de sus 8 plantas de agua potable (Lo Barnechea, Vitacura, Las Condes); el abastecimiento se mantiene con agua del Maipo, del que depende cerca del 88 % del suministro de Santiago.",
       "refs": [
         "emol-0912",
-        "emol-1512"
+        "emol-1512",
+        "infobae-2112"
       ]
     },
     {
