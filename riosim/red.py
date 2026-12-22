@@ -87,7 +87,7 @@ class Red:
 
     nodos:   {id: {lon, lat, z?}}
     tramos:  [{id, de, a, coords: [[lon, lat], ...], pendiente?, largo_m?}]
-    aportes: {nodo: {Q, comp: {especie: valor}}}
+    aportes: {nodo: {Q, comp: {especie: valor}, Q_t?: [[desde_h, Q], ...]}}  (Q_t: caudal escalonado en el tiempo)
     descarga:{nodo, Q, inicio_h, duracion_h, comp} o {nodo, serie, Q_hid?, factor?}
     decaimiento: {especie: k (1/h)}
     sinuosidad, dx, geom (aW, bW, ah, bh, fK), horas, salida_min, cfl, lote
@@ -122,7 +122,27 @@ class Red:
         self.ap = {n: dict(Q=self._v(a["Q"]), c=self._comp(a["comp"])) for n, a in modelo.get("aportes", {}).items()}
         dec = modelo.get("decaimiento", {})
         self.k = np.stack([self._v(dec.get(s, 0.0)) for s in ESPECIES], axis=1) / 3600.0   # (B, ns), 1/s
-        self._hidraulica()
+        # regímenes de caudal: la hidráulica se recalcula en cada cambio de un aporte con Q_t;
+        # las concentraciones se conservan al cambiar (cuasi permanente)
+        cortes = sorted({float(x[0]) for a in modelo.get("aportes", {}).values() for x in a.get("Q_t", []) if float(x[0]) > 0})
+        self.reg_ini = [0.0] + cortes
+        self.reg_h, self.reg_Q = [], []
+        for t0 in self.reg_ini:
+            for n, a in modelo.get("aportes", {}).items():
+                q = a["Q"]
+                for d_h, qq in a.get("Q_t", []):
+                    if float(d_h) <= t0:
+                        q = qq
+                self.ap[n]["Q"] = self._v(q)
+            self._hidraulica()
+            self.reg_h.append(self.h)
+            self.reg_Q.append({n: a["Q"] for n, a in self.ap.items()})
+        self._regimen(0)
+
+    def _regimen(self, i):
+        self.h = self.reg_h[i]
+        for n, q in self.reg_Q[i].items():
+            self.ap[n]["Q"] = q
 
     def _v(self, x):
         a = np.asarray(x, dtype=float).reshape(-1)
@@ -207,7 +227,7 @@ class Red:
         cfl = m.get("cfl", 0.8)
         T = m["horas"] * 3600.0
         dt_out = m.get("salida_min", 10) * 60.0
-        dt = min(float(np.min(cfl / (h["U"] / h["dx"] + 2 * h["K"] / h["dx"] ** 2))) for h in self.h.values())
+        dt = min(float(np.min(cfl / (h["U"] / h["dx"] + 2 * h["K"] / h["dx"] ** 2))) for hr in self.reg_h for h in hr.values())
         n_sub = max(1, int(np.ceil(dt_out / dt)))
         dt = dt_out / n_sub
         n_out = int(round(T / dt_out))
@@ -215,13 +235,20 @@ class Red:
         decae = np.exp(-self.k * dt)[:, :, None]          # (B, ns, 1)
         hay_decaimiento = bool(np.any(self.k > 0))
 
-        # estado inicial: régimen permanente sin descarga (fondo mezclado)
-        c = {}
-        for t in self.orden:
-            F, _ = self._entrada(t, c, -1)
-            c[t["id"]] = np.repeat((F / self.h[t["id"]]["Q"][:, None])[:, :, None], self.h[t["id"]]["nx"], axis=2)
+        # estado inicial: régimen permanente sin descarga (fondo mezclado), uno por régimen de caudal
+        fondos = []
+        for i in range(len(self.reg_ini)):
+            self._regimen(i)
+            f = {}
+            for t in self.orden:
+                F, _ = self._entrada(t, f, -1)
+                f[t["id"]] = np.repeat((F / self.h[t["id"]]["Q"][:, None])[:, :, None], self.h[t["id"]]["nx"], axis=2)
+            fondos.append(f)
+        self._regimen(0)
+        reg = 0
+        c = {k: v.copy() for k, v in fondos[0].items()}
         # la pérdida de primer orden actúa sobre el exceso sobre este fondo: sin descarga el estado no cambia
-        fondo = {k: v.copy() for k, v in c.items()}
+        fondo = fondos[0]
 
         observar = m.get("observar")
         if observar:
@@ -236,6 +263,10 @@ class Red:
 
         for k in range(n_out * n_sub):
             seg = self._segmento(k * dt / 3600.0)
+            while reg + 1 < len(self.reg_ini) and k * dt / 3600.0 >= self.reg_ini[reg + 1]:
+                reg += 1
+                self._regimen(reg)
+                fondo = fondos[reg]
             nuevos = {}
             for t in self.orden:
                 h = self.h[t["id"]]

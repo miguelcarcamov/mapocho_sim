@@ -195,4 +195,24 @@ razón sí lo es río abajo).
 - Para romper eso falta un dato de caudal independiente en el San Francisco (aforo o dato
   validado de la DGA) o un caudal variable en el tiempo (#18).
 
+## 9. Caudal del San Francisco variable en el tiempo
+
+Los motores (Python y JavaScript) admiten ahora aportes con caudal escalonado (`Q_t` en
+`aportes`). La hidráulica se recalcula en cada cambio y hay un test de paridad. Se probó un caudal
+natural del San Francisco igual a la serie DGA diaria (mediana menos descarga informada) × una
+escala calibrada (0,7–4), con el Molina completando el caudal de Los Almendros. Resultado (no
+adoptado):
+
+- La escala queda en ×0,82 (0,75–2,69), por debajo del dato DGA, al revés de lo que dicen los trazadores.
+- El error del Mn empeora en Los Almendros DGA (×2,09 → ×2,43) y en RM-LA (×2,33 → ×3,11).
+- Del 08 al 18-12 el modelo queda bien en el San Francisco (×1,05–1,16), pero muy bajo en RM-LA
+  (×0,31) y en Los Almendros (×0,27).
+
+Con el caudal del San Francisco a la mitad desde el 11-12, lo que sale de SF-AYL no alcanza para
+explicar el Mn que llega a la junta con el Molina: falta 3 a 4 veces. Lo muestran tanto el
+laboratorio en RM-LA como la conductividad en Los Almendros. Eso apunta a una **fuente de Mn aguas
+abajo de SF-AYL**: Mn depositado en el lecho de los ~6 km hasta la junta, que vuelve al agua. Hoy la
+«fuente residual» del modelo está en el punto de descarga. Siguiente prueba: ubicar la fuente residual
+(o una parte) entre SF-AYL y la junta.
+
 Scripts del análisis: `scripts/contraste/` (masa por episodio, perfil de k_mn, cargas en Los Almendros, balance de conductividad, prueba de caudal del San Francisco).

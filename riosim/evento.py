@@ -322,15 +322,26 @@ class Evento:
             h0, h1 = horas(self.t0, "2026-12-01", "00:00"), horas(self.t0, "2026-12-19", "14:00")
             qd = np.median(np.stack(np.broadcast_arrays(*[np.asarray(x["Q"], float) for x in serie if h0 <= x["inicio_h"] < h1])), axis=0)
             p["Q_sf"] = np.maximum(np.asarray(p["Q_SF"], float) - qd, 0.5 * np.asarray(p["Q_SF"], float))
+        q_t = {}
+        if "escala_Q_SF" in p:   # caudal natural del San Francisco que sigue la serie DGA diaria, escalada
+            qs = self.caudal_sf_diario()
+            esc = np.asarray(p["escala_Q_SF"], float)
+            q_t["sf"] = [[h, esc * q] for h, q in qs]
+            p["Q_sf"] = q_t["sf"][0][1]
         if "Q_LA" in p:   # caudal medido en Los Almendros: el Molina es lo que falta para completarlo
-            p["Q_mol"] = np.asarray(p["Q_LA"], float) - np.asarray(p["Q_sf"], float) - np.asarray(p["Q_yl"], float) - q_hid
-            if np.any(p["Q_mol"] < 0.3):
+            base = np.asarray(p["Q_LA"], float) - np.asarray(p["Q_yl"], float) - q_hid
+            p["Q_mol"] = base - np.asarray(p["Q_sf"], float)
+            if "sf" in q_t:
+                q_t["mol"] = [[h, base - q] for h, q in q_t["sf"]]
+            if np.any(np.asarray(p["Q_mol"]) < 0.3) or any(np.any(np.asarray(q) < 0.3) for _, q in q_t.get("mol", [])):
                 raise ValueError("Q_LA menor que la suma de los aportes aguas arriba del Molina")
         aportes = {}
         for k, a in cfg["aportes"].items():
             if a["nodo"] in usados:
                 f = self.fondo(k)
                 aportes[a["nodo"]] = dict(Q=p.get(f"Q_{k}", cfg["fijos"].get(f"Q_{k}")), comp={s: f[s] for s in ESPECIES})
+                if k in q_t:
+                    aportes[a["nodo"]]["Q_t"] = q_t[k]
         m = dict(nodos={k: v for k, v in nodos.items() if k in usados}, tramos=tramos, aportes=aportes,
                  descarga=dict(nodo=cfg["nodo_descarga"],
                                Q_hid=q_hid,
@@ -369,6 +380,38 @@ class Evento:
         """Caudal DGA en línea (Los Almendros, o la serie dada): mediana y percentiles entre dos fechas (ISO)."""
         q = [r["q_m3s"] for r in (self.dga_linea if serie is None else serie) if desde <= r["fecha_hora"] < hasta and r["q_m3s"] is not None]
         return dict(n=len(q), mediana=float(np.median(q)), p05=float(np.percentile(q, 5)), p95=float(np.percentile(q, 95)))
+
+    def caudal_sf_diario(self) -> list[tuple[float, float]]:
+        """[(hora del modelo, m³/s)] por día: caudal natural del San Francisco antes del Yerba Loca =
+        mediana diaria DGA en línea (incluye la descarga) − descarga informada media del día (sin factor),
+        con piso en el 30 % del medido. Antes del primer día con dato y después del último, el más cercano.
+        El primer escalón empieza en la hora 0."""
+        dga = defaultdict(list)
+        for r in self.dga_linea_sf:
+            if r["q_m3s"] is not None:
+                dga[r["fecha_hora"][:10]].append(r["q_m3s"])
+        dias = sorted(dga)
+        H = int(self.cfg["horas"])
+        q_inf = np.zeros(H)
+        for r in self.descargas:
+            q = float(r["descarga_sf"] or 0) / 1000.0
+            a, b = horas(self.t0, *r["inicio"].split("T")), horas(self.t0, *r["fin"].split("T"))
+            for h in range(max(0, int(a)), min(H, int(np.ceil(b)))):
+                q_inf[h] += q * max(0.0, min(b, h + 1) - max(a, h))
+        out = []
+        t0d = self.cfg["t0"][:10]
+        fechas = np.arange(np.datetime64(t0d), np.datetime64(t0d) + np.timedelta64(H // 24 + 2, "D"))
+        for f in fechas:
+            d = str(f)
+            h0 = max(0.0, horas(self.t0, d, "00:00"))
+            if h0 >= H:
+                break
+            k = d if d in dga else (dias[0] if d < dias[0] else dias[-1])
+            med = float(np.median(dga[k]))
+            h1 = min(H, int(h0) + 24)
+            qi = float(q_inf[int(h0):h1].mean()) if d in dga else 0.0
+            out.append((h0, max(med - qi, 0.3 * med)))
+        return out
 
     def mn_desde_ce_dga(self, par: str = "mn") -> list[dict]:
         """Mn estimado en Los Almendros cada 30 min desde la conductividad DGA, con la relación

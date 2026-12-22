@@ -66,9 +66,21 @@
     }
     const g = Object.assign({}, GEOM, m.geom || {}), ap = m.aportes || {}, d = m.descarga;
     const sd = d ? serieDescarga(d) : null, fK = g.fK != null ? g.fK : 1;
+    // regímenes de caudal: un aporte con Q_t ([[desde_h, Q], ...]) cambia de caudal en el tiempo;
+    // la hidráulica se recalcula en cada cambio y las concentraciones se conservan (cuasi permanente)
+    const cortes = [...new Set(Object.values(ap).flatMap(a => (a.Q_t || []).map(x => +x[0])).filter(x => x > 0))].sort((a, b) => a - b);
+    const regIni = [0, ...cortes], regQ = regIni.map(t0 => {
+      const q = {};
+      for (const n in ap) { q[n] = ap[n].Q; for (const [d_h, qq] of ap[n].Q_t || []) if (+d_h <= t0) q[n] = qq; }
+      return q;
+    });
+    const regH = regQ.map(q => hidraulica(q));
+    return { llegan, orden, h: regH[0], apQ: regQ[0], regIni, regQ, regH, sd };
+
+    function hidraulica(apQ) {
     const h = {};
     for (const t of orden) {
-      let Q = llegan[t.de].reduce((s, u) => s + h[u.id].Q, 0) + (ap[t.de] ? ap[t.de].Q : 0);
+      let Q = llegan[t.de].reduce((s, u) => s + h[u.id].Q, 0) + (t.de in apQ ? apQ[t.de] : 0);
       if (d && d.nodo === t.de) Q += sd.qHid;
       if (!(Q > 0)) throw new Error(`tramo ${t.id}: caudal nulo`);
       const L = t.largo_m, nx = Math.max(4, Math.round(L / (m.dx || 200))), dx = L / nx;
@@ -77,7 +89,8 @@
       const K = fK * 0.011 * U * U * W * W / (hh * Math.sqrt(9.81 * hh * S));
       h[t.id] = { Q, L, nx, dx, S, W, h: hh, A, U, K };
     }
-    return { llegan, orden, h, sd };
+    return h;
+    }
   }
 
   function entrada(m, R, t, c, seg, F, Fd) {
@@ -89,7 +102,7 @@
       for (let s = 0; s < NS; s++) F[s] += Qu * cu[s * nxu + nxu - 1];
       Qm += Qu;
     }
-    if (ap) { const ca = comp(ap.comp); for (let s = 0; s < NS; s++) F[s] += ap.Q * ca[s]; Qm += ap.Q; }
+    if (ap) { const q = R.apQ[n], ca = comp(ap.comp); for (let s = 0; s < NS; s++) F[s] += q * ca[s]; Qm += q; }
     if (d && d.nodo === n) {
       const mezcla = F.map(v => (Qm > 0 ? v / Qm : 0)), qh = R.sd.qHid;
       if (seg >= 0) { const x = R.sd.s[seg]; for (let s = 0; s < NS; s++) Fd[s] = x.Q * x.c[s] + (qh - x.Q) * mezcla[s]; }
@@ -104,19 +117,26 @@
     const R = preparar(m), cfl = m.cfl || 0.8;
     const dtOut = (m.salida_min || 10) * 60, nOut = Math.round(m.horas * 3600 / dtOut);
     let dt = Infinity;
-    for (const id in R.h) { const h = R.h[id]; dt = Math.min(dt, cfl / (h.U / h.dx + 2 * h.K / (h.dx * h.dx))); }
+    for (const H of R.regH) for (const id in H) { const h = H[id]; dt = Math.min(dt, cfl / (h.U / h.dx + 2 * h.K / (h.dx * h.dx))); }
     const nSub = Math.max(1, Math.ceil(dtOut / dt)); dt = dtOut / nSub;
     const F = new Array(NS).fill(0), Fd = new Array(NS).fill(0);
 
-    let c = {};
-    for (const t of R.orden) {
-      entrada(m, R, t, c, -1, F, Fd);
-      const h = R.h[t.id], a = new Float64Array(NS * h.nx);
-      for (let s = 0; s < NS; s++) a.fill(F[s] / h.Q, s * h.nx, (s + 1) * h.nx);
-      c[t.id] = a;
-    }
-    const fondo = {};                      // la pérdida de primer orden actúa sobre el exceso sobre este fondo
-    for (const id in c) fondo[id] = Float64Array.from(c[id]);
+    const regimen = i => { R.h = R.regH[i]; R.apQ = R.regQ[i]; };
+    // fondo (régimen permanente sin descarga) de cada régimen: la pérdida de primer orden actúa sobre el exceso
+    const fondos = R.regIni.map((_, i) => {
+      regimen(i);
+      const f = {};
+      for (const t of R.orden) {
+        entrada(m, R, t, f, -1, F, Fd);
+        const h = R.h[t.id], a = new Float64Array(NS * h.nx);
+        for (let s = 0; s < NS; s++) a.fill(F[s] / h.Q, s * h.nx, (s + 1) * h.nx);
+        f[t.id] = a;
+      }
+      return f;
+    });
+    regimen(0);
+    let reg = 0, fondo = fondos[0], c = {};
+    for (const id in fondo) c[id] = Float64Array.from(fondo[id]);
     const salida = {};
     for (const t of R.orden) { const h = R.h[t.id]; salida[t.id] = new Float64Array((nOut + 1) * NS * h.nx); salida[t.id].set(c[t.id], 0); }
 
@@ -129,6 +149,7 @@
     }
     for (let k = 0; k < nOut * nSub; k++) {
       const seg = segmento(k * dt / 3600);
+      while (reg + 1 < R.regIni.length && k * dt / 3600 >= R.regIni[reg + 1]) { reg += 1; regimen(reg); fondo = fondos[reg]; }
       for (const t of R.orden) {
         const h = R.h[t.id], nx = h.nx, cc = c[t.id], b = buf[t.id], g = b.g, fl = b.fl;
         entrada(m, R, t, c, seg, F, Fd);

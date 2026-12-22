@@ -70,3 +70,22 @@ def test_paridad_con_serie_y_decaimiento():
     for tramo, arr in c.items():
         a = np.array(js["c"][tramo]).reshape(arr.shape)
         assert np.allclose(a, arr, rtol=1e-9, atol=1e-12), tramo
+
+
+def test_paridad_con_caudal_escalonado():
+    """Un aporte con caudal que cambia en el tiempo (Q_t): ambos motores recalculan la hidráulica igual."""
+    m = modelo(horas=10)
+    n = next(iter(m["aportes"]))
+    q0 = float(m["aportes"][n]["Q"])
+    m["aportes"][n] = dict(m["aportes"][n], Q_t=[[3.0, 2.0 * q0], [6.5, 0.5 * q0]])
+    m["decaimiento"] = dict(mn=0.03)
+    r = subprocess.run(["node", "-e", NODE, str(RAIZ / "web/riosim.js")], input=json.dumps(m),
+                       capture_output=True, text=True, check=True)
+    js = json.loads(r.stdout)
+    t, c, _ = Red(m).simular()
+    for tramo, arr in c.items():
+        a = np.array(js["c"][tramo]).reshape(arr.shape)
+        assert np.allclose(a, arr, rtol=1e-9, atol=1e-12), tramo
+    m2 = dict(m, aportes={k: {q: v for q, v in a.items() if q != "Q_t"} for k, a in m["aportes"].items()})
+    _, c2, _ = Red(m2).simular()
+    assert any(not np.allclose(c[k], c2[k]) for k in c)    # el escalón cambia el resultado
