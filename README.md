@@ -93,6 +93,10 @@ Otros análisis abiertos del mismo evento, que usamos para contrastar resultados
   captaciones, otros metales, deriva oceánica con OpenDrift) y análisis Sentinel-2 del San Francisco
   contra el estero Molina (`mapocho-satelital`). Las ideas que tomamos de ahí están en los issues
   del repositorio, con enlace a su trabajo.
+  **Ese repositorio no declara licencia**, así que su contenido queda con todos los derechos
+  reservados: tomamos ideas y contrastamos resultados citándolo, pero **para reutilizar cualquiera
+  de sus archivos (código, datos, figuras) hay que pedir permiso al autor**. Mientras no lo dé, los
+  datos equivalentes se obtienen de las fuentes primarias (SMA, DGA, Copernicus, OSM).
 - [Minería Transparente](https://mineriatransparente.cl/)
   ([github.com/estepaLabs/mineriatransparente](https://github.com/estepaLabs/mineriatransparente)):
   recopilación de los datos DGA en línea y cronología del evento (ver Licencia).
