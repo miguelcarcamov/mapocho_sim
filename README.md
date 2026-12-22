@@ -81,6 +81,7 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 - [ ] Caudal variable en el tiempo (el San Francisco bajó a la mitad desde el 11-12)
 - [ ] Caudal medido del Maipo
 - [x] Referencias de vida acuática: CCME (Mn, Cu, pH) y US EPA (Fe, pH), con la dureza del Mapocho
+- [x] Calibración repartida entre núcleos: idéntica bit a bit a la de una CPU, verificada por `tests/test_calibrar.py`; de unos 10 min a 3 en 16 núcleos
 - [x] Segundo derrame del 19-12: contrastado con la conductividad y el pH DGA en línea; resultó mayor que el pulso principal en todo lo medido, y el modelo lo reproduce en magnitud pero cuadra los bordes (llega 2 h tarde, se va 3 h tarde)
 - [x] pH: horas bajo 6,5 / 6,0 / 5,5 / 5,0 / 4,5 en Los Almendros (DGA en línea, cada 30 min) y en las muestras SMA, contra la línea base previa del mismo punto, con la tabla de efectos del pH en la vida acuática (US EPA 1973 y Alabaster y Lloyd 1980)
 - [x] Fichas de especies: solo las que viven en la cuenca (rojo si el río superó su umbral) o con pariente cercano en Chile (amarillo); las de otros continentes quedan en la tabla completa, porque sirven para la curva de sensibilidad pero no dicen qué pasó en este río

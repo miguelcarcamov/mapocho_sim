@@ -228,13 +228,19 @@ class Red:
                 Fd = self.q_hid[:, None] * mezcla
         return F + Fd, Fd
 
+    def paso_maximo(self, cfl=0.8):
+        """Paso de tiempo más largo que cumple la condición de estabilidad en todo el lote."""
+        return min(float(np.min(cfl / (h["U"] / h["dx"] + 2 * h["K"] / h["dx"] ** 2))) for hr in self.reg_h for h in hr.values())
+
     def simular(self):
         m = self.m
         cfl = m.get("cfl", 0.8)
         T = m["horas"] * 3600.0
         dt_out = m.get("salida_min", 10) * 60.0
-        dt = min(float(np.min(cfl / (h["U"] / h["dx"] + 2 * h["K"] / h["dx"] ** 2))) for hr in self.reg_h for h in hr.values())
-        n_sub = max(1, int(np.ceil(dt_out / dt)))
+        # El paso lo fija el miembro más restrictivo del lote. Si se pasa n_sub, se usa ese: así el
+        # resultado de cada miembro no depende de con quiénes comparta lote y la corrida se puede
+        # repartir entre procesos sin cambiar nada (scripts/calibrar.py).
+        n_sub = m.get("n_sub") or max(1, int(np.ceil(dt_out / self.paso_maximo(cfl))))
         dt = dt_out / n_sub
         n_out = int(round(T / dt_out))
         ns, B = len(ESPECIES), self.B

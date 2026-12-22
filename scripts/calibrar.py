@@ -1,6 +1,8 @@
 """Calibración Montecarlo del modelo del evento contra las mediciones ETFA entregadas a la SMA.
 
-    uv run python scripts/calibrar.py            # -> data/calibracion.json  (unos minutos)
+    uv run python scripts/calibrar.py                      # -> data/calibracion.json (unos 3 min)
+    RIOSIM_NUCLEOS=4 uv run python scripts/calibrar.py     # con menos núcleos
+    uv run python scripts/calibrar.py --verificar-paralelo # comprueba que el reparto no cambia nada
 
 Método (GLUE / ABC por rechazo, en dos rondas):
   1. Se muestrean N combinaciones de parámetros de sus rangos (data/evento.json, uniforme o
@@ -12,6 +14,12 @@ Método (GLUE / ABC por rechazo, en dos rondas):
   4. Conjunto aceptado: las mejores M de todas. Las bandas de la página son los percentiles
      5–95 % de ese conjunto: muestran qué tan bien acotan los datos al modelo, no una
      probabilidad formal.
+Las simulaciones se reparten entre los núcleos de la máquina. El resultado es idéntico bit a bit al
+de una sola CPU: las combinaciones se sortean antes de repartir y el paso de tiempo se fija una vez
+para todas (antes lo fijaba el miembro más restrictivo de cada lote, así que el resultado de una
+combinación dependía de con quiénes le tocara compartir lote). En 16 núcleos, una ronda de 1.200
+combinaciones baja de 108 a 20 s, y la calibración completa de unos 10 min a 3.
+
 Con el conjunto aceptado se corre la red completa (hasta después de Hualtatas) y se guardan,
 cada 1 h, los percentiles de Mn, Cu, SO4 y pH en los puntos de control. Semilla fija:
 el resultado es reproducible.
@@ -21,8 +29,11 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import multiprocessing
+import os
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -34,21 +45,57 @@ from riosim.quimica import ph_desde_alk_dic  # noqa: E402
 from riosim.red import ESPECIES, Red  # noqa: E402
 
 SEMILLA, N, LOTE, M = 2026, 1200, 200, 100
+# Los lotes son independientes y se reparten entre procesos. Los parámetros se sortean una sola vez
+# antes de repartir y cada lote lleva exactamente las mismas filas que en serie, así que el resultado
+# es idéntico, bit a bit, corra en uno o en dieciséis núcleos (tests/test_calibrar.py lo comprueba).
+# NUCLEOS=1 vuelve al modo serie. RIOSIM_NUCLEOS lo cambia sin editar el archivo.
+NUCLEOS = int(os.environ.get("RIOSIM_NUCLEOS", 0)) or (os.cpu_count() or 1)
+MIN_TROZO = 25
 PESOS = {"mn": 1.0, "cu": 0.5, "so4": 1.0}   # so4: trazador sin pérdida, fija la dilución (issue #18)
 
 
+_TRABAJO = {}
+
+
+def _lote(ab):
+    """Un lote de combinaciones, en este proceso o en uno hijo. Lee el trabajo de la variable global
+    que el padre dejó antes de abrir el pool: con fork, el hijo la hereda sin copiarla ni serializarla."""
+    a, b = ab
+    ev, p, hasta, puntos = _TRABAJO["ev"], _TRABAJO["p"], _TRABAJO["hasta"], _TRABAJO["puntos"]
+    q = {k: np.asarray(v)[a:b] for k, v in p.items()}
+    m = ev.modelo(q, lote=b - a, hasta=hasta)
+    m["observar"] = [ev.celda(m, pc) for pc in puntos]
+    m["n_sub"] = _TRABAJO["n_sub"]
+    t, y, _ = Red(m).simular()
+    return t, y
+
+
 def simular(ev, p, n, hasta, puntos):
-    out_t, out_y = None, []
-    for a in range(0, n, LOTE):
-        b = min(n, a + LOTE)
-        q = {k: np.asarray(v)[a:b] for k, v in p.items()}
-        m = ev.modelo(q, lote=b - a, hasta=hasta)
-        m["observar"] = [ev.celda(m, pc) for pc in puntos]
-        t, y, _ = Red(m).simular()
-        out_t = t
-        out_y.append(y)
-        print(f"  {b}/{n}", flush=True)
-    return out_t, np.concatenate(out_y, axis=2)         # (nt, npuntos, n, ns)
+    # El lote se mantiene en LOTE pase lo que pase: Red elige un solo paso de tiempo para todo el
+    # lote (el del miembro más restrictivo), así que partirlo distinto cambiaría los últimos decimales.
+    # Trozos ni muy grandes (dejarían núcleos ociosos) ni muy chicos (numpy vectoriza peor y se
+    # quema CPU de más): se reparte entre los núcleos con un piso de MIN_TROZO.
+    trozo = max(MIN_TROZO, math.ceil(n / NUCLEOS)) if NUCLEOS > 1 else LOTE
+    trozos = [(a, min(n, a + trozo)) for a in range(0, n, trozo)]
+    # El paso de tiempo se fija una vez con TODAS las combinaciones, antes de repartir: así cada
+    # miembro avanza igual en uno o en dieciséis procesos.
+    m0 = ev.modelo({k: np.asarray(v) for k, v in p.items()}, lote=n, hasta=hasta)
+    n_sub = max(1, int(math.ceil((m0.get("salida_min", 10) * 60.0) / Red(m0).paso_maximo(m0.get("cfl", 0.8)))))
+    _TRABAJO.update(ev=ev, p=p, hasta=hasta, puntos=puntos, n_sub=n_sub)
+    if NUCLEOS == 1 or len(trozos) == 1:
+        res = []
+        for ab in trozos:
+            res.append(_lote(ab))
+            print(f"  {ab[1]}/{n}", flush=True)
+    else:
+        ctx = multiprocessing.get_context("fork")     # el hijo hereda _TRABAJO; nada que serializar
+        with ProcessPoolExecutor(max_workers=min(NUCLEOS, len(trozos)), mp_context=ctx) as pool:
+            fut = [pool.submit(_lote, ab) for ab in trozos]
+            res = []
+            for i, f in enumerate(fut):               # en orden: el resultado no depende del reparto
+                res.append(f.result())
+                print(f"  {trozos[i][1]}/{n}", flush=True)
+    return res[0][0], np.concatenate([y for _, y in res], axis=2)   # (nt, npuntos, n, ns)
 
 
 def puntaje(ev, t, y, puntos):
@@ -218,5 +265,29 @@ def main() -> None:
     print(f"listo en {time.time() - t_ini:.0f} s -> data/calibracion.json")
 
 
+def verificar_paralelo(n=40):
+    """Comprueba que repartir el trabajo entre procesos no cambia ni un bit del resultado.
+
+        uv run python scripts/calibrar.py --verificar-paralelo [n]
+    """
+    global NUCLEOS
+    ev = Evento()
+    p = muestrear(ev.cfg["rangos"], n, np.random.default_rng(SEMILLA))
+    p = {**p, **{k: np.full(n, v) for k, v in ev.cfg["fijos"].items()}}
+    ys = {}
+    for nucleos in (1, max(2, os.cpu_count() or 2)):
+        NUCLEOS = nucleos
+        t0 = time.time()
+        _, ys[nucleos] = simular(ev, p, n, "C-MOL", ev.cfg["puntos_control"])
+        print(f"  {nucleos} núcleo(s): {time.time() - t0:.1f} s")
+    a_, b_ = ys.values()
+    iguales = np.array_equal(a_, b_)
+    print(f"{'idéntico bit a bit' if iguales else 'DIFERENTE: máx |dif| = %.3e' % np.max(np.abs(a_ - b_))}")
+    return 0 if iguales else 1
+
+
 if __name__ == "__main__":
+    if "--verificar-paralelo" in sys.argv:
+        i = sys.argv.index("--verificar-paralelo")
+        sys.exit(verificar_paralelo(int(sys.argv[i + 1]) if len(sys.argv) > i + 1 else 40))
     main()
