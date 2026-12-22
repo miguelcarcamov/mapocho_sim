@@ -81,6 +81,7 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 - [ ] Caudal variable en el tiempo (el San Francisco bajó a la mitad desde el 11-12)
 - [ ] Caudal medido del Maipo
 - [x] Referencias de vida acuática: CCME (Mn, Cu, pH) y US EPA (Fe, pH), con la dureza del Mapocho
+- [x] pH: horas bajo 6,5 / 6,0 / 5,5 / 5,0 / 4,5 en Los Almendros (DGA en línea, cada 30 min) y en las muestras SMA, contra la línea base previa del mismo punto, con la tabla de efectos del pH en la vida acuática (US EPA 1973 y Alabaster y Lloyd 1980)
 - [x] Fichas de especies: solo las que viven en la cuenca (rojo si el río superó su umbral) o con pariente cercano en Chile (amarillo); las de otros continentes quedan en la tabla completa, porque sirven para la curva de sensibilidad pero no dicen qué pasó en este río
 - [x] NSCA Maipo verificada (D.S. 53/2013 art. 5, en D.S. 21/2023, DO 27-08-2024, CVE 2535637): no regula Cu ni Mn; pH y SO₄ sí
 - [x] NCh 409/1 Of.2005 verificada contra el texto oficial del INN: Cu 2,0, Mn 0,1 y Fe 0,3 mg/L (Tabla 1); pH 6,5–8,5 y sulfato 500 mg/L (Tabla 7); el límite se compara con el promedio del mes

@@ -158,7 +158,47 @@ def vida_acuatica(ev):
     return dict(fuente=d["fuente"], nota_ajuste=d["nota_ajuste"], dureza=d["dureza_sitio"], fdis=fdis, largo_ref=largo_ref,
                 desde=serie[0][0] if serie else None, hasta=serie[-1][0] if serie else None, corto=corto, largo=largo,
                 fuentes=d["fuentes_presencia"], contexto=d["contexto"], ssd=sensibilidad_especies(ev, corto, largo, fdis, serie),
-                recuperacion=recuperacion(ev), analogos=d.get("analogos", []))
+                recuperacion=recuperacion(ev), analogos=d.get("analogos", []), ph=acidez(ev, d["ph"]))
+
+
+def acidez(ev, d):
+    """Tiempo con el agua ácida en Los Almendros (pH DGA en línea cada 30 min) y en las muestras SMA,
+    contra la línea base del mismo punto antes del derrame. El pH importa dos veces: por sí mismo, y
+    porque a pH bajo los metales se disuelven más y son más tóxicos."""
+    UMB = [6.5, 6.0, 5.5, 5.0, 4.5]
+    serie = sorted((r["fecha_hora"], r["ph"]) for r in ev.dga_linea if r.get("ph") is not None)
+
+    def tramo(desde, hasta, nombre):
+        v = [x for f, x in serie if desde <= f < hasta]
+        if not v:
+            return None
+        return dict(nombre=nombre, desde=desde, hasta=hasta, n=len(v), horas=len(v) / 2,
+                    min=round(min(v), 2), mediana=round(float(np.median(v)), 2),
+                    bajo={str(u): sum(x < u for x in v) / 2 for u in UMB})
+
+    tramos = [t for t in (tramo("2026-12-01", "2026-12-07", "Pulso principal"),
+                          tramo("2026-12-07", "2026-12-19", "Entre los dos derrames"),
+                          tramo("2026-12-19", "2026-12-22", "Segundo derrame"))if t]
+    todo = tramo("2026-12-01", "2026-12-24", "Todo el período con sensor")
+
+    puntos = []
+    for pu in ("SF-AYL", "RM-LA"):
+        m = sorted((x["fecha"], x["valor"]) for o in ("terreno", "laboratorio") for x in ev.serie(pu, "ph", o))
+        if not m:
+            continue
+        g = {}
+        for nom, (de, ha) in (("antes", ("2000-01-01", "2026-11-24")), ("derrame", ("2026-11-24", "2026-12-19")),
+                              ("segundo", ("2026-12-19", "2100-01-01"))):
+            v = [x for f, x in m if de <= f < ha]
+            if v:
+                g[nom] = dict(n=len(v), min=round(min(v), 2), mediana=round(float(np.median(v)), 2),
+                              pct_bajo_65=round(100 * sum(x < 6.5 for x in v) / len(v)))
+        puntos.append(dict(punto=pu, **g))
+
+    banda = next((b for b in d["bandas"] if b["min"] <= tramos[-1]["mediana"] < b["max"]), None) if tramos else None
+    return dict(fuente=d["fuente"], url=d["url"], nota=d["_nota"], bandas=d["bandas"], tramos=tramos, todo=todo,
+                puntos=puntos, banda_segundo=banda, desde=serie[0][0] if serie else None,
+                umbrales=[str(u) for u in UMB])
 
 
 

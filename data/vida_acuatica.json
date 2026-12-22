@@ -994,5 +994,47 @@
         ]
       }
     ]
+  },
+  "ph": {
+    "fuente": "US EPA, Water Quality Criteria 1972 («Blue Book», EPA R3-73-033, publicado en 1973), tabla de efectos del pH en la vida acuática de agua dulce, con los aportes de Alabaster y Lloyd (1980). Leída en el memorando técnico «pH Requirements of Freshwater Aquatic Life» (Robertson-Bryan, 2004), alojado por la EPA.",
+    "url": "https://semspub.epa.gov/work/03/2244701.pdf",
+    "_nota": "Bandas descriptivas, no umbrales numéricos de toxicidad: describen qué comunidad acuática se sostiene en cada rango de pH. El criterio de vida acuática de la EPA y de la CCME es mantener el pH entre 6,5 y 9,0.",
+    "bandas": [
+      {
+        "min": 6.5,
+        "max": 7.0,
+        "efecto": "No es letal para los peces, salvo que haya metales pesados o cianuros, que son más tóxicos a pH bajo. Producción de peces normal. Invertebrados normales, salvo crustáceos; algas, microorganismos y plantas esencialmente normales."
+      },
+      {
+        "min": 6.0,
+        "max": 6.5,
+        "efecto": "Poco probable que sea tóxico para los peces. Se sostienen buenas poblaciones con especies variadas. Impide la reproducción de Gammarus y Daphnia, y quizá de otros crustáceos."
+      },
+      {
+        "min": 5.5,
+        "max": 6.0,
+        "efecto": "La trucha arcoíris no aparece en condiciones naturales y la trucha de arroyo rara vez bajo pH 5,5. Poblaciones pequeñas de pocas especies. Moluscos escasos. Desove de la carpita cabezona muy reducido."
+      },
+      {
+        "min": 5.0,
+        "max": 5.5,
+        "efecto": "Poblaciones de peces muy restringidas. Puede ser letal para huevos y larvas de las especies sensibles. Invertebrados bentónicos moderadamente diversos: simúlidos, efímeras, plecópteros y quironómidos presentes; letal para otros invertebrados. Hongos y bacterias del azufre y del hierro se vuelven comunes."
+      },
+      {
+        "min": 4.5,
+        "max": 5.0,
+        "efecto": "No se sostiene ninguna pesquería. Probablemente letal para huevos y alevines de salmónidos: una población de salmónidos no puede reproducirse. La trucha café adulta sobrevive en aguas turbosas. Fauna bentónica restringida, efímeras reducidas, letal para varios plecópteros; inhibe la emergencia de tricópteros, plecópteros y quironómidos."
+      },
+      {
+        "min": 4.0,
+        "max": 4.5,
+        "efecto": "Poblaciones de peces limitadas; solo sobreviven unas pocas especies. Letal para la carpita cabezona. Algunos tricópteros y libélulas resisten; ciertos quironómidos dominan. Flora restringida."
+      },
+      {
+        "min": 3.5,
+        "max": 4.0,
+        "efecto": "Letal para los salmónidos. Límite de tolerancia de la perca y el lucio. Toda la fauna y la flora reducidas en número de especies."
+      }
+    ]
   }
 }

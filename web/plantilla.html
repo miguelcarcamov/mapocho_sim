@@ -257,6 +257,15 @@ Las mediciones del evento las hizo un laboratorio acreditado por encargo del tit
 <p class="resp" id="respVida"></p>
 <p class="mut" id="vidanota"></p>
 <div class="contexto" id="vidactx"></div>
+<h3>El agua ácida: el otro daño, y el que agrava al manganeso</h3>
+<p class="resp" id="respPh"></p>
+<p class="mut" id="phnota"></p>
+<div class="tabla"><table id="tph"></table></div>
+<p class="mut" id="phpuntos"></p>
+<details><summary>Qué comunidad acuática se sostiene en cada rango de pH</summary>
+<p class="mut" id="phfuente"></p>
+<div class="tabla"><table id="tphbandas"></table></div>
+</details>
 <h3>Exposición corta: muerte en ensayos de 2 a 4 días</h3>
 <p class="mut" id="vidacortonota"></p>
 <p class="mut" id="bichoscortonota"></p>
@@ -612,6 +621,39 @@ const ICONO = {
 };
 const icono = g => `<svg viewBox="0 0 50 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICONO[g] || ICONO.invertebrado}</svg>`;
 
+// --- acidez
+  function dibujarPh() {
+    const P = D.vida.ph; if (!P) return;
+    const t2 = P.tramos.find(t => t.nombre === "Segundo derrame"), t1 = P.tramos.find(t => t.nombre === "Pulso principal");
+    const la = P.puntos.find(x => x.punto === "RM-LA"), sf = P.puntos.find(x => x.punto === "SF-AYL");
+    const h = x => x >= 48 ? `${nf(x / 24, 1)} días` : `${nf(x, x < 10 ? 1 : 0)} h`;
+    $("respPh").innerHTML = `En Los Almendros el agua estuvo <b>${h(P.todo.bajo["6.5"])}</b> bajo pH 6,5, el mínimo que `
+      + `protege la vida acuática, y <b>${h(P.todo.bajo["5.0"])}</b> bajo pH 5,0, donde ya no se sostiene ninguna pesquería. `
+      + `Lo más ácido no fue el derrame de noviembre sino el <b>segundo, del 19-12</b>: ${h(t2.bajo["4.5"])} bajo pH 4,5 y un mínimo de `
+      + `<b>${nf(t2.min, 2)}</b>, contra ${h(t1.bajo["4.5"])} en el pulso principal.`;
+    $("phnota").innerHTML = `pH de la estación DGA en línea de Los Almendros, cada 30 min. El sensor empieza a entregar pH el `
+      + `${fecha(P.desde.slice(0, 10))}, una semana después del inicio del derrame, así que las horas de la primera fila son un mínimo. `
+      + `El pH cuenta dos veces: por sí mismo, y porque <b>a pH bajo los metales se disuelven más y son más tóxicos</b>; los umbrales de `
+      + `manganeso y cobre de esta sección se midieron en agua neutra, así que subestiman el daño en las horas ácidas.`;
+    const U = P.umbrales;
+    $("tph").innerHTML = `<thead><tr><th>Período</th><th>Horas con sensor</th><th>Más bajo</th><th>Mediana</th>`
+      + U.map(u => `<th>bajo ${nf(+u, 1)}</th>`).join("") + `</tr></thead><tbody>`
+      + P.tramos.map(t => `<tr><th>${esc(t.nombre)}<br><span class="mut">${fecha(t.desde)} al ${fecha(t.hasta)}</span></th>`
+        + `<td>${nf(t.horas, 0)}</td><td class="${t.min < 5 ? "sobre" : ""}">${nf(t.min, 2)}</td><td>${nf(t.mediana, 2)}</td>`
+        + U.map(u => `<td>${t.bajo[u] ? h(t.bajo[u]) : "—"}</td>`).join("") + `</tr>`).join("") + `</tbody>`;
+    $("phpuntos").innerHTML = `En las muestras de la SMA la caída se ve en los dos puntos. En el San Francisco antes del Yerba Loca el pH `
+      + `mediano pasó de <b>${nf(sf.antes.mediana, 2)}</b> antes del derrame a ${nf(sf.derrame.mediana, 2)} durante, y a `
+      + `<b>${nf(sf.segundo.mediana, 2)}</b> desde el 19-12; en Los Almendros, de ${nf(la.antes.mediana, 2)} a ${nf(la.derrame.mediana, 2)} y a `
+      + `<b>${nf(la.segundo.mediana, 2)}</b>. Hay que leerlo contra la línea base: el Mapocho alto <b>ya era ácido de a ratos</b> antes del `
+      + `derrame (el ${nf(la.antes.pct_bajo_65, 0)} % de las muestras previas en Los Almendros bajo pH 6,5, mínimo ${nf(la.antes.min, 2)}), `
+      + `por el drenaje ácido natural de la zona del Yerba Loca y la influencia histórica de la mina. Aun así, lo del 19-12 queda muy por `
+      + `debajo de cualquier cosa previa.`;
+    $("phfuente").innerHTML = `${esc(P.nota)} Fuente: <a href="${esc(P.url)}" target="_blank" rel="noopener">${esc(P.fuente)}</a>`;
+    $("tphbandas").innerHTML = `<thead><tr><th>pH</th><th>Qué se sostiene en ese rango</th></tr></thead><tbody>`
+      + [...P.bandas].reverse().map(b => { const aqui = P.banda_segundo && b.min === P.banda_segundo.min;
+        return `<tr><th>${nf(b.min, 1)} a ${nf(b.max, 1)}${aqui ? '<br><span class="sobre">el río el 19-12</span>' : ""}</th><td>${esc(b.efecto)}</td></tr>`; }).join("") + `</tbody>`;
+  }
+
 // --- vida acuática
 function dibujarVida() {
   const V = D.vida, F = V.fuentes, cita = ks => ks.map(k => F[k] ? `<a href="${esc(F[k].url)}">${esc(F[k].corto || F[k].nombre)}</a>` : "").filter(Boolean).join(" · ");
@@ -659,6 +701,7 @@ function dibujarVida() {
   $("analogos").innerHTML = V.analogos.map(a => `<li><b>${esc(a.rio)}</b>, ${esc(a.evento)}. ${esc(a.hallazgo)} <span class="mut"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.fuente)}</a></span></li>`).join("")
     + `<li class="mut">Ninguno es comparable en todo: cambian el metal dominante, el caudal, el sedimento y si la fuente se cortó. Lo que se repite es que el agua se aclara en días o semanas, y que los peces y los invertebrados vuelven en años, más lento donde queda metal en el sedimento.</li>`;
   $("vidafuentes").innerHTML = `Fuentes: <a href="${esc(V.fuente.url)}">${esc(V.fuente.nombre)}</a>; presencia en Chile: ${Object.values(F).map(f => `<a href="${esc(f.url)}">${esc(f.nombre)}</a>`).join("; ")}.`;
+  dibujarPh();
 }
 
 function dibujarSSD(V) {
@@ -1360,7 +1403,7 @@ function respuestas() {
   const vto = Math.max(...(EV.mediciones["SF-VTO"].mn || []).filter(r => r[2] !== 2).map(r => r[1]));
   $("respEvento").innerHTML = `El laboratorio midió en <b>cinco puntos</b> del estero y el río. El manganeso llegó a <b>${nf(vto, 0)} mg/L</b> en el primero, Túnel Ortiga, y a <b>${nf(mx, 0)} mg/L</b> en la junta con el Molina, ${nf(mx / 0.6, 0)} veces lo normal. El caudal que el titular declaró no alcanza para explicar eso: el modelo necesita ${nf(EV.descarga.factor.mejor, 1)} veces esa cifra.`;
   const S_ = D.vida.ssd.puntos.find(r => r.punto === "Junta Molina");
-  if (S_) $("respVida").innerHTML = `En la junta con el Molina, el manganeso super\u00f3 el umbral de <b>${nf(S_.paf_corto.lognormal * 100, 0)} %</b> de las especies de ensayo en exposici\u00f3n corta y de <b>${nf(S_.paf_largo.lognormal * 100, 0)} %</b> en la larga. Con el cobre incluido son <b>todas</b>. Son especies de laboratorio, no un censo del r\u00edo: nadie fue a contar qu\u00e9 muri\u00f3.`;
+  if (S_) $("respVida").innerHTML = `En la junta con el Molina, el manganeso super\u00f3 el umbral de <b>${nf(S_.paf_corto.lognormal * 100, 0)} %</b> de las especies de ensayo en exposici\u00f3n corta y de <b>${nf(S_.paf_largo.lognormal * 100, 0)} %</b> en la larga. Con el cobre incluido son <b>todas</b>. Son especies de laboratorio, no un censo del r\u00edo: nadie fue a contar qu\u00e9 muri\u00f3. A eso se suma la <b>acidez</b>: el agua estuvo ${nf(D.vida.ph.todo.bajo["5.0"] / 24, 1)} d\u00edas bajo pH 5,0 en Los Almendros, y lo m\u00e1s \u00e1cido fue el segundo derrame del 19-12.`;
 
 }
 
