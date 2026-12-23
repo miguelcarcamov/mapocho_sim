@@ -56,7 +56,9 @@ function history(){
  const items=changes.map(row=>[esc(row.lugar),fmt(row.anterior)+'<small>'+when(row.hora_anterior)+'</small>','<b>'+fmt(row.vigente)+'</b><small>'+when(row.hora_vigente)+'</small>',fmt(row.fin_anterior),'<b>'+fmt(row.fin_vigente)+'</b>']);
  
  h.innerHTML=`<h3><span>13</span>${$('#version-nav').textContent}</h3>
- <div class="nn-preview"><strong>2026.12.23.12</strong><span>23/12/2026 · 12:07 · Santiago (UTC−3)</span></div><p class="mt-release"></p><hr>
+ <div class="nn-preview"><strong>2026.12.23.13</strong><span>23/12/2026 · 14:06 · Santiago (UTC−3)</span></div>
+ <p>${t('Dos muestras de pH tienen resultados contradictorios. Se conservan los cuatro valores originales en Mediciones y se excluyen los dos promedios de la serie. Los archivos de recuperación y ajuste reflejan los cálculos de la versión anterior. No se recalibró el modelo.','Two pH samples have conflicting results. Measurements retains all four reported values and the series excludes the two averages. Recovery and fit files now match the calculations of the previous version. The model was not recalibrated.','Duas amostras de pH têm resultados conflitantes. A seção Medições mantém os quatro valores originais e a série exclui as duas médias. Os arquivos de recuperação e ajuste refletem os cálculos da versão anterior. O modelo não foi recalibrado.')}</p><hr>
+ <div class="nn-preview prev"><strong>2026.12.23.12</strong><span>23/12/2026 · 12:07 · Santiago (UTC−3)</span></div><p class="mt-release"></p><hr>
  <div class="nn-preview prev"><strong>2026.12.23.11</strong><span>23/12/2026 · 12:01 · Santiago (UTC−3)</span></div><p>${t('Se corrigieron en los textos cifras de versiones anteriores (masa al mar, masa retenida, ajuste, caudal de referencia y desfases) y el uso de Junta Molina en la tabla de ajuste. El pH del mapa y de las fichas pasa a ser el medido. Los datos y las simulaciones son los de la versión 2026.12.23.9.','Text figures left over from earlier versions were corrected (mass to the sea, retained mass, fit, reference flow and lags), as was the use of Junta Molina in the fit table. The map and cards now use measured pH. Data and simulations are those of version 2026.12.23.9.','Foram corrigidos nos textos valores de versões anteriores (massa ao mar, massa retida, ajuste, vazão de referência e defasagens) e o uso de Junta Molina na tabela de ajuste. O pH do mapa e das fichas passa a ser o medido. Os dados e simulações são os da versão 2026.12.23.9.')}</p><hr>
  <div class="nn-preview prev"><strong>2026.12.23.10</strong><span>23/12/2026 · 11:29 · Santiago (UTC−3)</span></div><p>${t('La metodología pasó a mostrar las mediciones, los cálculos y los límites del parámetro elegido.','Methods began to display observations, calculations and limitations for the selected parameter.','A metodologia passou a mostrar as medições, os cálculos e as limitações do parâmetro selecionado.')}</p><hr>
  <div class="nn-preview prev"><strong>2026.12.23.9</strong><span>23/12/2026 · 10:48 · Santiago (UTC−3)</span></div>
@@ -77,6 +79,16 @@ function history(){
 }
 window.verNovedades=p=>{
  param=p;
+ const qc=$('#ph-revision');
+ qc.hidden=p!=='ph';
+ if(!qc.hidden){
+  const heading=t('Dos muestras de pH en revisión','Two pH samples under review','Duas amostras de pH em revisão');
+  const doc=t('Documento','Document','Documento');
+  const items=D.ph_revision.map(r=>[r.lugar,when(r.t),fmt(r.valor),'<a href="https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536" target="_blank" rel="noopener noreferrer">'+doc+' '+r.documento+' ↗</a>',r.informe]);
+  expand('ph-revision',heading,'<p>'+t('Los informes dan valores distintos para el mismo punto y la misma hora. Hasta aclarar la diferencia, se excluyen ambas muestras del mapa, los gráficos y las estadísticas.','Reports give different values at the same site and time. Both samples are excluded from the map, charts and statistics pending clarification.','Os relatórios apresentam valores diferentes no mesmo local e horário. As duas amostras ficam fora do mapa, dos gráficos e das estatísticas até o esclarecimento.')+'</p>'+table([t('Punto','Site','Ponto'),t('Hora de Chile · 2026','Chile time · 2026','Hora do Chile · 2026'),'pH','SMA',t('Informe de ensayo','Test report','Laudo')],items)+download('ph_revision',heading));
+  const cols=Array.from(qc.querySelectorAll('th'),x=>x.textContent);
+  for(const tr of qc.querySelectorAll('tbody tr'))Array.from(tr.children).forEach((cell,i)=>cell.dataset.fieldName=cols[i]);
+ }
  const title=t('Muestras de agua','Water samples','Amostras de água');
  const title2=t('Canales de riego','Irrigation canals','Canais de irrigação');
  const blocks=t('Ríos y esteros','Rivers and streams','Rios e córregos');

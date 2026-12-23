@@ -24,10 +24,11 @@
     L.axes(f, x, y, { log, xf: fD, ylab: PAR[par] + (uni(par) ? ' (' + uni(par) + ')' + (log ? ', escala logarítmica' : '') : '') });
     if (lim) L.refline(f, y, lim, 'Referencia · ' + fv(lim) + ' ' + uni(par), 'lb-lim');
     if (rango) rango.forEach((v) => L.refline(f, y, v, 'Límite · ' + fv(v), 'lb-lim'));
-    const line = d3.line().x((r) => x(r.x)).y((r) => y(r.v));
+    const line = d3.line().defined(r=>r.v!=null).x((r) => x(r.x)).y((r) => y(r.v));
     Object.keys(PT).forEach((p) => {
       const s = rows.filter((r) => r.p === p).sort((a, b) => a.x - b.x); if (!s.length) return;
-      f.g.append('path').attr('class', 'lb-line').style('stroke', PT[p].c).attr('d', line(s)).style('opacity', p === 'YL-ASF' ? 0.7 : 1);
+      const trace=par==='ph'?s.concat(window.__DATOS.ph_revision.filter(q=>q.punto===p).map(q=>({x:tm(q.t),v:null}))).sort((a,b)=>a.x-b.x):s;
+      f.g.append('path').attr('class', 'lb-line').style('stroke', PT[p].c).attr('d', line(trace)).style('opacity', p === 'YL-ASF' ? 0.7 : 1);
       f.g.selectAll(null).data(s).join('circle').attr('r', 2.6).attr('cx', (r) => x(r.x)).attr('cy', (r) => y(r.v)).style('fill', PT[p].c).attr('class', 'lb-pt');
     });
     L.hover(f, x, rows.map((r) => ({ x: r.x, rows: [fDH(r.x), [PT[r.p].n, fv(r.v) + ' ' + uni(par), PT[r.p].c]] })));

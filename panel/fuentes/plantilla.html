@@ -1,7 +1,7 @@
 <!doctype html><html lang="es-CL"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="version" content="2026.12.23.12"><title>Derrame de Los Bronces en el río Mapocho · DIINF USACH · v2026.12.23.12</title>
+<meta name="version" content="2026.12.23.13"><title>Derrame de Los Bronces en el río Mapocho · DIINF USACH · v2026.12.23.13</title>
 <meta name="author" content="Miguel Cárcamo Vásquez y Manuel Villalobos Cid">
 <meta name="contributor" content="Jorge Álvarez Ossandón · Análisis de la deriva oceánica">
 <meta name="description" content="Mapa, mediciones y simulación de la calidad del agua del río Mapocho tras el derrame de Los Bronces. Departamento de Ingeniería Informática, Universidad de Santiago de Chile.">
@@ -239,6 +239,7 @@
   <h2>Calidad del agua antes y durante el derrame</h2>
   <p class="lb-intro">Anglo American entregó a la Superintendencia del Medio Ambiente (SMA) los análisis de las muestras de agua que tomó en 2026. Las últimas son del 20 de diciembre. La fecha de la última medición varía según la estación y la sustancia.</p>
 
+<div id="ph-revision" class="lab-nuevo" translate="no" hidden></div>
 <div id="lab-extra" translate="no" class="lab-nuevo"></div>
 <div class="lb-blq" id="datos-dga">
   <h3><svg aria-hidden="true"><use href="#ic-ola"/></svg><span><span class="lb-sello s-dato">DGA</span>¿Qué cambió en Los Almendros?</span></h3>
@@ -660,7 +661,7 @@
     <div data-draw="relieve" data-source="relieve"></div>
   </section>
 <p class="lb-p">El agua recorre 216,72 km desde Los Bronces hasta la desembocadura del Maipo. La estación de Junta Molina, a 29,39 km del origen, es el último punto del recorrido con muestras de laboratorio en la serie de la SMA. Aguas abajo, el modelo usa caudales estimados.</p>
-<p class="aviso-uso"><b>En Junta Molina la mediana queda baja.</b> El rango probable abarca 132 de las 145 mediciones de manganeso (91 %), pero en Junta Molina la mediana queda en ×0,61 de lo medido: cerca de 40 mg/L contra unos 95 medidos el 19 y el 20 de diciembre.</p>
+<p class="aviso-uso" id="jm-sample-note" translate="no"></p>
 <div class="lb-blq" id="tiempo-dias" data-embeddable>
       <h3><svg aria-hidden="true"><use href="#ic-ola"/></svg><span><span class="lb-sello s-modelo">Modelo calibrado</span>El recorrido de la descarga</span></h3>
       <p class="lb-p">La concentración cambia a medida que el agua avanza por el río. Los afluentes diluyen el manganeso y parte del metal queda retenida en el cauce. Por eso el color puede variar de un tramo a otro incluso mientras la faena sigue descargando.</p>
@@ -880,7 +881,7 @@
 </section>
 <footer class="lb-foot"><button class="backhome" data-go="mapa-rio">↑ Volver al resumen</button>
 <div class="creditos-principales"><div class="firma-pie"><svg class="ico" aria-hidden="true"><use href="#ic-libro"/></svg><div><span>Autores</span><strong>Miguel Cárcamo Vásquez y Manuel Villalobos Cid</strong><p>Departamento de Ingeniería Informática, Universidad de Santiago de Chile</p></div></div><div class="firma-pie marina"><svg class="ico" aria-hidden="true"><use href="#ic-ola"/></svg><div><span>Análisis de la deriva oceánica</span><strong><a href="https://github.com/jaossandon/geociencias-sig/tree/main/derrame-mapocho-oceano" rel="noopener" target="_blank" translate="no">Jorge Álvarez Ossandón</a></strong><p><a href="https://github.com/jaossandon/geociencias-sig/tree/main/derrame-mapocho-oceano" rel="noopener" target="_blank" translate="no">Derrame de Los Bronces: del río al mar · @jaossandon <svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></a></p></div></div></div>
-<p id="nota-idioma" translate="no" hidden></p><div class="app-build" id="version-aplicacion"><strong><span>Versión</span> <span translate="no">2026.12.23.12</span></strong> <time translate="no" datetime="2026-12-23T12:06:00-03:00">23/12/2026 · 12:06 · Santiago (UTC−3)</time></div></footer>
+<p id="nota-idioma" translate="no" hidden></p><div class="app-build" id="version-aplicacion"><strong><span>Versión</span> <span translate="no">2026.12.23.13</span></strong> <time translate="no" datetime="2026-12-23T14:06:00-03:00">23/12/2026 · 14:06 · Santiago (UTC−3)</time></div></footer>
 </div>
 <script src="d3.min.js"></script>
 <script src="escala.js"></script>

@@ -7774,7 +7774,7 @@ function set(l){
  observer.disconnect();const previous=lang;
  lang=['en','pt'].includes(l)?l:'es';en=lang==='en';selector.value=lang;
  document.documentElement.lang=lang==='es'?'es-CL':lang;root.lang=lang;
- document.title=(lang==='es'?'Derrame de Los Bronces en el río Mapocho':term('Derrame de Los Bronces en el río Mapocho'))+' · DIINF USACH';
+ document.title=(lang==='es'?'Derrame de Los Bronces en el río Mapocho':term('Derrame de Los Bronces en el río Mapocho'))+' · DIINF USACH · v'+document.querySelector('meta[name=version]').content;
  note.hidden=lang==='es';note.textContent=lang==='es'?'':pair('This translation was prepared with machine assistance. The original report and data exports are in Spanish. All times are local to Chile.','Esta tradução contou com assistência automática. O relatório original e os dados exportados estão em espanhol. Os horários são do Chile.');
  if(previous!==lang)walk(document.body);
  listen();window.Litoral.idioma();window.actualizarFranja?.();
