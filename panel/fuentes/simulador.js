@@ -223,6 +223,10 @@
   }
   const hitoCerca = (km) => rio.reduce((best, q) => Math.abs(q.km - km) < Math.abs(best.km - km) ? q : best, rio[0]);
 
+  // La geometría del río no cambia de un instante al siguiente: solo cambian los colores. Antes
+  // cada cuadro borraba y recreaba los 2.496 segmentos, 37 ms de trabajo que bloqueaban la
+  // animación. Ahora se montan una vez por encuadre y en cada cuadro solo se repinta el trazo.
+  let montaje = null;
   function dibujarMapa() {
     const caja = $('#sim-cuenca');
     if (!caja || !caja.clientWidth || !rio.length) return;
@@ -233,22 +237,30 @@
 
     const pares = porKm();
     const vAt = (km) => valorKm(pares, km, ti);
-    let d = '';
     const svg = d3.select('#sim-water').attr('viewBox', `0 0 ${W} ${H}`);
-    svg.selectAll('*').remove();
-    // el contorno oscuro va en su propia capa, debajo: así ningún color del río, por claro que
-    // sea, se pierde contra el relieve
-    const gc = svg.append('g'), g = svg.append('g');
-    for (let k = 1; k < rio.length; k++) {
-      const a = px(rio[k - 1]), b = px(rio[k]);
-      gc.append('line').attr('x1', a[0]).attr('y1', a[1]).attr('x2', b[0]).attr('y2', b[1])
-        .attr('stroke', '#15242c').attr('stroke-opacity', .5)
-        .attr('stroke-width', 8).attr('stroke-linecap', 'round');
-      g.append('line').attr('x1', a[0]).attr('y1', a[1]).attr('x2', b[0]).attr('y2', b[1])
-        .attr('stroke', color(vAt((rio[k - 1].km + rio[k].km) / 2)))
-        .attr('stroke-width', 4.6).attr('stroke-linecap', 'round');
+    const clave = `${W}x${H}|${rio.length}`;
+    if (montaje !== clave) {
+      svg.selectAll('*').remove();
+      const seg = [];
+      for (let k = 1; k < rio.length; k++) {
+        const a = px(rio[k - 1]), b = px(rio[k]);
+        seg.push({x1: a[0], y1: a[1], x2: b[0], y2: b[1], km: (rio[k - 1].km + rio[k].km) / 2});
+      }
+      // el contorno oscuro va en su propia capa, debajo: así ningún color del río, por claro que
+      // sea, se pierde contra el relieve
+      const trazo = (sel, ancho, color) => sel.data(seg).join('line')
+        .attr('x1', (d) => d.x1).attr('y1', (d) => d.y1).attr('x2', (d) => d.x2).attr('y2', (d) => d.y2)
+        .attr('stroke-width', ancho).attr('stroke-linecap', 'round').attr('stroke', color);
+      trazo(svg.append('g').attr('class', 'sim-contorno').selectAll('line'), 8, '#15242c')
+        .attr('stroke-opacity', .5);
+      trazo(svg.append('g').attr('class', 'sim-cauce').selectAll('line'), 4.6, null);
+      svg.append('g').attr('class', 'sim-marcas');
+      montaje = clave;
     }
-    const marcas = svg.append('g');
+    svg.select('.sim-cauce').selectAll('line').attr('stroke', (d) => color(vAt(d.km)));
+
+    const marcas = svg.select('.sim-marcas');
+    marcas.selectAll('*').remove();
     for (const e of etiquetasHitos({px}, pares, ti, W, 15)) {
       marcas.append('circle').attr('cx', e.x).attr('cy', e.y).attr('r', 4.5)
         .attr('fill', '#fff').attr('stroke', '#163547').attr('stroke-width', 1.6);
@@ -258,7 +270,6 @@
       marcas.append('text').attr('x', e.x + (e.izq ? -8 : 8)).attr('y', e.ty + 4).attr('class', 'sim-hito')
         .attr('text-anchor', e.izq ? 'end' : 'start').text(e.texto);
     }
-    void d;
   }
   const textoValor = (v) => param === 'ph' ? `pH ${nf(v, 1)}` : `${nf(v, v < 10 ? 2 : 0)} mg/L`;
   // color de una posición de la barra, para dibujar el degradado en el canvas del video
@@ -373,16 +384,29 @@
       return `<span>${preset === 'evento' ? fechaHora(h).slice(0, 6) : `${nf(h, 0)} h`}</span>`;
     }).join('');
   }
+  function botonPlay(reproduciendo) {
+    const b = $('#rs-play');
+    b.setAttribute('aria-pressed', String(reproduciendo));
+    b.setAttribute('aria-label', reproduciendo ? 'Pausar' : 'Reproducir');
+    b.title = reproduciendo ? 'Pausar' : 'Reproducir';
+    b.querySelector('use').setAttribute('href', reproduciendo ? '#ic-pause' : '#ic-play');
+  }
   function reproducir() {
-    const b = $('#rs-play'), activo = b.getAttribute('aria-pressed') === 'true';
-    b.setAttribute('aria-pressed', String(!activo));
-    clearInterval(timer);
+    const activo = $('#rs-play').getAttribute('aria-pressed') === 'true';
+    clearInterval(timer); timer = null;
+    botonPlay(!activo);
     if (activo) return;
+    // El cuadro se mantiene en 90 ms, que es lo que cuesta repintar con holgura; la velocidad
+    // cambia cuántos pasos avanza cada cuadro, no cada cuánto se dibuja. Así 4x es de verdad
+    // cuatro veces más rápido y no una sucesión de cuadros perdidos.
+    let resto = 0;
     timer = setInterval(() => {
-      ti = (ti + 1) % S.t_h.length;
+      resto += Number($('#rs-rate').value) || 1;
+      while (resto >= 1 && ti < S.t_h.length - 1) { ti++; resto--; }
+      if (resto >= 1) { ti = 0; resto = 0; }
       $('#sim-rango').value = ti;
       dibujar();
-      if (ti === S.t_h.length - 1) { clearInterval(timer); b.setAttribute('aria-pressed', 'false'); }
+      if (ti === S.t_h.length - 1) { clearInterval(timer); timer = null; botonPlay(false); }
     }, 90);
   }
 
