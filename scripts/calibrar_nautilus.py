@@ -58,6 +58,10 @@ SIN_PRENSA = {x for x in os.environ.get("RIOSIM_SIN_PRENSA", "").split(",") if x
 N_VIVOS = int(os.environ.get("RIOSIM_VIVOS", 1500))        # puntos vivos de nautilus
 LOTE_NAUT = int(os.environ.get("RIOSIM_LOTE", 400))        # evaluaciones por llamada (se reparten entre núcleos)
 N_EF = int(os.environ.get("RIOSIM_NEF", 2000))             # tamaño efectivo del posterior al que se corta
+# La exploración termina cuando la evidencia que queda en los puntos vivos es menos que F_LIVE del total.
+# nautilus usa 0.01; con 0.05 la log Z cambia menos de 0.05 y E1 se ahorraba ~1/3 de las llamadas
+# (log Z ya no se movía de +390.38 entre f_live 0.05 y el final, con N_eff >> 2000).
+F_LIVE = float(os.environ.get("RIOSIM_FLIVE", 0.05))
 DIAS_RESIDUAL = [f"{d:02d}" for d in range(7, 18)]          # bloques del balance: 07-12 14:00 … 18-12 14:00
 HORAS_MUESTREO = ("08:00", "18:00")                         # prensa sin hora: ventana de terreno
 
@@ -223,7 +227,7 @@ def main():
     n_pool = int(os.environ.get("RIOSIM_POOL_NAUT", C.NUCLEOS))
     sampler = Sampler(lambda x: x, prob, n_dim=d, n_live=N_VIVOS, vectorized=True, n_batch=LOTE_NAUT,
                       seed=C.SEMILLA, pass_dict=False, pool=(None, n_pool if n_pool > 1 else None))
-    sampler.run(verbose=True, discard_exploration=True, n_eff=N_EF)
+    sampler.run(verbose=True, discard_exploration=True, n_eff=N_EF, f_live=F_LIVE)
     u, logw, logl = sampler.posterior()
     log_z = float(sampler.log_z)
     pp = prob.a_parametros(u)
@@ -258,7 +262,7 @@ def main():
     ev.cfg["rangos"] = {**ev.cfg["rangos"], **rangos_extra(ev)}   # para el resumen de parámetros de salidas()
     meta = dict(objetivo=dict(verosimilitud="log-normal, σ por serie integrada con prior de Jeffreys; n = días con muestra",
                               abajo=ABAJO, residual_dias=RESIDUAL_DIAS, sin_prensa=sorted(SIN_PRENSA),
-                              excluidos=sorted(C.EXCLUIR), n_vivos=N_VIVOS),
+                              excluidos=sorted(C.EXCLUIR), n_vivos=N_VIVOS, f_live=F_LIVE, n_ef=N_EF),
                 metodo="Muestreo anidado (nautilus); log L = −Σ_j (n_j/2)·log(media de e² en la serie j), e = log10(modelo/medido)",
                 semilla=C.SEMILLA, n_ronda=len(w), puntaje_mediana_ronda1=None)
     extra = dict(nautilus=dict(log_z=log_z, n_efectivo=n_ef, n_muestras=len(w), segundos=round(time.time() - t_ini)),
