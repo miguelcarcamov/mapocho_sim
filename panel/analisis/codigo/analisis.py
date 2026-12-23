@@ -10,6 +10,7 @@ from hora_derrame import corregir
 D = corregir(json.load(open(f'{R}/web/datos.json'))); E = D['evento']; V = D['vida']
 T0 = pd.Timestamp(E['t0']); INI = pd.Timestamp('2026-11-25')  # inicio del evento (rebalse de PLS)
 PTS = ['SF-VTO', 'SF-PMS', 'SF-AYL', 'RM-LA']                  # puntos del río con mediciones de laboratorio
+PMEZ = {p['id']: p['mezcla'] for p in E['puntos'] if p.get('mezcla')}
 NOM = {p['id']: p['corto'] for p in E['puntos']}; NOM['YL-ASF'] = 'Yerba Loca (control)'; NOM['DESC'] = 'Descarga'
 KM = dict(E['km_nodo']); KMP = {'SF-VTO': 0.8, 'SF-PMS': KM['PMS'], 'SF-AYL': KM['C-YL'] - 0.4, 'RM-LA': KM['C-MOL'], 'DGA-LA': KM['LA'], 'C-ARR': KM['C-ARR'], 'HUA': KM['HUA'], 'NIL': KM['C-MOL'] + 12 * 0.4, 'PFA': KM['HUA'] + 48 * 0.4, 'COL': KM['COL'], 'MAI': KM['MAI'], 'CAB': KM['CAB'], 'MAR': KM['MAR']}
 # riosim exporta el km de cada punto (scripts/build.py), incluidos los que no estaban en esta
@@ -74,11 +75,15 @@ for pt in PTS:
         h = (o.ts - T0).dt.total_seconds().values / 3600
         b = B[pt][par]; lo, hi, me = (np.interp(h, th, b[k]) for k in ('p05', 'p95', 'mejor'))
         dentro = (o.valor.values >= lo) & (o.valor.values <= hi)
-        lr = np.log10(np.maximum(me, 1e-9) / o.valor.values)
+        # Donde los brazos aún no se mezclan del todo, el error se mide como en la calibración: el agua mezclada
+        # más beta veces lo que el brazo indicado excede a esa agua. La franja sigue siendo la del agua mezclada.
+        mz = PMEZ.get(pt)
+        ref = me + mz['beta'] * (np.interp(h, th, B[mz['desde']][par]['mejor']) - me) if mz else me
+        lr = np.log10(np.maximum(ref, 1e-9) / o.valor.values)
         e = E['calibracion']['error_por_punto'].get(f'{par}|{pt}')
         aj.append({'punto': pt, 'lugar': NOM[pt], 'param': par, 'n': len(o), 'pct_en_banda': 100 * dentro.mean(),
                    'factor_error': 10 ** float(np.sqrt(np.mean(lr ** 2))), 'sesgo_factor': 10 ** float(np.median(lr)),
-                   'entra_al_puntaje': bool(e is not None and pt != 'RM-LA')})
+                   'entra_al_puntaje': e is not None})
 guardar('ajuste', aj, 'mediciones SMA frente a evento.calibracion.bandas, interpoladas a la hora de cada muestra')
 
 # ---------------------------------------------------------------- 5. excedencia de umbrales

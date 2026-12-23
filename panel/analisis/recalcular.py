@@ -16,7 +16,7 @@ import datetime as dt
 def iso(t):return dt.datetime.fromisoformat(t)
 assert E['ficha']['n_documentos']==43 and E['horas']==664
 assert G['pluma'][-1]['t']=='2026-12-22T06:00'
-assert E['dga_linea']['meta']['hasta']=='22-12-2026 06:44'
+assert E['dga_linea']['meta']['hasta']=='22-12-2026 16:44'
 assert G['descarga'][-1]['fin']=='2026-12-20T14:00'
 # Keep the source's timestamps and values alongside the 3-hour aggregates.
 G['dga_lecturas']=[dict(t=t,q_m3s=q,ce_uScm=ce,ph=ph) for t,q,ce,ph in E['dga_linea']['serie']]
@@ -137,6 +137,8 @@ from ampliar_red import cargar
 cargar(db)
 from simular_canales import simular
 simular(db)
+from mediciones_nuevas import cargar as nuevas
+nuevas(db,E)
 orden += [k for k in db if k not in orden]
 assert set(db)==set(orden)
 datos={k:db[k] for k in orden}

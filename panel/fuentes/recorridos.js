@@ -103,7 +103,7 @@ R.actualizar=(h,modo)=>{
    });
    $('#detalle-txt').textContent=mar?'A '+sol.mar+' km de Llolleo, el agua tardaría '+nf(R.params(sol.mar,sol.mezcla).lag,1)+' h en llegar. El valor excluye el manganeso natural del mar.':('En el río frente a la bocatoma se estiman '+u(R.b[h])+'. '+(v==null&&h>=sol.cierre?'Tras el cierre, se desconoce cuánto manganeso queda en el canal.':'El recorrido supone una velocidad constante de '+nf(sol.v,1)+' m/s.'));
  }
- reloj.value=h;reloj.setAttribute('aria-valuetext',fecha(h));$('.reloj-zona output').textContent=fecha(h);
+ reloj.value=h;if(!$('#alcance').hidden&&!$('#metodologia').hidden)window.perfilMetodo?.(h);reloj.setAttribute('aria-valuetext',fecha(h));$('.reloj-zona output').textContent=fecha(h);
  $('#riego-tramo').textContent='A la hora seleccionada se estiman '+u(R.b[h])+' en el río frente a la bocatoma. '+(h>=sol.cierre?'En este escenario la captación ya se había detenido.':'El escenario contempla una captación de '+nf(sol.q,2)+' m³/s.');
  $('#mar-impacto').textContent=series.mar[h]==null?'Falta conocer el agua que salió al mar antes de la simulación.':'A la hora seleccionada, el aporte adicional a '+sol.mar+' km sería de '+u(series.mar[h])+'.';
  if(!$('#metodologia').hidden){

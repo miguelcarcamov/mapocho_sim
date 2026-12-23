@@ -29,12 +29,11 @@ M_DESC = E['mar']['mn']['kg_descargado']     # kg de Mn descargados, según la c
 INICIO = pd.Timestamp('2026-12-18T12:00')
 
 # masa retenida en el cauce aguas arriba de Junta Molina
-# Balance de la misma corrida: lo descargado menos lo que pasó por Junta Molina sobre el nivel inicial.
-_c = np.array(E['calibracion']['bandas'][PUNTO]['mn']['mejor'], float); _t = np.array(E['calibracion']['t_h'], float)
-_e = np.clip(_c - _c[0], 0, None)
-PASA = float(((_e[1:] + _e[:-1]) / 2 * np.diff(_t)).sum()) * 3600 * Q_MOD / 1000     # kg
-M0 = {'mejor': M_DESC['mejor'] - PASA}
-frac_ret = M0['mejor'] / M_DESC['mejor']
+# Calculada en cada simulación aceptada (lo descargado menos lo que pasó por Junta Molina sobre el nivel inicial)
+# por scripts/calibrar.py; se usa la mediana. Restar medianas de simulaciones distintas daba otra cifra.
+_r = E['mar']['mn']['kg_retenido_jm']
+M0 = {'mejor': _r['p50'], 'p05': _r['p05'], 'p95': _r['p95']}
+frac_ret = M0['mejor'] / M_DESC['p50']
 print(f'retenido aguas arriba de Junta Molina: {M0["mejor"]/1000:.0f} t de Mn ({frac_ret*100:.0f} % de lo descargado)')
 
 # ciclo anual medido: mediana de cada mes en la estación, interpolada donde no hay datos
@@ -83,7 +82,7 @@ for e in ESC:
     aporte0 = k_sed * M0['mejor'] / (Q * 86400) * 1000
     a365 = k_sed * M0['mejor'] * math.exp(-k_sed * 365) / (Q * 86400) * 1000
     f365 = next(f for f in filas if f['dia'] >= 364)
-    res.append({'id': e['id'], 'nombre': e['nombre'], 'masa_retenida_t': M0['mejor'] / 1000, 'vida_media_anios': e['vida_media_anios'], 'ancla': e['ancla'],
+    res.append({'id': e['id'], 'nombre': e['nombre'], 'masa_retenida_t': M0['mejor'] / 1000, 'masa_retenida_p05_t': M0['p05'] / 1000, 'masa_retenida_p95_t': M0['p95'] / 1000, 'vida_media_anios': e['vida_media_anios'], 'ancla': e['ancla'],
                 'aporte_inicial': aporte0, 'aporte_un_anio': a365, 'mn_un_anio': f365[e['id']],
                 'veces_fondo_un_anio': f365[e['id']] / f365['base'],
                 'dias_bajo_umbral': d_umbral, 'sobre_umbral_un_anio': bool(f365[e['id']] > UMB_LARGO),

@@ -447,7 +447,8 @@ def construir_evento():
         km0 = km_nodo.get(tr["de"])          # los afluentes no están sobre el cauce principal
         km = None if km0 is None else round(km0 + (i + 0.5) / nx * tr["largo_m"] / 1000, 2)
         puntos.append(dict(id=pc.get("punto_sma", pc.get("id")), nombre=pc["nombre"], corto=pc["corto"], tramo=tid, celda=i,
-                           km=km, con_datos="punto_sma" in pc))
+                           km=km, con_datos="punto_sma" in pc,
+                           **({"mezcla": {k: pc["mezcla"][k] for k in ("desde", "beta")}} if pc.get("mezcla") else {})))
 
     # ---- mediciones (desde el 20-11) y línea base 2026 antes del evento
     PARS = {"mn": "laboratorio", "cu": "laboratorio", "so4": "laboratorio", "ph": "terreno", "ce": "terreno",

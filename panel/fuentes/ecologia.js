@@ -28,6 +28,7 @@ function evidence(key){
  return {rows,pre,lo,hi,mid,worst,latest:rows.at(-1),status};
 }
 function recovery(){
+ window.resumenRec?.(chem,point);
  if(chem!=='mn')projection=false;
  const m=evidence(chem),ph=chem==='ph',dayOf=r=>r.t.slice(0,10);
  const labels={pre:t('Antes del derrame','Before the spill','Antes do derramamento'),high:t('Sobre el rango previo','Above the previous range','Acima da faixa anterior'),low:t('Por debajo del rango previo','Below the previous range','Abaixo da faixa anterior'),in:ph?t('Dentro del rango previo','Within the previous range','Dentro da faixa anterior'):t('Dentro o por debajo del rango previo','Within or below the prior range','Dentro ou abaixo da faixa anterior'),na:t('Sin muestra','No sample','Sem amostra')};
@@ -134,7 +135,7 @@ function projectionView(){
  const bname=jm?t('Sin el derrame','Without the spill','Sem o derramamento'):t('Nivel previo','Previous level','Nível anterior');
  const title=t('¿Cómo cambia la calidad del agua?','How does water quality change?','Como muda a qualidade da água?');
  txt('#titulo-duracion',title);
- txt('#nota-duracion',sim?t('El modelo supone que las descargas terminaron el 20 de diciembre de 2026 a las 23:51. Para saber si el río se recuperó hacen falta nuevas muestras y estudios de la vida acuática.','The model assumes discharges stopped on 20 December 2026 at 23:51. Recovery requires confirmation from water samples and ecological surveys.','O modelo supõe que os despejos terminaram em 20 de dezembro de 2026 às 23h51. É preciso confirmar a recuperação com amostras e estudos da vida aquática.'):t('Estas son las mediciones disponibles. Para este parámetro no hay una proyección de recuperación.','These are the available measurements. No recovery projection is available for this indicator.','Estas são as medições disponíveis. Não há projeção de recuperação para este parâmetro.'));
+ txt('#nota-duracion',sim?t('La proyección supone que no hay nuevos vertidos desde el 22 de diciembre de 2026 a las 06:00. Para saber si el río se recuperó hacen falta nuevas muestras y estudios de la vida acuática.','The model assumes discharges stopped on 20 December 2026 at 23:51. Recovery requires confirmation from water samples and ecological surveys.','O modelo supõe que os despejos terminaram em 20 de dezembro de 2026 às 23h51. É preciso confirmar a recuperação com amostras e estudos da vida aquática.'):t('Estas son las mediciones disponibles. Para este parámetro no hay una proyección de recuperación.','These are the available measurements. No recovery projection is available for this indicator.','Estas são as medições disponíveis. Não há projeção de recuperação para este parâmetro.'));
  txt('[data-sub="du-meses"]',t('Por fecha','By date','Por data'));
  txt('#curva-detalle',t('Consultar muestras y cálculos','Samples and calculations','Amostras e cálculos'));
  $('#tecnico').hidden=!sim;$('#du-anio').hidden=!jm;
@@ -154,6 +155,7 @@ function projectionView(){
  <button type="button" id="rd-next" aria-label="${next}">›</button></div>
  <label class="rd-month">${t('Ir a','Jump to','Ir para')} <select id="rd-month">${months.map(m=>opt(m,mon(m),'')).join('')}</select></label>
  <span class="rd-source">${sim?modelTitle():t('Muestras de la SMA','SMA samples','Amostras da SMA')}</span></div>
+ ${sim?`<div class="rx-after ritmo-incierto"><b>${t('El ritmo de descenso es incierto.','The rate of decline is uncertain.','O ritmo de queda é incerto.')}</b> ${t('Se calculó con '+r.n+' días de muestras, del 8 al 18 de diciembre, y no se puede descartar que el nivel se mantuviera estable (p = '+n(r.p_valor,2)+'). El manganeso podría bajar más lento que en estas curvas o no bajar. Las fechas son orientativas.','It was estimated from '+r.n+' days of samples, December 8–18, and a stable level cannot be ruled out (p = '+n(r.p_valor,2)+'). Manganese could fall more slowly than these curves, or not at all. Dates are indicative.','Foi calculado com '+r.n+' dias de amostras, de 8 a 18 de dezembro, e não se pode descartar que o nível tenha ficado estável (p = '+n(r.p_valor,2)+'). O manganês pode cair mais devagar que nestas curvas ou não cair. As datas são indicativas.')}</div>`:''}
  <div class="rd-grid"><div class="rd-graph">
  <div class="rd-cap"><b>${labName(chem)}${unit(chem)}</b><span>${guide}</span></div>
  <div class="rd-plot" id="rd-plot">
@@ -294,17 +296,19 @@ function previewCoast(p,h){
  if(!window.coastMode||p==='mn'){coastPanel.hidden=true;coastPanel.replaceChildren();return}
  coastPanel.hidden=false;
  const pH=p==='ph',river=window.aguaRio(p,h,216.72);
- coastPanel.innerHTML=`<strong>${names()[p]} · Llolleo</strong><span>${t('Maipo antes de la mezcla','River before mixing','Rio antes da mistura')}<b>${conc(river,p)}</b></span>${pH?'':[1,5,10,20].map(k=>`<span>${k} km · +${n(Rutas.params(k,0).lag,1)} h<b>${conc(offshore(p,h,k),p)}</b></span>`).join('')}<small>${pH?t('El pH corresponde al agua dulce. El pH marino requiere datos de la química del agua de mar.','The pH shown is freshwater pH. Marine pH requires seawater chemistry data.','O pH é da água doce. O pH marinho requer dados químicos da água do mar.'):t('Escenario de mezcla en el mar a la hora elegida. Las distancias muestran el aporte adicional del río sobre su nivel inicial. Se suponen una corriente de 0,15 m/s y 5 m de profundidad. Sin dirección ni ubicación de playas.','Mixing scenario at the selected time. Values offshore show the additional river contribution above its initial level, with a current of 0.15 m/s and 5 m depth. No direction or beach locations.','Cenário de mistura na hora selecionada. Mostra o aporte adicional acima do nível inicial do rio, com corrente de 0,15 m/s e 5 m de profundidade. Sem direção ou localização de praias.')}</small>`;
+ coastPanel.innerHTML=`<strong>${names()[p]} · Llolleo</strong><span>${t('Maipo antes de la mezcla','River before mixing','Rio antes da mistura')}<b>${conc(river,p)}</b></span>${pH?'':[1,5,10,20].map(k=>`<span>${k} km · +${n(Rutas.params(k,0).lag,1)} h<b>${conc(offshore(p,h,k),p)}</b></span>`).join('')}<small>${pH?t('No hay mediciones de pH en Llolleo ni en el mar.','There are no pH measurements at Llolleo or at sea.','Não há medições de pH em Llolleo nem no mar.'):t('Escenario de mezcla en el mar a la hora elegida. Las distancias muestran el aporte adicional del río sobre su nivel inicial. Se suponen una corriente de 0,15 m/s y 5 m de profundidad. Sin dirección ni ubicación de playas.','Mixing scenario at the selected time. Values offshore show the additional river contribution above its initial level, with a current of 0.15 m/s and 5 m depth. No direction or beach locations.','Cenário de mistura na hora selecionada. Mostra o aporte adicional acima do nível inicial do rio, com corrente de 0,15 m/s e 5 m de profundidade. Sem direção ou localização de praias.')}</small>`;
 }
 
 
 const cache=new Map(),waters={mn:water};
 function dataFor(p){
+ if(p==='ph')return [];
  if(!waters[p])waters[p]=[...stations.map(s=>s.km),216.72].map(k=>Array.from({length:water[0].length},(_,h)=>window.aguaRio(p,h,k)));
  if((p==='cu'||p==='so4')&&!waters[p][10])waters[p][10]=Array.from({length:water[0].length},(_,h)=>offshore(p,h,5));
  return waters[p];
 }
 function peakAt(idx,p=chem){
+ if(p==='ph')return idx===0?phDGA:null;
  const key='peak-'+p+'-'+idx;
  if(cache.has(key))return cache.get(key);
  const list=dataFor(p)[idx]||[],base=idx===10&&p==='mn'?seaStart:start;
@@ -317,10 +321,11 @@ function peakAt(idx,p=chem){
  const o=imax<0?null:{idx,v:list[imax],from:base+imax*hr,min:list[imin],max:list[imax],minAt:base+imin*hr,maxAt:base+imax*hr};
  cache.set(key,o);return o
 }
+// El pH de las fichas es el que midió la DGA en Los Almendros, el único de los nueve sitios con lecturas.
+const phDGA=(()=>{const s=D.dga_lecturas.filter(r=>Number.isFinite(r.ph)&&parse(r.t)>=start&&parse(r.t)<=end),a=d3.least(s,r=>r.ph),b=d3.greatest(s,r=>r.ph);return {idx:0,v:b.ph,from:start,min:a.ph,max:b.ph,minAt:parse(a.t),maxAt:parse(b.t)}})();
 const chosenPeak=cols=>chem==='ph'?d3.greatest(cols,o=>Math.max(6.5-o.min,o.max-9)):d3.greatest(cols,o=>o.max);
 const cuFrac=D.fraccion_disuelta.find(x=>x.metal==='Cobre'&&x.punto.includes('RM-LA'));
 const cuRef=.960*Math.exp(.9422*Math.log(123)-1.7)/1000;
-const dgaLow=d3.least(D.dga_lecturas.filter(r=>Number.isFinite(r.ph)&&parse(r.t)>=start&&parse(r.t)<=end),r=>r.ph);
 function screen(o,p){
  if(!o||o.idx>=9)return {level:'na',desc:''};
  const f=p==='cu'?cuFrac:p==='mn'?fraction:null;
@@ -335,11 +340,11 @@ const times=(o,p)=>p==='ph'?t('Mín. ','Min. ','Mín. ')+stamp(o.minAt)+'<br>'+t
 function allPeaks(o){
  if(!o||o.idx>=9)return '';
  const i=o.idx;
- return '<div class="peak-strip"><div><strong>'+place(i)+'</strong> · '+t('Máximos del agua y extremos de pH. Pueden ocurrir a horas distintas.','Water peaks and pH extremes can occur at different times.','Os máximos na água e os extremos de pH podem ocorrer em horários diferentes.')+'</div><div class="peak-four">'+['mn','cu','so4','ph'].map(p=>{
-  const z=peakAt(i,p);if(!z)return '';
+ return '<div class="peak-strip"><div><strong>'+place(i)+'</strong> · '+t('Máximos simulados de los metales y el sulfato, y extremos del pH medido. Pueden ocurrir a horas distintas.','Simulated peaks for metals and sulfate, and extremes of measured pH. They can occur at different times.','Máximos simulados dos metais e do sulfato, e extremos do pH medido. Podem ocorrer em horários diferentes.')+'</div><div class="peak-four">'+['mn','cu','so4','ph'].map(p=>{
+  const z=peakAt(i,p);if(!z)return p==='ph'?'<div class="peak-cell na"><span>pH</span><strong>—</strong><small>'+t('Sin medición de pH','No pH measurement','Sem medição de pH')+'</small></div>':'';
   const b=screen(z,p);
   return '<div class="peak-cell '+b.level+'"><span>'+labName(p)+'</span><strong>'+reading(z,p)+'</strong><small>'+times(z,p)+'</small><b>'+b.desc+'</b>'+(b.f?'<small>'+t('Disuelto','Dissolved','Dissolvido')+' '+number(b.lo)+'–'+number(b.hi)+' mg/L</small>':'')+(b.limit?'<small>Ref. '+n(b.limit,5)+' mg/L</small>':'')+'</div>'
- }).join('')+'</div>'+(i===0&&dgaLow&&dgaLow.ph<6.5?'<div class="peak-dga"><b>'+t('Medición DGA','DGA measurement','Medição DGA')+' · pH '+number(dgaLow.ph)+'</b> · '+stamp(parse(dgaLow.t))+t('. La simulación no reprodujo esta caída.','. The model missed this drop.','. A simulação não reproduziu essa queda.')+'</div>':'')+'</div>'
+ }).join('')+'</div>'+'</div>'
 }
 
 function labAverage(idx,hours=96){
@@ -382,7 +387,7 @@ const effectNames=()=>({regional:t('Contacto sin confirmar','Contact unconfirmed
  maybe:t('Posible riesgo','Possible risk','Possível risco'),
  under:t('Por debajo del ensayo','Below the test level','Abaixo do ensaio'),
  low:chem==='ph'?t('Dentro del rango','Within range','Dentro da faixa'):t('Bajo la referencia','Below the benchmark','Abaixo da referência'),
- na:t('Sin estimación local','No local estimate','Sem estimativa local')
+ na:chem==='ph'?t('Sin medición','No measurement','Sem medição'):t('Sin estimación local','No local estimate','Sem estimativa local')
 });
 const cuStudies={
  'Cyprinus carpio':[.661,'De Boeck et al. (2004)','https://pubmed.ncbi.nlm.nih.gov/15550275/'],
@@ -398,6 +403,7 @@ function waterEvidence(q,pk){
  if(!pk){
   if(q.locality)return na(t('Sin muestra en Las Cruces','No sample at Las Cruces','Sem amostra em Las Cruces'),t('El registro corresponde a Las Cruces. Se desconoce a qué concentración estuvo expuesta la especie en esa playa.','Exposure at the Las Cruces beach is unknown.','Não se conhece a exposição nessa praia de Las Cruces.'));
   if(chem==='ph'&&q.z.includes('C'))return na(t('Sin pH marino','No coastal pH','Sem pH marinho'),t('El pH del río cambia al mezclarse con el mar. Falta medirlo donde vive esta especie.','The river pH changes after mixing. Local seawater measurements are needed.','O pH muda quando a água se mistura ao mar. Falta medi-lo no habitat da espécie.'));
+  if(chem==='ph'&&(q.p.length||q.z.includes('E')))return na(t('Sin datos en su sitio','No data at its site','Sem dados no local'),t('No hay mediciones de pH en los puntos donde se registró esta especie. De los nueve sitios del Mapocho, solo Los Almendros tiene lecturas de la DGA.','There are no pH measurements at the sites where this species was recorded. Of the nine Mapocho sites, only Los Almendros has DGA readings.','Não há medições de pH nos pontos onde esta espécie foi registrada. Dos nove locais do Mapocho, só Los Almendros tem leituras da DGA.'));
   return na(t('Sin ubicación precisa','No precise location','Sem local preciso'),t('El inventario registra su presencia, pero no permite asociarla a un punto con una estimación del agua.','The inventory does not locate this organism at a modeled site.','O registro não identifica um ponto com estimativa da água.'));
  }
  if(pk.idx>=9){
@@ -406,12 +412,12 @@ function waterEvidence(q,pk){
  }
  const b=screen(pk,chem), high=b.level==='high',mid=b.level==='mid';
  const x=place(pk.idx);
- const where=x+' · '+reading(pk,chem)+' · '+(chem==='ph'?t('pH simulado','modeled pH','pH simulado'):stamp(pk.maxAt))+'. ';
+ const where=x+' · '+reading(pk,chem)+' · '+(chem==='ph'?t('pH medido por la DGA','pH measured by DGA','pH medido pela DGA'):stamp(pk.maxAt))+'. ';
  const direct=drinks?t('Pudo exponerse al beber o alimentarse. Se desconoce la cantidad ingerida.','Exposure through water or food was possible. Intake is unknown.','Pode ter havido exposição pela água ou pelos alimentos. A dose ingerida é desconhecida.'):t('Las raíces pudieron entrar en contacto con el agua. Se desconoce cuánto absorbió la planta.','Roots could have contacted the water. Uptake is unknown.','As raízes podem ter tido contato com a água. A absorção é desconhecida.');
  const comparison=b.f?t('En el máximo, la parte disuelta se estima entre ','At the peak, the estimated dissolved portion is ','No pico, a parte dissolvida é estimada entre ')+number(b.lo)+' '+t('y','to','e')+' '+number(b.hi)+' mg/L. '+t('La referencia para vida acuática es ','The aquatic benchmark is ','A referência para a vida aquática é ')+n(b.limit,5)+' mg/L.':chem==='so4'?t('La referencia ambiental del tramo es ','The reach benchmark is ','A referência ambiental do trecho é ')+number(b.limit)+' mg/L. '+t('Un máximo aislado no mide la toxicidad para esta especie ni determina incumplimiento.','A peak alone does not establish toxicity for this species or a violation.','Um pico isolado não determina toxicidade para a espécie nem infração.'):t('La referencia para la vida acuática es de 6,5 a 9.','The aquatic life range is 6.5 to 9.','A faixa para a vida aquática é de 6,5 a 9.');
  if(!aquatic)return answer('contact',drinks?t('Por agua o alimento','Water or food','Água ou alimento'):t('Por las raíces','Through roots','Pelas raízes'),direct,where+comparison);
  if(chem==='so4'&&high)return answer('water',t('Sulfato elevado','Elevated sulfate','Sulfato elevado'),where+comparison);
- if(chem==='ph'&&pk.idx===0&&dgaLow?.ph<6.5)return answer('signal',t('Acidez medida por la DGA','Acidity measured by DGA','Acidez medida pela DGA'),t('En Los Almendros la DGA registró un pH de ','At Los Almendros the DGA recorded pH ','Em Los Almendros a DGA registrou pH ')+number(dgaLow.ph)+t('. Esa acidez pudo afectar a la especie si estaba presente.','. This acidity could have harmed the species if present.','. Essa acidez poderia afetar a espécie se estivesse presente.'),comparison);
+ if(chem==='ph'&&pk.min<6.5)return answer('signal',t('Acidez medida por la DGA','Acidity measured by DGA','Acidez medida pela DGA'),t('En Los Almendros la DGA registró un pH de ','At Los Almendros the DGA recorded pH ','Em Los Almendros a DGA registrou pH ')+number(pk.min)+t('. Esa acidez pudo afectar a la especie si estaba presente.','. This acidity could have harmed the species if present.','. Essa acidez poderia afetar a espécie se estivesse presente.'),comparison);
  let more=where+comparison;
  const study=chem==='cu'&&cuStudies[q.n];
  if(study){
@@ -472,8 +478,8 @@ function profile(q,st){
  const note=q.s.includes('bay')?t('Registro del sector de San Antonio, sin ubicación en una playa específica.','San Antonio area record, not tied to a specific beach.','Registro da região de San Antonio, sem uma praia específica.'):q.z.includes('R')&&!q.p.length?t('El registro del Mapocho no identifica una de las nueve estaciones.','The Mapocho record is not tied to one of the nine sites.','O registro no Mapocho não indica uma das nove estações.'):'';
  return `<div class="ec-profile" style="--accent:${colors[q.g]}"><div class="ec-info"><div class="ec-title">${icon(q)}<div><strong>${q.c||q.n}</strong><em>${q.c?q.n:groups()[q.g]}${q.order?' · '+q.order:''}</em></div></div>
  ${verdict(q,cols)}<p>${pathway(q)}</p><div class="ec-refs">${q.s.map(s=>link(refs[s])).join(' ')+(q.n==='Perumytilus purpuratus'?link(pubs[4]):'')}</div></div>
- <div class="ec-water"><b>${chem==='ph'?t('pH mínimo y máximo simulados','Modeled pH minimum and maximum','pH mínimo e máximo simulados'):(cols[0]?.idx===10&&chem==='mn'?t('Manganeso disuelto','Dissolved manganese','Manganês dissolvido'):labName(chem))+' · '+t('máximo horario simulado','modeled hourly peak','máximo horário simulado')}</b>
- ${lines}<small>${note} ${cols.some(o=>o.idx===9)?t('La cifra corresponde al río antes de mezclarse con el mar.','The Maipo freshwater inflow is a reference for the wetland.','No estuário, usa-se como referência o fluxo de água doce do Maipo.'):''} ${q.locality?t('Sin estimación local para Las Cruces.','No site estimate for Las Cruces.','Sem estimativa local para Las Cruces.'):cols.some(o=>o.idx===10)&&chem==='mn'?t('Es el máximo de la zona marina, sin asignarlo a una playa.','This is the marine area peak, not a beach value.','É o máximo de toda a área marinha, sem atribuição a uma praia.'):''}</small></div></div>${allPeaks(chosenPeak(cols))}`
+ <div class="ec-water"><b>${chem==='ph'?t('pH mínimo y máximo medidos','Measured pH minimum and maximum','pH mínimo e máximo medidos'):(cols[0]?.idx===10&&chem==='mn'?t('Manganeso disuelto','Dissolved manganese','Manganês dissolvido'):labName(chem))+' · '+t('máximo horario simulado','modeled hourly peak','máximo horário simulado')}</b>
+ ${lines||(chem==='ph'?'<div class="ec-loc"><b>—</b></div>':'')}<small>${note} ${cols.some(o=>o.idx===9)?t('La cifra corresponde al río antes de mezclarse con el mar.','The Maipo freshwater inflow is a reference for the wetland.','No estuário, usa-se como referência o fluxo de água doce do Maipo.'):''} ${q.locality?t('Sin estimación local para Las Cruces.','No site estimate for Las Cruces.','Sem estimativa local para Las Cruces.'):cols.some(o=>o.idx===10)&&chem==='mn'?t('Es el máximo de la zona marina, sin asignarlo a una playa.','This is the marine area peak, not a beach value.','É o máximo de toda a área marinha, sem atribuição a uma praia.'):''}</small></div></div>${allPeaks(chosenPeak(cols))}`
 }
 
 const menus={};
@@ -508,22 +514,22 @@ const riverFilter=st.zone==='R'||st.zone==='X';at('site-wrap').hidden=!riverFilt
   const pageCount=Math.max(1,Math.ceil(rows.length/take));st.page=Math.min(pageCount-1,st.page);
   const show=rows.slice(take*st.page,take*(st.page+1));
   const q=show.find(q=>q.n===st.selected)||show[0];st.selected=q?.n||'';
-  at('summary').innerHTML=q?`<span>${t('Cada ficha muestra el máximo simulado en el agua entre el 24 de noviembre y el 22 de diciembre de 2026. En el pH se muestran ambos extremos. Para confirmar daño se necesitan observaciones en terreno.','Cards show water peaks or both pH extremes from November 24 to December 22, 2026. Confirming harm requires field observations.','Cada ficha mostra o máximo simulado na água ou os dois extremos do pH de 24 de novembro a 22 de dezembro de 2026. Para confirmar danos é preciso observar em campo.')}</span>`:`<span>${t('No hay registros para esta combinación.','No matching records.','Sem registros para esta combinação.')}</span>`;
+  at('summary').innerHTML=q?`<span>${t('Cada ficha muestra el máximo simulado en el agua entre el 24 de noviembre y el 22 de diciembre de 2026. En el pH se muestran los extremos que midió la DGA en Los Almendros. Para confirmar daño se necesitan observaciones en terreno.','Cards show simulated water peaks from November 24 to December 22, 2026. For pH they show the extremes measured by the DGA at Los Almendros. Confirming harm requires field observations.','Cada ficha mostra o máximo simulado na água de 24 de novembro a 22 de dezembro de 2026. Para o pH mostra os extremos medidos pela DGA em Los Almendros. Para confirmar danos é preciso observar em campo.')}</span>`:`<span>${t('No hay registros para esta combinación.','No matching records.','Sem registros para esta combinação.')}</span>`;
   at('detail').innerHTML=q?profile(q,st):'';
   at('grid').innerHTML=show.map(v=>{
    const valid=sitesFor(v,st);
    const peak=chosenPeak(valid.map(i=>peakAt(i)).filter(Boolean));
    const assessment=waterEvidence(v,peak);const tag=v.z.split('').map(x=>opts[x]).join(' · ');
-   const where=v.locality?'Las Cruces':peak?place(peak.idx):t('Sin punto preciso','No precise site','Sem local preciso');
+   const where=v.locality?'Las Cruces':peak?place(peak.idx):chem==='ph'?'pH':t('Sin punto preciso','No precise site','Sem local preciso');
    return `<button type="button" class="bi-c ec-card" style="--accent:${colors[v.g]}" data-spec="${taxa.indexOf(v)}" aria-pressed="${v===q}" title="${tag}">
    ${icon(v)}<strong>${v.c||v.n}</strong><em>${v.c?v.n:v.order||gs[v.g]}</em>
    <div class="answer-bio"><span class="bio-chip ${assessment.key}">${assessment.label}</span><small>${assessment.short}</small></div>
-   <div class="water-bio">${where}<b>${peak?(chem==='ph'?'pH ':'')+reading(peak,chem):t('Sin valor local','No local value','Sem valor local')}</b>${peak&&chem!=='ph'?'<small>'+stamp(peak.maxAt)+'</small>':''}</div></button>`
+   <div class="water-bio">${where}<b>${peak?(chem==='ph'?'pH ':'')+reading(peak,chem):chem==='ph'?'—':t('Sin valor local','No local value','Sem valor local')}</b>${peak&&chem!=='ph'?'<small>'+stamp(peak.maxAt)+'</small>':''}</div></button>`
   }).join('');
   at('pages').innerHTML=rows.length?`<span>${t('Registros','Records','Registros')} ${st.page*take+1}–${st.page*take+show.length} / ${rows.length}</span><span>${names()[chem]} · ${chem!=='mn'&&st.zone==='C'?(chem==='ph'?t('sin modelo marino','no marine model','sem modelo marinho'):t('mezcla a 5 km','mixing at 5 km','mistura a 5 km')):chem==='ph'?t('mín. y máx.','min. and max.','mín. e máx.'):st.zone==='L'?t('sin serie local','no site data','sem série local'):st.zone==='C'?t('disuelto','dissolved','dissolvido'):chem==='so4'?'SO₄':'total'}${chem==='ph'||st.zone==='L'?'':' · '+t('máximo horario','hourly peak','máximo horário')}</span><div><button type="button" data-dir="-1" ${st.page===0?'disabled':''}>← ${t('Anterior','Previous','Anterior')}</button> <button type="button" data-dir="1" ${st.page+1===pageCount?'disabled':''}>${t('Siguiente','Next','Próximo')} →</button></div>`:'';
   at('csv').disabled=!rows.length;
   at('csv').onclick=()=>{
-   const csv=[['nombre_local','taxon','grupo','zonas_R_Mapocho_E_humedal_C_costa','punto_de_referencia','parametro','maximo_simulado','unidad','hora_maximo_Chile','pH_minimo','hora_minimo_Chile','evaluacion_simulada','motivo','efecto_observado','referencias'],...rows.flatMap(v=>(sitesFor(v,st).length?sitesFor(v,st):[-1]).map(i=>{
+   const csv=[['nombre_local','taxon','grupo','zonas_R_Mapocho_E_humedal_C_costa','punto_de_referencia','parametro',chem==='ph'?'maximo_medido':'maximo_simulado','unidad','hora_maximo_Chile','pH_minimo','hora_minimo_Chile',chem==='ph'?'evaluacion':'evaluacion_simulada','motivo','efecto_observado','referencias'],...rows.flatMap(v=>(sitesFor(v,st).length?sitesFor(v,st):[-1]).map(i=>{
     const a=i<0?null:peakAt(i),ev=waterEvidence(v,a);
     return [v.c,v.n,gs[v.g],v.z,i<0?'':place(i),chem==='mn'&&i===10?'mn_dis':chem,a?.max??'',unit(chem).trim(),a?new Date(a.maxAt).toISOString().slice(0,16):'',chem==='ph'&&a?a.min:'',chem==='ph'&&a?new Date(a.minAt).toISOString().slice(0,16):'',ev.label,ev.short+' · '+ev.reason,'Sin confirmar',v.s.map(s=>refs[s][1]).join(' | ')]
    }))].map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(';')).join('\r\n');
@@ -552,7 +558,7 @@ function agro(){
  const paint=()=>{
   const v=rows.find(o=>o.codigo===$('#eco-channel').value);
   const m=D.canales.find(o=>o.nombre===v.toma),k=m?.km_rio;
-  const sim=chem==='mn'?v.mn_total_mg_L:k==null?null:window.aguaRio(chem,(end-start)/hr-v.tiempo_h,k);
+  const sim=chem==='mn'?v.mn_total_mg_L:k==null||chem==='ph'?null:window.aguaRio(chem,(end-start)/hr-v.tiempo_h,k);
   $('#ec-field').innerHTML=`<div class="ec-sedgrid"><div><span>${t('Distancia desde la toma','Distance from intake','Distância da captação')} · ${v.toma}</span><strong>${n(v.km_desde_toma,2)} km</strong>${n(v.tiempo_h,1)} h · ${n(v.velocidad_m_s,2)} m/s</div><div><span>${labName(chem)}</span><strong>${conc(sim)}</strong>${t('Referencia de riego','Irrigation reference','Referência para irrigação')} · ${chem==='ph'?'5,5–9':chem==='so4'?'250 mg/L':'0,2 mg/L'}</div><div><span>${t('¿Llegó al cultivo?','Did it reach crops?','Chegou às culturas?')}</span><strong>${t('Sin confirmar','Unconfirmed','Sem confirmação')}</strong>${v.toma==='Las Mercedes'?t('Las Mercedes cerró el 19 de diciembre.','Las Mercedes closed on December 19.','Las Mercedes fechou em 19 de dezembro.'):t('Se necesitan registros de apertura y riego.','Intake and irrigation records are needed.','São necessários registros de captação e irrigação.')}</div></div><p>${t('El cálculo supone que el agua circuló sin diluirse. Para evaluar los efectos en cultivos se necesitan análisis del suelo y de los productos cosechados.','The estimate assumes no dilution. Assessing uptake requires soil and edible tissue samples.','O cálculo supõe circulação sem diluição. Para avaliar a absorção é preciso analisar o solo e as partes comestíveis.')}</p>`
  };
  $('#eco-channel').onchange=paint;paint();
@@ -607,7 +613,7 @@ function references(){
  <div><b>${t('Estudios de referencia','Research','Artigos')}</b>${pubs.slice(1).map(link).join('')}</div></div>
  <p>${t('El trabajo en el Mapocho documenta organismos y microfibras, no efectos del manganeso. Los ensayos muestran que la química del agua modifica la respuesta al metal. Los estudios de aves y moluscos analizan tejidos. El caso del Animas ilustra el papel de los sedimentos, sin trasladar sus plazos al Mapocho.','The Mapocho paper documents organisms and microfibres. Water chemistry affects responses to manganese. Bird and shellfish papers consider tissue levels. The Animas study illustrates sediment processes without transferring its time scale to the Mapocho.','O artigo do Mapocho documenta organismos e microfibras. A química da água altera a resposta ao manganês. Estudos de aves e moluscos examinam os tecidos. O caso do Animas ilustra o papel dos sedimentos sem transferir os prazos ao Mapocho.')}</p>`;
  $('#bio-met').innerHTML=`<p>${t('Las fichas reúnen registros históricos, incluidos organismos identificados solo por género o familia. Se agruparon sinónimos y se conservaron los sitios con presencia registrada. La coincidencia entre ambientes se basa en el nombre científico y no demuestra un desplazamiento.','The cards consolidate historical records, including genus and family determinations. Shared names do not prove movement between sites.','As fichas reúnem registros históricos, inclusive de gênero ou família. Um nome em dois ambientes não comprova deslocamento.')}</p>
- <p>${t('Para cada uno de los nueve sitios del Mapocho se examina la misma serie horaria del mapa. La ficha destaca el mayor valor de manganeso total, cobre total o sulfato entre los puntos con registro de la especie. Para el pH se indican ambos extremos del sitio que más se aleja del centro de la banda. Si un máximo se repite se informa la primera hora. Los máximos de sustancias distintas pueden ocurrir en momentos diferentes y no se suman.','For each of nine Mapocho sites, the hourly map series is scanned. Cards show the highest total manganese, total copper or sulfate among recorded sites, or both pH extremes at the site furthest from the midpoint of the range. Ties use the first hour. Peaks can occur at different times and are never added.','Em cada um dos nove locais usamos a série horária do mapa. A ficha destaca o maior valor de manganês total, cobre total ou sulfato entre os registros da espécie. Para o pH mostra os dois extremos do local mais distante do centro da faixa. Em caso de empate vale a primeira hora. Os picos podem ocorrer em momentos diferentes e não são somados.')}</p>
+ <p>${t('Para cada uno de los nueve sitios del Mapocho se examina la misma serie horaria del mapa. La ficha destaca el mayor valor de manganeso total, cobre total o sulfato entre los puntos con registro de la especie. Para el pH se indican los extremos medidos por la DGA en Los Almendros, porque el modelo no reproduce la acidez medida. Si un máximo se repite se informa la primera hora. Los máximos de sustancias distintas pueden ocurrir en momentos diferentes y no se suman.','For each of nine Mapocho sites, the hourly map series is scanned. Cards show the highest total manganese, total copper or sulfate among recorded sites, among them. For pH they show the extremes measured by the DGA at Los Almendros, because the model misses the measured acidity. Ties use the first hour. Peaks can occur at different times and are never added.','Em cada um dos nove locais usamos a série horária do mapa. A ficha destaca o maior valor de manganês total, cobre total ou sulfato entre os registros da espécie. Para o pH mostra os extremos medidos pela DGA em Los Almendros, porque o modelo não reproduz a acidez medida. Em caso de empate vale a primeira hora. Os picos podem ocorrer em momentos diferentes e não são somados.')}</p>
  <div class="met-eq">Cₘₐₓ(s) = maxₜ C(s,t) &nbsp; · &nbsp; C₍dis₎ ≈ Cₘₐₓ × [P₁₀, P₉₀]</div>
  <p>${t('El color compara el agua con una referencia de agua dulce. Para los metales se aplican las fracciones disueltas de Junta Molina al máximo total. Los percentiles 10 y 90 son 75,5 % y 94,8 % en manganeso (35 pares), y 2,08 % y 82,3 % en cobre (15 pares). Son dos escenarios. En rojo, ambos alcanzan la referencia. En amarillo, solo el alto. En verde, ninguno. Un pico bajo no descarta efectos prolongados. La concentración en el agua no determina la dosis que recibió una especie.','Water colors use freshwater benchmarks. Dissolved fractions from Junta Molina are applied to each total peak. The 10th and 90th percentiles are 75.5% and 94.8% for Mn (35 pairs), 2.08% and 82.3% for Cu (15 pairs). Both reach the benchmark in red, only the upper one in yellow, neither in green. Low peaks cannot exclude longer effects. Water levels do not determine individual doses.','As cores comparam a água com referências de água doce. Multiplicamos o pico total pelas frações dissolvidas de Junta Molina. Percentis 10 e 90 de 75,5% e 94,8% para Mn (35 pares) e 2,08% e 82,3% para Cu (15 pares). Em vermelho ambos atingem a referência, em amarelo apenas o maior, em verde nenhum. Picos baixos não descartam efeitos prolongados. A água não determina a dose individual.')}</p>
  <p>${t('Con una dureza supuesta de 123 mg/L de CaCO₃, se usan referencias exploratorias de corto plazo para los metales disueltos. Para manganeso se usan 7,98 mg/L y para cobre, 0,960 × exp(0,9422 × ln(123) − 1,700) / 1000 mg/L. El pH se compara con 6,5–9. El sulfato se contrasta con 150 mg/L en MP-1 y 380 mg/L en MP-2. Estas comparaciones con máximos no evalúan cumplimiento normativo ni predicen mortalidad.','Exploratory dissolved metal benchmarks assume hardness of 123 mg/L as CaCO₃. Mn uses 7.98 mg/L and Cu uses 0.960 × exp(0.9422 × ln(123) − 1.700) / 1000 mg/L. The pH range is 6.5–9. Sulfate is compared with 150 mg/L in MP-1 and 380 mg/L in MP-2. Peaks cannot determine compliance or predict deaths.','Com dureza suposta de 123 mg/L de CaCO₃, usamos referências de curto prazo de 7,98 mg/L para Mn dissolvido e 0,960 × exp(0,9422 × ln(123) − 1,700) / 1000 mg/L para Cu dissolvido. A faixa de pH é de 6,5 a 9. Para sulfato usamos 150 mg/L em MP-1 e 380 mg/L em MP-2. Picos não determinam conformidade legal nem mortalidade.')} ${[['Mn · CCME','https://ccme.ca/en/res/2019-manganese-cwqg-scd-1601-en.pdf'],['Cu · Alaska DEC','https://dec.alaska.gov/media/16255/sonafrank-copper-and-aquatic-life-criteria.pdf#page=5'],['pH · EPA','https://www.epa.gov/sites/default/files/2018-10/documents/quality-criteria-water-1986.pdf#page=233'],['SO₄ · D.S. 53','https://www.bcn.cl/leychile/Navegar?idNorma=1063954&idParte=0']].map(link).join(' · ')}</p>
@@ -643,10 +649,11 @@ window.compararRio=(km,h,par,vista)=>{
  inMap.querySelectorAll('[data-chem]').forEach(b=>{
  const p=b.dataset.chem,v=window.aguaRio(p,h,km);
  b.querySelector('b').textContent=['mar','red'].includes(vista)?'':conc(v,p);
- b.style.setProperty('--chip',window.ESCALA.color(p,v,p==='so4'?250:p==='ph'?9:.2))
+ b.style.setProperty('--chip',v==null?'#8d9ca5':window.ESCALA.color(p,v,p==='so4'?250:p==='ph'?9:.2))
  })
 };
 function cards(){
+ window.verNovedades(chem);
  const mm=D.mediciones.filter(o=>o.param===chem&&o.punto==='RM-LA'&&o.t>='2026-11-25');
  const peak=(chem==='ph'?d3.least:d3.greatest)(mm,z=>z.valor);
  const note=t('Junta Molina · ','Junta Molina · ','Junta Molina · ')+(chem==='ph'?t('Mínimo medido','Measured minimum','Mínimo medido'):t('Máximo medido','Measured maximum','Máximo medido'))+' · '+conc(peak.valor)+' · '+full(peak.t.slice(0,10));
@@ -654,16 +661,14 @@ function cards(){
  el.setAttribute('aria-label',t('Parámetro del agua','Water parameter','Parâmetro da água'));
  const section=el.closest('section').id;
  el.innerHTML=keys.map(p=>`<button type="button" data-chem="${p}" aria-pressed="${chem===p}">${names()[p]}${el===inMap?'<b></b>':''}</button>`).join('')+(['origen','medido','afecta','regantes','fuentes','metodologia'].includes(section)?`<small class="chem-summary">${note}</small>`:'');
- el.onclick=e=>{const btn=e.target.closest('[data-chem]');if(btn)choose(btn.dataset.chem)}
+ el.onclick=e=>{const btn=e.target.closest('[data-chem]');if(btn){const focus=document.activeElement===btn;choose(btn.dataset.chem);if(focus)el.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}}
  }
  window.compararRio(...lastPos);
  txt('#red-comparar h3',labName(chem)+' · '+t('Comparación de bocatomas','Intake comparison','Comparação de captações'));
  txt('#red-comparar h3+p',t('El valor corresponde al río frente a cada toma, incluso cuando estaba cerrada. Selecciona el canal para ver el detalle.','Values refer to the river at each intake, even if closed. Select a canal for details.','Os valores se referem ao rio em cada captação, mesmo quando fechada. Selecione o canal para ver os detalhes.'));
  txt('#red-comparar .lb-pie',t('Las barras comparan los valores simulados a la hora elegida.','Bars compare simulated values at the selected time.','As barras comparam os valores simulados na hora selecionada.'));
- const method=$('#metodologia .chem-summary');
  const fn=$('#ficha-rio .evolucion');if(fn)fn.textContent=labName(chem);
  const src=$('#exports [data-csv="pluma"]');if(src)src.textContent='Manganeso total · CSV';
- if(method)method.textContent=labName(chem)+' · '+(chem==='ph'?t('Se compara el pH con el intervalo de riego de 5,5 a 9.','Irrigation pH range 5.5–9.','Faixa de pH para irrigação de 5,5 a 9.'):t('Referencia de riego','Irrigation reference','Referência para irrigação')+' '+conc(chem==='so4'?250:.2));
  const pub=$('#fuentes .chem-summary');if(pub)pub.textContent=t('Muestras de la SMA','SMA samples','Amostras da SMA')+' · '+labName(chem)+' · '+D.mediciones.filter(v=>v.param===chem).length;
  const ct=$('#regantes .chem-summary');
  if(ct)ct.textContent=t('Río en la bocatoma','River at the intake','Rio na captação')+' · '+labName(chem)+' · '+t('El pulso local tiene su propio selector de metales.','The local pulse uses a separate metal selector.','O pulso local tem seletor próprio de metais.');
@@ -696,12 +701,13 @@ document.body.dataset.water=chem;
 function render(){
  lc=t('es-CL','en-GB','pt-BR');cards();
  txt('#titulo-afecta',t('Posibles efectos del derrame','Potential effects of the spill','Possíveis efeitos do derramamento'));
- txt('#nota-afecta',labName(chem)+' · '+t('El modelo estima cómo cambió la calidad del agua. Cada ficha muestra dónde se registró el organismo y por qué vía pudo estar expuesto.','The model estimates changes in water quality. Each card shows where an organism was recorded and possible exposure pathways.','O modelo estima como variou a qualidade da água. Cada ficha mostra onde o organismo foi registrado e as possíveis vias de exposição.'));
+ txt('#nota-afecta',labName(chem)+' · '+(chem==='ph'?t('Las fichas usan el pH que midió la DGA en Los Almendros. Los demás sitios del Mapocho no tienen mediciones.','Cards use the pH measured by the DGA at Los Almendros. Other Mapocho sites have no measurements.','As fichas usam o pH medido pela DGA em Los Almendros. Os demais locais do Mapocho não têm medições.'):t('El modelo estima cómo cambió la calidad del agua. Cada ficha muestra dónde se registró el organismo y por qué vía pudo estar expuesto.','The model estimates changes in water quality. Each card shows where an organism was recorded and possible exposure pathways.','O modelo estima como variou a qualidade da água. Cada ficha mostra onde o organismo foi registrado e as possíveis vias de exposição.')));
  txt('[data-sub="af-vida"]',t('Agua dulce','Freshwater','Água doce'));
  txt('#eco-header',t('¿El derrame pudo afectar a esta especie?','Could the spill have harmed this species?','O derramamento pode ter afetado esta espécie?'));
  txt('#eco-tests',t('¿Qué efectos se observaron en laboratorio? · 31 ensayos','What did laboratory tests show? · 31 tests','Quais efeitos foram observados no laboratório? · 31 ensaios'));
  txt('#lab-note',t('Estos ensayos se realizaron con otras especies. Sirven para comparar concentraciones, pero no permiten contar cuántos animales del Mapocho enfermaron o murieron.','These tests involve different species. They cannot establish illness or death counts in the Mapocho.','Estes ensaios foram feitos com outras espécies. Não permitem contar mortes ou doenças no Mapocho.'));
- gallery('biodiversidad','river');gallery('bio-mar','sea');gallery('bio-plantas','plants');agro();recovery();references();lab()
+ gallery('biodiversidad','river');gallery('bio-mar','sea');gallery('bio-plantas','plants');agro();recovery();references();lab();
+ window.actualizarMetodo({chem,labName,n,t,full,offshore,cuRef,acute});
 }
 lang.addEventListener('change',render);render();
 })();

@@ -1,0 +1,62 @@
+{
+ "fuente": "Laboratorio Ambiental de la Dirección General de Aguas (DGA), informes de ensayo de la incidencia «RM - Derrame Minera Los Bronces»",
+ "sitio": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/",
+ "consultado": "2026-12-23",
+ "recopilacion": "Tablas transcritas por Manuel Villalobos Cid (panel 2026.12.23.12) y verificadas contra los PDF oficiales: los PDF descargados del sitio de la DGA son idénticos byte a byte a los entregados, y cada uno de los 999 resultados de parametros.csv y los 150 de muestras.csv aparece en el texto de su informe (scripts/verificar_dga_laboratorio.py).",
+ "nota": "Los valores se conservan como texto, tal como figuran en el informe, con coma decimal y el indicador «<» del límite de detección. Las muestras de canales no tienen caudal: no indican cuánto metal entró a cada canal. Estas muestras no se usan en la calibración.",
+ "informes": {
+  "391/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20391-26.pdf",
+   "archivo": "informes/391-26.pdf",
+   "sha256": "317d321873855520c75948306509232402b4a7bb7247b4728a05dd55368a6279",
+   "emision": "2026-12-03",
+   "muestras": 1
+  },
+  "397/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20397-26.pdf",
+   "archivo": "informes/397-26.pdf",
+   "sha256": "5c29a12e3b215d84bd05ca41845f97e476bb60869b9364d9583402bdb6809c0b",
+   "emision": "2026-12-14",
+   "muestras": 3
+  },
+  "405/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20405-26.pdf",
+   "archivo": "informes/405-26.pdf",
+   "sha256": "270f81e02c5e7043b9a94dacdb36ec9a170786a17d6d1912a5e61c04ed53d67d",
+   "emision": "2026-12-11",
+   "muestras": 5
+  },
+  "407/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20407-26.pdf",
+   "archivo": "informes/407-26.pdf",
+   "sha256": "d66838771cd9bb2e08a656708affb4aa02ab26387d4f12889a30cd8731a4f70b",
+   "emision": "2026-12-11",
+   "muestras": 5
+  },
+  "408/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20408-26.pdf",
+   "archivo": "informes/408-26.pdf",
+   "sha256": "bd0637c03ecfdd93cce262875a43726b8b9ba4ac91ed02d32aa176e53abf020e",
+   "emision": "2026-12-16",
+   "muestras": 7
+  },
+  "411-A/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20411-A-26.pdf",
+   "archivo": "informes/411-A-26.pdf",
+   "sha256": "aa440c2157bad8e49b9dc3a23c42a803147bddbc3937e30b2d1d6ac058a84fc3",
+   "emision": "2026-12-17",
+   "muestras": 1
+  },
+  "412-A/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-A-26.pdf",
+   "archivo": "informes/412-A-26.pdf",
+   "sha256": "e8a2993b87bdaf6c3c8f0c32b5e6ae638ba78265742b1548bce26df3732353ba",
+   "emision": "2026-12-17",
+   "muestras": 3
+  }
+ },
+ "filas": {
+  "muestras": 25,
+  "parametros": 999
+ }
+}

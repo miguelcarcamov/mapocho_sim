@@ -8,9 +8,9 @@
  "recopilacion": "Minería Transparente, https://mineriatransparente.cl/data/los-bronces/dga/datos_dga_mapocho.xlsx",
  "verificacion": "coincide valor a valor con las descargas originales DGA del 14 al 22-12-2026 publicadas en github.com/estepaLabs/mineriatransparente",
  "archivo": "datos_dga_mapocho.xlsx",
- "sha256_archivo": "aaabb185b4433f34d1eb203661d3b9ad0722b4054cc8a9b1f4c4ef8face7cf4b",
- "filas": 2445,
+ "sha256_archivo": "5f62ecafaaae6ef0f8510ebb64b346437789dd163c7591be5677868699b931d8",
+ "filas": 2465,
  "desde": "01-11-2026 00:14",
- "hasta": "22-12-2026 06:44",
- "sha256_csv": "b8caae3f1d4066723fb9500a9c987d27e701e9829cae7805586149e7f0a77605"
+ "hasta": "22-12-2026 16:44",
+ "sha256_csv": "3c35fb22a1f27e725223b62eba71b857dfaf4065093a9f90312f5f65e8fa2b99"
 }
