@@ -430,13 +430,19 @@
     try { g.drawImage(img, 0, 0, 4096, 2560); } catch (_) { /* el relieve aún no carga */ }
     g.restore();
     // cauce
+    // Primero el borde oscuro de todo el cauce, en un solo trazo, y después el color de cada tramo. Los tramos
+    // miden menos que el ancho del borde: si cada uno pintara su borde y su color, el borde del siguiente taparía
+    // el color del anterior y el video quedaría casi negro.
     g.lineCap = 'round'; g.lineJoin = 'round';
-    for (let i = 1; i < rio.length; i++) {
-      const a_ = enc.px(rio[i - 1]), b_ = enc.px(rio[i]);
-      g.beginPath(); g.moveTo(a_[0], a_[1]); g.lineTo(b_[0], b_[1]);
-      g.strokeStyle = 'rgba(21,36,44,.55)'; g.lineWidth = 8 * e; g.stroke();
+    const pts = rio.map((q) => enc.px(q));
+    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+    g.strokeStyle = 'rgba(21,36,44,.55)'; g.lineWidth = 8 * e; g.stroke();
+    g.lineWidth = 4.6 * e;
+    for (let i = 1; i < pts.length; i++) {
+      g.beginPath(); g.moveTo(pts[i - 1][0], pts[i - 1][1]); g.lineTo(pts[i][0], pts[i][1]);
       g.strokeStyle = color(valorKm(pares, (rio[i - 1].km + rio[i].km) / 2, k));
-      g.lineWidth = 4.6 * e; g.stroke();
+      g.stroke();
     }
     // hitos
     g.font = `650 ${12 * e}px "DM Sans", system-ui, sans-serif`; g.textBaseline = 'middle';
@@ -471,7 +477,7 @@
     g.fillStyle = 'rgba(255,255,255,.94)';
     g.fillRect(bx - 10 * e, by - 30 * e, bw + 20 * e, 72 * e);
     g.fillStyle = '#163547'; g.font = `700 ${13 * e}px "DM Sans", system-ui, sans-serif`;
-    g.fillText(`${dom.nombre} (${dom.unidad || 'pH'})`, bx, by - 12 * e);
+    g.fillText(dom.unidad ? `${dom.nombre} (${dom.unidad})` : dom.nombre, bx, by - 12 * e);
     for (let i = 0; i < bw; i++) {
       const f = i / (bw - 1);
       g.fillStyle = colorEnFraccion(f);
