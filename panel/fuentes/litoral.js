@@ -11,12 +11,45 @@ const paso=fecha=>d3.bisectRight(times,fecha.replace('T',' '))-1,times=filas.map
 const indice=k=>paso(D.pluma[k].t), cuadrante=i=>Math.floor(i/3);
 const datos=ind=>puntos[cuadrante(ind)]||[],autor='<a target="_blank" rel="noopener" href="'+info.fuente+'">Jorge Álvarez Ossandón</a>';
 const val=n=>10**(-3+5*(n-1)/99);
+
+// --- La deriva, a la masa que calcula nuestro modelo -----------------------------------------
+// El campo de deriva es de Jorge Álvarez Ossandón y se calculó con otro modelo del río, que hace
+// llegar al mar 329 t de manganeso; el de este tablero calcula 55 t. Las partículas derivan igual
+// se haya vertido mucho o poco, así que el campo es proporcional a la masa que entra y basta
+// multiplicarlo por la razón entre las dos. Además las dos entradas tienen casi la misma forma en
+// el tiempo: cada fracción del total llega con medio día de diferencia en un evento de cuatro
+// semanas, así que la proporción se sostiene a lo largo de la serie.
+// Se usa la razón acumulada en cada hora y no una constante, porque al principio nuestro frente va
+// más atrasado: empieza cerca de 0,09 y converge a 0,168.
+const nuestraMasa=(()=>{const m=(D.mar||[]).map(r=>[Date.parse(r.t.replace(' ','T')),r.mejor]);
+ return ms=>{if(!m.length)return null;
+  if(ms<=m[0][0])return m[0][1]; if(ms>=m[m.length-1][0])return m[m.length-1][1];
+  const j=d3.bisectLeft(m.map(r=>r[0]),ms),[ta,a]=m[j-1],[tb,b]=m[j];
+  return a+(b-a)*(ms-ta)/((tb-ta)||1)}})();
+const razonEn=hora=>{const suya=filas[d3.bisectRight(times,hora)-1]?.masa_entrada_t;
+ if(!(suya>0.05))return 0;
+ const nuestra=nuestraMasa(Date.parse(hora.replace(' ','T')));
+ return nuestra==null?1:Math.max(0,Math.min(1,nuestra/suya))};
+const razones=filas.map(r=>razonEn(r.hora));
+// Masas y concentraciones se multiplican; distancias y posiciones no. El área sobre 0,01 mg/L no
+// es proporcional, así que se recalcula más abajo desde la grilla ya reescalada.
+const ESCALABLES=['masa_entrada_t','disuelto_t','disuelto_p5_t','disuelto_p95_t','oxidos_t',
+ 'fondo_t','fondo_p5_t','fondo_p95_t','disuelto_cerca_t','c_max_mgL'];
+filas.forEach((r,j)=>{for(const c of ESCALABLES)if(typeof r[c]==='number')r[c]*=razones[j]});
+// En escala logarítmica multiplicar la concentración es correr el nivel; la tabla de color se
+// indexa en décimas de nivel, así que el reescalado del ráster es un desplazamiento entero.
+const CELDA_KM2=(info.celda_km||3)**2;
+const razonGrupo=puntos.map((g,j)=>razonEn(times[j*3]));
+const desfase=new Map(puntos.map((g,j)=>[g,10*99*Math.log10(Math.max(razonGrupo[j],1e-5))/5]));
+puntos.forEach((g,j)=>{const sobre=g.filter(z=>val(z[2])*razonGrupo[j]>0.01).length;
+ // Cada mapa de la grilla cubre las tres horas siguientes del balance.
+ for(let k=0;k<3;k++){const fila=filas[j*3+k]; if(fila)fila.area_sobre_0_01_km2=sobre*CELDA_KM2}});
 // Misma rampa que el manganeso en el río, con las décadas del mar: aquí la pluma va de 0,001
 // a 1,2 mg/L y con el rango fluvial el 85 % quedaría de un solo color. El límite de riego se
 // marca igual, así que la lectura es la misma aunque los números del eje cambien.
 const color=n=>window.ESCALA.color('mar',val(n));
 const xy=([a,b])=>[info.lon0+b*info.dlon,info.lat0+a*info.dlat];
-const gridData=puntos.flatMap((grupo,j)=>grupo.map(z=>{const [lon,lat]=xy(z);return {hora:times[j*3],lat_sur:+lat.toFixed(6),lon_oeste:+lon.toFixed(6),nivel:z[2],mn_disuelto_aprox_mg_L:+val(z[2]).toPrecision(4)}}));
+const gridData=puntos.flatMap((grupo,j)=>grupo.map(z=>{const [lon,lat]=xy(z),kg=razonGrupo[j];return {hora:times[j*3],lat_sur:+lat.toFixed(6),lon_oeste:+lon.toFixed(6),nivel:z[2],mn_disuelto_aprox_mg_L:+(val(z[2])*kg).toPrecision(4)}}));
 D.balance_litoral=filas;D.grilla_litoral=gridData;D.fuente_litoral=[info];
 const labels=()=>{const E=window.ESCALA;
  return '<div class="barra-mn"><span style="background:'+E.gradiente('mar')+'"></span>'+
@@ -38,6 +71,7 @@ let nextKey=0;
 const table=Array.from({length:1001},(_,j)=>d3.rgb(color(j/10)));
 function surface(values){
  if(rasters.has(values))return rasters.get(values);
+ const off=desfase.get(values)||0;
  const x0=d3.min(values,c=>c[1])-2,y0=d3.min(values,c=>c[0])-2,x1=d3.max(values,c=>c[1])+3,y1=d3.max(values,c=>c[0])+3;
  const res=16,w=(x1-x0)*res,h=(y1-y0)*res;
  const weights=new Float32Array(w*h),levels=new Float32Array(w*h);
@@ -54,7 +88,7 @@ function surface(values){
  const ctx=canvas.getContext('2d'),out=ctx.createImageData(w,h),data=out.data;
  for(let p=0;p<weights.length;p++){
   const a=weights[p];if(a<.045)continue;
-  const u=Math.min(1,(a-.045)/.86),c=table[Math.round(levels[p]*10/a)];
+  const u=Math.min(1,(a-.045)/.86),c=table[Math.max(0,Math.min(1000,Math.round(levels[p]*10/a+off)))];
   data[4*p]=c.r;data[4*p+1]=c.g;data[4*p+2]=c.b;data[4*p+3]=Math.round(246*u*u*(3-2*u))
  }
  ctx.putImageData(out,0,0);
@@ -179,9 +213,15 @@ function cronica(root,iso,sea){
 }
 
 function chart(a){
- const svg=d3.select(a).attr('viewBox','0 0 430 122'),x=d3.scaleLinear([0,filas.length-1],[29,423]),y=d3.scaleLinear([0,350],[100,5]);
+ // El eje sigue a los datos, que dependen de la masa que calcule el modelo del río: antes estaba
+ // fijo en 350 t y al reescalar las curvas quedaban pegadas al suelo.
+ const tope=d3.max(filas,r=>Math.max(r.fondo_t||0,r.disuelto_p95_t||0,r.disuelto_t||0))||1;
+ const paso10=Math.pow(10,Math.floor(Math.log10(tope)))/2;
+ const alto=Math.ceil(tope*1.08/paso10)*paso10;
+ const svg=d3.select(a).attr('viewBox','0 0 430 122'),x=d3.scaleLinear([0,filas.length-1],[29,423]),
+  y=d3.scaleLinear([0,alto],[100,5]);
  svg.append('rect').attr('x',x(paso(info.pronostico_despues_de))).attr('width',423-x(paso(info.pronostico_despues_de))).attr('y',4).attr('height',96).attr('fill','#fff3dc');
- for(const v of [0,100,200,300]){
+ for(const v of d3.ticks(0,alto,3)){
   svg.append('path').attr('d','M29 '+y(v)+'H423').attr('stroke','#dce5eb');
   svg.append('text').attr('x',24).attr('y',y(v)+3).attr('text-anchor','end').text(v)
  }
@@ -216,7 +256,7 @@ function construir(el){
  <svg class="ocn-chart"></svg><p class="ocn-rango"></p><p class="ocn-extra"></p></aside></div>
  <details class="ocn-method"><summary>${t('Cómo se calculó la deriva y qué significan los colores','How drift and colors are calculated','Como a deriva e as cores foram calculadas')}</summary>
  <p>${t('El modelo sigue partículas que salen del Maipo y se desplazan con las corrientes y el viento. En una capa de mezcla de 3 m, el manganeso puede oxidarse, volver a disolverse o hundirse. Se ensayaron 500 combinaciones de parámetros. Cada valor del balance es una mediana independiente, por lo que las partes pueden no sumar exactamente el total.','Particles leave the Maipo and drift with currents and wind. In a 3 m mixing layer, manganese can oxidize, dissolve again or settle. The study tested 500 parameter combinations. Independently estimated medians may not add up to the total.','As partículas que saem do Maipo se deslocam com as correntes e o vento. Numa camada de 3 m, o manganês pode oxidar, voltar a se dissolver ou afundar. O estudo testou 500 combinações de parâmetros. As medianas independentes podem não somar o total.')}</p>
- <p>${t('Los colores se suavizan entre celdas cercanas para mostrar la continuidad de la pluma. Al señalar una celda, se muestra su valor original aproximado. El balance cambia cada hora. La cuadrícula de 3 × 3 km usa el último mapa disponible cada tres horas. Se conservan las horas del estudio. Las concentraciones se estiman a partir de su escala logarítmica. Las áreas sin color no permiten descartar presencia de manganeso. El pronóstico empieza después de las 02:00 del 22 de diciembre y el día 31 repite las condiciones del 30.','Colors blend between nearby cells to show the plume. Pointing to a cell displays its original approximate value. The balance is hourly. The 3 × 3 km grid uses the latest map published every three hours, keeping the study timestamps. Cell values are approximated from the log scale. Uncolored areas cannot rule out manganese. The forecast begins after 02:00 on December 22. December 31 repeats conditions from December 30.','As cores entre células próximas são suavizadas para mostrar a pluma. Ao apontar para uma célula, aparece seu valor original aproximado. O balanço é horário. A grade de 3 × 3 km mostra o último mapa disponível a cada três horas. Mantêm-se os horários do estudo. As concentrações são aproximações da escala logarítmica. Áreas sem cor não excluem manganês. A previsão começa após as 02:00 de 22 de dezembro. O dia 31 repete as condições do dia 30.')}</p>
+ <p>${t('El campo de deriva se calculó con otro modelo del río, que hace llegar al mar unas 329 t de manganeso; el de este tablero calcula 55 t. Como las partículas derivan igual se haya vertido mucho o poco, el campo es proporcional a la masa que entra y aquí se multiplica por la razón entre las dos, hora a hora. Las dos entradas tienen casi la misma forma en el tiempo, con medio día de diferencia en un evento de cuatro semanas. Los colores se suavizan entre celdas cercanas para mostrar la continuidad de la pluma. Al señalar una celda, se muestra su valor aproximado ya reescalado. El balance cambia cada hora. La cuadrícula de 3 × 3 km usa el último mapa disponible cada tres horas. Se conservan las horas del estudio. Las concentraciones se estiman a partir de su escala logarítmica. Las áreas sin color no permiten descartar presencia de manganeso. El pronóstico empieza después de las 02:00 del 22 de diciembre y el día 31 repite las condiciones del 30.','The drift field was computed with a different river model, which delivers about 329 t of manganese to the ocean; the model behind this dashboard computes 55 t. Particles drift the same whether much or little was spilled, so the field is proportional to the mass entering and is rescaled here by the ratio between the two, hour by hour. Both inputs have almost the same shape in time, within half a day over a four-week event. Colors blend between nearby cells to show the plume. Pointing to a cell displays its approximate rescaled value. The balance is hourly. The 3 × 3 km grid uses the latest map published every three hours, keeping the study timestamps. Cell values are approximated from the log scale. Uncolored areas cannot rule out manganese. The forecast begins after 02:00 on December 22. December 31 repeats conditions from December 30.','O campo de deriva foi calculado com outro modelo do rio, que leva ao mar cerca de 329 t de manganês; o deste painel calcula 55 t. Como as partículas derivam igual, o campo é proporcional à massa que entra e aqui é multiplicado pela razão entre as duas, hora a hora. As duas entradas têm quase a mesma forma no tempo. As cores entre células próximas são suavizadas para mostrar a pluma. Ao apontar para uma célula, aparece seu valor aproximado já reescalado. O balanço é horário. A grade de 3 × 3 km mostra o último mapa disponível a cada três horas. Mantêm-se os horários do estudo. As concentrações são aproximações da escala logarítmica. Áreas sem cor não excluem manganês. A previsão começa após as 02:00 de 22 de dezembro. O dia 31 repete as condições do dia 30.')}</p>
  <p>${t('Jorge Álvarez Ossandón también simuló la mezcla con agua de mar mediante PHREEQC. El hierro y el aluminio tienden a precipitar y parte del cobre deja de estar disuelta. El mapa muestra solo manganeso disuelto.','Jorge Álvarez Ossandón also modeled seawater mixing with PHREEQC. Iron and aluminum tend to precipitate, and some copper leaves solution. The map displays only dissolved manganese.','Jorge Álvarez Ossandón também simulou a mistura com a água do mar no PHREEQC. Ferro e alumínio tendem a precipitar, e parte do cobre sai da solução. O mapa mostra apenas manganês dissolvido.')}</p>
  <a href="${info.fuente}" target="_blank" rel="noopener">GitHub · @jaossandon ↗</a> · <a href="https://jaossandon.github.io/geociencias-sig/derrame-mapocho-oceano/web/informe.html" target="_blank" rel="noopener">${t('Informe original','Original report','Relatório original')} ↗</a> · <button class="ocn-csv">${t('Descargar balance','Download balance','Baixar balanço')} ↓</button></details>`;
  const root=$('.ocn-map'),svg=d3.select($('.ocn-svg')),panel=$('.ocn-pop'),timeline=chart($('.ocn-chart'));
@@ -276,7 +316,8 @@ function construir(el){
   }
   if(!found){panel.hidden=true;return}
   const [a,b]=xy(found);
-  panel.textContent='≈ '+f(val(found[2]),val(found[2])<.01?4:3)+' mg/L · '+f(-b-info.dlat/2,2)+'° S · '+f(-a-info.dlon/2,2)+'° W';
+  const vm=val(found[2])*(razonGrupo[cuadrante(i)]||0);
+  panel.textContent='≈ '+f(vm,vm<.01?4:3)+' mg/L · '+f(-b-info.dlat/2,2)+'° S · '+f(-a-info.dlon/2,2)+'° W';
   panel.hidden=false;panel.style.left=Math.max(5,Math.min(w-panel.offsetWidth-6,px+10))+'px';panel.style.top=(py<93?py+15:py-43)+'px'
  }
  svg.on('pointermove',e=>{if(!e.buttons)pick(e)}).on('click',pick).on('pointerleave',()=>panel.hidden=true);
@@ -313,7 +354,7 @@ function construir(el){
   $('.ocn-kpis').innerHTML=data.map(([l,v])=>'<div><span>'+l+'</span><b>'+f(v,v>0&&v<1?2:1)+' <small>t</small></b></div>').join('');
   if(home)document.querySelector('#cifras-costa').innerHTML=$('.ocn-kpis').innerHTML;
   $('.ocn-rango').textContent=!a?(home?t('El modelo fluvial aún no registra la llegada del derrame a Llolleo.','The river model has yet to show the spill reaching Llolleo.','O modelo fluvial ainda não indica a chegada do derramamento a Llolleo.'):nulos()):t('La franja muestra el rango del manganeso disuelto (percentiles 5 a 95).','The band shows dissolved manganese between the 5th and 95th percentiles.','A faixa indica o manganês dissolvido entre os percentis 5 e 95.')+' '+f(a.disuelto_p5_t)+' – '+f(a.disuelto_p95_t)+' t.';
-  $('.ocn-extra').innerHTML=!a?'':t('El 90 % de las partículas se encuentra a menos de ','90% of particles are within ','90% das partículas estão a menos de ')+'<b>'+f(a.dist_p90_km,0)+' km</b>'+t(' de la desembocadura.',' of the river mouth.',' da foz.')+' <b>'+f(a.area_sobre_0_01_km2,0)+' km²</b> '+t('con más de 0,01 mg/L en la malla de 1 km.','above 0.01 mg/L on the 1 km grid.','acima de 0,01 mg/L na grade de 1 km.');
+  $('.ocn-extra').innerHTML=!a?'':t('El 90 % de las partículas se encuentra a menos de ','90% of particles are within ','90% das partículas estão a menos de ')+'<b>'+f(a.dist_p90_km,0)+' km</b>'+t(' de la desembocadura.',' of the river mouth.',' da foz.')+' <b>'+f(a.area_sobre_0_01_km2,0)+' km²</b> '+t('con más de 0,01 mg/L en la malla de 3 km.','above 0.01 mg/L on the 3 km grid.','acima de 0,01 mg/L na grade de 3 km.');
   $('.ocn-notice').textContent=empty?nulos():aviso()+' '+t('Este estudio calcula que el primer frente tarda unas 31 horas en llegar al mar. El modelo del río de este tablero calcula unas 48 horas.','This study estimates that the first front takes about 31 hours to reach the ocean. The river model in this dashboard estimates about 48 hours.','Este estudo calcula que a primeira frente leva cerca de 31 horas para chegar ao mar. O modelo do rio deste painel calcula cerca de 48 horas.');
   timeline(i);draw()
  }
