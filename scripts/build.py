@@ -26,7 +26,7 @@ sys.path.insert(0, str(RAIZ))
 from riosim import dga, normas                       # noqa: E402
 from riosim.calidad import fondo                     # noqa: E402
 from riosim.quimica import alk_dic_desde_ph_pco2      # noqa: E402
-from riosim.red import Red, largo_m                  # noqa: E402
+from riosim.red_nb import Red, largo_m                  # noqa: E402
 from riosim.evento import Evento, estimar_mn_desde_ce, horas   # noqa: E402
 from riosim.incertidumbre import vista_pagina
 

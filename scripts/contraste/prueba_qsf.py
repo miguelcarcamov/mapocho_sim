@@ -7,7 +7,7 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(RAIZ / "scripts")); sys.path.insert(0, str(RAIZ))
 import calibrar as C
 from riosim.evento import Evento, horas
-from riosim.red import ESPECIES
+from riosim.red_nb import ESPECIES
 
 ev = Evento(RAIZ); ev.cfg["rangos"]["Q_SF"]["max"] = 8.0
 cal = json.loads((RAIZ / "data/calibracion.json").read_text())

@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 from .quimica import alk_dic_desde_ph_pco2
-from .red import ESPECIES, comp_descarga, largo_m
+from .red_nb import ESPECIES, comp_descarga, largo_m
 
 RAIZ = Path(__file__).resolve().parents[1]
 
