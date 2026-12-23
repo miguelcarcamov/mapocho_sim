@@ -97,7 +97,7 @@
       ? `Fijo en ${D.evento.horas} h: ${fechaHora(0)} → ${fechaHora(D.evento.horas)}.`
       : 'Entre 6 y 240 horas.';
     $('#sim-presetnota').textContent = ev
-      ? 'Reconstrucción del evento con los parámetros del mejor ajuste. Los caudales del río se pueden cambiar.'
+      ? 'Reconstrucción del evento con una sola simulación, la más parecida a la mediana de las 100 que mejor se ajustaron. Los caudales del río se pueden cambiar.'
       : 'Escenario hipotético: una descarga constante desde la hora 0, sobre el río calibrado. Al cambiar cualquier valor pasa a ser tuyo.';
     for (const b of $$('.sim-preset')) b.setAttribute('aria-pressed', String(b.dataset.k === k));
     ti = 0;

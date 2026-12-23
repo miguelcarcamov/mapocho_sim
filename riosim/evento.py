@@ -95,18 +95,44 @@ class Evento:
         self.doc_descarga = ult
         self.descargas = [r for r in filas if int(r["documento"]) == ult and r["resumen"] == "0"]
 
+    def _muestras_efluente(self, pu):
+        """Muestras de laboratorio de un efluente por (fecha, hora), y las claves que traen Mn, Cu y pH."""
+        muestras = defaultdict(dict)
+        for m in self.med:
+            if m["punto"] == pu and m["grupo"] == "laboratorio" and m["parametro"] in ("mn", "cu", "ph", "so4", "fe") and not m.get("qc"):
+                muestras[(m["fecha"], m["hora"])][m["parametro"]] = m["valor"]
+        return muestras, sorted(k for k, v in muestras.items() if {"mn", "cu", "ph"} <= set(v))
+
     def composicion(self, tipo: str, t_h: float) -> dict:
         """Muestra del efluente (o del PLS) vigente al tiempo t_h: la última anterior; antes de la primera, la mediana de todas."""
         c = self.cfg["fuentes"][tipo]
         if "fija" in c:
             x = c["fija"]
             return dict(x, fuente=c["nota"])
+        muestras, claves = self._muestras_efluente(c["punto"])
+        return self._composicion_muestra(c, muestras, claves, t_h)
+
+    def composicion_interpolada(self, tipo: str, t_h: float) -> dict:
+        """Composición al tiempo t_h, interpolada en el tiempo entre la muestra anterior y la siguiente (el pH, en H⁺).
+        Antes de la primera muestra y después de la última, la de `composicion`. Con una sola muestra vigente por
+        intervalo del balance, la concentración saltaba en el borde del intervalo y no cuando cambió el efluente:
+        el PLS pasaba de 1.183 a 2.032 mg/L de Mn a las 14:00 del 20-12, con el caudal constante."""
+        c = self.cfg["fuentes"][tipo]
+        if "fija" in c:
+            return self.composicion(tipo, t_h)
+        muestras, claves = self._muestras_efluente(c["punto"])
+        ts = [horas(self.t0, *k) for k in claves]
+        i = int(np.searchsorted(ts, t_h, side="right"))
+        if i == 0 or i == len(ts):
+            return self._composicion_muestra(c, muestras, claves, t_h)
+        a, b = (self._composicion_muestra(c, muestras, claves, ts[j]) for j in (i - 1, i))
+        w = (t_h - ts[i - 1]) / (ts[i] - ts[i - 1])
+        out = {e: (1 - w) * a[e] + w * b[e] for e in ("mn", "cu", "so4", "fe")}
+        out["ph"] = -math.log10((1 - w) * 10 ** -a["ph"] + w * 10 ** -b["ph"])
+        return dict(out, fuente=f"{a['fuente']} a {' '.join(claves[i]).strip()}, interpolada")
+
+    def _composicion_muestra(self, c, muestras, claves, t_h) -> dict:
         pu = c["punto"]
-        muestras = defaultdict(dict)
-        for m in self.med:
-            if m["punto"] == pu and m["grupo"] == "laboratorio" and m["parametro"] in ("mn", "cu", "ph", "so4", "fe") and not m.get("qc"):
-                muestras[(m["fecha"], m["hora"])][m["parametro"]] = m["valor"]
-        claves = sorted(k for k, v in muestras.items() if {"mn", "cu", "ph"} <= set(v))
         previas = [k for k in claves if horas(self.t0, *k) <= t_h]
         if previas:
             k = previas[-1]
@@ -190,7 +216,8 @@ class Evento:
         """Fuentes que llegan al río, cada una con Q(t) por bloque horario (vector del lote) y composición.
 
         - informada: intervalos del último balance del titular × `factor`.
-        - supuesta: tramos sin balance publicado (`descarga_supuesta`), con el caudal supuesto × `factor`.
+        - supuesta: tramos sin balance publicado (`descarga_supuesta`), con el caudal supuesto × `factor`, que baja
+          hasta la fracción `cierre_frac` al final (calibrada; 1 = constante).
         - rebalse: pulso de PLS del 25-11 (no informado): inicio, duración y caudal calibrados.
         - no_informada: agua neutralizada a caudal constante desde el fin del rebalse hasta el 27-11 14:00.
         - factor_pls: factor propio para la descarga informada o supuesta de PLS (19 y 20-12); si falta, se usa factor.
@@ -209,24 +236,41 @@ class Evento:
         def solape(a, b, ini, fin):
             return np.clip(np.minimum(fin, b) - np.maximum(ini, a), 0, 1)
 
-        for r in self.descargas:
-            q = float(r["descarga_sf"] or 0) / 1000.0
+        def comp_h(tipo, a, b):
+            """Composición en cada bloque horario: la del centro de la parte del bloque que cae en [a, b]."""
+            def g(h0):
+                c = self.composicion_interpolada(tipo, (max(h0, a) + min(h0 + 1, b)) / 2)
+                return comp_descarga(c["ph"], c["mn"], c["cu"], c["so4"], self.acidez_metales(c))
+            return g
+
+        # Sin balance: el caudal baja en línea recta desde el último informado hasta `cierre_frac` de él al detenerse.
+        # La conductividad en Los Almendros cae desde las 00:30 del 21-12; con caudal constante el modelo subía.
+        fc = np.asarray(p.get("cierre_frac", 1.0), float)
+
+        def cierre(h0, a, b):
+            ini, fin = max(h0, a), min(h0 + 1, b)
+            return (1 - (1 - fc) * ((ini + fin) / 2 - a) / (b - a)) * max(0.0, fin - ini)
+
+        def agregar(nombre, r, forma, **extra):
+            """Un intervalo del balance, separado en PLS y agua neutralizada cuando el titular informó ambos."""
+            a, b, q = horas(self.t0, *r["inicio"].split("T")), horas(self.t0, *r["fin"].split("T")), float(r["descarga_sf"] or 0) / 1000.0
             if q <= 0:
-                continue
-            a, b = horas(self.t0, *r["inicio"].split("T")), horas(self.t0, *r["fin"].split("T"))
-            tipo = "pls" if any(x["desde"] <= r["inicio"] < x["hasta"] for x in cfg["intervalos_pls"]) else "neutralizada"
-            c = self.composicion(tipo, (a + b) / 2)
-            fuente = c.pop("fuente")
-            out.append(dict(nombre="informada", tipo=tipo, fuente=fuente, comp=comp_descarga(c["ph"], c["mn"], c["cu"], c["so4"], self.acidez_metales(c)),
-                            crudo=c, inicio_h=a, fin_h=b, q=lambda h0, a=a, b=b, q=q, ff=(f_pls if tipo == "pls" else f): q * ff * solape(h0, h0 + 1, a, b)))
+                return
+            es_pls = any(x["desde"] <= r["inicio"] < x["hasta"] for x in cfg["intervalos_pls"])
+            qn = min(q, sum(x["q_ls"] / 1000.0 for x in cfg.get("neutralizada_en_pls", []) if x["desde"] <= r["inicio"] < x["hasta"])) if es_pls else q
+            for tipo, qt, ff in (("pls", q - qn, f_pls), ("neutralizada", qn, f)):
+                if qt <= 1e-9:
+                    continue
+                c = self.composicion(tipo, (a + b) / 2)
+                fuente = c.pop("fuente")
+                out.append(dict(nombre=nombre, tipo=tipo, fuente=fuente, crudo=c, comp_h=comp_h(tipo, a, b), inicio_h=a, fin_h=b,
+                                comp=comp_descarga(c["ph"], c["mn"], c["cu"], c["so4"], self.acidez_metales(c)),
+                                q=lambda h0, a=a, b=b, qt=qt, ff=ff: qt * ff * forma(h0, a, b), **extra))
+
+        for r in self.descargas:
+            agregar("informada", r, lambda h0, a, b: solape(h0, h0 + 1, a, b))
         for r in cfg.get("descarga_supuesta", []):   # tramos sin balance publicado: caudal supuesto × factor
-            a, b, q = horas(self.t0, *r["inicio"].split("T")), horas(self.t0, *r["fin"].split("T")), float(r["descarga_sf"]) / 1000.0
-            tipo = "pls" if any(x["desde"] <= r["inicio"] < x["hasta"] for x in cfg["intervalos_pls"]) else "neutralizada"
-            c = self.composicion(tipo, (a + b) / 2)
-            fuente = c.pop("fuente")
-            out.append(dict(nombre="supuesta", tipo=tipo, fuente=fuente, crudo=c, estimado=True,
-                            comp=comp_descarga(c["ph"], c["mn"], c["cu"], c["so4"], self.acidez_metales(c)),
-                            inicio_h=a, fin_h=b, q=lambda h0, a=a, b=b, q=q, ff=(f_pls if tipo == "pls" else f): q * ff * solape(h0, h0 + 1, a, b)))
+            agregar("supuesta", r, cierre, estimado=True)
         if "rebalse_Q" in p:
             w0, w1 = (horas(self.t0, *x.split("T")) for x in cfg["rebalse"]["ventana"])
             ini = np.asarray(p["rebalse_inicio_h"], float)
@@ -264,8 +308,9 @@ class Evento:
                     continue
                 qt = qt + q
                 partes[fu["nombre"]] = partes.get(fu["nombre"], 0.0) + q
+                comp = fu["comp_h"](float(h0)) if "comp_h" in fu else fu["comp"]
                 for e in ESPECIES:
-                    masa[e] = masa[e] + q * fu["comp"][e]
+                    masa[e] = masa[e] + q * comp[e]
             if not partes:
                 continue
             qt = np.asarray(qt, float)
@@ -352,6 +397,8 @@ class Evento:
             a0["Q"] = fc * qsf
             if "PMS" in usados:
                 aportes["PMS"] = dict(Q=(1.0 - fc) * qsf, comp=dict(a0["comp"]))
+        if "fU" in p:      # velocidad sobre Los Almendros, donde hay tiempos de llegada medidos; más abajo, sin cambio
+            tramos = [dict(t, f_vel=p["fU"]) if t["id"] in cfg["tramos_fU"] else t for t in tramos]
         m = dict(nodos={k: v for k, v in nodos.items() if k in usados}, tramos=tramos, aportes=aportes,
                  descarga=dict(nodo=cfg["nodo_descarga"],
                                Q_hid=q_hid,

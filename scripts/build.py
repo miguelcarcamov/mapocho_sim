@@ -28,6 +28,7 @@ from riosim.calidad import fondo                     # noqa: E402
 from riosim.quimica import alk_dic_desde_ph_pco2      # noqa: E402
 from riosim.red import Red, largo_m                  # noqa: E402
 from riosim.evento import Evento, estimar_mn_desde_ce, horas   # noqa: E402
+from riosim.incertidumbre import vista_pagina
 
 ENTRADAS = ["data/dga_mapocho_alto.csv", "data/dga_mapocho_alto.meta.json", "data/los_bronces.json",
             "data/evento.json", "data/calibracion.json", "data/sma/mediciones.csv", "data/sma/descargas.csv",
@@ -402,12 +403,12 @@ def segundo_derrame(ev):
 def construir_evento():
     ev = Evento(RAIZ)
     cfg = ev.cfg
-    cal = json.loads((RAIZ / "data/calibracion.json").read_text())
+    cal = vista_pagina(ev, json.loads((RAIZ / "data/calibracion.json").read_text()))   # mediana y rango ampliado
     trazado = json.loads((RAIZ / "data/osm/trazado.json").read_text())
     mejor = cal["mejor"] | {k: v for k, v in cfg["fijos"].items() if k not in cal["mejor"]}
     t0 = ev.t0
 
-    # ---- modelo calibrado para el navegador (red completa, parámetros del mejor ajuste)
+    # ---- modelo calibrado para el navegador (red completa, parámetros de la simulación representativa)
     m = ev.modelo(mejor)
     serie = [dict(inicio_h=x["inicio_h"], fin_h=x["fin_h"], Q=_f(x["Q"]), comp={k: _f(v) for k, v in x["comp"].items()})
              for x in m["descarga"]["serie"] if float(x["Q"]) > 0]
@@ -474,13 +475,13 @@ def construir_evento():
         revisiones.setdefault(r["documento"], []).append([r["inicio"], r["fin"], _f(float(r["descarga_sf"] or 0), 4) if r["descarga_sf"] != "" else None])
     ultima = [dict(inicio=r["inicio"], fin=r["fin"], q_ls=_f(float(r["descarga_sf"] or 0), 4), comentario=r["comentario"])
               for r in ev.descargas]
-    # descarga no informada estimada (25–27-11): mejor ajuste por hora y volumen del conjunto aceptado
+    # descarga no informada estimada (25–27-11): simulación representativa por hora y volumen del conjunto aceptado
     w0, w1 = (horas(t0, *x.split("T")) for x in cfg["rebalse"]["ventana"])
     C = {k: np.array(v) for k, v in cal["conjunto"].items()}
     fin = C["rebalse_inicio_h"] + C["rebalse_duracion_h"]
     vol = (C["rebalse_Q"] * C["rebalse_duracion_h"] + C["no_informada_Q"] * np.clip(w1 - fin, 0, None)) * 3600
     vol_pls = C["rebalse_Q"] * C["rebalse_duracion_h"] * 3600
-    # caudal estimado (no informado) del mejor ajuste, por hora y por fuente
+    # caudal estimado (no informado) de la simulación representativa, por hora y por fuente
     no_inf = [dict(h=x["inicio_h"], **{k: _f(float(v) * 1000, 4) for k, v in x["partes"].items() if k != "informada"})
               for x in ev.serie_descarga(mejor) if any(k != "informada" and float(v) > 0 for k, v in x["partes"].items())]
     tr = horas(t0, *cfg["residual"]["desde"].split("T"))
@@ -515,7 +516,7 @@ def construir_evento():
         residual_desde=cfg["residual"]["desde"], nota_residual=cfg["residual"]["nota"]),
         fuentes={k: v["nota"] for k, v in cfg["fuentes"].items()},
         ce=ce, calibracion={k: cal[k] for k in ("metodo", "semilla", "n_ronda", "aceptados", "puntaje_mejor", "puntaje_corte",
-                                                 "puntaje_mediana_ronda1", "error_por_punto", "parametros", "mejor", "t_h", "bandas")},
+                                                 "puntaje_mediana_ronda1", "error_por_punto", "parametros", "mejor", "t_h", "bandas", "incertidumbre")},
         ficha=dict(url=docs["url"], consultado=docs["consultado"], n_documentos=len(docs["documentos"])),
         mar=cal["mar"], nota_mar=cfg["nota_mar"], nota_acidez=cfg["nota_acidez"], prensa=cfg["prensa_aguas_abajo"],
         dga_linea=dga_linea, nota_rmla=next(pc["nota"] for pc in cfg["puntos_control"] if pc["punto_sma"] == "RM-LA"),

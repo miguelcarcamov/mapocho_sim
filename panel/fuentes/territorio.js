@@ -92,7 +92,7 @@
    f.g.append('circle').attr('cx',x(r.t)).attr('cy',y(r.v)).attr('r',5).attr('fill',azul).attr('stroke','white').attr('stroke-width',1.4)
    f.g.append('text').attr('x',x(r.t)-8).attr('y',y(r.v)-6).attr('text-anchor','end').attr('fill',azul).attr('font-size',12).attr('font-weight',700).text(nf(r.v,2))
   }
-  L.hover(f,x,s.map(r=>({x:r.t,rows:[L.fDH(r.t),['Mejor ajuste',nf(r.v,3)+' mg/L',azul],['Percentiles 5 a 95',nf(r.lo,2)+' a '+nf(r.hi,2)+' mg/L']]})));
+  L.hover(f,x,s.map(r=>({x:r.t,rows:[L.fDH(r.t),['Mediana',nf(r.v,3)+' mg/L',azul],['Rango probable, con el error del modelo',nf(r.lo,2)+' a '+nf(r.hi,2)+' mg/L']]})));
   f.svg.style('cursor','pointer').on('click',e=>{const p=d3.pointer(e,f.g.node())[0],time=x.invert(Math.max(0,Math.min(p,f.w)));
    const i=d3.bisector(r=>tm(r.t)).center(D.pluma,time);
    window.mostrarZona('MAR');

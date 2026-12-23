@@ -72,6 +72,21 @@ def test_paridad_con_serie_y_decaimiento():
         assert np.allclose(a, arr, rtol=1e-9, atol=1e-12), tramo
 
 
+def test_paridad_con_multiplicador_de_velocidad():
+    """`f_vel` acelera el agua sin cambiar la dispersión: ambos motores deben dar lo mismo."""
+    m = modelo(horas=10)
+    m["tramos"] = [dict(t, f_vel=1.4) for t in m["tramos"]]
+    r = subprocess.run(["node", "-e", NODE, str(RAIZ / "web/riosim.js")], input=json.dumps(m),
+                       capture_output=True, text=True, check=True)
+    js = json.loads(r.stdout)
+    _, c, _ = Red(m).simular()
+    for tramo, arr in c.items():
+        a = np.array(js["c"][tramo]).reshape(arr.shape)
+        assert np.allclose(a, arr, rtol=1e-9, atol=1e-12), tramo
+    _, base, _ = Red(modelo(horas=10)).simular()
+    assert any(b.shape != c[k].shape or not np.allclose(b, c[k]) for k, b in base.items())   # el factor sí actúa
+
+
 def test_paridad_con_caudal_escalonado():
     """Un aporte con caudal que cambia en el tiempo (Q_t): ambos motores recalculan la hidráulica igual."""
     m = modelo(horas=10)

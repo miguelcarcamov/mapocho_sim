@@ -1,6 +1,7 @@
 """Calibración Montecarlo del modelo del evento contra las mediciones ETFA entregadas a la SMA.
 
     uv run python scripts/calibrar.py                      # -> data/calibracion.json (unos 3 min)
+    uv run python scripts/calibrar.py --rehacer-bandas     # mismos parámetros aceptados, series nuevas
     RIOSIM_NUCLEOS=4 uv run python scripts/calibrar.py     # con menos núcleos
     uv run python scripts/calibrar.py --verificar-paralelo # comprueba que el reparto no cambia nada
 
@@ -205,41 +206,52 @@ def desde_unidad(ev, u):
     return p
 
 
-def main() -> None:
+def main(rehacer: bool = False) -> None:
+    """Con `rehacer` no sortea nada: vuelve a correr el conjunto ya aceptado (y su mejor miembro, el primero)
+    con la descarga y los fijos vigentes. Sirve para corregir la descarga sin cambiar de parámetros."""
     t_ini = time.time()
     ev = Evento()
     rng = np.random.default_rng(SEMILLA)
     puntos = ev.cfg["puntos_control"]
     fijos = lambda n: {k: np.full(n, v) for k, v in ev.cfg["fijos"].items()}
 
-    print("Ronda 1 (rangos completos)")
-    p1 = muestrear(rangos(ev), N, rng)
-    t, y1 = simular(ev, {**p1, **fijos(N)}, N, "C-MOL", puntos)
-    s1, _ = puntaje(ev, t, y1, puntos)
+    if rehacer:
+        previa = json.loads(SALIDA.read_text())
+        pa = {k: np.array(v, float) for k, v in previa["conjunto"].items()}
+        for k in pa:
+            pa[k][0] = previa["mejor"][k]      # el conjunto se guarda redondeado; el mejor, exacto
+        if len(next(iter(pa.values()))) != M:
+            raise ValueError("el conjunto guardado no tiene M miembros")
+    else:
+        print("Ronda 1 (rangos completos)")
+        p1 = muestrear(rangos(ev), N, rng)
+        t, y1 = simular(ev, {**p1, **fijos(N)}, N, "C-MOL", puntos)
+        s1, _ = puntaje(ev, t, y1, puntos)
 
-    print("Ronda 2 (caja del mejor 5 %)")
-    mejores = np.argsort(s1)[: max(10, N // 20)]
-    u1 = a_unidad(ev, p1)
-    u2 = {}
-    for k in ev.cfg["rangos"]:
-        lo, hi = u1[k][mejores].min(), u1[k][mejores].max()
-        lo, hi = max(0.0, lo - 0.1 * (hi - lo)), min(1.0, hi + 0.1 * (hi - lo))
-        u2[k] = lo + rng.random(N) * (hi - lo)
-    p2 = desde_unidad(ev, u2)
-    _, y2 = simular(ev, {**p2, **fijos(N)}, N, "C-MOL", puntos)
-    s2, _ = puntaje(ev, t, y2, puntos)
+        print("Ronda 2 (caja del mejor 5 %)")
+        mejores = np.argsort(s1)[: max(10, N // 20)]
+        u1 = a_unidad(ev, p1)
+        u2 = {}
+        for k in ev.cfg["rangos"]:
+            lo, hi = u1[k][mejores].min(), u1[k][mejores].max()
+            lo, hi = max(0.0, lo - 0.1 * (hi - lo)), min(1.0, hi + 0.1 * (hi - lo))
+            u2[k] = lo + rng.random(N) * (hi - lo)
+        p2 = desde_unidad(ev, u2)
+        _, y2 = simular(ev, {**p2, **fijos(N)}, N, "C-MOL", puntos)
+        s2, _ = puntaje(ev, t, y2, puntos)
 
-    todos = {k: np.concatenate([p1[k], p2[k]]) for k in ev.cfg["rangos"]}
-    s = np.concatenate([s1, s2])
-    acept = np.argsort(s)[:M]
-    pa = {k: v[acept] for k, v in todos.items()}
-    print(f"puntaje (RMSE log10): mejor {s.min():.3f}, aceptado ≤ {s[acept].max():.3f}, mediana ronda 1 {np.median(s1):.3f}")
+        todos = {k: np.concatenate([p1[k], p2[k]]) for k in ev.cfg["rangos"]}
+        s = np.concatenate([s1, s2])
+        acept = np.argsort(s)[:M]
+        pa = {k: v[acept] for k, v in todos.items()}
+        print(f"puntaje (RMSE log10): mejor {s.min():.3f}, aceptado ≤ {s[acept].max():.3f}, mediana ronda 1 {np.median(s1):.3f}")
 
     print("Red completa con el conjunto aceptado")
     todos_puntos = puntos + ev.cfg["puntos_sin_datos"]
     tf, yf = simular(ev, {**pa, **fijos(M)}, M, None, todos_puntos)
     sa, det = puntaje(ev, tf, yf, puntos, todos_puntos)
-    mejor = int(np.argmin(sa))
+    mejor = 0 if rehacer else int(np.argmin(sa))
+    print(f"puntaje del mejor {sa[mejor]:.4f} (puesto {int((sa < sa[mejor]).sum()) + 1} de {M})")
 
     # salidas cada 1 h: percentiles 5, 50, 95 y el mejor ajuste
     paso = int(round(60 / ev.cfg["salida_min"]))
@@ -254,6 +266,11 @@ def main() -> None:
         bandas[nombre] = {v: dict(p05=r3(np.percentile(a[:, j, :], 5, axis=1)), p50=r3(np.percentile(a[:, j, :], 50, axis=1)),
                                   p95=r3(np.percentile(a[:, j, :], 95, axis=1)), mejor=r3(a[:, j, mejor]))
                           for v, a in var.items()}
+    # miembro representativo: el de curva de Mn más parecida a la mediana del conjunto, en todos los puntos y horas
+    lmn = np.log10(np.maximum(var["mn"], 1e-6))
+    dist = np.abs(lmn - np.median(lmn, axis=2, keepdims=True)).mean(axis=(0, 1))
+    rep = int(np.argmin(dist))
+    print(f"representativo: miembro {rep}, a ×{10 ** dist[rep]:.2f} de la mediana (el mejor, a ×{10 ** dist[mejor]:.2f})")
     # masa que llega al mar: exceso sobre el fondo (el fondo es estacionario, ver red.py) en la desembocadura
     print("Masa al mar: conjunto sin pérdida (cota conservativa)")
     imar = next(j for j, pc in enumerate(todos_puntos) if pc.get("id") == "MAR")
@@ -273,7 +290,7 @@ def main() -> None:
                    for x in serie) * 3600 / 1000.0
         q = lambda v: dict(p05=float(np.percentile(v, 5)), p50=float(np.median(v)), p95=float(np.percentile(v, 95)), mejor=float(v[mejor]))
         mar[esp] = dict(kg_descargado=q(desc), kg_mar=q(cal[-1]), kg_mar_sin_perdida=q(con[-1]),
-                        acum_kg=dict(p05=r3(np.percentile(cal[::paso], 5, axis=1)), p95=r3(np.percentile(cal[::paso], 95, axis=1)),
+                        acum_kg=dict(p05=r3(np.percentile(cal[::paso], 5, axis=1)), p50=r3(np.median(cal[::paso], axis=1)), sin_perdida_p50=r3(np.median(con[::paso], axis=1)), p95=r3(np.percentile(cal[::paso], 95, axis=1)),
                                      mejor=r3(cal[::paso, mejor]), sin_perdida=r3(con[::paso, mejor]),
                                      sin_perdida_p95=r3(np.percentile(con[::paso], 95, axis=1))))
         print(f"  {esp}: descargado {mar[esp]['kg_descargado']['p50']/1000:.0f} t, al mar {mar[esp]['kg_mar']['p50']/1000:.1f} t "
@@ -287,12 +304,15 @@ def main() -> None:
                 RAIZ / "data" / "dga_linea" / "san_francisco.csv",
                 RAIZ / "data" / "osm" / "trazado.json", RAIZ / "data" / "dga_mapocho_alto.csv"]
     out = dict(
+        **({"series_rehechas": "parámetros de la calibración anterior; series recalculadas con la descarga vigente"} if rehacer else {}),
         objetivo=dict(pesos=PESOS, peso_carga=PESO_CARGA, excluidos=sorted(EXCLUIR), n=N),
         metodo="GLUE/ABC por rechazo en dos rondas; puntaje = media cuadrática, por punto, del RMSE en log10 de Mn (peso 1) y Cu (peso 0,5); RM-LA no entra (mezcla incompleta); en Los Almendros, Mn estimado desde la conductividad DGA en línea",
-        semilla=SEMILLA, n_ronda=N, aceptados=M, puntaje_mejor=float(s.min()), puntaje_corte=float(s[acept].max()),
-        puntaje_mediana_ronda1=float(np.median(s1)),
+        semilla=SEMILLA, n_ronda=N, aceptados=M, puntaje_mejor=float(sa[mejor]), puntaje_corte=float(sa.max()),
+        puntaje_mediana_ronda1=previa["puntaje_mediana_ronda1"] if rehacer else float(np.median(s1)),
         error_por_punto={f"{a}|{b}": dict(mejor=float(v[mejor]), mediana=float(np.median(v))) for (a, b), v in det.items()},
         parametros=resumen, mejor={k: float(v[mejor]) for k, v in pa.items()} | ev.cfg["fijos"],
+        representativo=dict(miembro=rep, distancia=float(10 ** dist[rep]), puntaje=float(sa[rep]),
+                            parametros={k: float(v[rep]) for k, v in pa.items()} | ev.cfg["fijos"]),
         conjunto={k: [float(f"{x:.4g}") for x in v] for k, v in pa.items()},
         t_h=[float(x) for x in th], bandas=bandas, mar=mar,
         entradas={str(p.relative_to(RAIZ)): hashlib.sha256(p.read_bytes()).hexdigest() for p in entradas})
@@ -327,4 +347,4 @@ if __name__ == "__main__":
     if "--verificar-paralelo" in sys.argv:
         i = sys.argv.index("--verificar-paralelo")
         sys.exit(verificar_paralelo(int(sys.argv[i + 1]) if len(sys.argv) > i + 1 else 40))
-    main()
+    main(rehacer="--rehacer-bandas" in sys.argv)

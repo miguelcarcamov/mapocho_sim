@@ -42,7 +42,7 @@ G['intervalo_estimado']=[dict(inicio=a[0]['t'],fin=G['cortes'][0]['cese_informad
 G['comparaciones'][2].update(cifra=334000/2500, titulo='Volumen informado por la empresa',texto='Cada piscina olímpica contiene 2.500 m³. La comparación usa los 334.000 m³ que figuran en el balance hasta las 14:00 del 20 de diciembre.', origen='Volumen informado por Los Bronces dividido por 2.500 m³.')
 for r in G['resumen']:
  if r['id']=='vol_no_informado':r['origen']='Suma de las medianas de dos aportes estimados. Parte del aporte residual podría ser manganeso que vuelve al agua desde el lecho.'
- if r['id']=='mn_mar_t':r['origen']='Manganeso por encima del nivel natural acumulado en la desembocadura hasta el 22 de diciembre a las 06:00. Mejor ajuste y percentiles 5 y 95.'
+ if r['id']=='mn_mar_t':r['origen']='Manganeso por encima del nivel natural acumulado en la desembocadura hasta el 22 de diciembre a las 06:00. Mediana y percentiles 5 y 95.'
 G['oceano_resumen'][0]['texto']='Concentración inicial en el centro de la franja de mezcla costera'
 G['oceano_resumen'][1]['texto']='Distancia a la que la concentración baja de 7,98 mg/L, referencia para agua dulce'
 G['oceano_resumen'][2]['texto']='Distancia a la que la concentración baja de 0,53 mg/L, referencia para agua dulce'
@@ -91,7 +91,7 @@ db['supuestos_costa']=[dict(corriente_m_s=v,profundidad_m=p,flujo_pico_kg_h=500,
 orden=['comparaciones', 'cronologia', 'pluma', 'resumen', 'inf_plazos', 'oceano', 'inf_fallas', 'anual_escenarios', 'vida_ssd', 'parametros_sma', 'inf_exposicion', 'dga_tendencia', 'ajuste', 'umbrales', 'mapa_rio', 'documentos_sma', 'dga_linea', 'mediciones', 'recuperacion', 'vida_modelos', 'prensa', 'calibracion', 'inf_otros_metales', 'inf_mediciones', 'mapa_puntos', 'excedencias', 'simulacion', 'perfil', 'oceano_resumen', 'vida_serie', 'inf_casos', 'descarga', 'dga_clima', 'vida_ensayos', 'dga_anual', 'inf_recuperacion', 'mar', 'fuentes', 'relieve', 'inf_toxicologia', 'anual', 'dga_lecturas', 'dga_mn', 'balance_modelo', 'cortes', 'intervalo_estimado', 'canal_trazado', 'canal_bocatoma', 'canal_metales', 'desembocadura', 'supuestos_costa']
 # Reconstrucción horaria en el río frente a la bocatoma. Misma interpolación que el mapa.
 from interpolar import preparar,en_rio
-db['tiempo_viaje'],db['serie_horaria']=preparar(E['calibracion']['bandas'],E['t0'])
+db['tiempo_viaje'],db['serie_horaria']=preparar(E['calibracion']['bandas'],E['t0'],E['calibracion']['mejor']['rebalse_inicio_h'])
 km=E['km_nodo']
 frac=(db['canal_bocatoma'][0]['km_rio']-km['COL'])/(km['MAI']-km['COL'])
 db['bocatoma_horaria']=[{'t':r['t'],'rio_mg_L':round(en_rio(db,db['canal_bocatoma'][0]['km_rio'],i),6)} for i,r in enumerate(db['desembocadura'])]
@@ -101,7 +101,7 @@ def volumen(a,z):return round(sum(r['q_informado_ls']*(iso(r['fin'])-iso(r['inic
 def h(ini,fin,q,vol,tipo,que,fuente):return dict(inicio='2026-'+ini,fin='2026-'+fin,caudal_ls=q,volumen_m3=vol,tipo=tipo,descripcion=que,fuente=fuente)
 bal='SMA, expediente 536, balance diario de la empresa, documento '
 db['horas_descarga']=[
- h('11-25T03:30','11-25T06:30',round(5600/10.8),5600,'informada','Rebalse de solución ácida por una falla eléctrica','Malaespina Check, 09-12-2026. La falla fue a las 02:24 y el rebalse comenzó poco más de una hora después. Caudal calculado con los 5.600 m³ que estimó la empresa')]
+ h('11-25T03:40','11-25T06:50',round(5600/11.4),5600,'informada','Rebalse de solución ácida por una falla eléctrica','SMA, Res. Ex. N° 1, considerandos 36, 37, 38 y 52 (https://snifa.sma.gob.cl/General/Descargar/2060100101657). La falla fue a las 02:24; la solución superó el muro a las 03:40 y, según la empresa, el rebalse terminó a las 06:50. Caudal calculado con los 5.600 m³ que estimó primero la empresa, en 3 h 10 min')]
 for r in db['descarga']:
     if '2026-11-27'<=r['inicio']<'2026-12-10' and r['q_informado_ls']>0:
         ini='2026-11-27T22:00' if r['inicio']=='2026-11-27T14:00' else r['inicio']
@@ -116,9 +116,9 @@ db['horas_descarga']+=[
  h('12-17T17:00','12-18T03:00',10,360,'informada','Filtración de agua neutralizada',bal+'38'),
  h('12-19T00:15','12-19T14:00',608,30096,'informada','Solución ácida sin neutralizar',bal+'41'),
  h('12-19T14:00','12-19T18:00',594,8554,'informada','Solución ácida sin neutralizar',bal+'43'),
- h('12-19T18:00','12-20T14:00',451,32472,'informada','Solución ácida sin neutralizar',bal+'43')]
+ h('12-19T18:00','12-20T14:00',451,32472,'informada','Solución ácida sin neutralizar (381 L/s, 27.432 m³) y agua neutralizada (70 L/s, 5.040 m³)',bal+'43')]
 s_=db['intervalo_estimado'][0]
-db['horas_descarga'].append(dict(inicio=s_['inicio'],fin=s_['fin'],caudal_ls=s_['q_supuesto_ls'],volumen_m3=round(s_['volumen_m3']),tipo='supuesta',descripcion='Solución ácida sin neutralizar',fuente='Sin balance de la empresa. Caudal supuesto por el modelo'))
+db['horas_descarga'].append(dict(inicio=s_['inicio'],fin=s_['fin'],caudal_ls=s_['q_supuesto_ls'],volumen_m3=round(s_['volumen_m3']),tipo='supuesta',descripcion='Solución ácida y agua neutralizada, con caudal decreciente',fuente='Sin balance de la empresa. Caudal supuesto por el modelo'))
 assert all(a['fin']<=b['inicio'] for a,b in zip(db['horas_descarga'],db['horas_descarga'][1:]))
 fac=E['calibracion']['mejor']
 db['volumen_modelo']=[dict(factor_neutralizada=round(fac['factor'],3),factor_solucion_acida=round(fac['factor_pls'],3),volumen_informado_m3=334000,volumen_ajustado_m3=round(volumen('2026-11-27','2026-12-19')*fac['factor']+volumen('2026-12-19','2026-12-21')*fac['factor_pls']))]

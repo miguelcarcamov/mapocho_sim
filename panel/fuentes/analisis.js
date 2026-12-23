@@ -46,11 +46,11 @@
     f.g.append('path').attr('class', 'lb-line').style('stroke', COL[2]).attr('d', d3.line().x((r) => x(r.x)).y((r) => y(r.m))(s));
     f.g.selectAll(null).data(o).join('circle').attr('class', 'lb-pt').attr('r', 3).attr('cx', (r) => x(r.x)).attr('cy', (r) => y(r.v)).style('fill', COL[1]);
     f.g.selectAll(null).data(ce).join('circle').attr('r', 1.9).attr('cx', (r) => x(r.x)).attr('cy', (r) => y(r.v)).style('fill', COL[3]);
-    const pts = s.map((r) => ({ x: r.x, rows: [fDH(r.x), ['mejor ajuste', fv(r.m) + ' mg/L', COL[2]], ['intervalo de las 100 simulaciones seleccionadas', fv(r.lo) + ' a ' + fv(r.hi)]] }))
+    const pts = s.map((r) => ({ x: r.x, rows: [fDH(r.x), ['mediana', fv(r.m) + ' mg/L', COL[2]], [par === 'so4' ? 'intervalo de las 100 simulaciones seleccionadas' : 'rango probable, con el error del modelo', fv(r.lo) + ' a ' + fv(r.hi)]] }))
       .concat(o.map((r) => ({ x: r.x, rows: [fDH(r.x), ['medido', fv(r.v) + ' mg/L', COL[1]]] })))
       .concat(ce.map((r) => ({ x: r.x, rows: [fDH(r.x), ['estimado con la conductividad', fv(r.v) + ' mg/L', COL[3]], ['rango de la estimación', fv(r.lo) + ' a ' + fv(r.hi)]] })));
     L.hover(f, x, pts);
-    L.legend(f, [{ n: 'Simulación con el mejor ajuste', c: COL[2] }, { n: 'Intervalo entre los percentiles 5 y 95', c: COL[2], band: 1 }].concat(conMed ? [{ n: 'Mediciones entregadas a la SMA', c: COL[1], dot: 1 }] : [], ce.length ? [{ n: 'Estimación con la conductividad de la DGA', c: COL[3], dot: 1 }] : []));
+    L.legend(f, [{ n: 'Mediana de las 100 simulaciones', c: COL[2] }, { n: par === 'so4' ? 'Intervalo entre los percentiles 5 y 95' : 'Rango probable, con el error del modelo', c: COL[2], band: 1 }].concat(conMed ? [{ n: 'Mediciones entregadas a la SMA', c: COL[1], dot: 1 }] : [], ce.length ? [{ n: 'Estimación con la conductividad de la DGA', c: COL[3], dot: 1 }] : []));
   }
   dash.draw('a-sim', (el) => banda(el, ST.spt, ST.spar, true));
   dash.draw('t-dias', (el) => banda(el, ST.dpt, ST.dpar, false));
@@ -91,8 +91,8 @@
     f.g.append('path').attr('class', 'lb-area').style('fill', COL[2]).attr('d', d3.area().x((r) => x(r.x)).y0((r) => y(r.lo)).y1((r) => y(r.hi))(s));
     f.g.append('path').attr('class', 'lb-line').style('stroke', COL[2]).attr('d', d3.line().x((r) => x(r.x)).y((r) => y(r.m))(s));
     f.g.append('path').attr('class', 'lb-line lb-dash').style('stroke', GRIS).attr('d', d3.line().x((r) => x(r.x)).y((r) => y(r.sp))(s));
-    L.hover(f, x, s.map((r) => ({ x: r.x, rows: [fDH(r.x), ['mejor ajuste', nf(r.m, 1) + ' t', COL[2]], ['intervalo de las simulaciones', nf(r.lo, 1) + ' a ' + nf(r.hi, 1) + ' t'], ['si el río no retuviera nada', nf(r.sp, 0) + ' t', GRIS]] })));
-    L.legend(f, [{ n: 'Mejor ajuste', c: COL[2] }, { n: 'Rango entre el 5 % y el 95 %', c: COL[2], band: 1 }, { n: 'Si el río no retuviera manganeso', c: GRIS }]);
+    L.hover(f, x, s.map((r) => ({ x: r.x, rows: [fDH(r.x), ['mediana', nf(r.m, 1) + ' t', COL[2]], ['intervalo de las simulaciones', nf(r.lo, 1) + ' a ' + nf(r.hi, 1) + ' t'], ['si el río no retuviera nada', nf(r.sp, 0) + ' t', GRIS]] })));
+    L.legend(f, [{ n: 'Mediana', c: COL[2] }, { n: 'Rango entre el 5 % y el 95 %', c: COL[2], band: 1 }, { n: 'Si el río no retuviera manganeso', c: GRIS }]);
   });
 
   // ---------- Tiempo, escala de meses: proyección de la cola tras el cierre

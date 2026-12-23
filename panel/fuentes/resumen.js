@@ -27,7 +27,7 @@
      fecha.dateTime=c.fecha;
      const pie=nodo('div','tl-pie');
      pie.append(nodo('span','tl-q',ms?nf(q,1)+' L/s informados'+(ms<end-f?' · hasta las 14:00':' · promedio del día'):c.fecha<'2026-11-27'?'Sin caudal en el balance de la empresa':'Sin balance de descarga'));
-     if(c.fecha==='2026-11-25')pie.append(nodo('span','tl-q','La empresa estimó 5.600 m³ y la SMA, entre 6.500 y 8.500 m³'));
+     if(c.fecha==='2026-11-25')pie.append(nodo('span','tl-q','La empresa estimó primero 5.600 m³ y después entre 6.500 y 8.500 m³'));
      const links=nodo('div','tl-enlaces');
      c.fuentes.forEach(({medio,url})=>{
        const a=nodo('a','tl-fuente',medio);a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a);
