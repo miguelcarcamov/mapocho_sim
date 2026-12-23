@@ -3,6 +3,7 @@
     python scripts/calibrar_nautilus.py                    # -> data/calibracion.json
     RIOSIM_ABAJO=1 python scripts/calibrar_nautilus.py     # + mediciones de prensa aguas abajo
     RIOSIM_RESIDUAL_DIAS=1 python scripts/calibrar_nautilus.py   # + residual con un factor por día, 7 al 17-12
+    RIOSIM_DGA_LAB=1 python scripts/calibrar_nautilus.py      # + muestras del laboratorio de la DGA
     RIOSIM_SALIDA=/ruta/x.json ...                         # otro archivo de salida (experimentos)
 
 Qué cambia respecto de scripts/calibrar.py
@@ -27,6 +28,11 @@ de él se sortean M miembros con igual peso, que pasan por las mismas salidas qu
 Prensa aguas abajo (RIOSIM_ABAJO=1): las mediciones de data/evento.json → prensa_aguas_abajo entran
 como una serie más. Ninguna informa la hora: se compara con la mediana del modelo entre las 08:00 y
 las 18:00 de ese día. RIOSIM_SIN_PRENSA=C-ARR,PFA deja fuera puntos, para validar con una afuera.
+
+Laboratorio de la DGA (RIOSIM_DGA_LAB=1): las muestras de data/dga_laboratorio en el San Francisco antes
+de Yerba Loca y en Los Almendros entran como series propias (Mn, Cu y sulfato, este último solo antes de
+la fase ácida), con su σ aparte: son de otro laboratorio que el de la empresa. Los resultados bajo el
+límite de detección se omiten. Las de canales no entran (no hay caudal) y sirven para validar.
 """
 from __future__ import annotations
 
@@ -46,6 +52,8 @@ from riosim.evento import Evento, horas                     # noqa: E402
 
 ABAJO = os.environ.get("RIOSIM_ABAJO", "0") == "1"
 RESIDUAL_DIAS = os.environ.get("RIOSIM_RESIDUAL_DIAS", "0") == "1"
+DGA_LAB = os.environ.get("RIOSIM_DGA_LAB", "0") == "1"
+SITIOS_DGA = {"antes de estero yerba loca": "SF-AYL", "antes estero yerba loca": "SF-AYL", "antes junta estero yerba loca": "SF-AYL", "los almendros": "DGA-LA"}
 SIN_PRENSA = {x for x in os.environ.get("RIOSIM_SIN_PRENSA", "").split(",") if x}
 N_VIVOS = int(os.environ.get("RIOSIM_VIVOS", 1500))        # puntos vivos de nautilus
 LOTE_NAUT = int(os.environ.get("RIOSIM_LOTE", 400))        # evaluaciones por llamada (se reparten entre núcleos)
@@ -90,6 +98,8 @@ class Problema:
                 tt, v = map(np.array, zip(*oo))
                 dias = len({int(math.floor((x + ev.t0.hour) / 24)) for x in tt})
                 self.series.append((f"{par}|{pc['punto_sma']}", j, i, tt, v, dias))
+        if DGA_LAB:
+            self.series += self.series_dga(ev)
         self.prensa = []            # (j del punto, t0_h, t1_h, valor)
         self.hasta = "C-MOL"
         if ABAJO:
@@ -112,6 +122,30 @@ class Problema:
         self.idx = ev.indices_observados(self.puntos)
         print(f"{len(self.libres)} parámetros libres; {len(self.series)} series de laboratorio y conductividad"
               + (f"; prensa: {len(self.prensa)} mediciones" if self.prensa else ""))
+
+    def series_dga(self, ev):
+        import csv
+        ids = [pc["punto_sma"] for pc in self.puntos]
+        corte = horas(ev.t0, *ev.cfg["intervalos_pls"][0]["desde"].split("T"))
+        por = {}
+        for r in csv.DictReader(open(RAIZ / "data/dga_laboratorio/muestras.csv", encoding="utf-8")):
+            lugar = r["lugar"].lower()
+            pid = next((v for k, v in SITIOS_DGA.items() if k in lugar), None)
+            if r["ambito"] != "rio" or pid is None:
+                continue
+            tt = horas(ev.t0, r["fecha"], r["hora"])
+            for par in C.PESOS:
+                x = r[par].strip()
+                if x.startswith("<") or (par == "so4" and tt >= corte) or tt < 0:
+                    continue
+                por.setdefault((par, pid), []).append((tt, float(x.replace(",", "."))))
+        out = []
+        for (par, pid), oo in sorted(por.items()):
+            tt, v = map(np.array, zip(*sorted(oo)))
+            dias = len({int(math.floor((x + ev.t0.hour) / 24)) for x in tt})
+            out.append((f"{par}|{pid}·DGA", ids.index(pid), C.ESPECIES.index(par), tt, v, dias))
+            print(f"  DGA laboratorio {par} en {pid}: {len(v)} muestras")
+        return out
 
     def a_parametros(self, u):
         """Del cubo unitario (n, d) a los parámetros del modelo, con los fijos del rango y de evento.json."""
@@ -153,9 +187,19 @@ class Problema:
             out.append(("prensa|aguas abajo", np.array(r), len(r)))
         return out
 
+    def agrupados(self, t, y):
+        """Residuos por grupo con una σ común. Las muestras de la DGA comparten una σ por parámetro entre
+        sus dos sitios: con dos o cuatro muestras por sitio, una σ propia premiaría calzar justo esas."""
+        g = {}
+        for nombre, r, dias in self.residuos(t, y):
+            k = nombre.split("|")[0] + "|DGA" if nombre.endswith("·DGA") else nombre
+            a = g.get(k)
+            g[k] = (r, dias) if a is None else (np.concatenate([a[0], r]), a[1] + dias)
+        return [(k, r, d) for k, (r, d) in g.items()]
+
     def log_l(self, t, y):
         total = 0.0
-        for _, r, dias in self.residuos(t, y):
+        for _, r, dias in self.agrupados(t, y):
             total = total - 0.5 * dias * np.log(np.mean(r ** 2, axis=0) + 1e-12)
         return total
 
@@ -192,7 +236,7 @@ def main():
     # Error del modelo por serie en el posterior: la σ que la verosimilitud integró
     t, y = C.simular(ev, prob.a_parametros(u[elegidos]), C.M, prob.hasta, prob.puntos)
     sigma = {nombre: dict(mediana=float(np.median(np.sqrt(np.mean(r ** 2, axis=0)))), dias=dias, n=int(r.shape[0]))
-             for nombre, r, dias in prob.residuos(t, y)}
+             for nombre, r, dias in prob.agrupados(t, y)}
     prensa = []
     if prob.prensa:
         imn = C.ESPECIES.index("mn")
