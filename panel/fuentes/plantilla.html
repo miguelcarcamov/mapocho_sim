@@ -353,17 +353,17 @@
  <div class="red-mapa">
  <div class="cabeza-sim"><div><b id="sim-nombre"></b><small id="sim-sub"></small></div><div class="metal-mapa"><button class="more" id="centrar-red">Ver toda la red</button></div></div>
  <div id="claves-red" translate="no"><div id="clave-red-rio"></div><div id="clave-red-local"></div></div>
- <div id="reloj-derrame"><output translate="no"></output><input aria-label="Hora del modelo del río frente a la toma" type="range" min="0" max="664" value="664" step="1"></div>
+ <div id="reloj-derrame"><button type="button" id="sim-play" aria-label="Avanzar las horas">▶︎</button><output translate="no"></output><input aria-label="Hora del modelo del río frente a la toma" type="range" min="0" max="664" value="664" step="1"></div>
  <div id="mapared" data-draw="mapared" aria-label="Concentración estimada a lo largo del canal"></div>
  <div id="pie-sim" translate="no"><div id="lectura-animada"></div>
  <p id="texto-claves"></p>
- <div class="control-tiempo"><button type="button" id="sim-play" aria-label="Reproducir simulación">▶︎</button><button id="sim-inicio" title="Volver al inicio" aria-label="Volver al inicio">↺</button><input id="sim-tiempo" type="range" min="0" max="1000" step="5" value="0" aria-label="Posición en el canal"><output id="sim-reloj"></output></div>
+ <div class="control-tiempo"><button id="sim-inicio" title="Volver al inicio" aria-label="Volver al inicio">↺</button><input id="sim-tiempo" type="range" min="0" max="1000" step="5" value="0" aria-label="Posición en el canal"><output id="sim-reloj"></output></div>
  </div></div></div>
  <div id="sim-resumen" translate="no"><div id="sim-encabezado"></div><div class="salida-pulso"></div><div id="sim-derrame"></div></div>
  <div id="sim-controles">
  <div class="sim-enlaces"><button class="more" data-csv="pulso_canal" translate="no">Descargar perfil a esta hora ↓</button></div>
  <details><summary>Qué calcula la simulación y qué se desconoce</summary>
- <p>La fecha fija la hora de toda la red. El control inferior recorre el canal sin cambiar la hora. La distancia desde la bocatoma puede incluir el canal matriz y tramos anteriores.</p>
+ <p>La fecha fija la hora de toda la red. El botón ▶︎ avanza las horas y el canal cambia de color según la escala. El control inferior mueve el punto a lo largo del canal sin cambiar la hora. La distancia desde la bocatoma puede incluir el canal matriz y tramos anteriores.</p>
  <p>El cálculo sigue el tramo continuo más largo de cada canal. Si se conoce la ubicación de la bocatoma o de una conexión cercana, el recorrido parte desde allí. En los demás casos se sigue el orden de los puntos del trazado. Para Lo Matta se usa un tramo hipotético de 5 km sin ubicación confirmada.</p>
  <p id="seccion-hidraulica"></p>
  <p>Se usa una sección trapezoidal de talud 1 a 1. Cuando faltan aforos, el modelo supone una pendiente de 0,05 % y una rugosidad de Manning de 0,025. Estima la velocidad media como R<sup>2/3</sup>√S/n y el caudal como el área mojada multiplicada por esa velocidad. R es el radio hidráulico. Las dimensiones dependen del tipo de canal y son ilustrativas. <a href="https://www.fao.org/fishery/docs/CDrom/FAO_Training/FAO_Training/General/x6708s/x6708s08.htm" target="_blank" rel="noopener">Método de la FAO</a>.</p>
