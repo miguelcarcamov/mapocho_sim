@@ -45,7 +45,7 @@
     const reloj=el.parentElement.querySelector('.rotulo-hidrologico');
     if(reloj)reloj.innerHTML=agua.rotuloRio();
     for(const [t,k] of trozos){
-      const v=window.Rutas.canal(2*(window.pasoMapa??(D.pluma.length-1)),k);t.attr('stroke',v==null?'#78628c':agua.tono(v))
+      const v=window.Rutas.canal((window.pasoMapa??(D.pluma.length-1)),k);t.attr('stroke',v==null?'#78628c':agua.tono(v))
     }
   };
   mapas.set(el,pintar);pintar();

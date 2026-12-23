@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const u=v=>v==null?'Sin estimación':(v>0&&v<.001?'< 0,001':nf(v,v<1?3:2))+' mg/L';
 const t=h=>D.bocatoma_horaria[h].t, fechas=R.b.map((_,i)=>tm(t(i)));
 const fecha=h=>{const i=Math.round(h);if(i<0||i>N)return 'Fuera de la serie';const f=fechas[i];return f.getDate()+' '+L.MES[f.getMonth()]+' · '+t(i).slice(-5)};
-const getH=()=>2*(window.pasoMapa??(N/2));
+const getH=()=>(window.pasoMapa??N);
 const morado='#754495',aqua='#008982',azul='#176699';
 const tramos=all('[data-zona]'),reloj=$('.reloj-zona input');
 const celda=(tit,n,sub)=>'<article><span>'+tit+'</span><b>'+n+'</b><small>'+sub+'</small></article>';
@@ -103,7 +103,7 @@ R.actualizar=(h,modo)=>{
    });
    $('#detalle-txt').textContent=mar?'A '+sol.mar+' km de Llolleo, el agua tardaría '+nf(R.params(sol.mar,sol.mezcla).lag,1)+' h en llegar. El valor excluye el manganeso natural del mar.':('En el río frente a la bocatoma se estiman '+u(R.b[h])+'. '+(v==null&&h>=sol.cierre?'Tras el cierre, se desconoce cuánto manganeso queda en el canal.':'El recorrido supone una velocidad constante de '+nf(sol.v,1)+' m/s.'));
  }
- reloj.value=h/2;reloj.setAttribute('aria-valuetext',fecha(h));$('.reloj-zona output').textContent=fecha(h);
+ reloj.value=h;reloj.setAttribute('aria-valuetext',fecha(h));$('.reloj-zona output').textContent=fecha(h);
  $('#riego-tramo').textContent='A la hora seleccionada se estiman '+u(R.b[h])+' en el río frente a la bocatoma. '+(h>=sol.cierre?'En este escenario la captación ya se había detenido.':'El escenario contempla una captación de '+nf(sol.q,2)+' m³/s.');
  $('#mar-impacto').textContent=series.mar[h]==null?'Falta conocer el agua que salió al mar antes de la simulación.':'A la hora seleccionada, el aporte adicional a '+sol.mar+' km sería de '+u(series.mar[h])+'.';
  if(!$('#metodologia').hidden){
@@ -113,7 +113,7 @@ R.actualizar=(h,modo)=>{
  }
 };
 reiniciar();
-reloj.oninput=()=>R.hora(+reloj.value*2);
+reloj.oninput=()=>R.hora(+reloj.value);
 all('[data-ruta]').forEach(el=>el.onchange=()=>{
  const k=el.dataset.ruta,v=+el.value;
  sol[k]=k==='cierre'?(v===99?N+1:R.ini+v):v;
