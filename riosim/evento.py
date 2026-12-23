@@ -86,6 +86,12 @@ class Evento:
             m = dict(punto=pu, fecha=f, hora=h, parametro=pa, grupo=gr, valor=v, censurado=cens,
                      n=len(rs), documento=rs[0]["documento"], informe=rs[0]["informe"])
             motivo = self._control(m)
+            # Dos documentos que informan valores distintos para la misma muestra: no se promedian (el promedio
+            # no figura en ninguno). Las réplicas de un mismo documento sí se promedian.
+            docs = {r["documento"] for r in rs}
+            vs = [float(r["valor"]) for r in rs]
+            if not motivo and len(docs) > 1 and max(vs) - min(vs) > 0.05 * max(abs(x) for x in vs):
+                motivo = "documentos discrepan: " + ", ".join(f"{float(r['valor']):g} (doc. {r['documento']})" for r in rs)
             if motivo:
                 self.qc.append(dict(m, motivo=motivo))
                 m["qc"] = motivo

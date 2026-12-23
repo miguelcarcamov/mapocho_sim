@@ -288,3 +288,18 @@
 }
 #explore .cinta-mapa #zona-numeros.sin-serie>div{grid-template-columns:1fr}
 #duracion .ritmo-incierto{margin:0 0 16px;padding:0}
+
+#ph-revision details{background:#fffaf0;border-color:#eddbb6}
+#ph-revision summary{color:#744209}
+#ph-revision .nn-scroll{max-width:100%;overflow:auto}
+#ph-revision[hidden]{display:none!important}
+#mt-profile small{font-size:12px;color:#50656f}
+
+@media(max-width:760px){
+ #ph-revision .nn-scroll{border:none;overflow:visible}
+ #ph-revision table.nn-table,#ph-revision tbody,#ph-revision tr{display:block;width:100%;min-width:0}
+ #ph-revision .nn-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #ph-revision .nn-table tr{background:white;padding:9px 12px;border:1px solid #e6ded1;border-radius:9px;margin:9px 0}
+ #ph-revision .nn-table tbody td{display:flex;justify-content:space-between;text-align:right;gap:6px;white-space:normal;overflow-wrap:anywhere;padding:4px 0;border:0;font-size:13px}
+ #ph-revision .nn-table tbody td:before{content:attr(data-field-name);font-weight:600;text-align:left;color:#405563}
+}

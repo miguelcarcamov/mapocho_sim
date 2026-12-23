@@ -17,7 +17,10 @@ for(const r of D.mediciones)if(r.param==='ph'&&Number.isFinite(r.valor))(lectura
 lecturasPH['DGA-LA']=D.dga_lecturas.filter(r=>Number.isFinite(r.ph)).map(r=>({t:r.t,valor:r.ph,src:'DGA'}));
 for(const s of Object.values(lecturasPH)){for(const r of s)r.h=horaPH(r.t);s.sort((a,b)=>a.h-b.h)}
 window.lecturasPH=lecturasPH;
-const phMedido=(id,h)=>{const s=lecturasPH[id];if(!s)return null;const r=s[d3.bisector(q=>q.h).right(s,h)-1];return r&&h-r.h<=24?r:null};
+const revisionPH=D.ph_revision.map(r=>({...r,h:horaPH(r.t)}));
+const revisarPH=(id,h)=>revisionPH.find(r=>r.punto===id&&r.h<=h&&h-r.h<=24&&!(lecturasPH[id]||[]).some(q=>q.h>r.h&&q.h<=h));
+window.revisarPH=revisarPH;
+const phMedido=(id,h)=>{if(revisarPH(id,h))return null;const s=lecturasPH[id];if(!s)return null;const r=s[d3.bisector(q=>q.h).right(s,h)-1];return r&&h-r.h<=24?r:null};
 D.ph_medido=D.pluma.map(({t,h,...sitios})=>({t,h,...Object.fromEntries(Object.keys(sitios).map(id=>[id,phMedido(id,h)?.valor??null]))}));
 const SIN_DATO='#8d9ca5';
 let PAR='mn';
@@ -148,7 +151,7 @@ for(const r of D.serie_horaria)horario[r.serie][r.punto]=r.mn;
 const finSerie=horario.mejor.MAR.length-1,derrameH=D.tiempo_viaje[0].derrame_h??0;
 const aHora=(s,h)=>{h=Math.min(finSerie,Math.max(0,h));const i=Math.floor(h);return i>=finSerie?s[finSerie]:s[i]+(s[i+1]-s[i])*(h-i)};
 function mnAt(row,km,serie='mejor',p=PAR) {
- if(p==='ph'){const q=km<=.8?points[0]:points.find(a=>Math.abs(a.km-km)<.006);return q?phMedido(q.id,row.h)?.valor??null:null}
+ if(p==='ph'){const q=km===0?points[0]:points.find(a=>Math.abs(a.km-km)<.006);return q?phMedido(q.id,row.h)?.valor??null:null}
  const s=p==='mn'?horario[serie]:capas[p],i=d3.bisectLeft(fixed,km);
  // Antes del primer rebalse todo el río está en su nivel previo: el borde del frente no puede adelantarse.
  if(row.h<=derrameH)row={...row,h:-1e4};
@@ -1234,12 +1237,17 @@ function stageReadout(){
  change.innerHTML='<b>'+tr('Al inicio','At the start','No início')+' · '+fmtV(base)+'</b><span>'+(unchanged?tr('Sin cambio','Unchanged','Sem mudança'):diff)+'</span>';
  change.title=stamp(data[0].t);
  if(PAR==='ph'){
-  const r=phMedido(p.id==='DESC'?'SF-VTO':p.id,data[step].h);
+  const sourceId=p.id==='DESC'?'SF-VTO':p.id;
+  const r=phMedido(sourceId,data[step].h),flag=revisarPH(sourceId,data[step].h);
   change.innerHTML=r?'<b>'+tr('Medido el','Measured on','Medido em')+' '+stamp(r.t)+' · '+r.src+'</b>':'';change.title='';
+  if(flag){
+   change.innerHTML='<b>'+stamp(flag.t)+' · '+tr('pH en revisión','pH under review','pH em revisão')+'</b>';
+   $('#riesgo-mn b').textContent=tr('Dos informes discrepan. Ver Mediciones.','Two reports disagree. See Measurements.','Dois relatórios divergem. Veja Medições.');
+  }
  }
  $('#mn-rango').textContent=PAR==='mn'?tr('Rango probable, con el error del modelo','Likely range, including model error','Faixa provável, com o erro do modelo')+' · '+fmtLocal(mnAt(data[step],km,'p05'))+' – '+fmtV(mnAt(data[step],km,'p95')):'';
  if(PAR==='mn'&&fmtLocal(mnAt(data[step],km,'p05'))===fmtLocal(mnAt(data[step],km,'p95')))$('#mn-rango').textContent=tr('El rango probable se reduce a un solo valor con este redondeo.','The likely range rounds to one value.','A faixa provável resulta em um valor após o arredondamento.');
- if(early)$('#mn-rango').textContent=tr('Valor inicial del modelo, antes del primer derrame.','Initial model value, before the spill.','Valor inicial do modelo, antes do derramamento.');
+ if(early&&PAR!=='ph')$('#mn-rango').textContent=tr('Valor inicial del modelo, antes del primer derrame.','Initial model value, before the spill.','Valor inicial do modelo, antes do derramamento.');
  const ev=datoQ(date), source=ev===horasDescarga[0];
  let msg;
  if(early){
@@ -1257,8 +1265,8 @@ function stageReadout(){
   const now=label?.textContent||$('#estado-descarga b').textContent;
   msg=now+(label?' · '+$('.mapcard .event-note span').textContent:'');
  }
- if(late&&fluvial()&&PAR!=='mn'&&!window.coastMode){
-  const band=bandaRiego(),out=points.filter(r=>{const v=+data[step][r.id];return band?v<band[0]||v>band[1]:v>limiteRiego}).length;
+ if(late&&fluvial()&&PAR!=='mn'&&PAR!=='ph'&&!window.coastMode){
+  const band=bandaRiego(),out=points.filter(r=>{const v=data[step][r.id];if(!Number.isFinite(v))return false;return band?v<band[0]||v>band[1]:v>limiteRiego}).length;
   const label=({cu:tr('Cobre','Copper','Cobre'),ph:'pH',so4:tr('Sulfato','Sulfate','Sulfato')})[PAR];
   msg=label+' · '+tr(`${out} de 13 puntos fuera de la referencia de riego. La simulación evalúa este parámetro por separado. Un tramo dentro de la referencia no confirma la recuperación del río.`,`${out} of 13 sites outside the irrigation reference. The simulation evaluates this parameter on its own. A stretch within the reference does not confirm river recovery.`,`${out} de 13 locais fora da referência de irrigação. A simulação avalia este parâmetro separadamente. Um trecho dentro da referência não confirma a recuperação do rio.`);
  }
