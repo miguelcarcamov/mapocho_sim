@@ -118,9 +118,16 @@ $('#sim-metal').onchange=()=>{parar();autoNuevo=true;dash.draw('mapared')};
 // El color del canal describe el paso del centro de una descarga local por cada distancia.
 // El reloj mueve el marcador. Los colores del río dependen de la hora real de la serie.
 const paleta=window.aguaEnMapa;
-const cortesLocales=[.1,.2,.35,.6];
-const matiz=d3.scaleThreshold(cortesLocales,paleta.coloresLocales);
-const escalaLocal=()=>paleta.franjaAgua('Canales · '+$('#sim-metal').value.toLowerCase()+' disuelto <small>(% del valor inicial)</small>',['< 10 %','10 a < 20 %','20 a < 35 %','35 a < 60 %','≥ 60 %'],true);
+// Misma escala continua que el río, aplicada a la fracción que queda de la concentración inicial.
+const matiz=v=>window.ESCALA.color('frac',v);
+const escalaLocal=()=>{
+ const E=window.ESCALA;
+ return '<div class="franja-mn franja-local"><div><i></i><b>Canales · '+$('#sim-metal').value.toLowerCase()+
+  ' disuelto <small>(% del valor inicial)</small></b></div>'+
+  '<div class="barra-mn"><span style="background:'+E.gradiente('frac')+'"></span></div>'+
+  '<div class="cortes-cont">'+E.marcas('frac').map(m=>'<span style="left:'+(m.f*100).toFixed(1)+'%">'+m.t+'</span>').join('')+
+  '</div></div>';
+};
 let repintarRio=null;
 function pintarClaves(){
  if(!elegido)return;
@@ -144,7 +151,11 @@ function pintarCanal(g,pts,c,ancho,seleccion){
   const j=limite(d3.bisectRight(dist,x),1,pts.length-1),t=(x-dist[j-1])/(dist[j]-dist[j-1]||1);
   return pts[j-1].map((v,i)=>v+t*(pts[j][i]-v))
  };
- const fracciones=[0,...cortesLocales.slice().reverse().map(f=>a.ancho_inicial_m**2*(1/f**2-1)/(2*a.dispersion_m2_s*a.tiempo_s)).filter(f=>f<1),1];
+ // Antes eran los cuatro cortes de la escala por clases; ahora la escala es continua, así que se
+ // reparte en más tramos: los justos para que el degradado se vea parejo al ancho con que se dibuja.
+ const pasos=seleccion?18:8;
+ const cortes=Array.from({length:pasos-1},(_,i)=>1-(i+1)/pasos);
+ const fracciones=[0,...cortes.map(f=>a.ancho_inicial_m**2*(1/f**2-1)/(2*a.dispersion_m2_s*a.tiempo_s)).filter(f=>f<1),1];
  const line=d3.line(),patron=seleccion?'8 4.2':ancho>2?'5 3':'3.5 2.5';
  g.attr('fill','none').attr('stroke-linejoin','round').attr('stroke-linecap','butt').attr('class',seleccion?'canal-principal-punteado':'canal-punteado').attr('data-codigo',c.codigo);
  if(seleccion)g.append('path').attr('stroke','white').attr('stroke-width',ancho+3).attr('d',line(pts)).attr('opacity',.96);

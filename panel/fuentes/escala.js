@@ -30,7 +30,11 @@
     mn: {unidad: 'mg/L', nombre: 'Manganeso total', limite: 0.2},
     cu: {unidad: 'mg/L', nombre: 'Cobre total', limite: 0.2},
     so4: {unidad: 'mg/L', nombre: 'Sulfato', limite: 250},
-    ph: {unidad: '', nombre: 'pH', min: 1, max: 13, log: false, rampa: VIK},
+    ph: {unidad: '', nombre: 'pH', min: 1, max: 13, log: false, rampa: VIK, marcas: [1, 4, 7, 10, 13]},
+    // Los canales no muestran una concentración sino cuánto queda de la inicial: misma rampa, para
+    // que el amarillo signifique lo mismo en todo el panel.
+    frac: {unidad: '%', nombre: 'Fracción del valor inicial', min: 0, max: 1, log: false,
+           marcas: [0, .25, .5, .75, 1], porciento: true},
   };
   function dominio(param, limite) {
     const b = BASE[param] || BASE.mn;
@@ -75,7 +79,8 @@
     // Marcas del eje de la leyenda: múltiplos de la referencia, o el pH de 3 a 9.
     marcas(param, limite) {
       const d = dominio(param, limite);
-      if (!d.log) return [1, 4, 7, 10, 13].map((v) => ({v, f: fraccion(param, v), t: String(v)}));
+      if (!d.log) return (d.marcas || [d.min, d.max]).map((v) => ({
+        v, f: fraccion(param, v), t: d.porciento ? Math.round(v * 100) + ' %' : String(v)}));
       const dec = (x) => x >= 100 ? 0 : x >= 1 ? 1 : x >= 0.1 ? 2 : 3;
       return [0.1, 1, 10, 100].map((k) => {
         const v = d.limite * k;

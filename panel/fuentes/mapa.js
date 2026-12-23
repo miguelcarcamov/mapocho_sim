@@ -18,13 +18,10 @@ const day=i=>{const t=tm(data[i].t);return t.getDate()+' '+L.MES[t.getMonth()]};
 const hour=i=>data[i].t.slice(-5);
 const R=window.Rutas;
 let enCanal=false,step=last, current='DESC', timer=null;
-const coloresLocales=['#0079b9','#03a79b','#f1bc27','#f36a2d','#c22241'];
-const colors=["#0069aa", "#ecac0b", "#ef5a12", "#d32238", "#810831"];
 // En pH la norma es una banda entre un mínimo y un máximo; en los demás, un techo.
 const bandaRiego=()=>{const u=refRiego(PAR);return u&&Array.isArray(u.rango)?u.rango:null};
 const limiteDe=par=>{const u=refRiego(par);return u?(Array.isArray(u.rango)?u.rango[1]:(u.max??u.min)):.20};
 let limiteRiego=.20;   // se fija de verdad en el primer dibujo, ya cargadas las referencias
-const cortesRio=[.20,.40,1,10];
 // Escala continua y segura para daltonismo (escala.js): el color dice cuántas veces el límite de
 // riego, desde la décima parte del límite hasta cien veces el límite.
 const tone=v=>window.ESCALA.color(PAR,v,limiteRiego);
@@ -406,9 +403,6 @@ const calcPaths=()=>data.map(row=>{
 });
 let paths=calcPaths();
 // Todas las vistas usan la misma interpolación, hora, geometría y cortes de la escala del río.
-function franjaAgua(texto,marcas,local=false){
- return '<div class="franja-mn '+(local?'franja-local':'franja-rio')+'"><div><i></i><b>'+texto+'</b></div><div class="cortes-mn">'+(local?coloresLocales:colors).map((col,j)=>'<span style="--tono:'+col+'">'+marcas[j]+'</span>').join('')+'</div></div>'
-}
 function rotuloRio(){
  const fecha=day(step)+' · '+hour(step)+' h';
  const E=window.ESCALA,marcas=E.marcas('mn',limiteRiego);
@@ -468,7 +462,7 @@ function pintarCanalesResumen(){
   $('#rc-mn').textContent=notaToma(canalAbierto)
  }
 }
-window.aguaEnMapa={cauceEnMapa,rotuloRio,franjaAgua,colores:colors,coloresLocales,tono:tone,proyeccion,valorToma};
+window.aguaEnMapa={cauceEnMapa,rotuloRio,tono:tone,proyeccion,valorToma};
 
 // Cambiar de parámetro rehace lo que depende de los valores: la serie, los máximos de cada punto
 // (en pH el extremo es el mínimo, no el máximo), los trazos del mapa y la leyenda. La geometría,
@@ -1041,13 +1035,16 @@ new ResizeObserver(()=>{if($('#mini').clientWidth){drawChart();update()}}).obser
 document.fonts.ready.then(()=>{if(W)paint()});
 const info={
  promedio:['Cómo leer las estimaciones','Ríos. El promedio representa la concentración media a lo largo del tramo a la hora elegida. Cada kilómetro pesa lo mismo. Se integra la curva que une los puntos del modelo en escala logarítmica. El primer valor se prolonga desde el km 0,8 hasta el origen. El mínimo y el máximo se refieren al mismo momento.','Canales. Se supone una captación continua. Se divide la distancia desde la toma por la velocidad estimada para el canal y se busca la concentración que tenía el río cuando habría entrado esa agua. El cálculo omite pérdidas y mezclas. No permite saber qué pasó con el agua retenida tras un cierre.','Mar. Se estima el aporte adicional del Maipo después de la mezcla, en función del tiempo de viaje, la profundidad y la velocidad de la corriente. No hay una medición en el océano.'],
- leyenda:['Cómo leer el mapa','La NCh 1333 fija un máximo de 0,20 mg/L de manganeso para el agua de riego. El azul representa valores de hasta 0,20 mg/L. Desde el amarillo hasta el rojo oscuro, todos los tramos superan esa referencia. Los demás cortes solo permiten distinguir concentraciones en el mapa.','La línea continua muestra el manganeso total simulado en el río a la hora elegida. El color no indica el pH ni permite determinar si el agua es potable o apta para riego.','Las líneas punteadas representan canales. En el resumen, su color supone que la captación siguió abierta. El violeta indica que no hay estimación. En la simulación local de Canales, los porcentajes tienen su propia escala.'],
+ leyenda:['Cómo leer el mapa','La escala es continua y va de la décima parte del límite de riego a cien veces el límite, en escala logarítmica: el color dice cuántas veces la norma, no una cifra suelta. El azul oscuro es agua bajo la referencia y el amarillo, cien veces por encima. La marca sobre la barra señala el límite mismo.','La línea continua muestra el parámetro elegido, simulado en el río a la hora que marque el reloj. El color de un parámetro no dice nada de los otros ni permite determinar si el agua es potable o apta para riego.','Las líneas punteadas representan canales. En el resumen, su color supone que la captación siguió abierta y solo está calculado para el manganeso. El violeta indica que no hay estimación. En la simulación local de Canales la rampa es la misma, aplicada a cuánto queda de la concentración inicial.'],
  simulacion:['Manganeso estimado','Cada dos horas, el modelo estima la concentración de manganeso total en 13 puntos del río. Para los tramos intermedios usa los valores de los puntos vecinos.','Elige una fecha en la curva para ver el mapa de ese momento. Si seleccionas el máximo simulado, verás cuándo se alcanzó. El máximo medido corresponde a una muestra de laboratorio y puede ser de otra fecha.','El balance de la empresa llega hasta las 14:00 del 20 de diciembre. El modelo estima cuánto se vertió desde esa hora hasta las 23:51, cuando la empresa dice que cesó la descarga. El mapa sigue el recorrido del manganeso hasta las 06:00 del 22 de diciembre.'],
  alcance:['¿Cómo se mide la distancia?','El modelo identifica el punto más alejado de la descarga donde la concentración estimada supera los 0,53 mg/L a la hora elegida. La distancia sigue el curso del río.','El cálculo se basa en 13 puntos. La concentración en algunos de ellos ya podía superar los 0,53 mg/L antes del derrame. Esa distancia no permite determinar con exactitud hasta dónde llegó la descarga.']
 };
 for(const b of document.querySelectorAll('[data-info]'))b.onclick=()=>{
  pause();const key=b.dataset.info,[head,...body]=info[key];$('#info-title').textContent=head;
- $('#info-text').innerHTML=body.map((t,i)=>'<p>'+t+'</p>'+(key==='leyenda'&&i===0?['≤ 0,20','> 0,20 – 0,40','> 0,40 – 1','> 1 – 10','> 10'].map((text,j)=>'<div class="bin"><i style="background:'+colors[j]+'"></i>'+text+' mg/L</div>').join(''):'')).join('');
+ $('#info-text').innerHTML=body.map((t,i)=>'<p>'+t+'</p>'+(key==='leyenda'&&i===0?'<div class="barra-mn" style="margin:10px 0 2px"><span style="background:'+
+   window.ESCALA.gradiente(PAR)+'"></span></div><div class="cortes-cont">'+
+   window.ESCALA.marcas(PAR,limiteRiego).map(x=>'<span style="left:'+(x.f*100).toFixed(1)+'%">'+x.t+'</span>').join('')+
+   '</div>':'')).join('');
  $('#explain').showModal();
 };
 $('#close').onclick=()=>$('#explain').close();
