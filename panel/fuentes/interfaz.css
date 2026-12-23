@@ -1087,7 +1087,7 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 #regantes .control-tiempo{order:-1;margin:8px 13px 4px}
 #regantes #lectura-animada{font-size:14px;font-weight:660;line-height:1.45;margin:5px 14px}
 #regantes #texto-claves{font-size:12px;line-height:1.42}
-#regantes .franja-local i{background:linear-gradient(90deg,#0079b9,#03a79b,#f1bc27,#f36a2d,#c22241)}
+#regantes .franja-local i{background:linear-gradient(90deg,rgb(147,234,227),rgb(175,143,45),rgb(138,0,121))}
 #regantes .franja-local .cortes-mn{grid-template-columns:repeat(5,minmax(0,1fr))}
 #regantes .viaje-ley,#filtro-ayuda{font-size:13px;padding:8px 12px;background:#edf6f5;border-radius:7px;color:#27565d}
 #regantes .mapa-vacio{background:#f2f7f8;color:#405c65;display:grid;align-content:center;justify-items:center;gap:7px;text-align:center;font-size:14px;height:100%;padding:24px}
@@ -1538,8 +1538,8 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 .sim-video #sim-vid-est{flex:1 1 100%;color:var(--faint);font-size:12px}
 @media (max-width:900px){.sim-grid{grid-template-columns:minmax(0,1fr)}.sim-card .scape{min-height:340px}}
 
-#clave-red-rio .cortes-cont span:first-child{transform:none}
-#clave-red-rio .cortes-cont span:last-child{transform:translateX(-100%)}
+#clave-red-rio .cortes-cont span:first-child,#clave-red-local .cortes-cont span:first-child{transform:none}
+#clave-red-rio .cortes-cont span:last-child,#clave-red-local .cortes-cont span:last-child{transform:translateX(-100%)}
 #regantes #sim-play{font-family:Arial,sans-serif;font-variant-emoji:text}
 #regantes #reloj-derrame{padding:8px 15px;border-bottom:1px solid #d7e1e3;flex-wrap:nowrap;font-size:13px}
 #regantes #reloj-derrame input{min-width:50px;flex:1}

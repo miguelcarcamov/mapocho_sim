@@ -102,9 +102,10 @@ $('#limpiar-red').onclick=()=>{reiniciar();escoger(vasos.find(c=>c.nombre==='Rom
 $('#centrar-red').onclick=()=>{general=!general;dash.draw('mapared')};
 const relojDer=$('#reloj-derrame input');
 relojDer.oninput=()=>window.Rutas.hora(+relojDer.value);
-// ▶︎ sigue el agua que entra por la toma: el punto baja por el canal y el reloj del río avanza con el tiempo de viaje,
-// así que el canal se repinta a cada hora. El deslizador inferior mueve el punto a mano, a la hora elegida.
-let corriendo=0,moverPulso=null,viajePulso=null;
+// ▶︎ hace entrar un pulso por la toma a la hora `horaEntrada`: el círculo lo sigue por el canal y el reloj del río avanza con
+// él (horaEntrada + tiempo desde el ingreso), así que el río se repinta con su escala. El canal queda pintado con el pico
+// del pulso en cada tramo respecto de la entrada (dispersión longitudinal, como en la versión 12 del panel).
+let corriendo=0,moverPulso=null,pulsoS=null,horaEntrada=null;
 const MS_POR_PASO=12;
 const hidros=new Map(D.simulaciones_canales.map(r=>[r.codigo,r]));
 const tiempo=$('#sim-tiempo'),play=$('#sim-play');
@@ -113,29 +114,31 @@ const hora=t=>{const min=Math.round(t/60),h=Math.floor(min/60);return t<60?nf(t,
 function parar(){
  cancelAnimationFrame(corriendo);corriendo=0;play.textContent='▶︎';play.setAttribute('aria-label',trc('Seguir el agua','Follow the water','Acompanhar a água'));
 }
+// lleva el reloj del río a la hora en que el pulso está en la posición del deslizador
+const sincronizar=()=>{horaEntrada??=paso;const h=Math.min(fin,Math.max(0,Math.round(horaEntrada+pulsoS(+tiempo.value)/3600)));if(h!==paso)window.Rutas.hora(h);else moverPulso?.()};
 play.onclick=()=>{
  if(corriendo){parar();return}
- if(!viajePulso)return;
- if(+tiempo.value>=1000)tiempo.value=0;
- const v0=+tiempo.value,l0=viajePulso(v0),total=viajePulso(1000)-l0;
- // el agua que está en el punto entró a la hora actual; si no alcanza a recorrer el canal antes del final de la serie,
- // se parte desde el primer máximo en la toma
- let h0=paso;
- if(h0+total>fin){const pico=picos.get(matriz()?.codigo)?.[0];h0=Math.max(0,Math.min(fin-Math.ceil(total),pico?pl.findIndex(r=>r.t===pico.t):0));window.Rutas.hora(h0)}
- const t0=performance.now();
+ if(!pulsoS)return;
+ horaEntrada??=paso;
+ if(+tiempo.value>=1000){tiempo.value=0;horaEntrada=paso}
+ // si el pulso no alcanza a recorrer el canal antes del final de la serie (p. ej. con la hora por defecto, la última),
+ // entra con el primer máximo del río en la toma
+ const total=pulsoS(1000)/3600;
+ if(horaEntrada+total>fin){const pico=picos.get(matriz()?.codigo)?.[0],i=pico?pl.findIndex(r=>r.t===pico.t):0;horaEntrada=Math.max(0,Math.min(fin-Math.ceil(total),i))}
+ const v0=+tiempo.value,t0=performance.now();
  const avanzar=ahora=>{
   if($('#regantes').hidden||!elegido){parar();return}
   const v=limite(v0+(ahora-t0)/MS_POR_PASO,0,1000);
-  tiempo.value=v;
-  const h=Math.min(fin,Math.round(h0+viajePulso(v)-l0));
-  if(h!==paso)window.Rutas.hora(h);else moverPulso?.();
+  tiempo.value=v;sincronizar();
   if(v>=1000)parar();else corriendo=requestAnimationFrame(avanzar);
  };
  play.textContent='Ⅱ';play.setAttribute('aria-label',trc('Pausar','Pause','Pausar'));corriendo=requestAnimationFrame(avanzar);
+ sincronizar();
 };
-relojDer.addEventListener('input',parar);
-tiempo.oninput=()=>{parar();moverPulso?.()};
-$('#sim-inicio').onclick=()=>{parar();tiempo.value=0;moverPulso?.()};
+// mover la fecha deja el pulso donde está y cambia su hora de entrada
+relojDer.addEventListener('input',()=>{parar();if(pulsoS)horaEntrada=paso-pulsoS(+tiempo.value)/3600;moverPulso?.()});
+tiempo.oninput=()=>{parar();if(pulsoS)sincronizar()};
+$('#sim-inicio').onclick=()=>{parar();tiempo.value=0;if(pulsoS)sincronizar()};
 const paleta=window.aguaEnMapa;
 const trc=(es,en,pt)=>({es,en,pt})[document.documentElement.lang.slice(0,2)]||es;
 const TONO_SIN=paleta.tono(null);
@@ -160,7 +163,7 @@ function pintarClaves(){
  const ley=$('#clave-red-rio');
  ley.innerHTML=active==='ph' ? 'pH · '+trc('Solo mediciones','Measurements only','Somente medições') :paleta.rotuloRio();
  const b=ley.querySelector('.franja-rio b');
- if(b)b.textContent=trc('Río y canal','River and canal','Rio e canal')+' · '+tituloQ()+' (mg/L)';
+ if(b)b.textContent=trc('Río','River','Rio')+' · '+tituloQ()+' (mg/L)';
  const r=ley.querySelector('.ley-riego');
  if(r)r.textContent=r.textContent.replace('Riego',trc('Referencia de riego','Irrigation reference','Referência de irrigação'));
  relojDer.max=fin;relojDer.value=paso;
@@ -195,12 +198,17 @@ function pulso(c,svg,puntos,w,h,esquema){
  const con=viaje.has(c.codigo)&&active!=='ph'&&km(.5)!=null;
  const g=svg.append('g').attr('class','pulso-grupo').attr('fill','none').attr('stroke-linecap','round').attr('stroke-linejoin','round');
  g.append('path').attr('d',segmento(0,1)).attr('stroke','white').attr('stroke-width',w<490?8:10);
+ g.append('path').attr('d',segmento(0,1)).attr('stroke','#8fa6ab').attr('stroke-width',2).attr('stroke-dasharray','4 3');
  const perfil=d3.range(201).map(i=>({f:i/200,k:km(i/200)}));
- const piezas=g.append('g').selectAll('path').data(perfil).join('path').attr('class','pulso-mn').attr('d',q=>segmento(Math.max(0,q.f-.0025),Math.min(1,q.f+.0025))).attr('stroke-width',w<490?5:6.2);
+ // pulso de ancho inicial `ancho_inicial_m` que se dispersa con `dispersion_m2_s`: el pico baja como ancho/σ(t)
+ const T=a.tiempo_s,sd=t=>Math.sqrt(a.ancho_inicial_m**2+2*a.dispersion_m2_s*t),fraccion=t=>a.ancho_inicial_m/sd(t);
+ const colorFrac=t=>con?window.ESCALA.color('frac',fraccion(t)):'#137890';
+ const estela=g.append('path').attr('stroke-width',13).attr('opacity',.3);
+ const piezas=g.append('g').selectAll('path').data(perfil).join('path').attr('class','pulso-mn').attr('d',q=>segmento(Math.max(0,q.f-.0025),Math.min(1,q.f+.0025))).attr('stroke-width',w<490?5:6.2).attr('stroke',q=>colorFrac(T*q.f));
  const entrada=trc('Inicio','Start','Início'),final=trc('Final','End','Fim');
  const bordes=[0,1].map((f,i)=>{
   const [x,y]=xy(f);
-  const nodo=g.append('circle').attr('cx',x).attr('cy',y).attr('r',5.5).attr('stroke','white').attr('stroke-width',2);
+  const nodo=g.append('circle').attr('cx',x).attr('cy',y).attr('r',5.5).attr('fill','white').attr('stroke','#133444').attr('stroke-width',2);
   g.append('text').attr('x',x).attr('y',y<30?y+21:y-13).attr('text-anchor','middle').attr('stroke','white').attr('stroke-width',4).attr('paint-order','stroke').attr('font-size',12).attr('font-weight',700).attr('fill','#102e43').text(i?final:entrada);
   return nodo;
  });
@@ -214,35 +222,39 @@ function pulso(c,svg,puntos,w,h,esquema){
  $('#sim-nombre').textContent=nombre(c);
  $('#sim-encabezado').textContent=nombre(c)+' · '+tituloQ();
  $('#sim-derrame').textContent=con?trc('Se supone que la toma permaneció abierta. El resultado no confirma que el agua haya entrado al canal.','The intake is assumed open. Actual inflow is unconfirmed.','A simulação supõe a captação aberta. A entrada de água não foi confirmada.'):sinPerfil;
- $('#texto-claves').textContent=con?cierre+' '+trc('Cada tramo muestra lo que había en la toma cuando entró el agua. Gris significa que falta una estimación.','Each reach follows the intake value when its water entered. Gray means no estimate.','Cada trecho mostra o valor na captação quando a água entrou. Cinza indica ausência de estimativa.'):sinPerfil;
+ $('#texto-claves').textContent=con?cierre+' '+trc('El círculo sigue un pulso que entra por la toma. El color que deja en el canal es el máximo del pulso en cada tramo respecto de la entrada. El río muestra la concentración a la hora del reloj.','The circle follows a pulse entering at the intake. The colour it leaves on the canal is the pulse peak in each reach relative to the inflow. The river shows the concentration at the clock time.','O círculo acompanha um pulso que entra pela captação. A cor que ele deixa no canal é o pico do pulso em cada trecho em relação à entrada. O rio mostra a concentração no horário do relógio.'):sinPerfil;
  const etiquetas=['#sim-inicio','#sim-tiempo','#sim-play'].map(s=>$(s));
- etiquetas[2].title=trc('Seguir el agua','Follow the water','Acompanhar a água');
+ etiquetas[2].title=trc('Simular un pulso','Simulate a pulse','Simular um pulso');
  const inicio=trc('Volver al inicio','Back to start','Voltar ao início');
  etiquetas[0].title=inicio;etiquetas[0].setAttribute('aria-label',inicio);
- etiquetas[1].setAttribute('aria-label',trc('Posición en el canal','Position along canal','Posição no canal'));
- if(!corriendo)etiquetas[2].setAttribute('aria-label',trc('Seguir el agua','Follow the water','Acompanhar a água'));
+ etiquetas[1].setAttribute('aria-label',trc('Tiempo desde la entrada del pulso','Time since the pulse entered','Tempo desde a entrada do pulso'));
+ if(!corriendo)etiquetas[2].setAttribute('aria-label',trc('Simular un pulso','Simulate a pulse','Simular um pulso'));
  const tabla=$('#sim-tabla'),filas=D.resultados_metales.filter(r=>r.codigo===c.codigo);
  $('#ensayo-independiente').hidden=!filas.length||active==='ph';
  tabla.innerHTML=filas.length?'<thead><tr><th>'+trc('Metal disuelto','Dissolved metal','Metal dissolvido')+' · mg/L</th><th>'+entrada+'</th><th>'+final+' · 48 h</th><th>'+final+' · '+hora(a.duracion_breve_s)+'</th></tr></thead><tbody>'+filas.map(row=>'<tr><th>'+limpieza(row.metal)+'</th>'+['inicio_mg_L','fin_descarga_48h_mg_L','fin_entrada_breve_mg_L'].map(k=>'<td>'+nf(row[k],row[k]<.001?6:4)+'</td>').join('')+'</tr>').join('')+'</tbody>':'';
  const descargar=$('[data-csv=pulso_canal]');
  descargar.hidden=!con;descargar.textContent=trc('Descargar perfil a esta hora','Download profile for this time','Baixar perfil para este horário')+' ↓';
  $('#seccion-hidraulica').textContent=nombre(c)+' · '+nf(a.fondo_m,2)+' m × '+nf(a.profundidad_m,2)+' m · '+nf(a.area_m2,3)+' m²';
+ horaEntrada??=paso;
+ pulsoS=v=>T*v/1000;
  moverPulso=()=>{
-  const q=perfil[Math.round(+tiempo.value/5)], [x,y]=xy(q.f);
-  foco.attr('transform','translate('+x+','+y+')');centro.attr('fill',tono(q.v));
-  const lectura=(q.k==null?trc('Recorrido local','Local distance','Percurso local'):nf(q.k,2)+' '+trc('km desde la toma','km from intake','km desde a captação'))+' · '+(con?mostrado(q.v)+(q.v==null?' · '+sinHora:' · '+trc('Entrada por la toma','Entered at intake','Entrada pela captação')+' '+fechaRed(q.src)):hora(a.tiempo_s*q.f));
+  const f=+tiempo.value/1000,t=T*f,[x,y]=xy(f),fr=fraccion(t);
+  foco.attr('transform','translate('+x+','+y+')');centro.attr('fill',colorFrac(t));
+  piezas.attr('visibility',q=>q.f<=f+1e-9?'visible':'hidden');
+  if(con)estela.attr('stroke',colorFrac(t)).attr('d',segmento(Math.max(0,f-2*sd(t)/(a.km*1000)),Math.min(1,f+2*sd(t)/(a.km*1000))));
+  // concentración con que entró el pulso: la del río al inicio del tramo a la hora de entrada
+  const base=con&&horaEntrada!=null?valorRed(c,Math.round(horaEntrada),perfil[0].k):null;
+  const lectura='Km '+nf(a.km*f,2)+' · '+(con?(base!=null?trc('Pico del pulso','Pulse peak','Pico do pulso')+' '+conc(base*fr)+' · ':'')+nf(100*fr,fr>.9995?0:1)+' % '+trc('de la entrada','of the inflow','da entrada')+(base!=null?' · '+trc('entró con','entered at','entrou com')+' '+conc(base)+', '+fechaRed(Math.round(horaEntrada)):''):trc('Avance del agua','Water travel','Avanço da água')+' '+hora(t));
   $('#lectura-animada').textContent=lectura;tiempo.setAttribute('aria-valuetext',lectura);
-  $('#sim-reloj').textContent=trc('Tramo','Reach','Trecho')+' · '+nf(a.km*q.f,2)+' km';
+  $('#sim-reloj').textContent=hora(t);
  };
- viajePulso=v=>{const q=perfil[Math.round(v/5)];return (q.k==null?null:window.Rutas.atraso(q.k,velocidad))??a.tiempo_s*q.f/3600};
- piezas.style('pointer-events','stroke').style('cursor','pointer').on('click',(e,q)=>{parar();tiempo.value=Math.round(1000*q.f);moverPulso()});
+ piezas.style('pointer-events','stroke').style('cursor','pointer').on('click',(e,q)=>{parar();tiempo.value=Math.round(1000*q.f);sincronizar()});
  pintarPerfil=()=>{
   const ahora=serie.get(matriz()?.codigo)?.[paso]?.v??null;
   for(const q of perfil){q.lag=q.k==null?null:window.Rutas.atraso(q.k,velocidad);q.src=q.lag==null?null:paso-q.lag;q.v=valorRed(c,paso,q.k)}
-  piezas.attr('stroke',q=>tono(q.v));
-  bordes.forEach((b,i)=>b.attr('fill',tono(perfil[i*200].v)));
-  const finP=perfil.at(-1);
-  $('#clave-red-local').innerHTML=active==='ph'?trc('Sin proyección de pH en el canal','No pH projection in canals','Sem projeção de pH no canal'):puntoValor(titToma(),ahora)+puntoValor(trc('Inicio del tramo','Reach start','Início do trecho'),perfil[0].v)+puntoValor(trc('Final del tramo','Reach end','Fim do trecho'),finP.v);
+  const finP=perfil.at(-1),E=window.ESCALA;
+  $('#clave-red-local').innerHTML=active==='ph'?trc('Sin proyección de pH en el canal','No pH projection in canals','Sem projeção de pH no canal'):!con?'<div class="viaje-ley">'+trc('Solo se calcula el tiempo de viaje','Travel time only','Apenas o tempo de viagem')+'</div>':
+   '<div class="franja-mn franja-local"><div><i></i><b>'+trc('Canal · Pico del pulso respecto de la entrada','Canal · Pulse peak relative to inflow','Canal · Pico do pulso em relação à entrada')+'</b></div><div class="barra-mn"><span style="background:'+E.gradiente('frac')+'"></span></div><div class="cortes-cont">'+E.marcas('frac').map(m=>'<span style="left:'+(m.f*100).toFixed(1)+'%">'+m.t+'</span>').join('')+'</div></div>';
   $('.salida-pulso').innerHTML=fichaSim(trc('Tiempo en el tramo','Reach travel time','Tempo no trecho'),hora(a.tiempo_s))+fichaSim(trc('Caudal de referencia','Reference flow','Vazão de referência'),nf(a.caudal_m3_s,2)+' m³/s')+fichaSim(trc('Velocidad estimada','Estimated speed','Velocidade estimada'),nf(velocidad,2)+' m/s')+fichaSim(trc('Desde la toma al final','Intake to end','Da captação ao fim'),finP.lag==null?'—':hora(finP.lag*3600));
   D.pulso_canal=con?perfil.map(q=>({codigo:c.codigo,canal:nombre(c),parametro:active,fecha_hora:pl[paso].t,km_tramo:+(a.km*q.f).toFixed(5),km_desde_toma:q.k==null?null:+q.k.toFixed(6),velocidad_m_s:velocidad,tiempo_viaje_h:q.lag==null?null:+q.lag.toFixed(6),entrada_estimada:fechaISO(q.src),rio_ahora_mg_L:ahora,estimacion_mg_L:q.v,escenario:'Bocatoma abierta, sin pérdidas ni mezcla. Simulación.'})):[];
   moverPulso();
@@ -254,7 +266,7 @@ const resumen=(titulo,valor,pie)=>'<div><span>'+titulo+'</span><b>'+valor+'</b><
 function detalle(){
  window.canalEnVista=elegido?.nombre;window.muestraCanal?.();
  const c=elegido, p=matriz(), info=$('#red-info'), leer=$('#red-lectura');
- marcador=null;repintarRio=pintarPerfil=moverPulso=viajePulso=null;D.pulso_canal=[];info.replaceChildren();leer.replaceChildren();
+ marcador=null;repintarRio=pintarPerfil=moverPulso=pulsoS=null;D.pulso_canal=[];info.replaceChildren();leer.replaceChildren();
  $('#centrar-red').disabled=!c||!c.trazos.length;$('#abrir-viaje').hidden=!c||!viaje.has(c.codigo);$('#abrir-viaje').onclick=()=>window.verCanalMapa(c.codigo);
  for(const k of ['#claves-red','#sim-resumen','#dosis-red','#sim-controles','#pie-sim','.cabeza-sim'])$(k).hidden=!c;
  $('#reloj-derrame').hidden=!c;if(!c)return;
