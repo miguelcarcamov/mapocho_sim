@@ -84,6 +84,7 @@
     gy.select('.domain').remove();
     if (x) {
       const ax = d3.axisBottom(x).tickSizeOuter(0).ticks(Math.max(2, Math.floor(f.w / (o.xgap || 80))));
+      if (o.xticks) ax.ticks(o.xticks);
       if (o.xf) ax.tickFormat(o.xf);
       f.g.append('g').attr('class', 'lb-ax').attr('transform', 'translate(0,' + f.h + ')').call(ax);
     }
@@ -142,9 +143,49 @@
     $('#exports').hidden=true; $('#csv').setAttribute('aria-expanded','false');
     $('#principal').classList.remove('visible'); $('#opennav').setAttribute('aria-expanded','false');
   }
+  // Cada tema conserva un gráfico principal. Los análisis complementarios se abren en la misma página.
+  function grupo(titulo,items){
+    if(!items.length)return;
+    const bloque=document.createElement('details'), rotulo=document.createElement('summary'),interior=document.createElement('div');
+    bloque.className='fila-mas';interior.className='detalle-interior';rotulo.textContent=titulo;
+    items[0].before(bloque);bloque.append(rotulo,interior);interior.append(...items)
+  }
+  function elegir(titulo,selector){grupo(titulo,$$(selector))}
+  elegir('Origen y volumen de las descargas','#datos-fallas,#datos-descarga');
+  elegir('Comparación con las muestras históricas','#datos-historico,#datos-calidad');
+  elegir('Límites de referencia y otros parámetros','#an-excedencias,#an-parametros');
+  elegir('Manganeso por estación','#medido>.lb-dos,#datos-cruzados');
+  elegir('Otras mediciones y reportes','#datos-informe,#municipal,#datos-prensa');
+  elegir('Metales y tiempos de viaje','#sim-resumen,#sim-controles');
+  elegir('Mediciones y avisos de cierre','#dosis-red');
+
+  const inCanal=$('#regantes .red-titulo');
+  const docs=[...inCanal.querySelectorAll(':scope>details:not(.fila-mas)')];
+  if(docs.length)$('#met-canales').append(...docs);
+  elegir('Comparar bocatomas','#red-comparar');
+ const masCanales=$('#red-comparar').closest('.fila-mas').querySelector('.detalle-interior');
+ masCanales.prepend($('#atajos-dir'));
+  elegir('Sensibilidad de las especies y ensayos','#vida-ssd,#vida-paf,#vida-modelos,#vida-ensayos');
+  elegir('Exposición y efectos en la salud','#personas-tox,#personas-pendiente');
+  elegir('Clima y tendencias históricas','#tiempo-clima,#tiempo-tendencias');
+  elegir('Recuperación en otros derrames','#otros-recuperacion,#otros-plazos');
+  elegir('Referencias y cartografía','#fuentes-umbrales,#met-referencias,#cartografia');
+  for (const [id,titulo] of [['af-cultivos','Riego y exposición de cultivos'],['af-mar','Efectos en el estuario'],['du-anio','Evolución durante un año']]){
+    grupo(titulo,$$('#'+id+'>.lb-blq').slice(1))
+  }
+
+  $('.met-main').append($('#alcance'));
   function openPage(id,save=true,scroll=true) {
     const target=document.getElementById(id);
     const section=target?.closest('.lb-sec') || $('#mapa-rio');
+    if(section.id==='metodologia'){
+      const selected=target?.closest('.met-part, #alcance') || $('#met-alcance');
+      for(const block of $$('.met-part, #alcance'))block.hidden=block!==selected;
+      for(const a of $$('.met-side [data-go]')){
+        if(a.dataset.go===selected.id)a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current')
+      }
+    }
     const sub=target?.closest('.lb-sub') || (id==='alcance'?document.getElementById('recorrido'):null);
     $$('.lb-sec').forEach(s=>s.hidden=s!==section);
     $$('[data-tab]').forEach(b=>toggle(b,b.dataset.tab===section.id));
@@ -152,14 +193,15 @@
       section.querySelectorAll('.lb-sub').forEach(s=>s.hidden=s!==sub);
       section.querySelectorAll('[data-sub]').forEach(b=>toggle(b,b.dataset.sub===sub.id));
     }
+    for(let p=target;p&&p!==section;p=p.parentElement) if(p.tagName==='DETAILS')p.open=true;
     if(section.id!=='mapa-rio')document.dispatchEvent(new Event('leave-map'));
     closeMenus();
     if(save && location.hash!=='#'+id)history.pushState({},'','#'+id);
     if(scroll) window.scrollTo(0,0);
     window.__redibujar();
-    if(target && target!==sub && section!==target && !target.classList.contains('lb-sec'))target.scrollIntoView();
+    if(target && target!==sub && section!==target && !target.classList.contains('lb-sec'))(target.classList.contains('lb-sub') && target.closest('#alcance') ? document.getElementById('alcance') : target).scrollIntoView();
   }
-  $$('[data-tab],[data-sub],[data-go]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.tab||b.dataset.sub||b.dataset.go,true,!b.dataset.sub)));
+  $$('[data-tab],[data-sub],[data-go]').forEach(b=>b.addEventListener('click',e=>{if(b.matches('a[data-go]'))e.preventDefault();openPage(b.dataset.tab||b.dataset.sub||b.dataset.go,true,!b.dataset.sub)}));
   $$('.lb-sec,.lb-sub').forEach(s=>s.setAttribute('role','tabpanel'));
   $$('[role=tablist]').forEach(l=>l.addEventListener('keydown',e=>{
     if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
@@ -182,7 +224,7 @@
   const hash=()=>decodeURIComponent(location.hash.slice(1));
   if(location.hash) openPage(hash(),false);
   addEventListener('popstate',()=>openPage(hash(),false));
-  let before=null;
-  addEventListener('beforeprint',()=>{if(before)return;before=$$('.lb-sec,.lb-sub').map(s=>[s,s.hidden]);before.forEach(([s])=>s.hidden=false);window.__redibujar()});
-  addEventListener('afterprint',()=>{if(!before)return;before.forEach(([s,h])=>s.hidden=h);before=null;window.__redibujar()});
+  let before=null,pliegues=[];
+  addEventListener('beforeprint',()=>{if(before)return;pliegues=$$('details.fila-mas').filter(el=>!el.open);pliegues.forEach(el=>el.open=true);before=$$('.lb-sec,.lb-sub,.met-part,#alcance').map(s=>[s,s.hidden]);before.forEach(([s])=>s.hidden=false);window.__redibujar()});
+  addEventListener('afterprint',()=>{if(!before)return;before.forEach(([s,h])=>s.hidden=h);before=null;pliegues.forEach(el=>el.open=false);pliegues=[];window.__redibujar()});
 })();

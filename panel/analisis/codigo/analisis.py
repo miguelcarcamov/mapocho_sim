@@ -6,7 +6,8 @@ from scipy import stats
 
 R = '.'
 OUT = 'datos_dash'; os.makedirs(OUT, exist_ok=True)
-D = json.load(open(f'{R}/web/datos.json')); E = D['evento']; V = D['vida']
+from hora_derrame import corregir
+D = corregir(json.load(open(f'{R}/web/datos.json'))); E = D['evento']; V = D['vida']
 T0 = pd.Timestamp(E['t0']); INI = pd.Timestamp('2026-11-25')  # inicio del evento (rebalse de PLS)
 PTS = ['SF-VTO', 'SF-PMS', 'SF-AYL', 'RM-LA']                  # puntos del río con mediciones de laboratorio
 NOM = {p['id']: p['corto'] for p in E['puntos']}; NOM['YL-ASF'] = 'Yerba Loca (control)'; NOM['DESC'] = 'Descarga'
@@ -83,18 +84,23 @@ guardar('ajuste', aj, 'mediciones SMA frente a evento.calibracion.bandas, interp
 # ---------------------------------------------------------------- 5. excedencia de umbrales
 exc = []
 ev = M[M.ts >= INI]
+# Muestras de laboratorio de enero al 24 de noviembre en los mismos puntos, para saber cuántas ya incumplían cada límite.
+prev = pd.read_csv(f'{R}/data/sma/mediciones.csv'); prev['f'] = pd.to_datetime(prev.fecha)
+prev = prev[(prev.grupo == 'laboratorio') & prev.valor.notna() & (prev.f < INI)]
+prev = prev[(prev.parametro != 'ph') | prev.valor.between(0, 14)]
 for pt in PTS:
     for par in ['mn', 'cu', 'so4', 'ph', 'fe']:
         o = ev[(ev.punto == pt) & (ev.param == par)]
         if not len(o): continue
+        pv = prev[(prev.punto == pt) & (prev.parametro == par)].valor
         for u in D['umbrales'].get(par, []):
             if 'rango' in u:
-                fuera = (o.valor < u['rango'][0]) | (o.valor > u['rango'][1]); lim = f"{u['rango'][0]}–{u['rango'][1]}"; razon = None
+                fuera = (o.valor < u['rango'][0]) | (o.valor > u['rango'][1]); lim = f"{u['rango'][0]}–{u['rango'][1]}"; razon = None; antes = (pv < u['rango'][0]) | (pv > u['rango'][1])
             else:
-                fuera = o.valor > u['max']; lim = u['max']; razon = o.valor.max() / u['max']
+                fuera = o.valor > u['max']; lim = u['max']; razon = o.valor.max() / u['max']; antes = pv > u['max']
             exc.append({'punto': pt, 'lugar': NOM[pt], 'param': par, 'umbral_id': u['id'], 'umbral': u['nombre'], 'limite': lim, 'estado': u['estado'],
                         'n': len(o), 'n_fuera': int(fuera.sum()), 'pct_fuera': 100 * fuera.mean(), 'maximo': o.valor.max(), 'minimo': o.valor.min(),
-                        'veces_sobre': razon, 'clave': f'{pt}|{par}|{u["id"]}'})
+                        'veces_sobre': razon, 'n_previo': len(pv), 'n_fuera_previo': int(antes.sum()), 'pct_fuera_previo': 100 * antes.mean() if len(pv) else None, 'clave': f'{pt}|{par}|{u["id"]}'})
 guardar('excedencias', exc, 'mediciones SMA desde el 25-11-2026 frente a web/datos.json → umbrales')
 
 # ---------------------------------------------------------------- 6. todos los parámetros SMA: evento frente a los meses previos
@@ -222,29 +228,35 @@ for tipo in ('corto', 'largo'):
 guardar('vida_ssd', ssd, 'ensayos CCME 2019: distribución de sensibilidad de especies ajustada a log10(mg/L); HC5 = concentración que afecta al 5 % de las especies; IC 95 % por remuestreo (2.000 réplicas, semilla 2026)')
 paf = lambda c, tipo, mod: float((stats.norm if mod == 'lognormal' else stats.logistic)(*FIT[tipo][mod]).cdf(np.log10(max(c, 1e-9))))
 vs, vm = [], []
+# Se usa el manganeso disuelto que midió el laboratorio. Si falta en una muestra, se estima con la fracción habitual (FDIS).
+DIS = {(r.punto, r.t): r.valor for r in M[M.param == 'mn_dis'].itertuples()}
+def disuelto(pt, t, total):
+    v = DIS.get((pt, t)); return (FDIS * total, False) if v is None else (min(v, total), True)
+MAXDIS = {}
 for pt in PTS:
     s = M[(M.punto == pt) & (M.param == 'mn') & (M.ts >= pd.Timestamp('2026-11-21'))].sort_values('ts')
     for _, r in s.iterrows():
-        d = FDIS * r.valor
-        vs.append({'punto': pt, 'lugar': NOM[pt], 't': r.t, 'mn_total': r.valor, 'mn_disuelto_est': d, 'cociente_corto': d / UC, 'cociente_largo': d / UL,
+        d, es_medido = disuelto(pt, r.t, r.valor)
+        vs.append({'punto': pt, 'lugar': NOM[pt], 't': r.t, 'mn_total': r.valor, 'mn_disuelto_est': d, 'disuelto_medido': es_medido, 'cociente_corto': d / UC, 'cociente_largo': d / UL,
                    'paf_corto_lognormal': 100 * paf(d, 'corto', 'lognormal'), 'paf_corto_loglogistico': 100 * paf(d, 'corto', 'loglogistico'),
                    'paf_largo_lognormal': 100 * paf(d, 'largo', 'lognormal'), 'paf_largo_loglogistico': 100 * paf(d, 'largo', 'loglogistico')})
-    e_ = s[s.ts >= INI]; h = pd.Series(e_.valor.values * FDIS, index=e_.ts).resample('1h').mean().interpolate('time')
+    e_ = s[s.ts >= INI]; d_ = np.array([disuelto(pt, t, v)[0] for t, v in zip(e_.t, e_.valor)]); dmax = float(d_.max()); MAXDIS[pt] = dmax
+    h = pd.Series(d_, index=e_.ts).resample('1h').mean().interpolate('time')
     m96 = h.rolling('96h', min_periods=72).mean(); m30 = h.mean(); dias = (h.index[-1] - h.index[0]).total_seconds() / 86400
     horas_sobre = int((h > UC).sum()); pre = s[s.ts < INI].valor.median() * FDIS
     cu_ev = M[(M.punto == pt) & (M.param == 'cu') & (M.ts >= INI)].valor; cu_pre = M[(M.punto == pt) & (M.param == 'cu') & (M.ts < INI)].valor
-    ut_ev = FDIS * e_.valor.median() / UL + cu_ev.median() / UCU; ut_pre = pre / UL + cu_pre.median() / UCU
+    ut_ev = float(np.median(d_)) / UL + cu_ev.median() / UCU; ut_pre = pre / UL + cu_pre.median() / UCU
     f = lambda modelo, indicador, valor, unidad, lectura: vm.append({'punto': pt, 'lugar': NOM[pt], 'modelo': modelo, 'indicador': indicador, 'valor': valor, 'unidad': unidad, 'lectura': lectura, 'clave': f'{pt}|{indicador}'})
-    f('1. Cociente con el umbral', 'cociente_corto_max', FDIS * e_.valor.max() / UC, 'veces', f'Mn disuelto máximo dividido por el umbral de exposición corta ({es(UC)} mg/L)')
+    f('1. Cociente con el umbral', 'cociente_corto_max', dmax / UC, 'veces', f'Mn disuelto máximo dividido por el umbral de exposición corta ({es(UC)} mg/L)')
     f('1. Cociente con el umbral', 'cociente_largo_medio', m30 / UL, 'veces', f'Mn disuelto medio del evento ({dias:.0f} días) dividido por el umbral de exposición larga ({es(UL)} mg/L)')
-    f('2. Sensibilidad de especies, lognormal', 'paf_corto_max_ln', 100 * paf(FDIS * e_.valor.max(), 'corto', 'lognormal'), '% de especies', 'especies de ensayo cuya CL50 queda bajo el máximo medido')
-    f('3. Sensibilidad de especies, loglogística', 'paf_corto_max_ll', 100 * paf(FDIS * e_.valor.max(), 'corto', 'loglogistico'), '% de especies', 'lo mismo con otra forma de curva')
+    f('2. Sensibilidad de especies, lognormal', 'paf_corto_max_ln', 100 * paf(dmax, 'corto', 'lognormal'), '% de especies', 'especies de ensayo cuya CL50 queda bajo el máximo medido')
+    f('3. Sensibilidad de especies, loglogística', 'paf_corto_max_ll', 100 * paf(dmax, 'corto', 'loglogistico'), '% de especies', 'lo mismo con otra forma de curva')
     f('2. Sensibilidad de especies, lognormal', 'paf_largo_medio_ln', 100 * paf(m30, 'largo', 'lognormal'), '% de especies', 'especies con efecto crónico (CE10) bajo la media del evento')
     f('3. Sensibilidad de especies, loglogística', 'paf_largo_medio_ll', 100 * paf(m30, 'largo', 'loglogistico'), '% de especies', 'lo mismo con otra forma de curva')
     f('4. Exposición acumulada', 'media96_max', m96.max(), 'mg/L', f'mayor promedio de 96 horas seguidas (los ensayos de muerte duran 48 a 96 h); umbral {es(UC)} mg/L')
     f('4. Exposición acumulada', 'horas_sobre_corto', horas_sobre, 'horas', f'horas con Mn disuelto sobre {es(UC)} mg/L, con interpolación lineal entre muestras')
     f('5. Mezcla de Mn y Cu', 'ut_veces', ut_ev / ut_pre, 'veces', f'suma de Mn disuelto/{es(UL)} y Cu total/{es(UCU)} en el evento, dividida por la misma suma del 21 al 24-11; el cobre ya superaba su umbral antes del derrame, así que solo el aumento informa algo')
-guardar('vida_serie', vs, f'Mn total SMA × {es(FDIS)} (fracción disuelta medida en el río) frente a umbrales CCME 2019 y a las curvas de vida_ssd')
+guardar('vida_serie', vs, f'Mn disuelto medido por la SMA; si falta en una muestra, Mn total × {es(FDIS)}; frente a umbrales CCME 2019 y a las curvas de vida_ssd')
 guardar('vida_modelos', vm, 'cinco modelos de efecto sobre la vida acuática aplicados a las mediciones SMA de cada punto')
 
 # ---------------------------------------------------------------- 12. tablas de contexto y fuentes
@@ -303,8 +315,10 @@ res = [
  {'id': 'vol_no_informado', 'valor': dd['vol_no_informada_m3']['p50'] + dd['vol_residual_m3']['p50'], 'lo': dd['vol_no_informada_m3']['p05'] + dd['vol_residual_m3']['p05'], 'hi': dd['vol_no_informada_m3']['p95'] + dd['vol_residual_m3']['p95'], 'unidad': 'm³', 'origen': 'calibración: ventana 25 a 27-11 más fuente residual desde el 7-12 (suma de medianas; los extremos suman p05 y p95)'},
  {'id': 'q_max', 'valor': pk.q_informado_ls, 'lo': None, 'hi': None, 'unidad': 'L/s', 'origen': f'promedio diario máximo informado, día que parte el {pk.dia}'},
  {'id': 'mn_max', 'valor': top.valor, 'lo': None, 'hi': None, 'unidad': 'mg/L', 'origen': f'{NOM[top.punto]}, {top.t}'},
- {'id': 'mn_max_rio_veces_corto', 'valor': FDIS * evm[evm.punto == 'RM-LA'].valor.max() / UC, 'lo': None, 'hi': None, 'unidad': 'veces', 'origen': f'Mn disuelto estimado en Junta Molina, el punto del Mapocho con mediciones, sobre el umbral de exposición corta CCME ({es(UC)} mg/L)'},
- {'id': 'mn_max_veces_corto', 'valor': FDIS * top.valor / UC, 'lo': None, 'hi': None, 'unidad': 'veces', 'origen': f'Mn disuelto estimado ({es(FDIS)} del total) sobre el umbral de exposición corta CCME ({es(UC)} mg/L)'},
+ {'id': 'mn_max_rio_veces_corto', 'valor': MAXDIS['RM-LA'] / UC, 'lo': None, 'hi': None, 'unidad': 'veces', 'origen': f'Mn disuelto máximo medido en Junta Molina, el punto del Mapocho con mediciones, sobre el umbral de exposición corta CCME ({es(UC)} mg/L)'},
+ {'id': 'mn_dis_max', 'valor': MAXDIS['SF-VTO'], 'lo': None, 'hi': None, 'unidad': 'mg/L', 'origen': 'Mn disuelto máximo medido en Túnel Ortiga'},
+ {'id': 'mn_dis_max_rmla', 'valor': MAXDIS['RM-LA'], 'lo': None, 'hi': None, 'unidad': 'mg/L', 'origen': 'Mn disuelto máximo medido en Junta Molina'},
+ {'id': 'mn_max_veces_corto', 'valor': MAXDIS[top.punto] / UC, 'lo': None, 'hi': None, 'unidad': 'veces', 'origen': f'Mn disuelto máximo medido sobre el umbral de exposición corta CCME ({es(UC)} mg/L)'},
  {'id': 'mn_max_rmla', 'valor': evm[evm.punto == 'RM-LA'].valor.max(), 'lo': None, 'hi': None, 'unidad': 'mg/L', 'origen': 'Junta Molina (RM-LA), último punto con mediciones'},
  {'id': 'mn_mar_t', 'valor': mk['mejor'] / 1000, 'lo': mk['p05'] / 1000, 'hi': mk['p95'] / 1000, 'unidad': 't', 'origen': 'modelo extrapolado al mar, 664 h; mejor corrida y rango p05–p95'},
  {'id': 'n_mediciones', 'valor': len(ev), 'lo': None, 'hi': None, 'unidad': 'mediciones', 'origen': 'cuatro puntos del río y el control Yerba Loca desde el 25-11'},

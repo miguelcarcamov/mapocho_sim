@@ -86,7 +86,9 @@ R.actualizar=(h,modo)=>{
  window.pintarRed?.(h);
  const z=modo==='PAC'?'mar':'canal';
  for(const el of tramos){
-  const k=el.dataset.zona,abierto=k==='canal'&&el.closest('[data-serie=inicio]'),v=abierto?series.abierto[h]:series[k][h];
+  const k=el.dataset.zona;
+  if(k==='mar'){window.Litoral.tarjeta(el,h);continue}
+  const abierto=k==='canal'&&el.closest('[data-serie=inicio]'),v=abierto?series.abierto[h]:series[k][h];
   el.querySelector('strong').textContent=k==='canal'&&v==null?sinCanal(h):u(v);
   el.querySelector('i').move(h);el.querySelector('em').textContent=abierto?'Km '+sol.km+' · Si la toma siguiera abierta, con el agua a '+nf(sol.v,1)+' m/s.':texto(k,h)
  }
@@ -104,7 +106,7 @@ R.actualizar=(h,modo)=>{
  reloj.value=h/2;reloj.setAttribute('aria-valuetext',fecha(h));$('.reloj-zona output').textContent=fecha(h);
  $('#riego-tramo').textContent='A la hora seleccionada se estiman '+u(R.b[h])+' en el río frente a la bocatoma. '+(h>=sol.cierre?'En este escenario la captación ya se había detenido.':'El escenario contempla una captación de '+nf(sol.q,2)+' m³/s.');
  $('#mar-impacto').textContent=series.mar[h]==null?'Falta conocer el agua que salió al mar antes de la simulación.':'A la hora seleccionada, el aporte adicional a '+sol.mar+' km sería de '+u(series.mar[h])+'.';
- if(!$('#alcance').hidden){
+ if(!$('#metodologia').hidden){
   if(!$('#canal').hidden)balanceCanal(h);
   if(!$('#mar').hidden)balanceMar(h);
   for(const e of all('.hora-curva'))e.move?.(h);

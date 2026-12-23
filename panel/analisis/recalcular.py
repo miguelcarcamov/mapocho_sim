@@ -2,7 +2,8 @@ import math
 from pathlib import Path
 import json, os, runpy, datetime, hashlib
 os.chdir(Path(__file__).resolve().parent)
-M=json.loads(Path('web/datos.json').read_text(encoding='utf-8'))
+from hora_derrame import corregir
+M=corregir(json.loads(Path('web/datos.json').read_text(encoding='utf-8')))
 E=M['evento']
 for nombre,huella in M['procedencia']['entradas'].items():
     p=Path(nombre)
@@ -65,7 +66,7 @@ sources=[
  ('Ministerio del Medio Ambiente','Importancia del estuario y del humedal de la desembocadura del Maipo para las aves playeras.','Estuario del Maipo','https://mma.gob.cl/otorgan-reconocimiento-internacional-para-el-humedal-desembocadura-y-estuario-del-rio-maipo/','Información ambiental'),
  ('Delegación Presidencial de Valparaíso','Alcance del control del agua potable y coordinación de los estudios de la Armada y otros servicios.','21-12-2026','https://dprvalparaiso.dpr.gob.cl/2026/12/21/primeras-mediciones-realizadas-tras-vertimiento-de-agua-contaminada-desde-minera-los-bronces-dan-cuenta-que-en-la-region-de-valparaiso-el-agua-para-consumo-humano-no-tiene-nivel-de-contaminacion-que-a/','Autoridad regional')]
 for name,note,date,url,typ in sources:db['fuentes'].append(dict(fuente=name,aporta=note,periodo=date,registros=None,url=url,consultado='2026-12-22',tipo=typ))
-E=json.load(open('web/datos.json'))['evento']
+E=corregir(json.load(open('web/datos.json')))['evento']
 t0=datetime.datetime.fromisoformat(E['t0'])
 series=E['calibracion']['bandas']['MAR']['mn']
 acc=E['mar']['mn']['acum_kg']
@@ -88,12 +89,46 @@ db['oceano_resumen']=[r for r in db['oceano_resumen'] if r['id'] in ('flujo','an
 db['oceano_resumen'].append(dict(id='c_boca',valor=max_exceso,unidad='mg/L',texto='Máxima concentración fluvial simulada menos el nivel inicial en la desembocadura. Límite superior del ejercicio de mezcla.'))
 db['supuestos_costa']=[dict(corriente_m_s=v,profundidad_m=p,flujo_pico_kg_h=500,exceso_maximo_mg_L=max_exceso,calculo='Dispersión horizontal de Okubo. El aporte se limita al exceso máximo en el río antes de la mezcla. No incluye el manganeso natural del mar.') for v,p in [(.15,5),(.05,2),(.30,10)]]
 orden=['comparaciones', 'cronologia', 'pluma', 'resumen', 'inf_plazos', 'oceano', 'inf_fallas', 'anual_escenarios', 'vida_ssd', 'parametros_sma', 'inf_exposicion', 'dga_tendencia', 'ajuste', 'umbrales', 'mapa_rio', 'documentos_sma', 'dga_linea', 'mediciones', 'recuperacion', 'vida_modelos', 'prensa', 'calibracion', 'inf_otros_metales', 'inf_mediciones', 'mapa_puntos', 'excedencias', 'simulacion', 'perfil', 'oceano_resumen', 'vida_serie', 'inf_casos', 'descarga', 'dga_clima', 'vida_ensayos', 'dga_anual', 'inf_recuperacion', 'mar', 'fuentes', 'relieve', 'inf_toxicologia', 'anual', 'dga_lecturas', 'dga_mn', 'balance_modelo', 'cortes', 'intervalo_estimado', 'canal_trazado', 'canal_bocatoma', 'canal_metales', 'desembocadura', 'supuestos_costa']
-# Reconstrucción horaria en el río frente a la bocatoma. Misma interpolación logarítmica que el mapa.
-def valor(k,h):
-    return E['calibracion']['bandas'][k]['mn']['mejor'][h]
+# Reconstrucción horaria en el río frente a la bocatoma. Misma interpolación que el mapa.
+from interpolar import preparar,en_rio
+db['tiempo_viaje'],db['serie_horaria']=preparar(E['calibracion']['bandas'],E['t0'])
 km=E['km_nodo']
 frac=(db['canal_bocatoma'][0]['km_rio']-km['COL'])/(km['MAI']-km['COL'])
-db['bocatoma_horaria']=[{'t':r['t'],'rio_mg_L':round(math.exp((1-frac)*math.log(valor('COL',i))+frac*math.log(valor('MAI',i))),6)} for i,r in enumerate(db['desembocadura'])]
+db['bocatoma_horaria']=[{'t':r['t'],'rio_mg_L':round(en_rio(db,db['canal_bocatoma'][0]['km_rio'],i),6)} for i,r in enumerate(db['desembocadura'])]
+# Volumen informado, sumado con los intervalos del balance de la empresa.
+def volumen(a,z):return round(sum(r['q_informado_ls']*(iso(r['fin'])-iso(r['inicio'])).total_seconds()/1000 for r in db['descarga'] if a<=r['inicio']<z))
+# El balance de la empresa trae promedios de 24 horas. Sus comentarios indican la hora real de varias descargas.
+def h(ini,fin,q,vol,tipo,que,fuente):return dict(inicio='2026-'+ini,fin='2026-'+fin,caudal_ls=q,volumen_m3=vol,tipo=tipo,descripcion=que,fuente=fuente)
+bal='SMA, expediente 536, balance diario de la empresa, documento '
+db['horas_descarga']=[
+ h('11-25T03:30','11-25T06:30',round(5600/10.8),5600,'informada','Rebalse de solución ácida por una falla eléctrica','Malaespina Check, 09-12-2026. La falla fue a las 02:24 y el rebalse comenzó poco más de una hora después. Caudal calculado con los 5.600 m³ que estimó la empresa')]
+for r in db['descarga']:
+    if '2026-11-27'<=r['inicio']<'2026-12-10' and r['q_informado_ls']>0:
+        ini='2026-11-27T22:00' if r['inicio']=='2026-11-27T14:00' else r['inicio']
+        db['horas_descarga'].append(dict(inicio=ini,fin=r['fin'],caudal_ls=r['q_informado_ls'],volumen_m3=round(r['q_informado_ls']*86.4),tipo='promedio diario',descripcion='Agua neutralizada' if ini<'2026-12-08' else 'Descarga menor',fuente=bal+'43, promedio de 24 horas'+('. La descarga comenzó a las 22:00, según Malaespina Check' if ini.endswith('22:00') else '')))
+db['horas_descarga']+=[
+ h('12-11T11:00','12-11T15:30',28,454,'informada','Rebalse de una canaleta de relaves',bal+'26'),
+ h('12-13T08:15','12-13T11:15',20,216,'informada','Rotura de una tubería',bal+'28'),
+ h('12-14T00:15','12-14T01:00',36,98,'informada','Falla de bombas',bal+'29'),
+ h('12-14T09:00','12-14T18:00',50,1620,'informada','Descarga desde los diques de contención',bal+'31'),
+ h('12-16T18:55','12-16T19:22',4.8,8,'informada','Rotura de una línea del tranque de relaves Pérez Caldera',bal+'35'),
+ h('12-17T08:00','12-17T17:00',20,648,'informada','Filtración de agua neutralizada',bal+'35 y 38'),
+ h('12-17T17:00','12-18T03:00',10,360,'informada','Filtración de agua neutralizada',bal+'38'),
+ h('12-19T00:15','12-19T14:00',608,30096,'informada','Solución ácida sin neutralizar',bal+'41'),
+ h('12-19T14:00','12-19T18:00',594,8554,'informada','Solución ácida sin neutralizar',bal+'43'),
+ h('12-19T18:00','12-20T14:00',451,32472,'informada','Solución ácida sin neutralizar',bal+'43')]
+s_=db['intervalo_estimado'][0]
+db['horas_descarga'].append(dict(inicio=s_['inicio'],fin=s_['fin'],caudal_ls=s_['q_supuesto_ls'],volumen_m3=round(s_['volumen_m3']),tipo='supuesta',descripcion='Solución ácida sin neutralizar',fuente='Sin balance de la empresa. Caudal supuesto por el modelo'))
+assert all(a['fin']<=b['inicio'] for a,b in zip(db['horas_descarga'],db['horas_descarga'][1:]))
+fac=E['calibracion']['mejor']
+db['volumen_modelo']=[dict(factor_neutralizada=round(fac['factor'],3),factor_solucion_acida=round(fac['factor_pls'],3),volumen_informado_m3=334000,volumen_ajustado_m3=round(volumen('2026-11-27','2026-12-19')*fac['factor']+volumen('2026-12-19','2026-12-21')*fac['factor_pls']))]
+# Contraste con la conductividad de la DGA en Los Almendros durante las horas sin balance.
+def contraste(a,z):
+    q=[(r['mn_est'],(iso(r['t'])-iso(E['t0'])).total_seconds()/3600) for r in db['dga_mn'] if a<=r['t']<=z]
+    c=E['calibracion']['bandas']['DGA-LA']['mn']['mejor']
+    en=lambda h:c[int(h)]+(c[int(h)+1]-c[int(h)])*(h%1)
+    return dict(desde=a,hasta=z,lecturas=len(q),mn_conductividad_mg_L=round(sum(v for v,_ in q)/len(q),1),mn_modelo_mg_L=round(sum(en(h) for _,h in q)/len(q),1))
+db['contraste_almendros']=[contraste('2026-12-19T02:00','2026-12-20T14:00'),contraste('2026-12-20T17:00','2026-12-21T09:59')]
 db['base_transporte']=[dict(q_maipo_m3s=sum(E["calibracion"]["mejor"][k] for k in ("Q_LA","Q_arr","Q_col","Q_mai","Q_pua","Q_zan")),fraccion_tramo=frac,km_col=km['COL'],km_mai=km['MAI'],fecha_cierre='2026-12-19',fuente_dispersion='https://doi.org/10.1016/0011-7471(71)90046-5')]
 orden+=['bocatoma_horaria','base_transporte']
 from actualizar22 import actualizar

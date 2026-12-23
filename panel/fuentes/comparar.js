@@ -43,7 +43,7 @@
    el.innerHTML='<div class="readout"><strong>Agua del río en '+PT[p].n+'</strong><span>Muestras fuera de los límites para riego</span></div><div class="irrigation">'+ex.map(e=>{
      const k=e.param,ph=k==='ph',u=uni(k),a=list(p,k).filter(r=>r.t>='2026-11-25').at(-1);
      const out=a&&(ph?(a.valor<5.5||a.valor>9):a.valor>e.limite);
-     return '<article><h4>'+PAR[k]+'</h4><span>'+(ph?'Rango de 5,5 a 9,0':'Máximo de '+nf(e.limite,e.limite<1?2:0)+' '+u)+'</span><div class="bar"><i style="width:'+e.pct_fuera+'%"></i></div><b>'+e.n_fuera+' de '+e.n+'</b> muestras ('+fmt(e.pct_fuera,1)+' %)<p>Última muestra · '+(a?when(a.t)+'<br><strong>'+fmt(a.valor)+' '+u+'</strong> · '+(out?'Fuera del límite':'Dentro del límite'):'Sin dato')+'</p></article>';
+     return '<article><h4>'+PAR[k]+'</h4><span>'+(ph?'Rango de 5,5 a 9,0':'Máximo de '+nf(e.limite,e.limite<1?2:0)+' '+u)+'</span><div class="bar"><i style="width:'+e.pct_fuera+'%"></i></div><b>'+e.n_fuera+' de '+e.n+'</b> muestras ('+fmt(e.pct_fuera,1)+' %)<p>'+(e.n_previo?'Antes del derrame · '+e.n_fuera_previo+' de '+e.n_previo+' muestras fuera del límite':'')+'</p><p>Última muestra · '+(a?when(a.t)+'<br><strong>'+fmt(a.valor)+' '+u+'</strong> · '+(out?'Fuera del límite':'Dentro del límite'):'Sin dato')+'</p></article>';
    }).join('')+'</div>';
  });
 })();

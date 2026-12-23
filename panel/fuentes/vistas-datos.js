@@ -44,9 +44,12 @@
   dash.draw('v-desc', (el) => {
     const D = L.need(el, 'descarga','intervalo_estimado'); if (!D) return;
     const rows = D[0].map((r) => ({ x: tm(r.inicio), x2: tm(r.fin), a: +r.q_informado_ls, b: +r.q_no_informado_ls }));
+    // El primer aporte del modelo comienza en la madrugada del 25. La barra parte a esa hora y conserva su volumen.
+    const primero=rows.find(r=>r.b>0),arranque=tm(window.__DATOS.horas_descarga[0].inicio);
+    primero.b*=(primero.x2-primero.x)/(primero.x2-arranque);primero.x=arranque;
     for(const v of D[1])rows.push({x:tm(v.inicio),x2:tm(v.fin),a:0,b:v.q_supuesto_ls,supuesto:true});
     const f = L.frame(el, { h: 270, label: 'Litros de agua con metales vertidos al estero San Francisco por segundo, en promedio' });
-    const x = d3.scaleTime().domain([rows[0].x, rows[rows.length - 1].x2]).range([0, f.w]);
+    const x = d3.scaleTime().domain([tm(D[0][0].inicio), rows[rows.length - 1].x2]).range([0, f.w]);
     const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.a + r.b) * 1.08]).range([f.h, 0]).nice();
     L.axes(f, x, y, { xf: fD, ylab: 'Agua con metales vertida al estero (L/s)' });
     const wd = (r) => Math.max(1, x(r.x2) - x(r.x) - 2);
@@ -59,6 +62,19 @@
     L.legend(f, [{ n: 'Descarga informada por Los Bronces', c: '#396991' }, { n: 'Aporte estimado a partir de las muestras', c: COL[1] },{n:'Horas sin balance del 20 de diciembre',c:'#8661b0'}]);
   });
 
+  // Hora de cada descarga. Los promedios diarios seguidos del agua neutralizada van en una sola fila.
+  dash.draw('v-horas', (el) => {
+    const D = L.need(el, 'horas_descarga'); if (!D) return;
+    const filas = [];
+    for (const r of D[0]) {
+      const u = filas.at(-1);
+      if (u && r.tipo === 'promedio diario' && u.descripcion === r.descripcion && u.fin === r.inicio) { u.fin = r.fin; u.lo = Math.min(u.lo, r.caudal_ls); u.hi = Math.max(u.hi, r.caudal_ls); }
+      else filas.push({ ...r, lo: r.caudal_ls, hi: r.caudal_ls });
+    }
+    const q = (v) => nf(v, 0), hora = (t) => fDH(tm(t));
+    el.innerHTML = filas.map((r) => '<tr><td>' + hora(r.inicio) + '</td><td>' + hora(r.fin) + '</td><td class="lb-num">' + (r.lo === r.hi ? q(r.lo) : q(r.lo) + ' a ' + q(r.hi)) + '</td><td>' + r.descripcion + '</td><td>' + r.fuente.split('. ')[0] + '</td></tr>').join('');
+  });
+
   // DGA en línea, Los Almendros
   function linea(el, campo, lab, color, banda) {
     const D = L.need(el,banda?'dga_mn':'dga_lecturas'); if (!D) return;
@@ -67,7 +83,7 @@
     const f = L.frame(el, { h: 220, label: lab + ' en el río Mapocho, estación Los Almendros (DGA)' });
     const x = d3.scaleTime().domain(d3.extent(serie, (r) => tm(r.t))).range([0, f.w]);
     const y = L.yscale(f, rows.map((r) => r.v).concat(banda ? rows.map((r) => r.hi).concat(rows.map((r) => r.lo)) : []), banda);
-    L.axes(f, x, y, { log: banda, xf: fD, ylab: lab });
+    L.axes(f, x, y, { log: banda, xf: fD, ylab: lab, xticks: serie !== D[0] ? d3.timeDay.every(1) : null });
     if (banda) f.g.append('path').attr('class', 'lb-area').style('fill', color).attr('d', d3.area().x((r) => x(r.x)).y0((r) => y(r.lo)).y1((r) => y(r.hi))(rows));
     const seg = []; rows.forEach((r, i) => { if (!i || r.x - rows[i - 1].x > 45 * 60e3) seg.push([]); seg[seg.length - 1].push(r); });
     f.g.selectAll('.lb-area').remove();

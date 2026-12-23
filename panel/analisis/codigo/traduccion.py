@@ -23,7 +23,8 @@ RIEGO_MN = u('mn', 'nch1333')['max']      # 0,2 mg/L, riego
 VIDA_C = u('mn', 'vida_corto')['max']     # 7,98 mg/L, muerte en días
 PLANTA = u('mn', 'planta')['max']         # 1,2 mg/L, máximo tratable
 
-mn_max = res['mn_max']['valor']; mn_rmla = res['mn_max_rmla']['valor']
+mn_max = res['mn_dis_max']['valor'];   # disuelto, igual que la referencia del CCME
+mn_rmla = res['mn_max_rmla']['valor']
 VIDA_L = u('mn', 'vida')['max']          # 0,53 mg/L, daño crónico a la vida acuática
 vol_inf = res['vol_informado']['valor']; vol_no = res['vol_no_informado']['valor']
 q_max = res['q_max']['valor']; mar_t = res['mn_mar_t']['valor']
@@ -32,8 +33,8 @@ horas = next(x['valor'] for x in vm if x['punto'] == 'RM-LA' and x['indicador'] 
 C = [
  {'id': 'vida', 'icono': 'pez', 'titulo': 'Frente a lo que resiste el río',
   'cifra': mn_max / VIDA_L, 'formato': 'veces', 'unidad': 'veces el umbral de la vida acuática',
-  'texto': f'En el estero San Francisco, a 800 metros de la descarga, el manganeso llegó a {mil(mn_max/VIDA_L)} veces la concentración que daña a los organismos del río en semanas. Ese punto es prácticamente el efluente de la faena.',
-  'origen': f'Mn máximo medido ({mil(mn_max)} mg/L, Túnel Ortiga) dividido por el criterio de vida acuática de largo plazo del CCME ({mil(VIDA_L,2)} mg/L)'},
+  'texto': f'En el estero San Francisco, a 800 metros de la descarga, el manganeso disuelto llegó a {mil(mn_max/VIDA_L)} veces la concentración que daña a los organismos del río en semanas. Ese punto es prácticamente el efluente de la faena.',
+  'origen': f'Mn disuelto máximo medido ({mil(mn_max)} mg/L, Túnel Ortiga) dividido por el criterio de vida acuática de largo plazo del CCME ({mil(VIDA_L,2)} mg/L)'},
  {'id': 'potable', 'icono': 'gota', 'titulo': 'Donde están las captaciones',
   'cifra': mn_rmla / NCH409_MN, 'formato': 'veces', 'unidad': 'veces el límite del agua potable',
   'texto': f'En Junta Molina, junto a las captaciones de agua potable, el manganeso llegó a {mil(mn_rmla/NCH409_MN)} veces lo que la norma chilena permite en el agua de la llave. El agua de esas plantas no entró a la red: seis de las ocho se detuvieron.',

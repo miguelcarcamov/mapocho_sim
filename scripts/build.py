@@ -498,6 +498,11 @@ def construir_evento():
           for k, v in ce.items()}
     return dict(
         t0=cfg["t0"], horas=cfg["horas"], modelo=modelo, fondos=fondos, puntos=puntos, control_yl=cfg["control_yl"],
+        # La hora del primer rebalse sale de la cronología documentada (ver rangos.rebalse_inicio_h en
+        # data/evento.json), no del borde de un rango ancho. El panel trae un corrector que atrasaba
+        # ese frente 7 horas en las series ya calculadas; esta bandera le dice que no hay nada que
+        # atrasar, y así su código queda intacto y no se aplica dos veces.
+        hora_derrame_corregida=True,
         segundo=segundo_derrame(ev),
         mediciones=med, base=base, qc=qc, descarga=dict(ultima=ultima, doc=ev.doc_descarga, fecha_doc=fecha_doc,
         revisiones={str(k): v for k, v in sorted(revisiones.items(), key=lambda kv: int(kv[0]))},

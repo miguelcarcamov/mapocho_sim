@@ -24,13 +24,17 @@ UMB_LARGO = next(u['max'] for u in D['umbrales']['mn'] if u['id'] == 'vida')    
 UMB_RIEGO = next(u['max'] for u in D['umbrales']['mn'] if u['id'] == 'nch1333')   # 0,2 mg/L
 Q = E['q_la']['mediana']                     # m³/s en Los Almendros
 K_MN = E['calibracion']['parametros']['k_mn']['mejor']    # 1/h, pérdida del Mn hacia el lecho
-T_JM = 19.0                                  # h de viaje de la descarga hasta Junta Molina
+Q_MOD = E['calibracion']['mejor']['Q_LA']     # m³/s, caudal de la mejor corrida en Junta Molina
 M_DESC = E['mar']['mn']['kg_descargado']     # kg de Mn descargados, según la calibración
 INICIO = pd.Timestamp('2026-12-18T12:00')
 
 # masa retenida en el cauce aguas arriba de Junta Molina
-frac_ret = 1 - math.exp(-K_MN * T_JM)
-M0 = {k: M_DESC[k] * frac_ret for k in ('mejor', 'p05', 'p95')}
+# Balance de la misma corrida: lo descargado menos lo que pasó por Junta Molina sobre el nivel inicial.
+_c = np.array(E['calibracion']['bandas'][PUNTO]['mn']['mejor'], float); _t = np.array(E['calibracion']['t_h'], float)
+_e = np.clip(_c - _c[0], 0, None)
+PASA = float(((_e[1:] + _e[:-1]) / 2 * np.diff(_t)).sum()) * 3600 * Q_MOD / 1000     # kg
+M0 = {'mejor': M_DESC['mejor'] - PASA}
+frac_ret = M0['mejor'] / M_DESC['mejor']
 print(f'retenido aguas arriba de Junta Molina: {M0["mejor"]/1000:.0f} t de Mn ({frac_ret*100:.0f} % de lo descargado)')
 
 # ciclo anual medido: mediana de cada mes en la estación, interpolada donde no hay datos
@@ -43,11 +47,11 @@ print('ciclo anual del Mn en Los Almendros (mg/L):', {int(m): round(v, 3) for m,
 
 # escenarios de liberación del sedimento, anclados a los ríos que documenta el informe
 ESC = [
- {'id': 'rapido', 'nombre': 'Rápido, como el río Animas', 'vida_media_anios': 0.5,
+ {'id': 'rapido', 'nombre': 'Liberación rápida', 'vida_media_anios': 0.5,
   'ancla': 'En el Animas el agua volvió a sus valores previos tras el deshielo siguiente, aunque hubo excedencias esporádicas durante nueve meses.'},
- {'id': 'medio', 'nombre': 'Medio, como el río Sonora', 'vida_media_anios': 4.0,
+ {'id': 'medio', 'nombre': 'Liberación media', 'vida_media_anios': 4.0,
   'ancla': 'En el Sonora, que recibió una solución del mismo tipo, las concentraciones de metales seguían elevadas nueve años después.'},
- {'id': 'lento', 'nombre': 'Lento, como el río Arkansas', 'vida_media_anios': 8.0,
+ {'id': 'lento', 'nombre': 'Liberación lenta', 'vida_media_anios': 8.0,
   'ancla': 'En el Arkansas la recuperación se retrasó donde quedó sedimento contaminado, y el seguimiento duró diecisiete años.'},
 ]
 k_agua = math.log(2) / rec[PUNTO]['vida_media_d']          # 1/día, ajustado a las mediciones del 8 al 18-12
@@ -79,7 +83,7 @@ for e in ESC:
     aporte0 = k_sed * M0['mejor'] / (Q * 86400) * 1000
     a365 = k_sed * M0['mejor'] * math.exp(-k_sed * 365) / (Q * 86400) * 1000
     f365 = next(f for f in filas if f['dia'] >= 364)
-    res.append({'id': e['id'], 'nombre': e['nombre'], 'vida_media_anios': e['vida_media_anios'], 'ancla': e['ancla'],
+    res.append({'id': e['id'], 'nombre': e['nombre'], 'masa_retenida_t': M0['mejor'] / 1000, 'vida_media_anios': e['vida_media_anios'], 'ancla': e['ancla'],
                 'aporte_inicial': aporte0, 'aporte_un_anio': a365, 'mn_un_anio': f365[e['id']],
                 'veces_fondo_un_anio': f365[e['id']] / f365['base'],
                 'dias_bajo_umbral': d_umbral, 'sobre_umbral_un_anio': bool(f365[e['id']] > UMB_LARGO),

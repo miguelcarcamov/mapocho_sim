@@ -30,7 +30,7 @@
 
   dash.draw('inf-otros', (tb) => {
     const D = L.need(tb, 'inf_otros_metales'); if (!D) return;
-    L.tabla(tb, D[0], [{ f: (r) => r.medicion }, { f: (r) => r.detalle }, { f: (r) => r.ref }]);
+    L.tabla(tb, D[0], [{ f: (r) => r.medicion }, { f: (r) => r.detalle }]);
   });
 
   // ---------- las tres fallas

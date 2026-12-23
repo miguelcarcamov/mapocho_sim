@@ -13,7 +13,12 @@
   const D = window.__RIOSIM, R = window.riosim, DP = window.__DATOS;
   if (!D || !R) return;
 
-  const $ = (s) => document.querySelector(s);
+  // Todo lo que busca el simulador vive dentro de su propia sección. Se acota ahí a propósito:
+  // el panel es una sola página y otras pestañas usan ids que empiezan igual (sim-play, por
+  // ejemplo, es también el botón del pulso en Canales).
+  const RAIZ = document.getElementById('simulador');
+  const $ = (s) => RAIZ.querySelector(s);
+  const $$ = (s) => RAIZ.querySelectorAll(s);
   const nf = (x, d = 2) => Number(x).toLocaleString('es-CL', {minimumFractionDigits: d, maximumFractionDigits: d});
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -94,7 +99,7 @@
     $('#sim-presetnota').textContent = ev
       ? 'Reconstrucción del evento con los parámetros del mejor ajuste. Los caudales del río se pueden cambiar.'
       : 'Escenario hipotético: una descarga constante desde la hora 0, sobre el río calibrado. Al cambiar cualquier valor pasa a ser tuyo.';
-    for (const b of document.querySelectorAll('.sim-preset')) b.setAttribute('aria-pressed', String(b.dataset.k === k));
+    for (const b of $$('.sim-preset')) b.setAttribute('aria-pressed', String(b.dataset.k === k));
     ti = 0;
     recalcular();
   }
@@ -369,7 +374,7 @@
     }).join('');
   }
   function reproducir() {
-    const b = $('#sim-play'), activo = b.getAttribute('aria-pressed') === 'true';
+    const b = $('#rs-play'), activo = b.getAttribute('aria-pressed') === 'true';
     b.setAttribute('aria-pressed', String(!activo));
     clearInterval(timer);
     if (activo) return;
@@ -521,7 +526,7 @@
     $('#sim-params').addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
       param = b.dataset.p;
-      for (const x of document.querySelectorAll('.sim-chip')) x.setAttribute('aria-pressed', String(x.dataset.p === param));
+      for (const x of $$('.sim-chip')) x.setAttribute('aria-pressed', String(x.dataset.p === param));
       refI = 0; llenarReferencias(); dibujar();
     });
     $('#sim-referencia').addEventListener('change', (e) => { refI = +e.target.value; dibujar(); });
@@ -530,7 +535,7 @@
       clearTimeout(montar.t); montar.t = setTimeout(recalcular, 250);
     });
     $('#sim-rango').addEventListener('input', (e) => { ti = +e.target.value; dibujar(); });
-    $('#sim-play').addEventListener('click', reproducir);
+    $('#rs-play').addEventListener('click', reproducir);
     $('#sim-vid-btn').addEventListener('click', grabarVideo);
     {
       const fmt = formatoVideo();
@@ -540,7 +545,7 @@
     }
     $('#sim-prev').addEventListener('click', () => { ti = Math.max(0, ti - 6); $('#sim-rango').value = ti; dibujar(); });
     $('#sim-next').addEventListener('click', () => { ti = Math.min(S.t_h.length - 1, ti + 6); $('#sim-rango').value = ti; dibujar(); });
-    for (const x of document.querySelectorAll('.sim-chip')) x.setAttribute('aria-pressed', String(x.dataset.p === param));
+    for (const x of $$('.sim-chip')) x.setAttribute('aria-pressed', String(x.dataset.p === param));
     llenarReferencias();
     aplicarPreset('evento');
   }

@@ -4,7 +4,8 @@
 import json, math, os, numpy as np, pandas as pd
 
 R = '.'; OUT = 'datos_dash'; os.makedirs(OUT, exist_ok=True)
-D = json.load(open(f'{R}/web/datos.json')); E = D['evento']
+from hora_derrame import corregir
+D = corregir(json.load(open(f'{R}/web/datos.json'))); E = D['evento']
 SCRIPT = open('codigo/informe.py', encoding='utf-8').read()
 FUENTE = 'Informe técnico «Derrames de Los Bronces al río Mapocho», Manuel Villalobos Cid, 20-12-2026'
 

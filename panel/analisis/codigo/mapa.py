@@ -4,7 +4,8 @@
 import json, math, os, numpy as np, pandas as pd
 
 R = '.'; OUT = 'datos_dash'; os.makedirs(OUT, exist_ok=True)
-D = json.load(open(f'{R}/web/datos.json')); E = D['evento']
+from hora_derrame import corregir
+D = corregir(json.load(open(f'{R}/web/datos.json'))); E = D['evento']
 KM = dict(E['km_nodo']); T0 = pd.Timestamp(E['t0'])
 SCRIPT = open('codigo/mapa.py', encoding='utf-8').read()
 
@@ -77,7 +78,8 @@ kms = np.array([KMB[n] for n in nodos])
 paso = 2                                                       # cada 2 horas
 # Una pluma por parámetro: el mapa del resumen deja elegir entre los cuatro que calcula el modelo.
 FUENTE = ('web/datos.json → evento.calibracion.bandas ({} de la mejor corrida en 13 puntos, cada 2 '
-          'horas); entre puntos el mapa interpola en escala logarítmica')
+          'horas); entre puntos el mapa interpola en escala logarítmica y descuenta el tiempo de viaje '
+          'del agua')
 for par, etq in [('mn', 'Mn'), ('cu', 'Cu'), ('ph', 'pH'), ('so4', 'sulfato')]:
     M = np.array([B[n][par]['mejor'] for n in nodos])          # nodos x tiempo
     pl = [{'t': (T0 + pd.Timedelta(hours=float(th[j]))).strftime('%Y-%m-%dT%H:%M'), 'h': float(th[j]),

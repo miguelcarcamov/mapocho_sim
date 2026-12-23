@@ -1,4 +1,5 @@
 // Escenario condicionado a la hora de cese informada por la empresa. No modifica mediciones ni la simulación fluvial.
+// La proyección parte del último valor simulado, cuando la descarga del 19 y 20 ya pasó por los cuatro puntos.
 // Los insumos y los resultados de la versión de referencia siguen disponibles en conjuntos.js.
 (()=>{
  const db=window.__DATOS;
@@ -7,12 +8,15 @@
  const ult=(pt,dia)=>metales.filter(r=>r.punto===pt && r.t.slice(0,10)===dia).sort((a,b)=>b.t.localeCompare(a.t))[0];
  const dia0=fin.slice(0,10);
  const dia19='2026-12-19';
+ const partida=db.cortes[0].fin_mapa;
+ const simulado=pt=>db.simulacion.find(r=>r.punto===pt&&r.param==='mn'&&r.t===partida);
  const rec=db.recuperacion.map(r=>{
    const a=ult(r.punto,dia19),b=ult(r.punto,dia0);
-   const exceso=b.valor-r.fondo_previo;
-   const dias=vm=>vm==null?null:Math.max(0,vm*Math.log2(exceso/(.2*r.fondo_previo)));
+   const s=simulado(r.punto),sobre=v=>Math.max(0,v-r.fondo_previo),exceso=sobre(s.mejor);
+   const plazo=(vm,ex)=>vm==null?null:ex<=.2*r.fondo_previo?0:vm*Math.log2(ex/(.2*r.fondo_previo));
+   const dias=vm=>plazo(vm,exceso);
    const {exceso_18dic,...params}=r;
-   return {...params,inicio:fin,muestra_19:a.t,mn_19:a.valor,muestra_inicial:b.t,mn_inicial:b.valor,exceso_inicial:exceso,
+   return {...params,inicio:partida,muestra_19:a.t,mn_19:a.valor,muestra_20:b.t,mn_20:b.valor,mn_inicial:s.mejor,mn_inicial_lo:s.p05,mn_inicial_hi:s.p95,exceso_inicial:exceso,exceso_lo:sobre(s.p05),exceso_hi:sobre(s.p95),
     dias_a_fondo:dias(r.vida_media_d),dias_a_fondo_lento:dias(r.vida_media_lenta_d),dias_a_fondo_rapido:dias(r.vida_media_rapida_d)};
  });
  // Repetir el ciclo estacional del modelo original, con las medianas DGA en Los Almendros.
@@ -26,7 +30,7 @@
   return (c[(i+12-a)%12]*b+c[(i+b)%12]*a)/(a+b);
  });
  const diaMs=86400000;
- const start=Date.parse(dia0+'T00:00:00Z');
+ const start=Date.parse(partida.slice(0,10)+'T00:00:00Z');
  function estacion(t) {
   const pos=((t-Date.UTC(t.getUTCFullYear(),0,1))/diaMs+1-15)/30.44;
   const idx=Math.floor(pos),f=pos-idx;
@@ -39,7 +43,7 @@
    const t=new Date(start+dia*diaMs),base=estacion(t);
    const row={dia,t:t.toISOString().slice(0,10),base};
    for(const e of escenarios){
-    // Evitar contar el sedimento dos veces. Cada escenario comienza en la concentración total medida.
+    // Evitar contar el sedimento dos veces. Cada escenario comienza en la concentración que el modelo estima para esa fecha.
     const sed=e.aporte_inicial*2**(-dia/(365.25*e.vida_media_anios));
     const cola=(jm.mn_inicial-inicioBase-e.aporte_inicial)*2**(-dia/jm.vida_media_d);
     row[e.id+'_sed']=sed;row[e.id+'_cola']=cola;

@@ -1,5 +1,5 @@
 // Galería de especies de los ensayos de toxicidad: un dibujo por especie y una calavera
-// cuando el manganeso medido en el punto elegido supera la concentración que la daña.
+// cuando el manganeso disuelto en el punto elegido supera la concentración que la daña.
 (() => {
   const L = window.LB, { nf, fv, ST } = L;
 
@@ -49,7 +49,7 @@
     el.replaceChildren();
     const cab = document.createElement('p'); cab.className = 'bi-cab';
     cab.textContent = conc == null ? 'Sin dato para este punto.'
-      : (exp==='corto'?'El máximo estimado':'El promedio estimado')+' de manganeso disuelto en '+L.PT[pt].n+' fue de '+fv(conc)+' mg/L. Ese valor igualó o superó el de '+afectadas+' de los '+lista.length+' ensayos. Para saber qué ocurrió con las especies del río se necesitan observaciones en terreno.';
+      : (exp==='corto'?'El máximo':'El promedio estimado')+' de manganeso disuelto en '+L.PT[pt].n+' fue de '+fv(conc)+' mg/L. Ese valor igualó o superó el de '+afectadas+' de los '+lista.length+' ensayos. Para saber qué ocurrió con las especies del río se necesitan observaciones en terreno.';
     el.append(cab);
 
     const grid = document.createElement('div'); grid.className = 'bi-grid';

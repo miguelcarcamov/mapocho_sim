@@ -4,7 +4,7 @@
 const $=s=>document.querySelector(s), D=window.__DATOS, L=window.LB, {nf,tm}=L;
 const vasos=D.canales.concat(D.red_adicional), fichas=new Map(vasos.map(c=>[c.codigo,c])), pl=D.pluma;
 const coord=d3.geoMercator().scale(1024*512/(2*Math.PI)).translate([(512-306)*512,(512-611)*512]);
-const morado='#703d90',color='#007974';
+const morado='#173e56',color='#007974';
 const corto=d=>d.getDate()+' '+L.MES[d.getMonth()], dia=d=>corto(d)+' · '+L.fDH(d).slice(-5);
 const conc=v=>nf(v,v<1?3:2)+' mg/L', serie=new Map(), picos=new Map(), fin=pl.length-1;
 const texto=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
@@ -55,7 +55,7 @@ function escoger(r,centrar=false){
  parar();elegido=r;general=false;autoNuevo=true;$('#sim-tiempo').value=500;
  listaActual(centrar);detalle();dash.draw('mapared');dash.draw('serie-red');
 }
-function reiniciar(){busca.value='';curso.value='';tipo.value='todo';visibles=vasos}
+function reiniciar(){$('#filtro-ayuda').hidden=true;for(const op of tipo.options)op.disabled=false;busca.value='';curso.value='';tipo.value='todo';visibles=vasos}
 window.elegirCanal=codigo=>{
  reiniciar();escoger(fichas.get(codigo)||vasos[0],true);
  if($('#regantes').hidden)$('[data-tab=regantes]').click();
@@ -80,7 +80,14 @@ function filtrar(){
    default:return c.rio===curso.value;
   }
  };
- visibles=vasos.filter(c=>filtro(c)&&q.split(/\s+/).every(w=>fichado.get(c.codigo).includes(w))&&({todo:true,directo:c.tipo==='Directo',ramal:c.tipo==='Ramal',modelo:c.km_rio!=null,viaje:viaje.has(c.codigo),cierre:aviso(c)})[tipo.value]);
+ const grupo=vasos.filter(filtro);
+ const match=(c,k)=>({todo:true,directo:c.tipo==='Directo',ramal:c.tipo==='Ramal',modelo:c.km_rio!=null,viaje:viaje.has(c.codigo),cierre:aviso(c)})[k];
+ for(const opt of tipo.options)opt.disabled=opt.value!=='todo'&&!grupo.some(c=>match(c,opt.value));
+ const incompatible=tipo.selectedOptions[0]?.disabled;
+ if(incompatible)tipo.value='todo';
+ visibles=grupo.filter(c=>match(c,tipo.value)&&q.split(/\s+/).every(w=>fichado.get(c.codigo).includes(w)));
+ const ayuda=$('#filtro-ayuda');ayuda.hidden=!incompatible;
+ if(incompatible)ayuda.textContent='Ese filtro no tiene coincidencias en este sistema. Se muestran todos los tipos de registro.';
  const exact=visibles.find(c=>texto(c.nombre)===q||texto(nombre(c)).replace(/^canal /,'')===q);
  escoger(exact||(visibles.includes(elegido)?elegido:visibles[0]),true);
 }
@@ -90,10 +97,10 @@ $('#centrar-red').onclick=()=>{general=!general;dash.draw('mapared')};
 const relojDer=$('#reloj-derrame input');
 relojDer.oninput=()=>window.Rutas.hora(+relojDer.value*2);
 // Escenario independiente de la reconstrucción del derrame.
-// Solución gaussiana de la ecuación de advección–dispersión en una dimensión.
+// Los canales conectados con el recorrido del derrame llevan concentraciones. Para el resto solo se muestra el tiempo de viaje.
 let autoNuevo=true,corriendo=0,moverPulso=null;
 const hidros=new Map(D.simulaciones_canales.map(r=>[r.codigo,r]));
-const curvas=new Map(D.pasos_simulados.map(r=>[r.codigo,r.fraccion_pico_por_paso]));
+const conectado=c=>hidros.get(c.codigo).vinculado;
 const sustancias=d3.group(D.resultados_metales,r=>r.codigo), eventos=new Map(D.viajes_22.map(r=>[r.codigo,r]));
 const tiempo=$('#sim-tiempo'),play=$('#sim-play');
 const limite=(v,a,b)=>Math.max(a,Math.min(v,b));
@@ -115,15 +122,16 @@ play.onclick=()=>{
 tiempo.oninput=()=>{parar();moverPulso?.()};
 $('#sim-inicio').onclick=()=>{parar();tiempo.value=0;moverPulso?.()};
 $('#sim-metal').onchange=()=>{parar();autoNuevo=true;dash.draw('mapared')};
-// El color del canal describe el paso del centro de una descarga local por cada distancia.
-// El reloj mueve el marcador. Los colores del río dependen de la hora real de la serie.
+// El color del canal indica si toma agua del recorrido del derrame. El reloj mueve el marcador.
+// Los colores del río dependen de la hora real de la serie.
 const paleta=window.aguaEnMapa;
-// Misma escala continua que el río, aplicada a la fracción que queda de la concentración inicial.
-const matiz=v=>window.ESCALA.color('frac',v);
+const TONO_CON='#247e91',TONO_SIN='#738790';
+const idiomaCanal=(es,en,pt)=>({es,en,pt})[document.documentElement.lang.slice(0,2)]||es;
+// Misma escala continua que el río, sobre la fracción que queda del pulso de entrada.
 const escalaLocal=()=>{
+ if(!conectado(elegido))return '<div class="viaje-ley">Solo se calcula el tiempo de viaje</div>';
  const E=window.ESCALA;
- return '<div class="franja-mn franja-local"><div><i></i><b>Canales · '+$('#sim-metal').value.toLowerCase()+
-  ' disuelto <small>(% del valor inicial)</small></b></div>'+
+ return '<div class="franja-mn franja-local"><div><i></i><b>Canal · Pico del pulso respecto de la entrada</b></div>'+
   '<div class="barra-mn"><span style="background:'+E.gradiente('frac')+'"></span></div>'+
   '<div class="cortes-cont">'+E.marcas('frac').map(m=>'<span style="left:'+(m.f*100).toFixed(1)+'%">'+m.t+'</span>').join('')+
   '</div></div>';
@@ -134,49 +142,29 @@ function pintarClaves(){
  $('#clave-red-rio').innerHTML=elegido.trazos.length?paleta.rotuloRio():'';
  $('#clave-red-local').innerHTML=escalaLocal();
  $('#clave-red-rio').hidden=!elegido.trazos.length;
- $('#texto-claves').textContent=(elegido.trazos.length?'La línea continua muestra el manganeso del río a la hora indicada. ':'')+'En cada canal, los colores punteados muestran cuánto queda de la concentración inicial cuando el centro de la descarga pasa por cada lugar. El círculo sigue su avance. Los tramos violetas carecen de una estimación local.';
+ $('#texto-claves').textContent=conectado(elegido)?'El círculo sigue el pulso de metal disuelto. El color que deja a su paso indica la concentración máxima en cada tramo respecto de la entrada. El río usa la escala de manganeso total.':'El círculo muestra el avance del agua. Este canal recibe agua de otra fuente.';
  const ref=eventos.get(elegido.codigo);
  if(!ref)return;
  const v=paleta.valorToma(elegido),k=elegido.nombre==='Las Mercedes'?window.Rutas.sol.km:ref.km_desde_toma;
  const estado=ref.toma==='Las Mercedes'?'La toma se cerró el 19 de diciembre.':ref.toma.includes('Mallarauco')?'Se informó un cierre preventivo en la zona.':'Se desconoce si ingresó agua del río.';
  $('#sim-derrame').innerHTML='<b>Si la toma de '+limpieza(ref.toma)+' hubiera seguido abierta</b> · '+(v==null?'La serie del río aún no cubre el tiempo de viaje.':'El modelo estima <b>'+nf(v,3)+' mg/L de manganeso total</b> a '+nf(k,2)+' km de la toma. El viaje hasta ese punto tardaría '+hora(k*1000/ref.velocidad_m_s)+'.')+' '+estado;
 }
-// Se corta la línea por distancia acumulada. La separación de los guiones se mide en píxeles.
+// Trazo de un canal. El color de las demás rutas sigue la estimación del río, cuando está disponible.
 function pintarCanal(g,pts,c,ancho,seleccion){
- const a=hidros.get(c.codigo);
- const dist=[0];
- for(let i=1;i<pts.length;i++)dist.push(dist.at(-1)+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
- const total=dist.at(-1);if(!total)return;
- const interp=x=>{
-  const j=limite(d3.bisectRight(dist,x),1,pts.length-1),t=(x-dist[j-1])/(dist[j]-dist[j-1]||1);
-  return pts[j-1].map((v,i)=>v+t*(pts[j][i]-v))
- };
- // Antes eran los cuatro cortes de la escala por clases; ahora la escala es continua, así que se
- // reparte en más tramos: los justos para que el degradado se vea parejo al ancho con que se dibuja.
- const pasos=seleccion?18:8;
- const cortes=Array.from({length:pasos-1},(_,i)=>1-(i+1)/pasos);
- const fracciones=[0,...cortes.map(f=>a.ancho_inicial_m**2*(1/f**2-1)/(2*a.dispersion_m2_s*a.tiempo_s)).filter(f=>f<1),1];
+ if(pts.length<2)return;
  const line=d3.line(),patron=seleccion?'8 4.2':ancho>2?'5 3':'3.5 2.5';
  g.attr('fill','none').attr('stroke-linejoin','round').attr('stroke-linecap','butt').attr('class',seleccion?'canal-principal-punteado':'canal-punteado').attr('data-codigo',c.codigo);
  if(seleccion)g.append('path').attr('stroke','white').attr('stroke-width',ancho+3).attr('d',line(pts)).attr('opacity',.96);
- for(let i=1;i<fracciones.length;i++){
-  const x=fracciones[i-1]*total,y=fracciones[i]*total;
-  if(y-x<.01)continue;
-  const sec=[interp(x),...pts.slice(d3.bisectRight(dist,x),d3.bisectLeft(dist,y)),interp(y)];
-  const f=(fracciones[i]+fracciones[i-1])/2;
-  const valor=a.ancho_inicial_m/Math.sqrt(a.ancho_inicial_m**2+2*a.dispersion_m2_s*f*a.tiempo_s);
-  g.append('path').attr('class','ola').attr('d',line(sec)).attr('stroke-width',ancho).attr('stroke',matiz(valor)).attr('stroke-dasharray',patron).attr('stroke-dashoffset',x);
- }
+ g.append('path').property('__canal',c).attr('class','ola').attr('d',line(pts)).attr('stroke-width',ancho).attr('stroke',seleccion?'#8ca4b2':(paleta.valorToma(c)==null?TONO_SIN:paleta.tono(paleta.valorToma(c)))).attr('stroke-dasharray',patron);
 }
 
 const fichaSim=(a,b)=>'<div><small>'+a+'</small><strong>'+b+'</strong></div>';
 function pulso(c,svg,puntos,w,h,esquema){
- const m=meta(c),a=hidros.get(c.codigo),filas=sustancias.get(c.codigo),serieLocal=curvas.get(c.codigo),Largo=a.km*1000;
- const velocidad=a.velocidad_m_s,disp=a.dispersion_m2_s,metal=$('#sim-metal').value,base=filas.find(r=>r.metal===metal).inicio_mg_L;
+ const m=meta(c),a=hidros.get(c.codigo),filas=sustancias.get(c.codigo)||[],con=conectado(c),Largo=a.km*1000;
+ const velocidad=a.velocidad_m_s,disp=a.dispersion_m2_s,metal=$('#sim-metal').value,fila=filas.find(r=>r.metal===metal),base=fila?.inicio_mg_L;
  const tiempoTotal=a.tiempo_s,ancho=a.ancho_inicial_m;
  if(m.invertir)puntos=puntos.slice().reverse();
  const sd=t=>Math.sqrt(ancho**2+2*disp*t);
- const C=(x,t)=>base*ancho/sd(t)*Math.exp(-.5*((x-velocidad*t)/sd(t))**2);
  const acum=[0];for(let i=1;i<puntos.length;i++)acum.push(acum.at(-1)+Math.hypot(puntos[i][0]-puntos[i-1][0],puntos[i][1]-puntos[i-1][1]));
  const xy=f=>{
   const z=f*acum.at(-1),j=limite(d3.bisectRight(acum,z),1,puntos.length-1),k=(z-acum[j-1])/(acum[j]-acum[j-1]||1);
@@ -184,6 +172,23 @@ function pulso(c,svg,puntos,w,h,esquema){
  };
  const g=svg.append('g').attr('class','pulso-grupo').style('pointer-events','none');
  pintarCanal(g.append('g'),puntos,c,w<490?4.4:5.4,true);
+ // Máximo alcanzado por el pulso al pasar cada sección. El frente conserva
+ // su posición continua. Los colores se expresan como fracción de C(0).
+ const fraccion=t=>ancho/sd(t);
+ const colorEn=t=>!con?'#137890':window.ESCALA.color('frac',fraccion(t));
+ const piezas=[];
+ const segmento=(a,b)=>{
+  const j=d3.bisectRight(acum,a*acum.at(-1)),k=d3.bisectLeft(acum,b*acum.at(-1));
+  return d3.line()([xy(a),...puntos.slice(j,k),xy(b)])
+ };
+ const n=140;
+ for(let j=0;j<n;j++){
+  const u=j/n,v=(j+1)/n;
+  const path=g.append('path').attr('fill','none').attr('class','pulso-mn').attr('stroke',colorEn((u+v)*tiempoTotal/2)).attr('stroke-width',w<490?5:6.2).attr('stroke-linejoin','round').attr('stroke-linecap','round');
+  piezas.push({path,full:segmento(u,v),u,v,estado:-1});
+ }
+ const estela=g.append('path').attr('fill','none').attr('stroke-width',13).attr('stroke-linecap','round').attr('opacity',.30);
+
  const extremos=[xy(0),xy(1)];
  extremos.forEach(([x,y],i)=>{
   g.append('circle').attr('cx',x).attr('cy',y).attr('r',5.3).attr('fill','#fff').attr('stroke','#3b295b').attr('stroke-width',2);
@@ -192,36 +197,46 @@ function pulso(c,svg,puntos,w,h,esquema){
  const foco=g.append('g');foco.append('circle').attr('r',15).attr('fill','#142948').attr('opacity',.17);foco.append('circle').attr('r',10).attr('fill','#173248');
  const centro=foco.append('circle').attr('r',7).attr('stroke','white').attr('stroke-width',3);
  const aviso=esquema?'Lo Matta figura en la Junta del primer tramo. Un inventario histórico del MOP lo describió sin extracción. No se verificó un trazado actual. Aquí se usa una línea esquemática con longitud supuesta.':(c.trazos.length>1?'Se simula el componente más largo del trazado. ':'')+(m.sentido==='toma'?'El extremo más próximo a la bocatoma sirve de referencia para el inicio.':m.sentido==='origen'?'El extremo más cercano al canal de origen sirve de referencia para el inicio.':'Sin dirección de flujo comprobada. Se usa el orden de la cartografía como referencia.');
- $('#sim-origen').textContent=aviso+' Las cifras corresponden al centro de la descarga al pasar por cada punto. Solo se consideran muestras cuantificadas. En el caso de la plata, 11 de 13 resultados estaban bajo el límite de detección y la referencia se basa en solo dos muestras.';
+ $('#sim-origen').innerHTML='<span>'+aviso+'</span>'+(con?' <span>Solo se consideran muestras cuantificadas. En el caso de la plata, 11 de 13 resultados estaban bajo el límite de detección y la referencia se basa en solo dos muestras.</span>':'');
  $('#sim-sub').textContent=(esquema?'Tramo supuesto':fuente(c))+' · '+nf(a.km,2)+' km';
  $('#sim-nombre').textContent=nombre(c);
  const ref=eventos.get(c.codigo);
  const valor=v=>nf(v,v>=1?2:v>=.1?3:v>=.001?4:6);
  const ficha=$('.salida-pulso');
- ficha.innerHTML=fichaSim('Tiempo para recorrer '+nf(a.km,2)+' km',hora(tiempoTotal))+fichaSim('Caudal medio '+(a.perfil==='Las Mercedes'?'histórico':'supuesto'),nf(a.caudal_m3_s,2)+' m³/s')+fichaSim('Velocidad estimada',nf(velocidad,2)+' m/s')+fichaSim(metal+' al final del tramo',valor(filas.find(r=>r.metal===metal).fin_mg_L)+' mg/L');
- $('#sim-encabezado').innerHTML='<b>'+limpieza(nombre(c))+'</b> · '+(esquema?'Esquema sin trazado verificado':'Simulación local')+' · '+metal+' al inicio del tramo <b>'+valor(base)+' mg/L</b>';
+ ficha.innerHTML=fichaSim('Tiempo para recorrer '+nf(a.km,2)+' km',hora(tiempoTotal))+fichaSim('Caudal medio '+(a.perfil==='Las Mercedes'?'histórico':'supuesto'),nf(a.caudal_m3_s,2)+' m³/s')+fichaSim('Velocidad estimada',nf(velocidad,2)+' m/s')+(con?fichaSim(metal+' al final del tramo',valor(fila.fin_descarga_48h_mg_L)+' mg/L'):fichaSim('Metales en el canal','Sin estimación'));
+ $('#sim-encabezado').innerHTML='<b>'+limpieza(nombre(c))+'</b> · '+(esquema?'Esquema sin trazado verificado':'Simulación local')+(con?' · '+metal+' al inicio del tramo <b>'+valor(base)+' mg/L</b>':' · Solo tiempo de viaje');
+ for(const k of ['#sim-controles','#sim-resumen','.cabeza-sim'])$(k).classList.toggle('sin-conexion',!con);
  if(!ref)$('#sim-derrame').innerHTML='<b>Sin trayectoria verificada desde el río.</b> La simulación empieza en el canal. '+(esquema?'Los 5 km de este esquema son supuestos.':'Se desconoce si entró agua del derrame.');
+ if(!con)$('#sim-derrame').innerHTML='';
  pintarClaves();
  $('#seccion-hidraulica').textContent=nombre(c)+' · Se supone un fondo de '+nf(a.fondo_m,2)+' m y una profundidad de '+nf(a.profundidad_m,2)+' m. La sección mojada sería de '+nf(a.area_m2,3)+' m². Al aumentar el caudal un 50 % con la misma sección, el viaje tardaría '+hora(a.tiempo_min_s)+'. Al reducirlo a la mitad, tardaría '+hora(a.tiempo_max_s)+'.';
- $('#sim-frase').textContent='Para comparar los canales, se supone que en cada uno entra una descarga breve con las concentraciones de referencia de Junta Molina. Se usó la mediana de las muestras de metal disuelto que se pudieron cuantificar entre el 25 de noviembre y el 20 de diciembre de 2026 (SMA, expediente 536). Cada metal viaja con el agua y se dispersa a la misma velocidad. Los valores están en mg/L.';
- const etiquetas=['Inicio','25 %','Mitad','75 %','Final'];
- $('#sim-tabla').innerHTML='<thead><tr><th>Metal disuelto</th>'+etiquetas.map((x,i)=>'<th>'+x+'<small>'+hora(tiempoTotal*i/4)+'</small></th>').join('')+'</tr></thead><tbody>'+filas.map(row=>'<tr class="'+(metal===row.metal?'fila-activa':'')+'"><th><button data-muestra="'+row.metal+'">'+row.metal+'</button></th>'+['inicio','cuarto','mitad','tres_cuartos','fin'].map(k=>'<td>'+valor(row[k+'_mg_L'])+'</td>').join('')+'</tr>').join('')+'</tbody>';
+ $('#sim-frase').textContent='Para comparar los canales se supone que en todos entra agua con las concentraciones de Junta Molina, el último punto con muestras de la SMA. Se usó la mediana de las muestras de metal disuelto que se pudieron cuantificar entre el 25 de noviembre y el 20 de diciembre de 2026 (SMA, expediente 536).';
+ $('#sim-explica').textContent='La descarga del 19 y 20 de diciembre duró casi 48 horas, más de lo que tarda el agua en recorrer cualquiera de estos canales. Por eso el final del canal alcanzaría la misma concentración que la entrada. Si el agua contaminada entrara solo unos minutos, la mezcla la reduciría. Los valores están en mg/L.';
+ $('#sim-tabla').innerHTML=con?'<thead><tr><th>Metal disuelto</th><th>Al inicio del canal</th><th>Al final<small>Descarga de 48 h</small></th><th>Al final<small>Entrada de solo '+hora(a.duracion_breve_s)+'</small></th></tr></thead><tbody>'+filas.map(row=>'<tr class="'+(metal===row.metal?'fila-activa':'')+'"><th><button data-muestra="'+row.metal+'">'+row.metal+'</button></th>'+['inicio_mg_L','fin_descarga_48h_mg_L','fin_entrada_breve_mg_L'].map(k=>'<td>'+valor(row[k])+'</td>').join('')+'</tr>').join('')+'</tbody>':'';
  $('#sim-tabla').onclick=ev=>{const b=ev.target.closest('button');if(b){$('#sim-metal').value=b.dataset.muestra;$('#sim-metal').onchange()}};
  const salida=$('#lectura-animada');
  moverPulso=()=>{
-  const f=+tiempo.value/1000,t=tiempoTotal*f,x=Largo*f,pico=base*serieLocal[Math.round(f*200)];
+  const f=+tiempo.value/1000,t=tiempoTotal*f,x=Largo*f;
   $('#sim-reloj').textContent=hora(t);tiempo.setAttribute('aria-valuetext',hora(t)+' desde el ingreso hipotético');
-  const punto=xy(f);foco.attr('transform','translate('+punto[0]+' '+punto[1]+')');centro.attr('fill',matiz(pico/base));
-
-  salida.textContent='Simulación local · '+metal+' a '+nf(x/1000,2)+' km del inicio · '+valor(pico)+' mg/L en el centro de la descarga';
+  const punto=xy(f);foco.attr('transform','translate('+punto[0]+' '+punto[1]+')');centro.attr('fill',colorEn(t));
+  for(const seg of piezas){
+   const status=f>=seg.v?2:f<=seg.u?0:1;
+   if(status!==1&&status===seg.estado)continue;
+   seg.estado=status;seg.path.attr('d',status===0?null:status===2?seg.full:segmento(seg.u,f))
+  }
+  if(con)estela.attr('stroke',colorEn(t)).attr('d',segmento(Math.max(0,f-2*sd(t)/Largo),Math.min(1,f+2*sd(t)/Largo)));
+  salida.setAttribute('translate','no');
+  const lang=document.documentElement.lang.slice(0,2),loc=lang==='en'?'en-US':lang==='pt'?'pt-BR':'es-CL';
+  const form=(v,d)=>v.toLocaleString(loc,{maximumSignificantDigits:d});
+  salida.textContent='Km '+form(x/1000,4)+(con?'  ·  '+idiomaCanal('Pico del pulso','Pulse peak','Pico do pulso')+'  '+form(base*fraccion(t),4)+' mg/L  ·  '+form(100*fraccion(t),3)+' % '+idiomaCanal('de la concentración inicial','of the initial concentration','da concentração inicial'):'  ·  '+idiomaCanal('Avance del agua','Water travel','Avanço da água'));
  };
  if(autoNuevo&& !$('#regantes').hidden){
   autoNuevo=false;
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){tiempo.value=0;play.click()}else tiempo.value=500;
+  tiempo.value=300;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play.click();
  }
  moverPulso();
- D.pulso_canal=Array.from({length:201},(_,i)=>{
-  const t=tiempoTotal*i/200;return{tipo:'Simulación hipotética sin mediciones locales. No implica exposición real.',codigo:c.codigo,canal:nombre(c),metal,velocidad_m_s:velocidad,dispersion_m2_s:disp,pico_inicial_mg_L:base,sigma_inicial_m:ancho,longitud_m:+Largo.toFixed(2),geometria:esquema?'Esquema':c.codigo==='MAL-UNION'?'Asociación de Mallarauco':'CNR',sentido:m.sentido,caudal_m3_s:a.caudal_m3_s,origen_caudal:a.fuente_caudal,tiempo_s:+t.toFixed(3),distancia_m:+(velocidad*t).toFixed(2),pico_simulado_mg_L:+(base*serieLocal[i]).toFixed(9),mitad_tramo_mg_L:+C(Largo/2,t).toFixed(7),extremo_final_mg_L:+C(Largo,t).toFixed(7)};
+ D.pulso_canal=!con?[]:Array.from({length:201},(_,i)=>{
+  const t=tiempoTotal*i/200;return{tipo:'Simulación hipotética sin mediciones locales. No implica exposición real.',codigo:c.codigo,canal:nombre(c),metal,velocidad_m_s:velocidad,dispersion_m2_s:disp,concentracion_entrada_mg_L:base,longitud_m:+Largo.toFixed(2),geometria:esquema?'Esquema':c.codigo==='MAL-UNION'?'Asociación de Mallarauco':'CNR',sentido:m.sentido,caudal_m3_s:a.caudal_m3_s,origen_caudal:a.fuente_caudal,tiempo_s:+t.toFixed(3),distancia_m:+(velocidad*t).toFixed(2),con_descarga_48h_mg_L:base,con_entrada_breve_mg_L:+(base*ancho/sd(t)).toFixed(9),duracion_entrada_breve_s:a.duracion_breve_s};
  });
 }
 const resumen=(titulo,valor,pie)=>'<div><span>'+titulo+'</span><b>'+valor+'</b><small>'+pie+'</small></div>';
@@ -230,7 +245,7 @@ function detalle(){
  marcador=null;info.replaceChildren();leer.replaceChildren();
  $('#centrar-red').disabled=!c||!c.trazos.length;$('#abrir-viaje').hidden=!c||!viaje.has(c.codigo);$('#abrir-viaje').onclick=()=>window.verCanalMapa(c.codigo);
  for(const k of ['#claves-red','#sim-resumen','#dosis-red','#sim-controles','#pie-sim','.cabeza-sim'])$(k).hidden=!c;
- if(!c){D.pulso_canal=[];return}
+ $('#reloj-derrame').hidden=true;$('#sim-metal').disabled=!c||!conectado(c);if(!c){D.pulso_canal=[];return}
  $('#reloj-derrame').hidden=!serie.has(p.codigo);
  if(!originales.has(c.codigo)){
    const infoCanal=meta(c),enlace=D.referencias_red.find(r=>r.fuente===(c.codigo==='JV-LOMATTA'?'MOP':c.codigo==='MAL-UNION'?'Mapa local':'CNR'));
@@ -287,7 +302,7 @@ dash.draw('mapared',el=>{
  if(!w||!h)return;
  $('#centrar-red').textContent=general?'Acercar al canal':'Ver toda la red';
  moverPulso=null;repintarRio=null;
- if(!c){el.textContent='Sin trazados para esta búsqueda.';return}
+ if(!c){el.innerHTML='<div class="mapa-vacio"><strong>No encontramos canales con esos filtros</strong><span>Prueba con otro nombre o cambia el río seleccionado.</span></div>';return}
  if(!c.trazos.length){
   const svg=d3.select(el).append('svg').attr('viewBox','0 0 '+w+' '+h);
   svg.append('rect').attr('width',w).attr('height',h).attr('fill','#edf4f8');
@@ -321,7 +336,8 @@ dash.draw('mapared',el=>{
   const zona=ruta(partes,'transparent',general?3:6).style('cursor','pointer').on('click',()=>{if(!ok)reiniciar();escoger(v,true)});
   zona.append('title').text(nombre(v)+' · Ver simulación');
  }
- repintarRio=paleta.cauceEnMapa(svg,dx,dy,z,w<500?5.6:7.2);
+ const rioActivo=paleta.cauceEnMapa(svg,dx,dy,z,w<500?5.6:7.2);
+ repintarRio=()=>{rioActivo();svg.selectAll('.canal-punteado .ola').attr('stroke',function(){const v=paleta.valorToma(this.__canal);return v==null?TONO_SIN:paleta.tono(v)})};
  if(toma)svg.append('circle').attr('cx',toma[0]*z+dx).attr('cy',toma[1]*z+dy).attr('r',6).attr('stroke',morado).attr('stroke-width',3).attr('fill','#fff').append('title').text('Bocatoma de '+p.nombre);
  pulso(c,svg,planos.get(c)[meta(c).componente].map(p=>[dx+p[0]*z,dy+p[1]*z]),w,h,false);
  if(toma&&serie.has(p.codigo)&&!general){
