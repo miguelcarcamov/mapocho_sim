@@ -3,6 +3,7 @@
     python scripts/calibrar_nautilus.py                    # -> data/calibracion.json
     RIOSIM_ABAJO=1 python scripts/calibrar_nautilus.py     # + mediciones de prensa aguas abajo
     RIOSIM_RESIDUAL_DIAS=1 python scripts/calibrar_nautilus.py   # + residual con un factor por día, 7 al 17-12
+    RIOSIM_K_ABAJO=1 python scripts/calibrar_nautilus.py        # + pérdida de Mn propia desde Junta Molina al mar (#9)
     RIOSIM_DGA_LAB=1 python scripts/calibrar_nautilus.py      # + muestras del laboratorio de la DGA
     RIOSIM_SALIDA=/ruta/x.json ...                         # otro archivo de salida (experimentos)
 
@@ -53,6 +54,7 @@ from riosim.evento import Evento, horas                     # noqa: E402
 ABAJO = os.environ.get("RIOSIM_ABAJO", "0") == "1"
 RESIDUAL_DIAS = os.environ.get("RIOSIM_RESIDUAL_DIAS", "0") == "1"
 DGA_LAB = os.environ.get("RIOSIM_DGA_LAB", "0") == "1"
+K_ABAJO = os.environ.get("RIOSIM_K_ABAJO", "0") == "1"
 SITIOS_DGA = {"antes de estero yerba loca": "SF-AYL", "antes estero yerba loca": "SF-AYL", "antes junta estero yerba loca": "SF-AYL", "los almendros": "DGA-LA"}
 SIN_PRENSA = {x for x in os.environ.get("RIOSIM_SIN_PRENSA", "").split(",") if x}
 N_VIVOS = int(os.environ.get("RIOSIM_VIVOS", 1500))        # puntos vivos de nautilus
@@ -74,6 +76,8 @@ def rangos_extra(ev):
             r[f"residual_m{d}"] = dict(min=0.2, max=5.0, log=True, nombre=f"Factor del residual, 24 h desde el {d}-12 14:00")
     if ABAJO:
         r["Q_arr"] = dict(min=0.3, max=5.0, log=True, nombre="Caudal del estero Arrayán (m³/s)")
+    if K_ABAJO:   # mismo prior que k_mn, que incluye la pérdida nula (el supuesto de geociencias-sig)
+        r["k_mn_abajo"] = dict(ev.cfg["rangos"]["k_mn"], nombre="Pérdida de Mn desde Junta Molina al mar (1/h)")
     return r
 
 
@@ -261,7 +265,7 @@ def main():
     rangos_guardar = prob.rangos
     ev.cfg["rangos"] = {**ev.cfg["rangos"], **rangos_extra(ev)}   # para el resumen de parámetros de salidas()
     meta = dict(objetivo=dict(verosimilitud="log-normal, σ por serie integrada con prior de Jeffreys; n = días con muestra",
-                              abajo=ABAJO, residual_dias=RESIDUAL_DIAS, sin_prensa=sorted(SIN_PRENSA),
+                              abajo=ABAJO, residual_dias=RESIDUAL_DIAS, k_abajo=K_ABAJO, sin_prensa=sorted(SIN_PRENSA),
                               excluidos=sorted(C.EXCLUIR), n_vivos=N_VIVOS, f_live=F_LIVE, n_ef=N_EF),
                 metodo="Muestreo anidado (nautilus); log L = −Σ_j (n_j/2)·log(media de e² en la serie j), e = log10(modelo/medido)",
                 semilla=C.SEMILLA, n_ronda=len(w), puntaje_mediana_ronda1=None)

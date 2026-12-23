@@ -332,7 +332,7 @@ def salidas(ev, pa, puntos, meta, rehacer=False, mejor=None, t_ini=None, extra=N
     mm = ev.modelo(pf, lote=M)
     q_out = np.asarray(mm["descarga"]["Q_hid"], float) + sum(np.asarray(a_["Q"], float) for a_ in mm["aportes"].values())
     q_out = np.broadcast_to(q_out, (M,))
-    _, ycons = simular(ev, {**pf, "k_mn": np.zeros(M), "k_cu": np.zeros(M)}, M, None, [todos_puntos[imar]])
+    _, ycons = simular(ev, {**pf, "k_mn": np.zeros(M), "k_cu": np.zeros(M), **({"k_mn_abajo": np.zeros(M)} if "k_mn_abajo" in pf else {})}, M, None, [todos_puntos[imar]])
     dts = ev.cfg["salida_min"] * 60.0
     serie = ev.serie_descarga(pf)
     mar = {}

@@ -432,6 +432,12 @@ class Evento:
             a0["Q"] = fc * qsf
             if "PMS" in usados:
                 aportes["PMS"] = dict(Q=(1.0 - fc) * qsf, comp=dict(a0["comp"]))
+        if "k_mn_abajo" in p:
+            # Pérdida de Mn en dos tramos: k_mn en el San Francisco ácido, hasta Junta Molina, donde el agua se
+            # neutraliza y precipita parte del metal; k_mn_abajo desde ahí al mar, con el agua ya neutra y el Mn
+            # mayormente disuelto (#9).
+            arriba = set(cfg.get("tramos_k_arriba", ("sf-a", "sf-b", "sf-c")))
+            tramos = [t if t["id"] in arriba else dict(t, decaimiento=dict(t.get("decaimiento", {}), mn=p["k_mn_abajo"])) for t in tramos]
         if "fU" in p:      # velocidad sobre Los Almendros, donde hay tiempos de llegada medidos; más abajo, sin cambio
             tramos = [dict(t, f_vel=p["fU"]) if t["id"] in cfg["tramos_fU"] else t for t in tramos]
         m = dict(nodos={k: v for k, v in nodos.items() if k in usados}, tramos=tramos, aportes=aportes,
