@@ -2,7 +2,7 @@
 // resultado sobre el mismo relieve, la misma proyección y la misma paleta que el mapa del resumen,
 // para que sea una parte más del panel y no una página aparte.
 //
-//   riosim.js        el motor (idéntico al de riosim/red.py; tests/test_js.py verifica la paridad)
+//   riosim.js        el motor (idéntico al de riosim/red_nb.py; tests/test_js.py verifica la paridad)
 //   datos_riosim.js  la red, los episodios y las mediciones (scripts/panel_datos.py)
 //   window.__DATOS   los conjuntos del panel; de aquí salen mapa_rio y mapa_puntos
 //

@@ -69,7 +69,7 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 
 | Archivo | Qué hace |
 |---|---|
-| `riosim/red.py` | Transporte 1D en una red de tramos. El caudal de cada tramo es la suma de los aportes aguas arriba (continuidad por construcción) y el flujo de masa en las uniones es exacto (conservación verificada por test) |
+| `riosim/red_nb.py` | Transporte 1D en una red de tramos, con el bucle de tiempo compilado con numba (`riosim/red_sequential.py` es la misma simulación en numpy, solo como referencia legible; no se usa). El caudal de cada tramo es la suma de los aportes aguas arriba (continuidad por construcción) y el flujo de masa en las uniones es exacto (conservación verificada por test) |
 | `web/riosim.js` | El mismo algoritmo para el navegador; `tests/test_js.py` verifica que dé lo mismo que Python |
 | `riosim/quimica.py` | Carbonatos: (alcalinidad, DIC) → pH; fondo desde pH y pCO2 |
 | `riosim/dga.py`, `riosim/calidad.py` | Lectura de la base DGA, control de calidad (marca sin borrar), datos censurados (`<`), resúmenes |

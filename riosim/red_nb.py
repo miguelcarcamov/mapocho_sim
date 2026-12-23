@@ -41,10 +41,15 @@ anterior, así que el orden de los tramos no importa.
 
 Este archivo y web/riosim.js implementan el mismo algoritmo; el test
 tests/test_js.py verifica que den lo mismo.
+
+Versión compilada: el bucle de tiempo de `simular` corre en `_nucleo` (numba), con las mismas
+operaciones y en el mismo orden que la versión en numpy, que queda en red_sequential.py como
+referencia legible (tests/test_red_nb.py compara las dos).
 """
 import bisect
 
 import numpy as np
+from numba import njit
 from pyproj import Geod
 
 ESPECIES = ("alk", "dic", "mn", "cu", "so4")   # meq/L, mmol/L, mg/L, mg/L, mg/L
@@ -247,10 +252,11 @@ class Red:
         dt = dt_out / n_sub
         n_out = int(round(T / dt_out))
         ns, B = len(ESPECIES), self.B
-        decae = np.exp(-self.k * dt)[:, :, None]          # (B, ns, 1)
+        decae = np.exp(-self.k * dt)                        # (B, ns)
         hay_decaimiento = bool(np.any(self.k > 0))
 
-        # estado inicial: régimen permanente sin descarga (fondo mezclado), uno por régimen de caudal
+        # estado inicial: régimen permanente sin descarga (fondo mezclado), uno por régimen de caudal.
+        # Se calcula una vez, en Python, igual que en red_sequential.py.
         fondos = []
         for i in range(len(self.reg_ini)):
             self._regimen(i)
@@ -260,70 +266,60 @@ class Red:
                 f[t["id"]] = np.repeat((F / self.h[t["id"]]["Q"][:, None])[:, :, None], self.h[t["id"]]["nx"], axis=2)
             fondos.append(f)
         self._regimen(0)
-        reg = 0
-        c = {k: v.copy() for k, v in fondos[0].items()}
-        # la pérdida de primer orden actúa sobre el exceso sobre este fondo: sin descarga el estado no cambia
-        fondo = fondos[0]
+
+        # La red, aplanada en arreglos para el núcleo compilado: los tramos en `orden`, las celdas de
+        # todos seguidas (tramo i ocupa [off[i], off[i] + nx[i])).
+        orden = self.orden
+        nt, R = len(orden), len(self.reg_ini)
+        pos = {t["id"]: i for i, t in enumerate(orden)}
+        nx = np.array([self.reg_h[0][t["id"]]["nx"] for t in orden], np.int64)
+        dx = np.array([self.reg_h[0][t["id"]]["dx"] for t in orden], float)
+        off = np.zeros(nt + 1, np.int64)
+        off[1:] = np.cumsum(nx)
+        hid = {v: np.array([[self.reg_h[r][t["id"]][v] for t in orden] for r in range(R)], float) for v in ("Q", "U", "K", "A")}
+        up_ptr, up_idx = [0], []
+        for t in orden:
+            up_idx += [pos[u["id"]] for u in self.llegan[t["de"]]]
+            up_ptr.append(len(up_idx))
+        up_ptr, up_idx = np.array(up_ptr, np.int64), np.array(up_idx + [0], np.int64)
+        tiene_ap = np.array([t["de"] in self.ap for t in orden])
+        ap_Q = np.zeros((R, nt, B))
+        ap_c = np.zeros((nt, B, ns))
+        for i, t in enumerate(orden):
+            if tiene_ap[i]:
+                ap_c[i] = self.ap[t["de"]]["c"]
+                for r in range(R):
+                    ap_Q[r, i] = self.reg_Q[r][t["de"]]
+        d = m.get("descarga")
+        i_desc = next((i for i, t in enumerate(orden) if d and d["nodo"] == t["de"]), -1)
+        nseg = len(self.serie)
+        seg_ini = np.array([s["inicio_h"] for s in self.serie] + [0.0], float)
+        seg_fin = np.array([s["fin_h"] for s in self.serie] + [0.0], float)
+        q_serie = np.array(self.q_serie, float).reshape(nseg, B) if nseg else np.zeros((1, B))
+        comp_serie = np.array(self.comp_serie, float).reshape(nseg, B, ns) if nseg else np.zeros((1, B, ns))
+        q_hid = self.q_hid if d else np.zeros(B)
+        terminal = np.array([t["a"] not in {u["de"] for u in self.tramos} for t in orden])
+        fondo_flat = np.stack([np.concatenate([fondos[r][t["id"]] for t in orden], axis=2) for r in range(R)])
+        c0 = fondo_flat[0].copy()
 
         observar = m.get("observar")
         if observar:
-            obs = [(o[0], int(o[1]) if o[1] >= 0 else self.h[o[0]]["nx"] + int(o[1])) for o in observar]
-            guardar = lambda: np.stack([c[tid][:, :, i] for tid, i in obs], axis=0)   # (npuntos, B, ns)
-            salida = [guardar()]
+            celdas = np.array([off[pos[o[0]]] + (int(o[1]) if o[1] >= 0 else int(nx[pos[o[0]]]) + int(o[1])) for o in observar], np.int64)
         else:
-            salida = {t["id"]: [c[t["id"]].copy()] for t in self.orden}
-        balance = dict(entra=np.zeros((B, ns)), sale=np.zeros((B, ns)), descarga=np.zeros((B, ns)),
-                       perdido=np.zeros((B, ns)), masa0=self.masa(c))
-        terminales = [t for t in self.tramos if t["a"] not in {u["de"] for u in self.tramos}]
-
-        for k in range(n_out * n_sub):
-            seg = self._segmento(k * dt / 3600.0)
-            while reg + 1 < len(self.reg_ini) and k * dt / 3600.0 >= self.reg_ini[reg + 1]:
-                reg += 1
-                self._regimen(reg)
-                fondo = fondos[reg]
-            nuevos = {}
-            for t in self.orden:
-                h = self.h[t["id"]]
-                F_in, Fd = self._entrada(t, c, seg)
-                cc = c[t["id"]]
-                nx = h["nx"]
-                U, K, A = h["U"][:, None, None], h["K"][:, None, None], h["A"]
-                cg = (F_in / h["Q"][:, None])[:, :, None]
-                g = np.concatenate([cg, cg, cc, cc[:, :, -1:], cc[:, :, -1:]], axis=2)
-                dd = np.diff(g, axis=2)
-                dj, djm = dd[:, :, 1:nx + 2], dd[:, :, 0:nx + 1]
-                pequeno = np.abs(dj) <= 1e-15
-                r = np.where(pequeno, 0.0, djm / np.where(pequeno, 1.0, dj))
-                cara = g[:, :, 1:nx + 2] + 0.5 * (1 - U * dt / h["dx"]) * _van_leer(r) * dj
-                flujo = U * cara - K * dj / h["dx"]
-                flujo[:, :, 0] = F_in / A[:, None]               # entrada exacta (unión conservativa)
-                nuevo = cc - dt / h["dx"] * (flujo[:, :, 1:] - flujo[:, :, :-1])
-                if hay_decaimiento:
-                    tras = fondo[t["id"]] + (nuevo - fondo[t["id"]]) * decae
-                    balance["perdido"] += (nuevo - tras).sum(axis=2) * (A * h["dx"])[:, None]
-                    nuevo = tras
-                nuevos[t["id"]] = nuevo
-                # cada nodo tiene un solo tramo de salida: su aporte y descarga se cuentan una vez
-                if t["de"] in self.ap:
-                    a = self.ap[t["de"]]
-                    balance["entra"] += dt * a["Q"][:, None] * a["c"]
-                balance["entra"] += dt * Fd
-                balance["descarga"] += dt * Fd
-            for t in terminales:
-                balance["sale"] += dt * self.h[t["id"]]["Q"][:, None] * c[t["id"]][:, :, -1]
-            c = nuevos
-            if (k + 1) % n_sub == 0:
-                if observar:
-                    salida.append(guardar())
-                else:
-                    for t in self.orden:
-                        salida[t["id"]].append(c[t["id"]].copy())
+            celdas = np.arange(off[-1], dtype=np.int64)
+        masa0 = self.masa({t["id"]: c0[:, :, off[i]:off[i + 1]] for i, t in enumerate(orden)})
+        salida, c, entra, sale, descarga, perdido = _nucleo(
+            c0, fondo_flat, nx, dx, off, hid["Q"], hid["U"], hid["K"], hid["A"], up_ptr, up_idx,
+            tiene_ap, ap_Q, ap_c, i_desc, nseg, seg_ini, seg_fin, q_serie, comp_serie, q_hid, terminal,
+            np.array(self.reg_ini, float), decae, hay_decaimiento, dt, n_out, n_sub, celdas)
+        # como en red_sequential.py, la red queda en el régimen del último paso
+        self._regimen(max([r for r in range(R) if (n_out * n_sub - 1) * dt / 3600.0 >= self.reg_ini[r]], default=0))
+        cd = {t["id"]: c[:, :, off[i]:off[i + 1]] for i, t in enumerate(orden)}
+        balance = dict(entra=entra, sale=sale, descarga=descarga, perdido=perdido, masa0=masa0, masa=self.masa(cd))
         tiempos = np.arange(n_out + 1) * dt_out / 3600.0
-        balance["masa"] = self.masa(c)
         if observar:
-            return tiempos, np.array(salida), dict(dt=dt, balance=balance)     # (nt, npuntos, B, ns)
-        campos = {k: np.array(v) for k, v in salida.items()}                   # (nt, B, ns, nx)
+            return tiempos, salida.transpose(0, 3, 1, 2).copy(), dict(dt=dt, balance=balance)   # (nt, npuntos, B, ns)
+        campos = {t["id"]: salida[:, :, :, off[i]:off[i + 1]].copy() for i, t in enumerate(orden)}   # (nt, B, ns, nx)
         if "lote" not in m:                                                    # interfaz simple: (nt, ns, nx)
             campos = {k: v[:, 0] for k, v in campos.items()}
             balance = {k: v[0] for k, v in balance.items()}
@@ -341,3 +337,119 @@ def comp_descarga(ph, mn=0.0, cu=0.0, so4=0.0, acidez_extra=0.0):
     con pH bajo el efecto sobre el río queda subestimado. Sin carbonato (DIC = 0).
     Igual que compDescarga en web/riosim.js."""
     return dict(alk=-(10.0 ** -ph) * 1e3 - acidez_extra, dic=0.0, mn=mn, cu=cu, so4=so4)
+
+
+@njit(cache=True)
+def _nucleo(c, fondo, nx, dx, off, Qh, Uh, Kh, Ah, up_ptr, up_idx, tiene_ap, ap_Q, ap_c, i_desc, nseg,
+            seg_ini, seg_fin, q_serie, comp_serie, q_hid, terminal, reg_ini, decae, hay_decaimiento,
+            dt, n_out, n_sub, celdas):
+    """El bucle de tiempo de Red.simular, compilado. Hace las mismas operaciones, en el mismo orden,
+    que red_sequential.py: estado c (B, especies, celdas de todos los tramos seguidas). Devuelve las
+    celdas pedidas en cada salida, el estado final y el balance (entra, sale, descarga, perdido)."""
+    B, ns, ncel = c.shape
+    nt, R, nobs = nx.shape[0], reg_ini.shape[0], celdas.shape[0]
+    salida = np.empty((n_out + 1, B, ns, nobs))
+    for b in range(B):
+        for s in range(ns):
+            for j in range(nobs):
+                salida[0, b, s, j] = c[b, s, celdas[j]]
+    entra = np.zeros((B, ns))
+    sale = np.zeros((B, ns))
+    descarga = np.zeros((B, ns))
+    perdido = np.zeros((B, ns))
+    nuevo = np.empty_like(c)
+    mx = 0
+    for i in range(nt):
+        mx = max(mx, nx[i])
+    g = np.empty(mx + 4)
+    dd = np.empty(mx + 3)
+    flujo = np.empty(mx + 1)
+    F = np.empty(ns)
+    Fd = np.empty(ns)
+    reg = 0
+    for k in range(n_out * n_sub):
+        tnow = k * dt / 3600.0
+        seg = -1
+        if nseg > 0:
+            i0 = np.searchsorted(seg_ini[:nseg], tnow, side="right") - 1
+            if i0 >= 0 and tnow < seg_fin[i0]:
+                seg = i0
+        while reg + 1 < R and tnow >= reg_ini[reg + 1]:
+            reg += 1
+        for i in range(nt):
+            n, o, dxi = nx[i], off[i], dx[i]
+            for b in range(B):
+                # flujo de masa que entra al tramo (Red._entrada)
+                Qm = 0.0
+                for s in range(ns):
+                    F[s] = 0.0
+                for p in range(up_ptr[i], up_ptr[i + 1]):
+                    u = up_idx[p]
+                    qu = Qh[reg, u, b]
+                    ult = off[u + 1] - 1
+                    for s in range(ns):
+                        F[s] += qu * c[b, s, ult]
+                    Qm += qu
+                if tiene_ap[i]:
+                    qa = ap_Q[reg, i, b]
+                    for s in range(ns):
+                        F[s] += qa * ap_c[i, b, s]
+                    Qm += qa
+                for s in range(ns):
+                    Fd[s] = 0.0
+                if i == i_desc:
+                    for s in range(ns):
+                        mezcla = F[s] / Qm if Qm > 0 else 0.0
+                        if seg >= 0:
+                            q = q_serie[seg, b]
+                            Fd[s] = q * comp_serie[seg, b, s] + (q_hid[b] - q) * mezcla
+                        else:
+                            Fd[s] = q_hid[b] * mezcla
+                U, K, A, Q = Uh[reg, i, b], Kh[reg, i, b], Ah[reg, i, b], Qh[reg, i, b]
+                for s in range(ns):
+                    F_in = F[s] + Fd[s]
+                    cg = F_in / Q
+                    g[0] = cg
+                    g[1] = cg
+                    for j in range(n):
+                        g[2 + j] = c[b, s, o + j]
+                    g[n + 2] = c[b, s, o + n - 1]
+                    g[n + 3] = c[b, s, o + n - 1]
+                    for j in range(n + 3):
+                        dd[j] = g[j + 1] - g[j]
+                    for j in range(n + 1):
+                        dj, djm = dd[j + 1], dd[j]
+                        r = 0.0 if abs(dj) <= 1e-15 else djm / dj
+                        vl = (r + abs(r)) / (1.0 + abs(r))
+                        cara = g[1 + j] + 0.5 * (1 - U * dt / dxi) * vl * dj
+                        flujo[j] = U * cara - K * dj / dxi
+                    flujo[0] = F_in / A                      # entrada exacta (unión conservativa)
+                    suma = 0.0
+                    for j in range(n):
+                        v = c[b, s, o + j] - dt / dxi * (flujo[j + 1] - flujo[j])
+                        if hay_decaimiento:
+                            f0 = fondo[reg, b, s, o + j]
+                            tras = f0 + (v - f0) * decae[b, s]
+                            suma += v - tras
+                            v = tras
+                        nuevo[b, s, o + j] = v
+                    if hay_decaimiento:
+                        perdido[b, s] += suma * (A * dxi)
+                    if tiene_ap[i]:
+                        entra[b, s] += dt * ap_Q[reg, i, b] * ap_c[i, b, s]
+                    entra[b, s] += dt * Fd[s]
+                    descarga[b, s] += dt * Fd[s]
+        for i in range(nt):
+            if terminal[i]:
+                ult = off[i + 1] - 1
+                for b in range(B):
+                    for s in range(ns):
+                        sale[b, s] += dt * Qh[reg, i, b] * c[b, s, ult]
+        c, nuevo = nuevo, c
+        if (k + 1) % n_sub == 0:
+            t_out = (k + 1) // n_sub
+            for b in range(B):
+                for s in range(ns):
+                    for j in range(nobs):
+                        salida[t_out, b, s, j] = c[b, s, celdas[j]]
+    return salida, c, entra, sale, descarga, perdido
