@@ -10,11 +10,19 @@ const fecha=s=>+s.slice(8,10)+' '+(s.slice(5,7)==='11'?t('nov','Nov','nov'):t('d
 const paso=fecha=>d3.bisectRight(times,fecha.replace('T',' '))-1,times=filas.map(d=>d.hora);
 const indice=k=>paso(D.pluma[k].t), cuadrante=i=>Math.floor(i/3);
 const datos=ind=>puntos[cuadrante(ind)]||[],autor='<a target="_blank" rel="noopener" href="'+info.fuente+'">Jorge Álvarez Ossandón</a>';
-const val=n=>10**(-3+5*(n-1)/99),colores=['#6553b5','#a63799','#e43664','#ef6a14','#9e0e30'],color=n=>colores[d3.bisectRight([.005,.01,.05,.2],val(n))];
+const val=n=>10**(-3+5*(n-1)/99);
+// Misma rampa que el manganeso en el río, con las décadas del mar: aquí la pluma va de 0,001
+// a 1,2 mg/L y con el rango fluvial el 85 % quedaría de un solo color. El límite de riego se
+// marca igual, así que la lectura es la misma aunque los números del eje cambien.
+const color=n=>window.ESCALA.color('mar',val(n));
 const xy=([a,b])=>[info.lon0+b*info.dlon,info.lat0+a*info.dlat];
 const gridData=puntos.flatMap((grupo,j)=>grupo.map(z=>{const [lon,lat]=xy(z);return {hora:times[j*3],lat_sur:+lat.toFixed(6),lon_oeste:+lon.toFixed(6),nivel:z[2],mn_disuelto_aprox_mg_L:+val(z[2]).toPrecision(4)}}));
 D.balance_litoral=filas;D.grilla_litoral=gridData;D.fuente_litoral=[info];
-const labels=()=>[.001,.005,.01,.05,.2].map((n,i)=>'<span style="--oc:'+colores[i]+'">'+(i?'≥ ':'')+f(n,i<2?3:i<4?2:1)+'</span>').join('');
+const labels=()=>{const E=window.ESCALA;
+ return '<div class="barra-mn"><span style="background:'+E.gradiente('mar')+'"></span>'+
+  '<i style="left:'+(100*E.fraccion('mar',.2)).toFixed(1)+'%"></i></div>'+
+  '<div class="cortes-cont">'+E.marcas('mar').map(m=>'<span style="left:'+(m.f*100).toFixed(1)+
+  '%">'+m.t+'</span>').join('')+'</div>';};
 const aviso=()=>t('Simulación sin mediciones locales en el mar. Las celdas no confirman contaminación en una playa.','Simulation without local sea samples. Cells cannot establish contamination at a beach.','Simulação sem medições locais no mar. As células não confirmam contaminação em praias.');
 const title=()=>t('Manganeso disuelto en el mar','Dissolved manganese at sea','Manganês dissolvido no mar');
 const proyectado=i=>i>=0&&times[i]>info.pronostico_despues_de;
@@ -27,8 +35,7 @@ const line=d3.line(), nulos=()=>t('La serie del mar comienza el 26 de noviembre 
 // para el color y la transparencia. La lectura puntual y el CSV conservan la celda.
 const rasters=new Map(),clipKeys=new WeakMap();
 let nextKey=0;
-const rgb=d3.scaleLinear().domain([1,1+99*Math.log10(5)/5,20.8,1+99*Math.log10(50)/5,1+99*Math.log10(200)/5,75]).range([...colores,'#660828']).clamp(true);
-const table=Array.from({length:1001},(_,j)=>d3.rgb(rgb(j/10)));
+const table=Array.from({length:1001},(_,j)=>d3.rgb(color(j/10)));
 function surface(values){
  if(rasters.has(values))return rasters.get(values);
  const x0=d3.min(values,c=>c[1])-2,y0=d3.min(values,c=>c[0])-2,x1=d3.max(values,c=>c[1])+3,y1=d3.max(values,c=>c[0])+3;

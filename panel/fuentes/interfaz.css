@@ -796,7 +796,7 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 
 /* Deriva costera */
 .ocn{grid-column:1/-1;color:#112f41;max-width:100%;min-width:0;font-size:14px;margin-bottom:12px}
-.ocn-head,.ocn-controls,.ocn-label,.ocn-key,.ocn-timebar>div,.ocn-modes,.ocn-scale{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ocn-head,.ocn-controls,.ocn-label,.ocn-key,.ocn-timebar>div,.ocn-modes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ocn-head,.ocn-timebar>div,.ocn-label{justify-content:space-between}
 .ocn .ocn-head h2{font-size:clamp(21px,1.65vw,29px);margin:0 0 3px;letter-spacing:-.03em}
 .ocn-cred{font-size:13px;color:#4d6372}.ocn-cred a,.ocn a,.ocn-fuente a,.ocn-author a,.ocn-csv{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:#00665e}
@@ -815,8 +815,9 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 .ocn-mapkey,.ocn-modes,.ocn-more,.ocn-foot,.ocn-pop{position:absolute}
 .ocn-mapkey,.ocn-modes,.ocn-more{background:#fffffffa;border-radius:9px;box-shadow:0 2px 9px #18395217}
 .ocn-mapkey{top:13px;left:13px;padding:10px 12px;max-width:calc(100% - 26px);font-size:12px}
-.ocn-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:240px;max-width:100%;font-size:10px;text-align:center;font-weight:630;color:#3d5164;margin-top:7px}
-.ocn-scale span{border-top:6px solid var(--oc);padding:3px 1px 0;white-space:nowrap}
+/* La leyenda del mar es la barra continua del río, con las décadas del mar. */
+.ocn-scale{display:block;width:240px;max-width:100%;margin-top:7px}
+.ocn-scale .cortes-cont{color:#3d5164}
 .ocn-hour{color:#536d78;line-height:1.3;margin-top:4px;font-size:11px}
 .ocn-modes{right:12px;top:13px;gap:2px;padding:3px}
 .ocn-modes button{border:none;font-size:12px;padding:6px 8px}.ocn-more{right:13px;top:107px;display:grid;overflow:hidden}
@@ -1148,7 +1149,7 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 #explore[data-vista=mar] .scape .tools button:not(#expand){display:none}
 #explore.expanded[data-vista=mar] .mapcard{grid-column:1/-1}
 #ley-movil-mar .ocn-scale{width:100%;margin-top:1px}
-#ley-movil-mar .ocn-scale span{padding-top:1px}
+
 
 /* La exploración empieza en el mapa. El desglose se consulta dentro de cada tema. */
 .lb #mapa-rio{padding-block:clamp(16px,1.55vw,30px) 0}

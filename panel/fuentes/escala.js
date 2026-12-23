@@ -31,6 +31,12 @@
     cu: {unidad: 'mg/L', nombre: 'Cobre total', limite: 0.2},
     so4: {unidad: 'mg/L', nombre: 'Sulfato', limite: 250},
     ph: {unidad: '', nombre: 'pH', min: 1, max: 13, log: false, rampa: VIK, marcas: [1, 4, 7, 10, 13]},
+    // El mar va dos o tres órdenes por debajo del río: el 85 % de la pluma queda bajo el piso de la
+    // escala fluvial. Para que se lea algo usa sus propias décadas, con la misma rampa y el límite
+    // de riego marcado igual. Un color no significa aquí lo mismo que en el río; por eso la leyenda
+    // del mar lleva siempre sus números.
+    mar: {unidad: 'mg/L', nombre: 'Manganeso disuelto en el mar', limite: 0.2,
+          min: 0.001, max: 2, marcas: [0.001, 0.01, 0.2, 2]},
     // Los canales no muestran una concentración sino cuánto queda de la inicial: misma rampa, para
     // que el amarillo signifique lo mismo en todo el panel.
     frac: {unidad: '%', nombre: 'Fracción del valor inicial', min: 0, max: 1, log: false,
@@ -40,6 +46,9 @@
     const b = BASE[param] || BASE.mn;
     if (b.log === false) return b;
     const l = limite > 0 ? limite : b.limite;
+    // Casi todas las concentraciones se anclan al límite de riego: una década por debajo, dos por
+    // encima. El mar trae su propio rango escrito, porque está dos órdenes más abajo.
+    if (b.min != null && b.max != null) return {...b, log: true, limite: l};
     return {...b, log: true, min: l / 10, max: l * 100, limite: l};
   }
 
@@ -81,9 +90,11 @@
       const d = dominio(param, limite);
       if (!d.log) return (d.marcas || [d.min, d.max]).map((v) => ({
         v, f: fraccion(param, v), t: d.porciento ? Math.round(v * 100) + ' %' : String(v)}));
-      const dec = (x) => x >= 100 ? 0 : x >= 1 ? 1 : x >= 0.1 ? 2 : 3;
-      return [0.1, 1, 10, 100].map((k) => {
-        const v = d.limite * k;
+      const dec = (x) => x >= 100 ? 0 : x >= 1 ? 1 : x >= 0.1 ? 2 : x >= 0.01 ? 3 : 4;
+      // Por omisión las marcas son múltiplos del límite de riego, que es lo que importa en el río.
+      // Si el parámetro trae las suyas escritas, como el mar, se respetan.
+      return (d.marcas || [0.1, 1, 10, 100].map((k) => d.limite * k)).map((v0) => {
+        const v = v0, k = v / d.limite;
         return {v, f: fraccion(param, v, limite),
                 t: v.toLocaleString('es-CL', {minimumFractionDigits: dec(v), maximumFractionDigits: dec(v)}),
                 veces: k};
