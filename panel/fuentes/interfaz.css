@@ -524,6 +524,7 @@ dialog::backdrop{background:#112e4190}dialog h2{padding-right:22px}dialog p{marg
 .control-tiempo{display:flex;align-items:center;gap:8px;padding:8px 14px 11px}
 .control-tiempo button{width:35px;height:35px;font-weight:700;border-radius:50%;font-size:14px;background:#6b3d8a;color:white;flex:none}
 #sim-inicio{color:#663c83;background:#f4eef8;font-size:20px}
+#sim-play{width:35px;height:35px;font-weight:700;border-radius:50%;font-size:14px;background:#007973;color:white;flex:none;border:0;cursor:pointer}
 #sim-tiempo{flex:auto;accent-color:#6b3d8a;min-width:35px}
 #sim-reloj{min-width:80px;font-size:14px;font-weight:650;text-align:right}
 .sim-inputs{display:flex;align-items:flex-end;gap:10px 13px;flex-wrap:wrap;margin:15px 0}
