@@ -10,7 +10,7 @@ let active='mn';const riverName=()=>({mn:'Manganeso total',cu:'Cobre total',ph:'
 const conc=v=>nf(v,v<1?3:2)+(active==='ph'?'':' mg/L'), serie=new Map(), picos=new Map(), fin=pl.length-1;
 const texto=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const limpieza=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const aviso=r=>r.estado.startsWith('Cierre')||r.estado.startsWith('Aviso de cierre');
+const aviso=r=>!!r?.estado&&(r.estado.startsWith('Cierre')||r.estado.startsWith('Aviso de cierre'));
 const rios=r=>r.rio==='San Francisco'?'Estero San Francisco':'Río '+r.rio;
 function rebuild(p){
 active=p;serie.clear();picos.clear();
@@ -58,7 +58,7 @@ function listaActual(centrar){
 }
 lista.onclick=e=>{const b=e.target.closest('button');if(b)escoger(fichas.get(b.dataset.reg))};
 function escoger(r,centrar=false){
- parar();elegido=r;general=false;autoNuevo=true;$('#sim-tiempo').value=500;
+ parar();elegido=r;general=false;$('#sim-tiempo').value=0;
  listaActual(centrar);detalle();dash.draw('mapared');dash.draw('serie-red');
 }
 function reiniciar(){$('#filtro-ayuda').hidden=true;for(const op of tipo.options)op.disabled=false;busca.value='';curso.value='';tipo.value='todo';visibles=vasos}
@@ -102,17 +102,14 @@ $('#limpiar-red').onclick=()=>{reiniciar();escoger(vasos.find(c=>c.nombre==='Rom
 $('#centrar-red').onclick=()=>{general=!general;dash.draw('mapared')};
 const relojDer=$('#reloj-derrame input');
 relojDer.oninput=()=>window.Rutas.hora(+relojDer.value);
-// Escenario independiente de la reconstrucción del derrame.
-// Los canales conectados con el recorrido del derrame llevan concentraciones. Para el resto solo se muestra el tiempo de viaje.
-let autoNuevo=true,corriendo=0,moverPulso=null;
+// El control inferior recorre una instantánea a la hora elegida.
+let corriendo=0,moverPulso=null;
 const hidros=new Map(D.simulaciones_canales.map(r=>[r.codigo,r]));
-const conectado=c=>hidros.get(c.codigo).vinculado;
-const sustancias=d3.group(D.resultados_metales,r=>r.codigo), eventos=new Map(D.viajes_22.map(r=>[r.codigo,r]));
 const tiempo=$('#sim-tiempo'),play=$('#sim-play');
 const limite=(v,a,b)=>Math.max(a,Math.min(v,b));
 const hora=t=>{const min=Math.round(t/60),h=Math.floor(min/60);return t<60?nf(t,0)+' s':h?h+' h'+(min%60?' '+min%60+' min':''):min+' min'};
 function parar(){
- cancelAnimationFrame(corriendo);corriendo=0;play.textContent='▶︎';play.setAttribute('aria-label','Reproducir simulación');
+ cancelAnimationFrame(corriendo);corriendo=0;play.textContent='▶︎';play.setAttribute('aria-label',trc('Recorrer canal','Follow canal','Percorrer canal'));
 }
 play.onclick=()=>{
  if(corriendo){parar();return}
@@ -123,141 +120,135 @@ play.onclick=()=>{
   tiempo.value=limite((ahora-ini)/12,0,1000);
   moverPulso?.();if(+tiempo.value===1000)parar();else corriendo=requestAnimationFrame(avanzar);
  };
- play.textContent='Ⅱ';play.setAttribute('aria-label','Pausar simulación');corriendo=requestAnimationFrame(avanzar);
+ play.textContent='Ⅱ';play.setAttribute('aria-label',trc('Pausar recorrido','Pause','Pausar percurso'));corriendo=requestAnimationFrame(avanzar);
 };
 tiempo.oninput=()=>{parar();moverPulso?.()};
 $('#sim-inicio').onclick=()=>{parar();tiempo.value=0;moverPulso?.()};
-$('#sim-metal').onchange=()=>{parar();autoNuevo=true;dash.draw('mapared')};
-// El color del canal indica si toma agua del recorrido del derrame. El reloj mueve el marcador.
-// Los colores del río dependen de la hora real de la serie.
 const paleta=window.aguaEnMapa;
-const TONO_CON='#247e91',TONO_SIN='#738790';
-const idiomaCanal=(es,en,pt)=>({es,en,pt})[document.documentElement.lang.slice(0,2)]||es;
-// Misma escala continua que el río, sobre la fracción que queda del pulso de entrada.
-const escalaLocal=()=>{
- if(!conectado(elegido))return '<div class="viaje-ley">Solo se calcula el tiempo de viaje</div>';
- const E=window.ESCALA;
- return '<div class="franja-mn franja-local"><div><i></i><b>Canal · Pico del pulso respecto de la entrada</b></div>'+
-  '<div class="barra-mn"><span style="background:'+E.gradiente('frac')+'"></span></div>'+
-  '<div class="cortes-cont">'+E.marcas('frac').map(m=>'<span style="left:'+(m.f*100).toFixed(1)+'%">'+m.t+'</span>').join('')+
-  '</div></div>';
+const trc=(es,en,pt)=>({es,en,pt})[document.documentElement.lang.slice(0,2)]||es;
+const TONO_SIN=paleta.tono(null);
+let repintarRio=null,pintarPerfil=null;
+const tono=v=>v==null?TONO_SIN:paleta.tono(v);
+const valorRed=(c,h,k)=>paleta.valorCanal(c,h,k,undefined,active);
+const fechaISO=h=>{
+ if(h==null||h<0||h>fin)return '';
+ return new Date(Date.parse(pl[0].t+'Z')+Math.round(60*h)*60000).toISOString().slice(0,16)
 };
-let repintarRio=null;
+const fechaRed=h=>{
+ const s=fechaISO(h);if(!s)return '—';
+ const lang=document.documentElement.lang;
+ return new Date(s+'Z').toLocaleDateString(lang,{day:'numeric',month:'short',timeZone:'UTC'})+' · '+s.slice(11);
+};
+const mostrado=v=>v==null?trc('Sin estimación','No estimate','Sem estimativa'):conc(v);
+const puntoValor=(label,v)=>'<div><small>'+label+'</small><b><i style="background:'+tono(v)+'"></i>'+mostrado(v)+'</b></div>';
+const tituloQ=()=>({mn:trc('Manganeso total','Total manganese','Manganês total'),cu:trc('Cobre total','Total copper','Cobre total'),so4:trc('Sulfato','Sulfate','Sulfato'),ph:'pH'})[active];
+const titToma=()=>trc('Río en la bocatoma','River at intake','Rio na captação');
 function pintarClaves(){
  if(!elegido)return;
- $('#clave-red-rio').innerHTML=elegido.trazos.length?paleta.rotuloRio():'';
- $('#clave-red-local').innerHTML=escalaLocal();
- $('#clave-red-rio').hidden=!elegido.trazos.length;
- $('#texto-claves').textContent=conectado(elegido)?'El círculo sigue el pulso de metal disuelto. El color que deja a su paso indica la concentración máxima en cada tramo respecto de la entrada. El río muestra '+riverName()+'.':'El círculo muestra el avance del agua. Este canal recibe agua de otra fuente.';
- const ref=eventos.get(elegido.codigo);
- if(!ref)return;
- const v=paleta.valorToma(elegido),k=elegido.nombre==='Las Mercedes'?window.Rutas.sol.km:ref.km_desde_toma;
- const estado=ref.toma==='Las Mercedes'?'La toma se cerró el 19 de diciembre.':ref.toma.includes('Mallarauco')?'Se informó un cierre preventivo en la zona.':'Se desconoce si ingresó agua del río.';
- $('#sim-derrame').innerHTML='<b>Si la toma de '+limpieza(ref.toma)+' hubiera seguido abierta</b> · '+(v==null?'La serie del río aún no cubre el tiempo de viaje.':'El modelo estima <b>'+conc(v)+' · '+riverName()+'</b> a '+nf(k,2)+' km de la toma. El viaje hasta ese punto tardaría '+hora(k*1000/ref.velocidad_m_s)+'.')+' '+estado;
+ const ley=$('#clave-red-rio');
+ ley.innerHTML=active==='ph' ? 'pH · '+trc('Solo mediciones','Measurements only','Somente medições') :paleta.rotuloRio();
+ const b=ley.querySelector('.franja-rio b');
+ if(b)b.textContent=trc('Río y canal','River and canal','Rio e canal')+' · '+tituloQ()+' (mg/L)';
+ const r=ley.querySelector('.ley-riego');
+ if(r)r.textContent=r.textContent.replace('Riego',trc('Referencia de riego','Irrigation reference','Referência de irrigação'));
+ relojDer.max=fin;relojDer.value=paso;
+ $('#reloj-derrame output').textContent=fechaRed(paso);
+ relojDer.setAttribute('aria-valuetext',fechaRed(paso));
+ pintarPerfil?.();
 }
-// Trazo de un canal. El color de las demás rutas sigue la estimación del río, cuando está disponible.
-function pintarCanal(g,pts,c,ancho,seleccion){
- if(pts.length<2)return;
- const line=d3.line(),patron=seleccion?'8 4.2':ancho>2?'5 3':'3.5 2.5';
- g.attr('fill','none').attr('stroke-linejoin','round').attr('stroke-linecap','butt').attr('class',seleccion?'canal-principal-punteado':'canal-punteado').attr('data-codigo',c.codigo);
- if(seleccion)g.append('path').attr('stroke','white').attr('stroke-width',ancho+3).attr('d',line(pts)).attr('opacity',.96);
- g.append('path').property('__canal',c).attr('class','ola').attr('d',line(pts)).attr('stroke-width',ancho).attr('stroke',seleccion?'#8ca4b2':(paleta.valorToma(c)==null?TONO_SIN:paleta.tono(paleta.valorToma(c)))).attr('stroke-dasharray',patron);
-}
-
 const fichaSim=(a,b)=>'<div><small>'+a+'</small><strong>'+b+'</strong></div>';
-function pulso(c,svg,puntos,w,h,esquema){
- const m=meta(c),a=hidros.get(c.codigo),filas=sustancias.get(c.codigo)||[],con=conectado(c),Largo=a.km*1000;
- const velocidad=a.velocidad_m_s,disp=a.dispersion_m2_s,metal=$('#sim-metal').value,fila=filas.find(r=>r.metal===metal),base=fila?.inicio_mg_L;
- const tiempoTotal=a.tiempo_s,ancho=a.ancho_inicial_m;
- if(m.invertir)puntos=puntos.slice().reverse();
- const sd=t=>Math.sqrt(ancho**2+2*disp*t);
- const acum=[0];for(let i=1;i<puntos.length;i++)acum.push(acum.at(-1)+Math.hypot(puntos[i][0]-puntos[i-1][0],puntos[i][1]-puntos[i-1][1]));
+function trazado(c,j,pts){
+ const coords=c.trazos[j],inv=j===meta(c).componente&&meta(c).invertir;
+ const puntos=inv?pts.slice().reverse():pts,acum=[0];
+ for(let i=1;i<puntos.length;i++)acum.push(acum.at(-1)+(coords?d3.geoDistance(coords[inv?pts.length-i:i-1],coords[inv?pts.length-1-i:i])*6371:1));
+ const len=acum.at(-1);
  const xy=f=>{
-  const z=f*acum.at(-1),j=limite(d3.bisectRight(acum,z),1,puntos.length-1),k=(z-acum[j-1])/(acum[j]-acum[j-1]||1);
+  const z=f*len,j=limite(d3.bisectRight(acum,z),1,puntos.length-1),k=(z-acum[j-1])/(acum[j]-acum[j-1]||1);
   return puntos[j-1].map((v,i)=>v+k*(puntos[j][i]-v));
  };
- const g=svg.append('g').attr('class','pulso-grupo').style('pointer-events','none');
- pintarCanal(g.append('g'),puntos,c,w<490?4.4:5.4,true);
- // Máximo alcanzado por el pulso al pasar cada sección. El frente conserva
- // su posición continua. Los colores se expresan como fracción de C(0).
- const fraccion=t=>ancho/sd(t);
- const colorEn=t=>!con?'#137890':window.ESCALA.color('frac',fraccion(t));
- const piezas=[];
- const segmento=(a,b)=>{
-  const j=d3.bisectRight(acum,a*acum.at(-1)),k=d3.bisectLeft(acum,b*acum.at(-1));
-  return d3.line()([xy(a),...puntos.slice(j,k),xy(b)])
- };
- const n=140;
- for(let j=0;j<n;j++){
-  const u=j/n,v=(j+1)/n;
-  const path=g.append('path').attr('fill','none').attr('class','pulso-mn').attr('stroke',colorEn((u+v)*tiempoTotal/2)).attr('stroke-width',w<490?5:6.2).attr('stroke-linejoin','round').attr('stroke-linecap','round');
-  piezas.push({path,full:segmento(u,v),u,v,estado:-1});
- }
- const estela=g.append('path').attr('fill','none').attr('stroke-width',13).attr('stroke-linecap','round').attr('opacity',.30);
-
- const extremos=[xy(0),xy(1)];
- extremos.forEach(([x,y],i)=>{
-  g.append('circle').attr('cx',x).attr('cy',y).attr('r',5.3).attr('fill','#fff').attr('stroke','#3b295b').attr('stroke-width',2);
-  g.append('text').attr('x',limite(x,25,w-25)).attr('y',y<h/2?y+22:y-13).attr('text-anchor','middle').attr('stroke','white').attr('stroke-width',3.5).attr('paint-order','stroke').attr('fill','#302442').attr('font-size',12).attr('font-weight',710).text(i?'Fin':'Inicio');
- });
- const foco=g.append('g');foco.append('circle').attr('r',15).attr('fill','#142948').attr('opacity',.17);foco.append('circle').attr('r',10).attr('fill','#173248');
- const centro=foco.append('circle').attr('r',7).attr('stroke','white').attr('stroke-width',3);
- const aviso=esquema?'Lo Matta figura en la Junta del primer tramo. Un inventario histórico del MOP lo describió sin extracción. No se verificó un trazado actual. Aquí se usa una línea esquemática con longitud supuesta.':(c.trazos.length>1?'Se simula el componente más largo del trazado. ':'')+(m.sentido==='toma'?'El extremo más próximo a la bocatoma sirve de referencia para el inicio.':m.sentido==='origen'?'El extremo más cercano al canal de origen sirve de referencia para el inicio.':'Sin dirección de flujo comprobada. Se usa el orden de la cartografía como referencia.');
- $('#sim-origen').innerHTML='<span>'+aviso+'</span>'+(con?' <span>Solo se consideran muestras cuantificadas. En el caso de la plata, 11 de 13 resultados estaban bajo el límite de detección y la referencia se basa en solo dos muestras.</span>':'');
- $('#sim-sub').textContent=(esquema?'Tramo supuesto':fuente(c))+' · '+nf(a.km,2)+' km';
- $('#sim-nombre').textContent=nombre(c);
- const ref=eventos.get(c.codigo);
- const valor=v=>nf(v,v>=1?2:v>=.1?3:v>=.001?4:6);
- const ficha=$('.salida-pulso');
- ficha.innerHTML=fichaSim('Tiempo para recorrer '+nf(a.km,2)+' km',hora(tiempoTotal))+fichaSim('Caudal medio '+(a.perfil==='Las Mercedes'?'histórico':'supuesto'),nf(a.caudal_m3_s,2)+' m³/s')+fichaSim('Velocidad estimada',nf(velocidad,2)+' m/s')+(con?fichaSim(metal+' al final del tramo',valor(fila.fin_descarga_48h_mg_L)+' mg/L'):fichaSim('Metales en el canal','Sin estimación'));
- $('#sim-encabezado').innerHTML='<b>'+limpieza(nombre(c))+'</b> · '+(esquema?'Esquema sin trazado verificado':'Simulación local')+(con?' · '+metal+' al inicio del tramo <b>'+valor(base)+' mg/L</b>':' · Solo tiempo de viaje');
- for(const k of ['#sim-controles','#sim-resumen','.cabeza-sim'])$(k).classList.toggle('sin-conexion',!con);
- if(!ref)$('#sim-derrame').innerHTML='<b>Sin trayectoria verificada desde el río.</b> La simulación empieza en el canal. '+(esquema?'Los 5 km de este esquema son supuestos.':'Se desconoce si entró agua del derrame.');
- if(!con)$('#sim-derrame').innerHTML='';
- pintarClaves();
- $('#seccion-hidraulica').textContent=nombre(c)+' · Se supone un fondo de '+nf(a.fondo_m,2)+' m y una profundidad de '+nf(a.profundidad_m,2)+' m. La sección mojada sería de '+nf(a.area_m2,3)+' m². Al aumentar el caudal un 50 % con la misma sección, el viaje tardaría '+hora(a.tiempo_min_s)+'. Al reducirlo a la mitad, tardaría '+hora(a.tiempo_max_s)+'.';
- $('#sim-frase').textContent='Para comparar los canales se supone que en todos entra agua con las concentraciones de Junta Molina, el último punto con muestras de la SMA. Se usó la mediana de las muestras de metal disuelto que se pudieron cuantificar entre el 25 de noviembre y el 20 de diciembre de 2026 (SMA, expediente 536).';
- $('#sim-explica').textContent='La descarga del 19 y 20 de diciembre duró casi 48 horas, más de lo que tarda el agua en recorrer cualquiera de estos canales. Por eso el final del canal alcanzaría la misma concentración que la entrada. Si el agua contaminada entrara solo unos minutos, la mezcla la reduciría. Los valores están en mg/L.';
- $('#sim-tabla').innerHTML=con?'<thead><tr><th>Metal disuelto</th><th>Al inicio del canal</th><th>Al final<small>Descarga de 48 h</small></th><th>Al final<small>Entrada de solo '+hora(a.duracion_breve_s)+'</small></th></tr></thead><tbody>'+filas.map(row=>'<tr class="'+(metal===row.metal?'fila-activa':'')+'"><th><button data-muestra="'+row.metal+'">'+row.metal+'</button></th>'+['inicio_mg_L','fin_descarga_48h_mg_L','fin_entrada_breve_mg_L'].map(k=>'<td>'+valor(row[k])+'</td>').join('')+'</tr>').join('')+'</tbody>':'';
- $('#sim-tabla').onclick=ev=>{const b=ev.target.closest('button');if(b){$('#sim-metal').value=b.dataset.muestra;$('#sim-metal').onchange()}};
- const salida=$('#lectura-animada');
- moverPulso=()=>{
-  const f=+tiempo.value/1000,t=tiempoTotal*f,x=Largo*f;
-  $('#sim-reloj').textContent=hora(t);tiempo.setAttribute('aria-valuetext',hora(t)+' desde el ingreso hipotético');
-  const punto=xy(f);foco.attr('transform','translate('+punto[0]+' '+punto[1]+')');centro.attr('fill',colorEn(t));
-  for(const seg of piezas){
-   const status=f>=seg.v?2:f<=seg.u?0:1;
-   if(status!==1&&status===seg.estado)continue;
-   seg.estado=status;seg.path.attr('d',status===0?null:status===2?seg.full:segmento(seg.u,f))
-  }
-  if(con)estela.attr('stroke',colorEn(t)).attr('d',segmento(Math.max(0,f-2*sd(t)/Largo),Math.min(1,f+2*sd(t)/Largo)));
-  salida.setAttribute('translate','no');
-  const lang=document.documentElement.lang.slice(0,2),loc=lang==='en'?'en-US':lang==='pt'?'pt-BR':'es-CL';
-  const form=(v,d)=>v.toLocaleString(loc,{maximumSignificantDigits:d});
-  salida.textContent='Km '+form(x/1000,4)+(con?'  ·  '+idiomaCanal('Pico del pulso','Pulse peak','Pico do pulso')+'  '+form(base*fraccion(t),4)+' mg/L  ·  '+form(100*fraccion(t),3)+' % '+idiomaCanal('de la concentración inicial','of the initial concentration','da concentração inicial'):'  ·  '+idiomaCanal('Avance del agua','Water travel','Avanço da água'));
- };
- if(autoNuevo&& !$('#regantes').hidden){
-  autoNuevo=false;
-  tiempo.value=300;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play.click();
- }
- moverPulso();
- D.pulso_canal=!con?[]:Array.from({length:201},(_,i)=>{
-  const t=tiempoTotal*i/200;return{tipo:'Simulación hipotética con captación abierta. No implica exposición real.',codigo:c.codigo,canal:nombre(c),metal,velocidad_m_s:velocidad,dispersion_m2_s:disp,concentracion_entrada_mg_L:base,longitud_m:+Largo.toFixed(2),geometria:esquema?'Esquema':c.codigo==='MAL-UNION'?'Asociación de Mallarauco':'CNR',sentido:m.sentido,caudal_m3_s:a.caudal_m3_s,origen_caudal:a.fuente_caudal,tiempo_s:+t.toFixed(3),distancia_m:+(velocidad*t).toFixed(2),con_descarga_48h_mg_L:base,con_entrada_breve_mg_L:+(base*ancho/sd(t)).toFixed(9),duracion_entrada_breve_s:a.duracion_breve_s};
- });
+ const segmento=(a,b)=>d3.line()([xy(a),...puntos.slice(d3.bisectRight(acum,a*len),d3.bisectLeft(acum,b*len)),xy(b)]);
+ const km=f=>paleta.kmCanal(c,j,inv?1-f:f,len);
+ return {xy,segmento,km,len};
 }
+function pintarCanal(g,pts,c,ancho,j){
+ if(pts.length<2)return;
+ const {segmento,km,len}=trazado(c,j,pts);
+ const n=km(.5)==null?1:Math.min(120,Math.max(3,Math.ceil(len/.55)));
+ g.attr('class','canal-punteado').attr('fill','none').attr('stroke-width',ancho).attr('stroke-dasharray',ancho>2?'5 3':'3.5 2.5').attr('data-codigo',c.codigo);
+ g.selectAll('path').data(d3.range(n).map(i=>({c,k:km((i+.5)/n),d:segmento(i/n,(i+1)/n)}))).join('path').attr('class','ola').attr('d',q=>q.d).attr('stroke',q=>tono(valorRed(c,paso,q.k)));
+}
+function pulso(c,svg,puntos,w,h,esquema){
+ const m=meta(c),a=hidros.get(c.codigo),velocidad=a.velocidad_m_s;
+ const {xy,segmento,km}=trazado(c,m.componente,puntos);
+ const con=viaje.has(c.codigo)&&active!=='ph'&&km(.5)!=null;
+ const g=svg.append('g').attr('class','pulso-grupo').attr('fill','none').attr('stroke-linecap','round').attr('stroke-linejoin','round');
+ g.append('path').attr('d',segmento(0,1)).attr('stroke','white').attr('stroke-width',w<490?8:10);
+ const perfil=d3.range(201).map(i=>({f:i/200,k:km(i/200)}));
+ const piezas=g.append('g').selectAll('path').data(perfil).join('path').attr('class','pulso-mn').attr('d',q=>segmento(Math.max(0,q.f-.0025),Math.min(1,q.f+.0025))).attr('stroke-width',w<490?5:6.2);
+ const entrada=trc('Inicio','Start','Início'),final=trc('Final','End','Fim');
+ const bordes=[0,1].map((f,i)=>{
+  const [x,y]=xy(f);
+  const nodo=g.append('circle').attr('cx',x).attr('cy',y).attr('r',5.5).attr('stroke','white').attr('stroke-width',2);
+  g.append('text').attr('x',x).attr('y',y<30?y+21:y-13).attr('text-anchor','middle').attr('stroke','white').attr('stroke-width',4).attr('paint-order','stroke').attr('font-size',12).attr('font-weight',700).attr('fill','#102e43').text(i?final:entrada);
+  return nodo;
+ });
+ const foco=g.append('g').attr('class','punto-canal');
+ foco.append('circle').attr('r',10).attr('stroke','#133444').attr('stroke-width',2).attr('fill','white');
+ const centro=foco.append('circle').attr('r',6.7);
+ const sinPerfil=active==='ph'?trc('El pH solo se muestra donde se midió. Consulta las muestras de la DGA.','pH is shown only at sampling sites. See DGA measurements.','O pH aparece apenas nos locais de coleta. Consulte as medições da DGA.'):trc('Sin ruta continua desde una bocatoma del modelo. Solo se calcula el tiempo de viaje local.','No continuous route from a modeled intake. Local travel time only.','Sem trajeto contínuo desde uma captação do modelo. Apenas tempo de viagem local.');
+ const sinHora=trc('La hora de entrada queda fuera de la serie.','Entry time falls outside the series.','A hora de entrada está fora da série.');
+ const cierre=matriz()?.nombre==='Las Mercedes'?trc('Cierre informado el 19 de diciembre.','Closure reported on 19 December.','Fechamento informado em 19 de dezembro.'):matriz()?.nombre?.includes('Mallarauco')?trc('Se informó un cierre preventivo en la zona.','A preventive closure was reported in this area.','Foi informado um fechamento preventivo na área.'):aviso(matriz()||c)?trc('Hay un aviso de cierre.','A closure was reported.','Há um aviso de fechamento.'):'';
+ $('#sim-sub').textContent=(esquema?trc('Esquema','Schematic','Esquema'):fuente(c))+' · '+nf(a.km,2)+' km';
+ $('#sim-nombre').textContent=nombre(c);
+ $('#sim-encabezado').textContent=nombre(c)+' · '+tituloQ();
+ $('#sim-derrame').textContent=con?trc('Se supone que la toma permaneció abierta. El resultado no confirma que el agua haya entrado al canal.','The intake is assumed open. Actual inflow is unconfirmed.','A simulação supõe a captação aberta. A entrada de água não foi confirmada.'):sinPerfil;
+ $('#texto-claves').textContent=con?cierre+' '+trc('Cada tramo muestra lo que había en la toma cuando entró el agua. Gris significa que falta una estimación.','Each reach follows the intake value when its water entered. Gray means no estimate.','Cada trecho mostra o valor na captação quando a água entrou. Cinza indica ausência de estimativa.'):sinPerfil;
+ const etiquetas=['#sim-inicio','#sim-tiempo','#sim-play'].map(s=>$(s));
+ const inicio=trc('Volver al inicio','Back to start','Voltar ao início');
+ etiquetas[0].title=inicio;etiquetas[0].setAttribute('aria-label',inicio);
+ etiquetas[1].setAttribute('aria-label',trc('Posición en el canal','Position along canal','Posição no canal'));
+ etiquetas[2].setAttribute('aria-label',trc('Recorrer canal','Follow canal','Percorrer canal'));
+ const tabla=$('#sim-tabla'),filas=D.resultados_metales.filter(r=>r.codigo===c.codigo);
+ $('#ensayo-independiente').hidden=!filas.length||active==='ph';
+ tabla.innerHTML=filas.length?'<thead><tr><th>'+trc('Metal disuelto','Dissolved metal','Metal dissolvido')+' · mg/L</th><th>'+entrada+'</th><th>'+final+' · 48 h</th><th>'+final+' · '+hora(a.duracion_breve_s)+'</th></tr></thead><tbody>'+filas.map(row=>'<tr><th>'+limpieza(row.metal)+'</th>'+['inicio_mg_L','fin_descarga_48h_mg_L','fin_entrada_breve_mg_L'].map(k=>'<td>'+nf(row[k],row[k]<.001?6:4)+'</td>').join('')+'</tr>').join('')+'</tbody>':'';
+ const descargar=$('[data-csv=pulso_canal]');
+ descargar.hidden=!con;descargar.textContent=trc('Descargar perfil a esta hora','Download profile for this time','Baixar perfil para este horário')+' ↓';
+ $('#seccion-hidraulica').textContent=nombre(c)+' · '+nf(a.fondo_m,2)+' m × '+nf(a.profundidad_m,2)+' m · '+nf(a.area_m2,3)+' m²';
+ moverPulso=()=>{
+  const q=perfil[Math.round(+tiempo.value/5)], [x,y]=xy(q.f);
+  foco.attr('transform','translate('+x+','+y+')');centro.attr('fill',tono(q.v));
+  const lectura=(q.k==null?trc('Recorrido local','Local distance','Percurso local'):nf(q.k,2)+' '+trc('km desde la toma','km from intake','km desde a captação'))+' · '+(con?mostrado(q.v)+(q.v==null?' · '+sinHora:' · '+trc('Entrada por la toma','Entered at intake','Entrada pela captação')+' '+fechaRed(q.src)):hora(a.tiempo_s*q.f));
+  $('#lectura-animada').textContent=lectura;tiempo.setAttribute('aria-valuetext',lectura);
+  $('#sim-reloj').textContent=trc('Tramo','Reach','Trecho')+' · '+nf(a.km*q.f,2)+' km';
+ };
+ piezas.style('pointer-events','stroke').style('cursor','pointer').on('click',(e,q)=>{parar();tiempo.value=Math.round(1000*q.f);moverPulso()});
+ pintarPerfil=()=>{
+  const ahora=serie.get(matriz()?.codigo)?.[paso]?.v??null;
+  for(const q of perfil){q.lag=q.k==null?null:window.Rutas.atraso(q.k,velocidad);q.src=q.lag==null?null:paso-q.lag;q.v=valorRed(c,paso,q.k)}
+  piezas.attr('stroke',q=>tono(q.v));
+  bordes.forEach((b,i)=>b.attr('fill',tono(perfil[i*200].v)));
+  const finP=perfil.at(-1);
+  $('#clave-red-local').innerHTML=active==='ph'?trc('Sin proyección de pH en el canal','No pH projection in canals','Sem projeção de pH no canal'):puntoValor(titToma(),ahora)+puntoValor(trc('Inicio del tramo','Reach start','Início do trecho'),perfil[0].v)+puntoValor(trc('Final del tramo','Reach end','Fim do trecho'),finP.v);
+  $('.salida-pulso').innerHTML=fichaSim(trc('Tiempo en el tramo','Reach travel time','Tempo no trecho'),hora(a.tiempo_s))+fichaSim(trc('Caudal de referencia','Reference flow','Vazão de referência'),nf(a.caudal_m3_s,2)+' m³/s')+fichaSim(trc('Velocidad estimada','Estimated speed','Velocidade estimada'),nf(velocidad,2)+' m/s')+fichaSim(trc('Desde la toma al final','Intake to end','Da captação ao fim'),finP.lag==null?'—':hora(finP.lag*3600));
+  D.pulso_canal=con?perfil.map(q=>({codigo:c.codigo,canal:nombre(c),parametro:active,fecha_hora:pl[paso].t,km_tramo:+(a.km*q.f).toFixed(5),km_desde_toma:q.k==null?null:+q.k.toFixed(6),velocidad_m_s:velocidad,tiempo_viaje_h:q.lag==null?null:+q.lag.toFixed(6),entrada_estimada:fechaISO(q.src),rio_ahora_mg_L:ahora,estimacion_mg_L:q.v,escenario:'Bocatoma abierta, sin pérdidas ni mezcla. Simulación.'})):[];
+  moverPulso();
+ };
+ pintarClaves();
+}
+
 const resumen=(titulo,valor,pie)=>'<div><span>'+titulo+'</span><b>'+valor+'</b><small>'+pie+'</small></div>';
 function detalle(){
  window.canalEnVista=elegido?.nombre;window.muestraCanal?.();
  const c=elegido, p=matriz(), info=$('#red-info'), leer=$('#red-lectura');
- marcador=null;info.replaceChildren();leer.replaceChildren();
+ marcador=null;repintarRio=pintarPerfil=moverPulso=null;D.pulso_canal=[];info.replaceChildren();leer.replaceChildren();
  $('#centrar-red').disabled=!c||!c.trazos.length;$('#abrir-viaje').hidden=!c||!viaje.has(c.codigo);$('#abrir-viaje').onclick=()=>window.verCanalMapa(c.codigo);
  for(const k of ['#claves-red','#sim-resumen','#dosis-red','#sim-controles','#pie-sim','.cabeza-sim'])$(k).hidden=!c;
- $('#reloj-derrame').hidden=true;$('#sim-metal').disabled=!c||!conectado(c);if(!c){D.pulso_canal=[];return}
- $('#reloj-derrame').hidden=!serie.has(p.codigo);
+ $('#reloj-derrame').hidden=!c;if(!c)return;
+ pintarClaves();
  if(!originales.has(c.codigo)){
    const infoCanal=meta(c),enlace=D.referencias_red.find(r=>r.fuente===(c.codigo==='JV-LOMATTA'?'MOP':c.codigo==='MAL-UNION'?'Mapa local':'CNR'));
    info.innerHTML='<div><h4>'+limpieza(nombre(c))+'</h4><span>'+limpieza(c.nombre)+'</span></div><div><b>'+limpieza(fuente(c))+'</b><span>Origen según la fuente · '+limpieza(infoCanal.origen)+'</span></div><div><b>Sin medición local verificada</b><span><a href="'+enlace.url+'" target="_blank" rel="noopener">Consultar fuente</a></span></div>';
-   leer.innerHTML='<p>Se desconoce si llegó agua de Los Bronces. La simulación empieza en el propio tramo.</p>';
+   leer.innerHTML='<p>Se desconoce si llegó agua de Los Bronces. Solo se estima el tiempo de viaje en el tramo.</p>';
    return;
  }
  const ram=c!==p;
@@ -267,7 +258,7 @@ function detalle(){
  info.innerHTML='<div><h4>'+limpieza(c.nombre)+'</h4><span>'+limpieza(ram?'Ramal de '+p.nombre:'Canal con captación directa')+' · '+nf(c.km_trazado,2)+' km de trazado</span></div>'+
  '<div><b>'+rios(p)+'</b><span>'+(p.km_rio!=null?'Km '+nf(p.km_rio,2)+' del recorrido'+(ram?' · Bocatoma de '+limpieza(p.nombre):''):'Sin una ubicación comparable en el río')+'</span></div>'+
  '<div><b>'+(zona?'Cierre en la zona · 22 dic':aviso(p)?'Cierre informado':'Estado sin confirmar')+'</b><span>'+(aviso(p)||zona?(ram?'Canal matriz · ':'')+avisoFuente:'No se encontró un aviso individual para este canal.')+'</span></div>';
- if(active==='ph'){leer.innerHTML='<p class="lb-p">No se estima el pH del río en las bocatomas. Más abajo están las 12 muestras que tomó la DGA en puntos de riego.</p>';return}
+ if(active==='ph'){leer.innerHTML='<p class="lb-p">No se estima el pH del río en las bocatomas. Consulta las muestras de la DGA en los 12 puntos de riego.</p>';return}
  if(!serie.has(p.codigo)){
   leer.innerHTML='<p class="lb-p">No se estimó la concentración. '+(p.lon==null?'No se pudo asociar una bocatoma a este trazado.':p.distancia_m>500?'La bocatoma queda a más de 500 metros del recorrido simulado.':'Esta captación está fuera del tramo simulado del Maipo.')+(p.nombre==='Corral Quemado'?' El 1 de diciembre se midió manganeso en el río San Francisco, en el sector de Corral Quemado. El resultado equivalía a 96,8 veces el límite de riego. Se desconoce la concentración dentro del canal.':'')+'</p>';return;
  }
@@ -278,13 +269,14 @@ function detalle(){
 }
 function actualizar(){
  repintarRio?.();pintarClaves();
- relojDer.value=paso;$('#reloj-derrame output').textContent='Derrame · '+dia(tm(pl[paso].t));const d=serie.get(matriz()?.codigo)?.[paso];if(!d)return;
+ const d=serie.get(matriz()?.codigo)?.[paso];if(!d||!$('#red-ahora'))return;
  $('#red-ahora').textContent=conc(d.v);$('#red-fecha').textContent=dia(d.x);
  if(marcador)marcador(d);
 }
-window.pintarRed=h=>{paso=Math.min(fin,Math.max(0,Math.round(h)));if(!$('#regantes').hidden){actualizar();comparar()}};
+window.pintarRed=h=>{paso=Math.min(fin,Math.max(0,Math.round(h)));if(!$('#regantes').hidden){actualizar();comparar()}else if(pintarPerfil)pintarPerfil()};
 listaActual(true);detalle();
-new MutationObserver(()=>{if($('#regantes').hidden){parar();autoNuevo=true}}).observe($('#regantes'),{attributes:true,attributeFilter:['hidden']});
+$('#idioma').addEventListener('change',()=>requestAnimationFrame(()=>{if(!$('#regantes').hidden)dash.draw('mapared')}));
+new MutationObserver(()=>{if($('#regantes').hidden){parar();}}).observe($('#regantes'),{attributes:true,attributeFilter:['hidden']});
 for(const b of document.querySelectorAll('[data-csv=todo]'))b.addEventListener('click',()=>{
  if(!D.pulso_canal)D.pulso_canal=[];
 },true);
@@ -309,7 +301,7 @@ dash.draw('mapared',el=>{
  el.replaceChildren();const c=elegido,p=matriz(),w=el.clientWidth,h=el.clientHeight;
  if(!w||!h)return;
  $('#centrar-red').textContent=general?'Acercar al canal':'Ver toda la red';
- moverPulso=null;repintarRio=null;
+ moverPulso=null;repintarRio=null;pintarPerfil=null;
  if(!c){el.innerHTML='<div class="mapa-vacio"><strong>No encontramos canales con esos filtros</strong><span>Prueba con otro nombre o cambia el río seleccionado.</span></div>';return}
  if(!c.trazos.length){
   const svg=d3.select(el).append('svg').attr('viewBox','0 0 '+w+' '+h);
@@ -317,7 +309,7 @@ dash.draw('mapared',el=>{
   svg.append('text').attr('x',w/2).attr('text-anchor','middle').attr('y',h*.23).attr('fill','#284759').attr('font-size',14).attr('font-weight',650).text('Esquema sin ubicación geográfica');
   pulso(c,svg,[[34,h*.45],[w-34,h*.45]],w,h,true);return;
  }
- const toma=p.lon!=null?coord([p.lon,p.lat]):null;
+ const toma=p?.lon!=null?coord([p.lon,p.lat]):null;
  const refs=general?vasos.flatMap(r=>planos.get(r).flat()).concat(rio):planos.get(c).flat();if(toma)refs.push(toma);
  const [l,r]=d3.extent(refs,q=>q[0]), [a,b]=d3.extent(refs,q=>q[1]);
  const z=Math.min((w-72)/(r-l||1),(h-(general?40:85))/(b-a||1),26);
@@ -335,19 +327,21 @@ dash.draw('mapared',el=>{
   if(!general&&!partes.some(g=>g.some(q=>q[0]*z+dx>-8&&q[0]*z+dx<w+8&&q[1]*z+dy>-8&&q[1]*z+dy<h+8)))continue;
   const ok=visibleSet.has(v);
   const extras=partes.filter((s,j)=>j!==m.componente);
-  if(extras.length)ruta(extras,'#78628c',1.7,.68).attr('stroke-dasharray','3 4');
+  if(extras.length)partes.forEach((s,j)=>{if(j!==m.componente)pintarCanal(svg.append('g').attr('opacity',v===c ? .95:.6),s.map(q=>[dx+q[0]*z,dy+q[1]*z]),v,v===c?3.2:1.7,j)});
   if(v===c)continue;
   const pp=partes[m.componente].map(q=>[dx+q[0]*z,dy+q[1]*z]);
-  if(m.invertir)pp.reverse();
+
   const capa=svg.append('g').attr('opacity',v===p ? .96:general ? .72:ok ? .66:.45);
-  pintarCanal(capa,pp,v,v===p?3.5:v.tipo==='Directo'?2.35:1.55,false);
+  pintarCanal(capa,pp,v,v===p?3.5:v.tipo==='Directo'?2.35:1.55,m.componente);
   const zona=ruta(partes,'transparent',general?3:6).style('cursor','pointer').on('click',()=>{if(!ok)reiniciar();escoger(v,true)});
   zona.append('title').text(nombre(v)+' · Ver simulación');
  }
  const rioActivo=paleta.cauceEnMapa(svg,dx,dy,z,w<500?5.6:7.2);
- repintarRio=()=>{rioActivo();svg.selectAll('.canal-punteado .ola').attr('stroke',function(){const v=paleta.valorToma(this.__canal);return v==null?TONO_SIN:paleta.tono(v)})};
- if(toma)svg.append('circle').attr('cx',toma[0]*z+dx).attr('cy',toma[1]*z+dy).attr('r',6).attr('stroke',morado).attr('stroke-width',3).attr('fill','#fff').append('title').text('Bocatoma de '+p.nombre);
+ repintarRio=()=>{rioActivo();svg.selectAll('.canal-punteado .ola').attr('stroke',q=>tono(valorRed(q.c,paso,q.k)))};
+ const circuloToma=toma?svg.append('circle').attr('cx',toma[0]*z+dx).attr('cy',toma[1]*z+dy).attr('r',6).attr('class','toma-real').attr('stroke','#fff').attr('stroke-width',2).attr('fill',tono(serie.get(p.codigo)?.[paso]?.v)):null;
+ if(circuloToma)circuloToma.append('title').text('Bocatoma de '+p.nombre);
  pulso(c,svg,planos.get(c)[meta(c).componente].map(p=>[dx+p[0]*z,dy+p[1]*z]),w,h,false);
+ if(circuloToma){const previo=repintarRio;repintarRio=()=>{previo();circuloToma.attr('fill',tono(serie.get(p.codigo)?.[paso]?.v))};circuloToma.raise()}
  if(toma&&serie.has(p.codigo)&&!general){
   const tx=toma[0]*z+dx,ty=toma[1]*z+dy;
   const marca=svg.append('g').attr('class','dato-toma').attr('transform','translate('+tx+' '+ty+')').style('pointer-events','none');

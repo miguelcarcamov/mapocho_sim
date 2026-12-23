@@ -306,17 +306,28 @@ function rutaDe(c){
  if(las(c))return {...R.locationAt(R.sol.km),km_desde_toma:R.sol.km};
  return dest;
 }
-const proyeccion=(c,h,v)=>{
- const m=principal(c),d=rutaDe(c),k=m.km_rio,viaje=d?R.atraso(d.km_desde_toma,v):null;
- const t=d?h-viaje:null;
- const enRio=k==null?null:mnAt({h},k);
- let valor=null;
- if(t!=null&&t>=0&&k!=null){
-  valor=las(c)&&PAR==='mn'?R.canal(h,R.sol.km,v,R.N+1):mnAt({h:t},k);
- }
- return {enRio,valor,viaje};
-};
+// El mismo cálculo para Resumen, Canales y el CSV. La distancia incluye la matriz.
 const hidraulica=new Map(D.simulaciones_canales.map(a=>[a.codigo,a]));
+function valorCanal(c,h,km,v=hidraulica.get(c.codigo)?.velocidad_m_s,p=PAR){
+ const m=principal(c);
+ if(p==='ph'||!destinos.has(c.codigo)||m?.km_rio==null||!Number.isFinite(h)||!Number.isFinite(km)||km<0||!(v>0))return null;
+ const t=h-R.atraso(km,v);
+ if(t<0||t>last)return null;
+ const value=mnAt({h:t},m.km_rio,'mejor',p);
+ return Number.isFinite(value)?value:null;
+}
+function kmCanal(c,j,f,len){
+ const legs=window.perfilesRiego[c.codigo]?.[j];
+ if(!legs||legs.length<2||!(len>0))return null;
+ const i=clip(d3.bisector(p=>p[0]).right(legs,f),1,legs.length-1);
+ const a=legs[i-1],b=legs[i];
+ return Math.max(0,Math.min(a[1]+(f-a[0])*len,b[1]+(b[0]-f)*len));
+}
+const proyeccion=(c,h,v)=>{
+ const m=principal(c),d=rutaDe(c),k=m?.km_rio,viaje=d?R.atraso(d.km_desde_toma,v):null;
+ const enRio=k==null||PAR==='ph'?null:mnAt({h},k);
+ return {enRio,valor:valorCanal(c,h,d?.km_desde_toma,v),viaje};
+};
 function exportarViajes(){
  D.viajes_riego=D.canales.map(c=>{
   const velocidad=hidraulica.get(c.codigo).velocidad_m_s,m=principal(c),d=rutaDe(c),p=proyeccion(c,data[step].h,velocidad);
@@ -432,7 +443,7 @@ function informar(){
   $('#referencia-viaje').textContent=PAR==='ph'?'No se estima el pH en los canales. Las muestras de la DGA están en la sección Canales.':!d?(m.km_rio==null?'Esta bocatoma queda fuera del tramo que se puede estimar.':'Falta una conexión continua desde la toma hasta este tramo.'):pr.valor==null?'El viaje habría comenzado antes del inicio de la simulación.':'A '+nf(d.km_desde_toma,1)+' km de la toma, con '+nf(v,2)+' m/s de velocidad.';
   $('#lectura-toma').textContent=PAR==='mn'&&m.nombre==='Las Mercedes'?'El 2 de diciembre se midieron 5,56 mg/L en la bocatoma de Las Mercedes.':'No hay mediciones en los predios.';
   $('#cierre-vista').textContent=m.nombre==='Las Mercedes'?'Las Mercedes cerró el 19 de diciembre. El cálculo supone que la toma siguió abierta.':m.nombre.includes('Mallarauco')?'Se informó de un cierre en Mallarauco. La simulación mantiene la toma abierta para comparar escenarios.':'No hay confirmación individual de apertura o cierre. La simulación supone un flujo constante desde la toma de '+m.nombre+'.';
-  leg.textContent=PAR==='ph'?'No se estima el pH en los canales. Las muestras de la DGA están en la sección Canales.':d?'El color muestra el valor estimado a lo largo del canal si la toma permaneciera abierta. El gris indica que faltan datos para esa hora o ese tramo.':'Falta una ruta continua desde la bocatoma. En la ficha del canal puedes ver cómo se dispersaría un metal desde el inicio del tramo.';
+  leg.textContent=PAR==='ph'?'No se estima el pH en los canales. Las muestras de la DGA están en la sección Canales.':d?'El color muestra el valor estimado a lo largo del canal si la toma permaneciera abierta. El gris indica que faltan datos para esa hora o ese tramo.':'Falta una ruta continua desde la bocatoma.';
   $('#dist-las').hidden=!las(canal);$('#rapidez-lectura').textContent='Velocidad estimada · '+nf(v,2)+' m/s';
   $('#viaje-grafico').move?.(step);
  }else{
@@ -474,7 +485,7 @@ const calcPath=row=>{
   const count=Math.max(1,Math.ceil((b.km-a.km)/.6));
   for(let j=0;j<count;j++){
    const at=f=>[a.xy[0]+f*(b.xy[0]-a.xy[0]),a.xy[1]+f*(b.xy[1]-a.xy[1])];
-   const midKm=a.km+(b.km-a.km)*(j+.5)/count; const color=PAR==='ph'?SIN_DATO:waterTone(mnAt(row,midKm),midKm,true);
+   const midKm=a.km+(b.km-a.km)*(j+.5)/count; const color=PAR==='ph'?SIN_DATO:waterTone(mnAt(row,midKm),midKm,false);
    const medio=a.km+(b.km-a.km)*(j+.5)/count; const id=medio<29.39?'sf':medio<128.78?'mapocho':'maipo';if(color+id!==prev){groups.push({color,id,p:[at(j/count)]});prev=color+id}
    groups[groups.length-1].p.push(at((j+1)/count));
   }
@@ -514,7 +525,7 @@ function cauceEnMapa(svg,x,y,z,ancho){
  hit.on('pointermove',consultar).on('click',consultar).on('pointerleave',()=>tip.hidden=true);
  return ()=>{pintar();tip.hidden=true};
 }
-const grisCanal='#778899',lasM=D.canales.find(las);
+const grisCanal=SIN_DATO,lasM=D.canales.find(las);
 const valorToma=r=>destinos.has(r.codigo)?proyeccion(r,data[step].h,hidraulica.get(r.codigo).velocidad_m_s).valor:null;
 const tonoToma=r=>{const v=valorToma(r);return v==null?grisCanal:waterTone(v,principal(r).km_rio)};
 const notaToma=r=>{const v=valorToma(r);return v==null?(destinos.has(r.codigo)?'Sin datos para esta hora':'Sin estimación desde el río'):fmtMn(v)+' en el punto de referencia si la toma siguiera abierta'};
@@ -541,9 +552,7 @@ function celdasDeCanal(r){
   const line=d3.line();
   for(let k=0;k<n;k++){
    const a=len*k/n,b=len*(k+1)/n,f=(k+.5)/n;
-   const i=clip(d3.bisector(p=>p[0]).right(legs,f),1,legs.length-1);
-   const left=legs[i-1],right=legs[i];
-   const km=Math.min(left[1]+(f-left[0])*len,right[1]+(right[0]-f)*len);
+   const km=kmCanal(r,j,f,len);
    const geom=[punto(a),...xy.slice(d3.bisectRight(d,a),d3.bisectLeft(d,b)),punto(b)];
    celdas.push({km,viaje:R.atraso(km,hidraulica.get(r.codigo).velocidad_m_s),d:line(geom)});
   }
@@ -560,9 +569,8 @@ function perfilDinamico(p,layer,width){
 function actualizarPerfil(){
  if(vista!=='red')return;
  resaltado.selectAll('.viaje-real path').each(function(q){
-   const h=data[step].h-q.viaje;
-   const v=h<0?null:las(q.p)&&PAR==='mn'?R.canal(data[step].h,q.km,hidraulica.get(q.p.codigo).velocidad_m_s,R.N+1):mnAt({h},q.m.km_rio);
-   this.setAttribute('stroke',v==null?'#8192a1':waterTone(v,q.m.km_rio));this.setAttribute('data-mn',v==null?'':v.toFixed(5));
+   const v=valorCanal(q.p,data[step].h,q.km);
+   this.setAttribute('stroke',tone(v));this.setAttribute('data-mn',v==null?'':v.toFixed(5));
  });
  const v=valorToma(canal);
  marks.selectAll('.canal-destino').attr('fill',v==null?'white':waterTone(v,principal(canal).km_rio));
@@ -582,7 +590,7 @@ function pintarCanalesResumen(){
   $('#rc-mn').textContent=notaToma(canalAbierto)
  }
 }
-window.aguaEnMapa={cauceEnMapa,rotuloRio,tono:tone,tonoMn:v=>window.ESCALA.color('mn',v,.2),proyeccion,valorToma};
+window.aguaEnMapa={valorCanal,kmCanal,cauceEnMapa,rotuloRio,tono:tone,tonoMn:v=>window.ESCALA.color('mn',v,.2),proyeccion,valorToma};
 
 // Cambiar de parámetro rehace lo que depende de los valores: la serie, los máximos de cada punto
 // (en pH, el mínimo medido), los trazos del mapa y la leyenda. La geometría,
