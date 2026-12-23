@@ -2725,9 +2725,9 @@ const dic={/* pestaña del simulador y bloques de riosim */ "Las líneas puntead
   "approximate estimate",
   "Estimativa aproximada"
  ],
- "El modelo estima entre 9,6 y 445,0 toneladas por encima del aporte natural. El caudal de los afluentes y el manganeso que queda en el cauce influyen en el resultado.": [
-  "The model estimates between 9,6 and 445,0 tons above the natural input. The flow rate from the tributaries and the remaining manganese in the canal influence the result.",
-  "O modelo estima entre 9,6 e 445,0 toneladas acima do aporte natural. O vazão dos afluentes e o manganês que fica no leito influenciam o resultado."
+ "El modelo estima entre 9,6 y 445,0 toneladas por encima del aporte natural, un factor 47 entre los dos extremos. De lo que pasa por Junta Molina solo llega al mar el 11 %: el resto se queda en el cauce, sobre todo en el tramo urbano, entre la junta con el Arrayán y la del Colina. La cifra es además un techo, porque el modelo suma afluentes pero no resta extracciones: el canal de las Mercedes, la única bocatoma con caudal documentado, toma 10,16 m³/s de los 32,7 que lleva el río ahí, y si estuvo abierta todo el evento al mar habrían llegado 38 toneladas en vez de 55. Aun así, la incertidumbre del ajuste pesa más que la extracción.": [
+  "The model estimates between 9,6 and 445,0 tons above the natural input, a factor of 47 between the two ends. Of what passes Junta Molina only 11 % reaches the ocean: the rest stays in the channel, mostly along the urban stretch between the Arrayán and Colina junctions. The figure is also a ceiling, because the model adds tributaries but subtracts no abstraction: the Las Mercedes canal, the only intake with a documented flow, takes 10,16 m³/s of the 32,7 the river carries there, and had it stayed open throughout, 38 tons would have reached the ocean instead of 55. Even so, the calibration uncertainty weighs more than the abstraction.",
+  "O modelo estima entre 9,6 e 445,0 toneladas acima do aporte natural, um fator 47 entre os dois extremos. Do que passa por Junta Molina apenas 11 % chega ao mar: o resto fica no leito, sobretudo no trecho urbano, entre a confluência do Arrayán e a do Colina. O número é ainda um teto, porque o modelo soma afluentes mas não subtrai captações: o canal de las Mercedes, a única com vazão documentada, retira 10,16 m³/s dos 32,7 que o rio leva ali, e se esteve aberta todo o evento teriam chegado ao mar 38 toneladas em vez de 55. Ainda assim, a incerteza do ajuste pesa mais que a captação."
  ],
  "Vida acuática": [
   "Aquatic life",
