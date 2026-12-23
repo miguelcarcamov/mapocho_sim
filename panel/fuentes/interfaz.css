@@ -1373,6 +1373,7 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 .lb .firma-pie strong,.lb .firma-pie strong a{font-size:clamp(17px,1.23vw,23px);color:#153849;letter-spacing:-.023em;font-weight:680;text-decoration:none}
 .lb .firma-pie p,.lb .firma-pie p a{margin:0;font-size:13px;color:#466572;text-decoration:none}
 .lb .firma-pie p a{color:#086d6b}
+.lb .firma-pie .correos-pie{overflow-wrap:anywhere}
 .lb .lb-foot .app-build{margin-top:14px}
 @media(max-width:1320px){
  #explore .cinta-mapa #zona-numeros>div,#explore .cinta-mapa #santiago-mn:not([hidden]){padding-inline:12px}
