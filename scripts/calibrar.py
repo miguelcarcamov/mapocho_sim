@@ -246,11 +246,25 @@ def main(rehacer: bool = False) -> None:
         pa = {k: v[acept] for k, v in todos.items()}
         print(f"puntaje (RMSE log10): mejor {s.min():.3f}, aceptado ≤ {s[acept].max():.3f}, mediana ronda 1 {np.median(s1):.3f}")
 
+    meta = dict(objetivo=dict(pesos=PESOS, peso_carga=PESO_CARGA, excluidos=sorted(EXCLUIR), n=N),
+                metodo="GLUE/ABC por rechazo en dos rondas; puntaje = media cuadrática, por punto, del RMSE en log10 de Mn (peso 1) y Cu (peso 0,5); RM-LA no entra (mezcla incompleta); en Los Almendros, Mn estimado desde la conductividad DGA en línea",
+                semilla=SEMILLA, n_ronda=N,
+                puntaje_mediana_ronda1=previa["puntaje_mediana_ronda1"] if rehacer else float(np.median(s1)))
+    salidas(ev, pa, puntos, meta, rehacer=rehacer, t_ini=t_ini)
+
+
+def salidas(ev, pa, puntos, meta, rehacer=False, mejor=None, t_ini=None, extra=None):
+    """Con el conjunto aceptado `pa` (M miembros): red completa, bandas horarias, masa al mar y SALIDA.
+    `mejor` fija el miembro de referencia; si falta, el de menor puntaje (o el primero, con `rehacer`)."""
+    t_ini = t_ini or time.time()
+    M = len(next(iter(pa.values())))
+    fijos = lambda n: {k: np.full(n, v) for k, v in ev.cfg["fijos"].items()}
     print("Red completa con el conjunto aceptado")
     todos_puntos = puntos + ev.cfg["puntos_sin_datos"]
-    tf, yf = simular(ev, {**pa, **fijos(M)}, M, None, todos_puntos)
+    tf, yf = simular(ev, {**fijos(M), **pa}, M, None, todos_puntos)
     sa, det = puntaje(ev, tf, yf, puntos, todos_puntos)
-    mejor = 0 if rehacer else int(np.argmin(sa))
+    if mejor is None:
+        mejor = 0 if rehacer else int(np.argmin(sa))
     print(f"puntaje del mejor {sa[mejor]:.4f} (puesto {int((sa < sa[mejor]).sum()) + 1} de {M})")
 
     # salidas cada 1 h: percentiles 5, 50, 95 y el mejor ajuste
@@ -274,7 +288,7 @@ def main(rehacer: bool = False) -> None:
     # masa que llega al mar: exceso sobre el fondo (el fondo es estacionario, ver red.py) en la desembocadura
     print("Masa al mar: conjunto sin pérdida (cota conservativa)")
     imar = next(j for j, pc in enumerate(todos_puntos) if pc.get("id") == "MAR")
-    pf = {**pa, **fijos(M)}
+    pf = {**fijos(M), **pa}
     mm = ev.modelo(pf, lote=M)
     q_out = np.asarray(mm["descarga"]["Q_hid"], float) + sum(np.asarray(a_["Q"], float) for a_ in mm["aportes"].values())
     q_out = np.broadcast_to(q_out, (M,))
@@ -305,17 +319,15 @@ def main(rehacer: bool = False) -> None:
                 RAIZ / "data" / "osm" / "trazado.json", RAIZ / "data" / "dga_mapocho_alto.csv"]
     out = dict(
         **({"series_rehechas": "parámetros de la calibración anterior; series recalculadas con la descarga vigente"} if rehacer else {}),
-        objetivo=dict(pesos=PESOS, peso_carga=PESO_CARGA, excluidos=sorted(EXCLUIR), n=N),
-        metodo="GLUE/ABC por rechazo en dos rondas; puntaje = media cuadrática, por punto, del RMSE en log10 de Mn (peso 1) y Cu (peso 0,5); RM-LA no entra (mezcla incompleta); en Los Almendros, Mn estimado desde la conductividad DGA en línea",
-        semilla=SEMILLA, n_ronda=N, aceptados=M, puntaje_mejor=float(sa[mejor]), puntaje_corte=float(sa.max()),
-        puntaje_mediana_ronda1=previa["puntaje_mediana_ronda1"] if rehacer else float(np.median(s1)),
+        **meta, aceptados=M, puntaje_mejor=float(sa[mejor]), puntaje_corte=float(sa.max()),
         error_por_punto={f"{a}|{b}": dict(mejor=float(v[mejor]), mediana=float(np.median(v))) for (a, b), v in det.items()},
-        parametros=resumen, mejor={k: float(v[mejor]) for k, v in pa.items()} | ev.cfg["fijos"],
+        parametros=resumen, mejor=ev.cfg["fijos"] | {k: float(v[mejor]) for k, v in pa.items()},
         representativo=dict(miembro=rep, distancia=float(10 ** dist[rep]), puntaje=float(sa[rep]),
-                            parametros={k: float(v[rep]) for k, v in pa.items()} | ev.cfg["fijos"]),
+                            parametros=ev.cfg["fijos"] | {k: float(v[rep]) for k, v in pa.items()}),
         conjunto={k: [float(f"{x:.4g}") for x in v] for k, v in pa.items()},
         t_h=[float(x) for x in th], bandas=bandas, mar=mar,
-        entradas={str(p.relative_to(RAIZ)): hashlib.sha256(p.read_bytes()).hexdigest() for p in entradas})
+        entradas={str(p.relative_to(RAIZ)): hashlib.sha256(p.read_bytes()).hexdigest() for p in entradas},
+        **(extra or {}))
     SALIDA.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(json.dumps(resumen, ensure_ascii=False, indent=1))
     print({k: round(v["mejor"], 3) for k, v in out["error_por_punto"].items()})

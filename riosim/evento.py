@@ -288,9 +288,18 @@ class Evento:
             cr = self.composicion("neutralizada", tr)
             q0, tau = np.asarray(p["residual_Q"], float), np.asarray(p["residual_tau_h"], float)
             abajo = np.asarray(p.get("frac_residual_abajo", 0.0), float)   # el resto entra bajo SF-AYL (ver modelo)
+            # Multiplicador opcional por día (`residual_mDD`: bloque de 24 h desde las 14:00 del DD-12, el mismo
+            # corte del balance diario). Los episodios del 7, 12, 13, 14 y 16 al 18-12 no siguen una sola
+            # exponencial: sin estos parámetros el residual es la exponencial sola, como antes.
+            dias = [(horas(self.t0, f"2026-12-{k[-2:]}", "14:00"), np.asarray(v, float))
+                    for k, v in sorted(p.items()) if k.startswith("residual_m")]
+
+            def por_dia(h0):
+                c = h0 + 0.5
+                return next((v for a, v in dias if a <= c < a + 24), 1.0)
             out.append(dict(nombre="residual", tipo="neutralizada", fuente=cr.pop("fuente"), crudo=cr, estimado=True,
                             comp=comp_descarga(cr["ph"], cr["mn"], cr["cu"], cr["so4"], self.acidez_metales(cr)),
-                            q=lambda h0: (1.0 - abajo) * q0 * np.exp(-max(0.0, h0 + 0.5 - tr) / tau) * solape(h0, h0 + 1, tr, H)))
+                            q=lambda h0: (1.0 - abajo) * q0 * por_dia(h0) * np.exp(-max(0.0, h0 + 0.5 - tr) / tau) * solape(h0, h0 + 1, tr, H)))
         return out
 
     def serie_descarga(self, p: dict) -> list[dict]:
