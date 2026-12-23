@@ -1553,3 +1553,18 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 #regantes .red-mapa #sim-tiempo{min-width:60px}
 #regantes .cabeza-sim .metal-mapa{min-width:0}
 @media(max-width:520px){#clave-red-local small{font-size:10px}#regantes #clave-red-local b{font-size:11px}#clave-red-local i{width:7px;height:7px;margin-right:3px}}
+
+/* diagrama km–tiempo (hovmoller.js) */
+#hovmoller{position:relative;min-height:300px}
+#hovmoller canvas,#hovmoller .hov-svg{position:absolute;left:0;top:0}
+#hovmoller .hov-svg text{font-size:11px;fill:#33505e;font-weight:600}
+#hovmoller .hov-puntos text{paint-order:stroke;stroke:#fff;stroke-width:3px}
+#hovmoller .hov-med{stroke:#163547;stroke-width:.8}
+#hovmoller .hov-ahora{stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 1.5px #0008)}
+#hovmoller .hov-pista{position:absolute;z-index:2;pointer-events:none;background:#fff;border:1px solid #c9d6da;border-radius:6px;padding:4px 7px;font-size:12px;color:#163547;white-space:nowrap;box-shadow:0 2px 6px #0002}
+#hov-leyenda{max-width:520px;margin:4px 0 10px}
+#hov-leyenda .cortes-cont span:first-child{transform:none}
+#hov-leyenda .cortes-cont span:last-child{transform:translateX(-100%)}
+.hov-ctrl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.hov-ejes{padding-left:20px;margin-bottom:10px}.hov-ejes li{margin:2px 0}
+#explore .atajos-entorno [data-go=km-tiempo] span{white-space:nowrap}

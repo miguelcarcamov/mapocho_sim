@@ -158,7 +158,7 @@
         <button class="more" id="moreData">Ver mediciones <svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
       </div>
     </aside>
-<div class="pie-recorrido"><div class="atajos-entorno"><button type="button" data-go="af-vida"><svg class="ico" aria-hidden="true"><use href="#ic-fauna-rio"/></svg><span>Agua dulce</span></button><button type="button" data-go="af-mar"><svg class="ico" aria-hidden="true"><use href="#ic-anemona"/></svg><span>Especies marinas</span></button><button type="button" data-go="af-plantas"><svg class="ico" aria-hidden="true"><use href="#ic-planta"/></svg><span>Plantas acuáticas</span></button><button type="button" data-go="af-cultivos"><svg class="ico" aria-hidden="true"><use href="#ic-vaina"/></svg><span>Cultivos y riego</span></button><button type="button" data-go="du-meses"><svg class="ico" aria-hidden="true"><use href="#ic-tiempo"/></svg><span>Recuperación</span></button></div><details id="datos-tramo" class="fila-mas"><summary><svg class="ico" aria-hidden="true"><use href="#ic-barras"/></svg><span>Perfil y datos del tramo</span></summary><div class="detalle-interior"><div class="resumen-perfil"><div class="vista-lugar"><h2 id="zona-titulo"></h2><span id="zona-bajada"></span></div>
+<div class="pie-recorrido"><div class="atajos-entorno"><button type="button" data-go="km-tiempo"><svg class="ico" aria-hidden="true"><use href="#ic-trend"/></svg><span>Diagrama km–tiempo</span></button></div><details id="datos-tramo" class="fila-mas"><summary><svg class="ico" aria-hidden="true"><use href="#ic-barras"/></svg><span>Perfil y datos del tramo</span></summary><div class="detalle-interior"><div class="resumen-perfil"><div class="vista-lugar"><h2 id="zona-titulo"></h2><span id="zona-bajada"></span></div>
    </div> <div id="perfil-rio">
   <div class="perfil-top"><label for="perfil-pos">Distancia por el río</label><output for="perfil-pos" id="perfil-valor"></output></div>
   <div id="perfil-pasos" role="group" aria-label="Puntos del recorrido en orden"></div>
@@ -175,6 +175,21 @@
         <div class="site-note" id="nota-maximo" hidden>El máximo de manganeso depende del caudal supuesto para las horas sin balance del 20 de diciembre. La conductividad registrada por la DGA sugiere una concentración menor.</div>
 </div></div></details></div>
   </div>
+</section>
+<section class="lb-sec" id="km-tiempo" hidden><h2>Diagrama km–tiempo</h2>
+ <div class="lb-blq" id="hovmoller-blq">
+  <h3><svg aria-hidden="true"><use href="#ic-tiempo"/></svg><span><span class="lb-sello s-explora">Simulación</span>¿Cuándo pasó la contaminación por cada punto del río?</span></h3>
+  <ul class="lb-p hov-ejes">
+   <li><b>Eje horizontal:</b> fecha y hora, del 25 de noviembre al 22 de diciembre.</li>
+   <li><b>Eje vertical:</b> distancia por el río desde la descarga, de Túnel Ortiga (arriba) a Llolleo (abajo).</li>
+   <li><b>Color:</b> concentración que estima el modelo, con la misma escala del mapa.</li>
+  </ul>
+  <p class="lb-p">Cada descarga aparece como una franja diagonal que baja por el río. Mientras más vertical es la franja, más rápido avanza el agua. Si el color se aclara hacia abajo, la concentración disminuye porque el agua se diluye.</p>
+  <p class="lb-p">Los círculos son las muestras de laboratorio de la SMA, con el color del valor medido. La línea blanca marca la hora del mapa. Haz clic en el diagrama para llevar el mapa a esa hora.</p>
+  <div class="lb-ctrl hov-ctrl"><label>Parámetro <select id="hov-par" aria-label="Parámetro del diagrama"><option value="mn">Manganeso total</option><option value="cu">Cobre total</option><option value="so4">Sulfato</option><option value="ph">pH</option></select></label><button class="more" data-go="mapa-rio">Volver al mapa →</button></div>
+  <div id="hov-leyenda" translate="no"></div>
+  <div id="hovmoller" data-source="serie_horaria mediciones" aria-label="Diagrama de distancia por tiempo del parámetro elegido"></div>
+ </div>
 </section>
 <dialog id="explain" aria-labelledby="info-title"><button id="close" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#ic-close"/></svg></button><h2 id="info-title"></h2><div id="info-text"></div></dialog>
 <section class="lb-sec" id="origen" hidden>
@@ -896,6 +911,7 @@
 <script src="perfiles.js"></script>
 <script src="datos_riosim.js"></script>
 <script src="mapa.js"></script>
+<script src="hovmoller.js"></script>
 
 <script src="informe.js"></script>
 <script src="vistas-datos.js"></script>
