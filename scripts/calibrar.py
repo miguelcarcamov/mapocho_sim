@@ -267,6 +267,10 @@ def main(rehacer: bool = False) -> None:
         acept = np.argsort(s)[:M]
         pa = {k: v[acept] for k, v in todos.items()}
         print(f"puntaje (RMSE log10): mejor {s.min():.3f}, aceptado ≤ {s[acept].max():.3f}, mediana ronda 1 {np.median(s1):.3f}")
+        # toda la muestra, no solo las aceptadas: para los dotty plots y la comparación con nautilus
+        guardar_muestra(SALIDA, list(todos), np.column_stack([todos[k] for k in todos]),
+                        log_l=-s if OBJETIVO == "vero" else None, puntaje=s,
+                        peso=np.isin(np.arange(len(s)), acept).astype(float), ronda=np.repeat([1, 2], N), metodo="glue")
 
     if OBJETIVO == "vero":
         puntaje = _puntaje_glue          # las salidas informan el error por punto con el puntaje de siempre
@@ -274,7 +278,19 @@ def main(rehacer: bool = False) -> None:
                 metodo="GLUE/ABC por rechazo en dos rondas; puntaje = media cuadrática, por punto, del RMSE en log10 de Mn (peso 1) y Cu (peso 0,5); RM-LA no entra (mezcla incompleta); en Los Almendros, Mn estimado desde la conductividad DGA en línea",
                 semilla=SEMILLA, n_ronda=N,
                 puntaje_mediana_ronda1=previa["puntaje_mediana_ronda1"] if rehacer else float(np.median(s1)))
-    salidas(ev, pa, puntos, meta, rehacer=rehacer, t_ini=t_ini)
+    # con la verosimilitud, el mejor es el de mayor verosimilitud: el primero de las aceptadas (están ordenadas)
+    salidas(ev, pa, puntos, meta, rehacer=rehacer, mejor=0 if OBJETIVO == "vero" and not rehacer else None, t_ini=t_ini)
+
+
+def guardar_muestra(salida, nombres, valores, log_l=None, puntaje=None, peso=None, ronda=None, metodo=""):
+    """Toda la muestra de una calibración junto a su .json, en un .npz: nombres de los parámetros, valores
+    (n, d), verosimilitud o puntaje y peso de cada punto (GLUE: 1 aceptado, 0 no; nautilus: peso del posterior)."""
+    n = len(valores)
+    nan = np.full(n, np.nan)
+    np.savez_compressed(Path(salida).with_suffix(".npz"), nombres=np.array(nombres), valores=np.asarray(valores, float),
+                        log_l=nan if log_l is None else np.asarray(log_l, float), puntaje=nan if puntaje is None else np.asarray(puntaje, float),
+                        peso=np.ones(n) if peso is None else np.asarray(peso, float), ronda=np.zeros(n, int) if ronda is None else np.asarray(ronda),
+                        metodo=np.array(metodo))
 
 
 def salidas(ev, pa, puntos, meta, rehacer=False, mejor=None, t_ini=None, extra=None):

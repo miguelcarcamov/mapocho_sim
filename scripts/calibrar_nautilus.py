@@ -226,6 +226,9 @@ def main():
     sampler.run(verbose=True, discard_exploration=True, n_eff=N_EF)
     u, logw, logl = sampler.posterior()
     log_z = float(sampler.log_z)
+    pp = prob.a_parametros(u)
+    C.guardar_muestra(C.SALIDA, prob.libres, np.column_stack([pp[k] for k in prob.libres]), log_l=logl,
+                      peso=np.exp(logw - logw.max()), metodo="nautilus")
     w = np.exp(logw - logw.max()); w /= w.sum()
     n_ef = float(1 / np.sum(w ** 2))
     print(f"log Z = {log_z:.2f}; muestras {len(w)}, tamaño efectivo {n_ef:.0f}; {time.time() - t_ini:.0f} s")

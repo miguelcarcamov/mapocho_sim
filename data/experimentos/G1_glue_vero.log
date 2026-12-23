@@ -1,23 +1,19 @@
 13 parámetros libres; 14 series de laboratorio y conductividad
 Ronda 1 (rangos completos)
-  150/1200
-  300/1200
-  450/1200
+  200/1200
+  400/1200
   600/1200
-  750/1200
-  900/1200
-  1050/1200
+  800/1200
+  1000/1200
   1200/1200
 /home/miguel/Documents/mapocho_sim/scripts/calibrar.py:200: RuntimeWarning: invalid value encountered in divide
   else (x - r["min"]) / (r["max"] - r["min"])
 Ronda 2 (caja del mejor 5 %)
-  150/1200
-  300/1200
-  450/1200
+  200/1200
+  400/1200
   600/1200
-  750/1200
-  900/1200
-  1050/1200
+  800/1200
+  1000/1200
   1200/1200
 puntaje (RMSE log10): mejor -376.378, aceptado ≤ -315.439, mediana ronda 1 -235.705
 Red completa con el conjunto aceptado
@@ -172,4 +168,4 @@ Masa al mar: conjunto sin pérdida (cota conservativa)
  }
 }
 {'mn|SF-VTO': 0.34, 'mn|SF-PMS': 0.328, 'mn|SF-AYL': 0.327, 'mn|RM-LA': 0.265, 'mn|DGA-LA': 0.349, 'cu|SF-VTO': 0.337, 'cu|SF-PMS': 0.301, 'cu|SF-AYL': 0.251, 'cu|RM-LA': 0.229, 'so4|SF-VTO': 0.315, 'so4|SF-PMS': 0.298, 'so4|SF-AYL': 0.256, 'so4|RM-LA': 0.212, 'so4|DGA-LA': 0.276, 'carga|DGA-LA 12-01': 0.045, 'carga|DGA-LA 12-19': 0.38}
-listo en 790 s -> data/experimentos/G1_glue_vero.json
+listo en 670 s -> data/experimentos/G1_glue_vero.json
