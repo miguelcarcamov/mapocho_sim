@@ -177,6 +177,14 @@ function cronica(root,iso,sea){
   const pos=s=>Math.max(0,Math.min(100,100*(stamp(s)-start)/(end-start)));
   const row=track.querySelector(sea?'div':'.days,.event-dates');row.className='event-dates';row.setAttribute('translate','no');
   row.innerHTML='';
+  if(!sea){
+   // Marcas de calendario, no etiquetas de derrame: las barras ya quedan en la hora exacta de cada evento.
+   const days=[0,Math.round((D.pluma.length-1)*.25),Math.round((D.pluma.length-1)*.5),Math.round((D.pluma.length-1)*.75),D.pluma.length-1];
+   days.forEach(index=>{
+    const iso=D.pluma[index].t,tick=document.createElement('span');
+    tick.className='tick-river';tick.style.left=pos(iso.slice(5))+'%';tick.textContent=eventDay(iso.slice(5));row.append(tick);
+   });
+  }else{
   // Los episodios cortos se marcan en su hora real, sin unir días sin vertido.
   for(const [a,b,k] of inc){
    if(k==='end'||a==='12-18 23:00'||stamp(b)<start)continue;
@@ -196,6 +204,8 @@ function cronica(root,iso,sea){
    mark.innerHTML=day+'<small>'+caption+'</small>';row.append(mark)
   });
   if(sea)row.insertAdjacentHTML('beforeend','<span class="event-final">'+eventDay('12-31')+'</span>');
+
+  }
  }
  const active=inc.filter(([a,b])=>moment>=a&&moment<=b+(b.length===5?' 23:59':''));
  const e=active[0]||inc.filter(([a])=>a<=moment).at(-1);
@@ -367,7 +377,7 @@ function idioma(){
  creditos();cronica(document.querySelector('.mapcard'),D.pluma[global].t,false);pause();for(const c of controles)c.stop();controles.length=0;
  for(const el of document.querySelectorAll('.ocn')){el.lang=short();controles.push(construir(el))}
  botones();cambiar(i,true);resumen(global);
- document.querySelectorAll('[data-zona=mar]').forEach(e=>tarjeta(e,global*2));
+ document.querySelectorAll('[data-zona=mar]').forEach(e=>tarjeta(e,global));
 }
 function hora(k){cronica(document.querySelector('.mapcard'),D.pluma[k].t,false);if(global===k)return;global=k;pause();cambiar(indice(k),true);resumen(k)}
 function vista(v,k){pause();hora(k);if(v==='mar')for(const a of controles)if(a.el.id==='oceano-home')a.update()}

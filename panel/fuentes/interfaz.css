@@ -1284,9 +1284,6 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 #explore .mapcard .event-dates{margin-inline:8px}
 #explore .mapcard #mp-rango{margin-bottom:0}
 #explore .mapcard .clave-descargas{flex-wrap:wrap}
-#explore .mapcard .event-note:not(.past){display:flex!important;padding:6px 14px;gap:8px;flex-wrap:wrap;font-size:12px}
-#explore .mapcard .event-note:not(.past) span{font-size:12px}
-#explore .mapcard .event-note:not(.past) strong{font-size:12px}
 @media(max-width:1090px){
  #explore:not(.expanded) .primer-panel{min-height:102px}
 }
