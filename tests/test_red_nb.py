@@ -1,0 +1,68 @@
+"""red_nb.py (bucle compilado con numba) debe dar lo mismo, bit a bit, que red_sequential.py (numpy),
+que queda como referencia legible del cálculo. La única excepción es la masa perdida del balance: numpy
+suma las celdas por bloques y el bucle en orden, así que puede diferir en el último decimal (~1e-16)."""
+import numpy as np
+import pytest
+
+from riosim import red_nb, red_sequential
+from riosim.red_nb import comp_descarga
+
+
+def _serie(maipo, lote=None, q_t=False, observar=False, sin_descarga=False):
+    m = dict(maipo("MA-1"), horas=12)
+    m["descarga"] = None if sin_descarga else dict(nodo=m["descarga"]["nodo"], serie=[
+        dict(inicio_h=0.5, fin_h=1.5, Q=0.05, comp=comp_descarga(3.0, mn=900, cu=500, so4=4000)),
+        dict(inicio_h=1.5, fin_h=3.0, Q=0.2, comp=comp_descarga(5.0, mn=1400, cu=600, so4=8000))])
+    m["decaimiento"] = dict(mn=0.05, cu=0.3)
+    m["aportes"] = {n: dict(a) for n, a in m["aportes"].items()}
+    if lote:
+        m["lote"] = lote
+        cab = next(n for n, a in m["aportes"].items() if a["Q"] == 40)
+        m["aportes"][cab]["Q"] = np.linspace(30.0, 55.0, lote)
+        m["geom"] = dict(fK=np.linspace(0.5, 2.0, lote))
+    if q_t:   # dos cambios de régimen de caudal
+        cab = next(iter(m["aportes"]))
+        m["aportes"][cab]["Q_t"] = [[2.0, 25.0], [5.0, 60.0]]
+    if observar:
+        tr = [t["id"] for t in m["tramos"]]
+        m["observar"] = [[tr[0], 0], [tr[-1], -1], [tr[len(tr) // 2], 3]]
+    return m
+
+
+def _igual(a, b):
+    if isinstance(a, dict):
+        assert a.keys() == b.keys()
+        for k in a:
+            if k == "perdido":
+                np.testing.assert_allclose(b[k], a[k], rtol=1e-12, atol=0)
+            else:
+                _igual(a[k], b[k])
+    else:
+        assert np.array_equal(np.asarray(a), np.asarray(b)), np.max(np.abs(np.asarray(a) - np.asarray(b)))
+
+
+@pytest.mark.parametrize("caso", [
+    dict(),
+    dict(lote=4),
+    dict(lote=4, observar=True),
+    dict(lote=3, q_t=True),
+    dict(q_t=True, observar=True),
+    dict(sin_descarga=True),
+])
+def test_numba_igual_a_numpy(maipo, caso):
+    m = _serie(maipo, **caso)
+    ta, ca, ia = red_sequential.Red(m).simular()
+    tb, cb, ib = red_nb.Red(m).simular()
+    _igual(ta, tb)
+    _igual(ca, cb)
+    assert ia["dt"] == ib["dt"]
+    _igual(ia["balance"], ib["balance"])
+
+
+@pytest.mark.parametrize("nodo", ["MA-1", "LA-1"])
+def test_numba_igual_a_numpy_escenarios(maipo, nodo):
+    ra, rb = red_sequential.Red(maipo(nodo)), red_nb.Red(maipo(nodo))
+    _, ca, ia = ra.simular()
+    _, cb, ib = rb.simular()
+    _igual(ca, cb)
+    _igual(ia["balance"], ib["balance"])

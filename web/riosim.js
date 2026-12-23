@@ -1,4 +1,4 @@
-/* riosim.js — mismo algoritmo que riosim/red.py y riosim/quimica.py.
+/* riosim.js — mismo algoritmo que riosim/red_nb.py y riosim/quimica.py.
  * tests/test_js.py corre ambos con el mismo modelo y compara los resultados.
  * Funciona en el navegador (window.riosim) y en Node (require).
  */
@@ -38,7 +38,7 @@
   const vanLeer = r => (r + Math.abs(r)) / (1 + Math.abs(r));
   const comp = c => ESPECIES.map(s => (c && c[s] != null ? c[s] : 0));
 
-  // Igual que serie_descarga en riosim/red.py
+  // Igual que serie_descarga en riosim/red_nb.py
   function serieDescarga(d) {
     const s = (d.serie ? d.serie.slice() : [{ inicio_h: d.inicio_h, fin_h: d.inicio_h + d.duracion_h, Q: d.Q, comp: d.comp }])
       .sort((a, b) => a.inicio_h - b.inicio_h);
@@ -186,7 +186,7 @@
     return { t_h, c: salida, h: R.h, dt, orden: R.orden.map(t => t.id) };
   }
 
-  // Igual que comp_descarga en riosim/red.py
+  // Igual que comp_descarga en riosim/red_nb.py
   function compDescarga(ph, mn = 0, cu = 0, so4 = 0, acidezExtra = 0) {
     return { alk: -(10 ** -ph) * 1e3 - acidezExtra, dic: 0, mn, cu, so4 };
   }
