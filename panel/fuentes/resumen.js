@@ -42,7 +42,7 @@
   caudal:['Mayor caudal informado','piscinas olímpicas por hora','Entre el 4 y el 5 de diciembre, la descarga promedió 648 litros por segundo. A ese ritmo se llenaría una piscina olímpica en poco más de una hora.'],
   dias_muerte:['Duración de la exposición en Junta Molina','días por encima de la referencia','Entre una muestra y la siguiente se supone un cambio gradual. Con ese supuesto, el manganeso disuelto habría superado los 7,98 mg/L durante unas 292 horas.'],
   plantas:['Capacidad de las plantas de agua potable','veces la concentración máxima tratable','En Junta Molina, la concentración de manganeso llegó a 95,25 mg/L. Según los antecedentes de prensa, las plantas podían tratar hasta 1,2 mg/L.'],
-  mar:['Manganeso que habría llegado al mar','toneladas de manganeso','Hasta las 06:00 del 22 de diciembre, la simulación que mejor reproduce las muestras estima unas 56 toneladas por encima del aporte natural. El intervalo central del 90 % va de 9,8 a 430,5 toneladas.']
+  mar:['Manganeso que habría llegado al mar','toneladas de manganeso','Hasta las 06:00 del 22 de diciembre, la mediana de las simulaciones es de unas 42 toneladas por encima del aporte natural. El intervalo central del 90 % va de 9,4 a 396,4 toneladas.']
  };
  dash.draw('comparaciones',el=>{
    const D=need(el,'comparaciones');if(!D)return;

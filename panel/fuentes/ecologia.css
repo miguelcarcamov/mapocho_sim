@@ -257,3 +257,34 @@
 .eco .bio-chip.contact{color:#754905;background:#fff1ce}
 .eco .ec-loc b{white-space:normal}
 @media(max-width:760px){.peak-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.peak-cell{padding:8px}.peak-cell strong{font-size:15px}.eco .ec-loc{grid-template-columns:repeat(2,minmax(0,1fr))}.eco .ec-loc small{grid-column:1/-1}}
+
+.lab-nuevo{margin:12px 0 18px}.lab-nuevo details{border-radius:11px;border:1px solid #cbdedd;background:#fff;padding:0 18px 0;font-size:14px;color:#344e59}.lab-nuevo details[open]{padding-bottom:12px}.lab-nuevo summary{font-weight:700;color:#006d67;cursor:pointer;padding:15px 0}.lab-nuevo h4,#met-version h4{margin:22px 0 8px;font-size:17px;color:#183846}.lab-nuevo p{margin:4px 0 13px;line-height:1.52}.nn-scroll{max-width:100%;overflow-x:auto;border-radius:9px;border:1px solid #d9e5e6;margin:10px 0}.nn-table{border-collapse:collapse;width:100%;font-size:13.5px;text-align:left;font-variant-numeric:tabular-nums;background:#fff}.nn-table th,.nn-table td{padding:10px 12px;border-bottom:1px solid #e1e9e8;white-space:nowrap}.nn-table td:first-child{white-space:normal;min-width:135px}.nn-table thead{color:#224751;background:#edf5f4}.nn-table tr:nth-child(even){background:#f8fafa}.nn-table td b,.nn-table a,.nn-links a{color:#006a63}.nn-table small{display:block;font-size:11.5px;color:#566e74;margin-top:4px}.nn-csv{font:inherit;font-size:13px;color:#006862;font-weight:700;background:#edf7f6;border:1px solid #c4e1de;margin:6px 6px 5px 0;border-radius:7px;padding:8px 12px;cursor:pointer}.nn-csv:hover{background:#ddf1ed}.nn-preview,#lab-canal:not([hidden]){display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;color:#126c65;padding:14px;background:#eef8f6;border-radius:9px}.nn-preview strong{font-size:19px}.nn-preview.prev{background:#f2f5f6;color:#435966}.nn-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-bottom:10px}#met-version hr{border:0;border-top:1px solid #d6e3e2;margin:20px 0}#met-version{min-width:0;max-width:100%}#lab-rec,#lab-canal{font-size:13px;margin:10px 0;line-height:1.5}#lab-canal small{flex-basis:100%}#lab-rec{color:#3d5d64}.met-main,.met-layout,.lab-nuevo{min-width:0}#met-version p{line-height:1.6}.met-side{overflow-y:auto;max-height:calc(100vh - 105px)}@media(max-width:680px){.nn-table th,.nn-table td{padding:8px}.nn-table td:first-child{min-width:104px}.lab-nuevo details{padding-inline:10px}.met-side{max-height:none}}
+
+/* Metodología por parámetro */
+#metodologia .mt-content h3{margin:0 0 12px}
+#metodologia .mt-label{display:inline-flex;font-size:14px;line-height:1.45;font-weight:700;background:#e2f4f0;color:#006961;border-radius:7px;padding:5px 11px}
+#metodologia .mt-content p{max-width:88ch;margin:12px 0;line-height:1.6;color:#324e5e}
+#metodologia .mt-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+#metodologia .mt-metrics>div{background:#f3f7f9;border:1px solid #e1e9ea;min-width:0;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+#metodologia .mt-metrics b{color:#102f3e;line-height:1.24;font-size:clamp(17px,1.38vw,24px);font-weight:700}
+#metodologia .mt-metrics span,#metodologia .mt-metrics small{font-size:13px;line-height:1.42;color:#45616f}
+#metodologia .mt-metrics small{margin-top:auto}
+#metodologia .mt-extra{margin-top:20px;padding-top:13px;border-top:1px solid #dce7e7;min-width:0}
+#metodologia .mt-extra>summary{cursor:pointer;color:#006b66;font-size:14px;font-weight:700;padding:6px 0}
+#metodologia .mt-dot{display:inline-block;vertical-align:middle;width:12px;height:12px;border-radius:50%;margin:0 7px 2px 0;box-shadow:inset 0 0 0 1px #0002}
+#metodologia .mt-eq{display:block;font-family:inherit;font-weight:600;line-height:1.65;font-variant-numeric:tabular-nums;white-space:normal;max-width:100%;padding:13px 16px;background:#eff7f6;color:#124850;border-radius:8px;overflow-wrap:anywhere}
+#metodologia .mt-content .nn-table,#mt-profile .nn-table{width:100%;min-width:0;font-size:14px}
+#metodologia .mt-content .nn-table :is(th,td),#mt-profile .nn-table :is(th,td){white-space:normal;text-align:left;line-height:1.45}
+#metodologia .mt-content .nn-scroll,#mt-profile .nn-scroll{width:100%;overflow:auto;margin:16px 0}
+#metodologia .mt-content,#mt-profile{min-width:0;max-width:100%}
+#metodologia .mt-release{margin-bottom:22px}
+#metodologia .met-part,#metodologia .met-results{scroll-margin-top:158px}
+@media(max-width:760px){
+ #metodologia .mt-metrics{grid-template-columns:1fr;gap:8px}
+ #metodologia .mt-metrics>div{padding:11px 13px;gap:3px}
+ #metodologia .mt-content .nn-table :is(th,td),#mt-profile .nn-table :is(th,td){font-size:12px;padding:9px 7px}
+ #metodologia .chemrow .chem-summary{display:none}
+ #metodologia .met-part,#metodologia .met-results{scroll-margin-top:88px}
+}
+#explore .cinta-mapa #zona-numeros.sin-serie>div{grid-template-columns:1fr}
+#duracion .ritmo-incierto{margin:0 0 16px;padding:0}

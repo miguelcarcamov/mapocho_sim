@@ -1,6 +1,6 @@
 """Actualización de fuentes, red de riego, mediciones y áreas agrícolas."""
 from pathlib import Path
-import json
+import csv, json
 def leer(n):
  return json.loads(Path('data/'+n).read_text(encoding='utf-8'))
 def actualizar(db,E):
@@ -9,13 +9,16 @@ def actualizar(db,E):
  db['destinos_riego']=leer('destinos_riego.json')
  db['fuentes_22']=[dict(clave=k,url=v) for k,v in src.items()]
  db['pulsos_22']=[dict(desde=r['desde'],hasta=r['hasta'],ce_max_uScm=r['ce_max'],ph_min=r['ph_min'],mn_estimado_max_almendros=r['mn_max'],mn_estimado_mediana_almendros=r['mn_mediana'],mn_max_junta_molina=max(x['valor'] for x in db['mediciones'] if x['param']=='mn' and x['punto']=='RM-LA' and r['desde']<=x['t'][:10]<=r['hasta']),n_junta_molina=r['sma']['RM-LA']['n']) for r in E['segundo']['tramos']]
- dga=leer('los_almendros_22.json')
+ # Lecturas de la DGA en Los Almendros, del mismo archivo que usa el modelo (data/dga_linea).
+ f=lambda x:None if x=='' else float(x)
+ dga=[dict(t=r['fecha_hora'],q_m3s=f(r['q_m3s']),ce_uScm=f(r['ce_uScm']),ph=f(r['ph']),temperatura_C=f(r['temp_c']),turbiedad_NTU=f(r['turbiedad_ntu']))
+      for r in csv.DictReader(open('../../data/dga_linea/los_almendros.csv',encoding='utf-8'))]
  v=dga[-1]
- assert v['t']=='2026-12-22T10:44'
+ assert v['t']=='2026-12-22T16:44'
  db['dga_lecturas']=[r for r in dga if r['t']>=db['dga_lecturas'][0]['t']]
  db['cortes'][0]['fin_dga']=v['t']
  db['cortes'][0]['corte_fuentes']='2026-12-22'
- for j in [2,8]:db['fuentes'][j].update(periodo='01-11-2026 00:14 a 22-12-2026 10:44',registros=len(dga),consultado='2026-12-22')
+ for j in [2,8]:db['fuentes'][j].update(periodo='01-11-2026 00:14 a 22-12-2026 16:44',registros=len(dga),consultado='2026-12-22')
  db['fuentes'][0].update(consultado='2026-12-22',aporta='Ficha 536 con 44 documentos. La carta del 21 describe el seguimiento, sin una tabla nueva de muestras en el documento visible.')
  db['documentos_sma'].append(dict(n=44,nombre='Carta de Anglo American Sur S.A. del 21 de diciembre',tipo='Presentación-Reporte Titular',fecha='21-12-2026',url=src['sn']))
  # Los múltiplos de la norma se conservan como tales cuando no se dispone del resultado analítico exacto.

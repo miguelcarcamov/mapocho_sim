@@ -20,7 +20,7 @@ const val=n=>10**(-3+5*(n-1)/99);
 // el tiempo: cada fracción del total llega con medio día de diferencia en un evento de cuatro
 // semanas, así que la proporción se sostiene a lo largo de la serie.
 // Se usa la razón acumulada en cada hora y no una constante, porque al principio nuestro frente va
-// más atrasado: empieza cerca de 0,09 y converge a 0,168.
+// más atrasado: empieza cerca de 0,09 y cambia durante el episodio.
 const nuestraMasa=(()=>{const m=(D.mar||[]).map(r=>[Date.parse(r.t.replace(' ','T')),r.mejor]);
  return ms=>{if(!m.length)return null;
   if(ms<=m[0][0])return m[0][1]; if(ms>=m[m.length-1][0])return m[m.length-1][1];
@@ -39,7 +39,7 @@ filas.forEach((r,j)=>{for(const c of ESCALABLES)if(typeof r[c]==='number')r[c]*=
 // En escala logarítmica multiplicar la concentración es correr el nivel; la tabla de color se
 // indexa en décimas de nivel, así que el reescalado del ráster es un desplazamiento entero.
 const CELDA_KM2=(info.celda_km||3)**2;
-const razonGrupo=puntos.map((g,j)=>razonEn(times[j*3]));
+const razonGrupo=puntos.map((g,j)=>razones[j*3]??0);
 const desfase=new Map(puntos.map((g,j)=>[g,10*99*Math.log10(Math.max(razonGrupo[j],1e-5))/5]));
 puntos.forEach((g,j)=>{const sobre=g.filter(z=>val(z[2])*razonGrupo[j]>0.01).length;
  // Cada mapa de la grilla cubre las tres horas siguientes del balance.
@@ -365,7 +365,7 @@ function construir(el){
   if(home)document.querySelector('#cifras-costa').innerHTML=$('.ocn-kpis').innerHTML;
   $('.ocn-rango').textContent=!a?(home?t('El modelo fluvial aún no registra la llegada del derrame a Llolleo.','The river model has yet to show the spill reaching Llolleo.','O modelo fluvial ainda não indica a chegada do derramamento a Llolleo.'):nulos()):t('La franja muestra el rango del manganeso disuelto (percentiles 5 a 95).','The band shows dissolved manganese between the 5th and 95th percentiles.','A faixa indica o manganês dissolvido entre os percentis 5 e 95.')+' '+f(a.disuelto_p5_t)+' – '+f(a.disuelto_p95_t)+' t.';
   $('.ocn-extra').innerHTML=!a?'':t('El 90 % de las partículas se encuentra a menos de ','90% of particles are within ','90% das partículas estão a menos de ')+'<b>'+f(a.dist_p90_km,0)+' km</b>'+t(' de la desembocadura.',' of the river mouth.',' da foz.')+' <b>'+f(a.area_sobre_0_01_km2,0)+' km²</b> '+t('con más de 0,01 mg/L en la malla de 3 km.','above 0.01 mg/L on the 3 km grid.','acima de 0,01 mg/L na grade de 3 km.');
-  $('.ocn-notice').textContent=empty?nulos():aviso()+' '+t('Este estudio calcula que el primer frente tarda unas 31 horas en llegar al mar. El modelo del río de este tablero calcula unas 48 horas.','This study estimates that the first front takes about 31 hours to reach the ocean. The river model in this dashboard estimates about 48 hours.','Este estudo calcula que a primeira frente leva cerca de 31 horas para chegar ao mar. O modelo do rio deste painel calcula cerca de 48 horas.');
+  $('.ocn-notice').textContent=empty?nulos():aviso()+' '+t('Este estudio calcula que el primer frente tarda unas 31 horas en llegar al mar. El modelo del río de este tablero calcula unas 45 horas.','This study estimates that the first front takes about 31 hours to reach the ocean. The river model in this dashboard estimates about 45 hours.','Este estudo calcula que a primeira frente leva cerca de 31 horas para chegar ao mar. O modelo do rio deste painel calcula cerca de 45 horas.');
   timeline(i);draw()
  }
  return {update,play,el,stop:()=>ob.disconnect()}

@@ -206,6 +206,17 @@ def desde_unidad(ev, u):
     return p
 
 
+def retenida_jm(ev, pa, M, t, y_jm):
+    """Manganeso retenido aguas arriba de Junta Molina en cada miembro (kg): lo descargado menos lo que pasó
+    por ese punto sobre su nivel inicial, con el caudal de Los Almendros del mismo miembro. Restar medianas
+    de miembros distintos no da la mediana de la diferencia."""
+    e = np.clip(y_jm - y_jm[:1], 0, None)
+    pasa = ((e[1:] + e[:-1]) / 2 * np.diff(t)[:, None] * 3600).sum(0) * np.broadcast_to(np.asarray(pa["Q_LA"], float), (M,)) / 1000
+    desc = sum(np.broadcast_to(np.asarray(x["Q"], float), (M,)) * np.broadcast_to(np.asarray(x["comp"]["mn"], float), (M,))
+               for x in ev.serie_descarga(pa)) * 3600 / 1000.0
+    return desc - pasa
+
+
 def main(rehacer: bool = False) -> None:
     """Con `rehacer` no sortea nada: vuelve a correr el conjunto ya aceptado (y su mejor miembro, el primero)
     con la descarga y los fijos vigentes. Sirve para corregir la descarga sin cambiar de parámetros."""
@@ -293,6 +304,9 @@ def main(rehacer: bool = False) -> None:
                         acum_kg=dict(p05=r3(np.percentile(cal[::paso], 5, axis=1)), p50=r3(np.median(cal[::paso], axis=1)), sin_perdida_p50=r3(np.median(con[::paso], axis=1)), p95=r3(np.percentile(cal[::paso], 95, axis=1)),
                                      mejor=r3(cal[::paso, mejor]), sin_perdida=r3(con[::paso, mejor]),
                                      sin_perdida_p95=r3(np.percentile(con[::paso], 95, axis=1))))
+        if esp == "mn":
+            jm = next(j for j, pc in enumerate(todos_puntos) if pc.get("punto_sma") == "RM-LA")
+            mar[esp]["kg_retenido_jm"] = q(retenida_jm(ev, pf, M, tf, yf[:, jm, :, i]))
         print(f"  {esp}: descargado {mar[esp]['kg_descargado']['p50']/1000:.0f} t, al mar {mar[esp]['kg_mar']['p50']/1000:.1f} t "
               f"({mar[esp]['kg_mar']['p05']/1000:.1f}–{mar[esp]['kg_mar']['p95']/1000:.1f}); sin pérdida {mar[esp]['kg_mar_sin_perdida']['p50']/1000:.1f} t")
 
@@ -343,7 +357,25 @@ def verificar_paralelo(n=40):
     return 0 if iguales else 1
 
 
+def agregar_retenida() -> None:
+    """Agrega la masa retenida por miembro a data/calibracion.json sin tocar nada más: vuelve a simular el
+    conjunto aceptado hasta Junta Molina con los mismos parámetros. No es una recalibración."""
+    ev = Evento(RAIZ)
+    cal = json.loads(SALIDA.read_text())
+    pa = {k: np.asarray(v, float) for k, v in cal["conjunto"].items()}
+    M = len(next(iter(pa.values())))
+    pf = {**{k: np.full(M, v) for k, v in ev.cfg["fijos"].items()}, **pa}
+    pc = [p for p in ev.cfg["puntos_control"] if p["punto_sma"] == "RM-LA"]
+    t, y = simular(ev, pf, M, "C-MOL", pc)
+    r = retenida_jm(ev, pf, M, t, y[:, 0, :, ESPECIES.index("mn")])
+    cal["mar"]["mn"]["kg_retenido_jm"] = dict(p05=float(np.percentile(r, 5)), p50=float(np.median(r)), p95=float(np.percentile(r, 95)), mejor=float(r[0]))
+    SALIDA.write_text(json.dumps(cal, ensure_ascii=False, separators=(",", ":")) + "\n")
+    print("retenido aguas arriba de Junta Molina (t):", {k: round(v / 1000, 1) for k, v in cal["mar"]["mn"]["kg_retenido_jm"].items()})
+
+
 if __name__ == "__main__":
+    if "--retenida" in sys.argv:
+        sys.exit(agregar_retenida())
     if "--verificar-paralelo" in sys.argv:
         i = sys.argv.index("--verificar-paralelo")
         sys.exit(verificar_paralelo(int(sys.argv[i + 1]) if len(sys.argv) > i + 1 else 40))

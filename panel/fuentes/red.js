@@ -13,10 +13,10 @@ const limpieza=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').repla
 const aviso=r=>r.estado.startsWith('Cierre')||r.estado.startsWith('Aviso de cierre');
 const rios=r=>r.rio==='San Francisco'?'Estero San Francisco':'Río '+r.rio;
 function rebuild(p){
-active=p;
+active=p;serie.clear();picos.clear();
 D.red_mn=[];
 D.red_riego=D.canales.map(({trazos,...c})=>{
- if(c.km_rio==null)return {...c,max_antes_19_mg_L:null,fecha_max_antes:null,max_desde_19_mg_L:null,fecha_max_desde:null};
+ if(c.km_rio==null||p==='ph')return {...c,max_antes_19_mg_L:null,fecha_max_antes:null,max_desde_19_mg_L:null,fecha_max_desde:null};
  const s=pl.map(r=>({x:tm(r.t),t:r.t,v:window.aguaRio(active,r.h,c.km_rio)}));
  serie.set(c.codigo,s);
  const a=d3.greatest(s.filter(d=>d.t<'2026-12-19'),d=>d.v), b=d3.greatest(s.filter(d=>d.t>='2026-12-19'),d=>d.v);
@@ -242,11 +242,12 @@ function pulso(c,svg,puntos,w,h,esquema){
  }
  moverPulso();
  D.pulso_canal=!con?[]:Array.from({length:201},(_,i)=>{
-  const t=tiempoTotal*i/200;return{tipo:'Simulación hipotética sin mediciones locales. No implica exposición real.',codigo:c.codigo,canal:nombre(c),metal,velocidad_m_s:velocidad,dispersion_m2_s:disp,concentracion_entrada_mg_L:base,longitud_m:+Largo.toFixed(2),geometria:esquema?'Esquema':c.codigo==='MAL-UNION'?'Asociación de Mallarauco':'CNR',sentido:m.sentido,caudal_m3_s:a.caudal_m3_s,origen_caudal:a.fuente_caudal,tiempo_s:+t.toFixed(3),distancia_m:+(velocidad*t).toFixed(2),con_descarga_48h_mg_L:base,con_entrada_breve_mg_L:+(base*ancho/sd(t)).toFixed(9),duracion_entrada_breve_s:a.duracion_breve_s};
+  const t=tiempoTotal*i/200;return{tipo:'Simulación hipotética con captación abierta. No implica exposición real.',codigo:c.codigo,canal:nombre(c),metal,velocidad_m_s:velocidad,dispersion_m2_s:disp,concentracion_entrada_mg_L:base,longitud_m:+Largo.toFixed(2),geometria:esquema?'Esquema':c.codigo==='MAL-UNION'?'Asociación de Mallarauco':'CNR',sentido:m.sentido,caudal_m3_s:a.caudal_m3_s,origen_caudal:a.fuente_caudal,tiempo_s:+t.toFixed(3),distancia_m:+(velocidad*t).toFixed(2),con_descarga_48h_mg_L:base,con_entrada_breve_mg_L:+(base*ancho/sd(t)).toFixed(9),duracion_entrada_breve_s:a.duracion_breve_s};
  });
 }
 const resumen=(titulo,valor,pie)=>'<div><span>'+titulo+'</span><b>'+valor+'</b><small>'+pie+'</small></div>';
 function detalle(){
+ window.canalEnVista=elegido?.nombre;window.muestraCanal?.();
  const c=elegido, p=matriz(), info=$('#red-info'), leer=$('#red-lectura');
  marcador=null;info.replaceChildren();leer.replaceChildren();
  $('#centrar-red').disabled=!c||!c.trazos.length;$('#abrir-viaje').hidden=!c||!viaje.has(c.codigo);$('#abrir-viaje').onclick=()=>window.verCanalMapa(c.codigo);
@@ -266,6 +267,7 @@ function detalle(){
  info.innerHTML='<div><h4>'+limpieza(c.nombre)+'</h4><span>'+limpieza(ram?'Ramal de '+p.nombre:'Canal con captación directa')+' · '+nf(c.km_trazado,2)+' km de trazado</span></div>'+
  '<div><b>'+rios(p)+'</b><span>'+(p.km_rio!=null?'Km '+nf(p.km_rio,2)+' del recorrido'+(ram?' · Bocatoma de '+limpieza(p.nombre):''):'Sin una ubicación comparable en el río')+'</span></div>'+
  '<div><b>'+(zona?'Cierre en la zona · 22 dic':aviso(p)?'Cierre informado':'Estado sin confirmar')+'</b><span>'+(aviso(p)||zona?(ram?'Canal matriz · ':'')+avisoFuente:'No se encontró un aviso individual para este canal.')+'</span></div>';
+ if(active==='ph'){leer.innerHTML='<p class="lb-p">No se estima el pH del río en las bocatomas. Más abajo están las 12 muestras que tomó la DGA en puntos de riego.</p>';return}
  if(!serie.has(p.codigo)){
   leer.innerHTML='<p class="lb-p">No se estimó la concentración. '+(p.lon==null?'No se pudo asociar una bocatoma a este trazado.':p.distancia_m>500?'La bocatoma queda a más de 500 metros del recorrido simulado.':'Esta captación está fuera del tramo simulado del Maipo.')+(p.nombre==='Corral Quemado'?' El 1 de diciembre se midió manganeso en el río San Francisco, en el sector de Corral Quemado. El resultado equivalía a 96,8 veces el límite de riego. Se desconoce la concentración dentro del canal.':'')+'</p>';return;
  }
@@ -375,6 +377,7 @@ function comparar(){
  const mayor=d3.max(filas,r=>r.actual);
  $('#red-hora').textContent=dia(tm(pl[paso].t))+' · '+riverName()+' · Simulación';
  const tabla=$('#ranking-red');
+ $('#red-comparar').style.display=active==='ph'?'none':'';
  tabla.innerHTML=filas.map(r=>'<tr><td><button data-elegir="'+r.canal.codigo+'">'+limpieza(r.canal.nombre)+'</button></td><td>'+rios(r.canal)+'</td><td>'+nf(r.km,2)+'</td><td><div style="--porc:'+100*r.actual/mayor+'%">'+conc(r.actual)+'</div></td><td>'+conc(r.antes)+'</td><td>'+conc(r.despues)+'</td></tr>').join('');
 }
 $('#orden-red').onchange=()=>{comparar();$('.red-tabla').scrollTop=0};

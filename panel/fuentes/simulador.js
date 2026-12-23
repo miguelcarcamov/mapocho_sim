@@ -372,7 +372,7 @@
     $('#sim-serieley').innerHTML = series.map((s, i) =>
       `<span><i style="background:${col[i % col.length]}"></i>${esc(s.p.corto || s.p.id)}</span>`).join('');
     $('#sim-serienota').textContent = param === 'ph'
-      ? 'pH calculado desde la alcalinidad y el carbono inorgánico disuelto.'
+      ? 'pH calculado desde la alcalinidad y el carbono inorgánico disuelto. Queda más alto que el medido y no reproduce la acidez del derrame. El mapa del Resumen usa solo mediciones.'
       : 'Escala logarítmica. La línea vertical marca el momento que muestra el mapa.';
   }
 
