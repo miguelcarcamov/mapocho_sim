@@ -52,7 +52,7 @@ for d in E['descarga']['ultima']:
     sub = nh[(nh.ts >= a) & (nh.ts < b)]
     desc.append({'inicio': d['inicio'], 'fin': d['fin'], 'dia': d['inicio'][:10], 'q_informado_ls': d['q_ls'],
                  'q_no_informado_ls': float(sub.q.sum() / ((b - a).total_seconds() / 3600)) if len(sub) else 0.0})
-guardar('descarga', desc, 'web/datos.json → evento.descarga (balance del titular, reporte N°43; no informado = mejor ajuste de la calibración)')
+guardar('descarga', desc, 'web/datos.json → evento.descarga (balance del titular, reporte N°43; no informado = simulación representativa de la calibración, la más parecida a la mediana)')
 
 # ---------------------------------------------------------------- 3. simulación calibrada (bandas)
 th = np.array(E['calibracion']['t_h']); B = E['calibracion']['bandas']
@@ -136,7 +136,7 @@ for nodo in ['SF-VTO', 'SF-PMS', 'SF-AYL', 'RM-LA', 'DGA-LA', 'C-ARR', 'HUA', 'C
     perfil.append({'punto': nodo, 'lugar': NOM.get(nodo, nodo), 'km': KMP[nodo], 'max_mejor': me.max(), 'max_p05': max(b['p05']), 'max_p95': max(b['p95']),
                    'medido_max': o.valor.max() if len(o) else None, 'n_medido': len(o), 'horas_llegada': lleg, 'horas_maximo': float(th[me.argmax()]),
                    'con_mediciones': bool(len(o))})
-guardar('perfil', perfil, 'evento.calibracion.bandas (Mn) y evento.km_nodo; llegada = primera hora en que la mejor corrida supera el fondo más 10 % de su alza máxima')
+guardar('perfil', perfil, 'evento.calibracion.bandas (Mn) y evento.km_nodo; llegada = primera hora en que la mediana supera el fondo más 10 % de su alza máxima')
 
 # ---------------------------------------------------------------- 8. DGA en línea (Los Almendros)
 la = pd.read_csv(f'{R}/data/dga_linea/los_almendros.csv', parse_dates=['fecha_hora']).set_index('fecha_hora')
@@ -292,7 +292,7 @@ if CA:
             'web/datos.json → evento.contraste_abajo (riosim)')
 um = [{'param': par, 'referencia': u['nombre'], 'limite': (f"{u['rango'][0]} a {u['rango'][1]}" if 'rango' in u else u['max']), 'que_es': u['tipo'], 'estado': u['estado']} for par, us in D['umbrales'].items() for u in us]
 guardar('umbrales', um, 'web/datos.json → umbrales (riosim/normas.py)')
-cp = [{'parametro': v['nombre'], 'mejor': v['mejor'], 'p05': v['p05'], 'p50': v['p50'], 'p95': v['p95'], 'minimo_buscado': v['min'], 'maximo_buscado': v['max'], 'amplitud': (v['p95'] - v['p05']) / (v['max'] - v['min'])} for v in E['calibracion']['parametros'].values()]
+cp = [{'parametro': v['nombre'], 'mejor': v['mejor'], 'p05': v['p05'], 'p50': v['p50'], 'p95': v['p95'], 'minimo_buscado': v['min'], 'maximo_buscado': v['max'], 'amplitud': (v['p95'] - v['p05']) / (v['max'] - v['min'])} for v in E['calibracion']['parametros'].values() if v['max'] > v['min']]
 guardar('calibracion', cp, 'web/datos.json → evento.calibracion.parametros (GLUE/ABC, 1.200 corridas por ronda, 100 aceptadas, semilla 2026)')
 docs = json.load(open(f'{R}/data/sma/documentos.json'))
 guardar('documentos_sma', [{'n': d['n'], 'nombre': d['nombre'], 'tipo': d['tipo'], 'fecha': d['fecha'], 'url': d['url']} for d in docs['documentos']], 'data/sma/documentos.json (ficha SNIFA 536, consultada el ' + docs['consultado'] + ')')
@@ -320,7 +320,7 @@ res = [
  {'id': 'mn_dis_max_rmla', 'valor': MAXDIS['RM-LA'], 'lo': None, 'hi': None, 'unidad': 'mg/L', 'origen': 'Mn disuelto máximo medido en Junta Molina'},
  {'id': 'mn_max_veces_corto', 'valor': MAXDIS[top.punto] / UC, 'lo': None, 'hi': None, 'unidad': 'veces', 'origen': f'Mn disuelto máximo medido sobre el umbral de exposición corta CCME ({es(UC)} mg/L)'},
  {'id': 'mn_max_rmla', 'valor': evm[evm.punto == 'RM-LA'].valor.max(), 'lo': None, 'hi': None, 'unidad': 'mg/L', 'origen': 'Junta Molina (RM-LA), último punto con mediciones'},
- {'id': 'mn_mar_t', 'valor': mk['mejor'] / 1000, 'lo': mk['p05'] / 1000, 'hi': mk['p95'] / 1000, 'unidad': 't', 'origen': 'modelo extrapolado al mar, 664 h; mejor corrida y rango p05–p95'},
+ {'id': 'mn_mar_t', 'valor': mk['mejor'] / 1000, 'lo': mk['p05'] / 1000, 'hi': mk['p95'] / 1000, 'unidad': 't', 'origen': 'modelo extrapolado al mar, 664 h; mediana y rango p05–p95'},
  {'id': 'n_mediciones', 'valor': len(ev), 'lo': None, 'hi': None, 'unidad': 'mediciones', 'origen': 'cuatro puntos del río y el control Yerba Loca desde el 25-11'},
  {'id': 'n_docs', 'valor': len(docs['documentos']), 'lo': None, 'hi': None, 'unidad': 'documentos', 'origen': 'ficha SNIFA 536'},
  {'id': 'km_medidos', 'valor': KM['C-MOL'], 'lo': None, 'hi': None, 'unidad': 'km', 'origen': 'distancia de la descarga a Junta Molina'},

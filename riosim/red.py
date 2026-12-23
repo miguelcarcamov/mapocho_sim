@@ -86,7 +86,8 @@ class Red:
     """`modelo` es el mismo diccionario que usa web/riosim.js:
 
     nodos:   {id: {lon, lat, z?}}
-    tramos:  [{id, de, a, coords: [[lon, lat], ...], pendiente?, largo_m?}]
+    tramos:  [{id, de, a, coords: [[lon, lat], ...], pendiente?, largo_m?, f_vel?}]
+             (f_vel: multiplica la velocidad del tramo; el agua va más rápida y menos profunda)
     aportes: {nodo: {Q, comp: {especie: valor}, Q_t?: [[desde_h, Q], ...]}}  (Q_t: caudal escalonado en el tiempo)
     descarga:{nodo, Q, inicio_h, duracion_h, comp} o {nodo, serie, Q_hid?, factor?}
     decaimiento: {especie: k (1/h)}
@@ -192,6 +193,8 @@ class Red:
             A = W * h
             U = Q / A
             K = fK * 0.011 * U**2 * W**2 / (h * np.sqrt(9.81 * h * S))      # Fischer (1979)
+            fv = self._v(t.get("f_vel", 1.0))      # después de K: la dispersión la ajusta fK, no la velocidad
+            h, A, U = h / fv, A / fv, U * fv
             self.h[t["id"]] = dict(Q=Q, L=L, nx=nx, dx=dx, S=S, W=W, h=h, A=A, U=U, K=K)
 
     def _segmento(self, tnow_h):

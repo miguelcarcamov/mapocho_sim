@@ -87,7 +87,8 @@
       const S = t.pendiente;
       const W = g.aW * Q ** g.bW, hh = g.ah * Q ** g.bh, A = W * hh, U = Q / A;
       const K = fK * 0.011 * U * U * W * W / (hh * Math.sqrt(9.81 * hh * S));
-      h[t.id] = { Q, L, nx, dx, S, W, h: hh, A, U, K };
+      const fv = t.f_vel != null ? t.f_vel : 1;   // después de K: la dispersión la ajusta fK
+      h[t.id] = { Q, L, nx, dx, S, W, h: hh / fv, A: A / fv, U: U * fv, K };
     }
     return h;
     }

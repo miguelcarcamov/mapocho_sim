@@ -73,3 +73,47 @@ def test_bloques_horarios_conservan_el_volumen(ev):
 
 def test_qc_marca_el_digito_perdido(ev):
     assert any(q["punto"].startswith("PLS") and q["fecha"] == "2026-12-04" and q["parametro"] == "ce" for q in ev.qc)
+
+
+def test_el_efluente_cambia_con_las_muestras_no_en_el_borde_del_balance(ev):
+    """El Mn del PLS pasaba de 1.183 a 2.032 mg/L a las 14:00 del 20-12, sin cambio de caudal: inventaba un máximo."""
+    p = dict(factor=1.0, factor_pls=1.0, residual_Q=0.0, residual_tau_h=100.0, cierre_frac=0.3)
+    a, b = horas(ev.t0, "2026-12-19", "02:00"), horas(ev.t0, "2026-12-20", "23:00")
+    mn = [float(x["comp"]["mn"]) for x in ev.serie_descarga(p) if a <= x["inicio_h"] < b]
+    assert max(abs(v - u) for u, v in zip(mn, mn[1:])) < 60
+    assert ev.composicion_interpolada("pls", horas(ev.t0, "2026-12-20", "08:02"))["mn"] == pytest.approx(2050)
+
+
+def test_el_caudal_baja_antes_de_detenerse(ev):
+    p = dict(factor=1.0, factor_pls=1.0, residual_Q=0.0, residual_tau_h=100.0, cierre_frac=0.3)
+    q = {x["inicio_h"]: float(x["Q"]) for x in ev.serie_descarga(p)}
+    tramo = [q[h] for h in np.arange(horas(ev.t0, "2026-12-20", "14:00"), horas(ev.t0, "2026-12-20", "23:00"))]
+    assert all(v < u for u, v in zip(tramo, tramo[1:]))
+    assert tramo[0] == pytest.approx(0.451, rel=0.05) and tramo[-1] < 0.5 * tramo[0]
+
+
+def test_nada_cambia_en_el_rio_antes_del_primer_rebalse():
+    """El valor aguas abajo se lee en el futuro: el borde difuso del frente no puede adelantarse al derrame."""
+    import json
+    import sys
+    sys.path.insert(0, str(RAIZ / "panel" / "analisis"))
+    from interpolar import TRAMOS, en_rio, preparar
+    c = json.loads((RAIZ / "data" / "calibracion.json").read_text())
+    viaje, _ = preparar(c["bandas"], "", c["mejor"]["rebalse_inicio_h"])
+    for par in ("mn", "cu", "so4", "ph"):
+        db = dict(tiempo_viaje=viaje, serie_horaria=[dict(serie="mejor", punto=q, mn=c["bandas"][q][par]["mejor"]) for q, _ in TRAMOS])
+        for km in np.arange(0.5, 216.5, 0.5):
+            previo = en_rio(db, km, 0)
+            assert all(en_rio(db, km, h) == pytest.approx(previo, rel=1e-9) for h in range(0, 13, 2)), (par, km)
+
+
+def test_rango_ampliado_cubre_las_muestras():
+    """La página muestra la mediana y un rango que contiene cerca del 90 % de las muestras de Mn."""
+    import json
+    from riosim.incertidumbre import validar, vista_pagina
+    ev = Evento()
+    cal = json.loads((ev.raiz / "data/calibracion.json").read_text()) if hasattr(ev, "raiz") else json.loads(open("data/calibracion.json").read())
+    v = validar(ev, cal, "mn")
+    assert v["dentro_con"] / v["n"] >= 0.90 and v["dentro_validacion"] / v["n"] >= 0.80
+    for b in (p["mn"] for p in vista_pagina(ev, cal)["bandas"].values()):
+        assert all(a <= m <= c for a, m, c in zip(b["p05"], b["mejor"], b["p95"]))

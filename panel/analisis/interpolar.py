@@ -8,8 +8,9 @@ import math
 TRAMOS = [('SF-VTO', .8), ('SF-PMS', 10.44), ('SF-AYL', 22.94), ('RM-LA', 29.39), ('NIL', 34.19), ('DGA-LA', 35.57), ('C-ARR', 39.75),
           ('HUA', 44.1), ('PFA', 63.3), ('COL', 81.25), ('MAI', 128.78), ('CAB', 192.73), ('MAR', 216.72)]
 
-def preparar(bandas, inicio):
-    """Tablas que usan la página y los demás cálculos: tiempo de viaje y series horarias."""
+def preparar(bandas, inicio, derrame_h=0):
+    """Tablas que usan la página y los demás cálculos: tiempo de viaje y series horarias.
+    derrame_h es la hora del primer rebalse: hasta entonces todo el río está en su nivel previo."""
     viaje = []
     for punto, km in TRAMOS:
         s = bandas[punto]['mn']['mejor']
@@ -21,6 +22,7 @@ def preparar(bandas, inicio):
     t0 = viaje[0]['llegada_h']
     for r in viaje:
         r['horas'] = round(r.pop('llegada_h') - t0, 3)
+        r['derrame_h'] = round(derrame_h, 3)
     assert all(a['horas'] < b['horas'] for a, b in zip(viaje, viaje[1:]))
     series = [dict(serie=q, punto=p, inicio=inicio, paso_h=1, mn=bandas[p]['mn'][q]) for q in ('mejor', 'p05', 'p95') for p, _ in TRAMOS]
     return viaje, series
@@ -29,6 +31,10 @@ def en_rio(db, km, h, serie='mejor'):
     viaje = {r['punto']: r['horas'] for r in db['tiempo_viaje']}
     s = {r['punto']: r['mn'] for r in db['serie_horaria'] if r['serie'] == serie}
     N = len(s['MAR']) - 1
+    # El valor aguas abajo se lee en el futuro. Como el frente llega difuso, su borde delantero se colaba antes del
+    # derrame: a las 02:00 del 25-11 los primeros kilómetros subían hasta 14 %. Antes del rebalse rige el nivel previo.
+    if h <= db['tiempo_viaje'][0].get('derrame_h', 0):
+        s = {p: [v[0]] * (N + 1) for p, v in s.items()}
     def a_hora(p, x):
         x = min(N, max(0, x)); i = math.floor(x)
         return s[p][i] if i >= N else s[p][i] + (s[p][i + 1] - s[p][i]) * (x - i)

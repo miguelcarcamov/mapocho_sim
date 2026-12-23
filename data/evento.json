@@ -421,7 +421,17 @@
    "nota": "Coordenadas de la captación en la cartografía de canales de la Comisión Nacional de Riego, a 45 m del cauce, km 91,1 desde la descarga. El punto exacto no está confirmado: la nota de prensa asocia el sistema de Mallarauco a una captación a la altura de Peñaflor."
   }
  ],
+ "neutralizada_en_pls": [
+  {
+   "desde": "2026-12-19T18:00",
+   "hasta": "2026-12-21T00:00",
+   "q_ls": 70,
+   "nota": "El balance del titular (SNIFA, documento 43) informa 451 L/s, de los que 381 L/s son PLS (columna contenida en diques); el resto es agua neutralizada. Cuadra con sus volúmenes: 35.968 m³ de PLS y 5.040 m³ neutralizados entre las 14:00 del 19 y las 14:00 del 20-12. Lo hace explícito Minería Transparente (github.com/estepaLabs/mineriatransparente, descargas.csv). En el tramo sin balance se conserva la proporción."
+  }
+ ],
+ "tramos_fU": ["sf-a", "sf-b", "sf-c", "map-1"],
  "fijos": {
+  "cierre_frac": 0.3,
   "Q_arr": 1.0,
   "Q_col": 4.0,
   "Q_zan": 8.0,
@@ -476,21 +486,28 @@
    "nombre": "Multiplicador de la dispersión"
   },
   "rebalse_inicio_h": {
-   "min": 12.4,
-   "max": 16.5,
+   "min": 13.667,
+   "max": 13.667,
    "nombre": "Inicio del rebalse del 25-11 (h desde t0)",
-   "nota": "Acotado por la cronología documentada, no por la calibración: el corte eléctrico fue el 25-11 a las 02:24 (12,4 h) y la empresa controló el rebalse a las 06:30 (16,5 h). Antes el rango empezaba a las 20:00 del 24 y el mejor ajuste se iba a ese borde, lo que ponía el frente en Junta Molina antes de la muestra limpia de las 08:35 del 25. Lo hizo notar Manuel Villalobos Cid (paquete del 22-12-2026), que lo corregía desplazando las series ya calculadas; aquí se corrige en el origen."
+   "nota": "Fijo: 03:40 del 25-11, cuando la solución superó el muro Cut Off 2800 (SMA, Res. Ex. N° 1 (SNIFA, 17-12-2026), considerando 37). El corte eléctrico fue a las 02:24 y la descarga hacia el muro se abrió a las 03:25. Antes el rango partía en 12,4 h (el corte) y el mejor ajuste se iba a ese borde: compensaba un agua simulada demasiado lenta, que ahora corrige fU."
   },
   "rebalse_duracion_h": {
-   "min": 0.5,
-   "max": 6.0,
-   "nombre": "Duración del rebalse (h)"
+   "min": 3.167,
+   "max": 3.167,
+   "nombre": "Duración del rebalse (h)",
+   "nota": "Fija: 3 h 10 min, hasta las 06:50, según el titular (SMA, Res. Ex. N° 1 (SNIFA, 17-12-2026), considerando 38). El flujo desde las piscinas al muro se interrumpió a las 06:30 (considerando 37)."
   },
   "rebalse_Q": {
-   "min": 0.05,
-   "max": 2.0,
-   "log": true,
-   "nombre": "Caudal del rebalse (m³/s)"
+   "min": 0.088,
+   "max": 0.746,
+   "nombre": "Caudal del rebalse que llegó al río (m³/s)",
+   "nota": "Equivale a 1.000–8.500 m³ en 3 h 10 min. El titular estimó primero 5.600 m³ y después 6.500–8.500 m³ derramados (SMA, Res. Ex. N° 1 (SNIFA, 17-12-2026), considerando 52). Nadie ha informado cuánto llegó al río: por eso el rango parte más abajo y su techo es el máximo derramado."
+  },
+  "fU": {
+   "min": 1.0,
+   "max": 1.8,
+   "nombre": "Velocidad del agua sobre Los Almendros (multiplicador)",
+   "nota": "La hidráulica de Leopold y Maddock es genérica y dejaba el agua lenta. El 19-12 la descarga partió a las 00:15 y la conductividad DGA en Los Almendros subió entre las 07:44 y las 08:14; el modelo llegaba unas 2 h después. El 25-11 el rebalse partió a las 03:40 y a las 09:05 ya había 60,8 mg/L de Mn antes de Yerba Loca. No se aplica aguas abajo de Los Almendros, donde no hay tiempos medidos."
   },
   "no_informada_Q": {
    "min": 0.01,
@@ -531,7 +548,7 @@
    "inicio": "2026-12-20T14:00",
    "fin": "2026-12-20T23:51",
    "descarga_sf": 451,
-   "nota": "Sin balance publicado: el último reporte en el SNIFA (20-12) llega a las 14:00, y la empresa dice que detuvo las descargas a las 23:51 (comunicado del 21-12). Se supone que siguió el último caudal informado (451 L/s de PLS)."
+   "nota": "Sin balance publicado: el último reporte en el SNIFA (20-12) llega a las 14:00, y la empresa dice que detuvo las descargas a las 23:51 (comunicado del 21-12). Se supone que el caudal baja en línea recta desde el último informado (451 L/s, 381 de ellos de PLS) hasta el 30 % (cierre_frac). La fracción sale de la forma con que cae la conductividad DGA en Los Almendros entre las 23:30 del 20 y las 12:00 del 21-12, sin usar su nivel: 0,3 da error 0,08 y el caudal constante, 0,28; entre 0,2 y 0,4 el ajuste es casi igual."
   }
  ],
  "residual": {
