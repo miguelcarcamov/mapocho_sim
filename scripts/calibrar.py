@@ -57,6 +57,9 @@ if os.environ.get("RIOSIM_PESOS"):          # "mn:1,cu:0.5" para probar otras fu
 # Puntos que NO entran al puntaje, además de los marcados en data/evento.json: sirven para validar
 # fuera de muestra (se simulan igual y se guardan sus bandas, pero la calibración no los ve).
 EXCLUIR = {x for x in os.environ.get("RIOSIM_EXCLUIR", "").split(",") if x}
+# Rangos distintos para un experimento, sin editar los datos: "Q_LA:21.08:21.08,fK:0.2:2".
+# Con los dos extremos iguales, el parámetro queda fijo en ese valor.
+RANGOS = dict(x.split(":", 1) for x in filter(None, os.environ.get("RIOSIM_RANGOS", "").split(",")))
 SALIDA = Path(os.environ.get("RIOSIM_SALIDA", RAIZ / "data" / "calibracion.json"))
 
 
@@ -70,7 +73,7 @@ def _lote(ab):
     ev, p, hasta, puntos = _TRABAJO["ev"], _TRABAJO["p"], _TRABAJO["hasta"], _TRABAJO["puntos"]
     q = {k: np.asarray(v)[a:b] for k, v in p.items()}
     m = ev.modelo(q, lote=b - a, hasta=hasta)
-    m["observar"] = [ev.celda(m, pc) for pc in puntos]
+    m["observar"], _ = ev.celdas_observadas(m, puntos)
     m["n_sub"] = _TRABAJO["n_sub"]
     t, y, _ = Red(m).simular()
     return t, y
@@ -104,9 +107,33 @@ def simular(ev, p, n, hasta, puntos):
     return res[0][0], np.concatenate([y for _, y in res], axis=2)   # (nt, npuntos, n, ns)
 
 
-def puntaje(ev, t, y, puntos):
+def serie_observable(ev, t, y, par_idx, pc, especie, tt):
+    """La serie simulada en un punto, interpolada a las horas de muestreo.
+
+    par_idx es (celda del punto, celda del brazo o None). Donde hay brazo, lo que se compara con
+    la muestra no es el agua mezclada sino la combinación que mide el operador de observación.
+    """
+    j, jb = par_idx
+    serie = lambda col: np.stack([np.interp(tt, t, y[:, col, k, especie]) for k in range(y.shape[2])], axis=0)
+    return ev.observable(pc, serie(j), None if jb is None else serie(jb))
+
+
+def rangos(ev):
+    """Los rangos del prior, con las anulaciones de RIOSIM_RANGOS. Se conserva la escala (log o
+    lineal) del rango original; con los dos extremos iguales el parámetro queda fijo."""
+    out = dict(ev.cfg["rangos"])
+    for k, v in RANGOS.items():
+        lo, hi = (float(x) for x in v.split(":"))
+        out[k] = {**out.get(k, {}), "min": lo, "max": hi, "log": out.get(k, {}).get("log", False) and lo > 0 and hi > lo}
+    return out
+
+
+def puntaje(ev, t, y, puntos, orden=None):
     total, peso = 0.0, 0.0
     detalle = {}
+    # Las columnas de y siguen el orden con que se simuló, que puede traer más puntos que los
+    # que se puntean (los de fuera de muestra van después, y los brazos al final de todos).
+    idx = ev.indices_observados(orden or puntos)
     for par, w in PESOS.items():
         i = ESPECIES.index(par)
         obs = [o for o in ev.observaciones(par) if not o[3] and o[2] > 0]
@@ -118,10 +145,7 @@ def puntaje(ev, t, y, puntos):
             if not oo:
                 continue
             tt, v = map(np.array, zip(*oo))
-            # Puntos con una corrección conocida entre lo medido y lo que simula el modelo (RM-LA:
-            # la muestra se toma en la junta, con el agua del Molina sin mezclar del todo).
-            v = v / pc.get("factor_obs", 1.0)
-            sim = np.stack([np.interp(tt, t, y[:, j, k, i]) for k in range(y.shape[2])], axis=0)
+            sim = serie_observable(ev, t, y, idx[j], pc, i, tt)
             r2 = (np.log10(np.maximum(sim, 1e-6)) - np.log10(v)[None, :]) ** 2
             detalle[(par, pc["punto_sma"])] = np.sqrt(r2.mean(axis=1))
             if pc.get("puntaje", True) and pc["punto_sma"] not in EXCLUIR:   # cada (parámetro, punto) pesa igual, tenga 30 muestras o 800
@@ -137,7 +161,7 @@ def puntaje(ev, t, y, puntos):
             break
         for a, b in VENTANAS_CARGA:
             tt, qq, vv = carga_obs(ev, a, b)
-            sim = np.stack([np.interp(tt, t, y[:, j, k, ESPECIES.index("mn")]) for k in range(y.shape[2])], axis=0)
+            sim = serie_observable(ev, t, y, idx[j], pc, ESPECIES.index("mn"), tt)
             fondo = FONDO_LA_MN
             mod = (np.maximum(sim - fondo, 0) * qq[None, :]).sum(axis=1)
             obs = (np.maximum(vv - fondo, 0) * qq).sum()
@@ -166,7 +190,7 @@ def carga_obs(ev, a, b):
 
 def a_unidad(ev, p):
     u = {}
-    for k, r in ev.cfg["rangos"].items():
+    for k, r in rangos(ev).items():
         x = np.asarray(p[k], float)
         u[k] = (np.log10(x) - math.log10(r["min"])) / (math.log10(r["max"]) - math.log10(r["min"])) if r.get("log") \
             else (x - r["min"]) / (r["max"] - r["min"])
@@ -175,7 +199,7 @@ def a_unidad(ev, p):
 
 def desde_unidad(ev, u):
     p = {}
-    for k, r in ev.cfg["rangos"].items():
+    for k, r in rangos(ev).items():
         p[k] = 10 ** (math.log10(r["min"]) + u[k] * (math.log10(r["max"]) - math.log10(r["min"]))) if r.get("log") \
             else r["min"] + u[k] * (r["max"] - r["min"])
     return p
@@ -189,7 +213,7 @@ def main() -> None:
     fijos = lambda n: {k: np.full(n, v) for k, v in ev.cfg["fijos"].items()}
 
     print("Ronda 1 (rangos completos)")
-    p1 = muestrear(ev.cfg["rangos"], N, rng)
+    p1 = muestrear(rangos(ev), N, rng)
     t, y1 = simular(ev, {**p1, **fijos(N)}, N, "C-MOL", puntos)
     s1, _ = puntaje(ev, t, y1, puntos)
 
@@ -214,7 +238,7 @@ def main() -> None:
     print("Red completa con el conjunto aceptado")
     todos_puntos = puntos + ev.cfg["puntos_sin_datos"]
     tf, yf = simular(ev, {**pa, **fijos(M)}, M, None, todos_puntos)
-    sa, det = puntaje(ev, tf, yf[:, : len(puntos)], puntos)
+    sa, det = puntaje(ev, tf, yf, puntos, todos_puntos)
     mejor = int(np.argmin(sa))
 
     # salidas cada 1 h: percentiles 5, 50, 95 y el mejor ajuste
@@ -285,7 +309,7 @@ def verificar_paralelo(n=40):
     """
     global NUCLEOS
     ev = Evento()
-    p = muestrear(ev.cfg["rangos"], n, np.random.default_rng(SEMILLA))
+    p = muestrear(rangos(ev), n, np.random.default_rng(SEMILLA))
     p = {**p, **{k: np.full(n, v) for k, v in ev.cfg["fijos"].items()}}
     ys = {}
     for nucleos in (1, max(2, os.cpu_count() or 2)):

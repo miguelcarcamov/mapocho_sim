@@ -413,6 +413,35 @@ class Evento:
         f = largo_m(coords[: j + 1], 1.0) / largo_m(coords, 1.0)
         return t["id"], min(nx - 1, int(f * nx))
 
+    def celdas_observadas(self, modelo, puntos):
+        """Celdas que hay que guardar y, por cada punto, de cuáles sale su valor observable."""
+        return [self.celda(modelo, pc) for pc in puntos], self.indices_observados(puntos)
+
+    @staticmethod
+    def indices_observados(puntos):
+        """Por cada punto, (columna del punto, columna de su brazo o None) en lo que se guardó.
+
+        El punto de referencia de una mezcla incompleta es otro punto de control, así que no hay
+        celdas extra que guardar. No depende del modelo, solo de la lista.
+        """
+        donde = {pc.get("punto_sma", pc.get("id")): j for j, pc in enumerate(puntos)}
+        return [(j, donde.get(pc["mezcla"]["desde"]) if pc.get("mezcla") else None)
+                for j, pc in enumerate(puntos)]
+
+    @staticmethod
+    def observable(pc, mezclado, brazo=None):
+        """Lo que leería una muestra en el punto, a partir de lo que simula el modelo.
+
+        Donde el agua está bien mezclada, lo que el modelo calcula es lo que se mide. En la junta
+        con el Molina no: la muestra lleva más agua del brazo contaminado que la que le toca por
+        caudal. Lo medido con un trazador (ver data/evento.json) es cuánto excede la muestra al
+        agua mezclada, como fracción de lo que excede el punto de referencia aguas arriba.
+        """
+        mz = pc.get("mezcla")
+        if not mz or brazo is None:
+            return mezclado
+        return mezclado + mz["beta"] * (brazo - mezclado)
+
     def cfg_tramo(self, tid):
         return next(t for t in self.cfg["tramos"] if t["id"] == tid)
 
