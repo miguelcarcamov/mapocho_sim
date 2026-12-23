@@ -7,13 +7,17 @@ const coord=d3.geoMercator().scale(1024*512/(2*Math.PI)).translate([(512-306)*51
 const morado='#173e56',color='#007974';
 const corto=d=>d.getDate()+' '+L.MES[d.getMonth()], dia=d=>corto(d)+' · '+L.fDH(d).slice(-5);
 let active='mn';const riverName=()=>({mn:'Manganeso total',cu:'Cobre total',ph:'pH',so4:'Sulfato'})[active];
-const conc=v=>nf(v,v<1?3:2)+(active==='ph'?'':' mg/L'), serie=new Map(), picos=new Map(), fin=pl.length-1;
+const conc=v=>nf(v,v<1?3:2)+(active==='ph'?'':' mg/L'), serie=new Map(), picos=new Map(), horasRiego=new Map(), fin=pl.length-1;
+// Límite de riego de la NCh 1333 (normas.py) para el parámetro activo. Con Mn y Cu el nivel previo al derrame del modelo
+// ya supera ese límite en todas las tomas (Mn 0,21–1,02; Cu 0,26–1,98 mg/L), así que la tabla cuenta las horas sobre el
+// límite y, además, sobre el doble del nivel previo (la primera hora simulada, antes del primer rebalse).
+const normaRiego=p=>(window.__RIOSIM?.umbrales?.[p]||[]).find(u=>u.id==='nch1333')?.max??null;
 const texto=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const limpieza=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const aviso=r=>!!r?.estado&&(r.estado.startsWith('Cierre')||r.estado.startsWith('Aviso de cierre'));
 const rios=r=>r.rio==='San Francisco'?'Estero San Francisco':'Río '+r.rio;
 function rebuild(p){
-active=p;serie.clear();picos.clear();
+active=p;serie.clear();picos.clear();horasRiego.clear();const lim=normaRiego(p);
 D.red_mn=[];
 D.red_riego=D.canales.map(({trazos,...c})=>{
  if(c.km_rio==null||p==='ph')return {...c,max_antes_19_mg_L:null,fecha_max_antes:null,max_desde_19_mg_L:null,fecha_max_desde:null};
@@ -21,8 +25,9 @@ D.red_riego=D.canales.map(({trazos,...c})=>{
  serie.set(c.codigo,s);
  const a=d3.greatest(s.filter(d=>d.t<'2026-12-19'),d=>d.v), b=d3.greatest(s.filter(d=>d.t>='2026-12-19'),d=>d.v);
  picos.set(c.codigo,[a,b]);
+ const previo=s[0].v,umbral=lim==null?null:Math.max(lim,2*previo),h=umbral==null?null:s.filter(d=>d.v>umbral).length;horasRiego.set(c.codigo,h);
  s.forEach(d=>D.red_mn.push({fecha_hora:d.t,codigo_cnr:c.codigo,canal:c.nombre,rio:c.rio,km_rio:c.km_rio,parametro:active,valor_simulado:+d.v.toFixed(5)}));
- return {...c,max_antes_19_mg_L:+a.v.toFixed(5),fecha_max_antes:a.t,max_desde_19_mg_L:+b.v.toFixed(5),fecha_max_desde:b.t};
+ return {...c,max_antes_19_mg_L:+a.v.toFixed(5),fecha_max_antes:a.t,max_desde_19_mg_L:+b.v.toFixed(5),fecha_max_desde:b.t,norma_riego_mg_L:lim,nivel_previo:+previo.toFixed(5),horas_sobre_norma_y_doble_del_previo:h};
 });
 }
 rebuild('mn');
@@ -391,14 +396,16 @@ $('#contraste-mn').innerHTML=D.contraste_mn.map(r=>'<tr><td>'+corto(tm(r.fecha))
 function comparar(){
  const orden=$('#orden-red').value, filas=vasos.filter(c=>serie.has(c.codigo)).map(c=>{
   const [a,b]=picos.get(c.codigo);
-  return {canal:c,actual:serie.get(c.codigo)[paso].v,antes:a.v,despues:b.v,km:c.km_rio};
+  return {canal:c,actual:serie.get(c.codigo)[paso].v,antes:a.v,despues:b.v,km:c.km_rio,horas:horasRiego.get(c.codigo)??-1};
  });
  filas.sort((a,b)=>orden==='km'?a.km-b.km:b[orden]-a[orden]||a.km-b.km);
  const mayor=d3.max(filas,r=>r.actual);
  $('#red-hora').textContent=dia(tm(pl[paso].t))+' · '+riverName()+' · Simulación';
  const tabla=$('#ranking-red');
  $('#red-comparar').style.display=active==='ph'?'none':'';
- tabla.innerHTML=filas.map(r=>'<tr><td><button data-elegir="'+r.canal.codigo+'">'+limpieza(r.canal.nombre)+'</button></td><td>'+rios(r.canal)+'</td><td>'+nf(r.km,2)+'</td><td><div style="--porc:'+100*r.actual/mayor+'%">'+conc(r.actual)+'</div></td><td>'+conc(r.antes)+'</td><td>'+conc(r.despues)+'</td></tr>').join('');
+ tabla.innerHTML=filas.map(r=>'<tr><td><button translate="no" data-elegir="'+r.canal.codigo+'">'+limpieza(r.canal.nombre)+'</button></td><td>'+rios(r.canal)+'</td><td>'+nf(r.km,2)+'</td><td><div style="--porc:'+100*r.actual/mayor+'%">'+conc(r.actual)+'</div></td><td>'+conc(r.antes)+'</td><td>'+conc(r.despues)+'</td><td>'+(r.horas<0?'—':nf(r.horas,0)+' h')+'</td></tr>').join('');
+ const lim=normaRiego(active),con=filas.filter(r=>r.horas>0),med=d3.median(filas.filter(r=>r.horas>=0),r=>r.horas);
+ $('#red-resumen-riego').innerHTML=lim==null?'':'<b>'+con.length+' de '+filas.length+'</b> <span>bocatomas tuvieron el río sobre la norma de riego</span> <span>('+nf(lim,lim<1?2:0)+' mg/L, NCh 1333)</span> <span>y sobre el doble de su nivel previo al derrame al menos una hora.</span> <span>Mediana:</span> <b>'+nf(med,0)+' h</b> <span>de 665.</span>';
 }
 $('#orden-red').onchange=()=>{comparar();$('.red-tabla').scrollTop=0};
 $('#ranking-red').onclick=ev=>{
