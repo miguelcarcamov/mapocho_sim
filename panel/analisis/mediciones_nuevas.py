@@ -92,10 +92,29 @@ def cambios_modelo(evento: dict) -> tuple[list[dict], dict]:
     return filas, dict(anterior=ant["commit"], fecha_anterior=ant["fecha"], nota_anterior=ant["nota"])
 
 
+def ph_revision(db: dict) -> list[dict]:
+    """Muestras en que dos documentos de la SMA informan valores distintos (riosim.evento las deja fuera
+    de las series en vez de promediarlas). Se listan todos los valores, con su documento."""
+    import sys
+    sys.path.insert(0, str(RAIZ))
+    from riosim.evento import Evento
+    ev = Evento(RAIZ)
+    lugar = {r["punto"]: r["lugar"] for r in db["mediciones"]}
+    claves = {(m["punto"], m["fecha"], m["hora"], m["parametro"], m["grupo"]) for m in ev.qc if m["motivo"].startswith("documentos discrepan")}
+    out = []
+    for r in csv.DictReader(open(RAIZ / "data/sma/mediciones.csv", encoding="utf-8")):
+        k = (r["punto"], r["fecha"], r["hora"], r["parametro"], r["grupo"])
+        if k in claves and r["punto"] in lugar and r["parametro"] in ("mn", "cu", "so4", "ph"):
+            out.append(dict(punto=r["punto"], lugar=lugar[r["punto"]], t=f"{r['fecha']}T{r['hora']}", param=r["parametro"], valor=float(r["valor"]),
+                            documento=r["documento"], informe=r["informe"], archivo=r["archivo"], estado="en_revision"))
+    return out
+
+
 def cargar(db: dict, evento: dict) -> None:
     db["muestras_dga"], db["dga_parametros"] = dga_laboratorio()
     db["muestras_enrique"], db["san_enrique"] = san_enrique()
     db["cambios_modelo"], db["cambios_meta"] = cambios_modelo(evento)
+    db["ph_revision"] = ph_revision(db)
 
 
 if __name__ == "__main__":
