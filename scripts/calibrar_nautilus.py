@@ -174,8 +174,11 @@ def main():
     ev = Evento()
     prob = Problema(ev)
     d = len(prob.libres)
+    # pool=(None, n): la verosimilitud sigue en el pool propio de calibrar.py (sin anidar); nautilus
+    # usa n procesos solo para lo suyo (cotas, redes, sorteo), que si no corre en serie entre lotes.
+    n_pool = int(os.environ.get("RIOSIM_POOL_NAUT", C.NUCLEOS))
     sampler = Sampler(lambda x: x, prob, n_dim=d, n_live=N_VIVOS, vectorized=True, n_batch=LOTE_NAUT,
-                      seed=C.SEMILLA, pass_dict=False)
+                      seed=C.SEMILLA, pass_dict=False, pool=(None, n_pool if n_pool > 1 else None))
     sampler.run(verbose=True, discard_exploration=True, n_eff=N_EF)
     u, logw, logl = sampler.posterior()
     log_z = float(sampler.log_z)
