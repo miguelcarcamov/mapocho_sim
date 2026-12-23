@@ -62,6 +62,9 @@ EXCLUIR = {x for x in os.environ.get("RIOSIM_EXCLUIR", "").split(",") if x}
 # Con los dos extremos iguales, el parámetro queda fijo en ese valor.
 RANGOS = dict(x.split(":", 1) for x in filter(None, os.environ.get("RIOSIM_RANGOS", "").split(",")))
 SALIDA = Path(os.environ.get("RIOSIM_SALIDA", RAIZ / "data" / "calibracion.json"))
+# Con RIOSIM_OBJETIVO=vero, las rondas ordenan por la verosimilitud de scripts/calibrar_nautilus.py
+# (σ por serie integrada, n = días con muestra) en vez del puntaje con pesos fijos.
+OBJETIVO = os.environ.get("RIOSIM_OBJETIVO", "glue")
 
 
 _TRABAJO = {}
@@ -223,6 +226,14 @@ def main(rehacer: bool = False) -> None:
         if len(next(iter(pa.values()))) != M:
             raise ValueError("el conjunto guardado no tiene M miembros")
     else:
+        if OBJETIVO == "vero":
+            import calibrar_nautilus as CN
+            prob = CN.Problema(ev)
+            if [pc["punto_sma"] for pc in prob.puntos] != [pc["punto_sma"] for pc in puntos]:
+                raise SystemExit("la verosimilitud con prensa aguas abajo no se puede usar en las rondas GLUE")
+            global puntaje
+            _puntaje_glue = puntaje
+            puntaje = lambda ev_, t_, y_, pts, orden=None: (-prob.log_l(t_, y_), {})
         print("Ronda 1 (rangos completos)")
         p1 = muestrear(rangos(ev), N, rng)
         t, y1 = simular(ev, {**p1, **fijos(N)}, N, "C-MOL", puntos)
@@ -246,7 +257,9 @@ def main(rehacer: bool = False) -> None:
         pa = {k: v[acept] for k, v in todos.items()}
         print(f"puntaje (RMSE log10): mejor {s.min():.3f}, aceptado ≤ {s[acept].max():.3f}, mediana ronda 1 {np.median(s1):.3f}")
 
-    meta = dict(objetivo=dict(pesos=PESOS, peso_carga=PESO_CARGA, excluidos=sorted(EXCLUIR), n=N),
+    if OBJETIVO == "vero":
+        puntaje = _puntaje_glue          # las salidas informan el error por punto con el puntaje de siempre
+    meta = dict(objetivo=dict(ordena="verosimilitud" if OBJETIVO == "vero" else "puntaje", pesos=PESOS, peso_carga=PESO_CARGA, excluidos=sorted(EXCLUIR), n=N),
                 metodo="GLUE/ABC por rechazo en dos rondas; puntaje = media cuadrática, por punto, del RMSE en log10 de Mn (peso 1) y Cu (peso 0,5); RM-LA no entra (mezcla incompleta); en Los Almendros, Mn estimado desde la conductividad DGA en línea",
                 semilla=SEMILLA, n_ronda=N,
                 puntaje_mediana_ronda1=previa["puntaje_mediana_ronda1"] if rehacer else float(np.median(s1)))
