@@ -672,7 +672,8 @@ function cards(){
  const src=$('#exports [data-csv="pluma"]');if(src)src.textContent='Manganeso total · CSV';
  const pub=$('#fuentes .chem-summary');if(pub)pub.textContent=t('Muestras de la SMA','SMA samples','Amostras da SMA')+' · '+labName(chem)+' · '+D.mediciones.filter(v=>v.param===chem).length;
  const ct=$('#regantes .chem-summary');
- if(ct)ct.textContent=t('Río en la bocatoma','River at the intake','Rio na captação')+' · '+labName(chem)+' · '+t('El pulso local tiene su propio selector de metales.','The local pulse uses a separate metal selector.','O pulso local tem seletor próprio de metais.');
+ if(ct)ct.textContent=chem==='ph'?t('Solo mediciones de pH','pH measurements only','Apenas medições de pH'):labName(chem)+' · '+t('Misma escala para el río y el canal','Same scale for river and canal','Mesma escala para rio e canal');
+ txt('#nota-red',chem==='ph'?t('Consulta el pH medido por la DGA en 12 puntos de riego.','See the DGA pH readings at 12 irrigation sites.','Consulte o pH medido pela DGA em 12 pontos de irrigação.'):t('El modelo sigue el agua desde la bocatoma en 107 de los 906 trazados. Supone que la toma estaba abierta.','The model tracks water from the intake for 107 of 906 records, assuming an open intake.','O modelo acompanha a água desde a captação em 107 dos 906 registros, supondo a captação aberta.'));
 }
 const related=['hpar','par','epar','tpar','dpar','spar'];
 function choose(p,origin){
@@ -687,7 +688,6 @@ function choose(p,origin){
  if(['dpar','spar'].includes(k))el.closest('.lb-blq')?.classList.toggle('mn-only',!ok);
  if(ok&&el.value!==p){el.value=p;el.dispatchEvent(new Event('input',{bubbles:true}))}
  }
- const sm=$('#sim-metal');if(p==='cu'||p==='mn'){sm.selectedIndex=p==='cu'?1:0;sm.dispatchEvent(new Event('change'))}
  const sb=$('#sim-params [data-p="'+p+'"]');if(sb&&origin!==sb)sb.click();
  window.refreshWater?.(p);render();
  window.__redibujar()

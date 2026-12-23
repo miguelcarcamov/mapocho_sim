@@ -11,7 +11,7 @@ const PARS={
  ph:{clave:'ph_medido',nombre:'pH',titulo:'pH medido',corto:'pH',unidad:''},
  so4:{clave:'pluma_so4',nombre:'Sulfato',titulo:'Sulfato estimado',corto:'sulfato',unidad:' mg/L'}};
 // El pH se muestra solo con mediciones. El modelo queda más alto que lo medido y no reproduce la acidez del derrame.
-// En cada punto vale la última lectura de las 24 horas previas a la hora elegida.
+// En cada punto vale la última lectura de las 24 horas previas a la hora elegida. Los tramos usan phTramo, más abajo.
 const lecturasPH={},horaPH=t=>(Date.parse(t+'Z')-Date.parse(D.pluma[0].t+'Z'))/3600000;
 for(const r of D.mediciones)if(r.param==='ph'&&Number.isFinite(r.valor))(lecturasPH[r.punto]??=[]).push({t:r.t,valor:r.valor,src:'SMA'});
 lecturasPH['DGA-LA']=D.dga_lecturas.filter(r=>Number.isFinite(r.ph)).map(r=>({t:r.t,valor:r.ph,src:'DGA'}));
@@ -149,9 +149,22 @@ for(const p of ['cu','so4']){
 const viaje=new Map(D.tiempo_viaje.map(r=>[r.punto,r.horas])),horario={mejor:{},p05:{},p95:{}};
 for(const r of D.serie_horaria)horario[r.serie][r.punto]=r.mn;
 const finSerie=horario.mejor.MAR.length-1,derrameH=D.tiempo_viaje[0].derrame_h??0;
+// pH por tramo, sin simulación: cada tramo lleva la medición del punto con pH más cercano aguas arriba,
+// tomada a la hora en que salió de ahí el agua que ahora pasa por el tramo (mismo tiempo de viaje que los
+// metales). No se interpola entre puntos ni se calcula mezcla. Aguas abajo de Los Almendros, el último
+// punto con pH, el río queda sin estimación.
+const conPH=points.filter(p=>lecturasPH[p.id]);
+const viajeKm=km=>{const i=d3.bisectLeft(fixed,km);if(i===0)return viaje.get(points[0].id);if(i===points.length)return viaje.get(points.at(-1).id);
+ const a=points[i-1],b=points[i];return viaje.get(a.id)+(km-a.km)/(b.km-a.km)*(viaje.get(b.id)-viaje.get(a.id))};
+function phTramo(h,km){
+ if(km>conPH.at(-1).km+.006)return null;
+ const a=conPH.filter(p=>p.km<=km+.006).at(-1)||conPH[0],d=Math.max(0,viajeKm(km)-viajeKm(a.km)),r=phMedido(a.id,h-d);
+ return r?{...r,punto:a,viaje_h:d,estimado:Math.abs(a.km-km)>.006}:null;
+}
+window.phTramo=phTramo;
 const aHora=(s,h)=>{h=Math.min(finSerie,Math.max(0,h));const i=Math.floor(h);return i>=finSerie?s[finSerie]:s[i]+(s[i+1]-s[i])*(h-i)};
 function mnAt(row,km,serie='mejor',p=PAR) {
- if(p==='ph'){const q=km===0?points[0]:points.find(a=>Math.abs(a.km-km)<.006);return q?phMedido(q.id,row.h)?.valor??null:null}
+ if(p==='ph')return phTramo(row.h,km)?.valor??null;
  const s=p==='mn'?horario[serie]:capas[p],i=d3.bisectLeft(fixed,km);
  // Antes del primer rebalse todo el río está en su nivel previo: el borde del frente no puede adelantarse.
  if(row.h<=derrameH)row={...row,h:-1e4};
@@ -306,17 +319,28 @@ function rutaDe(c){
  if(las(c))return {...R.locationAt(R.sol.km),km_desde_toma:R.sol.km};
  return dest;
 }
-const proyeccion=(c,h,v)=>{
- const m=principal(c),d=rutaDe(c),k=m.km_rio,viaje=d?R.atraso(d.km_desde_toma,v):null;
- const t=d?h-viaje:null;
- const enRio=k==null?null:mnAt({h},k);
- let valor=null;
- if(t!=null&&t>=0&&k!=null){
-  valor=las(c)&&PAR==='mn'?R.canal(h,R.sol.km,v,R.N+1):mnAt({h:t},k);
- }
- return {enRio,valor,viaje};
-};
+// El mismo cálculo para Resumen, Canales y el CSV. La distancia incluye la matriz.
 const hidraulica=new Map(D.simulaciones_canales.map(a=>[a.codigo,a]));
+function valorCanal(c,h,km,v=hidraulica.get(c.codigo)?.velocidad_m_s,p=PAR){
+ const m=principal(c);
+ if(p==='ph'||!destinos.has(c.codigo)||m?.km_rio==null||!Number.isFinite(h)||!Number.isFinite(km)||km<0||!(v>0))return null;
+ const t=h-R.atraso(km,v);
+ if(t<0||t>last)return null;
+ const value=mnAt({h:t},m.km_rio,'mejor',p);
+ return Number.isFinite(value)?value:null;
+}
+function kmCanal(c,j,f,len){
+ const legs=window.perfilesRiego[c.codigo]?.[j];
+ if(!legs||legs.length<2||!(len>0))return null;
+ const i=clip(d3.bisector(p=>p[0]).right(legs,f),1,legs.length-1);
+ const a=legs[i-1],b=legs[i];
+ return Math.max(0,Math.min(a[1]+(f-a[0])*len,b[1]+(b[0]-f)*len));
+}
+const proyeccion=(c,h,v)=>{
+ const m=principal(c),d=rutaDe(c),k=m?.km_rio,viaje=d?R.atraso(d.km_desde_toma,v):null;
+ const enRio=k==null||PAR==='ph'?null:mnAt({h},k);
+ return {enRio,valor:valorCanal(c,h,d?.km_desde_toma,v),viaje};
+};
 function exportarViajes(){
  D.viajes_riego=D.canales.map(c=>{
   const velocidad=hidraulica.get(c.codigo).velocidad_m_s,m=principal(c),d=rutaDe(c),p=proyeccion(c,data[step].h,velocidad);
@@ -422,7 +446,7 @@ function informar(){
   $('#perfil-valor').textContent=(libre?'':nombreP(p)+' · ')+nf(avance,2)+' km · '+fmtMn(mnAt(row,p.km));
   const pmax=points.find(p=>Math.abs(p.km-(z.de+a.km_max_desde_inicio))<.01);
   const maxLugar=pmax?(pmax.id==='MAI'&&vista==='maipo'?'la junta con el Mapocho':pmax.name):(a.km_max_desde_inicio===0?z.origen:a.km_max_desde_inicio===a.longitud_km?z.fin:'el km '+nf(z.de+a.km_max_desde_inicio,0));
-  leg.textContent=esPH?'El mapa muestra el pH medido en las 24 horas previas. El tramo gris no tiene mediciones.':a.min_mg_L===a.max_mg_L?'A esta hora se estima la misma concentración en todo el tramo.':'A esta hora, el valor más alto del tramo se estima en '+maxLugar+'. El color indica cuánto '+par().corto+' calcula el modelo en cada lugar.';
+  leg.textContent=esPH?'Cada tramo lleva la última medición de pH aguas arriba, desplazada por el tiempo de viaje. El gris indica que no hay medición reciente o que el tramo queda aguas abajo de Los Almendros.':a.min_mg_L===a.max_mg_L?'A esta hora se estima la misma concentración en todo el tramo.':'A esta hora, el valor más alto del tramo se estima en '+maxLugar+'. El color indica cuánto '+par().corto+' calcula el modelo en cada lugar.';
  }else if(vista==='red'){
   const m=principal(canal),d=rutaDe(canal),v=hidraulica.get(canal.codigo).velocidad_m_s,pr=proyeccion(canal,h,v);
   n.innerHTML=mas('En el río, junto a la toma',fmtMn(pr.enRio))+mas('Tiempo de viaje',d?nf(pr.viaje,1)+' h':'Sin ruta')+mas('Con toma abierta',fmtMn(pr.valor));
@@ -432,7 +456,7 @@ function informar(){
   $('#referencia-viaje').textContent=PAR==='ph'?'No se estima el pH en los canales. Las muestras de la DGA están en la sección Canales.':!d?(m.km_rio==null?'Esta bocatoma queda fuera del tramo que se puede estimar.':'Falta una conexión continua desde la toma hasta este tramo.'):pr.valor==null?'El viaje habría comenzado antes del inicio de la simulación.':'A '+nf(d.km_desde_toma,1)+' km de la toma, con '+nf(v,2)+' m/s de velocidad.';
   $('#lectura-toma').textContent=PAR==='mn'&&m.nombre==='Las Mercedes'?'El 2 de diciembre se midieron 5,56 mg/L en la bocatoma de Las Mercedes.':'No hay mediciones en los predios.';
   $('#cierre-vista').textContent=m.nombre==='Las Mercedes'?'Las Mercedes cerró el 19 de diciembre. El cálculo supone que la toma siguió abierta.':m.nombre.includes('Mallarauco')?'Se informó de un cierre en Mallarauco. La simulación mantiene la toma abierta para comparar escenarios.':'No hay confirmación individual de apertura o cierre. La simulación supone un flujo constante desde la toma de '+m.nombre+'.';
-  leg.textContent=PAR==='ph'?'No se estima el pH en los canales. Las muestras de la DGA están en la sección Canales.':d?'El color muestra el valor estimado a lo largo del canal si la toma permaneciera abierta. El gris indica que faltan datos para esa hora o ese tramo.':'Falta una ruta continua desde la bocatoma. En la ficha del canal puedes ver cómo se dispersaría un metal desde el inicio del tramo.';
+  leg.textContent=PAR==='ph'?'No se estima el pH en los canales. Las muestras de la DGA están en la sección Canales.':d?'El color muestra el valor estimado a lo largo del canal si la toma permaneciera abierta. El gris indica que faltan datos para esa hora o ese tramo.':'Falta una ruta continua desde la bocatoma.';
   $('#dist-las').hidden=!las(canal);$('#rapidez-lectura').textContent='Velocidad estimada · '+nf(v,2)+' m/s';
   $('#viaje-grafico').move?.(step);
  }else{
@@ -474,7 +498,7 @@ const calcPath=row=>{
   const count=Math.max(1,Math.ceil((b.km-a.km)/.6));
   for(let j=0;j<count;j++){
    const at=f=>[a.xy[0]+f*(b.xy[0]-a.xy[0]),a.xy[1]+f*(b.xy[1]-a.xy[1])];
-   const midKm=a.km+(b.km-a.km)*(j+.5)/count; const color=PAR==='ph'?SIN_DATO:waterTone(mnAt(row,midKm),midKm,true);
+   const midKm=a.km+(b.km-a.km)*(j+.5)/count; const color=waterTone(mnAt(row,midKm),midKm,false);
    const medio=a.km+(b.km-a.km)*(j+.5)/count; const id=medio<29.39?'sf':medio<128.78?'mapocho':'maipo';if(color+id!==prev){groups.push({color,id,p:[at(j/count)]});prev=color+id}
    groups[groups.length-1].p.push(at((j+1)/count));
   }
@@ -514,7 +538,7 @@ function cauceEnMapa(svg,x,y,z,ancho){
  hit.on('pointermove',consultar).on('click',consultar).on('pointerleave',()=>tip.hidden=true);
  return ()=>{pintar();tip.hidden=true};
 }
-const grisCanal='#778899',lasM=D.canales.find(las);
+const grisCanal=SIN_DATO,lasM=D.canales.find(las);
 const valorToma=r=>destinos.has(r.codigo)?proyeccion(r,data[step].h,hidraulica.get(r.codigo).velocidad_m_s).valor:null;
 const tonoToma=r=>{const v=valorToma(r);return v==null?grisCanal:waterTone(v,principal(r).km_rio)};
 const notaToma=r=>{const v=valorToma(r);return v==null?(destinos.has(r.codigo)?'Sin datos para esta hora':'Sin estimación desde el río'):fmtMn(v)+' en el punto de referencia si la toma siguiera abierta'};
@@ -541,9 +565,7 @@ function celdasDeCanal(r){
   const line=d3.line();
   for(let k=0;k<n;k++){
    const a=len*k/n,b=len*(k+1)/n,f=(k+.5)/n;
-   const i=clip(d3.bisector(p=>p[0]).right(legs,f),1,legs.length-1);
-   const left=legs[i-1],right=legs[i];
-   const km=Math.min(left[1]+(f-left[0])*len,right[1]+(right[0]-f)*len);
+   const km=kmCanal(r,j,f,len);
    const geom=[punto(a),...xy.slice(d3.bisectRight(d,a),d3.bisectLeft(d,b)),punto(b)];
    celdas.push({km,viaje:R.atraso(km,hidraulica.get(r.codigo).velocidad_m_s),d:line(geom)});
   }
@@ -560,9 +582,8 @@ function perfilDinamico(p,layer,width){
 function actualizarPerfil(){
  if(vista!=='red')return;
  resaltado.selectAll('.viaje-real path').each(function(q){
-   const h=data[step].h-q.viaje;
-   const v=h<0?null:las(q.p)&&PAR==='mn'?R.canal(data[step].h,q.km,hidraulica.get(q.p.codigo).velocidad_m_s,R.N+1):mnAt({h},q.m.km_rio);
-   this.setAttribute('stroke',v==null?'#8192a1':waterTone(v,q.m.km_rio));this.setAttribute('data-mn',v==null?'':v.toFixed(5));
+   const v=valorCanal(q.p,data[step].h,q.km);
+   this.setAttribute('stroke',tone(v));this.setAttribute('data-mn',v==null?'':v.toFixed(5));
  });
  const v=valorToma(canal);
  marks.selectAll('.canal-destino').attr('fill',v==null?'white':waterTone(v,principal(canal).km_rio));
@@ -582,7 +603,7 @@ function pintarCanalesResumen(){
   $('#rc-mn').textContent=notaToma(canalAbierto)
  }
 }
-window.aguaEnMapa={cauceEnMapa,rotuloRio,tono:tone,tonoMn:v=>window.ESCALA.color('mn',v,.2),proyeccion,valorToma};
+window.aguaEnMapa={valorCanal,kmCanal,cauceEnMapa,rotuloRio,tono:tone,tonoMn:v=>window.ESCALA.color('mn',v,.2),proyeccion,valorToma};
 
 // Cambiar de parámetro rehace lo que depende de los valores: la serie, los máximos de cada punto
 // (en pH, el mínimo medido), los trazos del mapa y la leyenda. La geometría,
@@ -1239,7 +1260,8 @@ function stageReadout(){
  if(PAR==='ph'){
   const sourceId=p.id==='DESC'?'SF-VTO':p.id;
   const r=phMedido(sourceId,data[step].h),flag=revisarPH(sourceId,data[step].h);
-  change.innerHTML=r?'<b>'+tr('Medido el','Measured on','Medido em')+' '+stamp(r.t)+' · '+r.src+'</b>':'';change.title='';
+  const e=r?null:phTramo(data[step].h,p.km);
+  change.innerHTML=r?'<b>'+tr('Medido el','Measured on','Medido em')+' '+stamp(r.t)+' · '+r.src+'</b>':e?'<b>'+tr('Estimado con','Estimated from','Estimado com')+' '+e.punto.name+' · '+stamp(e.t)+'</b>':'';change.title='';
   if(flag){
    change.innerHTML='<b>'+stamp(flag.t)+' · '+tr('pH en revisión','pH under review','pH em revisão')+'</b>';
    $('#riesgo-mn b').textContent=tr('Dos informes discrepan. Ver Mediciones.','Two reports disagree. See Measurements.','Dois relatórios divergem. Veja Medições.');
@@ -1272,7 +1294,7 @@ function stageReadout(){
  }
  if(vista==='mar')msg=early?tr('Antes de la primera descarga.','Before the first spill.','Antes do primeiro despejo.'):tr('El mapa del mar estima la dispersión del manganeso disuelto. Las barras indican descargas en Los Bronces.','The sea map estimates dissolved manganese dispersion. Bars show releases at Los Bronces.','O mapa marinho estima a dispersão do manganês dissolvido. As barras indicam despejos em Los Bronces.');
  if(PAR==='ph'&&fluvial()&&(late||date<'2026-11-26')){
-  msg=tr('El color muestra el pH medido en las 24 horas previas y el tramo gris no tiene mediciones. No se usa el pH simulado porque el modelo no reprodujo la acidez medida.','Colors show pH measured in the previous 24 hours. Gray reaches have no measurements. Simulated pH is not used because the model missed the measured acidity.','As cores mostram o pH medido nas 24 horas anteriores e o trecho cinza não tem medições. O pH simulado não é usado porque o modelo não reproduziu a acidez medida.');
+  msg=tr('Cada tramo muestra la última medición de pH aguas arriba, desplazada por el tiempo de viaje. El gris indica que no hay medición reciente o que el tramo queda aguas abajo de Los Almendros. No se usa el pH simulado porque el modelo no reprodujo la acidez medida.','Each reach shows the latest pH measurement upstream, shifted by the travel time. Gray means no recent measurement or a reach downstream of Los Almendros. Simulated pH is not used because the model did not reproduce the measured acidity.','Cada trecho mostra a última medição de pH a montante, deslocada pelo tempo de viagem. O cinza indica que não há medição recente ou que o trecho fica a jusante de Los Almendros. O pH simulado não é usado porque o modelo não reproduziu a acidez medida.');
  }
  line.textContent=msg;sampleCheck(tr,fmtV);
  const hint=$('#stage-details');
@@ -1365,7 +1387,7 @@ const info={
 };
 for(const b of document.querySelectorAll('[data-info]'))b.onclick=()=>{
  pause();const key=b.dataset.info,[head,...body]=info[key];$('#info-title').textContent=key==='simulacion'?par().titulo:head;
- if(PAR==='ph')body.splice(0,body.length,'El pH se muestra solo con mediciones. El modelo dio valores más altos que los medidos y no reprodujo la acidez de diciembre, por eso no se usa en el mapa ni en las fichas.','Se usa la última lectura de las 24 horas previas a la hora elegida. La SMA tiene cuatro puntos entre Túnel Ortiga y Junta Molina, y la DGA mide cada 30 minutos en Los Almendros desde el 2 de diciembre. Donde no hay una lectura, el mapa queda en gris.');
+ if(PAR==='ph')body.splice(0,body.length,'El pH se muestra solo con mediciones. El modelo dio valores más altos que los medidos y no reprodujo la acidez de diciembre, por eso no se usa en el mapa ni en las fichas.','Se usa la última lectura de las 24 horas previas a la hora elegida. La SMA tiene cuatro puntos entre Túnel Ortiga y Junta Molina, y la DGA mide cada 30 minutos en Los Almendros desde el 2 de diciembre. Entre los puntos, cada tramo lleva la medición del punto anterior aguas arriba, desplazada por el tiempo de viaje del agua. Sin lectura reciente, o aguas abajo de Los Almendros, el mapa queda en gris.');
  else if(key==='simulacion'&&PAR!=='mn')body.splice(0,body.length,'El modelo estima '+par().nombre+' en 13 puntos del río cada hora. En los tramos intermedios usa el tiempo de viaje y los valores de ambos extremos.');
  $('#info-text').innerHTML=body.map((t,i)=>'<p>'+t+'</p>'+(key==='leyenda'&&i===0?'<div class="barra-mn" style="margin:10px 0 2px"><span style="background:'+
    window.ESCALA.gradiente(PAR)+'"></span></div><div class="cortes-cont">'+

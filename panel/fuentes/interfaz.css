@@ -1536,3 +1536,19 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 .sim-video button:disabled{opacity:.6;cursor:progress}
 .sim-video #sim-vid-est{flex:1 1 100%;color:var(--faint);font-size:12px}
 @media (max-width:900px){.sim-grid{grid-template-columns:minmax(0,1fr)}.sim-card .scape{min-height:340px}}
+
+#clave-red-rio .cortes-cont span:first-child{transform:none}
+#clave-red-rio .cortes-cont span:last-child{transform:translateX(-100%)}
+#regantes #sim-play{font-family:Arial,sans-serif;font-variant-emoji:text}
+#regantes #reloj-derrame{padding:8px 15px;border-bottom:1px solid #d7e1e3;flex-wrap:nowrap;font-size:13px}
+#regantes #reloj-derrame input{min-width:50px;flex:1}
+#regantes #clave-red-local{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px}
+#clave-red-local small,#clave-red-local b{display:block;line-height:1.45}
+#clave-red-local small{font-size:12px;color:#385262}
+#clave-red-local i{display:inline-block;border-radius:50%;height:10px;width:10px;margin-right:5px}
+#regantes #clave-red-local b{font-size:clamp(12px,1vw,16px);color:#133447}
+#regantes #lectura-animada,#regantes #sim-reloj{color:#143444}
+#regantes [hidden]{display:none!important}
+#regantes .red-mapa #sim-tiempo{min-width:60px}
+#regantes .cabeza-sim .metal-mapa{min-width:0}
+@media(max-width:520px){#clave-red-local small{font-size:10px}#regantes #clave-red-local b{font-size:11px}#clave-red-local i{width:7px;height:7px;margin-right:3px}}
