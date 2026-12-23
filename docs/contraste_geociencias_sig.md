@@ -3,8 +3,17 @@
 Comparación de riosim (commit ec96674, evento al 22-12 06:00) con el modelo independiente
 [derrame-mapocho-oceano](https://github.com/jaossandon/geociencias-sig/tree/main/derrame-mapocho-oceano)
 de Jorge Álvarez Ossandón ([github.com/jaossandon](https://github.com/jaossandon)), según su README e
-informe publicados el 22-12-2026. Ese repositorio no declara licencia: aquí solo se citan sus
-resultados; no se copió código ni datos.
+informe publicados el 22-12-2026. Ese repositorio no declara licencia: en este documento solo se citan sus
+resultados; no se copió código ni datos. Aparte de eso, Jorge Álvarez Ossandón autorizó usar las
+salidas numéricas de su estudio oceánico, que el panel incluye acreditándolo.
+
+> **Nota del 22-12-2026.** Esta comparación quedó fechada: es contra la calibración del commit
+> ec96674. Después cambiaron tres cosas en riosim. Junta Molina entra ahora en el puntaje con un
+> operador de observación medido (antes se corregía lo medido dividiéndolo por 1,48), el caudal de
+> Los Almendros se fija en su mediana DGA en vez de ajustarse, y la hora del primer rebalse se acota
+> a la cronología documentada. Con eso el sesgo y el error en Junta Molina pasan de ×0,53 y ×2,37 a
+> ×0,87 y ×1,76, el error contra las mediciones aguas abajo baja de ×2,17 a ×2,08 y el puntaje
+> interno pasa de 0,2911 a 0,2926. Las tablas de más abajo no se rehicieron.
 
 ## 1. Masa de Mn que entró al río
 

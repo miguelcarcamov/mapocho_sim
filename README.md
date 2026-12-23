@@ -85,12 +85,12 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 ## Supuestos principales
 
 - Tramos rectos (sinuosidad 1,25) en la parte alta; desde Hualtatas al mar, trazado OSM. Altitud de la descarga y de Paso Marchant supuestas.
-- Caudales: los del San Francisco antes de Yerba Loca y de Los Almendros entran en el rango medido por la DGA (constantes: el San Francisco bajó de ~3 a ~1,5 m³/s durante el evento); el caudal natural del San Francisco es el medido menos la descarga y el Molina es la diferencia en Los Almendros; el de Yerba Loca sale de la calibración; los de los afluentes hacia el mar son supuestos.
-- Puntaje: cada (parámetro, punto) pesa igual. Junta Molina (RM-LA) no entra: su conductividad es 1,48 veces la de Los Almendros, señal de mezcla incompleta en la junta. En Los Almendros se ajusta el Mn estimado desde la conductividad en línea.
-- El modelo simula Mn y Cu totales. El Mn sigue ~90 % disuelto en el río; el Cu disuelto baja a ~1/3 del total en Junta Molina (precipita con el Fe).
+- Caudales: el de Los Almendros se fija en su mediana DGA (21,08 m³/s) y el del San Francisco antes de Yerba Loca se ajusta dentro del rango medido por la DGA (constantes: el San Francisco bajó de ~3 a ~1,5 m³/s durante el evento); el caudal natural del San Francisco es el medido menos la descarga y el Molina es la diferencia en Los Almendros; el de Yerba Loca sale de la calibración; los de los afluentes hacia el mar son supuestos.
+- Puntaje: cada (parámetro, punto) pesa igual. Junta Molina (RM-LA) entra con un operador de observación, porque la muestra se toma donde los dos brazos aún no se mezclan: se compara con el agua mezclada más 0,244 veces lo que SF-AYL excede a esa agua, coeficiente medido con la conductividad (25 parejas, R² 0,88). En Los Almendros se ajusta el Mn estimado desde la conductividad en línea.
+- El modelo simula Mn y Cu totales. El Mn sigue ~90 % disuelto en todo el río, sin tendencia con la distancia. El reparto del Cu lo manda el pH (r = −0,81, 62 parejas): 87 % disuelto bajo pH 5 y 40 % entre 5 y 6,5, con el borde de adsorción en pH 5,43.
 - Geometría hidráulica tipo Leopold & Maddock con coeficientes ilustrativos; dispersión de Fischer × factor calibrado. Hidráulica permanente.
 - Mn y Cu con pérdida de primer orden calibrada sobre el exceso respecto del fondo; SO₄ conservativo.
-- Descarga: intervalos del último balance del titular × factor calibrado, más rebalse de PLS y agua neutralizada no informados (25–27 nov) y una fuente residual desde el 7 dic que explica el Mn medido después del cierre informado.
+- Descarga: intervalos del último balance del titular × factor calibrado, más rebalse de PLS y agua neutralizada no informados (25–27 nov) y una fuente residual desde el 7 dic que explica el Mn medido después del cierre informado. La hora del primer rebalse no se ajusta libremente: se acota a la cronología documentada, entre la falla eléctrica del 25-11 a las 02:24 y el control del rebalse a las 06:30.
 - Acidez de la descarga solo por H⁺ libre. Sumar la acidez de Fe y Cu del efluente lleva el San Francisco a pH ~2,5 (medido 4–6): el agua está amortiguada por metales y sulfato, química fuera del modelo. El pH simulado durante la descarga no es confiable.
 
 ## Pendiente

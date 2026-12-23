@@ -6,7 +6,8 @@ modelos contra el mismo conjunto, sin reimplementar ni copiar nada: se descarga 
 se lee y se descarta.
 
 Los dos modelos están calibrados con esas observaciones, así que esto mide bondad de ajuste, no
-capacidad de predecir. Para lo segundo está la validación cruzada (scripts/contraste/holdout.py).
+capacidad de predecir. Para lo segundo está scripts/contraste/aguas_abajo.py, que compara contra
+las cinco mediciones de prensa, que no entran en ningún ajuste.
 
 Error: razón modelo/observado. Se informa el sesgo (mediana de la razón) y el error típico
 (10^RMSE del log10 de la razón), que se lee como «se equivoca en un factor de».
