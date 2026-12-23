@@ -1,23 +1,20 @@
 // Escala de color del río, compartida por el mapa del resumen y el del simulador.
 //
-// Es continua y segura para daltonismo. Para las concentraciones usa imola, de las escalas
-// científicas de Crameri: crece de forma pareja en luminosidad, así que el paso de un color al
-// siguiente significa siempre lo mismo, y quien no distingue el rojo del verde ve la misma imagen
-// que el resto. Va del azul del agua limpia al amarillo. El pH usa vik, divergente en torno al 7,
-// porque ahí lo que importa no es «más» sino «hacia qué lado»: ácido en rojo oscuro, alcalino en
-// azul, y el agua neutra casi sin color.
+// Es continua y segura para daltonismo. Para las concentraciones usa hawaii, de las escalas
+// científicas de Crameri, recorrida al revés: va del verde agua (bajo la referencia) al oliva en el
+// límite, y de ahí al rojo y al magenta cuanto más grave. Su luminosidad baja de forma pareja de un
+// extremo al otro, así que quien no distingue el rojo del verde la sigue leyendo como «más oscuro,
+// peor». El pH usa vik, divergente en torno al 7, porque ahí lo que importa no es «más» sino «hacia
+// qué lado»: ácido en rojo oscuro, alcalino en azul, y el agua neutra casi sin color.
 //
 // Las concentraciones se reparten en logaritmo, porque el derrame cubre cinco órdenes de magnitud:
 // del fondo del río, centésimas de mg/L, a los miles de la solución sin neutralizar.
 (() => {
   'use strict';
 
-  // Rampas de Fabio Crameri, «Scientific colour maps» (zenodo.org/records/8409685, CC BY 4.0),
-  // elegidas midiendo la distancia de cada color a los colores del relieve del mapa: imola es la
-  // que menos se confunde con el fondo, de las catorce que se probaron.
-  const IMOLA = [[26, 51, 179], [40, 78, 165], [49, 102, 154], [46, 119, 152], [40, 135, 151],
-                 [35, 151, 150], [29, 169, 149], [48, 189, 142], [101, 206, 125], [153, 222, 110],
-                 [204, 238, 102], [255, 255, 102]];
+  // Rampas de Fabio Crameri, «Scientific colour maps» (zenodo.org/records/8409685, CC BY 4.0).
+  // HAWAII es hawaii invertida desde el 10 % (sin el celeste del extremo), en 16 pasos.
+  const HAWAII = [[147,234,227], [138,234,205], [141,231,171], [154,222,132], [168,205,92], [175,185,63], [177,164,48], [175,143,45], [172,125,48], [168,110,54], [165,96,61], [161,84,68], [158,71,77], [153,56,89], [147,37,103], [138,0,121]];
   const VIK = [[39, 4, 8], [84, 41, 35], [128, 78, 61], [167, 111, 85], [197, 154, 132],
                [224, 200, 188], [247, 245, 244], [188, 208, 221], [128, 166, 189], [81, 129, 160],
                [56, 92, 122], [31, 53, 83], [2, 10, 39]];
@@ -38,7 +35,7 @@
     mar: {unidad: 'mg/L', nombre: 'Manganeso disuelto en el mar', limite: 0.2,
           min: 0.001, max: 2, marcas: [0.001, 0.01, 0.2, 2]},
     // Los canales no muestran una concentración sino cuánto queda de la inicial: misma rampa, para
-    // que el amarillo signifique lo mismo en todo el panel.
+    // que cada color signifique lo mismo en todo el panel.
     frac: {unidad: '%', nombre: 'Fracción del valor inicial', min: 0, max: 1, log: false,
            marcas: [0, .25, .5, .75, 1], porciento: true},
   };
@@ -69,7 +66,7 @@
     return lim((Math.log10(Math.max(v, d.min)) - a) / (b - a), 0, 1);
   }
 
-  const rampaDe = (param) => (BASE[param] || BASE.mn).rampa || IMOLA;
+  const rampaDe = (param) => (BASE[param] || BASE.mn).rampa || HAWAII;
 
   window.ESCALA = {
     dominio,

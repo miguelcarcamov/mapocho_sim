@@ -1,7 +1,7 @@
 <!doctype html><html lang="es-CL"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="version" content="2026.12.23.13"><title>Derrame de Los Bronces en el río Mapocho · DIINF USACH · v2026.12.23.13</title>
+<meta name="version" content="2026.12.23.14"><title>Derrame de Los Bronces en el río Mapocho · DIINF USACH · v2026.12.23.14</title>
 <meta name="author" content="Miguel Cárcamo Vásquez y Manuel Villalobos Cid">
 <meta name="contributor" content="Jorge Álvarez Ossandón · Análisis de la deriva oceánica">
 <meta name="description" content="Mapa, mediciones y simulación de la calidad del agua del río Mapocho tras el derrame de Los Bronces. Departamento de Ingeniería Informática, Universidad de Santiago de Chile.">
@@ -339,7 +339,7 @@
 </section>
 
 <section class="lb-sec zona" id="regantes" hidden>
- <div class="dir-head"><div><h2>Canales de riego</h2><p>Simulación con la bocatoma abierta. Hay estimaciones de metales para 144 de los 906 registros.</p></div><button class="more" data-csv="directorio_canales">Descargar los 906 registros ↓</button></div>
+ <div class="dir-head"><div><h2>Canales de riego</h2><p id="nota-red" translate="no"></p></div><button class="more" data-csv="directorio_canales">Descargar los 906 registros ↓</button></div>
  <div class="lab-nuevo" id="lab-canales" translate="no"></div><div class="lb-blq red-titulo">
 
  <div class="red-filtros">
@@ -351,35 +351,35 @@
  <div id="filtro-ayuda" role="status" hidden></div><div class="red-cuerpo">
  <div><div class="red-cuenta" id="cuenta-red" aria-live="polite"></div><div id="lista-red" aria-label="Canales y ramales"></div></div>
  <div class="red-mapa">
- <div class="cabeza-sim"><div><b id="sim-nombre"></b><small id="sim-sub"></small></div><div class="metal-mapa"><label>Metal disuelto<select id="sim-metal"><option>Manganeso</option><option>Cobre</option><option>Aluminio</option><option>Hierro</option><option>Zinc</option><option>Cobalto</option><option>Plata</option><option>Níquel</option><option>Cadmio</option></select></label><button class="more" id="centrar-red">Ver toda la red</button></div></div>
- <div id="claves-red"><div id="clave-red-rio"></div><div id="clave-red-local"></div></div>
- <div id="mapared" data-draw="mapared" aria-label="Avance simulado del pulso en el canal"></div>
- <div id="pie-sim"><div id="lectura-animada"></div>
+ <div class="cabeza-sim"><div><b id="sim-nombre"></b><small id="sim-sub"></small></div><div class="metal-mapa"><button class="more" id="centrar-red">Ver toda la red</button></div></div>
+ <div id="claves-red" translate="no"><div id="clave-red-rio"></div><div id="clave-red-local"></div></div>
+ <div id="reloj-derrame"><output translate="no"></output><input aria-label="Hora del modelo del río frente a la toma" type="range" min="0" max="664" value="664" step="1"></div>
+ <div id="mapared" data-draw="mapared" aria-label="Concentración estimada a lo largo del canal"></div>
+ <div id="pie-sim" translate="no"><div id="lectura-animada"></div>
  <p id="texto-claves"></p>
- <div class="control-tiempo"><button type="button" id="sim-play" aria-label="Reproducir simulación">▶</button><button id="sim-inicio" title="Volver al inicio" aria-label="Volver al inicio">↺</button><input id="sim-tiempo" type="range" min="0" max="1000" step="1" value="500" aria-label="Tiempo desde el ingreso hipotético al tramo"><output id="sim-reloj"></output></div>
+ <div class="control-tiempo"><button type="button" id="sim-play" aria-label="Reproducir simulación">▶︎</button><button id="sim-inicio" title="Volver al inicio" aria-label="Volver al inicio">↺</button><input id="sim-tiempo" type="range" min="0" max="1000" step="5" value="0" aria-label="Posición en el canal"><output id="sim-reloj"></output></div>
  </div></div></div>
- <div id="sim-resumen"><div id="sim-encabezado"></div><div class="salida-pulso"></div><div id="sim-derrame"></div></div>
+ <div id="sim-resumen" translate="no"><div id="sim-encabezado"></div><div class="salida-pulso"></div><div id="sim-derrame"></div></div>
  <div id="sim-controles">
- <h3>¿Cómo cambia la concentración a lo largo del canal?</h3>
- <p class="sim-relato" id="sim-frase"></p>
- <p class="sim-relato" id="sim-explica"></p>
- <div class="metal-scroll"><table id="sim-tabla"></table></div>
- <p class="nota-sim" id="sim-origen"></p>
- <div class="sim-enlaces"><button class="more" data-csv="pulso_canal">Descargar la serie del metal seleccionado ↓</button><button class="more" data-csv="resultados_metales">Descargar las 1.296 simulaciones ↓</button><button class="more" data-csv="viajes_22">Descargar los 107 escenarios con toma abierta ↓</button></div>
-  <details><summary>Qué calcula la simulación y qué se desconoce</summary>
- <p>El círculo sigue el avance del agua desde la entrada del tramo. El reloj cuenta el tiempo de viaje desde ese punto. La hora cero corresponde al inicio de esta simulación del canal.</p>
+ <div class="sim-enlaces"><button class="more" data-csv="pulso_canal" translate="no">Descargar perfil a esta hora ↓</button></div>
+ <details><summary>Qué calcula la simulación y qué se desconoce</summary>
+ <p>La fecha fija la hora de toda la red. El control inferior recorre el canal sin cambiar la hora. La distancia desde la bocatoma puede incluir el canal matriz y tramos anteriores.</p>
  <p>El cálculo sigue el tramo continuo más largo de cada canal. Si se conoce la ubicación de la bocatoma o de una conexión cercana, el recorrido parte desde allí. En los demás casos se sigue el orden de los puntos del trazado. Para Lo Matta se usa un tramo hipotético de 5 km sin ubicación confirmada.</p>
  <p id="seccion-hidraulica"></p>
  <p>Se usa una sección trapezoidal de talud 1 a 1. Cuando faltan aforos, el modelo supone una pendiente de 0,05 % y una rugosidad de Manning de 0,025. Estima la velocidad media como R<sup>2/3</sup>√S/n y el caudal como el área mojada multiplicada por esa velocidad. R es el radio hidráulico. Las dimensiones dependen del tipo de canal y son ilustrativas. <a href="https://www.fao.org/fishery/docs/CDrom/FAO_Training/FAO_Training/General/x6708s/x6708s08.htm" target="_blank" rel="noopener">Método de la FAO</a>.</p>
  <p>En Las Mercedes se usa como referencia la media histórica de Carena, de 10,16 m³/s. La cifra es de un <a href="https://bibliotecadigital.ciren.cl/handle/123456789/10181" target="_blank" rel="noopener">estudio de la CNR de 1998</a> y se tomó de la <a href="https://es.wikipedia.org/wiki/Canal_Las_Mercedes#Caudal_y_r%C3%A9gimen" target="_blank" rel="noopener">transcripción publicada en Wikipedia</a>. La velocidad se obtiene al dividir ese caudal por la sección supuesta. Se desconoce el caudal real durante el derrame.</p>
- <p>Los puntos conectados a la toma muestran el valor del parámetro elegido si la captación hubiera seguido abierta. Se aplica a toda la ruta la velocidad estimada para el tramo de destino y se desplaza la serie del río por el tiempo de viaje, sin pérdidas ni mezcla. La tabla de nueve metales usa otro escenario, con las concentraciones de Junta Molina al comienzo de cada tramo.</p>
+ <p>Los puntos conectados a la toma muestran el valor del parámetro elegido si la captación hubiera seguido abierta. Se aplica a toda la ruta la velocidad estimada para el tramo de destino y se desplaza la serie del río por el tiempo de viaje, sin pérdidas ni mezcla.</p></details>
+ <details id="ensayo-independiente"><summary>Ejercicio independiente de dispersión · 9 metales disueltos</summary>
+ <p>Este ejercicio usa la mediana de Junta Molina como entrada fija para 144 registros. Sus resultados no se usan para colorear el mapa ni corresponden a la hora seleccionada.</p>
+ <div class="metal-scroll"><table id="sim-tabla"></table></div>
+ <div class="sim-enlaces"><button class="more" data-csv="resultados_metales">Descargar las 1.296 simulaciones ↓</button><button class="more" data-csv="viajes_22">Descargar los 107 escenarios con toma abierta ↓</button></div>
  <p>El modelo de transporte supone un cauce uniforme, con velocidad constante v y una dispersión longitudinal D de 5 m²/s. Si la descarga dura un tiempo T y el viaje tarda un tiempo t, al final del canal llega la fracción erf(vT / (4√(Dt))) de la concentración de entrada. Con las 47,6 horas de la descarga del 19 y 20 de diciembre, esa fracción es 1 en todos los canales. Para una entrada breve llega la fracción σ₀/σ, con σ² = σ₀² + 2Dt. El ancho inicial σ₀ equivale al 6 % del tramo, con un máximo de 100 m. La concentración representa el aporte hipotético sobre un fondo de cero.</p>
  <p>Los nueve metales se tratan como trazadores disueltos conservativos. Con iguales supuestos siguen la misma trayectoria. No se modelan reacciones químicas, sedimentación, adsorción, aportes laterales, compuertas ni reparto entre predios. El cálculo omite la concentración de fondo. El resultado no sirve para decidir si se puede regar.</p>
  <p>Consulta las referencias sobre <a href="https://pubs.usgs.gov/publication/70019464" target="_blank" rel="noopener">tiempos de viaje y dispersión del USGS</a> y sobre <a href="https://www.egr.msu.edu/igw/testing/dispersion%20in%20uniform%20flow%20without%20teta.pdf" target="_blank" rel="noopener">transporte de un pulso gaussiano</a>.</p>
  </details></div>
  <div id="dosis-red"><h3>¿Qué se sabe del derrame en este sector?</h3>
  <div id="lab-canal" translate="no" hidden></div><div id="red-info" aria-live="polite"></div>
- <div id="reloj-derrame"><output></output><input aria-label="Hora del modelo del río frente a la toma" type="range" min="0" max="664" value="664" step="1"></div>
+
  <div class="lb-chart" data-draw="serie-red" data-source="red_mn"></div>
  <div id="red-lectura"></div><button class="abrir-viaje" id="abrir-viaje">Ver el escenario del derrame con la toma abierta →</button></div>
  <div class="red-links"><button class="more" data-go="canal">Cierre de Las Mercedes →</button><button class="more" data-go="af-cultivos">Cultivos y riego →</button></div>
@@ -880,8 +880,8 @@
   </div>
 </section>
 <footer class="lb-foot"><button class="backhome" data-go="mapa-rio">↑ Volver al resumen</button>
-<div class="creditos-principales"><div class="firma-pie"><svg class="ico" aria-hidden="true"><use href="#ic-libro"/></svg><div><span>Autores</span><strong>Miguel Cárcamo Vásquez y Manuel Villalobos Cid</strong><p>Departamento de Ingeniería Informática, Universidad de Santiago de Chile</p></div></div><div class="firma-pie marina"><svg class="ico" aria-hidden="true"><use href="#ic-ola"/></svg><div><span>Análisis de la deriva oceánica</span><strong><a href="https://github.com/jaossandon/geociencias-sig/tree/main/derrame-mapocho-oceano" rel="noopener" target="_blank" translate="no">Jorge Álvarez Ossandón</a></strong><p><a href="https://github.com/jaossandon/geociencias-sig/tree/main/derrame-mapocho-oceano" rel="noopener" target="_blank" translate="no">Derrame de Los Bronces: del río al mar · @jaossandon <svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></a></p></div></div></div>
-<p id="nota-idioma" translate="no" hidden></p><div class="app-build" id="version-aplicacion"><strong><span>Versión</span> <span translate="no">2026.12.23.13</span></strong> <time translate="no" datetime="2026-12-23T14:06:00-03:00">23/12/2026 · 14:06 · Santiago (UTC−3)</time></div></footer>
+<div class="creditos-principales"><div class="firma-pie"><svg class="ico" aria-hidden="true"><use href="#ic-libro"/></svg><div><span>Autores</span><strong>Miguel Cárcamo Vásquez y Manuel Villalobos Cid</strong><p>Departamento de Ingeniería Informática, Universidad de Santiago de Chile</p><p class="correos-pie" translate="no"><a href="mailto:miguel.carcamo@usach.cl">miguel.carcamo@usach.cl</a> · <a href="mailto:manuel.villalobos@usach.cl">manuel.villalobos@usach.cl</a></p></div></div><div class="firma-pie marina"><svg class="ico" aria-hidden="true"><use href="#ic-ola"/></svg><div><span>Análisis de la deriva oceánica</span><strong><a href="https://github.com/jaossandon/geociencias-sig/tree/main/derrame-mapocho-oceano" rel="noopener" target="_blank" translate="no">Jorge Álvarez Ossandón</a></strong><p><a href="https://github.com/jaossandon/geociencias-sig/tree/main/derrame-mapocho-oceano" rel="noopener" target="_blank" translate="no">Derrame de Los Bronces: del río al mar · @jaossandon <svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg></a></p></div></div></div>
+<p id="nota-idioma" translate="no" hidden></p><div class="app-build" id="version-aplicacion"><strong><span>Versión</span> <span translate="no">2026.12.23.14</span></strong> <time translate="no" datetime="2026-12-23T14:33:00-03:00">23/12/2026 · 14:33 · Santiago (UTC−3)</time></div></footer>
 </div>
 <script src="d3.min.js"></script>
 <script src="escala.js"></script>
