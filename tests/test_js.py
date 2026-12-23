@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 from riosim.quimica import ph_desde_alk_dic
-from riosim.red import ESPECIES, Red, comp_descarga
+from riosim.red_nb import ESPECIES, Red, comp_descarga
 
 RAIZ = Path(__file__).resolve().parents[1]
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node no está instalado")
