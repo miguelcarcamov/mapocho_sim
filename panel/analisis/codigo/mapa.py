@@ -75,11 +75,11 @@ KMB = {'SF-VTO': 0.8, 'SF-PMS': KM['PMS'], 'SF-AYL': KM['C-YL'] - 0.4, 'RM-LA': 
        'MAI': KM['MAI'], 'CAB': KM['CAB'], 'MAR': KM['MAR']}
 nodos = sorted(KMB, key=lambda k: KMB[k])
 kms = np.array([KMB[n] for n in nodos])
-paso = 2                                                       # cada 2 horas
+paso = 1                                                       # cada hora, la resolución del modelo
 # Una pluma por parámetro: el mapa del resumen deja elegir entre los cuatro que calcula el modelo.
-FUENTE = ('web/datos.json → evento.calibracion.bandas ({} de la mejor corrida en 13 puntos, cada 2 '
-          'horas); entre puntos el mapa interpola en escala logarítmica y descuenta el tiempo de viaje '
-          'del agua')
+FUENTE = ('web/datos.json → evento.calibracion.bandas ({}: mediana del conjunto en 13 puntos, cada '
+          'hora); entre puntos el mapa interpola en escala logarítmica, salvo el pH, que se interpola '
+          'en forma lineal, y descuenta el tiempo de viaje del agua')
 for par, etq in [('mn', 'Mn'), ('cu', 'Cu'), ('ph', 'pH'), ('so4', 'sulfato')]:
     M = np.array([B[n][par]['mejor'] for n in nodos])          # nodos x tiempo
     pl = [{'t': (T0 + pd.Timedelta(hours=float(th[j]))).strftime('%Y-%m-%dT%H:%M'), 'h': float(th[j]),

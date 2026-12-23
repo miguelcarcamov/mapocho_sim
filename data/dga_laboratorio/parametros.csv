@@ -1,0 +1,1000 @@
+informe,emision,fecha,hora,lugar,grupo,parametro,resultado,unidad
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Parámetros de terreno,Temperatura,"11,80",°C
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Parámetros de terreno,pH,"5,00",a 25 °C
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Parámetros de terreno,Conductividad,"1057,0",µS/cm a 25 °C
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Parámetros de terreno,Oxígeno disuelto (mg/L),"8,50",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Parámetros de terreno,Oxígeno disuelto (% Sat),"94,5",% Sat
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Parámetros de terreno,Turbiedad,"239,5",NTU
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Parámetros de terreno,Alcalinidad total,"0,0",
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Iones mayores,Calcio (Ca²⁺),"67,20",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Iones mayores,Potasio (K⁺),"4,74",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Iones mayores,Magnesio (Mg²⁺),"106,00",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Iones mayores,Sodio (Na⁺),"11,10",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Iones mayores,Cloruro (Cl⁻),"42,6",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Iones mayores,Sulfato (SO₄²⁻),"611,9",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides totales,Plata (Ag),*,mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides totales,Aluminio (Al),"30,800",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides totales,Cadmio (Cd),"0,024",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides totales,Cobalto (Co),"0,383",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides totales,Cromo (Cr),"0,007",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides totales,Cobre (Cu),"12,700",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides totales,Arsénico (As),"0,026",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides totales,Hierro (Fe),"12,400",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides totales,Manganeso (Mn),"16,000",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides totales,Molibdeno (Mo),"0,024",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides totales,Níquel (Ni),"0,196",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides totales,Plomo (Pb),"0,040",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides totales,Zinc (Zn),"4,600",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides totales,Mercurio (Hg),*,mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides disueltos,Plata disuelta,*,mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides disueltos,Aluminio disuelto,"12,400",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides disueltos,Cadmio disuelto,"0,024",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides disueltos,Cobalto disuelto,"0,382",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides disueltos,Cobre disuelto,"11,900",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides disueltos,Arsénico disuelto,"< 0,001",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides disueltos,Hierro disuelto,"0,056",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides disueltos,Manganeso disuelto,"16,000",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides disueltos,Níquel disuelto,"0,195",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Metales y metaloides disueltos,Zinc disuelto,"4,560",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Parámetros de terreno,Temperatura,"7,6°C",°C
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Parámetros de terreno,pH,"6,57",a 25 °C
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Parámetros de terreno,Conductividad,"220,0",µS/cm a 25 °C
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Parámetros de terreno,Oxígeno disuelto (mg/L),"8,03",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Parámetros de terreno,Oxígeno disuelto (% Sat),"92,9",% Sat
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Parámetros de terreno,Turbiedad,"493,8",NTU
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Parámetros de terreno,Alcalinidad total,"3,0",
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Iones mayores,Calcio (Ca²⁺),"17,70",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Iones mayores,Potasio (K⁺),"2,51",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Iones mayores,Magnesio (Mg²⁺),"6,74",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Iones mayores,Sodio (Na⁺),"5,83",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Iones mayores,Cloruro (Cl⁻),"20,0",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Iones mayores,Sulfato (SO₄²⁻),"55,2",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides totales,Plata (Ag),*,mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides totales,Aluminio (Al),"4,230",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides totales,Arsénico (As) · SM 3120B,**,mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides totales,Cobalto (Co),"0,012",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides totales,Cobre (Cu),"0,742",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides totales,Arsénico (As),"0,011",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides totales,Hierro (Fe),"7,100",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides totales,Manganeso (Mn),"0,887",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides totales,Níquel (Ni),"0,011",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides totales,Plomo (Pb),"0,025",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides totales,Zinc (Zn),"0,245",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides totales,Mercurio (Hg),*,mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides disueltos,Plata disuelta,*,mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides disueltos,Aluminio disuelto,"0,097",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides disueltos,Arsénico disuelto · SM 3120B,**,mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides disueltos,Cobalto disuelto,"0,008",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides disueltos,Cobre disuelto,"0,085",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides disueltos,Arsénico disuelto,"< 0,001",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides disueltos,Hierro disuelto,"0,069",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides disueltos,Manganeso disuelto,"0,562",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+397/26,2026-12-14,2026-12-01,16:12,"P1 – Estero Plomito-Dolores, afluente Río San Francisco, aguas arriba del derrame (B. N° 26)",Metales y metaloides disueltos,Zinc disuelto,"0,173",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Parámetros de terreno,Temperatura,"9,9°C",°C
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Parámetros de terreno,pH,"6,34",a 25 °C
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Parámetros de terreno,Conductividad,"4202,0",µS/cm a 25 °C
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Parámetros de terreno,Oxígeno disuelto (mg/L),"7,78",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Parámetros de terreno,Oxígeno disuelto (% Sat),"96,0",% Sat
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Parámetros de terreno,Turbiedad,"1061,2",NTU
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Parámetros de terreno,Alcalinidad total,"103,0",
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Iones mayores,Calcio (Ca²⁺),"536,00",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Iones mayores,Potasio (K⁺),"4,80",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Iones mayores,Magnesio (Mg²⁺),"589,00",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Iones mayores,Sodio (Na⁺),"9,57",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Iones mayores,Cloruro (Cl⁻),"45,5",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Iones mayores,Sulfato (SO₄²⁻),"3338,6",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides totales,Plata (Ag),*,mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides totales,Aluminio (Al),"194,000",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides totales,Arsénico (As) · SM 3120B,"0,052",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides totales,Cadmio (Cd),"0,103",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides totales,Cobalto (Co),"1,780",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides totales,Cromo (Cr),"0,020",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides totales,Cobre (Cu),"112,000",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides totales,Arsénico (As),***,mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides totales,Hierro (Fe),"25,200",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides totales,Manganeso (Mn),"91,500",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides totales,Molibdeno (Mo),"0,019",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides totales,Níquel (Ni),"0,843",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides totales,Plomo (Pb),"0,050",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides totales,Zinc (Zn),"17,100",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides totales,Mercurio (Hg),*,mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides disueltos,Plata disuelta,*,mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides disueltos,Aluminio disuelto,"0,139",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides disueltos,Arsénico disuelto · SM 3120B,"< 0,030",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides disueltos,Cadmio disuelto,"0,103",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides disueltos,Cobalto disuelto,"1,230",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides disueltos,Cobre disuelto,"1,020",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides disueltos,Arsénico disuelto,***,mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides disueltos,Hierro disuelto,"0,007",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides disueltos,Manganeso disuelto,"87,700",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides disueltos,Níquel disuelto,"0,417",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides disueltos,Plomo disuelto,"0,009",mg/L
+397/26,2026-12-14,2026-12-01,16:41,P2 – Confluencia estero La Disputada aguas abajo del derrame (B. N° 12),Metales y metaloides disueltos,Zinc disuelto,"7,390",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Parámetros de terreno,Temperatura,"12,6°C",°C
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Parámetros de terreno,pH,"6,26",a 25 °C
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Parámetros de terreno,Conductividad,"2621,0",µS/cm a 25 °C
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Parámetros de terreno,Oxígeno disuelto (mg/L),"8,42",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Parámetros de terreno,Oxígeno disuelto (% Sat),"95,5",% Sat
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Parámetros de terreno,Turbiedad,"883,2",NTU
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Parámetros de terreno,Alcalinidad total,Sin lectura,
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Iones mayores,Calcio (Ca²⁺),"344,00",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Iones mayores,Potasio (K⁺),"4,80",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Iones mayores,Magnesio (Mg²⁺),"292,00",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Iones mayores,Sodio (Na⁺),"9,04",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Iones mayores,Cloruro (Cl⁻),"35,2",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Iones mayores,Sulfato (SO₄²⁻),"2150,9",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides totales,Plata (Ag),*,mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides totales,Aluminio (Al),"111,000",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides totales,Arsénico (As) · SM 3120B,"0,053",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides totales,Cadmio (Cd),"0,058",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides totales,Cobalto (Co),"0,982",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides totales,Cromo (Cr),"0,016",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides totales,Cobre (Cu),"59,000",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides totales,Arsénico (As),***,mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides totales,Hierro (Fe),"24,500",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides totales,Manganeso (Mn),"49,200",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides totales,Molibdeno (Mo),"0,012",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides totales,Níquel (Ni),"0,486",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides totales,Plomo (Pb),"0,068",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides totales,Zinc (Zn),"10,700",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides totales,Mercurio (Hg),*,mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides disueltos,Plata disuelta,*,mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides disueltos,Aluminio disuelto,"0,561",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides disueltos,Arsénico disuelto · SM 3120B,"< 0,030",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides disueltos,Cadmio disuelto,"0,058",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides disueltos,Cobalto disuelto,"0,751",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides disueltos,Cobre disuelto,"5,020",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides disueltos,Arsénico disuelto,***,mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides disueltos,Hierro disuelto,"0,025",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides disueltos,Manganeso disuelto,"46,600",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides disueltos,Níquel disuelto,"0,294",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+397/26,2026-12-14,2026-12-01,19:24,P3 – FRA NSCA OBS- Río San Francisco antes Estero Yerba Loca (Código BNA 05721002-8) (B. N° 38),Metales y metaloides disueltos,Zinc disuelto,"7,950",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Parámetros de terreno,Temperatura,"10,20",°C
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Parámetros de terreno,pH,"5,50",a 25 °C
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Parámetros de terreno,Conductividad,"5218,0",µS/cm a 25 °C
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Parámetros de terreno,Oxígeno disuelto (mg/L),"8,04",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Parámetros de terreno,Oxígeno disuelto (% Sat),"100,6",% Sat
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Parámetros de terreno,Turbiedad,"45,1",NTU
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Parámetros de terreno,Alcalinidad total,"69,0",
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Iones mayores,Calcio (Ca²⁺),"465,00",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Iones mayores,Potasio (K⁺),"3,19",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Iones mayores,Magnesio (Mg²⁺),"996,00",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Iones mayores,Sodio (Na⁺),"9,09",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Iones mayores,Cloruro (Cl⁻),"65,0",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Iones mayores,Sulfato (SO₄²⁻),"5922,7",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides totales,Aluminio (Al),"33,400",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides totales,Cadmio (Cd),"0,157",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides totales,Cobalto (Co),"2,270",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides totales,Cobre (Cu),"17,700",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides totales,Arsénico (As),"0,003",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides totales,Hierro (Fe),"1,690",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides totales,Manganeso (Mn),"152,000",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides totales,Níquel (Ni),"0,843",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides totales,Plomo (Pb),"0,015",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides totales,Zinc (Zn),"22,700",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides totales,Mercurio (Hg),*,mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides disueltos,Plata disuelta (Ag),*,mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides disueltos,Aluminio disuelto,"2,370",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides disueltos,Cadmio disuelto,"0,153",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides disueltos,Cobalto disuelto,"2,180",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides disueltos,Cobre disuelto,"12,700",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides disueltos,Arsénico disuelto,"0,001",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides disueltos,Hierro disuelto,"< 0,030",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides disueltos,Manganeso disuelto,"149,000",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides disueltos,Níquel disuelto,"0,780",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides disueltos,Plomo disuelto,"0,010",mg/L
+405/26,2026-12-11,2026-12-04,10:38,P1- Confluencia La Disputada,Metales y metaloides disueltos,Zinc disuelto,"21,600",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Parámetros de terreno,Temperatura,"11,60",°C
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Parámetros de terreno,pH,"6,01",a 25 °C
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Parámetros de terreno,Conductividad,"3652,0",µS/cm a 25 °C
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Parámetros de terreno,Oxígeno disuelto (mg/L),"8,99",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Parámetros de terreno,Oxígeno disuelto (% Sat),"100,6",% Sat
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Parámetros de terreno,Turbiedad,"770,2",NTU
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Parámetros de terreno,Alcalinidad total,"202,0",
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Iones mayores,Calcio (Ca²⁺),"476,00",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Iones mayores,Potasio (K⁺),"3,01",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Iones mayores,Magnesio (Mg²⁺),"517,00",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Iones mayores,Sodio (Na⁺),"8,65",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Iones mayores,Cloruro (Cl⁻),"37,6",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Iones mayores,Sulfato (SO₄²⁻),"3749,1",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Aluminio (Al),"22,300",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Cadmio (Cd),"0,082",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Cobalto (Co),"1,250",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Cobre (Cu),"11,400",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Arsénico (As),"0,004",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Hierro (Fe),"2,570",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Manganeso (Mn),"82,300",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Níquel (Ni),"0,484",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Plomo (Pb),"0,012",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Zinc (Zn),"12,800",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Mercurio (Hg),*,mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Plata disuelta (Ag),*,mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Aluminio disuelto,"1,170",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Cadmio disuelto,"0,080",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Cobalto disuelto,"1,210",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Cobre disuelto,"7,290",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Arsénico disuelto,"< 0,001",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Hierro disuelto,"< 0,030",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Manganeso disuelto,"82,200",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Níquel disuelto,"0,449",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Plomo disuelto,"0,008",mg/L
+405/26,2026-12-11,2026-12-04,11:43,P2- Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Zinc disuelto,"12,300",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Parámetros de terreno,Temperatura,"10,90",°C
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Parámetros de terreno,pH,"6,75",a 25 °C
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Parámetros de terreno,Conductividad,"266,1",µS/cm a 25 °C
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,37",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Parámetros de terreno,Oxígeno disuelto (% Sat),"99,3",% Sat
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Parámetros de terreno,Turbiedad,"417,6",NTU
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Parámetros de terreno,Alcalinidad total,"14,0",
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Iones mayores,Calcio (Ca²⁺),"43,30",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Iones mayores,Potasio (K⁺),"2,60",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Iones mayores,Magnesio (Mg²⁺),"7,43",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Iones mayores,Sodio (Na⁺),"2,46",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Iones mayores,Cloruro (Cl⁻),"3,3",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Iones mayores,Sulfato (SO₄²⁻),"114,8",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides totales,Aluminio (Al),"9,830",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides totales,Cobalto (Co),"0,014",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides totales,Cobre (Cu),"1,500",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides totales,Arsénico (As),"0,009",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides totales,Hierro (Fe),"9,820",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides totales,Manganeso (Mn),"0,656",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides totales,Níquel (Ni),"0,014",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides totales,Plomo (Pb),"0,014",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides totales,Zinc (Zn),"0,116",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides totales,Mercurio (Hg),*,mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides disueltos,Plata disuelta (Ag),*,mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides disueltos,Aluminio disuelto,"0,114",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides disueltos,Cobalto disuelto,"0,013",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides disueltos,Cobre disuelto,"0,068",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides disueltos,Arsénico disuelto,"< 0,001",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides disueltos,Hierro disuelto,"0,126",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides disueltos,Manganeso disuelto,"0,413",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides disueltos,Níquel disuelto,"0,008",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+405/26,2026-12-11,2026-12-04,12:06,P3- Estero Yerba Loca antes de Junta Río San Francisco,Metales y metaloides disueltos,Zinc disuelto,"0,049",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Parámetros de terreno,Temperatura,"12,20",°C
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Parámetros de terreno,pH,"7,25",a 25 °C
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Parámetros de terreno,Conductividad,"93,0",µS/cm a 25 °C
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,47",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Parámetros de terreno,Oxígeno disuelto (% Sat),"101,0",% Sat
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Parámetros de terreno,Turbiedad,"300,8",NTU
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Parámetros de terreno,Alcalinidad total,"32,0",
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Iones mayores,Calcio (Ca²⁺),"16,90",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Iones mayores,Potasio (K⁺),"1,30",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Iones mayores,Magnesio (Mg²⁺),"3,40",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Iones mayores,Sodio (Na⁺),"2,20",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Iones mayores,Cloruro (Cl⁻),"1,1",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Iones mayores,Sulfato (SO₄²⁻),"10,4",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides totales,Aluminio (Al),"6,820",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides totales,Cobalto (Co),"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides totales,Cobre (Cu),"0,012",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides totales,Arsénico (As),"0,004",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides totales,Hierro (Fe),"5,620",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides totales,Manganeso (Mn),"0,242",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides totales,Zinc (Zn),"0,013",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides totales,Mercurio (Hg),*,mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Plata disuelta (Ag),*,mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Aluminio disuelto,"0,532",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Cobalto disuelto,"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Cobre disuelto,"0,001",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Arsénico disuelto,"0,002",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Hierro disuelto,"0,468",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Manganeso disuelto,"0,043",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+405/26,2026-12-11,2026-12-04,12:29,P4- Río Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Parámetros de terreno,Temperatura,"12,80",°C
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Parámetros de terreno,pH,"6,39",a 25 °C
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Parámetros de terreno,Conductividad,"1198,0",µS/cm a 25 °C
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,49",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Parámetros de terreno,Oxígeno disuelto (% Sat),"101,0",% Sat
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Parámetros de terreno,Turbiedad,"522,5",NTU
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Parámetros de terreno,Alcalinidad total,"25,0",
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Iones mayores,Calcio (Ca²⁺),"131,00",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Iones mayores,Potasio (K⁺),"1,98",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Iones mayores,Magnesio (Mg²⁺),"124,00",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Iones mayores,Sodio (Na⁺),"3,99",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Iones mayores,Cloruro (Cl⁻),"11,1",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Iones mayores,Sulfato (SO₄²⁻),"749,8",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides totales,Aluminio (Al),"13,100",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides totales,Cadmio (Cd),"0,021",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides totales,Cobalto (Co),"0,362",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides totales,Cobre (Cu),"4,200",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides totales,Arsénico (As),"0,004",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides totales,Hierro (Fe),"4,220",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides totales,Manganeso (Mn),"15,900",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides totales,Níquel (Ni),"0,160",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides totales,Plomo (Pb),"0,008",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides totales,Zinc (Zn),"3,830",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides totales,Mercurio (Hg),*,mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides disueltos,Plata disuelta (Ag),*,mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides disueltos,Aluminio disuelto,"0,301",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides disueltos,Cadmio disuelto,"0,021",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides disueltos,Cobalto disuelto,"0,353",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides disueltos,Cobre disuelto,"2,110",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides disueltos,Arsénico disuelto,"< 0,001",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides disueltos,Hierro disuelto,"< 0,030",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides disueltos,Manganeso disuelto,"15,400",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides disueltos,Níquel disuelto,"0,150",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+405/26,2026-12-11,2026-12-04,12:58,P5- Río Mapocho en Los Almendros,Metales y metaloides disueltos,Zinc disuelto,"3,650",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Parámetros de terreno,Temperatura,"19,30",°C
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Parámetros de terreno,pH,"7,16",a 25 °C
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Parámetros de terreno,Conductividad,"936,0",µS/cm a 25 °C
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Parámetros de terreno,Oxígeno disuelto (mg/L),"8,22",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Parámetros de terreno,Oxígeno disuelto (% Sat),"91,4",% Sat
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Parámetros de terreno,Turbiedad,"37,1",NTU
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Parámetros de terreno,Alcalinidad total,"50,0",
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Iones mayores,Calcio (Ca²⁺),"106,00",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Iones mayores,Potasio (K⁺),"4,24",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Iones mayores,Magnesio (Mg²⁺),"47,00",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Iones mayores,Sodio (Na⁺),"15,90",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Iones mayores,Cloruro (Cl⁻),"37,8",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Iones mayores,Sulfato (SO₄²⁻),"393,8",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides totales,Aluminio (Al),"2,620",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides totales,Cobalto (Co),"0,037",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides totales,Cobre (Cu),"0,218",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides totales,Arsénico (As),**,mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides totales,Hierro (Fe),"1,540",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides totales,Manganeso (Mn),"6,020",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides totales,Níquel (Ni),"0,011",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides totales,Zinc (Zn),"0,153",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides totales,Mercurio (Hg),*,mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides disueltos,Plata disuelta (Ag),*,mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides disueltos,Aluminio disuelto,"0,073",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides disueltos,Cobalto disuelto,"0,032",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides disueltos,Cobre disuelto,"0,032",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides disueltos,Arsénico disuelto,**,mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides disueltos,Hierro disuelto,"< 0,030",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides disueltos,Manganeso disuelto,"5,740",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides disueltos,Níquel disuelto,"0,008",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+407/26,2026-12-11,2026-12-07,11:54,P1 Canal Las Mercedes (Bidón 1),Metales y metaloides disueltos,Zinc disuelto,"0,060",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Parámetros de terreno,Temperatura,"16,50",°C
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Parámetros de terreno,pH,"7,82",a 25 °C
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Parámetros de terreno,Conductividad,"623,0",µS/cm a 25 °C
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Parámetros de terreno,Oxígeno disuelto (mg/L),"9,13",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Parámetros de terreno,Oxígeno disuelto (% Sat),"98,6",% Sat
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Parámetros de terreno,Turbiedad,"428,0",NTU
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Parámetros de terreno,Alcalinidad total,"82,0",
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Iones mayores,Calcio (Ca²⁺),"89,90",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Iones mayores,Potasio (K⁺),"5,25",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Iones mayores,Magnesio (Mg²⁺),"18,60",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Iones mayores,Sodio (Na⁺),"21,60",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Iones mayores,Cloruro (Cl⁻),"40,5",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Iones mayores,Sulfato (SO₄²⁻),"157,2",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides totales,Aluminio (Al),"14,700",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides totales,Cobalto (Co),"0,042",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides totales,Cobre (Cu),"1,460",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides totales,Arsénico (As),**,mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides totales,Hierro (Fe),"12,000",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides totales,Manganeso (Mn),"2,370",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides totales,Níquel (Ni),"0,026",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides totales,Plomo (Pb),"0,015",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides totales,Zinc (Zn),"0,535",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides totales,Mercurio (Hg),*,mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides disueltos,Plata disuelta (Ag),*,mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides disueltos,Aluminio disuelto,"0,149",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides disueltos,Cobalto disuelto,"0,009",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides disueltos,Cobre disuelto,"0,039",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides disueltos,Arsénico disuelto,**,mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides disueltos,Hierro disuelto,"0,103",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides disueltos,Manganeso disuelto,"1,280",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+407/26,2026-12-11,2026-12-07,13:46,P3 Canal Esperanza Alto (Bidón 3),Metales y metaloides disueltos,Zinc disuelto,"0,011",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Parámetros de terreno,Temperatura,"17,20",°C
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Parámetros de terreno,pH,"7,92",a 25 °C
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Parámetros de terreno,Conductividad,"608,0",µS/cm a 25 °C
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Parámetros de terreno,Oxígeno disuelto (mg/L),"8,70",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Parámetros de terreno,Oxígeno disuelto (% Sat),"95,0",% Sat
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Parámetros de terreno,Turbiedad,"513,9",NTU
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Parámetros de terreno,Alcalinidad total,"78,0",
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Iones mayores,Calcio (Ca²⁺),"99,40",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Iones mayores,Potasio (K⁺),"4,54",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Iones mayores,Magnesio (Mg²⁺),"20,40",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Iones mayores,Sodio (Na⁺),"15,40",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Iones mayores,Cloruro (Cl⁻),"39,5",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Iones mayores,Sulfato (SO₄²⁻),"171,5",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides totales,Aluminio (Al),"14,200",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides totales,Cobalto (Co),"0,037",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides totales,Cobre (Cu),"1,230",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides totales,Arsénico (As),**,mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides totales,Hierro (Fe),"11,900",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides totales,Manganeso (Mn),"2,590",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides totales,Níquel (Ni),"0,023",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides totales,Plomo (Pb),"0,014",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides totales,Zinc (Zn),"0,474",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides totales,Mercurio (Hg),*,mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides disueltos,Plata disuelta (Ag),*,mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides disueltos,Aluminio disuelto,"0,106",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides disueltos,Cobalto disuelto,"0,011",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides disueltos,Cobre disuelto,"0,030",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides disueltos,Arsénico disuelto,**,mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides disueltos,Hierro disuelto,"0,062",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides disueltos,Manganeso disuelto,"1,700",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+407/26,2026-12-11,2026-12-07,14:26,P4 Canal Esperanza Bajo (Bidón 4),Metales y metaloides disueltos,Zinc disuelto,"0,015",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Parámetros de terreno,Temperatura,"19,40",°C
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Parámetros de terreno,pH,"7,87",a 25 °C
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Parámetros de terreno,Conductividad,"619,0",µS/cm a 25 °C
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Parámetros de terreno,Oxígeno disuelto (mg/L),"8,01",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Parámetros de terreno,Oxígeno disuelto (% Sat),"91,5",% Sat
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Parámetros de terreno,Turbiedad,"1298,7",NTU
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Parámetros de terreno,Alcalinidad total,"231,0",
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Iones mayores,Calcio (Ca²⁺),"146,00",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Iones mayores,Potasio (K⁺),"4,93",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Iones mayores,Magnesio (Mg²⁺),"21,20",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Iones mayores,Sodio (Na⁺),"16,40",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Iones mayores,Cloruro (Cl⁻),"42,8",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Iones mayores,Sulfato (SO₄²⁻),"172,8",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides totales,Aluminio (Al),"18,800",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides totales,Cobalto (Co),"0,052",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides totales,Cobre (Cu),"2,110",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides totales,Arsénico (As),**,mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides totales,Hierro (Fe),"14,500",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides totales,Manganeso (Mn),"3,870",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides totales,Níquel (Ni),"0,030",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides totales,Plomo (Pb),"0,028",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides totales,Zinc (Zn),"0,801",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides totales,Mercurio (Hg),*,mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides disueltos,Plata disuelta (Ag),*,mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides disueltos,Aluminio disuelto,"0,873",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides disueltos,Cobalto disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides disueltos,Cobre disuelto,"0,079",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides disueltos,Arsénico disuelto,**,mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides disueltos,Hierro disuelto,"0,655",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides disueltos,Manganeso disuelto,"2,120",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+407/26,2026-12-11,2026-12-07,14:56,P5 Canal Bombilla (Bidón 5),Metales y metaloides disueltos,Zinc disuelto,"0,023",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Parámetros de terreno,Temperatura,"18,90",°C
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Parámetros de terreno,pH,"8,05",a 25 °C
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Parámetros de terreno,Conductividad,"658,0",µS/cm a 25 °C
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Parámetros de terreno,Oxígeno disuelto (mg/L),"8,23",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Parámetros de terreno,Oxígeno disuelto (% Sat),"93,2",% Sat
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Parámetros de terreno,Turbiedad,"475,0",NTU
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Parámetros de terreno,Alcalinidad total,"91,0",
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Iones mayores,Calcio (Ca²⁺),"105,00",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Iones mayores,Potasio (K⁺),"4,63",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Iones mayores,Magnesio (Mg²⁺),"18,40",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Iones mayores,Sodio (Na⁺),"17,10",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Iones mayores,Cloruro (Cl⁻),"44,6",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Iones mayores,Sulfato (SO₄²⁻),"184,2",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides totales,Aluminio (Al),"12,700",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides totales,Cobalto (Co),"0,028",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides totales,Cobre (Cu),"0,875",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides totales,Arsénico (As),**,mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides totales,Hierro (Fe),"11,100",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides totales,Manganeso (Mn),"2,030",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides totales,Níquel (Ni),"0,018",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides totales,Plomo (Pb),"0,013",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides totales,Zinc (Zn),"0,348",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides totales,Mercurio (Hg),*,mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides disueltos,Plata disuelta (Ag),*,mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides disueltos,Aluminio disuelto,"0,151",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides disueltos,Cobalto disuelto,"0,008",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides disueltos,Cobre disuelto,"0,029",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides disueltos,Arsénico disuelto,**,mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides disueltos,Hierro disuelto,"0,089",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides disueltos,Manganeso disuelto,"1,320",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+407/26,2026-12-11,2026-12-07,15:24,P6 Canal TUC Castillo y Santa Cruz (Bidón 6),Metales y metaloides disueltos,Zinc disuelto,"0,008",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Parámetros de terreno,Temperatura,"19,00",°C
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Parámetros de terreno,pH,"7,70",a 25 °C
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Parámetros de terreno,Conductividad,"1463,0",µS/cm a 25 °C
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Parámetros de terreno,Oxígeno disuelto (mg/L),"8,30",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Parámetros de terreno,Oxígeno disuelto (% Sat),"92,1",% Sat
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Parámetros de terreno,Turbiedad,"811,5",NTU
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Parámetros de terreno,Alcalinidad total,"148,0",
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Iones mayores,Calcio (Ca²⁺),"157,00",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Iones mayores,Potasio (K⁺),"18,60",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Iones mayores,Magnesio (Mg²⁺),"25,80",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Iones mayores,Sodio (Na⁺),"45,70",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Iones mayores,Cloruro (Cl⁻),"181,3",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Iones mayores,Sulfato (SO₄²⁻),"293,6",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides totales,Aluminio (Al),"4,690",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides totales,Cobalto (Co),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides totales,Cobre (Cu),"0,166",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides totales,Arsénico (As),"0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides totales,Hierro (Fe),"4,640",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides totales,Manganeso (Mn),"0,409",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides totales,Níquel (Ni),"0,008",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides totales,Zinc (Zn),"0,060",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides totales,Mercurio (Hg),*,mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides disueltos,Aluminio disuelto,"< 0,030",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides disueltos,Cobalto disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides disueltos,Cobre disuelto,"0,026",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides disueltos,Arsénico disuelto,"0,004",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides disueltos,Hierro disuelto,"< 0,030",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides disueltos,Manganeso disuelto,"0,225",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+408/26,2026-12-16,2026-12-09,10:23,P1- Canal Chinihue (Bidón 9),Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Parámetros de terreno,Temperatura,"20,10",°C
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Parámetros de terreno,pH,"7,80",a 25 °C
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Parámetros de terreno,Conductividad,"1919,0",µS/cm a 25 °C
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Parámetros de terreno,Oxígeno disuelto (mg/L),"3,10",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Parámetros de terreno,Oxígeno disuelto (% Sat),"35,8",% Sat
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Parámetros de terreno,Turbiedad,"159,1",NTU
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Parámetros de terreno,Alcalinidad total,"286,0",
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Iones mayores,Calcio (Ca²⁺),"209,00",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Iones mayores,Potasio (K⁺),"17,40",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Iones mayores,Magnesio (Mg²⁺),"31,50",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Iones mayores,Sodio (Na⁺),"59,20",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Iones mayores,Cloruro (Cl⁻),"235,0",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Iones mayores,Sulfato (SO₄²⁻),"343,1",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides totales,Aluminio (Al),"3,600",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides totales,Cobalto (Co),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides totales,Cobre (Cu),"0,031",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides totales,Arsénico (As),"0,005",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides totales,Hierro (Fe),"3,460",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides totales,Manganeso (Mn),"0,156",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides totales,Zinc (Zn),"0,018",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides totales,Mercurio (Hg),*,mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides disueltos,Aluminio disuelto,"< 0,030",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides disueltos,Cobalto disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides disueltos,Cobre disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides disueltos,Arsénico disuelto,"0,003",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides disueltos,Hierro disuelto,"0,080",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides disueltos,Manganeso disuelto,"0,057",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+408/26,2026-12-16,2026-12-09,10:38,P2-Canal Manresa (Bidón 99),Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Parámetros de terreno,Temperatura,"18,70",°C
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Parámetros de terreno,pH,"8,00",a 25 °C
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Parámetros de terreno,Conductividad,"990,0",µS/cm a 25 °C
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Parámetros de terreno,Oxígeno disuelto (mg/L),"8,30",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Parámetros de terreno,Oxígeno disuelto (% Sat),"92,4",% Sat
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Parámetros de terreno,Turbiedad,"171,8",NTU
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Parámetros de terreno,Alcalinidad total,"128,0",
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Iones mayores,Calcio (Ca²⁺),"116,00",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Iones mayores,Potasio (K⁺),"6,27",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Iones mayores,Magnesio (Mg²⁺),"17,60",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Iones mayores,Sodio (Na⁺),"25,70",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Iones mayores,Cloruro (Cl⁻),"95,0",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Iones mayores,Sulfato (SO₄²⁻),"205,0",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides totales,Aluminio (Al),"7,270",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides totales,Cobalto (Co),"0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides totales,Cobre (Cu),"0,363",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides totales,Arsénico (As),"0,008",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides totales,Hierro (Fe),"6,610",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides totales,Manganeso (Mn),"0,688",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides totales,Níquel (Ni),"0,008",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides totales,Plomo (Pb),"0,006",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides totales,Zinc (Zn),"0,099",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides totales,Mercurio (Hg),*,mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides disueltos,Aluminio disuelto,"0,044",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides disueltos,Cobalto disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides disueltos,Cobre disuelto,"0,038",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides disueltos,Arsénico disuelto,"0,003",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides disueltos,Hierro disuelto,"< 0,030",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides disueltos,Manganeso disuelto,"0,406",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+408/26,2026-12-16,2026-12-09,10:45,P3- Canal San José (Bidón 16),Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Parámetros de terreno,Temperatura,"17,60",°C
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Parámetros de terreno,pH,"7,90",a 25 °C
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Parámetros de terreno,Conductividad,"884,0",µS/cm a 25 °C
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Parámetros de terreno,Oxígeno disuelto (mg/L),"8,00",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Parámetros de terreno,Oxígeno disuelto (% Sat),"86,4",% Sat
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Parámetros de terreno,Turbiedad,"229,8",NTU
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Parámetros de terreno,Alcalinidad total,"115,0",
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Iones mayores,Calcio (Ca²⁺),"104,00",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Iones mayores,Potasio (K⁺),"5,89",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Iones mayores,Magnesio (Mg²⁺),"16,50",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Iones mayores,Sodio (Na⁺),"22,80",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Iones mayores,Cloruro (Cl⁻),"80,5",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Iones mayores,Sulfato (SO₄²⁻),"184,2",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides totales,Aluminio (Al),"7,810",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides totales,Cobalto (Co),"0,008",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides totales,Cobre (Cu),"0,384",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides totales,Arsénico (As),"0,008",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides totales,Hierro (Fe),"7,080",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides totales,Manganeso (Mn),"0,756",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides totales,Níquel (Ni),"0,009",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides totales,Plomo (Pb),"0,006",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides totales,Zinc (Zn),"0,112",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides totales,Mercurio (Hg),*,mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides disueltos,Aluminio disuelto,"0,054",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides disueltos,Cobalto disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides disueltos,Cobre disuelto,"0,041",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides disueltos,Arsénico disuelto,"0,003",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides disueltos,Hierro disuelto,"< 0,030",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides disueltos,Manganeso disuelto,"0,454",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+408/26,2026-12-16,2026-12-09,11:21,P4- Canal Lo Aguirre (Bidón 5),Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Parámetros de terreno,Temperatura,"17,20",°C
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Parámetros de terreno,pH,"7,80",a 25 °C
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Parámetros de terreno,Conductividad,"715,0",µS/cm a 25 °C
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Parámetros de terreno,Oxígeno disuelto (mg/L),"8,40",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Parámetros de terreno,Oxígeno disuelto (% Sat),"91,2",% Sat
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Parámetros de terreno,Turbiedad,"373,0",NTU
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Parámetros de terreno,Alcalinidad total,"95,0",
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Iones mayores,Calcio (Ca²⁺),"91,60",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Iones mayores,Potasio (K⁺),"5,35",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Iones mayores,Magnesio (Mg²⁺),"16,10",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Iones mayores,Sodio (Na⁺),"18,60",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Iones mayores,Cloruro (Cl⁻),"59,9",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Iones mayores,Sulfato (SO₄²⁻),"158,2",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides totales,Aluminio (Al),"13,600",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides totales,Cobalto (Co),"0,013",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides totales,Cobre (Cu),"0,598",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides totales,Arsénico (As),"0,013",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides totales,Hierro (Fe),"12,300",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides totales,Manganeso (Mn),"1,130",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides totales,Níquel (Ni),"0,014",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides totales,Plomo (Pb),"0,011",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides totales,Zinc (Zn),"0,178",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides totales,Mercurio (Hg),*,mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides disueltos,Aluminio disuelto,"0,090",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides disueltos,Cobalto disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides disueltos,Cobre disuelto,"0,035",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides disueltos,Arsénico disuelto,"0,003",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides disueltos,Hierro disuelto,"0,066",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides disueltos,Manganeso disuelto,"0,580",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+408/26,2026-12-16,2026-12-09,11:42,P5- Canal Paico (Bidón 2),Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Parámetros de terreno,Temperatura,"18,00",°C
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Parámetros de terreno,pH,"8,00",a 25 °C
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Parámetros de terreno,Conductividad,"718,0",µS/cm a 25 °C
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Parámetros de terreno,Oxígeno disuelto (mg/L),"8,90",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Parámetros de terreno,Oxígeno disuelto (% Sat),"98,2",% Sat
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Parámetros de terreno,Turbiedad,"337,6",NTU
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Parámetros de terreno,Alcalinidad total,"100,0",
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Iones mayores,Calcio (Ca²⁺),"89,50",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Iones mayores,Potasio (K⁺),"5,55",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Iones mayores,Magnesio (Mg²⁺),"15,70",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Iones mayores,Sodio (Na⁺),"19,00",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Iones mayores,Cloruro (Cl⁻),"60,6",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Iones mayores,Sulfato (SO₄²⁻),"155,6",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides totales,Aluminio (Al),"13,600",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides totales,Cobalto (Co),"0,012",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides totales,Cobre (Cu),"0,532",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides totales,Arsénico (As),"0,011",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides totales,Hierro (Fe),"11,100",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides totales,Manganeso (Mn),"1,050",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides totales,Níquel (Ni),"0,012",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides totales,Plomo (Pb),"0,008",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides totales,Zinc (Zn),"0,154",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides totales,Mercurio (Hg),*,mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides disueltos,Aluminio disuelto,"0,062",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides disueltos,Cobalto disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides disueltos,Cobre disuelto,"0,033",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides disueltos,Arsénico disuelto,"0,003",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides disueltos,Hierro disuelto,"0,038",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides disueltos,Manganeso disuelto,"0,577",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+408/26,2026-12-16,2026-12-09,11:56,P6- Canal San Miguel (Bidón 10),Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Parámetros de terreno,Temperatura,"18,20",°C
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Parámetros de terreno,pH,"8,00",a 25 °C
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Parámetros de terreno,Conductividad,"548,0",µS/cm a 25 °C
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Parámetros de terreno,Oxígeno disuelto (mg/L),"8,30",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Parámetros de terreno,Oxígeno disuelto (% Sat),"92,3",% Sat
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Parámetros de terreno,Turbiedad,"381,6",NTU
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Parámetros de terreno,Alcalinidad total,"75,0",
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Iones mayores,Calcio (Ca²⁺),"74,30",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Iones mayores,Potasio (K⁺),"5,06",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Iones mayores,Magnesio (Mg²⁺),"14,60",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Iones mayores,Sodio (Na⁺),"13,90",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Iones mayores,Cloruro (Cl⁻),"37,1",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Iones mayores,Sulfato (SO₄²⁻),"142,9",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides totales,Aluminio (Al),"17,300",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides totales,Cobalto (Co),"0,013",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides totales,Cobre (Cu),"0,622",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides totales,Arsénico (As),"0,013",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides totales,Hierro (Fe),"13,500",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides totales,Manganeso (Mn),"1,190",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides totales,Níquel (Ni),"0,014",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides totales,Plomo (Pb),"0,010",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides totales,Zinc (Zn),"0,182",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides totales,Mercurio (Hg),*,mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides disueltos,Aluminio disuelto,"0,282",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides disueltos,Cobalto disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides disueltos,Cobre disuelto,"0,036",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides disueltos,Arsénico disuelto,"0,004",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides disueltos,Hierro disuelto,"0,214",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides disueltos,Manganeso disuelto,"0,633",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+408/26,2026-12-16,2026-12-09,12:27,P7 - Canal Romero (Bidón 18),Metales y metaloides disueltos,Zinc disuelto,"0,008",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Temperatura,"10,20",°C
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,pH,"7,20",a 25 °C
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Conductividad,"275,6",µS/cm a 25 °C
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,90",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Oxígeno disuelto (% Sat),"98,8",% Sat
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Turbiedad,"90,5",NTU
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Alcalinidad total,"23,0",
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Iones mayores,Calcio (Ca²⁺),"29,80",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Iones mayores,Potasio (K⁺),"1,47",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Iones mayores,Magnesio (Mg²⁺),"10,20",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Iones mayores,Sodio (Na⁺),"3,80",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Iones mayores,Cloruro (Cl⁻),"6,7",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Iones mayores,Sulfato (SO₄²⁻),"87,1",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Aluminio (Al),"6,330",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Cobalto (Co),"0,028",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Cobre (Cu),"1,570",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Arsénico (As),"0,006",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Hierro (Fe),"3,580",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Manganeso (Mn),"1,460",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Níquel (Ni),"0,019",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Zinc (Zn),"0,376",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Mercurio (Hg),*,mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Aluminio disuelto,"0,102",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Cobalto disuelto,"0,026",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Cobre disuelto,"0,155",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Arsénico disuelto,"0,002",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Hierro disuelto,"0,032",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Manganeso disuelto,"1,340",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Níquel disuelto,"0,015",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+411-A/26,2026-12-17,2026-12-10,11:35,RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Zinc disuelto,"0,230",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Parámetros de terreno,Temperatura,"7,80",°C
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Parámetros de terreno,pH,"5,10",a 25 °C
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Parámetros de terreno,Conductividad,"630,0",µS/cm a 25 °C
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,70",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Parámetros de terreno,Oxígeno disuelto (% Sat),"97,9",% Sat
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Parámetros de terreno,Turbiedad,"40,5",NTU
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Parámetros de terreno,Alcalinidad total,"7,0",
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Iones mayores,Calcio (Ca²⁺),"44,40",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Iones mayores,Potasio (K⁺),"2,14",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Iones mayores,Magnesio (Mg²⁺),"33,60",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Iones mayores,Sodio (Na⁺),"7,84",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Iones mayores,Cloruro (Cl⁻),"25,3",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Iones mayores,Sulfato (SO₄²⁻),"264,9",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Aluminio (Al),"10,200",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Cadmio (Cd),"0,009",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Cobalto (Co),"0,113",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Cobre (Cu),"5,520",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Arsénico (As),"0,006",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Hierro (Fe),"2,370",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Manganeso (Mn),"5,550",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Níquel (Ni),"0,067",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Plomo (Pb),"0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Zinc (Zn),"1,620",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Mercurio (Hg),*,mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Aluminio disuelto,"3,190",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Cadmio disuelto,"0,009",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Cobalto disuelto,"0,106",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Cobre disuelto,"4,880",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Arsénico disuelto,"0,001",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Hierro disuelto,"0,108",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Manganeso disuelto,"5,430",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Níquel disuelto,"0,058",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+412-A/26,2026-12-17,2026-12-10,10:30,Río San Francisco antes de Estero Yerba Loca,Metales y metaloides disueltos,Zinc disuelto,"1,540",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Parámetros de terreno,Temperatura,"8,20",°C
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Parámetros de terreno,pH,"6,20",a 25 °C
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Parámetros de terreno,Conductividad,"318,9",µS/cm a 25 °C
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,90",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Parámetros de terreno,Oxígeno disuelto (% Sat),"98,8",% Sat
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Parámetros de terreno,Turbiedad,"42,6",NTU
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Parámetros de terreno,Alcalinidad total,"6,0",
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Iones mayores,Calcio (Ca²⁺),"44,30",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Iones mayores,Potasio (K⁺),"1,27",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Iones mayores,Magnesio (Mg²⁺),"6,62",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Iones mayores,Sodio (Na⁺),"2,34",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Iones mayores,Cloruro (Cl⁻),"3,0",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Iones mayores,Sulfato (SO₄²⁻),"137,3",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides totales,Aluminio (Al),"4,590",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides totales,Cobalto (Co),"0,022",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides totales,Cobre (Cu),"3,000",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides totales,Arsénico (As),"0,004",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides totales,Hierro (Fe),"2,400",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides totales,Manganeso (Mn),"0,541",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides totales,Níquel (Ni),"0,016",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides totales,Zinc (Zn),"0,139",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides totales,Mercurio (Hg),*,mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides disueltos,Aluminio disuelto,"0,039",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides disueltos,Cobalto disuelto,"0,022",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides disueltos,Cobre disuelto,"2,110",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides disueltos,Arsénico disuelto,"0,002",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides disueltos,Hierro disuelto,"< 0,030",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides disueltos,Manganeso disuelto,"0,493",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides disueltos,Níquel disuelto,"0,014",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+412-A/26,2026-12-17,2026-12-10,10:50,Estero Yerba Loca antes de junta Río San Francisco,Metales y metaloides disueltos,Zinc disuelto,"0,136",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Parámetros de terreno,Temperatura,"9,50",°C
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Parámetros de terreno,pH,"7,40",a 25 °C
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Parámetros de terreno,Conductividad,"100,7",µS/cm a 25 °C
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,90",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Parámetros de terreno,Oxígeno disuelto (% Sat),"98,8",% Sat
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Parámetros de terreno,Turbiedad,"53,2",NTU
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Parámetros de terreno,Alcalinidad total,"32,0",
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Iones mayores,Calcio (Ca²⁺),"15,20",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Iones mayores,Potasio (K⁺),"0,78",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Iones mayores,Magnesio (Mg²⁺),"2,35",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Iones mayores,Sodio (Na⁺),"2,05",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Iones mayores,Cloruro (Cl⁻),"1,2",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Iones mayores,Sulfato (SO₄²⁻),"10,3",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides totales,Aluminio (Al),"3,360",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides totales,Cadmio (Cd),"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides totales,Cobalto (Co),"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides totales,Cobre (Cu),"0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides totales,Arsénico (As),"0,004",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides totales,Hierro (Fe),"2,730",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides totales,Manganeso (Mn),"0,113",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides totales,Molibdeno (Mo),"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides totales,Zinc (Zn),"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides totales,Mercurio (Hg),*,mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides totales,Selenio (Se),"< 0,001",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Aluminio disuelto,"< 0,030",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Cadmio disuelto,"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Cobalto disuelto,"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Cromo disuelto,"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Cobre disuelto,"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Arsénico disuelto,"0,001",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Hierro disuelto,"< 0,030",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Manganeso disuelto,"0,011",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Molibdeno disuelto,"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L

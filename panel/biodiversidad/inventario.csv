@@ -1,0 +1,632 @@
+﻿nombre_cientifico_o_grupo;nombre_comun;grupo;orden_si_consta;Mapocho;Humedal_del_Maipo;Litoral;localidad_especifica;puntos_AGA_Mapocho;otra_denominacion;fuentes
+Geranoaetus melanoleucus;Águila mora;Aves;;sí;sí;;;1;;r5,e5
+Anairetes parulus;Cachudito;Aves;;sí;sí;;;3;;r5,e5,e4
+Falco sparverius;Cernícalo;Aves;;sí;sí;;;1,4;;r5,e5,e4
+Callipepla californica;Codorniz;Aves;;sí;sí;;;6,7;;r5,e5,e4
+Lessonia rufa;Colegial;Aves;;sí;sí;;;8;;r5,e5,e4
+Troglodytes aedon;Chercán;Aves;;sí;sí;;;1,2,3,4,5,6,7,8,9;;r5,e5,e4
+Zonotrichia capensis;Chincol;Aves;;sí;sí;;;1,2,3,4,5,6,7,8;;r5,e5,e4
+Sicalis luteola;Chirihue;Aves;;sí;sí;;;3,4,5,6,7,8,9;;r5,e5,e4
+Elaenia albiceps;Fío-fío;Aves;;sí;sí;;;1,3,4,5,6;;r5,e5,e4
+Egretta thula;Garza chica;Aves;;sí;sí;;;8,9;;r5,e5,e4
+Ardea cocoi;Garza cuca;Aves;;sí;sí;;;9;;r5,e5,e4
+Ardea alba;Garza grande;Aves;;sí;sí;;;9;;r5,e5,e4
+Larus dominicanus;Gaviota dominicana;Aves;;sí;sí;;;3;;r5,e5,e4
+Tachycineta leucopyga;Golondrina chilena;Aves;;sí;sí;;;3,4,7,8,9;Tachycineta meyeni;r5,e5,e4
+Pygochelidon cyanoleuca;Golondrina de dorso negro;Aves;;sí;sí;;;3,8,9;;r5,e4
+Passer domesticus;Gorrión;Aves;;sí;sí;;;5;;r5,e5,e4
+Nycticorax nycticorax;Huairavo;Aves;;sí;sí;;;9;;r5,e5,e4
+Coragyps atratus;Jote de cabeza negra;Aves;;sí;sí;;;9;;r5,e5,e4
+Leistes loyca;Loica;Aves;;sí;sí;;;5,8;Sturnella loyca;r5,e5,e4
+Columba livia;Paloma doméstica;Aves;;sí;sí;;;2,3,4,8,9;;r5,e5
+Spatula cyanoptera;Pato colorado;Aves;;sí;sí;;;9;Anas cyanoptera;r5,e5,e4
+Anas georgica;Pato jergón grande;Aves;;sí;sí;;;9;;r5,e5,e4
+Sephanoides sephaniodes;Picaflor chico;Aves;;sí;sí;;;1;;r5,e5,e4
+Tringa flavipes;Pitotoy chico;Aves;;sí;sí;;;9;;r5,e5,e4
+Vanellus chilensis;Queltehue;Aves;;sí;sí;;;2,6,7,8,9;;r5,e5,e4
+Leptasthenura aegithaloides;Tijeral;Aves;;sí;sí;;;3;;r5,e5,e4
+Milvago chimango;Tiuque;Aves;;sí;sí;;;4,7,8,9;Daptrius chimango;r5,e5,e4
+Curaeus curaeus;Tordo;Aves;;sí;sí;;;1,5,7,8,9;;r5,e5,e4
+Zenaida auriculata;Tórtola;Aves;;sí;sí;;;1,2,3,4,5,7,8,9;;r5,e5,e4
+Columbina picui;Tortolita cuyana;Aves;;sí;sí;;;6;;r5,e5,e4
+Agelasticus thilius;Trile;Aves;;sí;sí;;;2,6,7,8,9;Agelaius thilius;r5,e5,e4
+Turdus falcklandii;Zorzal;Aves;;sí;sí;;;2,3,4,5,6;Turdus falklandii;r5,e5,e4
+Acacia dealbata;Aromo australiano;Plantas;;sí;;;;1;;r1
+Aristotelia chilensis;Maqui;Plantas;;sí;;;;1;;r1
+Arundo donax;Caña común;Plantas;;sí;;;;3,5,6,7;;r1
+Baccharis salicifolia;Chilca;Plantas;;sí;sí;;;1,2,4,9;;r1,e43
+Carduus pycnocephalus;Cardo;Plantas;;sí;sí;;;1,6,8,9;Carduus pycnocephallus;r1,e43
+Dysphania ambrosioides;Paico;Plantas;;sí;;;;2,5,7;Chenopodium ambrossoides;r1
+Convolvulus arvensis;Correhuela;Plantas;;sí;sí;;;4,5;;r1,e43
+Cortaderia araucana;Cortadera;Plantas;;sí;;;;4,5;;r1
+Cortaderia rudiuscula;Cortadera;Plantas;;sí;;;;1,3;;r1
+Cotula coronopifolia;Botón de oro;Plantas;;sí;sí;;;8,9;;r1,e43,marsh
+Cynodon dactylon;Pasto bermuda;Plantas;;sí;sí;;;1,2,6;;r1,e43
+Cyperus eragrostis;Cortadera;Plantas;;sí;;;;7;;r1
+Eschscholzia californica;Dedal de oro;Plantas;;sí;sí;;;2,8,9;Eischolzia californica;r1,e43
+Erodium cicutarium;Alfilerillo;Plantas;;sí;sí;;;3;;r1,e43
+Eucalyptus globulus;Eucalipto;Plantas;;sí;sí;;;1;;r1,e43
+Galega officinalis;Galega;Plantas;;sí;sí;;;4,5,9;;r1,e43
+Galium aparine;Lengua de gato;Plantas;;sí;;;;6;;r1
+Holcus lanatus;Pasto miel;Plantas;;sí;;;;7;;r1
+Hordeum murinum;Cebadilla;Plantas;;sí;sí;;;6,7;;r1,e43
+Hydrocotyle ranunculoides;Sombrerito de agua;Plantas;;sí;sí;;;9;;r1,e43
+Juncus effusus;Junco;Plantas;;sí;;;;1;;r1
+Lactuca virosa;Lechuga silvestre;Plantas;;sí;;;;5,8;;r1
+Nasturtium officinale;Berro;Plantas;;sí;;;;7,9;;r1
+Nicotiana glauca;Palqui inglés;Plantas;;sí;sí;;;4,5;;r1,e43
+Polygonum persicaria;Duraznillo;Plantas;;sí;;;;2;;r1
+Polypogon australis;Cola de zorro;Plantas;;sí;;;;1;;r1
+Raphanus raphanistrum;Rábano silvestre;Plantas;;sí;sí;;;7,8,9;;r1,e43
+Rubus constrictus;Zarzamora;Plantas;;sí;;;;1;;r1
+Rumex crispus;Romaza;Plantas;;sí;sí;;;2;;r1,e43
+Salix humboldtiana;Sauce chileno;Plantas;;sí;;;;3,4,5,6,8;;r1
+Sisymbrium officinale;Erísimo;Plantas;;sí;;;;2,6,8,9;;r1
+Sonchus asper;Ñilhue;Plantas;;sí;;;;2,4;;r1
+Tanacetum parthenium;Artemisa;Plantas;;sí;;;;1;;r1
+Taraxacum officinale;Diente de león;Plantas;;sí;sí;;;3;;r1,e43
+Tessaria absinthioides;Brea;Plantas;;sí;sí;;;3,5,9;;r1,e43
+Veronica anagallis-aquatica;Verónica acuática;Plantas;;sí;sí;;;7,8,9;;r1,e43
+Achnanthidium gracillimum;;Algas;;sí;;;;6;;r2
+Achnanthidium helveticum;;Algas;;sí;;;;3,5,6,8,9;;r2
+Achnanthidium minutissimum;;Algas;;sí;;;;1,2,3,4,5,6,8,9;;r2
+Achnanthidium rivulare;;Algas;;sí;;;;9;;r2
+Achnanthidium sp.;;Algas;;sí;;;;1,2,3,6,7,8,9;;r2
+Adlafia minuscula;;Algas;;sí;;;;7,9;;r2
+Amphora copulata;;Algas;;sí;;;;9;;r2
+Berkella linearis;;Algas;;sí;;;;4;;r2
+Caloneis bacillum;;Algas;;sí;;;;3,4,6;;r2
+Caloneis sp.;;Algas;;sí;;;;3,5,6,9;;r2
+Cocconeis euglypta;;Algas;;sí;;;;1,3,6;;r2
+Craticula cuspidata;;Algas;;sí;;;;9;;r2
+Cyclotella meneghiniana;;Algas;;sí;;;;6,8,9;;r2
+Cyclotella ocellata;;Algas;;sí;;;;3,5,6,9;;r2
+Cyclotella sp.;;Algas;;sí;;;;3;;r2
+Cymbella affinis;;Algas;;sí;;;;3,4;;r2
+Cymbella aspera;;Algas;;sí;;;;3;;r2
+Cymbella compacta;;Algas;;sí;;;;9;;r2
+Cymbella helvetica;;Algas;;sí;;;;2,3,6;;r2
+Denticula sp.;;Algas;;sí;;;;1;;r2
+Denticula subtilis;;Algas;;sí;;;;5;;r2
+Diadesmis confervacea;;Algas;;sí;;;;6;;r2
+Diatoma moniliformis;;Algas;;sí;;;;1,2,3,4,5,6;;r2
+Diatoma vulgaris;;Algas;;sí;;;;3;;r2
+Distrionella sp.;;Algas;;sí;;;;3;;r2
+Encyonema caespitosum;;Algas;;sí;;;;3;;r2
+Encyonema leibleinii;;Algas;;sí;;;;3;;r2
+Encyonema minutum;;Algas;;sí;;;;1,2,3,4,6,9;;r2
+Encyonema silesiacum;;Algas;;sí;;;;1,2;;r2
+Encyonema sp.;;Algas;;sí;;;;1,4,5;;r2
+Encyonema ventricosum;;Algas;;sí;;;;5;;r2
+Eunotia sp.;;Algas;;sí;;;;3;;r2
+Fragilaria capucina;;Algas;;sí;;;;2,3,6;;r2
+Fragilaria sp.;;Algas;;sí;;;;3,4;;r2
+Gomphoneis minuta;;Algas;;sí;;;;3;;r2
+Gomphonema angustatum;;Algas;;sí;;;;6;;r2
+Gomphonema angustum;;Algas;;sí;;;;1;;r2
+Gomphonema augur;;Algas;;sí;;;;1,8,9;;r2
+Gomphonema olivaceum;;Algas;;sí;;;;3,4,5,6;;r2
+Gomphonema pseudoaugur;;Algas;;sí;;;;3,8,9;;r2
+Gomphonema spp.;;Algas;;sí;;;;2,3,9;;r2
+Halamphora veneta;;Algas;;sí;;;;3;;r2
+Hannaea arcus;;Algas;;sí;;;;2,3,6,9;;r2
+Hantzschia amphioxys;;Algas;;sí;;;;9;;r2
+Luticola goeppertiana;;Algas;;sí;;;;6,9;;r2
+Luticola sp.;;Algas;;sí;;;;1;;r2
+Mayamaea atomus;;Algas;;sí;;;;1,3,5,6,7,9;;r2
+Melosira varians;;Algas;;sí;;;;9;;r2
+Navicula cryptotenella;;Algas;;sí;;;;2,8,9;;r2
+Navicula gregaria;;Algas;;sí;;;;3,5,6,7;;r2
+Navicula sp.;;Algas;;sí;;;;2,8;;r2
+Navicula veneta;;Algas;;sí;;;;1,6,7,8,9;;r2
+Navicula viridula;;Algas;;sí;;;;3,4,5,6;;r2
+Nitzschia dissipata;;Algas;;sí;;;;2,3,4,5,6;;r2
+Nitzschia latens;;Algas;;sí;;;;6;;r2
+Nitzschia spp.;;Algas;;sí;;;;1,2,3,4,5,6,7,8,9;;r2
+Pinnularia spp.;;Algas;;sí;;;;9;;r2
+Planothidium delicatulum;;Algas;;sí;;;;1,9;;r2
+Planothidium lanceolatum;;Algas;;sí;;;;6,9;;r2
+Planothidium spp.;;Algas;;sí;;;;2,5,6,7,8,9;;r2
+Pseudostaurosira brevistriata;;Algas;;sí;;;;1,2,3,6,7,9;;r2
+Pseudostaurosira sp.;;Algas;;sí;;;;4,7;;r2
+Pseudostaurosira trainorii;;Algas;;sí;;;;7;;r2
+Reimeria sinuata;;Algas;;sí;;;;3,5,6;;r2
+Rhoicosphenia abbreviata;;Algas;;sí;;;;2,3;;r2
+Staurosira sp.;;Algas;;sí;;;;2,7,9;;r2
+Staurosira venter;;Algas;;sí;;;;2;;r2
+Staurosirella pinnata;;Algas;;sí;;;;2;;r2
+Staurosirella sp.;;Algas;;sí;;;;5;;r2
+Surirella angusta;;Algas;;sí;;;;6;;r2
+Surirella roba;;Algas;;sí;;;;1,3,4,5,6;;r2
+Ulnaria ulna;;Algas;;sí;;;;2,3,6;;r2
+Acari indet.;Ácaros;Otros invertebrados;;sí;;;;2;;r3
+Poduridae indet.;Colémbolos;Otros invertebrados;;sí;;;;7,8;;r3
+Elmidae indet.;Escarabajos acuáticos;Insectos;;sí;;;;1;;r3
+Chironomidae indet.;Quironómidos;Insectos;;sí;;;;1,2,3,4,5,6,7,8,9;;r3
+Dolichopodidae indet.;Moscas de patas largas;Insectos;;sí;;;;4;;r3
+Andesiops sp.;Efímeras;Insectos;;sí;;;;1,2;;r3
+Smicridea sp.;Tricópteros;Insectos;;sí;;;;1;;r3
+Hyalella sp.;Anfípodos;Otros invertebrados;;sí;;;;9;;r3
+Physa sp.;Caracoles de agua dulce;Otros invertebrados;;sí;;;;9;;r3
+Hirudinea indet.;Sanguijuelas;Otros invertebrados;;sí;;;;9;;r3
+Lumbriculidae indet.;Lombrices acuáticas;Otros invertebrados;;sí;;;;1,4,6,7,8;;r3
+Nais sp.;Gusanos acuáticos;Otros invertebrados;;sí;;;;1,3,5,8,9;;r3
+Trichomycterus areolatus;Bagrecito;Peces;;sí;sí;;;8,9;;r4,paper,mma,e12
+Jenynsia multidentata;Madrecita;Peces;;sí;;;;8,9;;r4
+Cyprinus carpio;Carpa;Peces;;sí;sí;;;7;;r4,e12
+Basilichthys australis;Pejerrey chileno;Peces;;sí;;;;;;r0,mma
+Gambusia affinis;Gambusia;Peces;;sí;;;;;;r0
+Canis familiaris;Perro;Mamíferos;;sí;sí;;;1,2;Canis lupus;r6,e13
+Equus caballus;Caballo;Mamíferos;;sí;sí;;;9;Equus ferus;r6,e13
+Myocastor coypus;Coipo;Mamíferos;;sí;sí;;;;;r0,e13
+Liolaemus tenuis;Lagartija esbelta;Reptiles;;sí;sí;;;3;;r7,e11
+Colubridae indet.;Culebra;Reptiles;;sí;;;;3,7;;r7
+Liolaemus lemniscatus;Lagartija lemniscata;Reptiles;;sí;sí;;;;;r0,e11
+Philodryas chamissonis;Culebra de cola larga;Reptiles;;sí;sí;;;;;mma,e11
+Calyptocephalella gayi;Rana chilena;Anfibios;;sí;sí;;;;;mma,e11
+Cygnus melancoryphus;Cisne de cuello negro;Aves;;sí;sí;;;;;vit,e5,e4
+Merganetta armata;Pato cortacorrientes;Aves;;sí;;;;;;vit
+Bubo magellanicus;Tucúquere;Aves;;sí;;;;;;vit
+Parabuteo unicinctus;Peuco;Aves;;sí;sí;;;;;vit,e5,e4
+Tachuris rubrigastra;Sietecolores;Aves;;sí;sí;;;;;vit,e5,e4
+Spatula platalea;Pato cuchara;Aves;;sí;sí;;;;;vit,e5,e4
+Nothoprocta perdicaria;Perdiz chilena;Aves;;;sí;;;;;e5
+Coscoroba coscoroba;Cisne coscoroba;Aves;;;sí;;;;;e5,e4
+Chloephaga poliocephala;Canquén;Aves;;;sí;;;;;e5
+Anas flavirostris;Pato jergón chico;Aves;;;sí;;;;;e5,e4
+Anas bahamensis;Pato gargantillo;Aves;;;sí;;;;;e5,e4
+Heteronetta atricapilla;Pato rinconero;Aves;;;sí;;;;;e5
+Oxyura vittata;Pato rana de pico delgado;Aves;;;sí;;;;;e5
+Oxyura ferruginea;Pato rana de pico grueso;Aves;;;sí;;;;;e5
+Spatula versicolor;Pato capuchino;Aves;;;sí;;;;;e5,e4
+Mareca sibilatrix;Pato real;Aves;;;sí;;;;;e5,e4
+Rollandia rolland;Pimpollo;Aves;;;sí;;;;;e5,e4
+Podiceps occipitalis;Blanquillo;Aves;;;sí;;;;;e5
+Podiceps major;Huala;Aves;;;sí;;;;;e5
+Podilymbus podiceps;Picurio;Aves;;;sí;;;;;e5
+Phoenicopterus chilensis;Flamenco chileno;Aves;;;sí;;;;;e5
+Sula variegata;Piquero;Aves;;;sí;sí;;;;e5,bay
+Sula nebouxii;Piquero de patas azules;Aves;;;sí;;;;;e5
+Nannopterum brasilianum;Cormorán yeco;Aves;;;sí;;;;Phalacrocorax brasilianus;e5
+Leucocarbo bougainvillii;Cormorán guanay;Aves;;;sí;sí;;;Phalacrocorax bougainvillii;e5,bay
+Phalacrocorax gaimardi;Lile;Aves;;;sí;sí;;;;e5,bay
+Pelecanus thagus;Pelícano;Aves;;;sí;sí;;;;e5,shorebird,plan
+Ardea ibis;Garza boyera;Aves;;;sí;;;;Bubulcus ibis;e5,e4
+Ixobrychus involucris;Huairavillo;Aves;;;sí;;;;;e5
+Plegadis chihi;Cuervo de pantano;Aves;;;sí;;;;;e5,e4
+Theristicus melanopis;Bandurria;Aves;;;sí;;;;;e5,e4
+Cathartes aura;Jote de cabeza colorada;Aves;;;sí;;;;;e5,e4
+Elanus leucurus;Bailarín;Aves;;;sí;;;;;e5,e4
+Circus cinereus;Vari;Aves;;;sí;;;;;e5,e4
+Accipiter bicolor;Peuquito;Aves;;;sí;;;;;e5
+Geranoaetus polyosoma;Aguilucho;Aves;;;sí;;;;;e5,e4
+Pardirallus sanguinolentus;Pidén;Aves;;;sí;;;;;e5,e4
+Fulica leucoptera;Tagua chica;Aves;;;sí;;;;;e5,e4
+Porphyriops melanops;Taguita;Aves;;;sí;;;;;e5,e4
+Fulica rufifrons;Tagua de frente roja;Aves;;;sí;;;;;e5,e4
+Fulica armillata;Tagua común;Aves;;;sí;;;;;e5,e4
+Pluvialis dominica;Chorlo dorado;Aves;;;sí;;;;;e5
+Pluvialis squatarola;Chorlo ártico;Aves;;;sí;sí;;;;e5,e4,plan
+Charadrius semipalmatus;Chorlo semipalmado;Aves;;;sí;;;;;e5,e4
+Anarhynchus nivosus;Chorlo nevado;Aves;;;sí;sí;;;Charadrius nivosus;e5,plan
+Anarhynchus collaris;Chorlo de collar;Aves;;;sí;sí;;;Charadrius collaris;e5,e4,plan
+Charadrius falklandicus;Chorlo de doble collar;Aves;;;sí;sí;;;;e5,plan
+Zonibyx modestus;Chorlo chileno;Aves;;;sí;sí;;;Charadrius modestus;e5,e4,plan
+Haematopus palliatus;Pilpilén común;Aves;;;sí;sí;;;;e5,shorebird,plan
+Himantopus mexicanus;Perrito;Aves;;;sí;sí;;;;e5,e4,plan
+Gallinago magellanica;Becacina;Aves;;;sí;;;;Gallinago paraguaiae;e5,e4
+Limosa haemastica;Zarapito de pico recto;Aves;;;sí;;;;;e5,e4
+Numenius phaeopus;Zarapito;Aves;;;sí;sí;;;;e5,e4,shorebird
+Tringa melanoleuca;Pitotoy grande;Aves;;;sí;;;;;e5,e4
+Tringa semipalmata;Playero grande;Aves;;;sí;;;;;e5,e4
+Arenaria interpres;Playero vuelvepiedras;Aves;;;sí;;;;;e5,e4
+Calidris virgata;Playero de las rompientes;Aves;;;sí;;;;;e5
+Calidris canutus;Playero ártico;Aves;;;sí;;;;;e5,e4
+Calidris alba;Playero blanco;Aves;;;sí;sí;;;;e5,shorebird
+Calidris pusilla;Playero semipalmado;Aves;;;sí;;;;;e5,e4
+Calidris mauri;Playero occidental;Aves;;;sí;;;;;e5,e4
+Calidris minutilla;Playero enano;Aves;;;sí;;;;;e5
+Calidris bairdii;Playero de Baird;Aves;;;sí;;;;;e5,e4
+Calidris melanotos;Playero pectoral;Aves;;;sí;;;;;e5,e4
+Calidris himantopus;Playero de patas largas;Aves;;;sí;;;;;e5
+Phalaropus tricolor;Pollito de mar tricolor;Aves;;;sí;;;;;e5,e4
+Phalaropus fulicarius;Pollito de mar rojizo;Aves;;;sí;;;;;e5
+Thinocorus rumicivorus;Perdicita;Aves;;;sí;;;;;e5
+Nycticryphes semicollaris;Becacina pintada;Aves;;;sí;;;;;e5
+Chroicocephalus serranus;Gaviota andina;Aves;;;sí;sí;;;;e5,plan
+Chroicocephalus maculipennis;Gaviota cahuil;Aves;;;sí;;;;;e5,e4
+Leucophaeus modestus;Gaviota garuma;Aves;;;sí;sí;;;Larus modestus;e5,plan,bay
+Leucophaeus pipixcan;Gaviota de Franklin;Aves;;;sí;sí;;;;e5,e4,shorebird,plan
+Onychoprion fuscatus;Gaviotín apizarrado;Aves;;;sí;;;;;e5
+Larosterna inca;Gaviotín monja;Aves;;;sí;sí;;;;e5,bay
+Sterna hirundinacea;Gaviotín sudamericano;Aves;;;sí;sí;;;;e5,e4,shorebird
+Sterna trudeaui;Gaviotín piquerito;Aves;;;sí;;;;;e5,e4
+Thalasseus elegans;Gaviotín elegante;Aves;;;sí;sí;;;;e5,shorebird,plan
+Thalasseus sandvicensis;Gaviotín Sandwich;Aves;;;sí;;;;;e5
+Rynchops niger;Rayador;Aves;;;sí;sí;;;;e5,e4,shorebird,plan
+Patagioenas araucana;Torcaza;Aves;;;sí;;;;;e5,e4
+Zenaida meloda;Paloma de alas blancas;Aves;;;sí;;;;;e5,e4
+Tyto alba;Lechuza;Aves;;;sí;;;;;e5
+Glaucidium nana;Chuncho;Aves;;;sí;;;;;e5
+Athene cunicularia;Pequén;Aves;;;sí;;;;;e5
+Asio flammeus;Nuco;Aves;;;sí;;;;;e5
+Systellura longirostris;Gallina ciega;Aves;;;sí;;;;;e5
+Patagona gigas;Picaflor gigante;Aves;;;sí;;;;;e5,e4
+Dryobates lignarius;Carpinterito;Aves;;;sí;;;;;e5,e4
+Falco femoralis;Halcón perdiguero;Aves;;;sí;;;;;e5,e4
+Falco peregrinus;Halcón peregrino;Aves;;;sí;;;;;e5,e4
+Myiopsitta monachus;Cotorra argentina;Aves;;;sí;;;;;e5,e4
+Scytalopus fuscus;Churrín del norte;Aves;;;sí;;;;;e5,e4
+Geositta cunicularia;Minero común;Aves;;;sí;;;;;e5
+Phleocryptes melanops;Trabajador;Aves;;;sí;;;;;e5,e4
+Upucerthia saturatior;Bandurrilla;Aves;;;sí;;;;;e5,e4
+Cinclodes fuscus;Churrete acanelado;Aves;;;sí;;;;;e5,e4
+Cinclodes oustaleti;Churrete chico;Aves;;;sí;;;;;e5
+Cinclodes patagonicus;Churrete común;Aves;;;sí;;;;;e5,e4
+Cinclodes nigrofumosus;Churrete costero;Aves;;;sí;;;;;e5
+Aphrastura spinicauda;Rayadito común;Aves;;;sí;;;;;e5,e4
+Asthenes anthoides;Canastero del sur;Aves;;;sí;;;;;e5,e4
+Pseudasthenes humicola;Canastero;Aves;;;sí;;;;;e5,e4
+Pseudocolopteryx citreola;Pájaro amarillo;Aves;;;sí;;;;;e5,e4
+Hymenops perspicillatus;Run run;Aves;;;sí;;;;;e5,e4
+Muscisaxicola maclovianus;Dormilona tontita;Aves;;;sí;;;;;e5
+Agriornis lividus;Mero;Aves;;;sí;;;;;e5,e4
+Pyrope pyrope;Diucón;Aves;;;sí;;;;Xolmis pyrope;e5,e4
+Colorhamphus parvirostris;Viudita;Aves;;;sí;;;;;e5,e4
+Phytotoma rara;Rara;Aves;;;sí;;;;;e5,e4
+Riparia riparia;Golondrina barranquera;Aves;;;sí;;;;;e5
+Hirundo rustica;Golondrina bermeja;Aves;;;sí;;;;;e5,e4
+Cistothorus platensis;Chercán de la vega;Aves;;;sí;;;;;e5,e4
+Mimus thenca;Tenca común;Aves;;;sí;;;;;e5,e4
+Mimus patagonicus;Tenca patagónica;Aves;;;sí;;;;;e5
+Mimus triurus;Tenca de alas blancas;Aves;;;sí;;;;;e5,e4
+Anthus correndera;Bailarín chico;Aves;;;sí;;;;;e5,e4
+Phrygilus gayi;Cometocino de gay;Aves;;;sí;;;;;e5,e4
+Rhopospina fruticeti;Yal;Aves;;;sí;;;;;e5
+Phrygilus andinus;Platero;Aves;;;sí;;;;;e5
+Diuca diuca;Diuca;Aves;;;sí;;;;;e5,e4
+Molothrus bonariensis;Mirlo;Aves;;;sí;;;;;e5,e4
+Spinus barbatus;Jilguero;Aves;;;sí;;;;;e5,e4
+Laterallus jamaicensis;Pidencito;Aves;;;sí;;;;;e4
+Porzana spiloptera;Burrito negruzco;Aves;;;sí;;;;;e4
+Caracara plancus;Traro;Aves;;;sí;;;;;e4
+Turdus amaurochalinus;Zorzal chalchalero;Aves;;;sí;;;;;e4
+Rhinella arunco;Sapo de rulo;Anfibios;;;sí;;;;;e11
+Pleurodema thaul;Sapito de cuatro ojos;Anfibios;;;sí;;;;;e11
+Xenopus laevis;Sapo africano;Anfibios;;;sí;;;;;e11
+Tachymenis chilensis;Culebra de cola corta;Reptiles;;;sí;;;;;e11
+Liolaemus chiliensis;Lagarto chileno;Reptiles;;;sí;;;;;e11
+Liolaemus fuscus;Lagartija oscura;Reptiles;;;sí;;;;;e11
+Liolaemus nitidus;Lagarto nítido;Reptiles;;;sí;;;;;e11
+Liolaemus zapallarensis;Lagarto de Zapallar;Reptiles;;;sí;;;;;e11
+Acipenser transmontanus;Esturión blanco;Peces;;;sí;;;;;e12
+Basilichthys microlepidotus;Pejerrey del norte;Peces;;;sí;;;;;e12
+Odontesthes brevianalis;Cauque del norte;Peces;;;sí;;;;;e12
+Odontesthes mauleanum;Cauque del Maule;Peces;;;sí;;;;;e12
+Cheirodon interruptus;Mojarrita;Peces;;;sí;;;;;e12
+Cheirodon pisciculus;Pocha;Peces;;;sí;;;;;e12
+Carassius carassius;Carpín;Peces;;;sí;;;;;e12
+Tinca tinca;Tenca;Peces;;;sí;;;;;e12
+Cnesterodon decemmaculatus;Gambusia manchada;Peces;;;sí;;;;;e12
+Gambusia holbrooki;Gambusia;Peces;;;sí;;;;;e12
+Mugil cephalus;Lisa;Peces;;;sí;;;;;e12
+Galaxias maculatus;Puye;Peces;;;sí;;;;;e12
+Eleginops maclovinus;Róbalo;Peces;;;sí;;;;;e12
+Australoheros facetus;Pez chanchito;Peces;;;sí;;;;;e12
+Percilia gillissi;Carmelita;Peces;;;sí;;;;;e12
+Percichthys trucha;Perca;Peces;;;sí;;;;;e12
+Bos taurus;Vaca;Mamíferos;;;sí;;;;;e13
+Lycalopex culpaeus;Zorro culpeo;Mamíferos;;;sí;;;;;e13
+Lycalopex griseus;Zorro chilla;Mamíferos;;;sí;;;;;e13
+Leopardus guigna;Güiña;Mamíferos;;;sí;;;;;e13
+Galictis cuja;Quique;Mamíferos;;;sí;;;;;e13
+Thylamys elegans;Yaca;Mamíferos;;;sí;;;;;e13
+Lepus europaeus;Liebre;Mamíferos;;;sí;;;;;e13
+Oryctolagus cuniculus;Conejo;Mamíferos;;;sí;;;;;e13
+Tadarida brasiliensis;Murciélago de cola de ratón;Mamíferos;;;sí;;;;;e13
+Histiotus macrotus;Murciélago orejudo;Mamíferos;;;sí;;;;;e13
+Lasiurus cinereus;Murciélago ceniciento;Mamíferos;;;sí;;;;;e13
+Lasiurus varius;Murciélago colorado;Mamíferos;;;sí;;;;;e13
+Myotis chiloensis;Murciélago chileno;Mamíferos;;;sí;;;;;e13
+Abrothrix longipilis;Ratón lanudo;Mamíferos;;;sí;;;;;e13
+Abrothrix olivaceus;Ratón oliváceo;Mamíferos;;;sí;;;;;e13
+Oligoryzomys longicaudatus;Ratón de cola larga;Mamíferos;;;sí;;;;;e13
+Phyllotis darwini;Ratón de Darwin;Mamíferos;;;sí;;;;;e13
+Rattus norvegicus;Guarén;Mamíferos;;;sí;;;;;e13
+Rattus rattus;Rata negra;Mamíferos;;;sí;;;;;e13
+Octodon degus;Degú;Mamíferos;;;sí;;;;;e13
+Spalacopus cyanus;Cururo;Mamíferos;;;sí;;;;;e13
+Orchestoidea tuberculata;Pulga de mar;Otros invertebrados;;;;sí;;;;beach
+Excirolana braziliensis;Isópodo de playa;Otros invertebrados;;;;sí;;;;beach
+Excirolana hirsuticauda;Isópodo de playa;Otros invertebrados;;;;sí;;;;beach
+Emerita analoga;Chanchito de mar;Otros invertebrados;;;;sí;;;;beach
+Amaurobiidae sp.1;;Otros invertebrados;Araneae;;sí;;;;;e22
+Monapia sp.1;;Otros invertebrados;Araneae;;sí;;;;;e22
+Araneidae sp.1;;Otros invertebrados;Araneae;;sí;;;;;e22
+Araneidae sp.2;;Otros invertebrados;Araneae;;sí;;;;;e22
+Cheiracanthium sp.1;;Otros invertebrados;Araneae;;sí;;;;;e22
+Dysderidae sp.1;;Otros invertebrados;Araneae;;sí;;;;;e22
+Gnaphosidae sp.1;;Otros invertebrados;Araneae;;sí;;;;;e22
+Hahniidae sp.1;;Otros invertebrados;Araneae;;sí;;;;;e22
+Diapontia sp.1;;Otros invertebrados;Araneae;;sí;;;;;e22
+Lycosidae sp.1;;Otros invertebrados;Araneae;;sí;;;;;e22
+Salticidae sp.1;;Otros invertebrados;Araneae;;sí;;;;;e22
+Uloboridae sp.1;;Otros invertebrados;Araneae;;sí;;;;;e22
+Euathlus sp.1;;Otros invertebrados;Araneae;;sí;;;;;e22
+Cyrioctea sp.1;;Otros invertebrados;Araneae;;sí;;;;;e22
+Bothriuridae sp.1;;Otros invertebrados;Scorpiones;;sí;;;;;e22
+Pseudocleobis sp.1;;Otros invertebrados;Solifugae;;sí;;;;;e22
+Mummucidae sp.1;;Otros invertebrados;Solifugae;;sí;;;;;e22
+Cf. Moluchia sp.1;;Insectos;Blattodea;;sí;;;;;e22
+Ischyropalpus sp.1;;Insectos;Coleoptera;;sí;;;;;e22
+Bilyaxia concinna;;Insectos;Coleoptera;;sí;;;;;e22
+Bembidion solieri;;Insectos;Coleoptera;;sí;;;;;e22
+Calosoma vagans;;Insectos;Coleoptera;;sí;;;;;e22
+Metius sp.1;;Insectos;Coleoptera;;sí;;;;;e22
+Mimodromites nigrotestaceus;;Insectos;Coleoptera;;sí;;;;;e22
+Cerambycidae sp.1;;Insectos;Coleoptera;;sí;;;;;e22
+Eriopis chilensis;;Insectos;Coleoptera;;sí;;;;;e22
+Eriopis eschscholtzii;;Insectos;Coleoptera;;sí;;;;;e22
+Harmonia axyridis;;Insectos;Coleoptera;;sí;;;;;e22
+Hippodamia variegata;;Insectos;Coleoptera;;sí;;;;Hipodamia variegata;e22
+Aegorhinus phaleratus;;Insectos;Coleoptera;;sí;;;;;e22
+Cylydrorhinus oblongus;;Insectos;Coleoptera;;sí;;;;;e22
+Curculionidae sp.1;;Insectos;Coleoptera;;sí;;;;;e22
+Rhyephenes humeralis;;Insectos;Coleoptera;;sí;;;;;e22
+Liogenys sp.1;;Insectos;Coleoptera;;sí;;;;;e22
+Arthrobrachus sp.1;;Insectos;Coleoptera;;sí;;;;;e22
+Hylodanacaea sp.1;;Insectos;Coleoptera;;sí;;;;;e22
+Oogenius chilensis;;Insectos;Coleoptera;;sí;;;;;e22
+Athlia rustica;;Insectos;Coleoptera;;sí;;;;;e22
+Liogenys palpalis;;Insectos;Coleoptera;;sí;;;;;e22
+Loncovilius discoideus;;Insectos;Coleoptera;;sí;;;;;e22
+Nycterinus sp.1;;Insectos;Coleoptera;;sí;;;;;e22
+Phaleria maculata;;Insectos;Coleoptera;;sí;;;;;e22
+Praocis rufipes;;Insectos;Coleoptera;;sí;;;;;e22
+Scotobius sp.1;;Insectos;Coleoptera;;sí;;;;;e22
+Polynoncus bullatus;;Insectos;Coleoptera;;sí;;;;;e22
+Diontolobus punctipennis;;Insectos;Coleoptera;;sí;;;;;e22
+Forficula auricularia;;Insectos;Dermaptera;;sí;;;;;e22
+Lasia aenea;;Insectos;Diptera;;sí;;;;;e22
+Asilidae sp.1;;Insectos;Diptera;;sí;;;;;e22
+Bibionidae sp.1;;Insectos;Diptera;;sí;;;;;e22
+Hemipenthes gayi;;Insectos;Diptera;;sí;;;;;e22
+Lyophlaeba sp.1;;Insectos;Diptera;;sí;;;;;e22
+Lucilia sericata;;Insectos;Diptera;;sí;;;;;e22
+Sarconesiopsis magellanica;;Insectos;Diptera;;sí;;;;;e22
+Apiochaeta sp.1;;Insectos;Diptera;;sí;;;;;e22
+Aedes albifasciatus;;Insectos;Diptera;;sí;;;;;e22
+Culex sp.1;;Insectos;Diptera;;sí;;;;;e22
+Diptera sp.1;;Insectos;Diptera;;sí;;;;;e22
+Lonchaeidae sp.1;;Insectos;Diptera;;sí;;;;;e22
+Microdiptera sp.1;;Insectos;Diptera;;sí;;;;;e22
+Muscidae sp.1;;Insectos;Diptera;;sí;;;;;e22
+Myospila sp.1;;Insectos;Diptera;;sí;;;;;e22
+Phoridae sp.1;;Insectos;Diptera;;sí;;;;;e22
+Sarcophagidae sp.1;;Insectos;Diptera;;sí;;;;;e22
+Psellidotus sp.1;;Insectos;Diptera;;sí;;;;;e22
+Eristalis tenax;;Insectos;Diptera;;sí;;;;;e22
+Platycheirus sp.1;;Insectos;Diptera;;sí;;;;;e22
+Toxomerus sp.1;;Insectos;Diptera;;sí;;;;;e22
+Dasybasis sp.1;;Insectos;Diptera;;sí;;;;;e22
+Dioxyna sp.1;;Insectos;Diptera;;sí;;;;;e22
+Notiothereva sp.1;;Insectos;Diptera;;sí;;;;;e22
+Tipulidae sp.1;;Insectos;Diptera;;sí;;;;;e22
+Aphis craccivora;;Insectos;Hemiptera;;sí;;;;;e22
+Myzus persicae;;Insectos;Hemiptera;;sí;;;;;e22
+Nysius sp.1;;Insectos;Hemiptera;;sí;;;;;e22
+Bagrada hilaris;;Insectos;Hemiptera;;sí;;;;;e22
+Harmostes sp.1;;Insectos;Hemiptera;;sí;;;;;e22
+Liorhyssus hyalinus;;Insectos;Hemiptera;;sí;;;;;e22
+Apis mellifera;;Insectos;Hymenoptera;;sí;;;;;e22
+Bombus terrestris;;Insectos;Hymenoptera;;sí;;;;;e22
+Manuelia gayi;;Insectos;Hymenoptera;;sí;;;;;e22
+Diaeretiella rapae;;Insectos;Hymenoptera;;sí;;;;;e22
+Cadeguala occidentalis;;Insectos;Hymenoptera;;sí;;;;;e22
+Chilicola sp.1;;Insectos;Hymenoptera;;sí;;;;;e22
+Hypodynerus sp.1;;Insectos;Hymenoptera;;sí;;;;;e22
+Linepithema humile;;Insectos;Hymenoptera;;sí;;;;Linepithema humble;e22
+Pseudomyrmex lynceus;;Insectos;Hymenoptera;;sí;;;;;e22
+Corynura chloris;;Insectos;Hymenoptera;;sí;;;;;e22
+Dialictus sp.1;;Insectos;Hymenoptera;;sí;;;;;e22
+Dotocryptus sp.1;;Insectos;Hymenoptera;;sí;;;;;e22
+Anthidium gayi;;Insectos;Hymenoptera;;sí;;;;;e22
+Megachile pollinosa;;Insectos;Hymenoptera;;sí;;;;;e22
+Pepsis sp.1;;Insectos;Hymenoptera;;sí;;;;;e22
+Pompilocalus sp.1;;Insectos;Hymenoptera;;sí;;;;;e22
+Prionyx sp.1;;Insectos;Hymenoptera;;sí;;;;;e22
+Sphex latreillei;;Insectos;Hymenoptera;;sí;;;;;e22
+Vespula germanica;;Insectos;Hymenoptera;;sí;;;;;e22
+Heliopyrgus americanus;;Insectos;Lepidoptera;;sí;;;;;e22
+Hylephila sp.1;;Insectos;Lepidoptera;;sí;;;;;e22
+Eiselania bicolor;;Insectos;Lepidoptera;;sí;;;;;e22
+Pseudolucia collina;;Insectos;Lepidoptera;;sí;;;;;e22
+Vanessa carye;;Insectos;Lepidoptera;;sí;;;;;e22
+Colias vauthierii;;Insectos;Lepidoptera;;sí;;;;;e22
+Pieris brassicae;;Insectos;Lepidoptera;;sí;;;;;e22
+Tatochila mercedis;;Insectos;Lepidoptera;;sí;;;;;e22
+Tatochila theodice;;Insectos;Lepidoptera;;sí;;;;;e22
+Hyles annei;;Insectos;Lepidoptera;;sí;;;;;e22
+Cf. Endrosis sp.1;;Insectos;Lepidoptera;;sí;;;;;e22
+Rionaeschna sp.1;;Insectos;Odonata;;sí;;;;;e22
+Erythrodiplax corallina;;Insectos;Odonata;;sí;;;;;e22
+Dichroplus vittigerum;;Insectos;Orthoptera;;sí;;;;;e22
+Scyllinula signatipennis;;Insectos;Orthoptera;;sí;;;;;e22
+Microgryllus pallipes;;Insectos;Orthoptera;;sí;;;;;e22
+Tetrixocephalus sp.1;;Insectos;Orthoptera;;sí;;;;;e22
+Anchocoema sp.1;;Insectos;Orthoptera;;sí;;;;;e22
+Bacteria annulicornis;;Insectos;Phasmida;;sí;;;;;e22
+Amphipoda sp.1;;Otros invertebrados;Amphipoda;;sí;;;;;e22
+Acanthus mollis;;Plantas;;;sí;;;;;e43
+Carpobrotus edulis;;Plantas;;;sí;;;;;e43
+Amaranthus deflexus;;Plantas;;;sí;;;;;e43
+Amaryllis belladonna;;Plantas;;;sí;;;;Amaryllis belladona;e43
+Narcissus tazetta;;Plantas;;;sí;;;;;e43
+Schinus latifolius;;Plantas;;;sí;;;;;e43
+Schinus polygamus;;Plantas;;;sí;;;;;e43
+Apium graveolens;;Plantas;;;sí;;;;;e43
+Apium nodiflorum;;Plantas;;;sí;;;;;e43
+Bowlesia tropaeolifolia;;Plantas;;;sí;;;;;e43
+Conium maculatum;;Plantas;;;sí;;;;;e43
+Foeniculum vulgare;;Plantas;;;sí;;;;;e43
+Zantedeschia aethiopica;;Plantas;;;sí;;;;;e43
+Washingtonia robusta;;Plantas;;;sí;;;;;e43
+Ambrosia chamissonis;;Plantas;;;sí;;;;;e43
+Anthemis cotula;;Plantas;;;sí;;;;;e43
+Baccharis macraei;;Plantas;;;sí;;;;;e43
+Carduus nutans;;Plantas;;;sí;;;;;e43
+Centaurea calcitrapa;;Plantas;;;sí;;;;;e43
+Centaurea melitensis;;Plantas;;;sí;;;;;e43
+Chrysanthemum coronarium;;Plantas;;;sí;;;;;e43
+Cichorium intybus;;Plantas;;;sí;;;;;e43
+Cirsium arvense;;Plantas;;;sí;;;;;e43
+Cirsium vulgare;;Plantas;;;sí;;;;;e43
+Conyza bonaeriensis;;Plantas;;;sí;;;;;e43
+Cynara cardunculus;;Plantas;;;sí;;;;;e43
+Delairea odorata;;Plantas;;;sí;;;;;e43
+Dimorphotheca ecklonis;;Plantas;;;sí;;;;;e43
+Gazania rigens;;Plantas;;;sí;;;;;e43
+Gnaphalium sp.;;Plantas;;;sí;;;;;e43
+Helenium aromaticum;Manzanilla del campo;Plantas;;;sí;;;;;e43,marsh
+Matricaria chamomilla;;Plantas;;;sí;;;;;e43
+Picris echioides;;Plantas;;;sí;;;;;e43
+Senecio sp.;;Plantas;;;sí;;;;;e43
+Senecio vulgaris;;Plantas;;;sí;;;;;e43
+Sonchus oleraceus;;Plantas;;;sí;;;;;e43
+Xanthium spinosum;;Plantas;;;sí;;;;;e43
+Brassica rapa;;Plantas;;;sí;;;;;e43
+Capsella bursa-pastoris;;Plantas;;;sí;;;;;e43
+Cardaria draba;;Plantas;;;sí;;;;;e43
+Hirschfeldia incana;;Plantas;;;sí;;;;;e43
+Lepidium chalepense;;Plantas;;;sí;;;;;e43
+Lobularia maritima;;Plantas;;;sí;;;;;e43
+Raphanus sativus;;Plantas;;;sí;;;;;e43
+Rapistrum rugosum;;Plantas;;;sí;;;;;e43
+Spergula villosa;;Plantas;;;sí;;;;;e43
+Stellaria arvalis;;Plantas;;;sí;;;;;e43
+Maytenus boaria;;Plantas;;;sí;;;;;e43
+Atriplex aff. coquimbana;;Plantas;;;sí;;;;;e43
+Atriplex aff. tatarica;;Plantas;;;sí;;;;;e43
+Atriplex chilensis;;Plantas;;;sí;;;;;e43
+Beta vulgaris;;Plantas;;;sí;;;;;e43
+Chenopodiastrum murale;;Plantas;;;sí;;;;;e43
+Chenopodium album;;Plantas;;;sí;;;;;e43
+Dysphania multifida;;Plantas;;;sí;;;;;e43
+Sarcocornia neei;Espárrago de mar;Plantas;;;sí;;;;;e43,marsh
+Calystegia sepium;;Plantas;;;sí;;;;;e43
+Calystegia soldanella;;Plantas;;;sí;;;;;e43
+Cuscuta chilensis;;Plantas;;;sí;;;;;e43
+Cupressus macrocarpa;;Plantas;;;sí;;;;;e43
+Bolboschoenus maritimus;Junco marítimo;Plantas;;;sí;;;;;e43,marsh
+Carex sp.;;Plantas;;;sí;;;;;e43
+Schoenoplectus californicus;Totora;Plantas;;;sí;;;;;e43,marsh
+Uncinia trichocarpa;;Plantas;;;sí;;;;;e43
+Ephedra chilensis;;Plantas;;;sí;;;;;e43
+Euphorbia peplus;;Plantas;;;sí;;;;;e43
+Euphorbia serpens;;Plantas;;;sí;;;;;e43
+Ricinus communis;;Plantas;;;sí;;;;;e43
+Acacia caven;;Plantas;;;sí;;;;;e43
+Albizia lophantha;;Plantas;;;sí;;;;;e43
+Lotus pedunculatus;;Plantas;;;sí;;;;;e43
+Lupinus arboreus;;Plantas;;;sí;;;;;e43
+Melilotus indicus;;Plantas;;;sí;;;;;e43
+Trifolium repens;;Plantas;;;sí;;;;;e43
+Frankenia salina;;Plantas;;;sí;;;;;e43
+Erodium moschatum;;Plantas;;;sí;;;;;e43
+Juncus balticus;;Plantas;;;sí;;;;;e43
+Triglochin striata;Hierba de marisma;Plantas;;;sí;;;;;e43,marsh
+Leonotis leonurus;;Plantas;;;sí;;;;;e43
+Loasa placei;;Plantas;;;sí;;;;;e43
+Lythrum hyssopifolia;;Plantas;;;sí;;;;;e43
+Malva assurgentiflora;;Plantas;;;sí;;;;;e43
+Malva nicaeensis;;Plantas;;;sí;;;;;e43
+Malva parviflora;;Plantas;;;sí;;;;;e43
+Fraxinus excelsior;;Plantas;;;sí;;;;;e43
+Oenothera affinis;;Plantas;;;sí;;;;;e43
+Oxalis micrantha;;Plantas;;;sí;;;;;e43
+Oxalis pes-caprae;;Plantas;;;sí;;;;;e43
+Fumaria agraria;;Plantas;;;sí;;;;;e43
+Fumaria capreolata;;Plantas;;;sí;;;;;e43
+Plantago major;Llantén;Plantas;;;sí;;;;;e43,marsh
+Veronica persica;;Plantas;;;sí;;;;;e43
+Armeria maritima;;Plantas;;;sí;;;;;e43
+Agrostis stolonifera;;Plantas;;;sí;;;;;e43
+Bromus rigidus;;Plantas;;;sí;;;;;e43
+Distichlis spicata;;Plantas;;;sí;;;;;e43
+Lolium perenne;;Plantas;;;sí;;;;;e43
+Phragmites australis;;Plantas;;;sí;;;;;e43
+Poa annua;;Plantas;;;sí;;;;;e43
+Poa cumingii;;Plantas;;;sí;;;;;e43
+Poa pratensis;;Plantas;;;sí;;;;;e43
+Polypogon monspeliensis;;Plantas;;;sí;;;;;e43
+Stipa sp.;;Plantas;;;sí;;;;;e43
+Vulpia myuros;;Plantas;;;sí;;;;;e43
+Gilia valdiviensis;;Plantas;;;sí;;;;;e43
+Muehlenbeckia hastulata;;Plantas;;;sí;;;;;e43
+Polygonum aviculare;;Plantas;;;sí;;;;;e43
+Polygonum maritimum;;Plantas;;;sí;;;;;e43
+Ranunculus muricatus;;Plantas;;;sí;;;;;e43
+Crataegus monogyna;;Plantas;;;sí;;;;;e43
+Margyricarpus pinnatus;;Plantas;;;sí;;;;;e43
+Rubus ulmifolius;;Plantas;;;sí;;;;;e43
+Salix viminalis;;Plantas;;;sí;;;;;e43
+Lamium amplexicaule;;Plantas;;;sí;;;;;e43
+Marrubium vulgare;;Plantas;;;sí;;;;;e43
+Myoporum laetum;;Plantas;;;sí;;;;;e43
+Myoporum parvifolium;;Plantas;;;sí;;;;;e43
+Verbascum virgatum;;Plantas;;;sí;;;;;e43
+Cestrum parqui;;Plantas;;;sí;;;;;e43
+Lycium chilense;;Plantas;;;sí;;;;;e43
+Solanum maglia;;Plantas;;;sí;;;;;e43
+Solanum pinnatum;;Plantas;;;sí;;;;;e43
+Solanum jasminoides;;Plantas;;;sí;;;;;e43
+Tamarix ramosissima;;Plantas;;;sí;;;;;e43
+Tropaeolum majus;;Plantas;;;sí;;;;;e43
+Typha domingensis;Totora de hoja angosta;Plantas;;;sí;;;;;e43,marsh
+Urtica urens;;Plantas;;;sí;;;;;e43
+Phyla nodiflora;;Plantas;;;sí;;;;;e43
+Atriplex tatarica;Armuelle;Plantas;;;sí;;;;;marsh
+Lontra felina;Chungungo;Mamíferos;;;;sí;;;;bay
+Otaria flavescens;Lobo marino de un pelo;Mamíferos;;;;sí;;;;bay
+Spheniscus humboldti;Pingüino de Humboldt;Aves;;;;sí;;;;bay
+Thalassarche melanophris;Albatros de ceja negra;Aves;;;;sí;;;;bay
+Concholepas concholepas;Loco;Mariscos;;;;sí;Las Cruces;;;rock,ecim
+Fissurella latimarginata;Lapa negra;Mariscos;;;;sí;Las Cruces;;;rock
+Fissurella cumingi;Lapa rosada;Mariscos;;;;sí;Las Cruces;;;rock
+Loxechinus albus;Erizo rojo;Mariscos;;;;sí;Las Cruces;;;rock
+Austromegabalanus psittacus;Picoroco;Mariscos;;;;sí;Las Cruces;;;rock
+Taliepus dentatus;Panchote;Mariscos;;;;sí;Las Cruces;;;rock
+Cancer setosus;Jaiba peluda;Mariscos;;;;sí;Las Cruces;;;rock
+Homalaspis plana;Jaiba mora;Mariscos;;;;sí;Las Cruces;;;rock
+Pyura chilensis;Piure;Mariscos;;;;sí;Las Cruces;;;rock
+Tegula atra;Caracol negro;Mariscos;;;;sí;Las Cruces;;;rock
+Perumytilus purpuratus;Chorito maico;Mariscos;;;;sí;Las Cruces;;;rock,ecim
+Patiria chilensis;Estrella de mar;Otros invertebrados;;;;sí;Las Cruces;;;rock
+Meyenaster gelatinosus;Estrella de mar;Otros invertebrados;;;;sí;Las Cruces;;;rock
+Stichaster striatus;Estrella de mar;Otros invertebrados;;;;sí;Las Cruces;;;rock
+Tetrapygus niger;Erizo negro;Otros invertebrados;;;;sí;Las Cruces;;;rock
+Scurria scurra;Lapa de huiro;Otros invertebrados;;;;sí;Las Cruces;;;rock
+Collisella zebrina;Lapa cebra;Otros invertebrados;;;;sí;Las Cruces;;;rock
+Chiton latus;Quitón;Otros invertebrados;;;;sí;Las Cruces;;;rock
+Notochthamalus scabrosus;Cirrópedo;Otros invertebrados;;;;sí;Las Cruces;;;rock,ecim
+Lessonia trabeculata;Huiro palo;Algas;;;;sí;Las Cruces;;;rock
+Lessonia nigrescens;Huiro negro (nombre histórico);Algas;;;;sí;Las Cruces;;;rock
+Jehlius cirratus;Cirrópedo;Otros invertebrados;;;;sí;Las Cruces;;;ecim
+Helcogrammoides chilensis;Trombollito de tres aletas;Peces;;;;sí;Las Cruces;;;book
+Cheilodactylus variegatus;Bilagay;Peces;;;;sí;Las Cruces;;;book
+Graus nigra;Vieja;Peces;;;;sí;Las Cruces;;;book
+Pinguipes chilensis;Rollizo;Peces;;;;sí;Las Cruces;;;book
+Auchenionchus variolosus;Chalaco;Peces;;;;sí;Las Cruces;;;book
+Aplodactylus punctatus;Jerguilla;Peces;;;;sí;Las Cruces;;;book
+Scartichthys viridis;Borrachilla;Peces;;;;sí;Las Cruces;;;book
+Schroederichthys chilensis;Tiburón pintarroja;Peces;;;;sí;Las Cruces;;;book
+Myxodes ornatus;Doncellita de los huiros;Peces;;;;sí;Las Cruces;;;book
+Girella laevifrons;Baunco;Peces;;;;sí;Las Cruces;;;book
+Sicyases sanguineus;Pejesapo;Peces;;;;sí;Las Cruces;;;book
+Mazzaella laminarioides;Luga luga;Algas;;;;sí;Las Cruces;;;kelp
+Durvillaea antarctica;Cochayuyo;Algas;;;;sí;Las Cruces;;;kelp
+Chiton granosus;Quitón granuloso;Otros invertebrados;;;;sí;Las Cruces;;;grazers
+Echinolittorina peruviana;Caracol cebra;Otros invertebrados;;;;sí;Las Cruces;;;grazers
+Scurria araucana;Lapa araucana;Otros invertebrados;;;;sí;Las Cruces;;;grazers
+Siphonaria lessonii;Falsa lapa;Otros invertebrados;;;;sí;Las Cruces;;;grazers
+Fissurella crassa;Lapa ocho;Mariscos;;;;sí;Las Cruces;;;grazers

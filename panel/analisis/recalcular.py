@@ -23,7 +23,7 @@ G['dga_lecturas']=[dict(t=t,q_m3s=q,ce_uScm=ce,ph=ph) for t,q,ce,ph in E['dga_li
 G['dga_mn']=[dict(t=t,mn_est=v,mn_lo=a,mn_hi=b) for t,v,a,b in E['dga_linea']['mn']]
 G['balance_modelo']=[dict(t=(iso(E['t0'])+dt.timedelta(hours=r['h'])).isoformat(timespec='minutes'),**r) for r in E['descarga']['no_informada']]
 G['cortes']=[dict(inicio=E['t0'],fin_mapa=G['pluma'][-1]['t'],fin_balance=G['descarga'][-1]['fin'],cese_informado='2026-12-20T23:51',fin_dga=G['dga_lecturas'][-1]['t'],fin_dga_mn=G['dga_mn'][-1]['t'],modelo=M['procedencia']['commit'],url='https://miguelcarcamov.github.io/mapocho_sim/')]
-G['fuentes'].append(dict(fuente='Simulación de Los Bronces · Miguel Cárcamo Vásquez',aporta='Estimaciones de manganeso en 13 puntos del río cada dos horas. El modelo incluye el episodio del 19 y 20 de diciembre.',periodo='24-11-2026 14:00 a 22-12-2026 06:00',registros=len(G['pluma']),url=G['cortes'][0]['url'],consultado='2026-12-22',tipo='Modelo calibrado · '+M['procedencia']['commit']))
+G['fuentes'].append(dict(fuente='Simulación de Los Bronces · Miguel Cárcamo Vásquez',aporta='Estimaciones de manganeso en 13 puntos del río cada hora. El modelo incluye el episodio del 19 y 20 de diciembre.',periodo='24-11-2026 14:00 a 22-12-2026 06:00',registros=len(G['pluma']),url=G['cortes'][0]['url'],consultado='2026-12-22',tipo='Modelo calibrado · '+M['procedencia']['commit']))
 G['fuentes'][2]['aporta']='Caudal, conductividad y pH en Los Almendros cada 30 minutos. La concentración de manganeso se estima a partir de la conductividad.'
 G['fuentes'][2]['tipo']='DGA, datos preliminares recopilados por Minería Transparente (CC BY 4.0)'
 G['fuentes'][5]['fuente']='Prensa y antecedentes de la cronología'
@@ -137,6 +137,8 @@ from ampliar_red import cargar
 cargar(db)
 from simular_canales import simular
 simular(db)
+from mediciones_nuevas import cargar as nuevas
+nuevas(db,E)
 orden += [k for k in db if k not in orden]
 assert set(db)==set(orden)
 datos={k:db[k] for k in orden}

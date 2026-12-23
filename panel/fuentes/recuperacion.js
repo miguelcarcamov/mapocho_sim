@@ -38,6 +38,7 @@
  }
  const jm=rec.find(r=>r.punto==='RM-LA');
  const inicioBase=estacion(new Date(start));
+ // La masa retenida aguas arriba de Junta Molina viene de anual.py: mediana de las 100 simulaciones aceptadas.
  const escenarios=db.anual_escenarios;
  const anual=Array.from({length:366},(_,dia)=>{
    const t=new Date(start+dia*diaMs),base=estacion(t);

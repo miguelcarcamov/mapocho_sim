@@ -120,7 +120,7 @@
     f.g.append('path').attr('class', 'lb-line lb-dash').style('stroke', COL[0]).attr('d', d3.line().x((q) => x(q.x)).y((q) => y(q.v))(curva));
     f.g.selectAll(null).data(o).join('circle').attr('class', 'lb-pt').attr('r', 3).attr('cx', (q) => x(q.x)).attr('cy', (q) => y(q.v)).style('fill', COL[1]);
     const plazo = (ex) => ex <= 0.2 * r.fondo_previo ? 0 : Math.log(ex / (0.2 * r.fondo_previo)) / k;
-    f.g.append('text').attr('class', 'lb-note').attr('x', f.w).attr('y', 10).attr('text-anchor', 'end').text('En ' + nf(plazo(r.exceso_inicial), 0) + ' días quedaría un 20 % por encima del nivel previo. Rango de ' + nf(plazo(r.exceso_lo), 0) + ' a ' + nf(plazo(r.exceso_hi), 0) + ' días');
+    f.g.append('text').attr('class', 'lb-note').attr('x', f.w).attr('y', 10).attr('text-anchor', 'end').text('En ' + nf(Math.ceil(plazo(r.exceso_inicial)), 0) + ' días quedaría un 20 % por encima del nivel previo. Rango de ' + nf(plazo(r.exceso_lo), 0) + ' a ' + nf(plazo(r.exceso_hi), 0) + ' días');
     L.hover(f, x, curva.filter((q, i) => i % 4 === 0).map((q) => ({ x: q.x, rows: [fD(q.x) + '-' + q.x.getFullYear(), ['proyección', fv(q.v) + ' mg/L', COL[0]], ['rango de la proyección', fv(q.lo) + ' a ' + fv(q.hi)]] })).concat(paso19.map((q) => ({ x: q.x, rows: [fDH(q.x), ['simulado', fv(q.v) + ' mg/L', COL[2]]] }))).concat(o.map((q) => ({ x: q.x, rows: [fDH(q.x), ['medido', fv(q.v) + ' mg/L', COL[1]]] }))));
     L.legend(f, [{ n: 'Proyección sin nuevos vertidos', c: COL[0] }, { n: 'Rango según el punto de partida', c: COL[0], band: 1 }, { n: 'Paso de la última descarga según el modelo', c: COL[2] }, { n: 'Mediciones entregadas a la SMA', c: COL[1], dot: 1 }]);
   });
