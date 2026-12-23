@@ -27,10 +27,28 @@ estimado desde la conductividad de terreno; cuánto Mn llega al mar.
 
 **Límites importantes:** aguas abajo de Junta Molina (RM-LA, km 29) no hay mediciones de laboratorio entregadas a la SMA: hasta el mar el modelo extrapola con caudales supuestos. Sí hay cinco mediciones de prensa y de organismos en cuatro puntos de ese tramo, ninguna usada en la calibración; el modelo las reproduce con un sesgo de ×1,75 y un error típico de ×2,17, el mismo orden que contra las mediciones de la SMA, y acierta en el punto más lejano (canal Las Mercedes, km 91: 5,46 modelado frente a 5,56 medidos). Ver `scripts/contraste/aguas_abajo.py`. El caudal del Mapocho en Los Almendros está medido (DGA en línea); los caudales del San Francisco y el Yerba Loca no, así que el factor sobre el caudal informado sigue poco determinado.
 
-## Uso
+## Instalación
+
+Dos caminos con las mismas versiones (`pyproject.toml` + `uv.lock`, y `environment.yml`). Python 3.12; los tests de
+`web/riosim.js` necesitan Node.js (el entorno conda lo trae).
 
 ```bash
-uv sync                                                       # entorno fijado en uv.lock (Python 3.12, en .python-version)
+uv sync --group dev --group panel --group calibracion --group graficos --group mapa   # con uv: entorno fijado en uv.lock (.python-version)
+# o con conda / micromamba:
+micromamba create -f environment.yml && micromamba activate mapocho_sim   # (conda env create -f environment.yml)
+```
+
+Grupos de `pyproject.toml`: `dev` (pytest), `panel` (análisis del panel: pandas, scipy, shapely), `calibracion`
+(nautilus), `graficos` (matplotlib, corner, cmcrameri) y `mapa` (teselas). Con uv basta `uv sync` para el modelo y
+`uv sync --group <grupo>` para lo demás; `environment.yml` instala todo eso. Al cambiar una versión, cambiarla en los
+dos archivos y regenerar el lock con `uv lock`. El grupo opcional `descarga` (playwright) solo sirve para bajar
+documentos del SNIFA de nuevo y no va en `environment.yml`.
+
+## Uso
+
+Con conda, los mismos comandos sin `uv run`.
+
+```bash
 uv run python scripts/extraer_dga.py ~/Downloads/calidad_agua_historico.zip   # solo si cambia la base DGA
 uv run python scripts/bajar_sma.py && uv run python scripts/extraer_sma.py   # documentos SNIFA -> data/sma/
 uv run python scripts/geometria_osm.py                        # trazado OSM -> data/osm/ (--local: no baja)
@@ -38,7 +56,7 @@ uv run python scripts/importar_dga_linea.py datos_dga_mapocho.xlsx   # DGA en l�
 uv run python scripts/importar_dga_linea.py --san-francisco <descarga DGA>.xls   # DGA en línea, San Francisco
 uv run python scripts/calibrar.py                             # Montecarlo, ~7 min, semilla fija -> data/calibracion.json
 uv run python scripts/build.py                                # -> web/datos.json
-uv run --group dev pytest                                     # 28 tests
+uv run --group dev pytest                                     # tests (49)
 ```
 
 `build.py` es determinista: con las mismas entradas produce los mismos bytes. La página muestra el commit, las versiones de las librerías y el hash de cada entrada.
