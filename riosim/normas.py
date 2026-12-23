@@ -6,6 +6,10 @@ referencias de uso del agua (potable, riego) o de calidad ambiental del río.
 
 - NCh 1333 Of.78 mod. 1987 (riego), Tabla 1. Verificado en el texto publicado:
   https://ciperchile.cl/pdfs/11-2013/norovirus/NCh1333-1978_Mod-1987.pdf
+- NCh 1333, punto 5.1 (bebida de animales): «Debe cumplir con la norma NCh409.
+  La Autoridad Competente debe determinar casos especiales.» La norma no fija
+  límites propios para abrevadero: se usan los de la NCh 409 (abajo), con el
+  mismo texto verificado de la NCh 1333.
 - OMS, Guías para la calidad del agua de consumo (4.ª ed. con 1.ª y 2.ª
   adenda): Mn 0,08 mg/L (provisional, 2022) y Cu 2 mg/L. Hojas técnicas:
   https://cdn.who.int/media/docs/default-source/wash-documents/water-safety-and-quality/chemical-fact-sheets-2022/manganese-fact-sheet-2022.pdf
@@ -59,6 +63,8 @@ UMBRALES = {
              tipo="protección de la vida acuática en agua dulce; referencia extranjera"),
         dict(id="nch409", nombre="NCh 409 agua potable", rango=(6.5, 8.5), estado="verificado (NCh409/1.Of2005, Tabla 7)",
              tipo="agua potable entregada (no el río); el límite se compara con el promedio del mes"),
+        dict(id="abrevadero", nombre="NCh 1333 bebida animal (NCh 409)", corto="abrevadero", rango=(6.5, 8.5),
+             estado="verificado (NCh 1333, 5.1, remite a NCh 409)", tipo="agua para bebida de animales; la NCh 1333 no fija límites propios"),
     ],
     "mn": [
         dict(id="vida", nombre="Vida acuática, largo plazo (CCME 2019, Mn disuelto)", corto="vida acuática", max=0.53,
@@ -70,6 +76,8 @@ UMBRALES = {
         dict(id="oms", nombre="OMS (provisional)", max=0.08, estado="verificado", tipo="agua de consumo, salud"),
         dict(id="nch409", nombre="NCh 409 agua potable", max=0.1, estado="verificado (NCh409/1.Of2005, Tabla 1)",
              tipo="agua potable entregada (no el río)"),
+        dict(id="abrevadero", nombre="NCh 1333 bebida animal (NCh 409)", corto="abrevadero", max=0.1,
+             estado="verificado (NCh 1333, 5.1, remite a NCh 409)", tipo="agua para bebida de animales; la NCh 1333 no fija límites propios"),
         dict(id="nch1333", nombre="NCh 1333 riego", max=0.2, estado="verificado", tipo="uso en riego"),
         dict(id="reanudar", nombre="Reanudar la captación de agua potable (Mn disuelto, según prensa)", corto="reanudar captación",
              frase="sobre el nivel para reanudar la captación de agua potable", max=0.6, estado="dato de prensa",
@@ -86,12 +94,16 @@ UMBRALES = {
         dict(id="oms", nombre="OMS", max=2.0, estado="verificado", tipo="agua de consumo, salud"),
         dict(id="nch409", nombre="NCh 409 agua potable", max=2.0, estado="verificado (NCh409/1.Of2005, Tabla 1)",
              tipo="agua potable entregada (no el río)"),
+        dict(id="abrevadero", nombre="NCh 1333 bebida animal (NCh 409)", corto="abrevadero", max=2.0,
+             estado="verificado (NCh 1333, 5.1, remite a NCh 409)", tipo="agua para bebida de animales; la NCh 1333 no fija límites propios"),
     ],
     "fe": [
         dict(id="vida", nombre="Vida acuática, crónico (US EPA 1986)", corto="vida acuática", max=1.0, estado="verificado",
              tipo="referencia estadounidense de agua dulce"),
         dict(id="nch409", nombre="NCh 409 agua potable", max=0.3, estado="verificado (NCh409/1.Of2005, Tabla 1)",
              tipo="agua potable entregada (no el río); el límite se compara con el promedio del mes"),
+        dict(id="abrevadero", nombre="NCh 1333 bebida animal (NCh 409)", corto="abrevadero", max=0.3,
+             estado="verificado (NCh 1333, 5.1, remite a NCh 409)", tipo="agua para bebida de animales; la NCh 1333 no fija límites propios"),
         dict(id="nch1333", nombre="NCh 1333 riego", max=5.0, estado="verificado", tipo="uso en riego"),
     ],
     "al": [
@@ -105,6 +117,8 @@ UMBRALES = {
         dict(id="nch1333", nombre="NCh 1333 riego", max=250.0, estado="verificado", tipo="uso en riego"),
         dict(id="nch409", nombre="NCh 409 agua potable", max=500.0, estado="verificado (NCh409/1.Of2005, Tabla 7)",
              tipo="agua potable entregada (no el río)"),
+        dict(id="abrevadero", nombre="NCh 1333 bebida animal (NCh 409)", corto="abrevadero", max=500.0,
+             estado="verificado (NCh 1333, 5.1, remite a NCh 409)", tipo="agua para bebida de animales; la NCh 1333 no fija límites propios"),
     ],
 }
 
