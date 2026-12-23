@@ -1,12 +1,27 @@
 """Rango que muestra la página: dispersión del conjunto aceptado más el error del modelo frente a las muestras.
 
 El rango p05–p95 del conjunto solo recoge la incertidumbre de los parámetros y deja fuera muchas más muestras que el
-10 % esperado. Aquí se ensancha con un factor F, el mismo en todos los puntos, sobre el exceso respecto del nivel previo:
+10 % esperado. Hay dos maneras de agregar el error del modelo, según la calibración:
 
-    alto = previo + (p95 − previo) · F        bajo = previo + (p05 − previo) / F
+1. Con σ por serie (calibración bayesiana, scripts/calibrar_nautilus.py). La verosimilitud supone
+   log10(medido) = log10(modelo) + e, e ~ Normal(0, σ_j), y guarda σ_j de cada serie en `error_por_punto`.
+   El rango es el predictivo del posterior: en escala logarítmica se suman en cuadratura la dispersión del
+   conjunto y el error del modelo, a cada lado de la mediana:
 
-F es el cuantil conformal del 90 %: el menor factor con que cada muestra de laboratorio quedaría dentro. Se usan solo las
-muestras de la SMA; el Mn estimado desde la conductividad no entra. `validar` lo repite dejando fuera un punto cada vez.
+       log alto = log p50 + √((log p95 − log p50)² + (z·σ)²)      z = 1,645 (90 % central)
+       log bajo = log p50 − √((log p50 − log p05)² + (z·σ)²)
+
+   Se aplica a Mn, Cu y sulfato. Un punto sin serie propia usa la σ del punto calibrado más cercano aguas
+   arriba (aguas abajo de Los Almendros no hay muestras con que estimarla).
+
+2. Sin σ (GLUE, data/calibracion.json actual). Se ensancha con un factor F, el mismo en todos los puntos, sobre el
+   exceso respecto del nivel previo:
+
+       alto = previo + (p95 − previo) · F        bajo = previo + (p05 − previo) / F
+
+   F es el cuantil conformal del 90 %: el menor factor con que cada muestra de laboratorio quedaría dentro. Se usan
+   solo las muestras de la SMA; el Mn estimado desde la conductividad no entra. `validar` lo repite dejando fuera un
+   punto cada vez.
 """
 import math
 
@@ -14,6 +29,10 @@ import numpy as np
 
 NIVEL = 0.90
 ENSANCHAR = ("mn", "cu")
+ENSANCHAR_SIGMA = ("mn", "cu", "so4")
+Z = 1.6448536269514722          # cuantil 95 % de la normal: rango del 90 % central
+# Puntos del cauce principal, de aguas arriba hacia aguas abajo.
+CAUCE = ("SF-VTO", "SF-PMS", "SF-AYL", "RM-LA", "NIL", "DGA-LA", "C-ARR", "HUA", "PFA", "COL", "MAI", "CAB", "MAR")
 
 
 def _pares(ev, cal, par):
@@ -80,20 +99,111 @@ def ensanchar(b, F):
     return [min(a, m) for a, m in zip(lo, b["p50"])], [max(a, m) for a, m in zip(hi, b["p50"])]
 
 
+def bayesiana(cal) -> bool:
+    """La calibración viene de un muestreo del posterior (nautilus), con σ por serie en la verosimilitud.
+    GLUE también guarda `error_por_punto`, pero la página publicada usa el factor F hasta que se decida otra cosa."""
+    return "nautilus" in str(cal.get("metodo", ""))
+
+
+def sigmas(cal):
+    """σ (log10) de cada serie que la calibración estimó, {par: {punto: σ}}; vacío si no es bayesiana."""
+    if not bayesiana(cal):
+        return {}
+    out = {}
+    for k, v in (cal.get("error_por_punto") or {}).items():
+        if "|" not in k or not isinstance(v, dict) or "mediana" not in v:
+            continue
+        par, pu = k.split("|", 1)
+        if par in ENSANCHAR_SIGMA and pu in CAUCE:
+            out.setdefault(par, {})[pu] = float(v["mediana"])
+    return out
+
+
+def sigma_en(sig, punto):
+    """σ de un punto: la suya o la del punto calibrado más cercano aguas arriba. Fuera del cauce principal
+    (canales, esteros), la del último punto calibrado."""
+    orden = [p for p in CAUCE if p in sig]
+    if not orden:
+        return None
+    if punto not in CAUCE:
+        return sig[orden[-1]]
+    i = CAUCE.index(punto)
+    arriba = [p for p in orden if CAUCE.index(p) <= i]
+    return sig[arriba[-1]] if arriba else sig[orden[0]]
+
+
+def _r3(x, hacia):
+    """Tres cifras significativas, redondeando hacia afuera."""
+    if x <= 0:
+        return 0.0
+    q = 10.0 ** (math.floor(math.log10(x)) - 2)
+    return float(f"{hacia(round(x / q, 9)) * q:.3g}")
+
+
+def ensanchar_sigma(b, s):
+    """Rango predictivo del 90 %: dispersión del conjunto y error del modelo σ (log10), en cuadratura."""
+    lo, hi = [], []
+    for a, m, c in zip(b["p05"], b["p50"], b["p95"]):
+        if m <= 0:
+            lo.append(a); hi.append(c); continue
+        lm = math.log10(m)
+        da = lm - math.log10(a) if a > 0 else 0.0
+        dc = math.log10(c) - lm if c > 0 else 0.0
+        lo.append(_r3(10 ** (lm - math.hypot(max(da, 0.0), Z * s)), math.floor))
+        hi.append(_r3(10 ** (lm + math.hypot(max(dc, 0.0), Z * s)), math.ceil))
+    return [min(a, m) for a, m in zip(lo, b["p50"])], [max(a, m) for a, m in zip(hi, b["p50"])]
+
+
+def validar_sigma(ev, cal, par="mn"):
+    """Cobertura de las muestras de laboratorio de la SMA con el rango del conjunto y con el rango predictivo.
+    Es una comprobación dentro de la muestra: las σ se estimaron con estas mismas muestras."""
+    sig = sigmas(cal).get(par, {})
+    th = np.array(cal["t_h"], float)
+    # Junta Molina se muestrea antes de que el San Francisco termine de mezclarse con el Molina: la muestra se
+    # compara, igual que en la verosimilitud, con mezclada + β·(aguas arriba − mezclada).
+    mezcla = {p["punto_sma"]: p["mezcla"] for p in ev.cfg.get("puntos_control", []) if p.get("mezcla")}
+    n = sin = con = 0
+    por_punto = {}
+    for pu, t, v, censurado in ev.observaciones(par):
+        if pu == "DGA-LA" or pu not in cal["bandas"] or censurado or v <= 0 or not th[0] <= t <= th[-1]:
+            continue
+        b = cal["bandas"][pu][par]
+        if pu in mezcla and mezcla[pu]["desde"] in cal["bandas"]:
+            a, beta = cal["bandas"][mezcla[pu]["desde"]][par], mezcla[pu]["beta"]
+            b = {k: [m + beta * (x - m) for m, x in zip(b[k], a[k])] for k in ("p05", "p50", "p95")}
+        s = sigma_en(sig, pu)
+        lo, hi = ensanchar_sigma(b, s)
+        a, c = (float(np.interp(t, th, b[k])) for k in ("p05", "p95"))
+        x, y = float(np.interp(t, th, lo)), float(np.interp(t, th, hi))
+        n += 1; sin += a <= v <= c; con += x <= v <= y
+        q = por_punto.setdefault(pu, dict(n=0, dentro=0, sigma=round(s, 3), factor=round(10 ** s, 2)))
+        q["n"] += 1; q["dentro"] += x <= v <= y
+    return dict(metodo="sigma", n=n, dentro_sin=sin, dentro_con=con, por_punto=por_punto)
+
+
 def vista_pagina(ev, cal):
     """Copia de la calibración como la lee el panel, que usa las claves `mejor`, `p05` y `p95`:
 
     - `mejor`: la mediana del conjunto, en las series y en la masa al mar;
-    - `p05`, `p95`: el rango ampliado en Mn y Cu, el del conjunto en lo demás;
+    - `p05`, `p95`: el rango ampliado (con σ en Mn, Cu y sulfato; con F en Mn y Cu), el del conjunto en lo demás;
     - parámetros `mejor`: los de la simulación representativa (la más cercana a la mediana), para el simulador
       y para la descarga hora a hora, que necesitan una sola corrida coherente.
     """
-    val = {par: validar(ev, cal, par) for par in ENSANCHAR}
+    sig = sigmas(cal)
+    if sig:
+        val = {par: validar_sigma(ev, cal, par) for par in ENSANCHAR_SIGMA if par in sig}
+    else:
+        val = {par: validar(ev, cal, par) for par in ENSANCHAR}
     bandas = {}
     for p, pars in cal["bandas"].items():
         bandas[p] = {}
         for par, b in pars.items():
-            lo, hi = ensanchar(b, val[par]["factor"]) if par in val else (b["p05"], b["p95"])
+            if sig and par in sig:
+                lo, hi = ensanchar_sigma(b, sigma_en(sig[par], p))
+            elif not sig and par in val:
+                lo, hi = ensanchar(b, val[par]["factor"])
+            else:
+                lo, hi = b["p05"], b["p95"]
             bandas[p][par] = dict(mejor=b["p50"], p05=lo, p95=hi)
     mar = {}
     for esp, m in cal["mar"].items():
