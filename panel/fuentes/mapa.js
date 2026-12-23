@@ -738,6 +738,29 @@ function paint(){
   const [bx,by]=project(mercedes);
   node(marks,'rect',{class:'mark gate',x:bx-6,y:by-6,width:12,height:12,rx:3,fill:'#714299',stroke:'white','stroke-width':2}).on('click',abrirCanal);
  }
+ // Bocatomas de agua potable (potable.js): una gota azul en el río; las que se tapan van juntas en una gota con su
+ // número. El clic abre la ficha, que también lista las demás.
+ if(!red&&fluvial()&&PAR!=='ph'){
+  const grupos=[];
+  for(const c of window.CAPTACIONES||[]){
+   if(!contiene(c))continue;
+   const [x,y]=project(near(c.km).xy);
+   if(x<-15||y<-15||x>W+15||y>H+15)continue;
+   const g=grupos.find(q=>Math.hypot(q.x-x,q.y-y)<(tiny?13:15));
+   if(g)g.cs.push(c);else grupos.push({x,y,cs:[c]});
+  }
+  for(const {x,y,cs} of grupos){
+   const c=cs[0],n=cs.length;avoid.push([x-7,y-12,x+(n>1?14:7),y+7]);
+   const g=node(marks,'g',{class:'mark captacion',transform:'translate('+x+','+(y-4)+')',role:'button',tabindex:0,'aria-label':'Bocatoma de agua potable '+cs.map(q=>q.nombre).join(', ')});
+   node(g,'path',{d:'M0-9C3-4 6.5-0.5 6.5 3A6.5 6.5 0 0 1-6.5 3C-6.5-0.5-3-4 0-9Z',fill:'#1f6fb2',stroke:'#fff','stroke-width':1.8,'stroke-linejoin':'round'});
+   if(n>1){node(g,'circle',{cx:8,cy:-7,r:6,fill:'#fff',stroke:'#1f6fb2','stroke-width':1.4});node(g,'text',{x:8,y:-7,dy:'.35em','text-anchor':'middle','font-size':9,'font-weight':700,fill:'#1f6fb2'}).text(n)}
+   node(g,'circle',{r:tiny?11:10,fill:'transparent'});
+   const tipC=()=>{const t=$('#tipMap');t.hidden=false;t.innerHTML=cs.map(q=>'<b>'+q.nombre+'</b> · '+fmtMn(mnAt(data[step],q.km))).join('<br>')+'<br>Bocatoma de agua potable';
+    t.style.left=clip(x-t.offsetWidth/2,6,W-t.offsetWidth-6)+'px';t.style.top=(y<105?y+21:y-t.offsetHeight-19)+'px'};
+   g.on('click',()=>fichaCaptacion(c)).on('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();fichaCaptacion(c)}})
+    .on('pointerenter',e=>{if(e.pointerType!=='touch')tipC()}).on('pointerleave',hideTip).on('focus',tipC).on('blur',hideTip);
+  }
+ }
  if(vista==='todo'||vista==='sf'){
  const [x0,y0]=p0;
  if(current!=='SF-VTO'||Math.hypot(x0-active[0],y0-active[1])>18) {
@@ -1398,6 +1421,31 @@ for(const b of document.querySelectorAll('[data-info]'))b.onclick=()=>{
  $('#explain').showModal();
 };
 $('#close').onclick=()=>$('#explain').close();
+// Ficha de una bocatoma de agua potable: horas sobre 1,2 y 0,6 mg/L de manganeso total en la toma, con el rango de las
+// simulaciones (p05–p95), el máximo y desde cuándo hasta cuándo superó 1,2 mg/L.
+const UMBRAL_PLANTAS=1.2,UMBRAL_REANUDAR=.6;
+function fechaCorta(t){const [f,h]=t.split('T');return (+f.slice(8,10))+' '+(f.slice(5,7)==='11'?'nov':'dic')+' '+h}
+function fichaCaptacion(c){
+ pause();hideTip();
+ const filas=D.pluma,serie=k=>filas.map(r=>mnAt(r,c.km,k,'mn')),m=serie('mejor'),lo=serie('p05'),hi=serie('p95');
+ const horas=(v,u)=>v.filter(x=>x>u).length,rango=u=>{const a=horas(lo,u),b=horas(hi,u);return Math.min(a,b)+'–'+Math.max(a,b)+' h'};
+ const i=m.findIndex(x=>x>UMBRAL_PLANTAS),j=m.length-1-[...m].reverse().findIndex(x=>x>UMBRAL_PLANTAS),imax=d3.maxIndex(m);
+ const fila=(dt,dd)=>'<dt>'+dt+'</dt><dd>'+dd+'</dd>',h12=horas(m,UMBRAL_PLANTAS);
+ $('#info-title').textContent=c.nombre;
+ $('#info-text').innerHTML='<p class="cap-sub"><span>Bocatoma de agua potable</span> · <span>'+c.ribera+'</span> · <span>Desde Los Bronces</span> · <span>km '+nf(c.km,1)+'</span></p><dl class="cap-ficha">'+
+  fila('Abastece',c.plantas)+
+  fila('Horas sobre 1,2 mg/L','<b>'+h12+' h</b> <span class="cap-dias">≈ '+nf(h12/24,1)+' d</span> <span class="cap-rango">'+rango(UMBRAL_PLANTAS)+'</span>')+
+  fila('Horas sobre 0,6 mg/L','<b>'+horas(m,UMBRAL_REANUDAR)+' h</b> <span class="cap-rango">'+rango(UMBRAL_REANUDAR)+'</span>')+
+  fila('Máximo simulado','<b>'+nf(m[imax],1)+' mg/L</b> · <span>'+fechaCorta(filas[imax].t)+'</span>')+
+  (i>=0?fila('Sobre 1,2 mg/L','<span>'+fechaCorta(filas[i].t)+'</span> → <span>'+fechaCorta(filas[j].t)+'</span>'):'')+
+  fila('Ubicación',c.fuente)+'</dl>'+
+  '<table class="cap-tabla"><thead><tr><th>Bocatoma</th><th>km</th><th>Horas sobre 1,2 mg/L</th><th>Horas sobre 0,6 mg/L</th></tr></thead><tbody>'+
+  (window.CAPTACIONES||[]).map(q=>{const v=filas.map(r=>mnAt(r,q.km,'mejor','mn'));return '<tr'+(q===c?' class="activa"':'')+'><td><button type="button" class="actualidad" data-cap="'+q.id+'">'+q.nombre+'</button></td><td>'+nf(q.km,1)+'</td><td>'+horas(v,UMBRAL_PLANTAS)+'</td><td>'+horas(v,UMBRAL_REANUDAR)+'</td></tr>'}).join('')+'</tbody></table>'+
+  '<p class="cap-nota">Manganeso total del modelo. El rango corresponde a las simulaciones entre los percentiles 5 y 95.</p>'+
+  '<p class="cap-nota">1,2 mg/L es el máximo que, según la prensa, pueden tratar las plantas, y 0,6 mg/L la condición informada para reanudar la captación. Ninguno es una norma, y ambos se refieren al manganeso disuelto, que durante el pulso del 20 de diciembre fue menos de la mitad del total.</p>';
+ for(const b of $('#info-text').querySelectorAll('[data-cap]'))b.onclick=()=>fichaCaptacion(window.CAPTACIONES.find(q=>q.id===b.dataset.cap));
+ if(!$('#explain').open)$('#explain').showModal();
+}
 $('#explain').onclick=e=>{if(e.target===$('#explain')&&e.clientX<e.target.getBoundingClientRect().left || e.target===$('#explain')&&e.clientX>e.target.getBoundingClientRect().right)$('#explain').close()};
 dash.draw('relieve',el=>{
  const rows=D.relieve,w=el.clientWidth;if(w<40)return;

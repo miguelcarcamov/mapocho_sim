@@ -1568,3 +1568,19 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 .hov-ctrl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
 .hov-ejes{padding-left:20px;margin-bottom:10px}.hov-ejes li{margin:2px 0}
 #explore .atajos-entorno [data-go=km-tiempo] span{white-space:nowrap}
+
+/* ficha de una bocatoma de agua potable (mapa.js, fichaCaptacion) */
+#explain .cap-sub{color:#4d6773;font-size:14px;margin-top:-4px}
+#explain .cap-ficha{display:grid;grid-template-columns:max-content 1fr;gap:7px 16px;margin:12px 0;font-size:14.5px}
+#explain .cap-ficha dt{color:#4d6773;font-weight:600}
+#explain .cap-ficha dd{margin:0;color:#163547}
+#explain .cap-rango,#explain .cap-dias{color:#5d7480;font-size:13px;margin-left:6px}
+#explain .cap-nota{font-size:13px;color:#4d6773;margin:6px 0}
+@media (max-width:560px){#explain .cap-ficha{grid-template-columns:1fr;gap:2px}#explain .cap-ficha dd{margin-bottom:8px}}
+.mark.captacion{cursor:pointer}
+#explain .cap-tabla{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 12px}
+#explain .cap-tabla th{text-align:left;font-weight:600;color:#4d6773;border-bottom:1px solid #d4e0e4;padding:4px 6px}
+#explain .cap-tabla td{padding:4px 6px;border-bottom:1px solid #edf2f4}
+#explain .cap-tabla td:not(:first-child),#explain .cap-tabla th:not(:first-child){text-align:right}
+#explain .cap-tabla tr.activa td{background:#eef5f9;font-weight:600}
+#explain .cap-tabla td:first-child button{text-align:left}
