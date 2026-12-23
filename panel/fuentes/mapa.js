@@ -604,6 +604,8 @@ function pintarCanalesResumen(){
  }
 }
 window.aguaEnMapa={valorCanal,kmCanal,cauceEnMapa,rotuloRio,tono:tone,tonoMn:v=>window.ESCALA.color('mn',v,.2),proyeccion,valorToma};
+// para el diagrama km–tiempo (hovmoller.js; window.hovmoller es el elemento #hovmoller)
+window.mapaRio={par:()=>PAR,paso:()=>step,datos:()=>data,puntos:points,tono:v=>tone(v),valor:(h,km)=>mnAt({h},km),ir:i=>go(i),unidad:()=>par().unidad,mediciones:()=>D.mediciones};
 
 // Cambiar de parámetro rehace lo que depende de los valores: la serie, los máximos de cada punto
 // (en pH, el mínimo medido), los trazos del mapa y la leyenda. La geometría,
@@ -1316,7 +1318,7 @@ function stageReadout(){
 }
 
 function update(){
- window.pasoMapa=step;window.compararRio?.(site().km,data[step].h,PAR,vista);window.Litoral.hora(step);window.actualizarPlanos?.();
+ window.pasoMapa=step;window.diagramaKmT?.hora(step);window.compararRio?.(site().km,data[step].h,PAR,vista);window.Litoral.hora(step);window.actualizarPlanos?.();
  marcarDescarga();
  R.actualizar?.(data[step].h,enCanal);
  const v=mnAt(data[step],site().km);$('#mn').textContent=fmt(v);
