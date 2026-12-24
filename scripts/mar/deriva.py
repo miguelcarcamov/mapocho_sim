@@ -13,7 +13,7 @@ superficial (wind_drift_factor) y difusividad horizontal.
 
 Salida: data/mar/respuesta_<variante>.npz, conteos dispersos de partículas por (hora de salida, celda, bloque de
 sueltas), más la malla, los tiempos y cuántas partículas salieron en cada bloque. Fuera de git (data/mar/cache/
-guarda el forzado; la respuesta va en data/mar/respuesta/, también ignorada) salvo que se decida versionarla.
+guarda el forzado). Las respuestas (.npz, unos MB) se versionan; las trayectorias (.nc) no.
 
 Entorno aparte: micromamba run -n mapocho_mar python scripts/mar/deriva.py [--dias 2] [--variante base]
 """

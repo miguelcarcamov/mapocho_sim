@@ -16,4 +16,4 @@ panel/index.html
 panel/datos.json
 web/_prueba/
 data/mar/cache/
-data/mar/respuesta/
+data/mar/respuesta/*.nc
