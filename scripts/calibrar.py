@@ -21,6 +21,10 @@ para todas (antes lo fijaba el miembro más restrictivo de cada lote, así que e
 combinación dependía de con quiénes le tocara compartir lote). En 16 núcleos, una ronda de 1.200
 combinaciones baja de 108 a 20 s, y la calibración completa de unos 10 min a 3.
 
+Las observaciones y el puntaje no están aquí: las series se arman en riosim/observaciones.py y el
+puntaje es rmse_ponderado de riosim/objetivo.py, los mismos residuos que usa la verosimilitud de
+scripts/calibrar_nautilus.py (#34).
+
 Con el conjunto aceptado se corre la red completa (hasta después de Hualtatas) y se guardan,
 cada 1 h, los percentiles de Mn, Cu, SO4 y pH en los puntos de control. Semilla fija:
 el resultado es reproducible.
@@ -41,9 +45,11 @@ import numpy as np
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
-from riosim.evento import BalanceInvalido, Evento, horas, muestrear  # noqa: E402
+from riosim.evento import BalanceInvalido, Evento, muestrear  # noqa: E402
 from riosim.quimica import ph_desde_alk_dic  # noqa: E402
 from riosim.red import ESPECIES, Red  # noqa: E402
+from riosim import objetivo as F  # noqa: E402
+from riosim import observaciones as O  # noqa: E402
 
 SEMILLA, N, LOTE, M = 2026, int(os.environ.get("RIOSIM_N", 1200)), 200, 100
 # Los lotes son independientes y se reparten entre procesos. Los parámetros se sortean una sola vez
@@ -139,17 +145,6 @@ def simular(ev, p, n, hasta, puntos):
     return res[0][0], np.concatenate([y for _, y in res], axis=2)   # (nt, npuntos, n, ns)
 
 
-def serie_observable(ev, t, y, par_idx, pc, especie, tt):
-    """La serie simulada en un punto, interpolada a las horas de muestreo.
-
-    par_idx es (celda del punto, celda del brazo o None). Donde hay brazo, lo que se compara con
-    la muestra no es el agua mezclada sino la combinación que mide el operador de observación.
-    """
-    j, jb = par_idx
-    serie = lambda col: np.stack([np.interp(tt, t, y[:, col, k, especie]) for k in range(y.shape[2])], axis=0)
-    return ev.observable(pc, serie(j), None if jb is None else serie(jb))
-
-
 def rangos(ev):
     """Los rangos del prior, con las anulaciones de RIOSIM_RANGOS. Se conserva la escala (log o
     lineal) del rango original; con los dos extremos iguales el parámetro queda fijo."""
@@ -160,64 +155,29 @@ def rangos(ev):
     return out
 
 
+def observaciones(ev):
+    """Las series del puntaje de GLUE (riosim/observaciones.py): laboratorio SMA y conductividad en los
+    puntos de control, más la carga integrada en Los Almendros si PESO_CARGA > 0."""
+    if id(ev) not in _OBS:
+        _OBS[id(ev)] = O.armar(ev, especies=tuple(PESOS), excluir=EXCLUIR, carga=PESO_CARGA > 0)
+    return _OBS[id(ev)]
+
+
+_OBS = {}
+
+
 def puntaje(ev, t, y, puntos, orden=None):
-    total, peso = 0.0, 0.0
-    detalle = {}
-    # Las columnas de y siguen el orden con que se simuló, que puede traer más puntos que los
-    # que se puntean (los de fuera de muestra van después, y los brazos al final de todos).
-    idx = ev.indices_observados(orden or puntos)
-    for par, w in PESOS.items():
-        i = ESPECIES.index(par)
-        obs = [o for o in ev.observaciones(par) if not o[3] and o[2] > 0]
-        if par == "so4":    # solo mientras se descargó agua neutralizada: la razón SO4/Mn del PLS no está medida
-            corte = horas(ev.t0, *ev.cfg["intervalos_pls"][0]["desde"].split("T"))
-            obs = [o for o in obs if o[1] < corte]
-        for j, pc in enumerate(puntos):
-            oo = [(tt, v) for pu, tt, v, _ in obs if pu == pc["punto_sma"]]
-            if not oo:
-                continue
-            tt, v = map(np.array, zip(*oo))
-            sim = serie_observable(ev, t, y, idx[j], pc, i, tt)
-            r2 = (np.log10(np.maximum(sim, 1e-6)) - np.log10(v)[None, :]) ** 2
-            detalle[(par, pc["punto_sma"])] = np.sqrt(r2.mean(axis=1))
-            if pc.get("puntaje", True) and pc["punto_sma"] not in EXCLUIR:   # cada (parámetro, punto) pesa igual, tenga 30 muestras o 800
-                total = total + w * r2.mean(axis=1)
-                peso += w
-    # Carga integrada en Los Almendros (DGA): Mn sobre el fondo × caudal medido, sumado en cada ventana.
-    # El error en escala log de cada instante tolera un sesgo de ×1,5 sostenido; este término no, y fija
-    # el producto factor × (1 − pérdida). Cada ventana pesa como un punto de control más.
-    for j, pc in enumerate(puntos):
-        if pc["punto_sma"] != "DGA-LA":
-            continue
-        if PESO_CARGA <= 0 or "DGA-LA" in EXCLUIR or "carga" in EXCLUIR:
-            break
-        for a, b in VENTANAS_CARGA:
-            tt, qq, vv = carga_obs(ev, a, b)
-            sim = serie_observable(ev, t, y, idx[j], pc, ESPECIES.index("mn"), tt)
-            fondo = FONDO_LA_MN
-            mod = (np.maximum(sim - fondo, 0) * qq[None, :]).sum(axis=1)
-            obs = (np.maximum(vv - fondo, 0) * qq).sum()
-            r2 = (np.log10(np.maximum(mod, 1e-9)) - np.log10(obs)) ** 2
-            detalle[("carga", f"DGA-LA {a[5:10]}")] = np.sqrt(r2)
-            total = total + PESO_CARGA * r2
-            peso += PESO_CARGA
-    return np.sqrt(total / peso), detalle
+    """Puntaje de GLUE (riosim/objetivo.py, rmse_ponderado) y el error por serie. `puntos` son los puntos de
+    control con que se arman las observaciones; `orden`, el de las columnas de y si se simularon más."""
+    obs = observaciones(ev)
+    if [pc["punto_sma"] for pc in obs.puntos] != [pc["punto_sma"] for pc in puntos]:
+        raise ValueError("puntaje: los puntos no son los puntos de control de evento.json")
+    return F.rmse_ponderado(F.residuos(ev, obs, t, y, orden or puntos), PESOS, PESO_CARGA)
 
 
-VENTANAS_CARGA = [("2026-12-01T00:00", "2026-12-08T00:00"), ("2026-12-19T00:00", "2026-12-22T07:00")]
 PESO_CARGA = float(os.environ.get("RIOSIM_PESO_CARGA", 1.0))
-FONDO_LA_MN = 0.6      # mg/L: Mn en Los Almendros antes del evento
-_CARGA = {}
-
-
-def carga_obs(ev, a, b):
-    """Instantes (h), caudal DGA y Mn estimado desde la conductividad en Los Almendros entre a y b."""
-    if (a, b) not in _CARGA:
-        q = {r["fecha_hora"]: r["q_m3s"] for r in ev.dga_linea if r["q_m3s"]}
-        sel = [e for e in ev.mn_desde_ce_dga() if a <= e["fecha_hora"] < b and e["fecha_hora"] in q]
-        _CARGA[(a, b)] = (np.array([horas(ev.t0, *e["fecha_hora"].split("T")) for e in sel]),
-                          np.array([q[e["fecha_hora"]] for e in sel]), np.array([e["mn"] for e in sel]))
-    return _CARGA[(a, b)]
+# compatibilidad con los contrastes que los leen de aquí
+VENTANAS_CARGA, FONDO_LA_MN, carga_obs, serie_observable = O.VENTANAS_CARGA, O.FONDO_LA_MN, O.carga_obs, F.serie_observable
 
 
 def a_unidad(ev, p):
