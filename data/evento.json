@@ -14,6 +14,21 @@
   "desde": "2026-11-25",
   "nota": "El pH se calcula con la acidez de Al, Fe(III) y Cu(II) según el pH y con el HSO₄⁻ (riosim/quimica.py, #31). El Cu se transporta; el Al y el Fe se siguen con el SO₄ sobre el fondo, que no se pierde, con sus razones a ΔSO₄ en SF-VTO (los efluentes no informan Al ni SO₄). log10_pco2_atm queda solo para las fuentes sin pares de pH y alcalinidad: las demás usan el suyo (Evento.pco2_fuente)."
  },
+ "otros_metales": {
+  "candidatos": ["zn", "cd", "ni", "as", "mo", "pb", "al", "fe"],
+  "simulables": ["zn", "cd", "ni", "as", "mo", "pb"],
+  "base": "mn",
+  "factor_fondo": 5.0,
+  "punto": "SF-VTO",
+  "puntos": ["SF-VTO", "SF-PMS", "SF-AYL", "RM-LA"],
+  "desde": "2026-11-25",
+  "aporte_fondo": "sf",
+  "min_muestras": 8,
+  "umbral_deriva": 1.5,
+  "n_boot": 2000,
+  "semilla": 13,
+  "nota": "Metales que el modelo no transporta (#13): se estiman como r · ΔMn, el Mn simulado que trajo la descarga, con r el cociente metal/ΔMn medido en SF-VTO (el Mn es lo calibrado; el SO₄ simulado queda 1,2–1,5 veces alto). Solo los «simulables» cuyo cociente se mantiene hasta RM-LA (dentro de un factor umbral_deriva); los que crecen aguas abajo tienen otras fuentes. El Al y el Fe se muestran como referencia: ya entran en la química del pH (acidez_mineral)."
+ },
  "nodo_descarga": "DESC",
  "nodos": {
   "DESC": {

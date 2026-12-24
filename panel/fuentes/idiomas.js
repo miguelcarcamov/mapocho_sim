@@ -7707,6 +7707,57 @@ Object.assign(dic,{
  ],
  "Las Mercedes · El gris indica que falta una estimación": ["Las Mercedes · Gray means no estimate is available", "Las Mercedes · O cinza indica que falta uma estimativa"]
 });
+// Otros metales estimados en el simulador (#13)
+Object.assign(dic,{
+ "Zinc (estimado)": [
+  "Zinc (estimated)",
+  "Zinco (estimado)"
+ ],
+ "Zinc total (estimado)": [
+  "Total zinc (estimated)",
+  "Zinco total (estimado)"
+ ],
+ "Zinc": [
+  "Zinc",
+  "Zinco"
+ ],
+ "Estimado como el manganeso que trajo la descarga por el cociente zinc/manganeso medido en SF-VTO (mediana de 24 muestras; la mitad central entre 82 % y 122 % de la mediana). En Los Almendros el cociente medido es 1,03 veces el de SF-VTO. Es solo lo que aportó la descarga, sin el fondo del río. Escala logarítmica.": [
+  "Estimated as the manganese brought by the discharge times the zinc/manganese ratio measured at SF-VTO (median of 24 samples; the central half between 82 % and 122 % of the median). At Los Almendros the measured ratio is 1.03 times that at SF-VTO. It is only what the discharge added, without the river background. Logarithmic scale.",
+  "Estimado como o manganês trazido pela descarga vezes a razão zinco/manganês medida em SF-VTO (mediana de 24 amostras; a metade central entre 82 % e 122 % da mediana). Em Los Almendros a razão medida é 1,03 vez a de SF-VTO. É apenas o que a descarga aportou, sem o fundo do rio. Escala logarítmica."
+ ],
+ "Cadmio (estimado)": [
+  "Cadmium (estimated)",
+  "Cádmio (estimado)"
+ ],
+ "Cadmio total (estimado)": [
+  "Total cadmium (estimated)",
+  "Cádmio total (estimado)"
+ ],
+ "Cadmio": [
+  "Cadmium",
+  "Cádmio"
+ ],
+ "Estimado como el manganeso que trajo la descarga por el cociente cadmio/manganeso medido en SF-VTO (mediana de 24 muestras; la mitad central entre 82 % y 122 % de la mediana). En Los Almendros el cociente medido es 1,03 veces el de SF-VTO. Es solo lo que aportó la descarga, sin el fondo del río. Escala logarítmica.": [
+  "Estimated as the manganese brought by the discharge times the cadmium/manganese ratio measured at SF-VTO (median of 24 samples; the central half between 82 % and 122 % of the median). At Los Almendros the measured ratio is 1.03 times that at SF-VTO. It is only what the discharge added, without the river background. Logarithmic scale.",
+  "Estimado como o manganês trazido pela descarga vezes a razão cádmio/manganês medida em SF-VTO (mediana de 24 amostras; a metade central entre 82 % e 122 % da mediana). Em Los Almendros a razão medida é 1,03 vez a de SF-VTO. É apenas o que a descarga aportou, sem o fundo do rio. Escala logarítmica."
+ ],
+ "Níquel (estimado)": [
+  "Nickel (estimated)",
+  "Níquel (estimado)"
+ ],
+ "Níquel total (estimado)": [
+  "Total nickel (estimated)",
+  "Níquel total (estimado)"
+ ],
+ "Níquel": [
+  "Nickel",
+  "Níquel"
+ ],
+ "Estimado como el manganeso que trajo la descarga por el cociente níquel/manganeso medido en SF-VTO (mediana de 24 muestras; la mitad central entre 82 % y 122 % de la mediana). En Los Almendros el cociente medido es 1,03 veces el de SF-VTO. Es solo lo que aportó la descarga, sin el fondo del río. Escala logarítmica.": [
+  "Estimated as the manganese brought by the discharge times the nickel/manganese ratio measured at SF-VTO (median of 24 samples; the central half between 82 % and 122 % of the median). At Los Almendros the measured ratio is 1.03 times that at SF-VTO. It is only what the discharge added, without the river background. Logarithmic scale.",
+  "Estimado como o manganês trazido pela descarga vezes a razão níquel/manganês medida em SF-VTO (mediana de 24 amostras; a metade central entre 82 % e 122 % da mediana). Em Los Almendros a razão medida é 1,03 vez a de SF-VTO. É apenas o que a descarga aportou, sem o fundo do rio. Escala logarítmica."
+ ]
+});
 const selector=document.querySelector('#idioma'),note=document.querySelector('#nota-idioma'),root=document.querySelector('.lb');
 const attributes=['aria-label','title','alt','placeholder','aria-valuetext'],saved=new WeakMap(),patterns=new Map(),num=/\d+(?:[.,]\d+)*/g;
 let lang='es',en=false;

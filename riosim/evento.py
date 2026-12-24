@@ -206,13 +206,65 @@ class Evento:
         aparecía alcalinidad de la nada). Al/ΔSO₄ es el mismo en SF-VTO, SF-PMS y SF-AYL (0,074–0,079). La misma
         razón se aplica al PLS y al agua neutralizada, al salir y en el río, para que la cuenta sea consistente."""
         cfg = self.cfg["acidez_mineral"]
-        f0 = self.fondo_sin_metales(cfg["aporte_fondo"])["so4"]
-        so = {(m["fecha"], m["hora"]): m["valor"] for m in self.serie(cfg["punto"], "so4", desde=cfg["desde"]) if not m["censurado"]}
-        out = {"so4_fondo": f0}
+        out = {"so4_fondo": self.fondo_sin_metales(cfg["aporte_fondo"])["so4"]}
         for met in ("al", "fe"):
-            v = [m["valor"] / (so[(m["fecha"], m["hora"])] - f0) for m in self.serie(cfg["punto"], met, desde=cfg["desde"])
-                 if not m["censurado"] and (m["fecha"], m["hora"]) in so and so[(m["fecha"], m["hora"])] > 3 * f0]
+            v, _ = self.razones(met, "so4", cfg["punto"], cfg["desde"], cfg["aporte_fondo"], 3.0)
             out[met], out[f"n_{met}"] = float(np.median(v)), len(v)
+        return out
+
+    @_memo
+    def razones(self, met, base, punto, desde, aporte_fondo, factor):
+        """Cocientes metal / Δbase en las muestras de un punto desde `desde`: Δbase es la especie base (SO₄ o Mn)
+        sobre el fondo del aporte, lo que trajo la descarga. Solo muestras con la base > factor × el fondo, para
+        que el cociente sea de la descarga y no del río. Devuelve (cocientes de las detectadas, n de censuradas)."""
+        f0 = self.fondo_sin_metales(aporte_fondo)[base]
+        so = {(m["fecha"], m["hora"]): m["valor"] for m in self.serie(punto, base, desde=desde) if not m["censurado"]}
+        v, cens = [], 0
+        for m in self.serie(punto, met, desde=desde):
+            k = (m["fecha"], m["hora"])
+            if k in so and so[k] > factor * f0:
+                if m["censurado"]:
+                    cens += 1
+                else:
+                    v.append(m["valor"] / (so[k] - f0))
+        return v, cens
+
+    @_memo
+    def otros_metales(self) -> dict:
+        """Metales que el modelo no transporta (#13), estimados con el Mn que trajo la descarga: metal = r · ΔMn,
+        con ΔMn el Mn simulado sobre el de la celda al inicio. Se usa el Mn y no el SO₄ porque es lo que se
+        calibra: el SO₄ simulado queda 1,2–1,5 veces sobre lo medido (scripts/contraste/otros_metales.py), el Mn
+        cerca de 1. Para cada candidato, el cociente metal/ΔMn en cada punto del río con su dispersión. Un metal se estima
+        si el cociente se mantiene de la descarga hacia aguas abajo: la mediana de cada punto queda dentro de un
+        factor `umbral_deriva` de la del punto de referencia. Si crece, el metal tiene otras fuentes en el camino
+        (sedimento resuspendido, afluentes) y la descarga no lo explica sola; si cae, precipita o se adsorbe.
+        El cociente que se usa es el del punto de referencia, el más cercano a la descarga."""
+        cfg = self.cfg["otros_metales"]
+        ref, puntos = cfg["punto"], cfg["puntos"]
+        rng = np.random.default_rng(cfg.get("semilla", 13))
+        out = {}
+        for met in cfg["candidatos"]:
+            por = {}
+            for pu in puntos:
+                v, cens = self.razones(met, cfg["base"], pu, cfg["desde"], cfg["aporte_fondo"], cfg["factor_fondo"])
+                if len(v) >= cfg["min_muestras"]:
+                    por[pu] = dict(mediana=float(np.median(v)), p25=float(np.percentile(v, 25)),
+                                   p75=float(np.percentile(v, 75)), n=len(v), censuradas=cens)
+            if ref not in por:
+                continue
+            r0 = por[ref]["mediana"]
+            deriva = {pu: x["mediana"] / r0 for pu, x in por.items()}
+            # intervalo de 95 % del cociente del último punto respecto del de referencia (bootstrap de ambos)
+            ult = puntos[-1]
+            ic = None
+            if ult in por and ult != ref:
+                a, _ = self.razones(met, cfg["base"], ref, cfg["desde"], cfg["aporte_fondo"], cfg["factor_fondo"])
+                b, _ = self.razones(met, cfg["base"], ult, cfg["desde"], cfg["aporte_fondo"], cfg["factor_fondo"])
+                bs = [np.median(rng.choice(b, len(b))) / np.median(rng.choice(a, len(a))) for _ in range(cfg["n_boot"])]
+                ic = [float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))]
+            u = cfg["umbral_deriva"]
+            out[met] = dict(r=r0, p25=por[ref]["p25"], p75=por[ref]["p75"], n=por[ref]["n"], puntos=por,
+                            deriva=deriva, deriva_ic=ic, conservativo=all(1 / u <= d <= u for d in deriva.values()))
         return out
 
     def comp_agua(self, c: dict) -> dict:

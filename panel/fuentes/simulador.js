@@ -39,10 +39,18 @@
   ];
   const SELLO = {pub: ['s-dato', 'publicado'], sup: ['s-explora', 'supuesto'],
                  sin: ['s-no', 'sin dato'], cal: ['s-modelo', 'calibrado'], tuyo: ['s-explora', 'tu valor']};
-  const PARAMS = [['mn', 'Manganeso total'], ['cu', 'Cobre total'], ['ph', 'pH'], ['so4', 'Sulfato']];
+  // Zn, Cd y Ni no se transportan: se estiman con el Mn que trajo la descarga (el simulado sobre el de la celda al
+  // inicio) por el cociente metal/ΔMn medido cerca de la descarga (#13). Solo los que siguen a la descarga hasta
+  // Los Almendros (D.modelo.metales); igual que Evento.otros_metales y scripts/contraste/otros_metales.py.
+  const NOMBRE_METAL = {zn: 'Zinc (estimado)', cd: 'Cadmio (estimado)', ni: 'Níquel (estimado)',
+                        as: 'Arsénico (estimado)', mo: 'Molibdeno (estimado)', pb: 'Plomo (estimado)'};
+  const METALES = (D.evento.modelo || D.modelo).metales || {};
+  const PARAMS = [['mn', 'Manganeso total'], ['cu', 'Cobre total'], ['ph', 'pH'], ['so4', 'Sulfato'],
+                  ...Object.keys(NOMBRE_METAL).filter((k) => k in METALES).map((k) => [k, NOMBRE_METAL[k]])];
+  const esMetal = (p) => p in METALES;
   const IDX = {mn: 2, cu: 3, so4: 4};
   const NS = R.ESPECIES.length;
-  const UNIDAD = {mn: 'mg/L', cu: 'mg/L', so4: 'mg/L', ph: ''};
+  const UNIDAD = {mn: 'mg/L', cu: 'mg/L', so4: 'mg/L', ph: '', zn: 'mg/L', cd: 'mg/L', ni: 'mg/L'};
   const PRESETS = Object.assign(
     {evento: {nombre: 'Evento real 24-11 → 22-12 (calibrado)'}}, D.presets);
   const PUNTOS = ['SF-VTO', 'RM-LA', 'MAI', 'MAR']
@@ -153,6 +161,7 @@
   function valor(tramo, k, i) {
     const h = S.h[tramo], c = S.c[tramo], nx = h.nx, o = (s) => (k * NS + s) * nx + i;
     if (param === 'ph') return R.phEstado(S.m, c[o(0)], c[o(1)], c[o(3)], c[o(4)], c[o(5)]);
+    if (esMetal(param)) return METALES[param].r * Math.max(c[o(2)] - c[(0 * NS + 2) * nx + i], 0);   // sin el fondo
     return c[o(IDX[param])];
   }
 
@@ -279,7 +288,8 @@
         .attr('text-anchor', e.izq ? 'end' : 'start').text(e.texto);
     }
   }
-  const textoValor = (v) => param === 'ph' ? `pH ${nf(v, 1)}` : `${nf(v, v < 10 ? 2 : 0)} mg/L`;
+  const textoValor = (v) => param === 'ph' ? `pH ${nf(v, 1)}`
+    : `${nf(v, v >= 10 ? 0 : v >= 1 ? 2 : v >= 0.01 ? 3 : 4)} mg/L`;
   // color de una posición de la barra, para dibujar el degradado en el canvas del video
   const colorEnFraccion = (f) => {
     const l = limiteRef(), d = window.ESCALA.dominio(param, l);
@@ -303,8 +313,9 @@
     const ult = S.m.tramos.find((t) => t.a === 'MAR');
     let kg = 0;
     if (ult && param !== 'ph') {
-      const h = S.h[ult.id], nx = h.nx, s = R.ESPECIES.indexOf(param === 'cu' ? 'cu' : param);
-      const cAt = (j) => S.c[ult.id][(j * NS + s) * nx + nx - 1];
+      const h = S.h[ult.id], nx = h.nx, s = R.ESPECIES.indexOf(esMetal(param) ? 'mn' : param);
+      const f = esMetal(param) ? METALES[param].r : 1;
+      const cAt = (j) => f * S.c[ult.id][(j * NS + s) * nx + nx - 1];
       for (let j = 1; j <= ti; j++) kg += h.Q * (cAt(j) - cAt(0)) * (S.t_h[j] - S.t_h[j - 1]) * 3600 / 1000;
     }
     const masa = kg < 1 ? '0' : kg < 1000 ? `${nf(kg, 0)} kg` : `${nf(kg / 1000, kg < 1e4 ? 1 : 0)} t`;
@@ -312,7 +323,7 @@
       `<div><span><span>Frente sobre</span> ${esc(u ? u.nombre : 'la referencia')}</span>` +
       `<b>${frente == null ? '<span>ninguno</span>' : `km ${nf(frente, 0)}`}</b></div>` +
       (param === 'ph' ? '' :
-        `<div><span><span>${param === 'cu' ? 'Cobre' : param === 'so4' ? 'Sulfato' : 'Manganeso'}</span>` +
+        `<div><span><span>${esMetal(param) ? NOMBRE_METAL[param].split(' ')[0] : param === 'cu' ? 'Cobre' : param === 'so4' ? 'Sulfato' : 'Manganeso'}</span>` +
         `<span> que ya llegó al mar</span></span><b>${masa}</b></div>`) +
       `<div><span>Momento</span><b>${preset === 'evento' ? fechaHora(S.t_h[ti]) : `${nf(S.t_h[ti], 1)} h`}</b></div>`;
 
@@ -381,7 +392,9 @@
       `<span><i style="background:${col[i % col.length]}"></i>${esc(s.p.corto || s.p.id)}</span>`).join('');
     $('#sim-serienota').textContent = param === 'ph'
       ? 'pH calculado desde la alcalinidad, el carbono inorgánico disuelto y la acidez del aluminio, el hierro y el cobre de la descarga. Reproduce el pulso ácido, aunque algo más ácido que lo medido; en los días sin pulso queda bajo lo medido, porque el modelo todavía no deja escapar CO₂ al aire. El mapa del Resumen usa solo mediciones.'
-      : 'Escala logarítmica. La línea vertical marca el momento que muestra el mapa.';
+      : esMetal(param)
+        ? `Estimado como el manganeso que trajo la descarga por el cociente ${NOMBRE_METAL[param].split(' ')[0].toLowerCase()}/manganeso medido en SF-VTO (mediana de ${METALES[param].n} muestras; la mitad central entre ${nf(METALES[param].p25 / METALES[param].r * 100, 0)} % y ${nf(METALES[param].p75 / METALES[param].r * 100, 0)} % de la mediana). En Los Almendros el cociente medido es ${nf(METALES[param].deriva, 2)} veces el de SF-VTO. Es solo lo que aportó la descarga, sin el fondo del río. Escala logarítmica.`
+        : 'Escala logarítmica. La línea vertical marca el momento que muestra el mapa.';
   }
 
   // ---------------------------------------------------------------- barra de tiempo
