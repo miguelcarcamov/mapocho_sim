@@ -2,82 +2,286 @@
  "fuente": "Laboratorio Ambiental DGA · seguimiento de Los Bronces y de la cuenca del Maipo",
  "sitio": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/",
  "consultado": "2026-12-24",
- "recopilacion": "Siete informes originales y tres nuevos (418, 423 y 424) del catálogo DGA del 23/12, verificados con sus PDF.",
- "nota": "Los valores se conservan como texto, tal como figuran en el informe, con coma decimal y el indicador «<» del límite de detección. Las muestras de canales no tienen caudal: no indican cuánto metal entró a cada canal. Estas muestras no se usan en la calibración.",
+ "recopilacion": "Los 29 informes del catálogo DGA (2026-12-23), con sus PDF.",
+ "nota": "Los valores se conservan como texto, tal como figuran en el informe, con coma decimal y el indicador «<» del límite de detección. Las muestras de canales no tienen caudal: no indican cuánto metal entró a cada canal. Las muestras «base» son del monitoreo de rutina anterior al evento y dan el nivel de fondo. Estas muestras no se usan en la calibración.",
  "informes": {
+  "019/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20019-26.pdf",
+   "archivo": "informes/019-26.pdf",
+   "sha256": "7170d3eb5a0397ab3bba2adc97e6559a38ed7843e9931e26eee71d16005853dd",
+   "emision": "2026-02-13",
+   "tipo": "NSCA MAIPO",
+   "muestras": 4,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=lPW2tudwc30=&i=6LsWOHdLETQ="
+  },
+  "025/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20025-26.pdf",
+   "archivo": "informes/025-26.pdf",
+   "sha256": "6ddc4d92181542bb64748d049982041c395b20fbf2cb99fa8cd3cc8f4161d6e2",
+   "emision": "2026-02-20",
+   "tipo": "NSCA-MAIPO CONTROL",
+   "muestras": 3,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=TK5OdDmz5jE=&i=I80WR%20VGvCo="
+  },
+  "037/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20037-26.pdf",
+   "archivo": "informes/037-26.pdf",
+   "sha256": "ab5cbc257b260b3036f300d5f644200094065d322eca8bf04f1c969abba2e8c8",
+   "emision": "2026-03-26",
+   "tipo": "NSCA MAIPO",
+   "muestras": 3,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=94y%20icXDYis=&i=%209Y5lXZUi0Y="
+  },
+  "055/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20055-26.pdf",
+   "archivo": "informes/055-26.pdf",
+   "sha256": "e05cd25fbb3c157bc6fcb02397a3ce834f047b8f3dfc7a1fcc845a932b444bd2",
+   "emision": "2026-04-08",
+   "tipo": "NSCA",
+   "muestras": 2,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=jGIjEbsODp4=&i=DLgEov7UEo0="
+  },
+  "141/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20141-26.pdf",
+   "archivo": "informes/141-26.pdf",
+   "sha256": "30e17fad1f07da9ae90b4c8fbedd649ccc080e1a82ebbebe1a4763f6767c31f0",
+   "emision": "2026-07-13",
+   "tipo": "NSCA",
+   "muestras": 5,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=wwBZ%20ubAwH0=&i=iOhOQce1ncc="
+  },
+  "167/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20167-26.pdf",
+   "archivo": "informes/167-26.pdf",
+   "sha256": "15cd38261c38c29479e28ffb4fd71abaa6cb874f958dbd0249c9a267982b925a",
+   "emision": "2026-08-11",
+   "tipo": "NSCA",
+   "muestras": 3,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=0ac12oYnnIE=&i=qqr%203FO4s1M="
+  },
+  "168/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20168-26.pdf",
+   "archivo": "informes/168-26.pdf",
+   "sha256": "021400a8957ed31abd29f3c9ddfad354c93652e45f8c63e962b4314ffa2d268c",
+   "emision": "2026-07-15",
+   "tipo": "NSCA",
+   "muestras": 1,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=85nb17aTfHE=&i=P7/A8pkpa%20Y="
+  },
+  "179/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20179-26.pdf",
+   "archivo": "informes/179-26.pdf",
+   "sha256": "82c665f76a0d1c877e6fa2925499cec68f1857c8c6465f4bd7fb4cbc438988a8",
+   "emision": "2026-07-23",
+   "tipo": "NSCA",
+   "muestras": 3,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=UPzPE7o6FOA=&i=EWY6kJjdhcY="
+  },
+  "180/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20180-26.pdf",
+   "archivo": "informes/180-26.pdf",
+   "sha256": "aced5b1fdeeddff2c61698daf6c3bc6d3e91a71a561e86fd4bb50f3b22bfb126",
+   "emision": "2026-07-23",
+   "tipo": "NSCA",
+   "muestras": 2,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=4GJLDprUwko=&i=Urq4SXumgT8="
+  },
+  "196/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20196-26.pdf",
+   "archivo": "informes/196-26.pdf",
+   "sha256": "c646cccee63f4048b44befd5fbe7342dba6a58aa8a9294b5aa7fd379a18da9c5",
+   "emision": "2026-07-24",
+   "tipo": "NSCA",
+   "muestras": 4,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=%20TZD7WowMh0=&i=lLuoBwAp%20NI="
+  },
+  "207/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20207-26.pdf",
+   "archivo": "informes/207-26.pdf",
+   "sha256": "05ef846b11dbd0f6952307a0c60c840d9a514f0e3d22636d01ce2fccd23ae92b",
+   "emision": "2026-07-24",
+   "tipo": "NSCA",
+   "muestras": 1,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=nrh2xdF11jE=&i=4S19/3v3bI8="
+  },
+  "208/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20208-26.pdf",
+   "archivo": "informes/208-26.pdf",
+   "sha256": "7124b338dd8ebf3858a4a7415f5402c7a318a2f2df480a13917f5ff636c92ac1",
+   "emision": "2026-07-30",
+   "tipo": "NSCA",
+   "muestras": 2,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=4RJN4usslw4=&i=r6z0CGnHOwE="
+  },
+  "219/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20219-26.pdf",
+   "archivo": "informes/219-26.pdf",
+   "sha256": "b59ed58697250f9835900d73bce22d19fac7bf91cb8f6f3b91ea47bf7c21b85b",
+   "emision": "2026-07-31",
+   "tipo": "NSCA",
+   "muestras": 4,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=2cc7z6aMV7o=&i=MIKUyHnRAXY="
+  },
+  "222/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20222-26.pdf",
+   "archivo": "informes/222-26.pdf",
+   "sha256": "9b8e488b27bacf4ab45f9ff91c9ef8c96a81b05ad12f8f192fec7ebf8ea79b1b",
+   "emision": "2026-07-31",
+   "tipo": "NSCA",
+   "muestras": 5,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=CMDk1z78zJk=&i=eU1Ly4l/rA0="
+  },
+  "255/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20255-26.pdf",
+   "archivo": "informes/255-26.pdf",
+   "sha256": "ca744db556ae6f0db1300046a94fa9de4623f470cf3e13992a48f73bdd5e8011",
+   "emision": "2026-09-04",
+   "tipo": "NSCA",
+   "muestras": 3,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=IW6Pn4OATwE=&i=tftxxH5Vvho="
+  },
+  "256/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20256-26.pdf",
+   "archivo": "informes/256-26.pdf",
+   "sha256": "c2e580475835523cee561cda29fbd32e6765777edf93a20e3e3347f7d10af493",
+   "emision": "2026-09-15",
+   "tipo": "NSCA",
+   "muestras": 3,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=fGV/oK%20sLtc=&i=S67wzcw5ALE="
+  },
+  "257/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20257-26.pdf",
+   "archivo": "informes/257-26.pdf",
+   "sha256": "575b4216aff101a84834c8c93b70f913496b558c1e9a174aecc3dfdd503121b8",
+   "emision": "2026-09-16",
+   "tipo": "NSCA",
+   "muestras": 3,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=ZQsc34iAHP0=&i=3aHcGMqG8NY="
+  },
+  "260/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20260-26.pdf",
+   "archivo": "informes/260-26.pdf",
+   "sha256": "9206466ba5e1fd86723eff21820a4d54b8891ad0c4dc77f749ed50e61568ff8f",
+   "emision": "2026-09-16",
+   "tipo": "NSCA",
+   "muestras": 2,
+   "validacion": "https://firmador.mop.gob.cl/Publico/ValidaDoc?n=jUnnTq4NxT4=&i=hd8Zhbl92h4="
+  },
   "391/26": {
    "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20391-26.pdf",
    "archivo": "informes/391-26.pdf",
    "sha256": "317d321873855520c75948306509232402b4a7bb7247b4728a05dd55368a6279",
    "emision": "2026-12-03",
-   "muestras": 1
+   "tipo": "INCIDENCIA AMBIENTAL",
+   "muestras": 1,
+   "validacion": "https://firmador.mop.gob.cl/validar?d=VdQ-4yh2LDZ6iUOKIklxCQ"
   },
   "397/26": {
    "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20397-26.pdf",
    "archivo": "informes/397-26.pdf",
    "sha256": "5c29a12e3b215d84bd05ca41845f97e476bb60869b9364d9583402bdb6809c0b",
    "emision": "2026-12-14",
-   "muestras": 3
+   "tipo": "INCIDENCIA AMBIENTAL",
+   "muestras": 3,
+   "validacion": "https://firmador.mop.gob.cl/validar?d=aQ5Nq9BUxdqM6YUT5CgUxQ"
   },
   "405/26": {
    "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20405-26.pdf",
    "archivo": "informes/405-26.pdf",
    "sha256": "270f81e02c5e7043b9a94dacdb36ec9a170786a17d6d1912a5e61c04ed53d67d",
    "emision": "2026-12-11",
-   "muestras": 5
+   "tipo": "INCIDENCIA AMBIENTAL",
+   "muestras": 5,
+   "validacion": "https://firmador.mop.gob.cl/validar?d=TN4dsFIOxWqDQfSUis1fPA"
   },
   "407/26": {
    "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20407-26.pdf",
    "archivo": "informes/407-26.pdf",
    "sha256": "d66838771cd9bb2e08a656708affb4aa02ab26387d4f12889a30cd8731a4f70b",
    "emision": "2026-12-11",
-   "muestras": 5
+   "tipo": "INCIDENCIA AMBIENTAL",
+   "muestras": 5,
+   "validacion": "https://firmador.mop.gob.cl/validar?d=VJVPvCc85-EdaxOHnTugGw"
   },
   "408/26": {
    "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20408-26.pdf",
    "archivo": "informes/408-26.pdf",
    "sha256": "bd0637c03ecfdd93cce262875a43726b8b9ba4ac91ed02d32aa176e53abf020e",
    "emision": "2026-12-16",
-   "muestras": 7
+   "tipo": "INCIDENCIA AMBIENTAL",
+   "muestras": 7,
+   "validacion": "https://firmador.mop.gob.cl/validar?d=Gl_s_juI8Fc1SXMVi2i5Tw"
   },
   "411-A/26": {
    "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20411-A-26.pdf",
    "archivo": "informes/411-A-26.pdf",
    "sha256": "aa440c2157bad8e49b9dc3a23c42a803147bddbc3937e30b2d1d6ac058a84fc3",
    "emision": "2026-12-17",
-   "muestras": 1
+   "tipo": "INCIDENCIA AMBIENTAL",
+   "muestras": 1,
+   "validacion": "https://firmador.mop.gob.cl/validar?d=X_s-z33SMkNzHvcweYGXSQ"
   },
   "412-A/26": {
    "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-A-26.pdf",
    "archivo": "informes/412-A-26.pdf",
    "sha256": "e8a2993b87bdaf6c3c8f0c32b5e6ae638ba78265742b1548bce26df3732353ba",
    "emision": "2026-12-17",
-   "muestras": 3
+   "tipo": "INCIDENCIA AMBIENTAL",
+   "muestras": 3,
+   "validacion": "https://firmador.mop.gob.cl/validar?d=q_43NLDlbWkta1SCSNT4Cg"
+  },
+  "412/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20412-26.pdf",
+   "archivo": "informes/412-26.pdf",
+   "sha256": "51982c7deaaa2bb21c22af7f007bd912c0bf052a5bba52ef0f6eeb458544243f",
+   "emision": "2026-12-22",
+   "tipo": "NSCA",
+   "muestras": 4,
+   "validacion": "https://firmador.mop.gob.cl/validar?d=9HmSI47_6owrIfQWJDrlnw",
+   "repite": "muestras del 10-12 ya incluidas en 412-A/26; se toman solo las nuevas",
+   "omitidos": {
+    "Ni": "repite el Mn del 412-A/26 en las tres muestras comunes (5,550; 0,541; 0,113)",
+    "Ni-d": "repite el Mn disuelto del 412-A/26 (5,430; 0,493; 0,011)"
+   }
   },
   "418/26": {
    "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20418-26.pdf",
    "archivo": "informes/418-26.pdf",
    "sha256": "21e2a1ab1e85f2dd4b322f47d56aa61080e94f879705dc3ed14c53854f1a0a1f",
    "emision": "2026-12-22",
-   "muestras": 7
+   "tipo": "INCIDENCIA AMBIENTAL",
+   "muestras": 7,
+   "validacion": "https://firmador.mop.gob.cl/validar?d=r8ec69vHWbycQPn6fOLjkA"
   },
   "423/26": {
    "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20423-26.pdf",
    "archivo": "informes/423-26.pdf",
    "sha256": "e69dc49c48f0bf05a50e6daa80ddd95d3dba9a1346dce7e955738710757747e5",
    "emision": "2026-12-22",
-   "muestras": 1
+   "tipo": "INCIDENCIA AMBIENTAL",
+   "muestras": 1,
+   "validacion": "https://firmador.mop.gob.cl/validar?d=XET8NI7VZadto0W_HHm6yQ"
   },
   "424/26": {
    "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20424-26.pdf",
    "archivo": "informes/424-26.pdf",
    "sha256": "39d3918f2350936d97eb8749d7279fd7c16d95038bc106d4810f926e4028e799",
    "emision": "2026-12-22",
-   "muestras": 3
+   "tipo": "INCIDENCIA AMBIENTAL",
+   "muestras": 3,
+   "validacion": "https://firmador.mop.gob.cl/validar?d=KOYOFKhGrMEeKBfV37whJw"
   }
  },
  "filas": {
-  "muestras": 25,
-  "parametros": 999
+  "muestras": 90,
+  "parametros": 2489
+ },
+ "catalogo": {
+  "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json",
+  "formato": "LADGA-5.10-01-01",
+  "generado": "2026-12-23T23:59:22+00:00",
+  "archivo": "catalogo.json",
+  "sha256": "951c13f25f64986ae33f296f0c03a5643bcc526616384b6d9b98e5b1c5a7d1c5",
+  "informes": 29
  }
 }
