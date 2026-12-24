@@ -17,8 +17,13 @@ dependencies = [
 dev = ["pytest>=8"]
 descarga = ["playwright>=1.40"]
 mapa = ["pillow>=10", "mapbox-vector-tile>=2.1"]
-# versiones fijadas por el panel de Manuel Villalobos (panel/analisis/requirements.txt)
-panel = ["numpy==2.3.5", "pandas==2.2.3", "scipy==1.17.0"]
+# versiones fijadas por el panel de Manuel Villalobos (panel/analisis/requirements.txt);
+# shapely lo usan panel/analisis/perfil_canales.py y rutas_riego.py
+panel = ["numpy==2.3.5", "pandas==2.2.3", "scipy==1.17.0", "shapely>=2.0"]
+# calibración bayesiana con nautilus (scripts/calibrar_nautilus.py)
+calibracion = ["nautilus-sampler>=1.0.6"]
+# figuras de los experimentos (scripts/graficos_posterior.py); cmcrameri da las mismas escalas del panel
+graficos = ["matplotlib>=3.9", "corner>=2.2", "cmcrameri>=2.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

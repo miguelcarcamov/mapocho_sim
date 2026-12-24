@@ -1087,7 +1087,7 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 #regantes .control-tiempo{order:-1;margin:8px 13px 4px}
 #regantes #lectura-animada{font-size:14px;font-weight:660;line-height:1.45;margin:5px 14px}
 #regantes #texto-claves{font-size:12px;line-height:1.42}
-#regantes .franja-local i{background:linear-gradient(90deg,#0079b9,#03a79b,#f1bc27,#f36a2d,#c22241)}
+#regantes .franja-local i{background:linear-gradient(90deg,rgb(147,234,227),rgb(175,143,45),rgb(138,0,121))}
 #regantes .franja-local .cortes-mn{grid-template-columns:repeat(5,minmax(0,1fr))}
 #regantes .viaje-ley,#filtro-ayuda{font-size:13px;padding:8px 12px;background:#edf6f5;border-radius:7px;color:#27565d}
 #regantes .mapa-vacio{background:#f2f7f8;color:#405c65;display:grid;align-content:center;justify-items:center;gap:7px;text-align:center;font-size:14px;height:100%;padding:24px}
@@ -1538,8 +1538,8 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 .sim-video #sim-vid-est{flex:1 1 100%;color:var(--faint);font-size:12px}
 @media (max-width:900px){.sim-grid{grid-template-columns:minmax(0,1fr)}.sim-card .scape{min-height:340px}}
 
-#clave-red-rio .cortes-cont span:first-child{transform:none}
-#clave-red-rio .cortes-cont span:last-child{transform:translateX(-100%)}
+#clave-red-rio .cortes-cont span:first-child,#clave-red-local .cortes-cont span:first-child{transform:none}
+#clave-red-rio .cortes-cont span:last-child,#clave-red-local .cortes-cont span:last-child{transform:translateX(-100%)}
 #regantes #sim-play{font-family:Arial,sans-serif;font-variant-emoji:text}
 #regantes #reloj-derrame{padding:8px 15px;border-bottom:1px solid #d7e1e3;flex-wrap:nowrap;font-size:13px}
 #regantes #reloj-derrame input{min-width:50px;flex:1}
@@ -1553,3 +1553,35 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 #regantes .red-mapa #sim-tiempo{min-width:60px}
 #regantes .cabeza-sim .metal-mapa{min-width:0}
 @media(max-width:520px){#clave-red-local small{font-size:10px}#regantes #clave-red-local b{font-size:11px}#clave-red-local i{width:7px;height:7px;margin-right:3px}}
+
+/* diagrama km–tiempo (hovmoller.js) */
+#hovmoller{position:relative;min-height:300px}
+#hovmoller canvas,#hovmoller .hov-svg{position:absolute;left:0;top:0}
+#hovmoller .hov-svg text{font-size:11px;fill:#33505e;font-weight:600}
+#hovmoller .hov-puntos text{paint-order:stroke;stroke:#fff;stroke-width:3px}
+#hovmoller .hov-med{stroke:#163547;stroke-width:.8}
+#hovmoller .hov-ahora{stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 1.5px #0008)}
+#hovmoller .hov-pista{position:absolute;z-index:2;pointer-events:none;background:#fff;border:1px solid #c9d6da;border-radius:6px;padding:4px 7px;font-size:12px;color:#163547;white-space:nowrap;box-shadow:0 2px 6px #0002}
+#hov-leyenda{max-width:520px;margin:4px 0 10px}
+#hov-leyenda .cortes-cont span:first-child{transform:none}
+#hov-leyenda .cortes-cont span:last-child{transform:translateX(-100%)}
+.hov-ctrl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.hov-ejes{padding-left:20px;margin-bottom:10px}.hov-ejes li{margin:2px 0}
+#explore .atajos-entorno [data-go=km-tiempo] span{white-space:nowrap}
+
+/* ficha de una bocatoma de agua potable (mapa.js, fichaCaptacion) */
+#explain .cap-sub{color:#4d6773;font-size:14px;margin-top:-4px}
+#explain .cap-ficha{display:grid;grid-template-columns:max-content 1fr;gap:7px 16px;margin:12px 0;font-size:14.5px}
+#explain .cap-ficha dt{color:#4d6773;font-weight:600}
+#explain .cap-ficha dd{margin:0;color:#163547}
+#explain .cap-rango,#explain .cap-dias{color:#5d7480;font-size:13px;margin-left:6px}
+#explain .cap-nota{font-size:13px;color:#4d6773;margin:6px 0}
+@media (max-width:560px){#explain .cap-ficha{grid-template-columns:1fr;gap:2px}#explain .cap-ficha dd{margin-bottom:8px}}
+.mark.captacion{cursor:pointer}
+#explain .cap-tabla{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 12px}
+#explain .cap-tabla th{text-align:left;font-weight:600;color:#4d6773;border-bottom:1px solid #d4e0e4;padding:4px 6px}
+#explain .cap-tabla td{padding:4px 6px;border-bottom:1px solid #edf2f4}
+#explain .cap-tabla td:not(:first-child),#explain .cap-tabla th:not(:first-child){text-align:right}
+#explain .cap-tabla tr.activa td{background:#eef5f9;font-weight:600}
+#explain .cap-tabla td:first-child button{text-align:left}
+.separa-mar p+p{margin-top:8px}
