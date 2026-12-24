@@ -740,7 +740,33 @@ function paint(){
  }
  // Bocatomas de agua potable (potable.js): una gota azul en el río; las que se tapan van juntas en una gota con su
  // número. El clic abre la ficha, que también lista las demás.
- if(!red&&fluvial()&&PAR!=='ph'){
+ // Bocatomas de riego directas del río (CNR), si la capa está activa: un rombo morado en el río; las que se tapan
+ // van juntas con su número. El clic abre el canal en la red de riego.
+ if(!red&&fluvial()&&window.capasMapa?.riego){
+  const grupos=[];
+  for(const c of window.tomasRiego()){
+   if(!contiene({km:c.km_rio}))continue;
+   const [x,y]=project(near(c.km_rio).xy);
+   if(x<-15||y<-15||x>W+15||y>H+15)continue;
+   const g=grupos.find(q=>Math.hypot(q.x-x,q.y-y)<(tiny?12:14));
+   if(g)g.cs.push(c);else grupos.push({x,y,cs:[c]});
+  }
+  // si la capa de agua potable está activa y una gota cae encima, el rombo baja un poco para que se vean ambos
+  const gotas=window.capasMapa.potable&&PAR!=='ph'?(window.CAPTACIONES||[]).filter(q=>contiene(q)).map(q=>project(near(q.km).xy)):[];
+  for(const q of grupos)if(gotas.some(([gx,gy])=>Math.hypot(gx-q.x,gy-q.y)<14))q.y+=15;
+  for(const {x,y,cs} of grupos){
+   const c=cs[0],n=cs.length;avoid.push([x-8,y-(n>1?14:8),x+(n>1?14:8),y+8]);
+   const g=node(marks,'g',{class:'mark toma-riego',transform:'translate('+x+','+y+')',role:'button',tabindex:0,'aria-label':'Bocatoma de riego '+cs.map(q=>q.nombre).join(', ')});
+   node(g,'rect',{x:-5,y:-5,width:10,height:10,rx:2,transform:'rotate(45)',fill:'#714299',stroke:'#fff','stroke-width':1.8});
+   if(n>1){node(g,'circle',{cx:8,cy:-8,r:6,fill:'#fff',stroke:'#714299','stroke-width':1.4});node(g,'text',{x:8,y:-8,dy:'.35em','text-anchor':'middle','font-size':9,'font-weight':700,fill:'#714299'}).text(n)}
+   node(g,'circle',{r:tiny?11:10,fill:'transparent'});
+   const tipR=()=>{const t=$('#tipMap');t.hidden=false;t.innerHTML=cs.map(q=>'<b>'+q.nombre+'</b> · km '+nf(q.km_rio,1)+' · '+fmtMn(mnAt(data[step],q.km_rio))).join('<br>')+'<br>Bocatoma de riego · CNR';
+    t.style.left=clip(x-t.offsetWidth/2,6,W-t.offsetWidth-6)+'px';t.style.top=(y<105?y+21:y-t.offsetHeight-19)+'px'};
+   g.on('click',()=>abrirRedDe(c)).on('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();abrirRedDe(c)}})
+    .on('pointerenter',e=>{if(e.pointerType!=='touch')tipR()}).on('pointerleave',hideTip).on('focus',tipR).on('blur',hideTip);
+  }
+ }
+ if(!red&&fluvial()&&PAR!=='ph'&&window.capasMapa?.potable!==false){
   const grupos=[];
   for(const c of window.CAPTACIONES||[]){
    if(!contiene(c))continue;
