@@ -2,9 +2,12 @@
 compararlo con una segunda implementación.
 
 - Referencias: tests/referencias/red.npz guarda t, dt, concentraciones (cada hora, una celda de cada
-  cinco) y balance de los escenarios de tests/referencias/casos_red.py. Se exigen bit a bit, salvo la
-  masa perdida (suma de muchas celdas, rtol 1e-12). Si un cambio al modelo cambia los resultados a
-  propósito, se regeneran con `python tests/referencias/casos_red.py` y el cambio se explica en el commit.
+  cinco) y balance de los escenarios de tests/referencias/casos_red.py. En la máquina que las generó
+  coinciden bit a bit; en otro procesador (el runner de CI) numpy.exp y la potencia de la hidráulica
+  pueden diferir en un ulp, que en miles de pasos llega a ~1e-11. Por eso t y dt se exigen exactos y
+  el resto con rtol 1e-10: un cambio real del cálculo es muchos órdenes mayor. Si un cambio al modelo
+  cambia los resultados a propósito, se regeneran con `python tests/referencias/casos_red.py` y el
+  cambio se explica en el commit.
 - Sin compilar: el mismo código con NUMBA_DISABLE_JIT=1 da lo mismo que compilado.
 - Física: balance de masa con pérdida por tramo, sulfato conservativo.
 """
@@ -31,10 +34,11 @@ def _comparar(nombre, obtenido):
     esperadas = {k for k in REF.files if k.startswith(nombre + "|")}
     assert set(obtenido) == esperadas, set(obtenido) ^ esperadas
     for k, v in obtenido.items():
-        if k.endswith("|perdido"):
-            np.testing.assert_allclose(v, REF[k], rtol=1e-12, atol=0, err_msg=k)
+        if k.endswith(("|t", "|dt")):
+            assert np.array_equal(v, REF[k]), k
         else:
-            assert np.array_equal(v, REF[k]), (k, float(np.max(np.abs(np.asarray(v, float) - REF[k]))))
+            escala = float(np.max(np.abs(REF[k]))) if REF[k].size else 0.0
+            np.testing.assert_allclose(v, REF[k], rtol=1e-10, atol=1e-13 * escala, err_msg=k)
 
 
 @pytest.mark.parametrize("nombre", sorted(MODELOS))
