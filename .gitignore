@@ -15,3 +15,5 @@ panel/analisis/datos_dash/
 panel/index.html
 panel/datos.json
 web/_prueba/
+data/mar/cache/
+data/mar/respuesta/

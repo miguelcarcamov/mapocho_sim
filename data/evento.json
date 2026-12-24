@@ -29,6 +29,12 @@
   "semilla": 13,
   "nota": "Metales que el modelo no transporta (#13): se estiman como r · ΔMn, el Mn simulado que trajo la descarga, con r el cociente metal/ΔMn medido en SF-VTO (el Mn es lo calibrado; el SO₄ simulado queda 1,2–1,5 veces alto). Solo los «simulables» cuyo cociente se mantiene hasta RM-LA (dentro de un factor umbral_deriva); los que crecen aguas abajo tienen otras fuentes. El Al y el Fe se muestran como referencia: ya entran en la química del pH (acidez_mineral)."
  },
+ "mar_deriva": {
+  "espesor_m": [2.0, 10.0],
+  "remocion_dia": {"mn": [0.02, 0.3], "cu": [0.01, 0.1], "so4": [0.0, 0.0], "zn": [0.0, 0.02], "cd": [0.0, 0.02], "ni": [0.0, 0.02]},
+  "semilla": 63,
+  "nota": "Supuestos de la ponderación en el mar (#63), por revisar con literatura: espesor de la capa superficial donde se mezcla la pluma (log-uniforme) y remoción en agua de mar por día (uniforme): oxidación y precipitación del Mn, adsorción del Cu; Zn, Cd y Ni casi conservativos; SO₄ conservativo. Sin fuente verificada todavía: los rangos son amplios a propósito y se muestran como parte de la banda."
+ },
  "nodo_descarga": "DESC",
  "nodos": {
   "DESC": {

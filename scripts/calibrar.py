@@ -347,6 +347,14 @@ def salidas(ev, pa, puntos, meta, rehacer=False, mejor=None, t_ini=None, extra=N
         print(f"  {esp}: descargado {mar[esp]['kg_descargado']['p50']/1000:.0f} t, al mar {mar[esp]['kg_mar']['p50']/1000:.1f} t "
               f"({mar[esp]['kg_mar']['p05']/1000:.1f}–{mar[esp]['kg_mar']['p95']/1000:.1f}); sin pérdida {mar[esp]['kg_mar_sin_perdida']['p50']/1000:.1f} t")
 
+    # flujo al mar por especie y miembro (exceso sobre el fondo, kg/s) y campos en el mar con bandas (#63)
+    flujos = {esp: q_out[None, :] * (yf[::paso, imar, :, ESPECIES.index(esp)] - yf[:1, imar, :, ESPECIES.index(esp)]) / 1000.0
+              for esp in ("mn", "cu", "so4")}
+    sys.path.insert(0, str(RAIZ / "scripts" / "mar"))
+    import ponderar as PM
+    PM.guardar_flujo(th, flujos, mejor)
+    PM.ponderar(ev)
+
     resumen = {k: dict(nombre=ev.cfg["rangos"][k]["nombre"], min=ev.cfg["rangos"][k]["min"], max=ev.cfg["rangos"][k]["max"],
                        p05=float(np.percentile(v, 5)), p50=float(np.median(v)), p95=float(np.percentile(v, 95)),
                        mejor=float(v[mejor])) for k, v in pa.items()}

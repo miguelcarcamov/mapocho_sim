@@ -1,0 +1,140 @@
+"""Campos en el mar por especie y por miembro del conjunto calibrado, con bandas (#63).
+
+Corre en el entorno principal y en cada recalibración (calibrar.py la llama al final si hay respuestas de deriva).
+Combina dos cosas:
+- la respuesta del mar a una unidad de masa (scripts/mar/deriva.py): cuántas partículas de cada bloque de
+  sueltas hay en cada celda a cada hora, por variante de deriva;
+- el flujo de cada especie al mar de cada miembro (data/mar/flujo_mar.npz, que escribe calibrar.py).
+
+Concentración de un miembro j en la celda c a la hora t (exceso sobre el fondo del mar, mg/L):
+    C = Σ_b  cuenta(t, c, b) / soltadas(b) · masa_j(b) · e^(−k·edad) / (área_c · H)
+con masa_j(b) la masa de la especie que salió al mar en el bloque b, k la remoción de la especie en el agua
+de mar, edad = t − centro del bloque, y H el espesor de la capa superficial donde se mezcla la pluma.
+
+Incertidumbre: a cada miembro se le asigna una variante de deriva (por turno), un H y un k sorteados de sus
+rangos (data/evento.json, mar_deriva). Las bandas p05–p95 cuentan así el río (el conjunto), la deriva
+(variantes), la mezcla vertical (H) y la química (k).
+
+Zn, Cd y Ni salen del flujo de Mn por su cociente metal/ΔMn (Evento.otros_metales, #61): en el río siguen al Mn.
+
+    python scripts/mar/ponderar.py           # con data/mar/flujo_mar.npz y las respuestas disponibles
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+RAIZ = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RAIZ))
+RESPUESTAS = RAIZ / "data/mar/respuesta"
+FLUJO = RAIZ / "data/mar/flujo_mar.npz"
+CAMPOS = RAIZ / "data/mar/campos.json"
+
+
+def guardar_flujo(t_h, flujos: dict, mejor: int, ruta=FLUJO):
+    """Flujo al mar por especie y miembro (kg/s, exceso sobre el fondo), forma (nt, M), a horas t_h desde t0."""
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(ruta, t_h=np.asarray(t_h, np.float32), mejor=mejor,
+                        **{f"f_{k}": np.asarray(v, np.float32) for k, v in flujos.items()})
+
+
+def _respuestas():
+    rs = {}
+    for f in sorted(RESPUESTAS.glob("respuesta_*.npz")):
+        r = np.load(f, allow_pickle=False)
+        rs[str(r["variante"])] = r
+    return rs
+
+
+def masa_por_bloque(t_h, flujo, bloque_h, nb):
+    """Masa (kg) que sale en cada bloque de sueltas, forma (nb, M), desde el flujo (nt, M) a horas t_h."""
+    t = np.asarray(t_h, float)
+    dt = np.gradient(t) * 3600.0
+    b = np.floor(t / bloque_h).astype(int)
+    m = np.zeros((nb, flujo.shape[1]))
+    ok = (b >= 0) & (b < nb)
+    np.add.at(m, b[ok], flujo[ok] * dt[ok, None])
+    return m
+
+
+def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=24):
+    from riosim.evento import Evento
+    ev = ev or Evento(RAIZ)
+    cfg = ev.cfg["mar_deriva"]
+    rs = _respuestas()
+    if not rs or not Path(flujo).exists():
+        print("  mar: faltan respuestas de deriva o el flujo al mar; no se ponderan campos")
+        return None
+    fl = np.load(flujo)
+    t_h = fl["t_h"]
+    # solo el exceso sale al mar como pluma: un déficit transitorio (el río más diluido que en t0) no es masa
+    especies = {k[2:]: np.maximum(fl[k], 0.0) for k in fl.files if k.startswith("f_")}
+    om = ev.otros_metales()
+    for met, x in om.items():
+        if x["conservativo"] and met in ev.cfg["otros_metales"]["simulables"]:
+            especies[met] = x["r"] * especies["mn"]
+    M = next(iter(especies.values())).shape[1]
+    rng = np.random.default_rng(cfg["semilla"])
+    variantes = sorted(rs)
+    asig = [variantes[j % len(variantes)] for j in range(M)]
+    H = np.exp(rng.uniform(*np.log(cfg["espesor_m"]), M))
+
+    r0 = rs[variantes[0]]
+    lats, lons, bh = r0["lats"], r0["lons"], float(r0["bloque_h"])
+    area = (float(np.diff(lats[:2])[0]) * 111e3) * (float(np.diff(lons[:2])[0]) * 111e3 * np.cos(np.radians(lats)))
+    area_c = np.repeat(area, len(lons))                                   # m², por celda (fila mayor)
+    t_sal = r0["t_salida_h"]
+    nt, nc = len(t_sal), len(lats) * len(lons)
+    horas_mapa = [i for i in range(nt) if abs(t_sal[i] / mapas_cada_h - round(t_sal[i] / mapas_cada_h)) < 1e-6]
+    out = dict(t0_local=str(r0["t0_local"]), utc_local=int(r0["utc_local"]), variantes=variantes,
+               fuentes={v: json.loads(str(rs[v]["fuentes"])) for v in variantes},
+               parametros={v: json.loads(str(rs[v]["parametros"])) for v in variantes},
+               malla=dict(lat0=float(lats[0]), lon0=float(lons[0]), celda=float(np.diff(lats[:2])[0]), nlat=len(lats), nlon=len(lons)),
+               espesor_m=cfg["espesor_m"], remocion_dia=cfg["remocion_dia"], nota=cfg["nota"], miembros=M,
+               t_salida_h=[float(x) for x in t_sal], especies={})
+    for esp, f in especies.items():
+        k = rng.uniform(*cfg["remocion_dia"][esp], M) / 86400.0           # 1/s
+        campos = np.zeros((len(horas_mapa), nc, M), np.float32)
+        serie_max = np.zeros((nt, M), np.float32)
+        for v in variantes:
+            jv = [j for j in range(M) if asig[j] == v]
+            if not jv:
+                continue
+            r = rs[v]
+            nb = len(r["soltadas"])
+            mb = masa_por_bloque(t_h, f[:, jv], bh, nb)                     # (nb, mv) kg
+            frac = r["cuenta"] / np.maximum(r["soltadas"][r["bloque"]], 1)   # fracción de su bloque en la celda
+            edad = (t_sal[r["it"]] - (r["bloque"] + 0.5) * bh) * 3600.0
+            for jj, j in enumerate(jv):
+                kg = frac * mb[r["bloque"], jj] * np.exp(-k[j] * np.maximum(edad, 0))
+                c = np.zeros((nt, nc))
+                np.add.at(c, (r["it"], r["celda"]), kg)
+                c = c / (area_c[None, :] * H[j]) * 1e3                       # kg/m³ → mg/L
+                serie_max[:, j] = c.max(axis=1)
+                campos[:, :, j] = c[horas_mapa]
+        p = lambda a, q: np.percentile(a, q, axis=-1)
+        p50, p95, p05 = p(campos, 50), p(campos, 95), p(campos, 5)
+        piso = 1e-4 * max(float(p95.max()), 1e-30)
+        mapas = []
+        for i, it in enumerate(horas_mapa):
+            cel = np.where(p95[i] > piso)[0]
+            mapas.append(dict(t_h=float(t_sal[it]), celdas=[[int(c), float(f"{p05[i, c]:.3g}"), float(f"{p50[i, c]:.3g}"),
+                                                            float(f"{p95[i, c]:.3g}")] for c in cel]))
+        out["especies"][esp] = dict(
+            unidad="mg/L", mapas=mapas,
+            max_mg_L=dict(p05=[float(f"{x:.3g}") for x in p(serie_max, 5)], p50=[float(f"{x:.3g}") for x in p(serie_max, 50)],
+                          p95=[float(f"{x:.3g}") for x in p(serie_max, 95)]),
+            masa_entrada_kg=dict(p05=float(np.percentile(np.trapezoid(f, t_h * 3600, axis=0), 5)),
+                                 p50=float(np.median(np.trapezoid(f, t_h * 3600, axis=0))),
+                                 p95=float(np.percentile(np.trapezoid(f, t_h * 3600, axis=0), 95))))
+        print(f"  mar {esp}: máximo p50 {np.max(out['especies'][esp]['max_mg_L']['p50']):.3g} mg/L "
+              f"(p95 {np.max(out['especies'][esp]['max_mg_L']['p95']):.3g}); {len(mapas)} mapas")
+    Path(salida).parent.mkdir(parents=True, exist_ok=True)
+    Path(salida).write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
+    print(f"  mar: {salida}")
+    return out
+
+
+if __name__ == "__main__":
+    ponderar()
