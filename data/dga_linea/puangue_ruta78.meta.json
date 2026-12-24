@@ -1,0 +1,20 @@
+{
+ "estacion": "Estero Puangue en Ruta 78",
+ "codigo_bna": "05746001-6",
+ "fuente": "DGA, Sistema Hidrométrico en Línea (datos preliminares)",
+ "url_dga": "https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm",
+ "consulta": {
+  "desde": "20/11/2026",
+  "hasta": "23/12/2026",
+  "tipo": "valores instantáneos",
+  "parametros": [
+   "05746001-6_12_Caudal (m3/seg)"
+  ],
+  "fecha": "2026-12-23"
+ },
+ "filas": 1619,
+ "con_dato": {
+  "q_m3s": 1619
+ },
+ "sha256_csv": "70fcb940f88ebd86a7595153c81813a939f1b1424c492dd5955ce887da5caddf"
+}

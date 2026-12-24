@@ -84,12 +84,17 @@ def test_el_efluente_cambia_con_las_muestras_no_en_el_borde_del_balance(ev):
     assert ev.composicion_interpolada("pls", horas(ev.t0, "2026-12-20", "08:02"))["mn"] == pytest.approx(2050)
 
 
-def test_el_caudal_baja_antes_de_detenerse(ev):
-    p = dict(factor=1.0, factor_pls=1.0, residual_Q=0.0, residual_tau_h=100.0, cierre_frac=0.3)
+def test_el_cierre_del_20_12_es_el_informado(ev):
+    """El balance del 22-12 (SNIFA, documento 49) informa 175 L/s entre las 14:00 del 20 y las 00:00 del 21-12, y 0
+    después. Antes ese tramo no tenía balance y se suponía un caudal que bajaba en línea recta."""
+    if ev.cfg.get("descarga_supuesta"):
+        pytest.skip("hay un tramo supuesto")
+    p = dict(factor=1.0, factor_pls=1.0, residual_Q=0.0, residual_tau_h=100.0)
     q = {x["inicio_h"]: float(x["Q"]) for x in ev.serie_descarga(p)}
-    tramo = [q[h] for h in np.arange(horas(ev.t0, "2026-12-20", "14:00"), horas(ev.t0, "2026-12-20", "23:00"))]
-    assert all(v < u for u, v in zip(tramo, tramo[1:]))
-    assert tramo[0] == pytest.approx(0.451, rel=0.05) and tramo[-1] < 0.5 * tramo[0]
+    tramo = [q[h] for h in np.arange(horas(ev.t0, "2026-12-20", "14:00"), horas(ev.t0, "2026-12-21", "00:00"))]
+    assert tramo == pytest.approx([0.175] * len(tramo), rel=1e-6)
+    despues = [q[h] for h in np.arange(horas(ev.t0, "2026-12-21", "00:00"), ev.cfg["horas"]) if h in q]
+    assert max(despues, default=0.0) == pytest.approx(0.0, abs=1e-9)
 
 
 def test_nada_cambia_en_el_rio_antes_del_primer_rebalse():

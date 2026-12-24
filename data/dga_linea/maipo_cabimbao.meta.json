@@ -1,0 +1,24 @@
+{
+ "estacion": "Río Maipo en Cabimbao",
+ "codigo_bna": "05748001-7",
+ "fuente": "DGA, Sistema Hidrométrico en Línea (datos preliminares)",
+ "url_dga": "https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm",
+ "consulta": {
+  "desde": "20/11/2026",
+  "hasta": "23/12/2026",
+  "tipo": "valores instantáneos",
+  "parametros": [
+   "05748001-7_12_Caudal (m3/seg)",
+   "05748001-7_23_Conductividad especif.25Â° (us/cm)",
+   "05748001-7_24_PH (ph)"
+  ],
+  "fecha": "2026-12-23"
+ },
+ "filas": 1626,
+ "con_dato": {
+  "q_m3s": 1626,
+  "ce_us_cm": 0,
+  "ph": 0
+ },
+ "sha256_csv": "859b6cb42f00cd4f373bfe3d0b192483b16cd6221fb304683307e1d1fda39f3b"
+}

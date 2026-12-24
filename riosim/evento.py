@@ -440,6 +440,8 @@ class Evento:
             tramos = [t if t["id"] in arriba else dict(t, decaimiento=dict(t.get("decaimiento", {}), mn=p["k_mn_abajo"])) for t in tramos]
         if "fU" in p:      # velocidad sobre Los Almendros, donde hay tiempos de llegada medidos; más abajo, sin cambio
             tramos = [dict(t, f_vel=p["fU"]) if t["id"] in cfg["tramos_fU"] else t for t in tramos]
+        if "fU_abajo" in p:   # velocidad bajo Los Almendros: la fijan las muestras con hora en canales y en San Enrique
+            tramos = [t if t["id"] in cfg["tramos_fU"] else dict(t, f_vel=p["fU_abajo"]) for t in tramos]
         m = dict(nodos={k: v for k, v in nodos.items() if k in usados}, tramos=tramos, aportes=aportes,
                  descarga=dict(nodo=cfg["nodo_descarga"],
                                Q_hid=q_hid,
@@ -606,6 +608,31 @@ class Evento:
                 if desde_h <= t <= self.cfg["horas"] and m["hora"]:
                     out.append((pc["punto_sma"], t, m["valor"], m["censurado"]))
         return out
+
+    def observaciones_abajo(self, parametro: str) -> list[tuple[str, float, float]]:
+        """[(id del punto, t_h, valor)] aguas abajo de Junta Molina, con hora de muestreo: laboratorio de la DGA en
+        bocatomas de canales (el agua del canal es la del río frente a su toma) y laboratorio SMA aguas arriba de la
+        planta San Enrique. Los puntos y su fuente están en evento.json → puntos_abajo."""
+        out = []
+        for pc in self.cfg.get("puntos_abajo", []):
+            if "punto_sma" in pc:
+                for m in self.serie(pc["punto_sma"], parametro):
+                    t = horas(self.t0, m["fecha"], m["hora"])
+                    if 0 <= t <= self.cfg["horas"] and m["hora"] and not m["censurado"]:
+                        out.append((pc["id"], t, m["valor"]))
+            if "dga_lab" in pc:
+                for r in self._dga_lab():
+                    if r["ambito"] == "canal" and pc["dga_lab"].lower() in r["lugar"].lower():
+                        x = r.get(parametro, "").strip()
+                        t = horas(self.t0, r["fecha"], r["hora"])
+                        if x and not x.startswith("<") and 0 <= t <= self.cfg["horas"]:
+                            out.append((pc["id"], t, float(x.replace(",", "."))))
+        return out
+
+    @_memo
+    def _dga_lab(self):
+        with open(self.raiz / "data" / "dga_laboratorio" / "muestras.csv", encoding="utf-8") as fh:
+            return list(csv.DictReader(fh))
 
 
 def muestrear(rangos: dict, n: int, rng: np.random.Generator) -> dict:

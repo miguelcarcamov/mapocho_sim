@@ -397,7 +397,8 @@ def segundo_derrame(ev):
     baja = next((f for f, c in ser if sube and f > sube and c < 400), None)
     horas = (_dt.datetime.fromisoformat(baja) - _dt.datetime.fromisoformat(sube)).total_seconds() / 3600 if sube and baja else None
     return dict(tramos=out, sube=sube, baja=baja, horas=horas and round(horas, 1),
-                nota=ev.cfg["descarga_supuesta"][0]["nota"])
+                nota=(ev.cfg["descarga_supuesta"][0]["nota"] if ev.cfg.get("descarga_supuesta")
+                      else ev.cfg["descarga_supuesta_reemplazada"]["nota"]))
 
 
 def construir_evento():

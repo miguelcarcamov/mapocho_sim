@@ -58,6 +58,12 @@ if os.environ.get("RIOSIM_PESOS"):          # "mn:1,cu:0.5" para probar otras fu
 # Puntos que NO entran al puntaje, además de los marcados en data/evento.json: sirven para validar
 # fuera de muestra (se simulan igual y se guardan sus bandas, pero la calibración no los ve).
 EXCLUIR = {x for x in os.environ.get("RIOSIM_EXCLUIR", "").split(",") if x}
+# RIOSIM_ABAJO_LAB=1: las muestras con hora aguas abajo de Junta Molina (evento.json → puntos_abajo: laboratorio DGA en
+# bocatomas de canales y SMA aguas arriba de San Enrique) entran al puntaje, juntas, como un punto más por parámetro.
+# La red se simula entonces hasta la confluencia con el Maipo en las dos rondas.
+ABAJO_LAB = os.environ.get("RIOSIM_ABAJO_LAB", "0") == "1"
+HASTA = "MAI" if ABAJO_LAB else "C-MOL"
+clave = lambda pc: pc.get("punto_sma", pc.get("id"))
 # Rangos distintos para un experimento, sin editar los datos: "Q_LA:21.08:21.08,fK:0.2:2".
 # Con los dos extremos iguales, el parámetro queda fijo en ese valor.
 RANGOS = dict(x.split(":", 1) for x in filter(None, os.environ.get("RIOSIM_RANGOS", "").split(",")))
@@ -145,21 +151,35 @@ def puntaje(ev, t, y, puntos, orden=None):
             corte = horas(ev.t0, *ev.cfg["intervalos_pls"][0]["desde"].split("T"))
             obs = [o for o in obs if o[1] < corte]
         for j, pc in enumerate(puntos):
-            oo = [(tt, v) for pu, tt, v, _ in obs if pu == pc["punto_sma"]]
+            oo = [(tt, v) for pu, tt, v, _ in obs if pu == clave(pc)]
             if not oo:
                 continue
             tt, v = map(np.array, zip(*oo))
             sim = serie_observable(ev, t, y, idx[j], pc, i, tt)
             r2 = (np.log10(np.maximum(sim, 1e-6)) - np.log10(v)[None, :]) ** 2
-            detalle[(par, pc["punto_sma"])] = np.sqrt(r2.mean(axis=1))
-            if pc.get("puntaje", True) and pc["punto_sma"] not in EXCLUIR:   # cada (parámetro, punto) pesa igual, tenga 30 muestras o 800
+            detalle[(par, clave(pc))] = np.sqrt(r2.mean(axis=1))
+            if pc.get("puntaje", True) and clave(pc) not in EXCLUIR:   # cada (parámetro, punto) pesa igual, tenga 30 muestras o 800
+                total = total + w * r2.mean(axis=1)
+                peso += w
+        if ABAJO_LAB and "abajo" not in EXCLUIR:   # todas las muestras aguas abajo, juntas: pesan como un punto
+            ids = {pc["id"]: j for j, pc in enumerate(puntos) if "dga_lab" in pc or pc.get("id") == "SANE"}
+            oa = [o for o in ev.observaciones_abajo(par) if o[0] in ids and o[2] > 0 and (par != "so4" or o[1] < corte)]
+            if oa:
+                r2s = []
+                for pid in dict.fromkeys(o[0] for o in oa):
+                    tt, v = map(np.array, zip(*[(o[1], o[2]) for o in oa if o[0] == pid]))
+                    j = ids[pid]
+                    sim = serie_observable(ev, t, y, idx[j], puntos[j], i, tt)
+                    r2s.append((np.log10(np.maximum(sim, 1e-6)) - np.log10(v)[None, :]) ** 2)
+                r2 = np.concatenate(r2s, axis=1)
+                detalle[(par, "abajo")] = np.sqrt(r2.mean(axis=1))
                 total = total + w * r2.mean(axis=1)
                 peso += w
     # Carga integrada en Los Almendros (DGA): Mn sobre el fondo × caudal medido, sumado en cada ventana.
     # El error en escala log de cada instante tolera un sesgo de ×1,5 sostenido; este término no, y fija
     # el producto factor × (1 − pérdida). Cada ventana pesa como un punto de control más.
     for j, pc in enumerate(puntos):
-        if pc["punto_sma"] != "DGA-LA":
+        if clave(pc) != "DGA-LA":
             continue
         if PESO_CARGA <= 0 or "DGA-LA" in EXCLUIR or "carga" in EXCLUIR:
             break
@@ -226,7 +246,7 @@ def main(rehacer: bool = False) -> None:
     t_ini = time.time()
     ev = Evento()
     rng = np.random.default_rng(SEMILLA)
-    puntos = ev.cfg["puntos_control"]
+    puntos = ev.cfg["puntos_control"] + (ev.cfg.get("puntos_abajo", []) if ABAJO_LAB else [])
     fijos = lambda n: {k: np.full(n, v) for k, v in ev.cfg["fijos"].items()}
 
     if rehacer:
@@ -247,7 +267,7 @@ def main(rehacer: bool = False) -> None:
             puntaje = lambda ev_, t_, y_, pts, orden=None: (-prob.log_l(t_, y_), {})
         print("Ronda 1 (rangos completos)")
         p1 = muestrear(rangos(ev), N, rng)
-        t, y1 = simular(ev, {**p1, **fijos(N)}, N, "C-MOL", puntos)
+        t, y1 = simular(ev, {**p1, **fijos(N)}, N, HASTA, puntos)
         s1, _ = puntaje(ev, t, y1, puntos)
 
         print("Ronda 2 (caja del mejor 5 %)")
@@ -259,7 +279,7 @@ def main(rehacer: bool = False) -> None:
             lo, hi = max(0.0, lo - 0.1 * (hi - lo)), min(1.0, hi + 0.1 * (hi - lo))
             u2[k] = lo + rng.random(N) * (hi - lo)
         p2 = desde_unidad(ev, u2)
-        _, y2 = simular(ev, {**p2, **fijos(N)}, N, "C-MOL", puntos)
+        _, y2 = simular(ev, {**p2, **fijos(N)}, N, HASTA, puntos)
         s2, _ = puntaje(ev, t, y2, puntos)
 
         todos = {k: np.concatenate([p1[k], p2[k]]) for k in ev.cfg["rangos"]}
@@ -274,7 +294,7 @@ def main(rehacer: bool = False) -> None:
 
     if OBJETIVO == "vero":
         puntaje = _puntaje_glue          # las salidas informan el error por punto con el puntaje de siempre
-    meta = dict(objetivo=dict(ordena="verosimilitud" if OBJETIVO == "vero" else "puntaje", pesos=PESOS, peso_carga=PESO_CARGA, excluidos=sorted(EXCLUIR), n=N),
+    meta = dict(objetivo=dict(ordena="verosimilitud" if OBJETIVO == "vero" else "puntaje", pesos=PESOS, peso_carga=PESO_CARGA, excluidos=sorted(EXCLUIR), n=N, abajo_lab=ABAJO_LAB),
                 metodo="GLUE/ABC por rechazo en dos rondas; puntaje = media cuadrática, por punto, del RMSE en log10 de Mn (peso 1) y Cu (peso 0,5); RM-LA no entra (mezcla incompleta); en Los Almendros, Mn estimado desde la conductividad DGA en línea",
                 semilla=SEMILLA, n_ronda=N,
                 puntaje_mediana_ronda1=previa["puntaje_mediana_ronda1"] if rehacer else float(np.median(s1)))

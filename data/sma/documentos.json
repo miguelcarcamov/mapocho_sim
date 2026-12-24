@@ -1,7 +1,7 @@
 {
  "ficha": 536,
  "url": "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536",
- "consultado": "2026-12-21",
+ "consultado": "2026-12-23",
  "documentos": [
   {
    "n": 1,
@@ -9,7 +9,7 @@
    "tipo": "Antecedentes Generales-Solicitud de Medida Provisional",
    "fecha": "02-12-2026",
    "url": "https://snifa.sma.gob.cl/General/Descargar/2071800009337",
-   "archivo": "01_Memorándum N°40 OR Metropolitana.pdf",
+   "archivo": "01_MemorÃ¡ndum NÂ°40 OR Metropolitana.pdf",
    "sha256": "81e330c686f89a1f230ca509d663aee5ddb1023c4e43667d7a3eb1099a3e69fa"
   },
   {
@@ -27,7 +27,7 @@
    "tipo": "Notificación-Informa al Titular",
    "fecha": "02-12-2026",
    "url": "https://snifa.sma.gob.cl/General/Descargar/2070100009339",
-   "archivo": "03_Notificación RESOL 3291 y adjuntos.pdf",
+   "archivo": "03_NotificaciÃ³n RESOL 3291 y adjuntos.pdf",
    "sha256": "6e362dfb64334ac54e5388b43a378057394c0486070a1045a057c000438a441d"
   },
   {
@@ -36,7 +36,7 @@
    "tipo": "Otros-Otros",
    "fecha": "02-12-2026",
    "url": "https://snifa.sma.gob.cl/General/Descargar/2072100009340",
-   "archivo": "04_RESOL 3287 citación a declarar a Gonzalo Flores Lobos Superintendente Planta de Cátodos.pdf",
+   "archivo": "04_RESOL 3287 citaciÃ³n a declarar a Gonzalo Flores Lobos Superintendente Planta de CÃ¡todos.pdf",
    "sha256": "be4f6ad5ce3d9d000512935d9aa348e8c8a705ebc58dc17e00727175d3274840"
   },
   {
@@ -45,7 +45,7 @@
    "tipo": "Otros-Otros",
    "fecha": "02-12-2026",
    "url": "https://snifa.sma.gob.cl/General/Descargar/2072100009341",
-   "archivo": "05_RESOL 3288 citación a declarar a Yurina Cifuentes Ramos Superintendenta de Medio Ambiente Los Bronces.pdf",
+   "archivo": "05_RESOL 3288 citaciÃ³n a declarar a Yurina Cifuentes Ramos Superintendenta de Medio Ambiente Los Bronces.pdf",
    "sha256": "2f0d9d45f9c4fd2c92f69d8a26824e3832ad7b7e40a5d17f1342731e4a2e33c9"
   },
   {
@@ -54,7 +54,7 @@
    "tipo": "Otros-Otros",
    "fecha": "02-12-2026",
    "url": "https://snifa.sma.gob.cl/General/Descargar/2072100009342",
-   "archivo": "06_RESOL 3289 citación a declarar a Katherin Ferrada Fuentes Gerenta de Medio Ambiente Anglo American Chile.pdf",
+   "archivo": "06_RESOL 3289 citaciÃ³n a declarar a Katherin Ferrada Fuentes Gerenta de Medio Ambiente Anglo American Chile.pdf",
    "sha256": "9a5bc08d2009e16292d76bc4348e37e0ad486e68955d24b3a9e44fce5fd661c0"
   },
   {
@@ -162,7 +162,7 @@
    "tipo": "Otros-Otros",
    "fecha": "07-12-2026",
    "url": "https://snifa.sma.gob.cl/General/Descargar/2072100009366",
-   "archivo": "18_Constancia de notificación RES 3347 SMA 2026.pdf",
+   "archivo": "18_Constancia de notificaciÃ³n RES 3347 SMA 2026.pdf",
    "sha256": "b6da130e3138f0b3a4221a63403f1cb389c86ac4f5fe11112d62542bc8bb45cb"
   },
   {
@@ -324,34 +324,34 @@
    "tipo": "Resolución-Requiere Información",
    "fecha": "18-12-2026",
    "url": "https://snifa.sma.gob.cl/General/Descargar/2070700009394",
-   "archivo": "36_Advertencia y requerimiento de información.pdf",
+   "archivo": "36_Advertencia y requerimiento de informaciÃ³n.pdf",
    "sha256": "dc46c07b84d3af3261ea4114056fe51030295a1b0d79971e0ce7b4df4e79ccad"
   },
   {
    "n": 37,
-   "nombre": "CARTA ANGLO AMERICAN SUR S.A.18 DICIEMBRE",
-   "tipo": "Presentación-Reporte Titular",
-   "fecha": "18-12-2026",
-   "url": "https://snifa.sma.gob.cl/General/Descargar/2071300009395",
-   "archivo": "37_CARTA ANGLO AMERICAN SUR S.A.18 DICIEMBRE.pdf",
-   "sha256": "8f677f0b8da7dccf92a606ac45718c7d0421bb2f768ada0fd4a632ca92cd68ca"
-  },
-  {
-   "n": 38,
-   "nombre": "Adjunto informe carta 18 de diciembre",
-   "tipo": "Presentación-Anexos",
-   "fecha": "18-12-2026",
-   "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009396",
-   "archivo": "38_Adjunto informe carta 18 de diciembre.zip",
-   "sha256": "25439b3bfe045cee335670deecd47b49e68b89a0439699c775a710b495ca0c03"
-  },
-  {
-   "n": 39,
    "nombre": "Notificación RESOL 3472 advertencia y requerimiento de información",
    "tipo": "Notificación-Informa al Titular",
    "fecha": "18-12-2026",
    "url": "https://snifa.sma.gob.cl/General/Descargar/2070100009407",
-   "archivo": "39_Notificación RESOL 3472 advertencia y requerimiento de información.pdf",
+   "archivo": "37_NotificaciÃ³n RESOL 3472 advertencia y requerimiento de informaciÃ³n.pdf",
+   "sha256": "8f677f0b8da7dccf92a606ac45718c7d0421bb2f768ada0fd4a632ca92cd68ca"
+  },
+  {
+   "n": 38,
+   "nombre": "CARTA ANGLO AMERICAN SUR S.A.18 DICIEMBRE",
+   "tipo": "Presentación-Reporte Titular",
+   "fecha": "18-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071300009395",
+   "archivo": "38_CARTA ANGLO AMERICAN SUR S.A.18 DICIEMBRE.pdf",
+   "sha256": "25439b3bfe045cee335670deecd47b49e68b89a0439699c775a710b495ca0c03"
+  },
+  {
+   "n": 39,
+   "nombre": "Adjunto informe carta 18 de diciembre",
+   "tipo": "Presentación-Anexos",
+   "fecha": "18-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009396",
+   "archivo": "39_Adjunto informe carta 18 de diciembre.zip",
    "sha256": "9c893313b4e91d8bcff5768777620ac0ec8957065ea9b79fb36f66996f0589e4"
   },
   {
@@ -389,6 +389,60 @@
    "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009400",
    "archivo": "43_Adjunto informe carta 20 de diciembre.zip",
    "sha256": "5df596bcef43d6e7211486178cb9987d6bcb28996aae667cc54a602364ca3c8c"
+  },
+  {
+   "n": 44,
+   "nombre": "CARTA ANGLO AMERICAN SUR S.A 21 DE DICIEMBRE",
+   "tipo": "Presentación-Reporte Titular",
+   "fecha": "21-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071300009408",
+   "archivo": "44_CARTA ANGLO AMERICAN SUR S.A 21 DE DICIEMBRE.pdf",
+   "sha256": "605566eaed17d1764e9b17cbcdeb35009da239ae30d14088f3709d2acb788e1f"
+  },
+  {
+   "n": 45,
+   "nombre": "Anexos carta 21 de diciembre de 2026",
+   "tipo": "Presentación-Anexos",
+   "fecha": "21-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009411",
+   "archivo": "45_Anexos carta 21 de diciembre de 2026.zip",
+   "sha256": "164a0c2b3e9d62f30a49982cb8200f25bf766e7da4cb280d92e252c500570a23"
+  },
+  {
+   "n": 46,
+   "nombre": "CARTA ANGLO AMERICAN 21 DICIEMBRE. Entrega de información requerida en el resuelvo cuarto, punto 1, de la Resolución Exenta N°3472",
+   "tipo": "Presentación-Respuesta a requerimiento de información",
+   "fecha": "21-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071100009409",
+   "archivo": "46_CARTA ANGLO AMERICAN 21 DICIEMBRE. Entrega de informaciÃ³n requerida en el resuelvo cuarto, punto 1, de la ResoluciÃ³n Exenta NÂ°3472.pdf",
+   "sha256": "027efc770adc582183064c3065e8464e3078d1ccf280d49c047f85dd0032cfd6"
+  },
+  {
+   "n": 47,
+   "nombre": "Anexos CARTA ANGLO AMERICAN 21 DICIEMBRE. Entrega de información requerida en el resuelvo cuarto, punto 1, de la Resolución Exenta N°3472",
+   "tipo": "Presentación-Anexos",
+   "fecha": "21-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009415",
+   "archivo": "47_Anexos CARTA ANGLO AMERICAN 21 DICIEMBRE. Entrega de informaciÃ³n requerida en el resuelvo cuarto, punto 1, de la ResoluciÃ³n Exenta NÂ°3472.zip",
+   "sha256": "838b5c18aabf751fd26dace2bea99c16dea953b6e45e3bebeb095d982b66e2a4"
+  },
+  {
+   "n": 48,
+   "nombre": "CARTA ANGLO AMERICAN SUR S.A 22 DE DICIEMBRE DE 2026",
+   "tipo": "Presentación-Reporte Titular",
+   "fecha": "22-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071300009412",
+   "archivo": "48_CARTA ANGLO AMERICAN SUR S.A 22 DE DICIEMBRE DE 2026.pdf",
+   "sha256": "7250039e4c3824bcb740abb6dcac29c3cdba491ad57ff3573037f4cbf61eb135"
+  },
+  {
+   "n": 49,
+   "nombre": "Anexos carta del titular de fecha 22 de diciembre de 2026",
+   "tipo": "Presentación-Anexos",
+   "fecha": "22-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009413",
+   "archivo": "49_Anexos carta del titular de fecha 22 de diciembre de 2026.zip",
+   "sha256": "bb477b8f166cc24f440180f8d1d7f81380a08a75c580b782e8f53f9aa066e51c"
   }
  ]
 }

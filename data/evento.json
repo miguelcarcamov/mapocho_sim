@@ -432,11 +432,10 @@
  "tramos_fU": ["sf-a", "sf-b", "sf-c", "map-1"],
  "fijos": {
   "cierre_frac": 0.3,
-  "Q_arr": 1.0,
   "Q_col": 4.0,
   "Q_zan": 8.0,
-  "Q_mai": 30.0,
-  "Q_pua": 2.0
+  "Q_mai": 234.6,
+  "Q_pua": 14.3
  },
  "rangos": {
   "Q_LA": {
@@ -523,9 +522,28 @@
   },
   "residual_tau_h": {
    "min": 24,
-   "max": 800,
+   "max": 3000,
    "log": true,
-   "nombre": "Tiempo de decaimiento de la fuente residual (h)"
+   "nombre": "Tiempo de decaimiento de la fuente residual (h)",
+   "nota": "Máximo subido de 800 a 3000 h: en E1 y E2 el posterior quedaba pegado al tope, que ya supera las 664 h simuladas."
+  },
+  "k_mn_abajo": {
+   "min": 0.0,
+   "max": 0.1,
+   "nombre": "Pérdida de Mn desde Junta Molina al mar (1/h)",
+   "nota": "Mismo prior que k_mn; incluye la pérdida nula (#9)."
+  },
+  "fU_abajo": {
+   "min": 0.5,
+   "max": 2.0,
+   "nombre": "Velocidad del agua bajo Los Almendros (multiplicador)",
+   "nota": "La hidráulica genérica no tiene tiempos medidos aguas abajo; los fijan las muestras con hora de puntos_abajo."
+  },
+  "Q_arr": {
+   "min": 3.0,
+   "max": 6.0,
+   "nombre": "Caudal del estero Arrayán (m³/s)",
+   "nota": "DGA en línea, Estero Arrayán en La Montosa (05722001-5): mediana 4,4 m³/s del 1 al 22-12 (3,3–7,2). Las captaciones de agua potable del Arrayán toman parte antes de la junta."
   }
  },
  "control_calidad": [
@@ -543,14 +561,7 @@
   "nombre": "Estero Yerba Loca antes de la junta con el San Francisco",
   "corto": "Yerba Loca (control)"
  },
- "descarga_supuesta": [
-  {
-   "inicio": "2026-12-20T14:00",
-   "fin": "2026-12-20T23:51",
-   "descarga_sf": 451,
-   "nota": "Sin balance publicado: el último reporte en el SNIFA (20-12) llega a las 14:00, y la empresa dice que detuvo las descargas a las 23:51 (comunicado del 21-12). Se supone que el caudal baja en línea recta desde el último informado (451 L/s, 381 de ellos de PLS) hasta el 30 % (cierre_frac). La fracción sale de la forma con que cae la conductividad DGA en Los Almendros entre las 23:30 del 20 y las 12:00 del 21-12, sin usar su nivel: 0,3 da error 0,08 y el caudal constante, 0,28; entre 0,2 y 0,4 el ajuste es casi igual."
-  }
- ],
+ "descarga_supuesta": [],
  "residual": {
   "desde": "2026-12-07T14:00",
   "nota": "Después de que el titular informa detenida la descarga (06-12 20:00), el río sigue con Mn de 4 a 36 mg/L en Túnel Ortiga, más de lo que explican las descargas informadas (0–26 L/s). Se representa con una fuente residual de agua neutralizada que decae exponencialmente; puede ser descarga no informada (filtraciones) o removilización de Mn depositado en el cauce: con estos datos no se distinguen."
@@ -632,5 +643,126 @@
    "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/08/manganeso-12-veces-sobre-lo-tratable-y-acido-al-rio-como-los-bronces-termino-contaminando-el-mapocho.shtml",
    "nota": "Mn disuelto, que es lo que simula el modelo; en la misma muestra el Mn total llegó a 18,73 y el cobre a 12,71 mg/L. El mismo laboratorio midió esa mañana 165 mg/L en el túnel Ortiga y 118 en Paso Marchant."
   }
- ]
+ ],
+ "puntos_abajo": [
+  {
+   "id": "SANE",
+   "punto_sma": "Aguas arriba planta San Enrique",
+   "nombre": "Mapocho aguas arriba de la planta San Enrique (SMA, laboratorio CEA)",
+   "tramo": "map-2",
+   "fraccion": 0.679,
+   "nota": "Coordenadas del punto SMA (puntos.json), unos 300 m aguas arriba de la bocatoma El Bollo (km 38,48): km 38,2, el 68 % del tramo entre Los Almendros DGA (35,37) y la junta con el Arrayán (39,54)."
+  },
+  {
+   "id": "C-MERC",
+   "dga_lab": "canal las mercedes",
+   "nombre": "Bocatoma del canal Las Mercedes (laboratorio DGA)",
+   "tramo": "mb-3",
+   "km_trazado": 60.41,
+   "nota": "Bocatoma en la cartografía de canales de la CNR (red_cnr.json), km 90.47 del modelo."
+  },
+  {
+   "id": "C-ESPA",
+   "dga_lab": "canal esperanza alto",
+   "nombre": "Bocatoma del canal Esperanza Alto (laboratorio DGA)",
+   "tramo": "mb-3",
+   "km_trazado": 61.12,
+   "nota": "Bocatoma en la cartografía de canales de la CNR (red_cnr.json), km 91.19 del modelo."
+  },
+  {
+   "id": "C-BOMB",
+   "dga_lab": "canal bombilla",
+   "nombre": "Bocatoma del canal Bombilla (laboratorio DGA)",
+   "tramo": "mb-3",
+   "km_trazado": 67.23,
+   "nota": "Bocatoma en la cartografía de canales de la CNR (red_cnr.json), km 97.37 del modelo."
+  },
+  {
+   "id": "C-CAST",
+   "dga_lab": "canal tuc castillo",
+   "nombre": "Bocatoma del canal TUC Castillo y Santa Cruz (laboratorio DGA)",
+   "tramo": "mb-3",
+   "km_trazado": 68.65,
+   "nota": "Bocatoma en la cartografía de canales de la CNR (red_cnr.json), km 98.8 del modelo."
+  },
+  {
+   "id": "C-ROME",
+   "dga_lab": "canal romero",
+   "nombre": "Bocatoma del canal Romero (laboratorio DGA)",
+   "tramo": "mb-3",
+   "km_trazado": 68.66,
+   "nota": "Bocatoma en la cartografía de canales de la CNR (red_cnr.json), km 98.81 del modelo."
+  },
+  {
+   "id": "C-ESPB",
+   "dga_lab": "canal esperanza bajo",
+   "nombre": "Bocatoma del canal Esperanza Bajo (laboratorio DGA)",
+   "tramo": "mb-3",
+   "km_trazado": 68.95,
+   "nota": "Bocatoma en la cartografía de canales de la CNR (red_cnr.json), km 99.1 del modelo."
+  },
+  {
+   "id": "C-PAIC",
+   "dga_lab": "canal paico",
+   "nombre": "Bocatoma del canal El Paico (laboratorio DGA)",
+   "tramo": "mb-3",
+   "km_trazado": 85.49,
+   "nota": "Bocatoma en la cartografía de canales de la CNR (red_cnr.json), km 115.83 del modelo."
+  },
+  {
+   "id": "C-SMIG",
+   "dga_lab": "canal san miguel",
+   "nombre": "Bocatoma del canal San Miguel (laboratorio DGA)",
+   "tramo": "mb-3",
+   "km_trazado": 86.65,
+   "nota": "Bocatoma en la cartografía de canales de la CNR (red_cnr.json), km 117.0 del modelo."
+  },
+  {
+   "id": "C-AGUI",
+   "dga_lab": "canal lo aguirre",
+   "nombre": "Bocatoma del canal Lo Aguirre (laboratorio DGA)",
+   "tramo": "mb-3",
+   "km_trazado": 88.39,
+   "nota": "Bocatoma en la cartografía de canales de la CNR (red_cnr.json), km 118.76 del modelo."
+  },
+  {
+   "id": "C-CHIN",
+   "dga_lab": "canal chinihue",
+   "nombre": "Bocatoma del canal TUC Chiñihue y Chacón (laboratorio DGA)",
+   "tramo": "mb-3",
+   "km_trazado": 92.06,
+   "nota": "Bocatoma en la cartografía de canales de la CNR (red_cnr.json), km 122.47 del modelo."
+  },
+  {
+   "id": "C-MANR",
+   "dga_lab": "canal manresa",
+   "nombre": "Bocatoma del canal Las Manresas (laboratorio DGA)",
+   "tramo": "mb-3",
+   "km_trazado": 92.27,
+   "nota": "Bocatoma en la cartografía de canales de la CNR (red_cnr.json), km 122.68 del modelo. Mn y Cu de un orden menor que el Chiñihue, tomado 200 m aguas arriba el mismo día: el canal puede llevar otra agua."
+  },
+  {
+   "id": "C-SJOS",
+   "dga_lab": "canal san josé",
+   "nombre": "Bocatoma del canal San José Dos (laboratorio DGA)",
+   "tramo": "mb-3",
+   "km_trazado": 94.89,
+   "nota": "Bocatoma en la cartografía de canales de la CNR (red_cnr.json), km 125.33 del modelo. La DGA lo llama «Canal San José»; por el recorrido del 9-12 (Mapocho bajo) se toma San José Dos, del Mapocho, y no San José Alto, del Maipo."
+  }
+ ],
+ "descarga_supuesta_reemplazada": {
+  "nota": "El balance del titular del 22-12 (SNIFA, documento 49) informa el tramo que faltaba: 175 L/s hacia el San Francisco entre las 14:00 del 20 y las 00:00 del 21-12, y 0 después. Ya no se supone nada; se conserva el supuesto anterior como referencia.",
+  "antes": [
+   {
+    "inicio": "2026-12-20T14:00",
+    "fin": "2026-12-20T23:51",
+    "descarga_sf": 451,
+    "nota": "Sin balance publicado: el último reporte en el SNIFA (20-12) llega a las 14:00, y la empresa dice que detuvo las descargas a las 23:51 (comunicado del 21-12). Se supone que el caudal baja en línea recta desde el último informado (451 L/s, 381 de ellos de PLS) hasta el 30 % (cierre_frac). La fracción sale de la forma con que cae la conductividad DGA en Los Almendros entre las 23:30 del 20 y las 12:00 del 21-12, sin usar su nivel: 0,3 da error 0,08 y el caudal constante, 0,28; entre 0,2 y 0,4 el ajuste es casi igual."
+   }
+  ]
+ },
+ "fijos_notas": {
+  "Q_mai": "DGA en línea, medianas del 1 al 22-12-2026: Maipo en Cabimbao (280.6) menos Mapocho en Puente Rinconada de Maipú (31.7) menos Estero Puangue en Ruta 78 (14.3) m³/s (data/dga_linea). Antes, 30 m³/s ilustrativos.",
+  "Q_pua": "DGA en línea, Estero Puangue en Ruta 78 (05746001-6): mediana 14.3 m³/s del 1 al 22-12-2026. Antes, 2 m³/s ilustrativos."
+ }
 }
