@@ -434,6 +434,9 @@ def construir_evento():
                                 **({"Q_hid_t": [[float(h), _f(q)] for h, q in m["descarga"]["Q_hid_t"]]} if "Q_hid_t" in m["descarga"] else {})),
                   decaimiento={k: _f(v) for k, v in m["decaimiento"].items()}, geom={k: _f(v) for k, v in m["geom"].items()},
                   dx=m["dx"], horas=cfg["horas"], salida_min=60, temperatura_c=cfg["temperatura_c"], sinuosidad=cfg["sinuosidad"])
+    if ev.mineral:   # pH con acidez mineral en el navegador (riosim.js, phEstado): Al y Fe por mg de SO₄ de la descarga
+        r = ev.razones_metales()
+        modelo["quimica"] = dict(al=_f(r["al"]), fe=_f(r["fe"]), n_al=r["n_al"], n_fe=r["n_fe"], punto=cfg["acidez_mineral"]["punto"])
     Red(modelo)     # valida
     if "escala_Q_LA" in cal["mejor"] and "Q_LA" not in cal["mejor"]:
         # Con el caudal diario medido no hay un Q_LA calibrado; los análisis del panel que necesitan un caudal
@@ -443,7 +446,7 @@ def construir_evento():
     fondos = {}
     for k, a in cfg["aportes"].items():
         f = ev.fondo(k)
-        fondos[a["nodo"]] = dict(nombre=a["nombre"], nota=a["nota"], **{x: _f(v, 4) for x, v in f.items()})
+        fondos[a["nodo"]] = dict(nombre=a["nombre"], nota=a["nota"], **{x: (v if isinstance(v, str) else _f(v, 4)) for x, v in f.items()})
 
     # ---- puntos de control (posición en el modelo)
     puntos = []

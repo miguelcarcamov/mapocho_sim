@@ -147,3 +147,18 @@ def fondo(meds, codigo, desde: date, hasta: date, meses=None):
         alk = [alcalinidad_meq(m) for m in sel if m.parametro == "bicarbonato" and not m.qc]
     out["alk"] = (float(np.median(alk)) if alk else None, len(alk))
     return out
+
+
+def pco2_pares(meds, codigo, desde: date, hasta: date, meses=None, T_c=12.0):
+    """log10 pCO2 [atm] desde pH y alcalinidad (o bicarbonato) medidos el mismo día en una estación: mediana y n."""
+    from .quimica import log10_pco2_desde_ph_alk
+    sel = [m for m in meds if m.codigo == codigo and desde <= m.fecha <= hasta and not m.qc
+           and (meses is None or m.fecha.month in meses)]
+    ph = {m.fecha: m.valor for m in utiles(sel, "ph")}
+    alk = {m.fecha: alcalinidad_meq(m) for m in sel if m.parametro == "bicarbonato" and not m.qc}
+    alk.update({m.fecha: alcalinidad_meq(m) for m in sel if m.parametro == "alcalinidad" and not m.qc})
+    f = sorted(d for d in ph if d in alk and alk[d] > 0)
+    if not f:
+        return None, 0
+    v = log10_pco2_desde_ph_alk(np.array([ph[d] for d in f]), np.array([alk[d] for d in f]), T_c)
+    return float(np.median(v)), len(f)

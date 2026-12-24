@@ -10,7 +10,8 @@ const PARS={
  cu:{clave:'pluma_cu',nombre:'Cobre total',titulo:'Cobre estimado',corto:'cobre',unidad:' mg/L'},
  ph:{clave:'ph_medido',nombre:'pH',titulo:'pH medido',corto:'pH',unidad:''},
  so4:{clave:'pluma_so4',nombre:'Sulfato',titulo:'Sulfato estimado',corto:'sulfato',unidad:' mg/L'}};
-// El pH se muestra solo con mediciones. El modelo queda más alto que lo medido y no reproduce la acidez del derrame.
+// El pH se muestra solo con mediciones. Con la acidez mineral (#31) el modelo reproduce el pulso ácido, pero en calma
+// queda ~0,4 bajo lo medido (falta la desgasificación de CO₂); con error ≲ 0,3 se podría volver a pH simulado.
 // En cada punto vale la última lectura de las 24 horas previas a la hora elegida. Los tramos usan phTramo, más abajo.
 const lecturasPH={},horaPH=t=>(Date.parse(t+'Z')-Date.parse(D.pluma[0].t+'Z'))/3600000;
 for(const r of D.mediciones)if(r.param==='ph'&&Number.isFinite(r.valor))(lecturasPH[r.punto]??=[]).push({t:r.t,valor:r.valor,src:'SMA'});

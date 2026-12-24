@@ -41,6 +41,7 @@
                  sin: ['s-no', 'sin dato'], cal: ['s-modelo', 'calibrado'], tuyo: ['s-explora', 'tu valor']};
   const PARAMS = [['mn', 'Manganeso total'], ['cu', 'Cobre total'], ['ph', 'pH'], ['so4', 'Sulfato']];
   const IDX = {mn: 2, cu: 3, so4: 4};
+  const NS = R.ESPECIES.length;
   const UNIDAD = {mn: 'mg/L', cu: 'mg/L', so4: 'mg/L', ph: ''};
   const PRESETS = Object.assign(
     {evento: {nombre: 'Evento real 24-11 → 22-12 (calibrado)'}}, D.presets);
@@ -112,6 +113,14 @@
   // ---------------------------------------------------------------- simulación
   const num = (id) => { const v = parseFloat(($(id) || {}).value); return isFinite(v) ? v : 0; };
 
+  // La descarga que escribe el usuario: con acidez mineral (m.quimica), su alcalinidad cuenta el Al y el Fe
+  // que trae según su SO₄, el Cu y el HSO₄⁻, igual que Evento.comp_agua.
+  function compUsuario(m) {
+    const ph = num('#sim-d-ph'), mn = num('#sim-d-mn'), cu = num('#sim-d-cu'), so4 = num('#sim-d-so4'), q = m.quimica;
+    const alk = q ? R.alkMineralMeq(ph, 0, cu, so4, q.al * so4, q.fe * so4, m.temperatura_c) : null;
+    return R.compDescarga(ph, mn, cu, so4, num('#sim-d-acidez'), alk);
+  }
+
   function recalcular() {
     const base = preset === 'evento' ? D.evento.modelo : D.modelo;
     const m = JSON.parse(JSON.stringify(base));
@@ -123,8 +132,7 @@
       m.descarga = Q === 0 ? null : {
         nodo: D.nodo_descarga, Q, inicio_h: 0,
         duracion_h: Math.max(0.01, num('#sim-d-duracion_h')),
-        comp: R.compDescarga(num('#sim-d-ph'), num('#sim-d-mn'), num('#sim-d-cu'),
-                             num('#sim-d-so4'), num('#sim-d-acidez')),
+        comp: compUsuario(m),
       };
     }
     const t0 = performance.now();
@@ -143,8 +151,8 @@
   }
 
   function valor(tramo, k, i) {
-    const h = S.h[tramo], c = S.c[tramo], nx = h.nx, o = (s) => (k * 5 + s) * nx + i;
-    if (param === 'ph') return R.phDesdeAlkDic(c[o(0)], c[o(1)], S.m.temperatura_c);
+    const h = S.h[tramo], c = S.c[tramo], nx = h.nx, o = (s) => (k * NS + s) * nx + i;
+    if (param === 'ph') return R.phEstado(S.m, c[o(0)], c[o(1)], c[o(3)], c[o(4)], c[o(5)]);
     return c[o(IDX[param])];
   }
 
@@ -296,7 +304,7 @@
     let kg = 0;
     if (ult && param !== 'ph') {
       const h = S.h[ult.id], nx = h.nx, s = R.ESPECIES.indexOf(param === 'cu' ? 'cu' : param);
-      const cAt = (j) => S.c[ult.id][(j * 5 + s) * nx + nx - 1];
+      const cAt = (j) => S.c[ult.id][(j * NS + s) * nx + nx - 1];
       for (let j = 1; j <= ti; j++) kg += h.Q * (cAt(j) - cAt(0)) * (S.t_h[j] - S.t_h[j - 1]) * 3600 / 1000;
     }
     const masa = kg < 1 ? '0' : kg < 1000 ? `${nf(kg, 0)} kg` : `${nf(kg / 1000, kg < 1e4 ? 1 : 0)} t`;
@@ -372,7 +380,7 @@
     $('#sim-serieley').innerHTML = series.map((s, i) =>
       `<span><i style="background:${col[i % col.length]}"></i>${esc(s.p.corto || s.p.id)}</span>`).join('');
     $('#sim-serienota').textContent = param === 'ph'
-      ? 'pH calculado desde la alcalinidad y el carbono inorgánico disuelto. Queda más alto que el medido y no reproduce la acidez del derrame. El mapa del Resumen usa solo mediciones.'
+      ? 'pH calculado desde la alcalinidad, el carbono inorgánico disuelto y la acidez del aluminio, el hierro y el cobre de la descarga. Reproduce el pulso ácido, aunque algo más ácido que lo medido; en los días sin pulso queda bajo lo medido, porque el modelo todavía no deja escapar CO₂ al aire. El mapa del Resumen usa solo mediciones.'
       : 'Escala logarítmica. La línea vertical marca el momento que muestra el mapa.';
   }
 

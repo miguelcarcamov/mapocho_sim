@@ -54,7 +54,9 @@ import numpy as np
 from numba import njit
 from pyproj import Geod
 
-ESPECIES = ("alk", "dic", "mn", "cu", "so4")   # meq/L, mmol/L, mg/L, mg/L, mg/L
+ESPECIES = ("alk", "dic", "mn", "cu", "so4", "so4d")   # meq/L, mmol/L, mg/L, mg/L, mg/L, mg/L
+# so4d: el SO₄ que trajo la descarga (fondo cero). Con él se siguen el Al y el Fe de la descarga, que no se
+# transportan, para el pH (riosim/quimica.py, alk_mineral).
 GEOD = Geod(ellps="WGS84")
 GEOM = dict(aW=4.5, bW=0.5, ah=0.3, bh=0.35)   # Leopold & Maddock, ilustrativo
 
@@ -351,13 +353,13 @@ class Red:
         return sum(c[t["id"]].sum(axis=2) * (self.h[t["id"]]["A"] * self.h[t["id"]]["dx"])[:, None] for t in self.tramos)
 
 
-def comp_descarga(ph, mn=0.0, cu=0.0, so4=0.0, acidez_extra=0.0):
-    """Composición de la descarga desde lo que el usuario conoce. La acidez es
-    solo la del H+ libre (10^-pH) más una acidez adicional opcional (meq/L):
-    la acidez mineral de metales disueltos (Fe, Al, Cu) no se cuenta, así que
-    con pH bajo el efecto sobre el río queda subestimado. Sin carbonato (DIC = 0).
+def comp_descarga(ph, mn=0.0, cu=0.0, so4=0.0, acidez_extra=0.0, alk=None):
+    """Composición de la descarga desde lo que el usuario conoce. Sin `alk`, la acidez es solo la del H+
+    libre (10^-pH) más una acidez adicional opcional (meq/L); con `alk`, la alcalinidad que se transporta
+    (la de quimica.alk_mineral_meq, que cuenta los metales y el HSO₄⁻). Sin carbonato (DIC = 0).
     Igual que compDescarga en web/riosim.js."""
-    return dict(alk=-(10.0 ** -ph) * 1e3 - acidez_extra, dic=0.0, mn=mn, cu=cu, so4=so4)
+    a = -(10.0 ** -ph) * 1e3 if alk is None else alk
+    return dict(alk=a - acidez_extra, dic=0.0, mn=mn, cu=cu, so4=so4, so4d=so4)
 
 
 @njit(cache=True)
