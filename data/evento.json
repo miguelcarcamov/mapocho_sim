@@ -644,6 +644,10 @@
    "nota": "Mn disuelto, que es lo que simula el modelo; en la misma muestra el Mn total llegó a 18,73 y el cobre a 12,71 mg/L. El mismo laboratorio midió esa mañana 165 mg/L en el túnel Ortiga y 118 en Paso Marchant."
   }
  ],
+ "qc_abajo": {
+  "factor_razon": 2,
+  "nota": "Una muestra de canal entra a la calibración solo si su cociente Mn/SO4 está a menos de un factor 2 de la mediana de los canales del mismo día y tramo (canales a menos de 10 km uno del siguiente, al menos 3). La dilución no cambia ese cociente, y en el modelo varía menos de 15 % entre km 117 y 125 en esa mañana; con un error de laboratorio de ±10 % en cada análisis, un factor 2 es varias veces la dispersión esperable. El 9-12 deja fuera Chiñihue (1,4) y Manresa (0,5) frente a una mediana de 3,7 en los canales del km 116–125 ese día (Romero, en el km 99, queda solo en su tramo y no se juzga); ambas tienen además más sulfato (294 y 343 mg/L) que los canales de unos km aguas arriba a la misma hora (143–184 mg/L), lo que no ocurre en el río sin otro aporte. Con un factor 3 quedaría Chiñihue dentro. El laboratorio DGA informa Mn total y disuelto; se usa el total, como el modelo."
+ },
  "puntos_abajo": [
   {
    "id": "SANE",

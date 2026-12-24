@@ -146,3 +146,11 @@ def test_rango_con_sigma_para_calibracion_bayesiana():
             assert all(a <= m <= c for a, m, c in zip(b["p05"], b["mejor"], b["p95"]))
     publicada = json.loads((Path(__file__).resolve().parents[1] / "data/calibracion.json").read_text())
     assert "factor" in vista_pagina(ev, publicada)["incertidumbre"]["mn"]
+
+
+def test_qc_abajo_deja_fuera_los_canales_que_no_son_agua_del_rio(ev):
+    """Chiñihue y Manresa (9-12) tienen un Mn/SO4 de 1,4 y 0,5 frente a 3,7 en los canales vecinos a la misma hora."""
+    fuera = {x["lugar"] for x in ev.excluidas_abajo()}
+    assert fuera == {"P1- Canal Chinihue (Bidón 9)", "P2-Canal Manresa (Bidón 99)"}
+    ids = {o[0] for o in ev.observaciones_abajo("mn")}
+    assert {"C-CHIN", "C-MANR"}.isdisjoint(ids) and {"C-ROME", "C-SJOS", "SANE"} <= ids

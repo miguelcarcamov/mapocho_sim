@@ -622,17 +622,68 @@ class Evento:
                         out.append((pc["id"], t, m["valor"]))
             if "dga_lab" in pc:
                 for r in self._dga_lab():
-                    if r["ambito"] == "canal" and pc["dga_lab"].lower() in r["lugar"].lower():
+                    if r["ambito"] == "canal" and pc["dga_lab"].lower() in r["lugar"].lower() and not self._fuera_qc(r):
                         x = r.get(parametro, "").strip()
                         t = horas(self.t0, r["fecha"], r["hora"])
                         if x and not x.startswith("<") and 0 <= t <= self.cfg["horas"]:
                             out.append((pc["id"], t, float(x.replace(",", "."))))
         return out
 
+    def excluidas_abajo(self) -> list[dict]:
+        """Muestras de canales que el control de `qc_abajo` deja fuera, con su cociente Mn/SO4 y el de su grupo."""
+        g = self._grupos_canal()
+        return [dict(fecha=r["fecha"], hora=r["hora"], lugar=r["lugar"], razon=round(1000 * self._razon(r), 2),
+                     razon_grupo=round(1000 * g[_clave(r)][1], 2), n_grupo=g[_clave(r)][2])
+                for r in self._dga_lab() if _clave(r) in g and self._fuera_qc(r)]
+
+    @staticmethod
+    def _num(x):
+        x = (x or "").strip()
+        return None if not x or x.startswith("<") else float(x.replace(",", "."))
+
+    def _razon(self, r):
+        mn, so4 = self._num(r.get("mn")), self._num(r.get("so4"))
+        return mn / so4 if mn and so4 else None
+
+    @_memo
+    def _grupos_canal(self):
+        """{(fecha, hora, lugar): (grupo, mediana Mn/SO4 del grupo, n)} para las muestras de canales de puntos_abajo. Un grupo es un
+        día de muestreo y un tramo continuo: canales del mismo día a menos de 10 km uno del siguiente."""
+        kms = [(pc["dga_lab"].lower(), pc["km_trazado"]) for pc in self.cfg.get("puntos_abajo", []) if "dga_lab" in pc]
+        filas = []
+        for r in self._dga_lab():
+            km = next((k for c, k in kms if c in r["lugar"].lower()), None)
+            if r["ambito"] == "canal" and km is not None and self._razon(r):
+                filas.append((r["fecha"], km, r))
+        out, filas = {}, sorted(filas, key=lambda x: (x[0], x[1]))
+        grupos, prev = [], None
+        for f, km, r in filas:
+            if prev is None or f != prev[0] or km - prev[1] > 10:
+                grupos.append([])
+            grupos[-1].append(r); prev = (f, km)
+        for i, g in enumerate(grupos):
+            m = float(np.median([self._razon(r) for r in g]))
+            for r in g:
+                out[_clave(r)] = (i, m, len(g))
+        return out
+
+    def _fuera_qc(self, r):
+        """Fuera si su Mn/SO4 se aparta más de `qc_abajo.factor_razon` veces de la mediana de su grupo (mismo día y
+        tramo, con al menos 3 canales): en unas horas y pocos km el río casi no cambia ese cociente (la dilución lo deja
+        igual), así que una muestra que se aparta tanto no es agua del río frente a la toma."""
+        f = self.cfg.get("qc_abajo", {}).get("factor_razon")
+        g = self._grupos_canal().get(_clave(r))
+        x = self._razon(r)
+        return bool(f and g and g[2] >= 3 and x and not (g[1] / f <= x <= g[1] * f))
+
     @_memo
     def _dga_lab(self):
         with open(self.raiz / "data" / "dga_laboratorio" / "muestras.csv", encoding="utf-8") as fh:
             return list(csv.DictReader(fh))
+
+
+def _clave(r):
+    return (r["fecha"], r["hora"], r["lugar"])
 
 
 def muestrear(rangos: dict, n: int, rng: np.random.Generator) -> dict:
