@@ -450,11 +450,11 @@
   "Q_pua": 2.0
  },
  "rangos": {
-  "Q_LA": {
-   "min": 17.47,
-   "max": 24.31,
-   "nombre": "Caudal en Los Almendros (m³/s)",
-   "nota": "DGA en línea 05722002, 24-11 14:00 a 19-12 14:00: p05–p95 18.4–23.2 m³/s (n=1195), ±5 % por la curva de descarga; el Molina completa la diferencia"
+  "escala_Q_LA": {
+   "min": 0.95,
+   "max": 1.05,
+   "nombre": "Escala del caudal medido en Los Almendros",
+   "nota": "El caudal en Los Almendros sigue la mediana diaria DGA en línea (serie revisada por la DGA, consulta del 24-12-2026), multiplicada por esta escala: ±5 % por la curva de descarga. El Molina completa la diferencia cada día. Reemplaza el caudal constante Q_LA (17,47–24,31), armado con la serie preliminar anterior, que la DGA corrigió hacia abajo (hasta ×2,1 el 22-12); medido, el caudal baja de ~20 m³/s a fines de noviembre a ~10 m³/s desde el 13-12."
   },
   "Q_SF": {
    "min": 1.27,

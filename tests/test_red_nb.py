@@ -8,7 +8,7 @@ from riosim import red_nb, red_sequential
 from riosim.red_nb import comp_descarga
 
 
-def _serie(maipo, lote=None, q_t=False, observar=False, sin_descarga=False):
+def _serie(maipo, lote=None, q_t=False, observar=False, sin_descarga=False, q_hid_t=False):
     m = dict(maipo("MA-1"), horas=12)
     m["descarga"] = None if sin_descarga else dict(nodo=m["descarga"]["nodo"], serie=[
         dict(inicio_h=0.5, fin_h=1.5, Q=0.05, comp=comp_descarga(3.0, mn=900, cu=500, so4=4000)),
@@ -23,6 +23,9 @@ def _serie(maipo, lote=None, q_t=False, observar=False, sin_descarga=False):
     if q_t:   # dos cambios de régimen de caudal
         cab = next(iter(m["aportes"]))
         m["aportes"][cab]["Q_t"] = [[2.0, 25.0], [5.0, 60.0]]
+    if q_hid_t:   # caudal hidráulico de la descarga escalonado: 0,2 mientras descarga, 0,05 después
+        m["descarga"]["Q_hid"] = 0.2
+        m["descarga"]["Q_hid_t"] = [[0.0, 0.2], [4.0, 0.05]]
     if observar:
         tr = [t["id"] for t in m["tramos"]]
         m["observar"] = [[tr[0], 0], [tr[-1], -1], [tr[len(tr) // 2], 3]]
@@ -48,6 +51,8 @@ def _igual(a, b):
     dict(lote=3, q_t=True),
     dict(q_t=True, observar=True),
     dict(sin_descarga=True),
+    dict(q_hid_t=True, observar=True),
+    dict(lote=3, q_t=True, q_hid_t=True),
 ])
 def test_numba_igual_a_numpy(maipo, caso):
     m = _serie(maipo, **caso)
@@ -66,3 +71,16 @@ def test_numba_igual_a_numpy_escenarios(maipo, nodo):
     _, cb, ib = rb.simular()
     _igual(ca, cb)
     _igual(ia["balance"], ib["balance"])
+
+
+def test_q_hid_t_cambia_el_caudal_bajo_la_descarga(maipo):
+    """Con Q_hid escalonado, la hidráulica bajo la descarga cambia de régimen; la descarga no puede superar
+    el Q_hid de un régimen que toca."""
+    m = _serie(maipo, q_hid_t=True)
+    r = red_nb.Red(m)
+    assert r.reg_ini == [0.0, 4.0]
+    t = next(t["id"] for t in r.orden if t["de"] == m["descarga"]["nodo"])
+    assert r.reg_h[0][t]["Q"][0] - r.reg_h[1][t]["Q"][0] == pytest.approx(0.15)
+    m["descarga"]["Q_hid_t"] = [[0.0, 0.2], [2.0, 0.05]]
+    with pytest.raises(red_nb.ErrorRed):
+        red_nb.Red(m)
