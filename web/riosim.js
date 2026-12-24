@@ -150,7 +150,10 @@
     const salida = {};
     for (const t of R.orden) { const h = R.h[t.id]; salida[t.id] = new Float64Array((nOut + 1) * NS * h.nx); salida[t.id].set(c[t.id], 0); }
 
-    const dec = m.decaimiento || {}, decae = ESPECIES.map(s => Math.exp(-(dec[s] || 0) / 3600 * dt));
+    // decaimiento general; un tramo puede traer el suyo, que reemplaza al general en las especies que define (#9),
+    // igual que en riosim/red_nb.py y riosim/red_sequential.py
+    const dec = m.decaimiento || {}, decae = {};
+    for (const t of R.orden) { const dt_ = t.decaimiento || {}; decae[t.id] = ESPECIES.map(s => Math.exp(-((s in dt_ ? dt_[s] : dec[s]) || 0) / 3600 * dt)); }
     const segmento = th => { if (R.sd) for (let i = 0; i < R.sd.s.length; i++) if (R.sd.s[i].t0 <= th && th < R.sd.s[i].t1) return i; return -1; };
     const buf = {};
     for (const t of R.orden) {
@@ -176,7 +179,7 @@
             fl[j] = h.U * cara - h.K * dj / h.dx;
           }
           fl[0] = F[s] / h.A;                        // entrada exacta (unión conservativa)
-          const f0 = fondo[t.id], ds = decae[s];
+          const f0 = fondo[t.id], ds = decae[t.id][s];
           for (let i = 0; i < nx; i++) { const v = cc[o + i] - dt / h.dx * (fl[i + 1] - fl[i]); b.nuevo[o + i] = ds === 1 ? v : f0[o + i] + (v - f0[o + i]) * ds; }
         }
       }

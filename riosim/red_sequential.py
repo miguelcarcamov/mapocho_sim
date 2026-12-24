@@ -130,6 +130,8 @@ class Red:
         self.ap = {n: dict(Q=self._v(a["Q"]), c=self._comp(a["comp"]), carga=bool(a.get("carga"))) for n, a in modelo.get("aportes", {}).items()}
         dec = modelo.get("decaimiento", {})
         self.k = np.stack([self._v(dec.get(s, 0.0)) for s in ESPECIES], axis=1) / 3600.0   # (B, ns), 1/s
+        self.k_tramo = {t["id"]: np.stack([self._v(t.get("decaimiento", {}).get(s, dec.get(s, 0.0))) for s in ESPECIES], axis=1) / 3600.0
+                        for t in tramos}
         # regímenes de caudal: la hidráulica se recalcula en cada cambio de un aporte con Q_t;
         # las concentraciones se conservan al cambiar (cuasi permanente)
         cortes = sorted({float(x[0]) for a in modelo.get("aportes", {}).values() for x in a.get("Q_t", []) if float(x[0]) > 0}
@@ -268,8 +270,8 @@ class Red:
         dt = dt_out / n_sub
         n_out = int(round(T / dt_out))
         ns, B = len(ESPECIES), self.B
-        decae = np.exp(-self.k * dt)[:, :, None]          # (B, ns, 1)
-        hay_decaimiento = bool(np.any(self.k > 0))
+        decae = {i: np.exp(-k * dt)[:, :, None] for i, k in self.k_tramo.items()}   # (B, ns, 1) por tramo
+        hay_decaimiento = bool(any(np.any(k > 0) for k in self.k_tramo.values()))
 
         # estado inicial: régimen permanente sin descarga (fondo mezclado), uno por régimen de caudal
         fondos = []
@@ -321,7 +323,7 @@ class Red:
                 flujo[:, :, 0] = F_in / A[:, None]               # entrada exacta (unión conservativa)
                 nuevo = cc - dt / h["dx"] * (flujo[:, :, 1:] - flujo[:, :, :-1])
                 if hay_decaimiento:
-                    tras = fondo[t["id"]] + (nuevo - fondo[t["id"]]) * decae
+                    tras = fondo[t["id"]] + (nuevo - fondo[t["id"]]) * decae[t["id"]]
                     balance["perdido"] += (nuevo - tras).sum(axis=2) * (A * h["dx"])[:, None]
                     nuevo = tras
                 nuevos[t["id"]] = nuevo

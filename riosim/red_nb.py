@@ -95,7 +95,7 @@ class Red:
              (f_vel: multiplica la velocidad del tramo; el agua va más rápida y menos profunda)
     aportes: {nodo: {Q, comp: {especie: valor}, Q_t?: [[desde_h, Q], ...]}}  (Q_t: caudal escalonado en el tiempo)
     descarga:{nodo, Q, inicio_h, duracion_h, comp} o {nodo, serie, Q_hid?, factor?}
-    decaimiento: {especie: k (1/h)}
+    decaimiento: {especie: k (1/h)}   (un tramo puede traer su propio `decaimiento`, que reemplaza al general)
     sinuosidad, dx, geom (aW, bW, ah, bh, fK), horas, salida_min, cfl, lote
     observar: [[tramo, celda], ...]  -> guarda solo esas celdas (Montecarlo)
     """
@@ -130,6 +130,9 @@ class Red:
         self.ap = {n: dict(Q=self._v(a["Q"]), c=self._comp(a["comp"]), carga=bool(a.get("carga"))) for n, a in modelo.get("aportes", {}).items()}
         dec = modelo.get("decaimiento", {})
         self.k = np.stack([self._v(dec.get(s, 0.0)) for s in ESPECIES], axis=1) / 3600.0   # (B, ns), 1/s
+        # por tramo: el general, salvo las especies que el tramo redefine
+        self.k_tramo = {t["id"]: np.stack([self._v(t.get("decaimiento", {}).get(s, dec.get(s, 0.0))) for s in ESPECIES], axis=1) / 3600.0
+                        for t in tramos}
         # regímenes de caudal: la hidráulica se recalcula en cada cambio de un aporte con Q_t;
         # las concentraciones se conservan al cambiar (cuasi permanente)
         cortes = sorted({float(x[0]) for a in modelo.get("aportes", {}).values() for x in a.get("Q_t", []) if float(x[0]) > 0}
@@ -268,8 +271,8 @@ class Red:
         dt = dt_out / n_sub
         n_out = int(round(T / dt_out))
         ns, B = len(ESPECIES), self.B
-        decae = np.exp(-self.k * dt)                        # (B, ns)
-        hay_decaimiento = bool(np.any(self.k > 0))
+        decae = np.stack([np.exp(-self.k_tramo[t["id"]] * dt) for t in self.orden])   # (tramos, B, ns)
+        hay_decaimiento = bool(any(np.any(k > 0) for k in self.k_tramo.values()))
 
         # estado inicial: régimen permanente sin descarga (fondo mezclado), uno por régimen de caudal.
         # Se calcula una vez, en Python, igual que en red_sequential.py.
@@ -445,7 +448,7 @@ def _nucleo(c, fondo, nx, dx, off, Qh, Uh, Kh, Ah, up_ptr, up_idx, tiene_ap, ap_
                         v = c[b, s, o + j] - dt / dxi * (flujo[j + 1] - flujo[j])
                         if hay_decaimiento:
                             f0 = fondo[reg, b, s, o + j]
-                            tras = f0 + (v - f0) * decae[b, s]
+                            tras = f0 + (v - f0) * decae[i, b, s]
                             suma += v - tras
                             v = tras
                         nuevo[b, s, o + j] = v
