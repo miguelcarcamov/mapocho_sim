@@ -15,6 +15,12 @@ Cada serie es de uno de tres tipos:
 - prensa: mediciones de prensa aguas abajo sin hora (con `prensa`). Se compara la mediana del modelo
   entre HORAS_MUESTREO de ese día, en el punto sin calibrar donde se tomó. Una fila por medición.
 
+- pendiente (con `pendiente`): la pendiente de SO4 contra Mn (Theil–Sen) en cada punto, dividida por la de
+  SF-VTO, en las muestras SMA con los dos parámetros, Mn sobre UMBRAL_PENDIENTE y antes del PLS (#46). El SO4 no
+  se pierde, así que el cociente no depende de la masa descargada ni de la dilución, pero sí de la pérdida de
+  Mn entre SF-VTO y el punto; dividir por SF-VTO cancela además la composición del efluente. Una fila por
+  punto; su covarianza, conocida, sale de un bootstrap conjunto de los pares medidos.
+
 `entra` dice si la serie cuenta en la función objetivo. Las que no (puntos con "puntaje": false en
 evento.json, o excluidos para validar fuera de muestra) se calculan igual, para informar su error.
 `grupo` es la σ que comparte la serie en la verosimilitud: la propia, salvo las del laboratorio DGA,
@@ -35,6 +41,9 @@ from .red import ESPECIES
 VENTANAS_CARGA = [("2026-12-01T00:00", "2026-12-08T00:00"), ("2026-12-19T00:00", "2026-12-22T07:00")]
 FONDO_LA_MN = 0.6                  # mg/L: Mn en Los Almendros antes del evento
 HORAS_MUESTREO = ("08:00", "18:00")   # prensa sin hora: ventana de terreno
+UMBRAL_PENDIENTE = 0.5            # mg/L de Mn: bajo esto el SO4 lo fija el fondo y no el derrame
+REF_PENDIENTE = "SF-VTO"          # primer punto bajo la descarga: la pendiente que trae el efluente
+N_BOOTSTRAP = 400
 SITIOS_DGA = {"antes de estero yerba loca": "SF-AYL", "antes estero yerba loca": "SF-AYL",
               "antes junta estero yerba loca": "SF-AYL", "los almendros": "DGA-LA"}
 
@@ -50,7 +59,10 @@ class Serie:
     dias: int                   # unidades independientes: días distintos con muestra (carga: ventanas)
     entra: bool = True
     grupo: str = ""
-    filas: list = field(default_factory=list)   # carga: (etiqueta, t, q, mn); prensa: (j, h0, h1, punto, fecha)
+    filas: list = field(default_factory=list)   # carga: (etiqueta, t, q, mn); prensa: (j, h0, h1, punto, fecha);
+    #                                             pendiente: (j, t, j_ref, t_ref, punto)
+    sigma: np.ndarray | None = None             # σ conocida por fila (pendiente); None: se integra (Jeffreys)
+    cov: np.ndarray | None = None               # covarianza conocida entre filas (pendiente: comparten SF-VTO)
 
     def __post_init__(self):
         self.grupo = self.grupo or self.nombre
@@ -147,6 +159,82 @@ def series_dga_lab(ev, especies, puntos, raiz):
     return out
 
 
+def theil_sen(x, y):
+    """Pendiente de Theil–Sen de y contra x: la mediana de las pendientes entre todos los pares. x e y pueden
+    traer un eje de lote adelante, (..., n); devuelve (...)."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    i, j = np.triu_indices(x.shape[-1], 1)
+    dx, dy = x[..., j] - x[..., i], y[..., j] - y[..., i]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        m = np.where(dx != 0, dy / dx, np.nan)
+    return np.nanmedian(m, axis=-1)
+
+
+def pares_so4_mn(ev, punto, umbral=UMBRAL_PENDIENTE, desde_h=0.0, hasta_h=None):
+    """Muestras SMA con Mn y SO4 en la misma botella (fecha y hora), Mn > umbral, antes del PLS: (t_h, mn, so4)."""
+    hasta_h = _corte_pls(ev) if hasta_h is None else min(hasta_h, _corte_pls(ev))
+    mn = {(m["fecha"], m["hora"]): m["valor"] for m in ev.serie(punto, "mn") if not m["censurado"] and m["hora"]}
+    so = {(m["fecha"], m["hora"]): m["valor"] for m in ev.serie(punto, "so4") if not m["censurado"] and m["hora"]}
+    filas = sorted((horas(ev.t0, *k), mn[k], so[k]) for k in mn if k in so and mn[k] > umbral)
+    filas = [f for f in filas if desde_h <= f[0] < hasta_h]
+    return tuple(np.array(c) for c in zip(*filas)) if filas else (np.array([]),) * 3
+
+
+def cociente_pendiente(ev, punto, umbral=UMBRAL_PENDIENTE, desde_h=0.0, hasta_h=None, n_boot=N_BOOTSTRAP, semilla=46):
+    """Cociente medido pendiente(punto)/pendiente(SF-VTO), su bootstrap (n_boot,) remuestreando los pares de cada
+    punto por separado, y los pares usados."""
+    tp, mp, sp = pares_so4_mn(ev, punto, umbral, desde_h, hasta_h)
+    tr, mr, sr = pares_so4_mn(ev, REF_PENDIENTE, umbral, desde_h, hasta_h)
+    if len(tp) < 3 or len(tr) < 3:
+        return None
+    rng = np.random.default_rng(semilla)
+    ip, ir = rng.integers(0, len(tp), (n_boot, len(tp))), rng.integers(0, len(tr), (n_boot, len(tr)))
+    boot = theil_sen(mp[ip], sp[ip]) / theil_sen(mr[ir], sr[ir])
+    return dict(cociente=float(theil_sen(mp, sp) / theil_sen(mr, sr)), boot=boot, t=tp, t_ref=tr,
+                pendiente=float(theil_sen(mp, sp)), pendiente_ref=float(theil_sen(mr, sr)))
+
+
+def serie_pendiente(ev, puntos, umbral=UMBRAL_PENDIENTE, minimo_validos=0.95, excluir=(), n_boot=N_BOOTSTRAP, semilla=46):
+    """La serie de cocientes de pendiente SO4/Mn (#46): una fila por punto de control con pares, salvo SF-VTO.
+
+    Las filas comparten el denominador (SF-VTO), así que no son independientes: el bootstrap es conjunto (en
+    cada réplica se remuestrea SF-VTO una vez y cada punto por separado) y la serie lleva la covarianza del
+    log10 de los cocientes, que la verosimilitud usa entera. Un punto cuyo bootstrap deja menos de
+    `minimo_validos` de cocientes positivos no acota nada y queda fuera."""
+    ids = [pc["punto_sma"] for pc in puntos]
+    if REF_PENDIENTE not in ids:
+        return []
+    tr, mr, sr = pares_so4_mn(ev, REF_PENDIENTE, umbral)
+    if len(tr) < 3:
+        return []
+    rng = np.random.default_rng(semilla)
+    ir = rng.integers(0, len(tr), (n_boot, len(tr)))
+    ref, ref_boot = theil_sen(mr, sr), theil_sen(mr[ir], sr[ir])
+    filas, v, boots = [], [], []
+    for j, pc in enumerate(puntos):
+        pu = pc["punto_sma"]
+        if pu == REF_PENDIENTE or not pc.get("puntaje", True) or pu in excluir:
+            continue
+        tp, mp, sp = pares_so4_mn(ev, pu, umbral)
+        if len(tp) < 3:
+            continue
+        ip = rng.integers(0, len(tp), (n_boot, len(tp)))
+        c, b = theil_sen(mp, sp) / ref, theil_sen(mp[ip], sp[ip]) / ref_boot
+        if c <= 0 or np.mean(b > 0) < minimo_validos:
+            continue
+        filas.append((j, tp, ids.index(REF_PENDIENTE), tr, pu))
+        v.append(float(c))
+        boots.append(b)
+    if not filas:
+        return []
+    B = np.array(boots).T                                  # (réplicas, filas)
+    ok = np.all(B > 0, axis=1)
+    lb = np.log10(B[ok])
+    cov = np.atleast_2d(np.cov(lb, rowvar=False))
+    return [Serie("pendiente|SO4/Mn", "pendiente", -1, ESPECIES.index("so4"), np.array([]), np.array(v), len(filas),
+                  filas=filas, sigma=np.sqrt(np.diag(cov)), cov=cov)]
+
+
 def puntos_prensa(ev, sin_prensa=()):
     """Las mediciones de prensa con Mn en puntos sin calibrar, y esos puntos como puntos a simular."""
     sin_datos = {q["id"]: q for q in ev.cfg["puntos_sin_datos"]}
@@ -161,13 +249,13 @@ def puntos_prensa(ev, sin_prensa=()):
 
 
 def armar(ev, especies=("mn", "cu", "so4"), excluir=(), carga=True, dga_lab=False, prensa=False, sin_prensa=(),
-          solo_objetivo=False, raiz=None):
+          solo_objetivo=False, raiz=None, pendiente=False):
     """Todas las series de una calibración o un contraste.
 
     especies: parámetros que se comparan en los puntos de control. excluir: puntos (o "carga") fuera del
     objetivo. carga: la carga integrada en Los Almendros. dga_lab: laboratorio de la DGA. prensa: mediciones
     de prensa aguas abajo, salvo los puntos de sin_prensa. solo_objetivo: deja fuera las series que no
-    entran (nautilus no las calcula)."""
+    entran (nautilus no las calcula). pendiente: los cocientes de pendiente SO4/Mn (#46)."""
     excluir = set(excluir)
     puntos = list(ev.cfg["puntos_control"])
     series = series_control(ev, especies, puntos, excluir)
@@ -177,6 +265,8 @@ def armar(ev, especies=("mn", "cu", "so4"), excluir=(), carga=True, dga_lab=Fals
         series += series_dga_lab(ev, especies, puntos, raiz or ev.raiz)
     if carga and "carga" not in excluir and "DGA-LA" not in excluir:
         series += serie_carga(ev, puntos)
+    if pendiente and "pendiente" not in excluir:
+        series += serie_pendiente(ev, puntos, excluir=excluir)
     hasta = "C-MOL"
     if prensa:
         filas, extra = puntos_prensa(ev, set(sin_prensa))

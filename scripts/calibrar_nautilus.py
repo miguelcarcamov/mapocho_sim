@@ -5,6 +5,7 @@
     RIOSIM_RESIDUAL_DIAS=1 python scripts/calibrar_nautilus.py   # + residual con un factor por día, 7 al 17-12
     RIOSIM_K_ABAJO=1 python scripts/calibrar_nautilus.py        # + pérdida de Mn propia desde Junta Molina al mar (#9)
     RIOSIM_DGA_LAB=1 python scripts/calibrar_nautilus.py      # + muestras del laboratorio de la DGA
+    RIOSIM_PENDIENTE=1 python scripts/calibrar_nautilus.py    # + cociente de pendientes SO4/Mn por punto (#46)
     RIOSIM_SALIDA=/ruta/x.json ...                         # otro archivo de salida (experimentos)
 
 Qué cambia respecto de scripts/calibrar.py
@@ -60,6 +61,7 @@ ABAJO = os.environ.get("RIOSIM_ABAJO", "0") == "1"
 RESIDUAL_DIAS = os.environ.get("RIOSIM_RESIDUAL_DIAS", "0") == "1"
 DGA_LAB = os.environ.get("RIOSIM_DGA_LAB", "0") == "1"
 K_ABAJO = os.environ.get("RIOSIM_K_ABAJO", "0") == "1"
+PENDIENTE = os.environ.get("RIOSIM_PENDIENTE", "0") == "1"
 SIN_PRENSA = {x for x in os.environ.get("RIOSIM_SIN_PRENSA", "").split(",") if x}
 N_VIVOS = int(os.environ.get("RIOSIM_VIVOS", 1500))        # puntos vivos de nautilus
 LOTE_NAUT = int(os.environ.get("RIOSIM_LOTE", 400))        # evaluaciones por llamada (se reparten entre núcleos)
@@ -95,13 +97,17 @@ class Problema:
         # las series, armadas una vez (riosim/observaciones.py): las mismas que GLUE, más el laboratorio DGA
         # y la prensa si se piden; las de puntos sin puntaje o excluidos no se calculan
         self.obs = O.armar(ev, especies=tuple(C.PESOS), excluir=C.EXCLUIR, carga=C.PESO_CARGA > 0, dga_lab=DGA_LAB,
-                           prensa=ABAJO, sin_prensa=SIN_PRENSA, solo_objetivo=True, raiz=RAIZ)
+                           prensa=ABAJO, sin_prensa=SIN_PRENSA, solo_objetivo=True, raiz=RAIZ, pendiente=PENDIENTE)
         self.puntos, self.hasta = self.obs.puntos, self.obs.hasta
         self.prensa = next(([(j, h0, h1, v, pid, fecha) for (j, h0, h1, pid, fecha), v in zip(s.filas, s.v)]
                             for s in self.obs.series if s.tipo == "prensa"), [])
         for s in self.obs.series:
             if s.nombre.endswith("·DGA"):
                 print(f"  DGA laboratorio {s.nombre.split('|')[0]} en {s.nombre.split('|')[1][:-4]}: {len(s.v)} muestras")
+        for s in self.obs.series:
+            if s.tipo == "pendiente":
+                for (_, tt, _, tr, pu), v, sg in zip(s.filas, s.v, s.sigma):
+                    print(f"  pendiente SO4/Mn {pu}/SF-VTO: {v:.3f} (σ log10 {sg:.3f}; {len(tt)} y {len(tr)} pares)")
         n_lab = sum(s.tipo == "puntual" for s in self.obs.series)
         print(f"{len(self.libres)} parámetros libres; {n_lab} series de laboratorio y conductividad"
               + (f"; prensa: {len(self.prensa)} mediciones" if self.prensa else ""))
@@ -183,16 +189,25 @@ def main():
                                p50=float(np.median(mod)), p95=float(np.percentile(mod, 95))))
     for k, s in sigma.items():
         print(f"  σ {k:22} ×{10 ** s['mediana']:.2f}  ({s['dias']} días, {s['n']} datos)")
+    # las series con σ conocida: el residuo en unidades de σ, por fila
+    pendiente = {}
+    for s, r in F.residuos(ev, prob.obs, t, y):
+        if s.tipo == "pendiente":
+            for (_, _, _, _, pu), fila, v, sg in zip(s.filas, r, s.v, s.sigma):
+                mod = v * 10 ** fila
+                pendiente[pu] = dict(medido=float(v), sigma_log10=float(sg), p05=float(np.percentile(mod, 5)),
+                                     p50=float(np.median(mod)), p95=float(np.percentile(mod, 95)))
+                print(f"  pendiente {pu}/SF-VTO: medido {v:.3f}, modelo {np.median(mod):.3f} ({np.percentile(mod, 5):.3f}–{np.percentile(mod, 95):.3f})")
 
     rangos_guardar = prob.rangos
     ev.cfg["rangos"] = {**ev.cfg["rangos"], **rangos_extra(ev)}   # para el resumen de parámetros de salidas()
     meta = dict(objetivo=dict(verosimilitud="log-normal, σ por serie integrada con prior de Jeffreys; n = días con muestra",
-                              abajo=ABAJO, residual_dias=RESIDUAL_DIAS, k_abajo=K_ABAJO, sin_prensa=sorted(SIN_PRENSA),
+                              abajo=ABAJO, residual_dias=RESIDUAL_DIAS, k_abajo=K_ABAJO, pendiente=PENDIENTE, sin_prensa=sorted(SIN_PRENSA),
                               excluidos=sorted(C.EXCLUIR), n_vivos=N_VIVOS, f_live=F_LIVE, n_ef=N_EF),
                 metodo="Muestreo anidado (nautilus); log L = −Σ_j (n_j/2)·log(media de e² en la serie j), e = log10(modelo/medido)",
                 semilla=C.SEMILLA, n_ronda=len(w), puntaje_mediana_ronda1=None)
     extra = dict(nautilus=dict(log_z=log_z, n_efectivo=n_ef, n_muestras=len(w), segundos=round(time.time() - t_ini)),
-                 error_modelo=sigma, prensa_ajuste=prensa,
+                 error_modelo=sigma, prensa_ajuste=prensa, pendiente_ajuste=pendiente,
                  rangos_usados={k: {kk: vv for kk, vv in r.items() if kk in ("min", "max", "log")} for k, r in rangos_guardar.items()})
     C.salidas(ev, pa, ev.cfg["puntos_control"], meta, mejor=0, t_ini=t_ini, extra=extra)
 

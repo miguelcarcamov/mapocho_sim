@@ -13,7 +13,8 @@ Un residuo es log10(modelo) − log10(medido). Para cada serie, `residuos` entre
   muestras u 800; cada ventana de carga pesa `peso_carga`. Es el puntaje de GLUE.
 - log_l_sigma: verosimilitud log-normal con una σ por grupo integrada con el prior de Jeffreys,
   log L = −Σ_g (n_g / 2) · log(media de e² en el grupo g), con n_g = días con muestra (unidades
-  independientes, no muestras). Es la de nautilus.
+  independientes, no muestras). Es la de nautilus. Las series con error conocido (el cociente de
+  pendientes SO4/Mn de #46, covarianza del bootstrap) suman en cambio −½ eᵀ C⁻¹ e.
 """
 from __future__ import annotations
 
@@ -21,7 +22,7 @@ import math
 
 import numpy as np
 
-from .observaciones import FONDO_LA_MN
+from .observaciones import FONDO_LA_MN, theil_sen
 from .red import ESPECIES
 
 
@@ -60,6 +61,15 @@ def residuos(ev, obs, t, y, orden=None):
                 sel = (t >= h0) & (t <= h1)
                 r.append(np.log10(np.maximum(np.median(y[sel, j, :, s.especie], axis=0), 1e-6)) - math.log10(v))
             out.append((s, np.array(r)))
+        elif s.tipo == "pendiente":
+            i_mn, i_so4 = ESPECIES.index("mn"), ESPECIES.index("so4")
+            r = []
+            for (j, tt, jr, tr, _), v in zip(s.filas, s.v):
+                pend = lambda jj, t_: theil_sen(serie_observable(ev, t, y, idx[jj], obs.puntos[jj], i_mn, t_),
+                                                serie_observable(ev, t, y, idx[jj], obs.puntos[jj], i_so4, t_))
+                q = pend(j, tt) / pend(jr, tr)
+                r.append(np.log10(np.maximum(q, 1e-6)) - math.log10(v))
+            out.append((s, np.array(r)))
         else:
             raise ValueError(f"tipo de serie desconocido: {s.tipo}")
     return out
@@ -92,19 +102,37 @@ def rmse_ponderado(res, pesos, peso_carga=1.0):
 
 
 def agrupados(res, solo_objetivo=True):
-    """Residuos por grupo de σ común: [(grupo, residuos (filas, miembros), días)], en orden de aparición."""
+    """Residuos por grupo de σ común: [(grupo, residuos (filas, miembros), días)], en orden de aparición.
+    Las series con σ conocida (pendiente) no van aquí: ver conocidas."""
     g = {}
     for s, r in res:
-        if solo_objetivo and not s.entra:
+        if (solo_objetivo and not s.entra) or s.sigma is not None:
             continue
         a = g.get(s.grupo)
         g[s.grupo] = (r, s.dias) if a is None else (np.concatenate([a[0], r]), a[1] + s.dias)
     return [(k, r, d) for k, (r, d) in g.items()]
 
 
+def conocidas(res, solo_objetivo=True):
+    """Las series con error conocido, blanqueadas: [(nombre, z (filas, miembros))] con z = L⁻¹ e y la
+    covarianza = L Lᵀ (o e/σ si solo hay σ). Σ z² es entonces eᵀ C⁻¹ e."""
+    out = []
+    for s, r in res:
+        if s.sigma is None or (solo_objetivo and not s.entra):
+            continue
+        if s.cov is not None:
+            out.append((s.nombre, np.linalg.solve(np.linalg.cholesky(s.cov), r)))
+        else:
+            out.append((s.nombre, r / s.sigma[:, None]))
+    return out
+
+
 def log_l_sigma(res):
-    """Verosimilitud (miembros,) con una σ por grupo integrada (prior de Jeffreys) y n = días con muestra."""
+    """Verosimilitud (miembros,) con una σ por grupo integrada (prior de Jeffreys) y n = días con muestra.
+    Las series con error conocido suman su término normal, −½ eᵀ C⁻¹ e (con la covarianza entre filas)."""
     total = 0.0
     for _, r, dias in agrupados(res):
         total = total - 0.5 * dias * np.log(np.mean(r ** 2, axis=0) + 1e-12)
+    for _, z in conocidas(res):
+        total = total - 0.5 * np.sum(z ** 2, axis=0)
     return total
