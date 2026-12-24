@@ -17,7 +17,7 @@ for a, b in [("2026-12-01T00:00", "2026-12-08T00:00"), ("2026-12-08T00:00", "202
 import json, sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1])); import calibrar as C
 from riosim.evento import horas
-from riosim.red_nb import ESPECIES
+from riosim.red import ESPECIES
 cal = json.loads(Path(__file__).resolve().parents[2] / "data/calibracion.json".read_text())
 ks = [cal["mejor"]["k_mn"], 0.0]
 p = {k: np.full(2, v) for k, v in cal["mejor"].items()}; p["k_mn"] = np.array(ks)

@@ -1,4 +1,4 @@
-/* riosim.js — mismo algoritmo que riosim/red_nb.py y riosim/quimica.py.
+/* riosim.js — mismo algoritmo que riosim/red.py y riosim/quimica.py.
  * tests/test_js.py corre ambos con el mismo modelo y compara los resultados.
  * Funciona en el navegador (window.riosim) y en Node (require).
  */
@@ -38,7 +38,7 @@
   const vanLeer = r => (r + Math.abs(r)) / (1 + Math.abs(r));
   const comp = c => ESPECIES.map(s => (c && c[s] != null ? c[s] : 0));
 
-  // Igual que serie_descarga en riosim/red_nb.py
+  // Igual que serie_descarga en riosim/red.py
   function serieDescarga(d) {
     const s = (d.serie ? d.serie.slice() : [{ inicio_h: d.inicio_h, fin_h: d.inicio_h + d.duracion_h, Q: d.Q, comp: d.comp }])
       .sort((a, b) => a.inicio_h - b.inicio_h);
@@ -151,7 +151,7 @@
     for (const t of R.orden) { const h = R.h[t.id]; salida[t.id] = new Float64Array((nOut + 1) * NS * h.nx); salida[t.id].set(c[t.id], 0); }
 
     // decaimiento general; un tramo puede traer el suyo, que reemplaza al general en las especies que define (#9),
-    // igual que en riosim/red_nb.py y riosim/red_sequential.py
+    // igual que en riosim/red.py
     const dec = m.decaimiento || {}, decae = {};
     for (const t of R.orden) { const dt_ = t.decaimiento || {}; decae[t.id] = ESPECIES.map(s => Math.exp(-((s in dt_ ? dt_[s] : dec[s]) || 0) / 3600 * dt)); }
     const segmento = th => { if (R.sd) for (let i = 0; i < R.sd.s.length; i++) if (R.sd.s[i].t0 <= th && th < R.sd.s[i].t1) return i; return -1; };
@@ -193,7 +193,7 @@
     return { t_h, c: salida, h: R.h, dt, orden: R.orden.map(t => t.id) };
   }
 
-  // Igual que comp_descarga en riosim/red_nb.py
+  // Igual que comp_descarga en riosim/red.py
   function compDescarga(ph, mn = 0, cu = 0, so4 = 0, acidezExtra = 0) {
     return { alk: -(10 ** -ph) * 1e3 - acidezExtra, dic: 0, mn, cu, so4 };
   }

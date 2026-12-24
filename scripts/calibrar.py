@@ -43,7 +43,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 from riosim.evento import BalanceInvalido, Evento, horas, muestrear  # noqa: E402
 from riosim.quimica import ph_desde_alk_dic  # noqa: E402
-from riosim.red_nb import ESPECIES, Red  # noqa: E402
+from riosim.red import ESPECIES, Red  # noqa: E402
 
 SEMILLA, N, LOTE, M = 2026, int(os.environ.get("RIOSIM_N", 1200)), 200, 100
 # Los lotes son independientes y se reparten entre procesos. Los parámetros se sortean una sola vez
@@ -360,7 +360,7 @@ def salidas(ev, pa, puntos, meta, rehacer=False, mejor=None, t_ini=None, extra=N
     dist = np.abs(lmn - np.median(lmn, axis=2, keepdims=True)).mean(axis=(0, 1))
     rep = int(np.argmin(dist))
     print(f"representativo: miembro {rep}, a ×{10 ** dist[rep]:.2f} de la mediana (el mejor, a ×{10 ** dist[mejor]:.2f})")
-    # masa que llega al mar: exceso sobre el fondo (el fondo es estacionario, ver red_nb.py) en la desembocadura
+    # masa que llega al mar: exceso sobre el fondo (el fondo es estacionario, ver riosim/red.py) en la desembocadura
     print("Masa al mar: conjunto sin pérdida (cota conservativa)")
     imar = next(j for j, pc in enumerate(todos_puntos) if pc.get("id") == "MAR")
     pf = {**fijos(M), **pa}
