@@ -1,8 +1,8 @@
 {
- "fuente": "Laboratorio Ambiental de la Dirección General de Aguas (DGA), informes de ensayo de la incidencia «RM - Derrame Minera Los Bronces»",
+ "fuente": "Laboratorio Ambiental DGA · seguimiento de Los Bronces y de la cuenca del Maipo",
  "sitio": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/",
- "consultado": "2026-12-23",
- "recopilacion": "Tablas transcritas por Manuel Villalobos Cid (panel 2026.12.23.12) y verificadas contra los PDF oficiales: los PDF descargados del sitio de la DGA son idénticos byte a byte a los entregados, y cada uno de los 999 resultados de parametros.csv y los 150 de muestras.csv aparece en el texto de su informe (scripts/verificar_dga_laboratorio.py).",
+ "consultado": "2026-12-24",
+ "recopilacion": "Siete informes originales y tres nuevos (418, 423 y 424) del catálogo DGA del 23/12, verificados con sus PDF.",
  "nota": "Los valores se conservan como texto, tal como figuran en el informe, con coma decimal y el indicador «<» del límite de detección. Las muestras de canales no tienen caudal: no indican cuánto metal entró a cada canal. Estas muestras no se usan en la calibración.",
  "informes": {
   "391/26": {
@@ -52,6 +52,27 @@
    "archivo": "informes/412-A-26.pdf",
    "sha256": "e8a2993b87bdaf6c3c8f0c32b5e6ae638ba78265742b1548bce26df3732353ba",
    "emision": "2026-12-17",
+   "muestras": 3
+  },
+  "418/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20418-26.pdf",
+   "archivo": "informes/418-26.pdf",
+   "sha256": "21e2a1ab1e85f2dd4b322f47d56aa61080e94f879705dc3ed14c53854f1a0a1f",
+   "emision": "2026-12-22",
+   "muestras": 7
+  },
+  "423/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20423-26.pdf",
+   "archivo": "informes/423-26.pdf",
+   "sha256": "e69dc49c48f0bf05a50e6daa80ddd95d3dba9a1346dce7e955738710757747e5",
+   "emision": "2026-12-22",
+   "muestras": 1
+  },
+  "424/26": {
+   "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/informes/Informe%20de%20ensayo%20424-26.pdf",
+   "archivo": "informes/424-26.pdf",
+   "sha256": "39d3918f2350936d97eb8749d7279fd7c16d95038bc106d4810f926e4028e799",
+   "emision": "2026-12-22",
    "muestras": 3
   }
  },

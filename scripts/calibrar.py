@@ -41,7 +41,7 @@ import numpy as np
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
-from riosim.evento import Evento, horas, muestrear  # noqa: E402
+from riosim.evento import BalanceInvalido, Evento, horas, muestrear  # noqa: E402
 from riosim.quimica import ph_desde_alk_dic  # noqa: E402
 from riosim.red_nb import ESPECIES, Red  # noqa: E402
 
@@ -78,6 +78,34 @@ def _lote(ab):
     m["n_sub"] = _TRABAJO["n_sub"]
     t, y, _ = Red(m).simular()
     return t, y
+
+
+def validos(ev, p, n, hasta="C-MOL"):
+    """Máscara (n,) de los miembros cuyo balance de caudal cierra: con el caudal diario medido en Los Almendros,
+    el Molina no puede quedar bajo 0,3 m³/s ningún día. Es un límite físico del espacio de parámetros: GLUE
+    descarta esos sorteos y nautilus les da verosimilitud −∞."""
+    try:
+        ev.modelo({k: np.asarray(v) for k, v in p.items()}, lote=n, hasta=hasta)
+    except BalanceInvalido as e:
+        return ~np.broadcast_to(e.invalidos, (n,))
+    return np.ones(n, bool)
+
+
+def sorteo_valido(ev, sortear, n, fijos, hasta="C-MOL"):
+    """n sorteos con balance de caudal válido: se sortea de a n y se descartan los inválidos (el prior queda
+    truncado al espacio físico). `sortear(k)` devuelve k sorteos; `fijos(k)` los parámetros fijos."""
+    partes, total, intentos = [], 0, 0
+    while total < n:
+        q = sortear(n)
+        ok = validos(ev, {**q, **fijos(n)}, n, hasta)
+        partes.append({k: v[ok] for k, v in q.items()})
+        total += int(ok.sum())
+        intentos += n
+        if intentos > 50 * n:
+            raise SystemExit("casi ningún sorteo cierra el balance de caudal en Los Almendros: revisar los rangos")
+    if intentos > n:
+        print(f"  balance de caudal: {n} válidos de {intentos} sorteos")
+    return {k: np.concatenate([q[k] for q in partes])[:n] for k in partes[0]}
 
 
 def simular(ev, p, n, hasta, puntos):
@@ -211,7 +239,14 @@ def retenida_jm(ev, pa, M, t, y_jm):
     por ese punto sobre su nivel inicial, con el caudal de Los Almendros del mismo miembro. Restar medianas
     de miembros distintos no da la mediana de la diferencia."""
     e = np.clip(y_jm - y_jm[:1], 0, None)
-    pasa = ((e[1:] + e[:-1]) / 2 * np.diff(t)[:, None] * 3600).sum(0) * np.broadcast_to(np.asarray(pa["Q_LA"], float), (M,)) / 1000
+    if "escala_Q_LA" in pa:   # caudal diario medido × escala, en el punto medio de cada paso
+        qla = ev.caudal_la_diario()
+        hs, qs = np.array([h for h, _ in qla]), np.array([q for _, q in qla])
+        tm = (np.asarray(t)[1:] + np.asarray(t)[:-1]) / 2
+        q = qs[np.searchsorted(hs, tm, side="right") - 1][:, None] * np.broadcast_to(np.asarray(pa["escala_Q_LA"], float), (M,))
+    else:
+        q = np.broadcast_to(np.asarray(pa["Q_LA"], float), (M,))[None, :]
+    pasa = ((e[1:] + e[:-1]) / 2 * np.diff(t)[:, None] * 3600 * q).sum(0) / 1000
     desc = sum(np.broadcast_to(np.asarray(x["Q"], float), (M,)) * np.broadcast_to(np.asarray(x["comp"]["mn"], float), (M,))
                for x in ev.serie_descarga(pa)) * 3600 / 1000.0
     return desc - pasa
@@ -235,19 +270,19 @@ def main(rehacer: bool = False) -> None:
             raise ValueError("el conjunto guardado no tiene M miembros")
     else:
         print("Ronda 1 (rangos completos)")
-        p1 = muestrear(rangos(ev), N, rng)
+        p1 = sorteo_valido(ev, lambda k: muestrear(rangos(ev), k, rng), N, fijos, "C-MOL")
         t, y1 = simular(ev, {**p1, **fijos(N)}, N, "C-MOL", puntos)
         s1, _ = puntaje(ev, t, y1, puntos)
 
         print("Ronda 2 (caja del mejor 5 %)")
         mejores = np.argsort(s1)[: max(10, N // 20)]
         u1 = a_unidad(ev, p1)
-        u2 = {}
+        caja = {}
         for k in ev.cfg["rangos"]:
             lo, hi = u1[k][mejores].min(), u1[k][mejores].max()
-            lo, hi = max(0.0, lo - 0.1 * (hi - lo)), min(1.0, hi + 0.1 * (hi - lo))
-            u2[k] = lo + rng.random(N) * (hi - lo)
-        p2 = desde_unidad(ev, u2)
+            caja[k] = (max(0.0, lo - 0.1 * (hi - lo)), min(1.0, hi + 0.1 * (hi - lo)))
+        p2 = sorteo_valido(ev, lambda n_: desde_unidad(ev, {k: lo + rng.random(n_) * (hi - lo) for k, (lo, hi) in caja.items()}),
+                           N, fijos, "C-MOL")
         _, y2 = simular(ev, {**p2, **fijos(N)}, N, "C-MOL", puntos)
         s2, _ = puntaje(ev, t, y2, puntos)
 
@@ -343,8 +378,9 @@ def verificar_paralelo(n=40):
     """
     global NUCLEOS
     ev = Evento()
-    p = muestrear(rangos(ev), n, np.random.default_rng(SEMILLA))
-    p = {**p, **{k: np.full(n, v) for k, v in ev.cfg["fijos"].items()}}
+    fijos = lambda k: {c: np.full(k, v) for c, v in ev.cfg["fijos"].items()}
+    rng = np.random.default_rng(SEMILLA)
+    p = {**sorteo_valido(ev, lambda k: muestrear(rangos(ev), k, rng), n, fijos), **fijos(n)}
     ys = {}
     for nucleos in (1, max(2, os.cpu_count() or 2)):
         NUCLEOS = nucleos

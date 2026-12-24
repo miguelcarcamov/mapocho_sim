@@ -58,7 +58,7 @@ C = [
  {'id': 'mar', 'icono': 'ola', 'titulo': 'Lo que llegaría al mar',
   'cifra': mar_t, 'formato': 'entero', 'unidad': 'toneladas de manganeso',
   'texto': f'El modelo estima que unas {mil(mar_t)} toneladas de manganeso alcanzarían la desembocadura del Maipo, repartidas en todo el caudal del río. El rango de las corridas va de {mil(res["mn_mar_t"]["lo"])} a {mil(res["mn_mar_t"]["hi"])} toneladas.',
-  'origen': 'Modelo extrapolado al mar, 664 horas; hay 187 km sin mediciones que lo respalden'},
+  'origen': 'Modelo extrapolado al mar, 715 horas; hay 187 km sin mediciones que lo respalden'},
 ]
 for c in C: c['cifra'] = float(f"{c['cifra']:.5g}")
 json.dump({'rows': C, 'meta': [{'label': 'traduccion.py', 'value': SCRIPT, 'type': 'code', 'lang': 'python'},

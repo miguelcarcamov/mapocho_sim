@@ -824,6 +824,7 @@ function paint(){
  node(compass,'path',{d:'M22 2v5h'+len+'v-5',stroke:'#183b4c',fill:'none','stroke-width':1.8});
  node(compass,'text',{x:22+len/2,y:1,class:'map-label compass','text-anchor':'middle'}).text(nf(km,km<1?1:0)+' km');
  drawWater();
+ window.obs24({project:r=>project(base(r)),w:W,h:H,sea:vista==='mar'},data[step].t);
  if(!origenVista)origenVista=[X,Y];
  const enInicio=Math.abs(zoom-inicioVista)<.001&&Math.hypot(X-origenVista[0],Y-origenVista[1])<2;
  $('#toda-cuenca').hidden=vista==='todo'&&mostrarRed&&enInicio;
@@ -1166,7 +1167,7 @@ function pintarDescargas(){
  ['red',txtQ('Derrame o filtración','Spill or leak','Derramamento ou vazamento')],
  ['amber',txtQ('Otras descargas','Other discharges','Outros despejos')],
  ['extra',txtQ('Aporte estimado','Estimated input','Aporte estimado')],
- ['hatch',txtQ('Sin balance (supuesto)','Assumed flow (no report)','Sem balanço (hipótese)')]].map(([k,s])=>'<span><i class="q-'+k+'"></i>'+s+'</span>').join('');
+].map(([k,s])=>'<span><i class="q-'+k+'"></i>'+s+'</span>').join('');
  el.replaceChildren();
  const h=el.clientHeight||40,y=d3.scaleLinear([0,1000],[h-1,3]),x=markerQ;
  const g=d3.select(el).append('svg').attr('width',w).attr('height',h).attr('role','img').attr('aria-label',label);
@@ -1214,7 +1215,7 @@ function marcarDescarga(){
  if(d){
   heading=qName(d)+' · '+qNum(d.caudal_ls);
   body=d.tipo==='modelo'?txtQ('El modelo infiere este aporte a partir de las muestras del río. La empresa no declaró otro vertido en ese intervalo.','The model infers this input from river samples. The company reported no further discharge in this interval.','O modelo estima esse aporte com base nas amostras do rio. A empresa não declarou outro despejo nesse intervalo.'):
-  d.tipo==='supuesta'?txtQ('Del 20 de diciembre a las 14:00 hasta las 23:51, el último caudal declarado baja en línea recta hasta el 30 % y se aplican los factores de ajuste.','From 14:00 to 23:51 on December 20 the last reported flow falls in a straight line to 30 % and the fitted multipliers are applied.','Das 14:00 às 23:51 de 20 de dezembro, a última vazão declarada cai em linha reta até 30 % e aplicam-se os fatores de ajuste.'):
+
   d===horasDescarga[0]?txtQ('La empresa estimó primero 5.600 m³ de solución ácida en 3 horas y 10 minutos, y después entre 6.500 y 8.500 m³.','The company first estimated 5,600 m³ of acidic solution over 3 hours and 10 minutes, and later 6,500 to 8,500 m³.','A empresa estimou primeiro 5.600 m³ de solução ácida em 3 horas e 10 minutos, e depois entre 6.500 e 8.500 m³.'):
   qDate(d.inicio)+' – '+qDate(d.fin)+(d.tipo==='promedio diario'?txtQ(' · El promedio del balance puede diferir del caudal a esta hora.',' · The reported mean may differ from the flow at this time.',' · A média do balanço pode diferir da vazão neste horário.'):'');
  }else if(t>=CESE){
@@ -1330,18 +1331,18 @@ function stageReadout(){
   const s=fmtV(data[last].PFA),m=fmtV(data[last].MAI);
   hint.querySelector('summary').textContent=tr('¿Por qué baja tan rápido?','Why does it drop so quickly?','Por que cai tão rápido?');
   hint.querySelector('p').textContent=tr(
-   `El modelo supone que la descarga terminó a las 23:51 y que después quedó un aporte menor. En Santiago, el 21 de diciembre estima ${before} a las 16:00, ${mid} a las 17:00 y ${after} a las 18:00. La corriente desplaza el agua con mayor concentración hacia el Maipo.`,
-   `The model ends the last discharge at 23:51 and retains a smaller input. In Santiago on Dec 21 it estimates ${before} at 16:00, ${mid} at 17:00 and ${after} at 18:00. The current carries water with higher concentrations towards the Maipo.`,
-   `O modelo encerra o último despejo às 23:51 e mantém um aporte menor. Em Santiago, em 21 de dezembro, estima ${before} às 16:00, ${mid} às 17:00 e ${after} às 18:00. A corrente leva a água com maior concentração em direção ao Maipo.`);
+   `El modelo supone que la descarga terminó a medianoche y que después quedó un aporte menor. En Santiago, el 21 de diciembre estima ${before} a las 16:00, ${mid} a las 17:00 y ${after} a las 18:00. La corriente desplaza el agua con mayor concentración hacia el Maipo.`,
+   `The model ends the last discharge at midnight and retains a smaller input. In Santiago on Dec 21 it estimates ${before} at 16:00, ${mid} at 17:00 and ${after} at 18:00. The current carries water with higher concentrations towards the Maipo.`,
+   `O modelo encerra o último despejo à meia-noite e mantém um aporte menor. Em Santiago, em 21 de dezembro, estima ${before} às 16:00, ${mid} às 17:00 e ${after} às 18:00. A corrente leva a água com maior concentração em direção ao Maipo.`);
   hint.querySelector('p+p').textContent=tr(
-   `El 22 de diciembre a las 06:00 la simulación aún indica ${s} en Santiago y ${m} en la confluencia con el Maipo. La velocidad del agua, la mezcla y la retención en el cauce influyen en estos cálculos. La serie de la SMA termina antes del cese. Faltan muestras para comprobar la rapidez del descenso y saber si se mantuvo. Los sedimentos podrían volver a liberar manganeso.`,
-   `At 06:00 on Dec 22 the model still gives ${s} in Santiago and ${m} at the Maipo confluence. Flow velocity, mixing and retention affect these estimates. SMA samples end before the reported stop. Later observations are needed to verify the timing and persistence of this decrease. Sediments could release manganese again.`,
-   `Em 22 de dezembro às 06:00 o modelo ainda indica ${s} em Santiago e ${m} na confluência com o Maipo. Velocidade, mistura e retenção influenciam a estimativa. A série da SMA termina antes do fim do despejo. Faltam amostras para confirmar a rapidez e a duração da queda. Os sedimentos podem voltar a liberar manganês.`);
+   `El 24 de diciembre a las 09:00 se estiman ${s} en Santiago y ${m} en la confluencia con el Maipo. Las muestras del 21 y 22 se concentran aguas arriba.`,
+   `At 09:00 on December 24 the estimates are ${s} in Santiago and ${m} at the Maipo confluence. Samples from December 21–22 are concentrated upstream.`,
+   `Em 24 de dezembro às 09:00 o modelo estima ${s} em Santiago e ${m} na confluência com o Maipo. As amostras de 21 e 22 se concentram a montante.`);
  }else hint.open=false;
 }
 
 function update(){
- window.pasoMapa=step;window.diagramaKmT?.hora(step);window.compararRio?.(site().km,data[step].h,PAR,vista);window.Litoral.hora(step);window.actualizarPlanos?.();
+ window.pasoMapa=step;window.diagramaKmT?.hora(step);window.compararRio?.(site().km,data[step].h,PAR,vista);window.Litoral.hora(step);window.actualizarPlanos?.();window.obs24(null,data[step].t);
  marcarDescarga();
  R.actualizar?.(data[step].h,enCanal);
  const v=mnAt(data[step],site().km);$('#mn').textContent=fmt(v);
@@ -1353,7 +1354,7 @@ function update(){
  const previa=libre?null:D.parametros_sma.find(q=>q.param===PAR&&q.punto===site().id)?.mediana_previa;
  $('#mn-previo').hidden=previa==null;
  if(previa!=null)$('#mn-previo').textContent='Mediana de enero a noviembre, antes del derrame · '+fmtMn(previa);
- $('#nota-maximo').hidden=PAR!=='mn'||!(data[site().peak].t>=sinBalance.inicio);
+ $('#nota-maximo').hidden=true;
  const st=$('#santiago-mn');
  st.hidden=PAR==='ph'||!(vista==='todo'||vista==='mapocho');
  if(!st.hidden){
@@ -1407,7 +1408,7 @@ window.leyendaActual=()=>{pintarLeyenda();stageReadout()};
 const info={
  promedio:['Cómo leer las estimaciones','Ríos. El promedio representa la concentración media a lo largo del tramo a la hora elegida. Cada kilómetro pesa lo mismo. Entre dos puntos del modelo se interpola en escala logarítmica y se descuenta el tiempo que tarda el agua en llegar. El primer valor se prolonga desde el km 0,8 hasta el origen. El mínimo y el máximo se refieren al mismo momento.','Canales. Se supone una captación continua. Se divide la distancia desde la toma por la velocidad estimada para el canal y se busca la concentración que tenía el río cuando habría entrado esa agua. El cálculo omite pérdidas y mezclas. No permite saber qué pasó con el agua retenida tras un cierre.','Mar. Se estima el aporte adicional del Maipo después de la mezcla, en función del tiempo de viaje, la profundidad y la velocidad de la corriente. No hay una medición en el océano.'],
  leyenda:['Cómo leer el mapa','La escala es continua y va de la décima parte del límite de riego a cien veces el límite, en escala logarítmica: el color dice cuántas veces la norma, no una cifra suelta. El verde es agua bajo la referencia; desde el límite pasa por el ocre y el rojo hasta el magenta, cien veces por encima. La marca sobre la barra señala el límite mismo.','La línea continua muestra el parámetro elegido, simulado en el río a la hora que marque el reloj. El color de un parámetro no dice nada de los otros ni permite determinar si el agua es potable o apta para riego.','Las líneas punteadas representan canales. En el resumen, su color supone que la captación siguió abierta. El violeta indica que no hay estimación. En la simulación local de Canales la rampa es la misma, aplicada a cuánto queda de la concentración inicial.'],
- simulacion:['Manganeso estimado','Cada hora, el modelo estima la concentración de manganeso total en 13 puntos del río. Para los tramos intermedios usa los valores de los puntos vecinos.','La cifra principal es la mediana de las 100 simulaciones que mejor se ajustaron a las mediciones. El rango probable suma a la dispersión de esas simulaciones el error del modelo: 132 de las 145 mediciones de manganeso caen dentro.','Elige una fecha en la curva para ver el mapa de ese momento. Si seleccionas el máximo simulado, verás cuándo se alcanzó. El máximo medido corresponde a una muestra de laboratorio y puede ser de otra fecha.','El balance de la empresa llega hasta las 14:00 del 20 de diciembre. El modelo estima cuánto se vertió desde esa hora hasta las 23:51, cuando la empresa dice que cesó la descarga. El mapa sigue el recorrido del manganeso hasta las 06:00 del 22 de diciembre.'],
+ simulacion:['Manganeso estimado','Cada hora, el modelo estima la concentración de manganeso total en 13 puntos del río. Para los tramos intermedios usa los valores de los puntos vecinos.','La cifra principal es la mediana de las 100 simulaciones que mejor se ajustaron a las mediciones. El rango probable suma a la dispersión de esas simulaciones el error del modelo: 139 de las 153 mediciones de manganeso caen dentro.','Elige una fecha en la curva para ver el mapa de ese momento. Si seleccionas el máximo simulado, verás cuándo se alcanzó. El máximo medido corresponde a una muestra de laboratorio y puede ser de otra fecha.','El balance llega hasta las 14:00 del 22 de diciembre y la simulación hasta las 09:00 del 24 de diciembre.'],
  alcance:['¿Cómo se mide la distancia?','El modelo identifica el punto más alejado de la descarga donde la concentración estimada supera los 0,53 mg/L a la hora elegida. La distancia sigue el curso del río.','El cálculo se basa en 13 puntos. La concentración en algunos de ellos ya podía superar los 0,53 mg/L antes del derrame. Esa distancia no permite determinar con exactitud hasta dónde llegó la descarga.']
 };
 for(const b of document.querySelectorAll('[data-info]'))b.onclick=()=>{

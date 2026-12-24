@@ -84,12 +84,25 @@ def test_el_efluente_cambia_con_las_muestras_no_en_el_borde_del_balance(ev):
     assert ev.composicion_interpolada("pls", horas(ev.t0, "2026-12-20", "08:02"))["mn"] == pytest.approx(2050)
 
 
-def test_el_caudal_baja_antes_de_detenerse(ev):
-    p = dict(factor=1.0, factor_pls=1.0, residual_Q=0.0, residual_tau_h=100.0, cierre_frac=0.3)
-    q = {x["inicio_h"]: float(x["Q"]) for x in ev.serie_descarga(p)}
-    tramo = [q[h] for h in np.arange(horas(ev.t0, "2026-12-20", "14:00"), horas(ev.t0, "2026-12-20", "23:00"))]
-    assert all(v < u for u, v in zip(tramo, tramo[1:]))
-    assert tramo[0] == pytest.approx(0.451, rel=0.05) and tramo[-1] < 0.5 * tramo[0]
+def test_balance_del_20_sustituye_caudal_supuesto(ev):
+    """SNIFA 49, Destino PLS y Neutralizada, fila 50. Sin duplicar el resumen diario."""
+    ini = horas(ev.t0, "2026-12-20", "14:00")
+    assert ev.doc_descarga == 49 and not ev.cfg["descarga_supuesta"]
+    for fn, fp, expected in [(1., 1., .175), (1., 0., .045), (0., 1., .130)]:
+        p = dict(factor=fn, factor_pls=fp, residual_Q=0.0, residual_tau_h=100.0)
+        q = {x["inicio_h"]: float(x["Q"]) for x in ev.serie_descarga(p)}
+        tramo = [q[ini+i] for i in range(10)]
+        assert tramo == pytest.approx([expected]*10)
+        assert sum(tramo)*3600 == pytest.approx(expected*36000)
+        assert q.get(ini+10, 0) == 0
+    assert sum(float(r["horas"])*float(r["descarga_sf"] or 0)*3.6 for r in ev.descargas) == pytest.approx(340254.499,abs=.01)
+
+
+def test_muestras_del_21_y_22(ev):
+    assert [(m['fecha'],m['hora'],m['valor']) for m in ev.serie('RM-LA','mn',desde='2026-12-21')] == [
+        ('2026-12-21','10:59',4.8), ('2026-12-22','10:13',3.3)]
+    assert ev.dga_linea[-1]['fecha_hora'] == '2026-12-23T20:44'
+    assert ev.cfg['horas'] == 715
 
 
 def test_nada_cambia_en_el_rio_antes_del_primer_rebalse():

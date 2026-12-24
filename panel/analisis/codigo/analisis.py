@@ -53,7 +53,7 @@ for d in E['descarga']['ultima']:
     sub = nh[(nh.ts >= a) & (nh.ts < b)]
     desc.append({'inicio': d['inicio'], 'fin': d['fin'], 'dia': d['inicio'][:10], 'q_informado_ls': d['q_ls'],
                  'q_no_informado_ls': float(sub.q.sum() / ((b - a).total_seconds() / 3600)) if len(sub) else 0.0})
-guardar('descarga', desc, 'web/datos.json → evento.descarga (balance del titular, reporte N°43; no informado = simulación representativa de la calibración, la más parecida a la mediana)')
+guardar('descarga', desc, 'web/datos.json → evento.descarga (balance del titular, reporte N°49; no informado = simulación representativa de la calibración, la más parecida a la mediana)')
 
 # ---------------------------------------------------------------- 3. simulación calibrada (bandas)
 th = np.array(E['calibracion']['t_h']); B = E['calibracion']['bandas']
@@ -316,7 +316,7 @@ guardar('fuentes', fu, 'web/datos.json → procedencia; data/sma/documentos.json
 dd = E['descarga']; mk = E['mar']['mn']['kg_mar']; evm = ev[ev.param == 'mn']; top = evm.loc[evm.valor.idxmax()]
 qd = pd.DataFrame(desc); pk = qd.loc[qd.q_informado_ls.idxmax()]
 res = [
- {'id': 'vol_informado', 'valor': dd['vol_informado_m3'], 'lo': None, 'hi': None, 'unidad': 'm³', 'origen': 'balance del titular, reporte N°43'},
+ {'id': 'vol_informado', 'valor': dd['vol_informado_m3'], 'lo': None, 'hi': None, 'unidad': 'm³', 'origen': 'balance del titular, reporte N°49'},
  {'id': 'vol_no_informado', 'valor': dd['vol_no_informada_m3']['p50'] + dd['vol_residual_m3']['p50'], 'lo': dd['vol_no_informada_m3']['p05'] + dd['vol_residual_m3']['p05'], 'hi': dd['vol_no_informada_m3']['p95'] + dd['vol_residual_m3']['p95'], 'unidad': 'm³', 'origen': 'calibración: ventana 25 a 27-11 más fuente residual desde el 7-12 (suma de medianas; los extremos suman p05 y p95)'},
  {'id': 'q_max', 'valor': pk.q_informado_ls, 'lo': None, 'hi': None, 'unidad': 'L/s', 'origen': f'promedio diario máximo informado, día que parte el {pk.dia}'},
  {'id': 'mn_max', 'valor': top.valor, 'lo': None, 'hi': None, 'unidad': 'mg/L', 'origen': f'{NOM[top.punto]}, {top.t}'},
@@ -326,6 +326,16 @@ res = [
  {'id': 'mn_max_veces_corto', 'valor': MAXDIS[top.punto] / UC, 'lo': None, 'hi': None, 'unidad': 'veces', 'origen': f'Mn disuelto máximo medido sobre el umbral de exposición corta CCME ({es(UC)} mg/L)'},
  {'id': 'mn_max_rmla', 'valor': evm[evm.punto == 'RM-LA'].valor.max(), 'lo': None, 'hi': None, 'unidad': 'mg/L', 'origen': 'Junta Molina (RM-LA), último punto con mediciones'},
  {'id': 'mn_mar_t', 'valor': mk['mejor'] / 1000, 'lo': mk['p05'] / 1000, 'hi': mk['p95'] / 1000, 'unidad': 't', 'origen': 'modelo extrapolado al mar, 664 h; mediana y rango p05–p95'},
+ # Cifras de la calibración que el texto cita: mediana y percentiles 5–95 de las simulaciones aceptadas
+ *[{'id': i, 'valor': E['mar']['mn'][k]['p50'] / 1000, 'lo': E['mar']['mn'][k]['p05'] / 1000, 'hi': E['mar']['mn'][k]['p95'] / 1000,
+    'unidad': 't', 'origen': o} for i, k, o in (
+     ('mn_mar_med', 'kg_mar', 'Mn sobre el nivel inicial acumulado en la desembocadura; mediana y percentiles 5 y 95'),
+     ('mn_desc_med', 'kg_descargado', 'Mn descargado al San Francisco según la calibración; mediana y percentiles 5 y 95'),
+     ('mn_ret_jm_med', 'kg_retenido_jm', 'Mn retenido en el cauce aguas arriba de Junta Molina; mediana y percentiles 5 y 95'))],
+ {'id': 'vol_no_informada_med', 'valor': dd['vol_no_informada_m3']['p50'], 'lo': dd['vol_no_informada_m3']['p05'], 'hi': dd['vol_no_informada_m3']['p95'], 'unidad': 'm³', 'origen': 'aporte no informado estimado del 25 al 27-11, incluido el primer derrame'},
+ {'id': 'vol_residual_med', 'valor': dd['vol_residual_m3']['p50'], 'lo': dd['vol_residual_m3']['p05'], 'hi': dd['vol_residual_m3']['p95'], 'unidad': 'm³', 'origen': 'aporte residual estimado desde el 07-12'},
+ {'id': 'mn_mar_razon', 'valor': E['mar']['mn']['kg_mar']['p95'] / E['mar']['mn']['kg_mar']['p05'], 'lo': None, 'hi': None, 'unidad': 'veces', 'origen': 'cociente entre los percentiles 95 y 5 del Mn al mar'},
+ {'id': 'q_la_modelo', 'valor': E['calibracion']['mejor']['Q_LA'], 'lo': None, 'hi': None, 'unidad': 'm³/s', 'origen': 'caudal en Los Almendros de la simulación representativa (mediana diaria del período simulado)'},
  {'id': 'n_mediciones', 'valor': len(ev), 'lo': None, 'hi': None, 'unidad': 'mediciones', 'origen': 'cuatro puntos del río y el control Yerba Loca desde el 25-11'},
  {'id': 'n_docs', 'valor': len(docs['documentos']), 'lo': None, 'hi': None, 'unidad': 'documentos', 'origen': 'ficha SNIFA 536'},
  {'id': 'km_medidos', 'valor': KM['C-MOL'], 'lo': None, 'hi': None, 'unidad': 'km', 'origen': 'distancia de la descarga a Junta Molina'},

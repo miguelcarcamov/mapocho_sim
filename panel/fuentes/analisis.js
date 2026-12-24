@@ -101,7 +101,10 @@
     const r = D[0].find((q) => q.punto === ST.mpt); if (!r) return;
     const vm = { ajuste: r.vida_media_d, rapido: r.vida_media_rapida_d, modelo: r.vida_media_modelo_d, lento: r.vida_media_modelo_hi_d }[ST.mritmo];
     const meses = +ST.mhz, k = Math.log(2) / vm, t0 = tm(r.inicio), fin = d3.timeDay.offset(t0, meses * 30.4);
-    document.querySelector('#last-sample').textContent='La última muestra en '+PT[r.punto].n+' es del 20 de diciembre a las '+r.muestra_20.slice(-5)+', durante la descarga, y tenía '+nf(r.mn_20,2)+' mg/L de manganeso total. Para el 22 a las 06:00 el modelo estima '+nf(r.mn_inicial,2)+' mg/L, con un rango de '+nf(r.mn_inicial_lo,2)+' a '+nf(r.mn_inicial_hi,2)+'. La proyección parte de ese valor.';
+    const ult = D[1].filter(q=>q.punto===r.punto && q.param==='mn').sort((a,b)=>b.t.localeCompare(a.t))[0];
+    const resumen=(es,en,pt)=>({en,pt})[document.querySelector('#idioma').value]||es;
+    const medida=ult?PT[r.punto].n+' · '+ult.t.slice(8,10)+'/12 '+ult.t.slice(11,16)+' · '+resumen('Mn total medido','Measured total Mn','Mn total medido')+' '+nf(+ult.valor,2)+' mg/L. ':'';
+    document.querySelector('#last-sample').textContent=medida+resumen('La proyección parte del valor simulado','The projection starts from the simulated value','A projeção parte do valor simulado')+' (24/12 09:00) '+nf(r.mn_inicial,3)+' mg/L ('+nf(r.mn_inicial_lo,3)+' – '+nf(r.mn_inicial_hi,3)+' mg/L).';
     const curva = d3.range(0, meses * 30.4 + 0.5, 0.5).map((d) => ({ x: d3.timeHour.offset(t0, d * 24), v: r.fondo_previo + r.exceso_inicial * Math.exp(-k * d), lo: r.fondo_previo + r.exceso_lo * Math.exp(-k * d), hi: r.fondo_previo + r.exceso_hi * Math.exp(-k * d) }));
     const paso19 = D[3].filter((q) => q.punto === ST.mpt && q.param === 'mn' && q.t >= '2026-12-18T12:00' && q.t <= r.inicio).map((q) => ({ x: tm(q.t), v: +q.mejor }));
     const o = D[1].filter((q) => q.punto === ST.mpt && q.param === 'mn').map((q) => ({ x: tm(q.t), v: +q.valor })).filter((q) => q.x >= tm('2026-12-06T00:00'));

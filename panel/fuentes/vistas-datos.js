@@ -60,7 +60,7 @@
     bar.append('rect').attr('width', wd).attr('height', f.h).attr('fill', 'transparent')
       .on('pointermove', (ev, r) => L.showTip(f, x(r.x2), d3.pointer(ev, f.g.node())[1], ['Del ' + fDH(r.x) + ' al ' + fDH(r.x2), ...(r.supuesto?[[ 'Sin balance · caudal estimado',nf(r.b,1)+' L/s','#8661b0']]:[['Informado por la empresa', nf(r.a, 2) + ' L/s', '#396991'], ['Aporte estimado', nf(r.b, 2) + ' L/s', COL[1]]])]))
       .on('pointerleave', () => L.hideTip(f));
-    L.legend(f, [{ n: 'Descarga informada por Los Bronces', c: '#396991' }, { n: 'Aporte estimado a partir de las muestras', c: COL[1] },{n:'Horas sin balance del 20 de diciembre',c:'#8661b0'}]);
+    L.legend(f, [{ n: 'Descarga informada por Los Bronces', c: '#396991' }, { n: 'Aporte estimado a partir de las muestras', c: COL[1] }]);
   });
 
   // Hora de cada descarga. Los promedios diarios seguidos del agua neutralizada van en una sola fila.

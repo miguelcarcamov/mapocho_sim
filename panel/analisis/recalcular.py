@@ -14,16 +14,16 @@ for nombre in ['analisis','mapa','anual','informe','traduccion','relieve']:
 G={p.stem:json.loads(p.read_text(encoding='utf-8'))['rows'] for p in Path('datos_dash').glob('*.json')}
 import datetime as dt
 def iso(t):return dt.datetime.fromisoformat(t)
-assert E['ficha']['n_documentos']==43 and E['horas']==664
-assert G['pluma'][-1]['t']=='2026-12-22T06:00'
-assert E['dga_linea']['meta']['hasta']=='22-12-2026 16:44'
-assert G['descarga'][-1]['fin']=='2026-12-20T14:00'
+assert E['ficha']['n_documentos']==49 and E['horas']==715
+assert G['pluma'][-1]['t']=='2026-12-24T09:00'
+assert E['dga_linea']['meta']['hasta']=='23-12-2026 20:44'
+assert G['descarga'][-1]['fin']=='2026-12-22T14:00'
 # Keep the source's timestamps and values alongside the 3-hour aggregates.
 G['dga_lecturas']=[dict(t=t,q_m3s=q,ce_uScm=ce,ph=ph) for t,q,ce,ph in E['dga_linea']['serie']]
 G['dga_mn']=[dict(t=t,mn_est=v,mn_lo=a,mn_hi=b) for t,v,a,b in E['dga_linea']['mn']]
 G['balance_modelo']=[dict(t=(iso(E['t0'])+dt.timedelta(hours=r['h'])).isoformat(timespec='minutes'),**r) for r in E['descarga']['no_informada']]
 G['cortes']=[dict(inicio=E['t0'],fin_mapa=G['pluma'][-1]['t'],fin_balance=G['descarga'][-1]['fin'],cese_informado='2026-12-20T23:51',fin_dga=G['dga_lecturas'][-1]['t'],fin_dga_mn=G['dga_mn'][-1]['t'],modelo=M['procedencia']['commit'],url='https://miguelcarcamov.github.io/mapocho_sim/')]
-G['fuentes'].append(dict(fuente='Simulación de Los Bronces · Miguel Cárcamo Vásquez',aporta='Estimaciones de manganeso en 13 puntos del río cada hora. El modelo incluye el episodio del 19 y 20 de diciembre.',periodo='24-11-2026 14:00 a 22-12-2026 06:00',registros=len(G['pluma']),url=G['cortes'][0]['url'],consultado='2026-12-22',tipo='Modelo calibrado · '+M['procedencia']['commit']))
+G['fuentes'].append(dict(fuente='Simulación de Los Bronces · Miguel Cárcamo Vásquez',aporta='Estimaciones de manganeso en 13 puntos del río cada hora. El modelo incluye el episodio del 19 y 20 de diciembre.',periodo='24-11-2026 14:00 a 24-12-2026 09:00',registros=len(G['pluma']),url=G['cortes'][0]['url'],consultado='2026-12-22',tipo='Modelo calibrado · '+M['procedencia']['commit']))
 G['fuentes'][2]['aporta']='Caudal, conductividad y pH en Los Almendros cada 30 minutos. La concentración de manganeso se estima a partir de la conductividad.'
 G['fuentes'][2]['tipo']='DGA, datos preliminares recopilados por Minería Transparente (CC BY 4.0)'
 G['fuentes'][5]['fuente']='Prensa y antecedentes de la cronología'
@@ -35,14 +35,11 @@ for row in G['descarga']:
  rows=[r for r in G['balance_modelo'] if row['inicio']<=r['t']<row['fin']]
  row['q_no_informado_ls']=round(sum(r.get(k,0) for r in rows for k in ('rebalse','no_informada','residual'))*3600/(t2-t1).total_seconds(),5)
  row['q_supuesto_ls']=0
-a=[r for r in G['balance_modelo'] if r.get('supuesta')]
-assert a[0]['t']==G['cortes'][0]['fin_balance']
-hours=(iso(G['cortes'][0]['cese_informado'])-iso(a[0]['t'])).total_seconds()/3600
-G['intervalo_estimado']=[dict(inicio=a[0]['t'],fin=G['cortes'][0]['cese_informado'],q_supuesto_ls=round(sum(r['supuesta'] for r in a)/hours,2),volumen_m3=round(sum(r['supuesta']*3.6 for r in a),2))]
-G['comparaciones'][2].update(cifra=334000/2500, titulo='Volumen informado por la empresa',texto='Cada piscina olímpica contiene 2.500 m³. La comparación usa los 334.000 m³ que figuran en el balance hasta las 14:00 del 20 de diciembre.', origen='Volumen informado por Los Bronces dividido por 2.500 m³.')
+G['intervalo_estimado']=[]  # El documento 49 cubre el intervalo.
+G['comparaciones'][2].update(cifra=340254/2500, titulo='Volumen informado por la empresa',texto='Cada piscina olímpica contiene 2.500 m³. La comparación usa los 340.254 m³ que figuran en el balance hasta las 14:00 del 22 de diciembre.', origen='Volumen informado por Los Bronces dividido por 2.500 m³.')
 for r in G['resumen']:
  if r['id']=='vol_no_informado':r['origen']='Suma de las medianas de dos aportes estimados. Parte del aporte residual podría ser manganeso que vuelve al agua desde el lecho.'
- if r['id']=='mn_mar_t':r['origen']='Manganeso por encima del nivel natural acumulado en la desembocadura hasta el 22 de diciembre a las 06:00. Mediana y percentiles 5 y 95.'
+ if r['id']=='mn_mar_t':r['origen']='Manganeso por encima del nivel natural acumulado en la desembocadura hasta el 24 de diciembre a las 09:00. Mediana y percentiles 5 y 95.'
 G['oceano_resumen'][0]['texto']='Concentración inicial en el centro de la franja de mezcla costera'
 G['oceano_resumen'][1]['texto']='Distancia a la que la concentración baja de 7,98 mg/L, referencia para agua dulce'
 G['oceano_resumen'][2]['texto']='Distancia a la que la concentración baja de 0,53 mg/L, referencia para agua dulce'
@@ -117,11 +114,17 @@ db['horas_descarga']+=[
  h('12-19T00:15','12-19T14:00',608,30096,'informada','Solución ácida sin neutralizar',bal+'41'),
  h('12-19T14:00','12-19T18:00',594,8554,'informada','Solución ácida sin neutralizar',bal+'43'),
  h('12-19T18:00','12-20T14:00',451,32472,'informada','Solución ácida sin neutralizar (381 L/s, 27.432 m³) y agua neutralizada (70 L/s, 5.040 m³)',bal+'43')]
-s_=db['intervalo_estimado'][0]
-db['horas_descarga'].append(dict(inicio=s_['inicio'],fin=s_['fin'],caudal_ls=s_['q_supuesto_ls'],volumen_m3=round(s_['volumen_m3']),tipo='supuesta',descripcion='Solución ácida y agua neutralizada, con caudal decreciente',fuente='Sin balance de la empresa. Caudal supuesto por el modelo'))
+db['horas_descarga'].append(h('12-20T14:00','12-21T00:00',175,6300,'informada','Promedio del balance. PLS 130 L/s y diferencia de 45 L/s atribuida a agua neutralizada',bal+'49'))
 assert all(a['fin']<=b['inicio'] for a,b in zip(db['horas_descarga'],db['horas_descarga'][1:]))
 fac=E['calibracion']['mejor']
-db['volumen_modelo']=[dict(factor_neutralizada=round(fac['factor'],3),factor_solucion_acida=round(fac['factor_pls'],3),volumen_informado_m3=334000,volumen_ajustado_m3=round(volumen('2026-11-27','2026-12-19')*fac['factor']+volumen('2026-12-19','2026-12-21')*fac['factor_pls']))]
+import csv
+balance=[r for r in csv.DictReader(open('data/sma/descargas.csv')) if r['documento']=='49' and r['resumen']=='0']
+v_total=round(sum(float(r['horas'])*float(r['descarga_sf'] or 0)*3.6 for r in balance))
+assert v_total==340254
+for r in db['resumen']:
+ if r['id']=='vol_informado':r['valor']=v_total
+v_pls=608*14*3.6+594*4*3.6+381*20*3.6+130*10*3.6
+db['volumen_modelo']=[dict(factor_neutralizada=fac['factor'],factor_solucion_acida=fac['factor_pls'],volumen_informado_m3=v_total,volumen_ajustado_m3=round((v_total-v_pls)*fac['factor']+v_pls*fac['factor_pls']))]
 # Contraste con la conductividad de la DGA en Los Almendros durante las horas sin balance.
 def contraste(a,z):
     q=[(r['mn_est'],(iso(r['t'])-iso(E['t0'])).total_seconds()/3600) for r in db['dga_mn'] if a<=r['t']<=z]
@@ -139,6 +142,14 @@ from simular_canales import simular
 simular(db)
 from mediciones_nuevas import cargar as nuevas
 nuevas(db,E)
+db['observaciones_territoriales']=json.loads(Path('data/observaciones24.json').read_text(encoding='utf8'))
+for fuente,url,nota,n,periodo in [
+ ('Observatorio Ciudadano Río Mapocho','https://ocdmapocho.cl/mediciones.php','Cuatro mediciones ciudadanas y cinco sitios del Gobierno de Santiago y Lo Barnechea. Se omiten duplicados del SNIFA.',9,'26/11–22/12'),
+ ('Observatorio Ciudadano · reportes','https://ocdmapocho.cl/mapa.php','Reportes ambientales desde el primer derrame. Ubicaciones aproximadas. Se excluyen relatos, fotografías y datos de salud.',24,'25/11–23/12'),
+ ('Alerta Sanitaria','https://alertasanitaria.cl/data/mediciones.csv','Contraste de siete resultados por muestra en cinco estaciones durante dos días. Cada valor se cuenta una sola vez.',70,'21–22/12'),
+ ('Laboratorio Ambiental DGA','https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/','Diez informes de laboratorio. Se incluye el seguimiento de la cuenca del Maipo en los informes 423 y 424.',36,'26/11–17/12'),
+ ('SECOS y Observatorio de la Costa UC',db['observaciones_territoriales'][0]['url'] if db['observaciones_territoriales'][0]['tipo']=='pendiente' else next(x['url'] for x in db['observaciones_territoriales'] if x['tipo']=='pendiente'),'Muestreo en el estuario. Ubicación de referencia, sin resultados incorporados.',1,'23/12')]:
+ db['fuentes'].append(dict(fuente=fuente,url=url,aporta=nota,periodo=periodo+' de 2026',registros=n,consultado='2026-12-24',tipo='Seguimiento complementario'))
 orden += [k for k in db if k not in orden]
 assert set(db)==set(orden)
 datos={k:db[k] for k in orden}

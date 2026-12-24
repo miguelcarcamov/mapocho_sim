@@ -48,6 +48,14 @@ def horas(t0: dt.datetime, fecha: str, hora: str = "") -> float:
     return (t - t0).total_seconds() / 3600.0
 
 
+
+class BalanceInvalido(ValueError):
+    """El caudal medido en Los Almendros no alcanza para los aportes aguas arriba del Molina (Molina < 0,3 m³/s
+    algún día). `invalidos` marca los miembros del lote que fallan (o es un booleano si no hay lote)."""
+    def __init__(self, msg, invalidos):
+        super().__init__(msg)
+        self.invalidos = np.asarray(invalidos, bool)
+
 class Evento:
     def __init__(self, raiz: Path = RAIZ):
         self.raiz = Path(raiz)
@@ -400,13 +408,34 @@ class Evento:
             esc = np.asarray(p["escala_Q_SF"], float)
             q_t["sf"] = [[h, esc * q] for h, q in qs]
             p["Q_sf"] = q_t["sf"][0][1]
-        if "Q_LA" in p:   # caudal medido en Los Almendros: el Molina es lo que falta para completarlo
+        if "escala_Q_LA" in p:   # caudal en Los Almendros = serie DGA diaria × escala (curva de descarga)
+            esc_la = np.asarray(p["escala_Q_LA"], float)
+            qla = self.caudal_la_diario()
+            sf = dict(q_t.get("sf", []))
+            hs = sorted({h for h, _ in qla} | set(sf))
+            def _en(serie, h):   # escalón vigente a la hora h
+                return next(q for hh, q in reversed(serie) if hh <= h)
+            # caudal hidráulico de la descarga por día: el mayor de los tramos de la serie que tocan ese día
+            fin = hs[1:] + [float("inf")]
+            qhid_t = []
+            for a, b in zip(hs, fin):
+                qs = [np.asarray(x["Q"], float) for x in serie if x["inicio_h"] < b and x["fin_h"] > a]
+                qhid_t.append([a, np.max(np.broadcast_arrays(*qs), axis=0) if qs else 0.0 * q_hid])
+            q_t["mol"] = [[h, esc_la * _en(qla, h) - np.asarray(p["Q_yl"], float) - qh
+                           - (_en(q_t["sf"], h) if sf else np.asarray(p["Q_sf"], float))] for (h, qh) in qhid_t]
+            p["Q_LA"] = esc_la * qla[0][1]
+            p["Q_mol"] = q_t["mol"][0][1]
+        elif "Q_LA" in p:   # caudal medido en Los Almendros: el Molina es lo que falta para completarlo
             base = np.asarray(p["Q_LA"], float) - np.asarray(p["Q_yl"], float) - q_hid
             p["Q_mol"] = base - np.asarray(p["Q_sf"], float)
             if "sf" in q_t:
                 q_t["mol"] = [[h, base - q] for h, q in q_t["sf"]]
-            if np.any(np.asarray(p["Q_mol"]) < 0.3) or any(np.any(np.asarray(q) < 0.3) for _, q in q_t.get("mol", [])):
-                raise ValueError("Q_LA menor que la suma de los aportes aguas arriba del Molina")
+        if "Q_LA" in p:
+            malos = np.asarray(p["Q_mol"]) < 0.3
+            for _, q in q_t.get("mol", []):
+                malos = malos | (np.asarray(q) < 0.3)
+            if np.any(malos):
+                raise BalanceInvalido("Q_LA menor que la suma de los aportes aguas arriba del Molina", malos)
         aportes = {}
         for k, a in cfg["aportes"].items():
             if a["nodo"] in usados:
@@ -427,7 +456,7 @@ class Evento:
             tramos = [dict(t, f_vel=p["fU"]) if t["id"] in cfg["tramos_fU"] else t for t in tramos]
         m = dict(nodos={k: v for k, v in nodos.items() if k in usados}, tramos=tramos, aportes=aportes,
                  descarga=dict(nodo=cfg["nodo_descarga"],
-                               Q_hid=q_hid,
+                               Q_hid=q_hid, **({"Q_hid_t": qhid_t} if "escala_Q_LA" in p else {}),
                                serie=[dict(inicio_h=x["inicio_h"], fin_h=x["fin_h"], Q=x["Q"], comp=x["comp"]) for x in serie]),
                  decaimiento=dict(mn=p.get("k_mn", 0.0), cu=p.get("k_cu", 0.0)),
                  geom=dict(cfg.get("geom", {}), fK=p.get("fK", 1.0)),
@@ -522,6 +551,28 @@ class Evento:
         """Caudal DGA en línea (Los Almendros, o la serie dada): mediana y percentiles entre dos fechas (ISO)."""
         q = [r["q_m3s"] for r in (self.dga_linea if serie is None else serie) if desde <= r["fecha_hora"] < hasta and r["q_m3s"] is not None]
         return dict(n=len(q), mediana=float(np.median(q)), p05=float(np.percentile(q, 5)), p95=float(np.percentile(q, 95)))
+
+    def caudal_la_diario(self) -> list[tuple[float, float]]:
+        """[(hora del modelo, m³/s)] por día: mediana diaria del caudal DGA en línea en Los Almendros (serie
+        revisada por la DGA). Las lecturas en 0 son cortes de la estación y no cuentan. Los días sin dato toman
+        el más cercano anterior (o el primero). El primer escalón empieza en la hora 0."""
+        dga = defaultdict(list)
+        for r in self.dga_linea:
+            if r["q_m3s"] is not None and r["q_m3s"] > 0:
+                dga[r["fecha_hora"][:10]].append(r["q_m3s"])
+        dias = sorted(dga)
+        H = int(self.cfg["horas"])
+        t0d = self.cfg["t0"][:10]
+        out = []
+        for f in np.arange(np.datetime64(t0d), np.datetime64(t0d) + np.timedelta64(H // 24 + 2, "D")):
+            d = str(f)
+            h0 = max(0.0, horas(self.t0, d, "00:00"))
+            if h0 >= H:
+                break
+            ant = [x for x in dias if x <= d]
+            k = d if d in dga else (ant[-1] if ant else dias[0])
+            out.append((h0, float(np.median(dga[k]))))
+        return out
 
     def caudal_sf_diario(self) -> list[tuple[float, float]]:
         """[(hora del modelo, m³/s)] por día: caudal natural del San Francisco antes del Yerba Loca =

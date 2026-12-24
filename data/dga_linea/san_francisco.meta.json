@@ -1,13 +1,17 @@
 {
  "estacion": "Río San Francisco antes junta Yerba Loca (nombre truncado en la descarga: «RIO SAN FRAN»)",
- "fuente": "DGA, Sistema Hidrométrico en Línea (datos preliminares)",
+ "fuente": "DGA, Sistema Hidrométrico en Línea (datos preliminares), consulta directa del 24-12-2026",
  "url_dga": "https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm",
  "cita": "Minería Transparente, con datos de la Dirección General de Aguas (DGA)",
  "licencia_recopilacion": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.es",
  "recopilacion": "Minería Transparente, github.com/estepaLabs/mineriatransparente, data/los-bronces/dga/originales",
  "archivo": "2026-12-19_dga_san_francisco_1-19dic.xls",
  "sha256_archivo": "866a9489d752fe22888f715dd76c196c22925e0351d91e369a6d3ae31afbdb1a",
- "filas": 892,
- "nota": "aguas abajo de la descarga: el caudal incluye lo descargado. Sin conductividad ni pH en este período.",
- "sha256_csv": "8b211eefa94c3a25199f39c130b8c03a62aa707a2946c8f15d6daa23dc4f8422"
+ "filas": 2562,
+ "nota": "aguas abajo de la descarga: el caudal incluye lo descargado. Sin conductividad ni pH.",
+ "sha256_csv": "288c7694cc3f915af0723ba016ce611d61515cfc5a9a211148d1815dc5602869",
+ "codigo_dgasat": "05721016-8",
+ "desde": "2026-11-01T00:13",
+ "hasta": "2026-12-24T11:43",
+ "revision": "La DGA revisó la serie hacia arriba: la recopilación de Minería Transparente del 19-12 (2026-12-19_dga_san_francisco_1-19dic.xls, sha256 866a9489…) traía ×0,66–0,84 los caudales actuales del 2 al 19-12. Se usa la consulta directa; 48 lecturas en 0 (todo el 1-12, corte de la estación) quedan vacías. Temperatura y precipitación siguen de la recopilación donde coinciden las horas."
 }
