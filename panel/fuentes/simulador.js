@@ -380,7 +380,7 @@
     $('#sim-serieley').innerHTML = series.map((s, i) =>
       `<span><i style="background:${col[i % col.length]}"></i>${esc(s.p.corto || s.p.id)}</span>`).join('');
     $('#sim-serienota').textContent = param === 'ph'
-      ? 'pH calculado desde la alcalinidad y el carbono inorgánico disuelto. Queda más alto que el medido y no reproduce la acidez del derrame. El mapa del Resumen usa solo mediciones.'
+      ? 'pH calculado desde la alcalinidad, el carbono inorgánico disuelto y la acidez del aluminio, el hierro y el cobre de la descarga. Reproduce el pulso ácido, aunque algo más ácido que lo medido; en los días sin pulso queda bajo lo medido, porque el modelo todavía no deja escapar CO₂ al aire. El mapa del Resumen usa solo mediciones.'
       : 'Escala logarítmica. La línea vertical marca el momento que muestra el mapa.';
   }
 
