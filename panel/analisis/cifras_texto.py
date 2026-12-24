@@ -150,5 +150,153 @@ def filas(db: dict, E: dict) -> list[dict]:
         fila(f"contraste{i}_cond", c["mn_conductividad_mg_L"], "Mn promedio estimado desde la conductividad", "mg/L")
         fila(f"contraste{i}_modelo", c["mn_modelo_mg_L"], "Mn promedio simulado en esas horas", "mg/L")
 
+    _metodo(db, E, fila, out)
+
     assert len({x["id"] for x in out}) == len(out)
     return out
+
+
+# Media histórica de Carena para el canal de las Mercedes (CNR, 1998). Es el único caudal de bocatoma documentado.
+Q_MERCEDES = 10.16
+RAIZ = __import__("pathlib").Path(__file__).resolve().parents[2]
+
+
+def _theil_sen(x, y):
+    """Pendiente de Theil–Sen: mediana de las pendientes entre todos los pares."""
+    s = [(y[j] - y[i]) / (x[j] - x[i]) for i in range(len(x)) for j in range(i + 1, len(x)) if x[j] != x[i]]
+    return st.median(s)
+
+
+def _metodo(db: dict, E: dict, fila, hechas: list[dict]) -> None:
+    """Cifras de la calibración, la metodología y los análisis de apoyo que cita el texto (#49).
+
+    Agrega sus filas con fila(); `hechas` son las ya calculadas en filas(), que algunas cifras usan."""
+    import numpy as np
+    from scipy import optimize
+
+    R = {x["id"]: x["valor"] for x in db["resumen"] + hechas}
+    C = E["calibracion"]
+
+    # --- Rango probable frente a las muestras de la calibración
+    inc = C["incertidumbre"]
+    n = inc["mn"]["n"]
+    fila("val_n", n, "muestras de Mn de laboratorio en las cuatro estaciones del ajuste")
+    fila("val_dentro", inc["mn"]["dentro_con"], "muestras de Mn dentro del rango probable (con el error del modelo)")
+    fila("val_dentro_pct", 100 * inc["mn"]["dentro_con"] / n, "lo mismo en porcentaje", "%")
+    fila("val_sin", inc["mn"]["dentro_sin"], "muestras de Mn dentro del 90 % central de las simulaciones, sin error")
+    fila("val_sin_pct", 100 * inc["mn"]["dentro_sin"] / n, "lo mismo en porcentaje", "%")
+    fila("val_valid", inc["mn"]["dentro_validacion"], "muestras dentro al calcular el factor dejando fuera un punto cada vez")
+    fila("val_valid_pct", 100 * inc["mn"]["dentro_validacion"] / n, "lo mismo en porcentaje", "%")
+    fila("err_mn", inc["mn"]["factor"], "factor de error del modelo para el exceso de Mn", "veces")
+    fila("err_cu", inc["cu"]["factor"], "factor de error del modelo para el exceso de Cu", "veces")
+
+    # --- GLUE y simulación representativa
+    fila("glue_semilla", C["semilla"], "semilla del muestreo")
+    fila("glue_ronda", C["n_ronda"], "combinaciones por ronda")
+    fila("glue_total", 2 * C["n_ronda"], "combinaciones en las dos rondas")
+    fila("glue_acept", C["aceptados"], "simulaciones aceptadas")
+    fila("glue_mejor", C["puntaje_mejor"], "mejor puntaje J")
+    fila("glue_corte", C["puntaje_corte"], "puntaje de corte J")
+    mj = C["mejor"]
+    fila("rep_fk", mj["fK"], "multiplicador de la dispersión, simulación representativa")
+    fila("rep_k_mn", mj["k_mn"], "tasa de pérdida del Mn, simulación representativa", "1/h")
+    fila("rep_k_cu", mj["k_cu"], "tasa de pérdida del Cu, simulación representativa", "1/h")
+    fila("rep_fu", mj["fU"], "multiplicador de la velocidad sobre Los Almendros, simulación representativa")
+    dq = E["modelo"]["descarga"]
+    fila("q_hid_max", max([q for _, q in dq.get("Q_hid_t", [])] or [dq["Q_hid"]]) * dq.get("factor", 1.0),
+         "mayor caudal diario que ocupa la descarga en la hidráulica", "m³/s")
+
+    # --- Relación entre conductividad y Mn en Junta Molina (se ajusta en cada build con las muestras disponibles)
+    ce = E["ce"]["RM-LA"]
+    fila("ce_a", ce["a"], "ordenada de log10 Mn = a + b log10 CE")
+    fila("ce_b", ce["b"], "pendiente de log10 Mn = a + b log10 CE")
+    fila("ce_min", ce["ce_min"], "menor conductividad usada en el ajuste", "µS/cm")
+    fila("ce_max", ce["ce_max"], "mayor conductividad usada en el ajuste", "µS/cm")
+
+    # --- Tiempos de viaje del primer frente desde Túnel Ortiga (simulación representativa)
+    tv = {x["punto"]: x["horas"] for x in db["tiempo_viaje"]}
+    for pt, k in (("RM-LA", "jm"), ("PFA", "pfa"), ("MAI", "mai"), ("MAR", "mar")):
+        fila(f"viaje_{k}_h", tv[pt] - tv["SF-VTO"], f"horas del primer frente de Túnel Ortiga a {pt}", "h")
+    fila("km_sin_muestras", R["km_total"] - R["km_medidos"], "km de cauce entre Junta Molina y el mar, sin muestras de laboratorio", "km")
+    fila("sim_horas", len(db["pluma"]), "valores horarios por punto en la simulación")
+
+    # --- Masa al mar y escenarios de pérdida bajo Junta Molina
+    mm = E["mar"]["mn"]
+    paso = mm["kg_descargado"]["p50"] - mm["kg_retenido_jm"]["p50"]
+    queda = mm["kg_mar"]["p50"] / paso
+    fila("mar_frac_jm", 100 * queda, "de la masa que pasa por Junta Molina, la que llega al mar (medianas)", "%")
+    # Con la pérdida reducida a una fracción f bajo Junta Molina, lo que llega es paso·queda^f. La aproximación
+    # reproduce las corridas completas con k_mn_abajo del 23-12 (42/232/383/488 t) con un 2–3 % de diferencia.
+    for f, k in ((0.3, "esc30"), (0.1, "esc10"), (0.0, "esc0")):
+        fila(f"{k}_mar", paso * queda ** f / 1000, f"Mn al mar con el {round(100 * f)} % de la pérdida bajo Junta Molina "
+             "(aproximación exponencial sobre las medianas)", "t")
+    # Las Mercedes: caudal del río en la bocatoma = Los Almendros + Arrayán + Colina + Zanjón
+    ap = E["modelo"]["aportes"]
+    q_rio = R["q_la_modelo"] + sum(ap[k]["Q"] for k in ("C-ARR", "COL", "ZAN"))
+    fila("merc_q", Q_MERCEDES, "caudal de referencia del canal de las Mercedes (media histórica de Carena)", "m³/s")
+    fila("merc_q_rio", q_rio, "caudal del río en la bocatoma de las Mercedes en el modelo", "m³/s")
+    fila("merc_mar", R["mn_mar_med"] * (1 - Q_MERCEDES / q_rio),
+         "Mn al mar si la toma captó su caudal todo el evento (reparto proporcional al caudal)", "t")
+    bh = [x for x in db["bocatoma_horaria"] if x["t"] >= "2026-12-19"]
+    bm = max(bh, key=lambda x: x["rio_mg_L"])
+    fila("merc_max", bm["rio_mg_L"], "Mn simulado en el río frente a la bocatoma de las Mercedes, máximo desde el 19-12", "mg/L")
+    fila("merc_max_dias", (_f(bm["t"]).date() - dt.date(2026, 12, 19)).days, "días desde el cierre del 19-12 hasta ese máximo")
+
+    # --- pH simulado frente al mínimo medido por la DGA en Los Almendros
+    lec = [x for x in db["dga_lecturas"] if x["ph"] is not None]
+    pm = min(lec, key=lambda x: x["ph"])
+    hora = pm["t"][:13] + ":00"
+    ph = next(x["DGA-LA"] for x in db["pluma_ph"] if x["t"] == hora)
+    fila("ph_mod_dga", ph, f"pH simulado en Los Almendros a la hora del pH mínimo DGA ({pm['t']})")
+
+    # --- Fichas del resumen (resumen.js): mayor caudal diario, piscinas y horas sobre el umbral agudo
+    dq = max(db["descarga"], key=lambda x: x["q_informado_ls"])
+    fila("q_max_dia1", _dia(dq["inicio"]), "día en que empieza el mayor caudal diario informado (de 14:00 a 14:00)")
+    fila("q_max_dia2", _dia(dq["fin"]), "día en que termina ese período")
+    fila("piscinas_n", R["vol_informado"] / 2500, "volumen informado en piscinas olímpicas de 2.500 m³")
+    fila("jm_horas_corto", next(x["valor"] for x in db["vida_modelos"] if x["punto"] == "RM-LA" and x["indicador"] == "horas_sobre_corto"),
+         "horas con Mn disuelto sobre 7,98 mg/L en Junta Molina (interpolación lineal entre muestras)", "h")
+
+    # --- Muestras de la SMA en el cauce: máximo de Junta Molina sobre su mediana previa
+    fila("jm_max_veces", R["mn_max_rmla"] / R["jm_prev_med"], "máximo de Mn en Junta Molina sobre la mediana previa", "veces")
+
+    # --- Parámetros que mide la empresa en los puntos del río desde enero
+    import csv
+    with open(RAIZ / "data/sma/mediciones.csv", encoding="utf-8") as fh:
+        pp = {}
+        for r in csv.DictReader(fh):
+            if r["punto"] in RIO + ("YL-ASF",) and r["fecha"] >= "2026-01-01":
+                pp.setdefault(r["punto"], set()).add(r["parametro"])
+    fila("sma_param_min", min(map(len, pp.values())), "menos parámetros medidos en un punto del río desde enero")
+    fila("sma_param_max", max(map(len, pp.values())), "más parámetros medidos en un punto del río desde enero")
+    fila("sma_param_total", len(set().union(*pp.values())), "parámetros distintos en los cinco puntos")
+
+    # --- Muestras del río con el mismo frasco: por punto y hora
+    fr = {}
+    for x in db["mediciones"]:
+        if x["punto"] in RIO and x["t"] >= INICIO:
+            fr.setdefault((x["punto"], x["t"]), {})[x["param"]] = x["valor"]
+
+    # Metales que siguen al Mn: X = a + b·Mn (Theil–Sen) en cada punto, con Mn > 0,5 mg/L y X cuantificado (#13)
+    for met in ("zn", "ni", "cd"):
+        b = []
+        for p in RIO:
+            q = [(v["mn"], v[met]) for (pt, _), v in fr.items() if pt == p and v.get("mn", 0) > 0.5 and v.get(met, 0) > 0]
+            b.append(_theil_sen([u for u, _ in q], [w for _, w in q]))
+        fila(f"razon_{met}", st.median(b), f"mg de {met} por mg de Mn: mediana de las pendientes de los cuatro puntos",
+             "mg/mg", min(b), max(b))
+
+    # Reparto del cobre por pH: fracción disuelta Cu_d/Cu_t en el mismo frasco, borde logístico
+    q = [(v["ph"], v["cu_dis"] / v["cu"]) for v in fr.values()
+         if v.get("cu", 0) > 0 and v.get("cu_dis", 0) > 0 and v.get("ph") is not None]
+    x = np.array([a for a, _ in q]); y = np.array([b for _, b in q])
+    (p50, s), cov = optimize.curve_fit(lambda p, a, b: 1 / (1 + np.exp(b * (p - a))), x, y, p0=(5.5, 1))
+    res = y - 1 / (1 + np.exp(s * (x - p50)))
+    fila("cuph_n", len(q), "parejas de pH y fracción disuelta de Cu en el mismo frasco")
+    fila("cuph_r", float(np.corrcoef(x, y)[0, 1]), "correlación entre pH y fracción disuelta de Cu")
+    e = float(np.sqrt(cov[0, 0]))
+    fila("cuph_ph50", float(p50), "pH con la mitad del Cu disuelto (borde logístico; ± error estándar)", "", float(p50) - e, float(p50) + e)
+    fila("cuph_pend", float(s) / math.log(10), "pendiente del borde en log10 de la razón disuelto/particulado por unidad de pH")
+    fila("cuph_r2", float(1 - np.sum(res ** 2) / np.sum((y - y.mean()) ** 2)), "R² del borde")
+    fila("cuph_bajo5", 100 * float(np.median(y[x < 5])), "mediana de Cu disuelto con pH bajo 5", "%")
+    fila("cuph_5_65", 100 * float(np.median(y[(x >= 5) & (x < 6.5)])), "mediana de Cu disuelto con pH entre 5 y 6,5", "%")
