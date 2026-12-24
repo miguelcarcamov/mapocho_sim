@@ -126,3 +126,51 @@ def test_glue_y_nautilus_sobre_la_misma_simulacion(ev):
             e2 = np.mean([det[("carga", f[0])] ** 2 for f in serie.filas], axis=0)
             a_mano = a_mano - 0.5 * serie.dias * np.log(e2 + 1e-12)
     np.testing.assert_allclose(F.log_l_sigma(res), a_mano, rtol=1e-12)
+
+
+def test_theil_sen():
+    x = np.array([1.0, 2.0, 3.0, 4.0, 10.0])
+    y = 3.0 * x + 2.0
+    y[-1] = 1000.0                                   # un dato aberrante no la mueve
+    assert O.theil_sen(x, y) == pytest.approx(3.0)
+    lote = np.stack([x, x])
+    np.testing.assert_allclose(O.theil_sen(lote, np.stack([2 * x, -x])), [2.0, -1.0])
+
+
+def test_serie_pendiente(ev):
+    """Cocientes respecto de SF-VTO en los otros puntos con pares, con covarianza definida positiva y
+    correlación positiva entre filas (comparten el denominador). Por defecto no se arma."""
+    assert all(s.tipo != "pendiente" for s in O.armar(ev))
+    (s,) = [s for s in O.armar(ev, pendiente=True) if s.tipo == "pendiente"]
+    puntos = [f[4] for f in s.filas]
+    assert O.REF_PENDIENTE not in puntos and len(puntos) == len(s.v) == s.dias >= 2
+    np.linalg.cholesky(s.cov)
+    corr = s.cov / np.outer(s.sigma, s.sigma)
+    assert np.all(corr[np.triu_indices(len(s.v), 1)] > 0)
+    assert np.all((s.v > 0.5) & (s.v < 2)) and np.all((s.sigma > 0.01) & (s.sigma < 0.3))
+    sin = [x for x in O.armar(ev, pendiente=True, excluir={"RM-LA"}) if x.tipo == "pendiente"][0]
+    assert "RM-LA" not in [f[4] for f in sin.filas]
+
+
+def test_log_l_con_covarianza():
+    """−½ eᵀ C⁻¹ e, con la covarianza entre filas."""
+    cov = np.array([[0.01, 0.004], [0.004, 0.02]])
+    s = O.Serie("pendiente|SO4/Mn", "pendiente", -1, 4, np.array([]), np.ones(2), 2, sigma=np.sqrt(np.diag(cov)), cov=cov)
+    r = np.array([[0.1, -0.05, 0.0], [0.02, 0.2, 0.0]])
+    esperado = [-0.5 * r[:, k] @ np.linalg.solve(cov, r[:, k]) for k in range(3)]
+    np.testing.assert_allclose(F.log_l_sigma([(s, r)]), esperado, rtol=1e-12)
+    assert F.agrupados([(s, r)]) == []
+
+
+def test_sin_perdida_el_cociente_simulado_es_uno(ev):
+    """Con k_mn = 0 el SO4 y el Mn se diluyen igual: el cociente simulado queda en 1; con pérdida, sube."""
+    import calibrar as C
+    obs = O.armar(ev, especies=(), carga=False, pendiente=True)
+    p = {k: np.asarray([v, v], float) for k, v in C.desde_unidad(ev, {k: 0.5 for k in C.rangos(ev)}).items()}
+    p.update({k: np.full(2, v) for k, v in ev.cfg["fijos"].items()})
+    p["k_mn"] = np.array([0.0, 0.08])
+    t, y = C.simular(ev, p, 2, obs.hasta, obs.puntos)
+    (s, r), = F.residuos(ev, obs, t, y)
+    q = s.v[:, None] * 10 ** r                       # cociente simulado (filas, miembros)
+    np.testing.assert_allclose(q[:, 0], 1.0, atol=0.03)
+    assert np.all(q[:, 1] > q[:, 0] + 0.05)
