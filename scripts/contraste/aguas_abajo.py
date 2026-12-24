@@ -23,6 +23,7 @@ import numpy as np
 
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "scripts")); sys.path.insert(0, str(RAIZ))
+import build                              # noqa: E402
 import calibrar as C                      # noqa: E402
 from riosim.evento import Evento, horas   # noqa: E402
 
@@ -82,6 +83,7 @@ print("El modelo queda alto, y no es un asunto de fracciones: se ajusta contra e
 if "--guardar" in sys.argv:
     destino = RAIZ / "data/contraste_abajo.json"
     destino.write_text(json.dumps(dict(
-        calibracion=cal.get("version", cal.get("fecha", "")), sesgo=round(g, 3), error=round(e, 3),
+        calibracion=cal.get("version", cal.get("fecha", "")), huella=build.huella_calibracion(),
+        sesgo=round(g, 3), error=round(e, 3),
         filas=salida), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"\nGuardado en {destino.relative_to(RAIZ)}")

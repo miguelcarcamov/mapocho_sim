@@ -38,3 +38,14 @@ def test_cada_marca_tiene_su_calculo():
 
 def test_hay_marcas():
     assert len(_marcas()) > 30
+
+
+# La entrada del estudio oceánico de Jorge Álvarez es un dato de ese estudio, no de nuestro modelo.
+TONELADAS_FIJAS = {"327"}
+
+
+def test_toneladas_con_marca():
+    """Una masa en toneladas escrita a mano en el texto queda vieja al recalibrar: debe ser una marca {{id}}."""
+    texto = (FUENTES / "plantilla.html").read_text(encoding="utf-8")
+    sueltas = [m.group(1) for m in re.finditer(r"(?<![\w{.,])(\d[\d.,]*)\s*toneladas", texto)]
+    assert not [n for n in sueltas if n not in TONELADAS_FIJAS], f"toneladas sin marca: {sueltas}"

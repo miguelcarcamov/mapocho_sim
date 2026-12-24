@@ -13,7 +13,7 @@
     const sig = String(d).startsWith('s');
     const o = sig ? { maximumSignificantDigits: +String(d).slice(1), minimumSignificantDigits: +String(d).slice(1) }
       : { minimumFractionDigits: +d, maximumFractionDigits: +d };
-    return Number(v).toLocaleString('es-CL', { ...o, useGrouping: 'always' });
+    return Number(v).toLocaleString('es-CL', { ...o, useGrouping: 'always' }).replace(/^-/, '−');   // signo menos tipográfico
   };
   const texto = (s) => s.replace(marca, (_, id, campo, d) => cifra(id, campo || 'valor', d || 0));
   window.LBcifras = { cifra, texto };

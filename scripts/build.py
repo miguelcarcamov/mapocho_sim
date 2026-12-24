@@ -540,8 +540,27 @@ def construir_evento():
         fraccion_disuelta=fraccion_disuelta(med),
         # verificación fuera de la calibración: el modelo contra las mediciones de aguas abajo
         # (scripts/contraste/aguas_abajo.py --guardar; se rehace cuando cambia la calibración)
-        contraste_abajo=json.loads((RAIZ / "data/contraste_abajo.json").read_text())
-        if (RAIZ / "data/contraste_abajo.json").exists() else None)
+        contraste_abajo=contraste_abajo())
+
+
+def huella_calibracion() -> str:
+    """Huella del conjunto aceptado de data/calibracion.json: los análisis guardados aparte la registran."""
+    cal = json.loads((RAIZ / "data/calibracion.json").read_text())
+    return hashlib.sha1(json.dumps(cal["conjunto"], sort_keys=True).encode()).hexdigest()[:12]
+
+
+def contraste_abajo():
+    """El contraste con las mediciones de aguas abajo (scripts/contraste/aguas_abajo.py --guardar), con un aviso
+    si se calculó con otra calibración: en ese caso hay que volver a correrlo."""
+    f = RAIZ / "data/contraste_abajo.json"
+    if not f.exists():
+        return None
+    c = json.loads(f.read_text())
+    if c.get("huella") != huella_calibracion():
+        print("AVISO: data/contraste_abajo.json corresponde a otra calibración; "
+              "corre scripts/contraste/aguas_abajo.py --guardar", file=sys.stderr)
+        c["vigente"] = False
+    return c
 
 
 def dt_h(a, b):
