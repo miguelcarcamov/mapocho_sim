@@ -333,6 +333,8 @@ res = [
      ('mn_desc_med', 'kg_descargado', 'Mn descargado al San Francisco según la calibración; mediana y percentiles 5 y 95'),
      ('mn_ret_jm_med', 'kg_retenido_jm', 'Mn retenido en el cauce aguas arriba de Junta Molina; mediana y percentiles 5 y 95'))],
  {'id': 'vol_no_informada_med', 'valor': dd['vol_no_informada_m3']['p50'], 'lo': dd['vol_no_informada_m3']['p05'], 'hi': dd['vol_no_informada_m3']['p95'], 'unidad': 'm³', 'origen': 'aporte no informado estimado del 25 al 27-11, incluido el primer derrame'},
+ {'id': 'vol_residual_med', 'valor': dd['vol_residual_m3']['p50'], 'lo': dd['vol_residual_m3']['p05'], 'hi': dd['vol_residual_m3']['p95'], 'unidad': 'm³', 'origen': 'aporte residual estimado desde el 07-12'},
+ {'id': 'mn_mar_razon', 'valor': E['mar']['mn']['kg_mar']['p95'] / E['mar']['mn']['kg_mar']['p05'], 'lo': None, 'hi': None, 'unidad': 'veces', 'origen': 'cociente entre los percentiles 95 y 5 del Mn al mar'},
  {'id': 'q_la_modelo', 'valor': E['calibracion']['mejor']['Q_LA'], 'lo': None, 'hi': None, 'unidad': 'm³/s', 'origen': 'caudal en Los Almendros de la simulación representativa (mediana diaria del período simulado)'},
  {'id': 'n_mediciones', 'valor': len(ev), 'lo': None, 'hi': None, 'unidad': 'mediciones', 'origen': 'cuatro puntos del río y el control Yerba Loca desde el 25-11'},
  {'id': 'n_docs', 'valor': len(docs['documentos']), 'lo': None, 'hi': None, 'unidad': 'documentos', 'origen': 'ficha SNIFA 536'},

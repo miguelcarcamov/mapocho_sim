@@ -30,11 +30,20 @@ def test_caudales_cierran_en_los_almendros():
     ev = Evento()
     cal = json.loads((RAIZ / "data/calibracion.json").read_text())
     p = {**ev.cfg["fijos"], **cal["mejor"]}
-    if "Q_LA" not in p:
+    if "Q_LA" not in p and "escala_Q_LA" not in p:
         pytest.skip("calibración anterior a Q_LA")
     m = ev.modelo(p, hasta="C-MOL")
-    q_hid = max(float(x["Q"]) for x in ev.serie_descarga(p))
-    suma = sum(float(a["Q"]) for a in m["aportes"].values())
-    assert abs(suma + q_hid - p["Q_LA"]) < 1e-9
+    if "escala_Q_LA" in p:   # cada día: aportes + caudal hidráulico de la descarga = caudal diario medido × escala
+        qla = dict(ev.caudal_la_diario())
+        qh = dict((h, float(q)) for h, q in m["descarga"]["Q_hid_t"])
+        qt = {k: dict((h, float(q)) for h, q in a["Q_t"]) for k, a in m["aportes"].items() if "Q_t" in a}
+        for h in qla:
+            suma = sum(qt[k][h] if k in qt else float(a["Q"]) for k, a in m["aportes"].items())
+            assert abs(suma + qh[h] - float(p["escala_Q_LA"]) * qla[h]) < 1e-9, h
+        p["Q_LA"] = float(p["escala_Q_LA"]) * qla[0.0]
+    else:
+        q_hid = max(float(x["Q"]) for x in ev.serie_descarga(p))
+        suma = sum(float(a["Q"]) for a in m["aportes"].values())
+        assert abs(suma + q_hid - p["Q_LA"]) < 1e-9
     if "Q_SF" in p:
         assert 0.5 * p["Q_SF"] <= float(m["aportes"]["DESC"]["Q"]) <= p["Q_SF"]
