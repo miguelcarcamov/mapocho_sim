@@ -26,6 +26,7 @@ sys.path.insert(0, str(RAIZ / "scripts")); sys.path.insert(0, str(RAIZ))
 import build                              # noqa: E402
 import calibrar as C                      # noqa: E402
 from riosim.evento import Evento, horas   # noqa: E402
+from riosim import observaciones as O    # noqa: E402
 
 LIM_RIEGO = 0.2                           # NCh 1333, mg/L, para Mn
 
@@ -39,13 +40,9 @@ sin_datos = {q["id"]: q for q in dato["puntos_sin_datos"]}
 # el kilómetro de cada punto lo calcula scripts/build.py al armar la página
 KMS = {p["id"]: p.get("km") for p in json.loads((RAIZ / "web/datos.json").read_text())["evento"]["puntos"]}
 
-filas = [r for r in dato["prensa_aguas_abajo"] if "mn" in r and r["punto"] in sin_datos]
-puntos, orden = [], []
-for pid in dict.fromkeys(r["punto"] for r in filas):     # sin repetir, en orden de aparición
-    q = sin_datos[pid]
-    d = dict(punto_sma=pid, tramo=q["tramo"], corto=q.get("corto", pid))
-    d.update({k: q[k] for k in ("fraccion", "km_trazado", "pos") if k in q})
-    puntos.append(d); orden.append(pid)
+# las mismas mediciones y puntos que la serie de prensa de la calibración (riosim/observaciones.py)
+filas, puntos = O.puntos_prensa(ev)
+orden = [pc["punto_sma"] for pc in puntos]
 
 t, y = C.simular(ev, p, n, None, puntos)
 i_mn = C.ESPECIES.index("mn")
