@@ -94,7 +94,7 @@ prev = pd.read_csv(f'{R}/data/sma/mediciones.csv'); prev['f'] = pd.to_datetime(p
 prev = prev[(prev.grupo == 'laboratorio') & prev.valor.notna() & (prev.f < INI)]
 prev = prev[(prev.parametro != 'ph') | prev.valor.between(0, 14)]
 for pt in PTS:
-    for par in ['mn', 'cu', 'so4', 'ph', 'fe']:
+    for par in ['mn', 'cu', 'so4', 'ph', 'fe', 'zn', 'cd', 'ni', 'al', 'as', 'pb', 'mo']:
         o = ev[(ev.punto == pt) & (ev.param == par)]
         if not len(o): continue
         pv = prev[(prev.punto == pt) & (prev.parametro == par)].valor

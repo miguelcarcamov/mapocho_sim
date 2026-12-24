@@ -452,7 +452,8 @@ def construir_evento():
 
     # ---- mediciones (desde el 20-11) y línea base 2026 antes del evento
     PARS = {"mn": "laboratorio", "cu": "laboratorio", "so4": "laboratorio", "ph": "terreno", "ce": "terreno",
-            "mn_dis": "laboratorio", "cu_dis": "laboratorio", "fe": "laboratorio"}
+            "mn_dis": "laboratorio", "cu_dis": "laboratorio", "fe": "laboratorio",
+            **{x: "laboratorio" for x in ("al", "zn", "cd", "ni", "as", "pb", "mo")}}
     lista = [pc["punto_sma"] for pc in cfg["puntos_control"]] + [cfg["control_yl"]["punto_sma"], "Agua Neutralizada", "PLS Afluente Planta Neutralización"]
     med, base = {}, {}
     for pu in lista:

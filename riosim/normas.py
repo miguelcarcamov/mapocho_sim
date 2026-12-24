@@ -1,4 +1,4 @@
-"""Umbrales de referencia para pH, Mn, Cu y sulfato.
+"""Umbrales de referencia para pH, Mn, Cu, sulfato y los otros metales medidos.
 
 Cada valor indica de dónde sale y si fue verificado contra el texto de la
 norma. Ninguno de estos umbrales es una norma de emisión para la descarga: son
@@ -6,6 +6,8 @@ referencias de uso del agua (potable, riego) o de calidad ambiental del río.
 
 - NCh 1333 Of.78 mod. 1987 (riego), Tabla 1. Verificado en el texto publicado:
   https://ciperchile.cl/pdfs/11-2013/norovirus/NCh1333-1978_Mod-1987.pdf
+  Tabla 1 también fija, en mg/L: Al 5,00; As 0,10; Cd 0,010; Mo 0,010; Ni 0,20; Pb 5,00; Zn 2,00
+  (verificados en el mismo texto, 2026-12-24).
 - NCh 1333, punto 5.1 (bebida de animales): «Debe cumplir con la norma NCh409.
   La Autoridad Competente debe determinar casos especiales.» La norma no fija
   límites propios para abrevadero: se usan los de la NCh 409 (abajo), con el
@@ -16,7 +18,8 @@ referencias de uso del agua (potable, riego) o de calidad ambiental del río.
   https://www.who.int/publications/m/item/chemical-fact-sheets--copper
 - NCh 409/1 Of.2005 (agua potable). Verificado en el texto oficial del INN:
   https://www.ciperchile.cl/pdfs/11-2013/norovirus/NCh409.pdf
-  Tabla 1 (elementos esenciales, contenido total): Cu 2,0; Mn 0,1; Fe 0,3 mg/L.
+  Tabla 1 (elementos esenciales, contenido total): Cu 2,0; Mn 0,1; Fe 0,3; Zn 3,0 mg/L.
+  Tabla 2 (no esenciales, contenido total): As 0,01; Cd 0,01; Pb 0,05 mg/L. No fija Ni, Mo ni Al.
   Tabla 7 (parámetros organolépticos): 6,5 < pH < 8,5; sulfato 500 mg/L.
   El límite se compara con el promedio aritmético de las muestras del mes
   (cláusula 9.2); solo para cobre, fluoruro, nitrato y nitrito ninguna muestra
@@ -109,6 +112,40 @@ UMBRALES = {
     "al": [
         dict(id="nch1333", nombre="NCh 1333 riego", max=5.0, estado="verificado", tipo="uso en riego"),
     ],
+    "zn": [
+        dict(id="nch409", nombre="NCh 409 agua potable", max=3.0, estado="verificado (NCh409/1.Of2005, Tabla 1)",
+             tipo="agua potable entregada (no el río); el límite se compara con el promedio del mes"),
+        dict(id="abrevadero", nombre="NCh 1333 bebida animal (NCh 409)", corto="abrevadero", max=3.0,
+             estado="verificado (NCh 1333, 5.1, remite a NCh 409)", tipo="agua para bebida de animales; la NCh 1333 no fija límites propios"),
+        dict(id="nch1333", nombre="NCh 1333 riego", max=2.0, estado="verificado", tipo="uso en riego"),
+    ],
+    "cd": [
+        dict(id="nch409", nombre="NCh 409 agua potable", max=0.01, estado="verificado (NCh409/1.Of2005, Tabla 2)",
+             tipo="agua potable entregada (no el río); el límite se compara con el promedio del mes"),
+        dict(id="abrevadero", nombre="NCh 1333 bebida animal (NCh 409)", corto="abrevadero", max=0.01,
+             estado="verificado (NCh 1333, 5.1, remite a NCh 409)", tipo="agua para bebida de animales; la NCh 1333 no fija límites propios"),
+        dict(id="nch1333", nombre="NCh 1333 riego", max=0.01, estado="verificado", tipo="uso en riego"),
+    ],
+    "ni": [
+        dict(id="nch1333", nombre="NCh 1333 riego", max=0.2, estado="verificado", tipo="uso en riego"),
+    ],
+    "as": [
+        dict(id="nch409", nombre="NCh 409 agua potable", max=0.01, estado="verificado (NCh409/1.Of2005, Tabla 2)",
+             tipo="agua potable entregada (no el río); el límite se compara con el promedio del mes"),
+        dict(id="abrevadero", nombre="NCh 1333 bebida animal (NCh 409)", corto="abrevadero", max=0.01,
+             estado="verificado (NCh 1333, 5.1, remite a NCh 409)", tipo="agua para bebida de animales; la NCh 1333 no fija límites propios"),
+        dict(id="nch1333", nombre="NCh 1333 riego", max=0.1, estado="verificado", tipo="uso en riego"),
+    ],
+    "pb": [
+        dict(id="nch409", nombre="NCh 409 agua potable", max=0.05, estado="verificado (NCh409/1.Of2005, Tabla 2)",
+             tipo="agua potable entregada (no el río); el límite se compara con el promedio del mes"),
+        dict(id="abrevadero", nombre="NCh 1333 bebida animal (NCh 409)", corto="abrevadero", max=0.05,
+             estado="verificado (NCh 1333, 5.1, remite a NCh 409)", tipo="agua para bebida de animales; la NCh 1333 no fija límites propios"),
+        dict(id="nch1333", nombre="NCh 1333 riego", max=5.0, estado="verificado", tipo="uso en riego"),
+    ],
+    "mo": [
+        dict(id="nch1333", nombre="NCh 1333 riego", max=0.01, estado="verificado", tipo="uso en riego"),
+    ],
     "so4": [
         dict(id="nsca_mp1", nombre="NSCA Maipo, área MP-1 (Mapocho alto)", corto="NSCA MP-1", max=150.0,
              estado="verificado (D.S. 53/2013 art. 5)", tipo="norma secundaria ambiental; junta San Francisco–Molina a junta Arrayán"),
@@ -132,6 +169,14 @@ PARAMETROS = {
 MEDIDOS = {
     "fe": dict(nombre="Hierro total", unidad="mg/L", dec=2),
     "al": dict(nombre="Aluminio total", unidad="mg/L", dec=2),
+    # siguen al derrame (pendiente estable respecto del Mn de SF-VTO a RM-LA; issue #13)
+    "zn": dict(nombre="Zinc total", unidad="mg/L", dec=3),
+    "cd": dict(nombre="Cadmio total", unidad="mg/L", dec=4),
+    "ni": dict(nombre="Níquel total", unidad="mg/L", dec=4),
+    # sobre todo fondo u otras fuentes: el efluente casi no los trae (#13)
+    "as": dict(nombre="Arsénico total", unidad="mg/L", dec=4),
+    "pb": dict(nombre="Plomo total", unidad="mg/L", dec=4),
+    "mo": dict(nombre="Molibdeno total", unidad="mg/L", dec=4),
 }
 
 
