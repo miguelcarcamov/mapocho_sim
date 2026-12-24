@@ -42,9 +42,11 @@ anterior, así que el orden de los tramos no importa.
 Este archivo y web/riosim.js implementan el mismo algoritmo; el test
 tests/test_js.py verifica que den lo mismo.
 
-Versión compilada: el bucle de tiempo de `simular` corre en `_nucleo` (numba), con las mismas
-operaciones y en el mismo orden que la versión en numpy, que queda en red_sequential.py como
-referencia legible (tests/test_red_nb.py compara las dos).
+Una sola copia en Python (#34): la preparación de la red está en `Red` y el bucle de tiempo en
+`_nucleo`, una función simple que numba compila. Para leerlo o depurarlo paso a paso, el mismo código
+corre sin compilar con NUMBA_DISABLE_JIT=1 y da el mismo resultado bit a bit (más lento).
+tests/test_red_referencia.py exige los resultados guardados de varios escenarios y comprueba la
+física: balance de masa, sulfato conservativo y río sin cambios cuando no hay descarga.
 """
 import bisect
 
@@ -275,7 +277,7 @@ class Red:
         hay_decaimiento = bool(any(np.any(k > 0) for k in self.k_tramo.values()))
 
         # estado inicial: régimen permanente sin descarga (fondo mezclado), uno por régimen de caudal.
-        # Se calcula una vez, en Python, igual que en red_sequential.py.
+        # Se calcula una vez, en Python.
         fondos = []
         for i in range(len(self.reg_ini)):
             self._regimen(i)
@@ -331,7 +333,7 @@ class Red:
             c0, fondo_flat, nx, dx, off, hid["Q"], hid["U"], hid["K"], hid["A"], up_ptr, up_idx,
             tiene_ap, ap_Q, ap_c, i_desc, nseg, seg_ini, seg_fin, q_serie, comp_serie, q_hid, terminal,
             np.array(self.reg_ini, float), decae, hay_decaimiento, dt, n_out, n_sub, celdas)
-        # como en red_sequential.py, la red queda en el régimen del último paso
+        # la red queda en el régimen del último paso
         self._regimen(max([r for r in range(R) if (n_out * n_sub - 1) * dt / 3600.0 >= self.reg_ini[r]], default=0))
         cd = {t["id"]: c[:, :, off[i]:off[i + 1]] for i, t in enumerate(orden)}
         balance = dict(entra=entra, sale=sale, descarga=descarga, perdido=perdido, masa0=masa0, masa=self.masa(cd))
@@ -362,8 +364,8 @@ def comp_descarga(ph, mn=0.0, cu=0.0, so4=0.0, acidez_extra=0.0):
 def _nucleo(c, fondo, nx, dx, off, Qh, Uh, Kh, Ah, up_ptr, up_idx, tiene_ap, ap_Q, ap_c, i_desc, nseg,
             seg_ini, seg_fin, q_serie, comp_serie, q_hid, terminal, reg_ini, decae, hay_decaimiento,
             dt, n_out, n_sub, celdas):
-    """El bucle de tiempo de Red.simular, compilado. Hace las mismas operaciones, en el mismo orden,
-    que red_sequential.py: estado c (B, especies, celdas de todos los tramos seguidas). Devuelve las
+    """El bucle de tiempo de Red.simular (numba; sin compilar con NUMBA_DISABLE_JIT=1). Estado c
+    (B, especies, celdas de todos los tramos seguidas). Devuelve las
     celdas pedidas en cada salida, el estado final y el balance (entra, sale, descarga, perdido)."""
     B, ns, ncel = c.shape
     nt, R, nobs = nx.shape[0], reg_ini.shape[0], celdas.shape[0]

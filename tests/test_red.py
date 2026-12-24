@@ -3,7 +3,7 @@ versión 1 quedan aquí como casos de prueba."""
 import numpy as np
 import pytest
 
-from riosim.red_nb import ESPECIES, ErrorRed, Red, comp_descarga
+from riosim.red import ESPECIES, ErrorRed, Red, comp_descarga
 from riosim.quimica import ph_desde_alk_dic
 
 
