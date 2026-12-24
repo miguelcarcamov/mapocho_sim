@@ -6,6 +6,8 @@ Consultar [cambios, fechas de corte e integración](ACTUALIZACION_24.md). Las ci
 
 # riosim — derrame de Los Bronces en el estero San Francisco y el río Mapocho
 
+**Página:** https://miguelcarcamov.github.io/mapocho_sim/
+
 Autores: **Miguel Cárcamo Vásquez** y **Manuel Villalobos Cid**, Departamento de Ingeniería
 Informática (DIINF), Universidad de Santiago de Chile.
 
@@ -26,7 +28,7 @@ lleva además:
 3. **La línea base del río** (pestaña Fuentes): lo que traía cada afluente antes del derrame, según
    la mediana histórica de la DGA, y los caudales medidos.
 
-**El evento según los datos entregados a la SMA** (ficha MP-016-2026 del SNIFA, 43 documentos) es la
+**El evento según los datos entregados a la SMA** (ficha MP-016-2026 del SNIFA, 49 documentos) es la
 base de todo: caudal descargado según el titular con sus revisiones y el no informado estimado; Mn,
 Cu, SO₄ y pH medidos por laboratorio ETFA en cinco puntos, comparados con el modelo calibrado; Mn
 estimado desde la conductividad de terreno; cuánto Mn llega al mar.
@@ -73,7 +75,9 @@ uv run --group dev pytest                                     # tests (49)
 |---|---|
 | `data/dga_mapocho_alto.csv` | Filas originales (sin cambios) de la base nacional de calidad de aguas de la DGA, descargada de https://mapas2.mop.gob.cl/, para las estaciones del Mapocho alto (05720*, 05721*, 05722*, 05730060) y del trayecto al mar (05730058, 05737020, 05717005, 05740010, 05746001, 05748001) |
 | `data/dga_mapocho_alto.meta.json` | SHA-256 del archivo descargado y del extracto, fecha de extracción, conteos |
-| `data/dga_linea/` | Estaciones DGA Río San Francisco antes junta Yerba Loca (caudal, 1–19 dic) y Río Mapocho en Los Almendros (05722002-3), en línea cada 30 min: caudal, conductividad, pH, turbiedad, temperatura. Datos preliminares de la DGA (Sistema Hidrométrico en Línea), recopilados por Minería Transparente; la planilla coincide con las descargas originales y su conductividad tiene r = 0,99 (log) con la medida en terreno para la SMA en Junta Molina |
+| `data/dga_linea/` | Estaciones DGA Río San Francisco antes junta Yerba Loca (caudal, 1–19 dic) y Río Mapocho en Los Almendros (05722002-3), en línea cada 30 min: caudal, conductividad, pH, turbiedad, temperatura. Datos preliminares de la DGA ([Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm)), recopilados por Minería Transparente; la conductividad tiene r = 0,99 (log) con la medida en terreno para la SMA en Junta Molina. La DGA revisa estas series después de publicarlas: el caudal de Los Almendros se tomó de la consulta directa del 24-12-2026 (ver su `.meta.json`) |
+| `data/dga_laboratorio/` | Informes de ensayo del Laboratorio Ambiental de la DGA ([sniaqa.mop.gob.cl/informes-laboratorio-ambiental](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental)): los PDF con su SHA-256 y los valores extraídos (`muestras.csv`, `parametros.csv`), verificados con `scripts/verificar_dga_laboratorio.py`. El botón «Descargar todos los resultados (CSV)» de ese sitio arma el archivo en el navegador desde el catálogo [`api/datos/informes.json`](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json), que trae todos los informes publicados (29 al 23-12-2026; aquí se usan los 10 del derrame y su seguimiento) |
+| `panel/analisis/data/observaciones24.json` | Capa de observaciones del panel: muestreos de laboratorio (SMA, DGA, municipios), mediciones y reportes ciudadanos, con fuente y enlace por registro. No entra en la calibración |
 | `data/sma/` | Documentos SNIFA (`documentos.json` con URL y SHA-256; los archivos van en `descargas/`, fuera de git), mediciones consolidadas (`mediciones.csv`), caudales de cada reporte (`descargas.csv`) y coordenadas de los puntos |
 | `data/evento.json` | Red del evento, aportes, fuentes, ventana no informada, fuente residual, rangos de calibración, control de calidad, extensión al mar |
 | `data/calibracion.json` | Resultado de `calibrar.py`: parámetros aceptados, bandas por punto, masa al mar |
@@ -156,6 +160,19 @@ Otros análisis abiertos del mismo evento, que usamos para contrastar resultados
   De Miguel et al., Solà, Clements et al.; razones Fe ×215, Cu ×32, As ×16: PLS y agua neutralizada
   del 18-12, informe 38 de la SMA).
 
+## Fuentes de la página
+
+La página cita cada dato con su enlace. Las fuentes de datos son:
+
+- **Superintendencia del Medio Ambiente (SMA)**: [SNIFA, medida provisional MP-016-2026, ficha 536](https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536) (mediciones y balances del titular), y la capa de glaciares y recursos hídricos de su IDE.
+- **Dirección General de Aguas (DGA, MOP)**: [Laboratorio Ambiental](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental), [Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm), base nacional de calidad de aguas ([mapas2.mop.gob.cl](https://mapas2.mop.gob.cl/)), BNA ([snia.mop.gob.cl](https://snia.mop.gob.cl/)), registro de derechos de agua y comunicados ([dga.mop.gob.cl](https://dga.mop.gob.cl/)).
+- **Ministerio del Medio Ambiente**: [líneas de base públicas](https://lineasdebasepublicas.mma.gob.cl/datos_abiertos/dataset/mediciones-de-calidad-de-aguas-y-sedimentos), expedientes, clasificación de especies y biodiversidad de la RM.
+- **Riego**: Comisión Nacional de Riego vía [IDE Minagri](https://ide.minagri.gob.cl/descarga-de-capas-shp/aguas-continentales/) (trazados de canales), DIRPLAN-MOP, CIREN, Junta de Vigilancia del río Mapocho, Río Mapocho Tercera Sección, Asociación de Canalistas de Mallarauco y Canal Las Mercedes.
+- **Otras mediciones**: [Observatorio Ciudadano del Mapocho](https://ocdmapocho.cl/mediciones.php) (mediciones y reportes ciudadanos), [Alerta Sanitaria](https://alertasanitaria.cl/mediciones), Municipalidad de Lo Barnechea y Gobierno de Santiago (informes difundidos en prensa), SECOS y Observatorio de la Costa UC (muestreo en el estuario del Maipo), [Minería Transparente](https://mineriatransparente.cl/) (recopilación DGA y cronología).
+- **Autoridades**: Ministerio de Salud, Delegaciones Presidenciales de las regiones Metropolitana y de Valparaíso, Sernageomin, Tribunal Ambiental.
+- **Mapa base**: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), teselas de [OpenFreeMap](https://openfreemap.org/) y [OpenMapTiles](https://openmaptiles.org/), relieve de [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (AWS Open Data).
+- **Referencias científicas y normas**: toxicidad del Mn (CCME 2019 y artículos con DOI), dispersión y transporte (USGS y otros), NCh 409 y NCh 1333, más las notas de prensa de la cronología. La lista completa con enlaces está en la sección de fuentes de la página y en `panel/analisis/data/referencias22.json`.
+
 ## Licencia
 
 El código (`riosim/`, `scripts/`, `web/`, `tests/`) es software libre bajo la
@@ -181,6 +198,9 @@ Los datos de `data/` conservan las condiciones de su fuente y se citan como tale
 - Cronología del 20 al 22-12-2026: hechos encontrados en la cronología de Minería Transparente y
   verificados en cada fuente original citada en `data/los_bronces.json`.
 - `data/sma/`: Superintendencia del Medio Ambiente, SNIFA, ficha de medida provisional 536.
+- `data/dga_laboratorio/`: Dirección General de Aguas (MOP), Laboratorio Ambiental, informes de ensayo públicos.
+- `panel/analisis/data/observaciones24.json`: cada registro conserva las condiciones de su fuente
+  (Observatorio Ciudadano, Alerta Sanitaria, municipios, SMA, DGA) y cita su enlace.
 - `data/osm/`: © colaboradores de OpenStreetMap, bajo la [ODbL](https://www.openstreetmap.org/copyright).
 
 ## Integración continua
