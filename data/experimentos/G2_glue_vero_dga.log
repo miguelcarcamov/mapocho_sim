@@ -1,0 +1,177 @@
+  DGA laboratorio cu en DGA-LA: 2 muestras
+  DGA laboratorio cu en SF-AYL: 4 muestras
+  DGA laboratorio mn en DGA-LA: 2 muestras
+  DGA laboratorio mn en SF-AYL: 4 muestras
+  DGA laboratorio so4 en DGA-LA: 2 muestras
+  DGA laboratorio so4 en SF-AYL: 4 muestras
+13 parámetros libres; 20 series de laboratorio y conductividad
+Ronda 1 (rangos completos)
+  200/1200
+  400/1200
+  600/1200
+  800/1200
+  1000/1200
+  1200/1200
+/home/miguel/Documents/mapocho_sim/scripts/calibrar.py:200: RuntimeWarning: invalid value encountered in divide
+  else (x - r["min"]) / (r["max"] - r["min"])
+Ronda 2 (caja del mejor 5 %)
+  200/1200
+  400/1200
+  600/1200
+  800/1200
+  1000/1200
+  1200/1200
+puntaje (RMSE log10): mejor -405.722, aceptado ≤ -334.826, mediana ronda 1 -252.247
+Red completa con el conjunto aceptado
+  25/100
+  50/100
+  75/100
+  100/100
+puntaje del mejor 0.2930 (puesto 1 de 100)
+representativo: miembro 7, a ×1.21 de la mediana (el mejor, a ×1.73)
+Masa al mar: conjunto sin pérdida (cota conservativa)
+  25/100
+  50/100
+  75/100
+  100/100
+  mn: descargado 896 t, al mar 51.9 t (11.8–623.3); sin pérdida 797.0 t
+  cu: descargado 810 t, al mar 4.5 t (0.0–284.0); sin pérdida 651.0 t
+{
+ "Q_LA": {
+  "nombre": "Caudal en Los Almendros (m³/s)",
+  "min": 17.47,
+  "max": 24.31,
+  "p05": 17.84874627999524,
+  "p50": 21.357967597044087,
+  "p95": 23.985242437999304,
+  "mejor": 23.22870893374711
+ },
+ "Q_SF": {
+  "nombre": "Caudal del San Francisco antes de Yerba Loca (m³/s)",
+  "min": 1.27,
+  "max": 9.0,
+  "p05": 1.551989536171078,
+  "p50": 4.421593555630601,
+  "p95": 8.402874475944627,
+  "mejor": 3.1711854135091846
+ },
+ "Q_yl": {
+  "nombre": "Caudal del Yerba Loca (m³/s)",
+  "min": 0.1,
+  "max": 3.0,
+  "p05": 0.11952065860203902,
+  "p50": 0.5066701176757695,
+  "p95": 2.4371164416646116,
+  "mejor": 0.2037380328019984
+ },
+ "factor": {
+  "nombre": "Factor sobre el caudal de descarga informado (agua neutralizada, 27-11 al 18-12)",
+  "min": 0.5,
+  "max": 5.0,
+  "p05": 0.8564790906125236,
+  "p50": 1.6661672935287903,
+  "p95": 3.2767966890217357,
+  "mejor": 1.3264753290186604
+ },
+ "factor_pls": {
+  "nombre": "Factor sobre el caudal de PLS informado (19 y 20-12)",
+  "min": 0.5,
+  "max": 5.0,
+  "p05": 0.5983672839976856,
+  "p50": 2.1058655664986716,
+  "p95": 4.587328617694574,
+  "mejor": 0.6890668453946069
+ },
+ "k_mn": {
+  "nombre": "Pérdida de Mn (1/h)",
+  "min": 0.0,
+  "max": 0.1,
+  "p05": 0.006851728323745114,
+  "p50": 0.05458201550741766,
+  "p95": 0.09596408009944324,
+  "mejor": 0.06872195159732342
+ },
+ "k_cu": {
+  "nombre": "Pérdida de Cu (1/h)",
+  "min": 0.0,
+  "max": 0.5,
+  "p05": 0.012649060592177498,
+  "p50": 0.10874440872129258,
+  "p95": 0.2588711679219205,
+  "mejor": 0.031092567609647664
+ },
+ "fK": {
+  "nombre": "Multiplicador de la dispersión",
+  "min": 0.2,
+  "max": 5.0,
+  "p05": 0.24042088772813677,
+  "p50": 1.2051578662342433,
+  "p95": 4.278743128900245,
+  "mejor": 0.7973550917609998
+ },
+ "rebalse_inicio_h": {
+  "nombre": "Inicio del rebalse del 25-11 (h desde t0)",
+  "min": 13.667,
+  "max": 13.667,
+  "p05": 13.667,
+  "p50": 13.667,
+  "p95": 13.667,
+  "mejor": 13.667
+ },
+ "rebalse_duracion_h": {
+  "nombre": "Duración del rebalse (h)",
+  "min": 3.167,
+  "max": 3.167,
+  "p05": 3.167,
+  "p50": 3.167,
+  "p95": 3.167,
+  "mejor": 3.167
+ },
+ "rebalse_Q": {
+  "nombre": "Caudal del rebalse que llegó al río (m³/s)",
+  "min": 0.088,
+  "max": 0.746,
+  "p05": 0.15954093125282245,
+  "p50": 0.4368749116396243,
+  "p95": 0.7032419496156103,
+  "mejor": 0.3049528579726686
+ },
+ "fU": {
+  "nombre": "Velocidad del agua sobre Los Almendros (multiplicador)",
+  "min": 1.0,
+  "max": 1.8,
+  "p05": 1.106835001178836,
+  "p50": 1.3766302940139792,
+  "p95": 1.7382697853967095,
+  "mejor": 1.1843410558626213
+ },
+ "no_informada_Q": {
+  "nombre": "Caudal neutralizado no informado, 25–27-11 (m³/s)",
+  "min": 0.01,
+  "max": 1.0,
+  "p05": 0.04343280279586617,
+  "p50": 0.19075105652003063,
+  "p95": 0.5541130067403262,
+  "mejor": 0.12250133118784362
+ },
+ "residual_Q": {
+  "nombre": "Fuente residual al 07-12 (m³/s equivalentes de agua neutralizada)",
+  "min": 0.002,
+  "max": 0.3,
+  "p05": 0.015392485402509112,
+  "p50": 0.06356033872964117,
+  "p95": 0.17631953432087463,
+  "mejor": 0.0387810379125732
+ },
+ "residual_tau_h": {
+  "nombre": "Tiempo de decaimiento de la fuente residual (h)",
+  "min": 24,
+  "max": 800,
+  "p05": 82.1920124375408,
+  "p50": 302.1705746628353,
+  "p95": 697.92869569232,
+  "mejor": 279.39388589319327
+ }
+}
+{'mn|SF-VTO': 0.34, 'mn|SF-PMS': 0.328, 'mn|SF-AYL': 0.327, 'mn|RM-LA': 0.264, 'mn|DGA-LA': 0.349, 'cu|SF-VTO': 0.337, 'cu|SF-PMS': 0.301, 'cu|SF-AYL': 0.251, 'cu|RM-LA': 0.229, 'so4|SF-VTO': 0.315, 'so4|SF-PMS': 0.298, 'so4|SF-AYL': 0.256, 'so4|RM-LA': 0.212, 'so4|DGA-LA': 0.276, 'carga|DGA-LA 12-01': 0.045, 'carga|DGA-LA 12-19': 0.38}
+listo en 675 s -> data/experimentos/G2_glue_vero_dga.json

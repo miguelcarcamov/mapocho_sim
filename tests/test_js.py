@@ -72,6 +72,21 @@ def test_paridad_con_serie_y_decaimiento():
         assert np.allclose(a, arr, rtol=1e-9, atol=1e-12), tramo
 
 
+def test_paridad_con_decaimiento_por_tramo():
+    """Un tramo con su propio decaimiento (k_mn_abajo, #9): el navegador lo aplica igual que Python."""
+    m = modelo(horas=10)
+    m["decaimiento"] = dict(mn=0.05, cu=0.15)
+    mitad = len(m["tramos"]) // 2
+    m["tramos"] = [dict(t, decaimiento=dict(mn=0.005)) if i >= mitad else t for i, t in enumerate(m["tramos"])]
+    r = subprocess.run(["node", "-e", NODE, str(RAIZ / "web/riosim.js")], input=json.dumps(m),
+                       capture_output=True, text=True, check=True)
+    js = json.loads(r.stdout)
+    t, c, _ = Red(m).simular()
+    for tramo, arr in c.items():
+        a = np.array(js["c"][tramo]).reshape(arr.shape)
+        assert np.allclose(a, arr, rtol=1e-9, atol=1e-12), tramo
+
+
 def test_paridad_con_multiplicador_de_velocidad():
     """`f_vel` acelera el agua sin cambiar la dispersión: ambos motores deben dar lo mismo."""
     m = modelo(horas=10)

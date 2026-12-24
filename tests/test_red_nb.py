@@ -84,3 +84,27 @@ def test_q_hid_t_cambia_el_caudal_bajo_la_descarga(maipo):
     m["descarga"]["Q_hid_t"] = [[0.0, 0.2], [2.0, 0.05]]
     with pytest.raises(red_nb.ErrorRed):
         red_nb.Red(m)
+
+
+def test_decaimiento_por_tramo(maipo):
+    """Un tramo puede traer su propio decaimiento (#9). Repetir el general da lo mismo bit a bit; uno
+    distinto en la mitad de aguas abajo cambia el resultado y numba sigue igual a numpy."""
+    m = _serie(maipo, lote=3)
+    tr = [t["id"] for t in m["tramos"]]
+    _, c0, i0 = red_nb.Red(m).simular()
+    mismo = dict(m, tramos=[dict(t, decaimiento=dict(mn=0.05)) for t in m["tramos"]])
+    _, c1, i1 = red_nb.Red(mismo).simular()
+    _igual(c0, c1)
+    _igual(i0["balance"], i1["balance"])
+    abajo = set(tr[len(tr) // 2:])
+    otro = dict(m, tramos=[dict(t, decaimiento=dict(mn=np.array([0.0, 0.01, 0.2]))) if t["id"] in abajo else t for t in m["tramos"]])
+    ta, ca, ia = red_sequential.Red(otro).simular()
+    tb, cb, ib = red_nb.Red(otro).simular()
+    _igual(ca, cb)
+    _igual(ia["balance"], ib["balance"])
+    # el decaimiento del tramo sí actúa: sin pérdida en ningún tramo, el primer miembro no pierde Mn
+    nulo = dict(m, tramos=[dict(t, decaimiento=dict(mn=np.array([0.0, 0.05, 0.05]))) for t in m["tramos"]])
+    _, _, i2 = red_nb.Red(nulo).simular()
+    mn = red_nb.ESPECIES.index("mn")
+    assert i2["balance"]["perdido"][0, mn] == 0 < i0["balance"]["perdido"][0, mn]
+    assert i2["balance"]["perdido"][1, mn] == pytest.approx(i0["balance"]["perdido"][1, mn], rel=1e-12)

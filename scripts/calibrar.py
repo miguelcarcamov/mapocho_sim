@@ -62,6 +62,9 @@ EXCLUIR = {x for x in os.environ.get("RIOSIM_EXCLUIR", "").split(",") if x}
 # Con los dos extremos iguales, el parámetro queda fijo en ese valor.
 RANGOS = dict(x.split(":", 1) for x in filter(None, os.environ.get("RIOSIM_RANGOS", "").split(",")))
 SALIDA = Path(os.environ.get("RIOSIM_SALIDA", RAIZ / "data" / "calibracion.json"))
+# Con RIOSIM_OBJETIVO=vero, las rondas ordenan por la verosimilitud de scripts/calibrar_nautilus.py
+# (σ por serie integrada, n = días con muestra) en vez del puntaje con pesos fijos.
+OBJETIVO = os.environ.get("RIOSIM_OBJETIVO", "glue")
 
 
 _TRABAJO = {}
@@ -269,6 +272,14 @@ def main(rehacer: bool = False) -> None:
         if len(next(iter(pa.values()))) != M:
             raise ValueError("el conjunto guardado no tiene M miembros")
     else:
+        if OBJETIVO == "vero":
+            import calibrar_nautilus as CN
+            prob = CN.Problema(ev)
+            if [pc["punto_sma"] for pc in prob.puntos] != [pc["punto_sma"] for pc in puntos]:
+                raise SystemExit("la verosimilitud con prensa aguas abajo no se puede usar en las rondas GLUE")
+            global puntaje
+            _puntaje_glue = puntaje
+            puntaje = lambda ev_, t_, y_, pts, orden=None: (-prob.log_l(t_, y_), {})
         print("Ronda 1 (rangos completos)")
         p1 = sorteo_valido(ev, lambda k: muestrear(rangos(ev), k, rng), N, fijos, "C-MOL")
         t, y1 = simular(ev, {**p1, **fijos(N)}, N, "C-MOL", puntos)
@@ -291,12 +302,44 @@ def main(rehacer: bool = False) -> None:
         acept = np.argsort(s)[:M]
         pa = {k: v[acept] for k, v in todos.items()}
         print(f"puntaje (RMSE log10): mejor {s.min():.3f}, aceptado ≤ {s[acept].max():.3f}, mediana ronda 1 {np.median(s1):.3f}")
+        # toda la muestra, no solo las aceptadas: para los dotty plots y la comparación con nautilus
+        guardar_muestra(SALIDA, list(todos), np.column_stack([todos[k] for k in todos]),
+                        log_l=-s if OBJETIVO == "vero" else None, puntaje=s,
+                        peso=np.isin(np.arange(len(s)), acept).astype(float), ronda=np.repeat([1, 2], N), metodo="glue")
 
+    if OBJETIVO == "vero":
+        puntaje = _puntaje_glue          # las salidas informan el error por punto con el puntaje de siempre
+    meta = dict(objetivo=dict(ordena="verosimilitud" if OBJETIVO == "vero" else "puntaje", pesos=PESOS, peso_carga=PESO_CARGA, excluidos=sorted(EXCLUIR), n=N),
+                metodo="GLUE/ABC por rechazo en dos rondas; puntaje = media cuadrática, por punto, del RMSE en log10 de Mn (peso 1) y Cu (peso 0,5); RM-LA no entra (mezcla incompleta); en Los Almendros, Mn estimado desde la conductividad DGA en línea",
+                semilla=SEMILLA, n_ronda=N,
+                puntaje_mediana_ronda1=previa["puntaje_mediana_ronda1"] if rehacer else float(np.median(s1)))
+    # con la verosimilitud, el mejor es el de mayor verosimilitud: el primero de las aceptadas (están ordenadas)
+    salidas(ev, pa, puntos, meta, rehacer=rehacer, mejor=0 if OBJETIVO == "vero" and not rehacer else None, t_ini=t_ini)
+
+
+def guardar_muestra(salida, nombres, valores, log_l=None, puntaje=None, peso=None, ronda=None, metodo=""):
+    """Toda la muestra de una calibración junto a su .json, en un .npz: nombres de los parámetros, valores
+    (n, d), verosimilitud o puntaje y peso de cada punto (GLUE: 1 aceptado, 0 no; nautilus: peso del posterior)."""
+    n = len(valores)
+    nan = np.full(n, np.nan)
+    np.savez_compressed(Path(salida).with_suffix(".npz"), nombres=np.array(nombres), valores=np.asarray(valores, float),
+                        log_l=nan if log_l is None else np.asarray(log_l, float), puntaje=nan if puntaje is None else np.asarray(puntaje, float),
+                        peso=np.ones(n) if peso is None else np.asarray(peso, float), ronda=np.zeros(n, int) if ronda is None else np.asarray(ronda),
+                        metodo=np.array(metodo))
+
+
+def salidas(ev, pa, puntos, meta, rehacer=False, mejor=None, t_ini=None, extra=None):
+    """Con el conjunto aceptado `pa` (M miembros): red completa, bandas horarias, masa al mar y SALIDA.
+    `mejor` fija el miembro de referencia; si falta, el de menor puntaje (o el primero, con `rehacer`)."""
+    t_ini = t_ini or time.time()
+    M = len(next(iter(pa.values())))
+    fijos = lambda n: {k: np.full(n, v) for k, v in ev.cfg["fijos"].items()}
     print("Red completa con el conjunto aceptado")
     todos_puntos = puntos + ev.cfg["puntos_sin_datos"]
-    tf, yf = simular(ev, {**pa, **fijos(M)}, M, None, todos_puntos)
+    tf, yf = simular(ev, {**fijos(M), **pa}, M, None, todos_puntos)
     sa, det = puntaje(ev, tf, yf, puntos, todos_puntos)
-    mejor = 0 if rehacer else int(np.argmin(sa))
+    if mejor is None:
+        mejor = 0 if rehacer else int(np.argmin(sa))
     print(f"puntaje del mejor {sa[mejor]:.4f} (puesto {int((sa < sa[mejor]).sum()) + 1} de {M})")
 
     # salidas cada 1 h: percentiles 5, 50, 95 y el mejor ajuste
@@ -320,11 +363,11 @@ def main(rehacer: bool = False) -> None:
     # masa que llega al mar: exceso sobre el fondo (el fondo es estacionario, ver red_nb.py) en la desembocadura
     print("Masa al mar: conjunto sin pérdida (cota conservativa)")
     imar = next(j for j, pc in enumerate(todos_puntos) if pc.get("id") == "MAR")
-    pf = {**pa, **fijos(M)}
+    pf = {**fijos(M), **pa}
     mm = ev.modelo(pf, lote=M)
     q_out = np.asarray(mm["descarga"]["Q_hid"], float) + sum(np.asarray(a_["Q"], float) for a_ in mm["aportes"].values())
     q_out = np.broadcast_to(q_out, (M,))
-    _, ycons = simular(ev, {**pf, "k_mn": np.zeros(M), "k_cu": np.zeros(M)}, M, None, [todos_puntos[imar]])
+    _, ycons = simular(ev, {**pf, "k_mn": np.zeros(M), "k_cu": np.zeros(M), **({"k_mn_abajo": np.zeros(M)} if "k_mn_abajo" in pf else {})}, M, None, [todos_puntos[imar]])
     dts = ev.cfg["salida_min"] * 60.0
     serie = ev.serie_descarga(pf)
     mar = {}
@@ -354,17 +397,15 @@ def main(rehacer: bool = False) -> None:
                 RAIZ / "data" / "osm" / "trazado.json", RAIZ / "data" / "dga_mapocho_alto.csv"]
     out = dict(
         **({"series_rehechas": "parámetros de la calibración anterior; series recalculadas con la descarga vigente"} if rehacer else {}),
-        objetivo=dict(pesos=PESOS, peso_carga=PESO_CARGA, excluidos=sorted(EXCLUIR), n=N),
-        metodo="GLUE/ABC por rechazo en dos rondas; puntaje = media cuadrática, por punto, del RMSE en log10 de Mn (peso 1) y Cu (peso 0,5); RM-LA no entra (mezcla incompleta); en Los Almendros, Mn estimado desde la conductividad DGA en línea",
-        semilla=SEMILLA, n_ronda=N, aceptados=M, puntaje_mejor=float(sa[mejor]), puntaje_corte=float(sa.max()),
-        puntaje_mediana_ronda1=previa["puntaje_mediana_ronda1"] if rehacer else float(np.median(s1)),
+        **meta, aceptados=M, puntaje_mejor=float(sa[mejor]), puntaje_corte=float(sa.max()),
         error_por_punto={f"{a}|{b}": dict(mejor=float(v[mejor]), mediana=float(np.median(v))) for (a, b), v in det.items()},
-        parametros=resumen, mejor={k: float(v[mejor]) for k, v in pa.items()} | ev.cfg["fijos"],
+        parametros=resumen, mejor=ev.cfg["fijos"] | {k: float(v[mejor]) for k, v in pa.items()},
         representativo=dict(miembro=rep, distancia=float(10 ** dist[rep]), puntaje=float(sa[rep]),
-                            parametros={k: float(v[rep]) for k, v in pa.items()} | ev.cfg["fijos"]),
+                            parametros=ev.cfg["fijos"] | {k: float(v[rep]) for k, v in pa.items()}),
         conjunto={k: [float(f"{x:.4g}") for x in v] for k, v in pa.items()},
         t_h=[float(x) for x in th], bandas=bandas, mar=mar,
-        entradas={str(p.relative_to(RAIZ)): hashlib.sha256(p.read_bytes()).hexdigest() for p in entradas})
+        entradas={str(p.relative_to(RAIZ)): hashlib.sha256(p.read_bytes()).hexdigest() for p in entradas},
+        **(extra or {}))
     SALIDA.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(json.dumps(resumen, ensure_ascii=False, indent=1))
     print({k: round(v["mejor"], 3) for k, v in out["error_por_punto"].items()})

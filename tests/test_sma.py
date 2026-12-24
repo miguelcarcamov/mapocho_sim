@@ -130,3 +130,27 @@ def test_rango_ampliado_cubre_las_muestras():
     assert v["dentro_con"] / v["n"] >= 0.90 and v["dentro_validacion"] / v["n"] >= 0.80
     for b in (p["mn"] for p in vista_pagina(ev, cal)["bandas"].values()):
         assert all(a <= m <= c for a, m, c in zip(b["p05"], b["mejor"], b["p95"]))
+
+
+def test_rango_con_sigma_para_calibracion_bayesiana():
+    """Con una calibración de nautilus, el rango predictivo (conjunto + σ por serie) cubre cerca del 90 % de las
+    muestras de la SMA; la calibración publicada (GLUE) sigue con el factor F."""
+    import json
+    from pathlib import Path
+    from riosim.incertidumbre import validar_sigma, vista_pagina
+    ruta = Path(__file__).resolve().parents[1] / "data/experimentos/E1_base.json"
+    if not ruta.exists():
+        pytest.skip("sin E1_base.json")
+    ev = Evento()
+    cal = json.loads(ruta.read_text())
+    for par in ("mn", "cu", "so4"):
+        v = validar_sigma(ev, cal, par)
+        assert 0.85 <= v["dentro_con"] / v["n"] <= 0.97, (par, v["dentro_con"], v["n"])
+    vp = vista_pagina(ev, cal)
+    assert vp["incertidumbre"]["mn"]["metodo"] == "sigma"
+    for p in vp["bandas"].values():
+        for par in ("mn", "cu", "so4"):
+            b = p[par]
+            assert all(a <= m <= c for a, m, c in zip(b["p05"], b["mejor"], b["p95"]))
+    publicada = json.loads((Path(__file__).resolve().parents[1] / "data/calibracion.json").read_text())
+    assert "factor" in vista_pagina(ev, publicada)["incertidumbre"]["mn"]
