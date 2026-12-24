@@ -7,13 +7,13 @@ raiz=Path(__file__).resolve().parent
 def simular(db):
  nombres={'mn_dis':'Manganeso','cu_dis':'Cobre','al_dis':'Aluminio','id78':'Hierro','zn_dis':'Zinc','id41':'Cobalto','id107':'Plata','id95':'Níquel','id27':'Cadmio'}
  with (raiz/'data/sma/mediciones.csv').open(encoding='utf-8-sig') as f:
-  brutos=[r for r in csv.DictReader(f) if r['punto']=='RM-LA' and r['grupo']=='laboratorio' and r['unidad']=='mg/L' and '2026-11-25'<=r['fecha']<='2026-12-20']
+  brutos=[r for r in csv.DictReader(f) if r['punto']=='RM-LA' and r['grupo']=='laboratorio' and r['unidad']=='mg/L' and '2026-11-25'<=r['fecha']<='2026-12-22']
  met=db['referencias_metales']=[]
  for par,metal in nombres.items():
   rows=[r for r in brutos if r['parametro']==par]
   val=[float(r['valor']) for r in rows if r['indicador']=='=' and r['valor']]
   assert val and all('Disuelt' in r['nombre'] for r in rows)
-  met.append(dict(metal=metal,parametro=par,mediana_cuantificados_mg_L=round(median(val),8),cuantificados=len(val),total=len(rows),referencia='Junta Molina, SMA MP 536. Fracción disuelta. Solo resultados cuantificados del 25 nov al 20 dic de 2026.'))
+  met.append(dict(metal=metal,parametro=par,mediana_cuantificados_mg_L=round(median(val),8),cuantificados=len(val),total=len(rows),referencia='Junta Molina, SMA MP 536. Fracción disuelta. Solo resultados cuantificados del 25 nov al 22 dic de 2026.'))
  cat={r['codigo']:r for r in db['inventario_cnr']}
  canales=db['canales']+db['red_adicional']
  sims=db['simulaciones_canales']=[];metales=db['resultados_metales']=[]

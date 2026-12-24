@@ -1,3 +1,9 @@
+**Versión 2026.12.24.2 · 24 de diciembre de 2026 a las 09:00 de Chile.**
+
+Consultar [cambios, fechas de corte e integración](ACTUALIZACION_24.md). Las cifras y fechas de la documentación original que sigue corresponden a la versión anterior.
+
+---
+
 # riosim — derrame de Los Bronces en el estero San Francisco y el río Mapocho
 
 Autores: **Miguel Cárcamo Vásquez** y **Manuel Villalobos Cid**, Departamento de Ingeniería

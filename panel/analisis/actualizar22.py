@@ -14,13 +14,12 @@ def actualizar(db,E):
  dga=[dict(t=r['fecha_hora'],q_m3s=f(r['q_m3s']),ce_uScm=f(r['ce_uScm']),ph=f(r['ph']),temperatura_C=f(r['temp_c']),turbiedad_NTU=f(r['turbiedad_ntu']))
       for r in csv.DictReader(open('../../data/dga_linea/los_almendros.csv',encoding='utf-8'))]
  v=dga[-1]
- assert v['t']=='2026-12-22T16:44'
+ assert v['t']=='2026-12-23T20:44'
  db['dga_lecturas']=[r for r in dga if r['t']>=db['dga_lecturas'][0]['t']]
  db['cortes'][0]['fin_dga']=v['t']
- db['cortes'][0]['corte_fuentes']='2026-12-22'
- for j in [2,8]:db['fuentes'][j].update(periodo='01-11-2026 00:14 a 22-12-2026 16:44',registros=len(dga),consultado='2026-12-22')
- db['fuentes'][0].update(consultado='2026-12-22',aporta='Ficha 536 con 44 documentos. La carta del 21 describe el seguimiento, sin una tabla nueva de muestras en el documento visible.')
- db['documentos_sma'].append(dict(n=44,nombre='Carta de Anglo American Sur S.A. del 21 de diciembre',tipo='Presentación-Reporte Titular',fecha='21-12-2026',url=src['sn']))
+ db['cortes'][0]['corte_fuentes']='2026-12-24'
+ for j in [2,8]:db['fuentes'][j].update(periodo='01-11-2026 00:14 a 23-12-2026 20:44',registros=len(dga),consultado='2026-12-24')
+ db['fuentes'][0].update(consultado='2026-12-24',aporta='Ficha 536. Anexos 45 y 49, mediciones y balance hasta el 22 de diciembre.',registros=49)
  # Los múltiplos de la norma se conservan como tales cuando no se dispone del resultado analítico exacto.
  campos=['fecha','sitio','agua','mn_mg_L','veces_limite_riego','fuente','url']
  db['contraste_mn']=[dict(zip(campos,v)) for v in [

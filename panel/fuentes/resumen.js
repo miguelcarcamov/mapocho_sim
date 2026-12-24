@@ -38,11 +38,11 @@
  const explicaciones={
   vida:['Manganeso disuelto en Túnel Ortiga','veces la referencia para la vida acuática','El 19 de diciembre se midieron 242 mg/L de manganeso disuelto. La referencia para exposición prolongada es de 0,53 mg/L. La comparación es solo orientativa, porque esa referencia rige para aguas con un pH de 5,8 a 8,4 y ese día el pH era menor que 4.'],
   potable:['Agua del río en Junta Molina','veces el límite para el agua potable','La muestra del río alcanzó los 95,25 mg/L de manganeso. El límite para el agua potable es de 0,1 mg/L. La muestra se tomó en el río, antes del tratamiento. Las muestras anteriores al derrame también superaban ese límite.'],
-  piscinas:['Volumen declarado por la empresa','piscinas olímpicas','Los 334.000 m³ que la empresa informó hasta las 14:00 del 20 de diciembre llenarían unas 134 piscinas de 2.500 m³ cada una. La estimación de las últimas horas se explica en Cronología.'],
+  piscinas:['Volumen declarado por la empresa','piscinas olímpicas','Los 340.254 m³ que la empresa informó hasta las 14:00 del 22 de diciembre llenarían unas 136 piscinas de 2.500 m³ cada una. El cierre del balance se explica en Cronología.'],
   caudal:['Mayor caudal informado','piscinas olímpicas por hora','Entre el 4 y el 5 de diciembre, la descarga promedió 648 litros por segundo. A ese ritmo se llenaría una piscina olímpica en poco más de una hora.'],
-  dias_muerte:['Duración de la exposición en Junta Molina','días por encima de la referencia','Entre una muestra y la siguiente se supone un cambio gradual. Con ese supuesto, el manganeso disuelto habría superado los 7,98 mg/L durante unas 292 horas.'],
+  dias_muerte:['Duración de la exposición en Junta Molina','días por encima de la referencia','Entre una muestra y la siguiente se supone un cambio gradual. Con ese supuesto, el manganeso disuelto habría superado los 7,98 mg/L durante unas 313 horas.'],
   plantas:['Capacidad de las plantas de agua potable','veces la concentración máxima tratable','En Junta Molina, la concentración de manganeso llegó a 95,25 mg/L. Según los antecedentes de prensa, las plantas podían tratar hasta 1,2 mg/L.'],
-  mar:['Manganeso que habría llegado al mar','toneladas de manganeso','Hasta las 06:00 del 22 de diciembre, la mediana de las simulaciones es de unas 42 toneladas por encima del aporte natural. El intervalo central del 90 % va de 9,4 a 396,4 toneladas.']
+  mar:['Manganeso que habría llegado al mar','toneladas de manganeso','Hasta las 09:00 del 24 de diciembre, la mediana de las simulaciones es de unas 44 toneladas por encima del aporte natural. El intervalo central del 90 % va de 10,0 a 447,9 toneladas.']
  };
  dash.draw('comparaciones',el=>{
    const D=need(el,'comparaciones');if(!D)return;

@@ -1,7 +1,7 @@
 {
  "_nota": "Modelo del evento real con los datos entregados por el titular a la SMA (SNIFA, medida provisional MP-016-2026). Todo lo que no viene de esos datos está marcado como supuesto.",
  "t0": "2026-11-24T14:00",
- "horas": 664,
+ "horas": 715,
  "dx": 400,
  "salida_min": 30,
  "sinuosidad": 1.25,
@@ -424,12 +424,23 @@
  "neutralizada_en_pls": [
   {
    "desde": "2026-12-19T18:00",
-   "hasta": "2026-12-21T00:00",
+   "hasta": "2026-12-20T14:00",
    "q_ls": 70,
-   "nota": "El balance del titular (SNIFA, documento 43) informa 451 L/s, de los que 381 L/s son PLS (columna contenida en diques); el resto es agua neutralizada. Cuadra con sus volúmenes: 35.968 m³ de PLS y 5.040 m³ neutralizados entre las 14:00 del 19 y las 14:00 del 20-12. Lo hace explícito Minería Transparente (github.com/estepaLabs/mineriatransparente, descargas.csv). En el tramo sin balance se conserva la proporción."
+   "nota": "El balance del titular (SNIFA, documento 43) informa 451 L/s, de los que 381 L/s son PLS (columna contenida en diques); el resto es agua neutralizada. Cuadra con sus volúmenes: 35.968 m³ de PLS y 5.040 m³ neutralizados entre las 14:00 del 19 y las 14:00 del 20-12. Lo hace explícito Minería Transparente (github.com/estepaLabs/mineriatransparente, descargas.csv)."
+  },
+  {
+   "desde": "2026-12-20T14:00",
+   "hasta": "2026-12-21T00:00",
+   "q_ls": 45,
+   "nota": "SNIFA 49. De 175 L/s de descarga total, 130 L/s son PLS. Se atribuye la diferencia a agua neutralizada."
   }
  ],
- "tramos_fU": ["sf-a", "sf-b", "sf-c", "map-1"],
+ "tramos_fU": [
+  "sf-a",
+  "sf-b",
+  "sf-c",
+  "map-1"
+ ],
  "fijos": {
   "cierre_frac": 0.3,
   "Q_arr": 1.0,
@@ -543,14 +554,18 @@
   "nombre": "Estero Yerba Loca antes de la junta con el San Francisco",
   "corto": "Yerba Loca (control)"
  },
- "descarga_supuesta": [
-  {
-   "inicio": "2026-12-20T14:00",
-   "fin": "2026-12-20T23:51",
-   "descarga_sf": 451,
-   "nota": "Sin balance publicado: el último reporte en el SNIFA (20-12) llega a las 14:00, y la empresa dice que detuvo las descargas a las 23:51 (comunicado del 21-12). Se supone que el caudal baja en línea recta desde el último informado (451 L/s, 381 de ellos de PLS) hasta el 30 % (cierre_frac). La fracción sale de la forma con que cae la conductividad DGA en Los Almendros entre las 23:30 del 20 y las 12:00 del 21-12, sin usar su nivel: 0,3 da error 0,08 y el caudal constante, 0,28; entre 0,2 y 0,4 el ajuste es casi igual."
-  }
- ],
+ "descarga_supuesta": [],
+ "descarga_supuesta_reemplazada": {
+  "nota": "El balance del titular del 22-12 (SNIFA, documento 49, hoja «Destino PLS y Neutralizada», fila 50) informa el tramo que faltaba: 175 L/s hacia el San Francisco entre las 14:00 del 20 y las 00:00 del 21-12, de los que 130 L/s son PLS contenido en diques; el resto (45 L/s) se atribuye a agua neutralizada. Después, 0. Ya no se supone nada; se conserva el supuesto anterior como referencia.",
+  "antes": [
+   {
+    "inicio": "2026-12-20T14:00",
+    "fin": "2026-12-20T23:51",
+    "descarga_sf": 451,
+    "nota": "Sin balance publicado: el último reporte en el SNIFA (20-12) llega a las 14:00, y la empresa dice que detuvo las descargas a las 23:51 (comunicado del 21-12). Se supone que el caudal baja en línea recta desde el último informado (451 L/s, 381 de ellos de PLS) hasta el 30 % (cierre_frac). La fracción sale de la forma con que cae la conductividad DGA en Los Almendros entre las 23:30 del 20 y las 12:00 del 21-12, sin usar su nivel: 0,3 da error 0,08 y el caudal constante, 0,28; entre 0,2 y 0,4 el ajuste es casi igual."
+   }
+  ]
+ },
  "residual": {
   "desde": "2026-12-07T14:00",
   "nota": "Después de que el titular informa detenida la descarga (06-12 20:00), el río sigue con Mn de 4 a 36 mg/L en Túnel Ortiga, más de lo que explican las descargas informadas (0–26 L/s). Se representa con una fuente residual de agua neutralizada que decae exponencialmente; puede ser descarga no informada (filtraciones) o removilización de Mn depositado en el cauce: con estos datos no se distinguen."

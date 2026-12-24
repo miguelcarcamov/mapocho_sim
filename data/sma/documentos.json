@@ -1,7 +1,7 @@
 {
  "ficha": 536,
  "url": "https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536",
- "consultado": "2026-12-21",
+ "consultado": "2026-12-24",
  "documentos": [
   {
    "n": 1,
@@ -70,10 +70,10 @@
    "n": 8,
    "nombre": "Adjunto informe",
    "tipo": "Otros-Otros",
-   "fecha": "02-12-2026",
-   "url": "https://snifa.sma.gob.cl/General/Descargar/2072100009350",
-   "archivo": "08_Adjunto informe.rar.zip",
-   "sha256": "c3cc56ba7c3a4b777519313d2ae3305e67404cbc5480510c11cbd8328d04ba23"
+   "fecha": "09-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2072100009374",
+   "archivo": "08_Adjunto informe.zip.zip",
+   "sha256": "2b0c0b11afb29b2cc6b77da7f05104f66894fc6babd60caa6926372dd81e4abc"
   },
   {
    "n": 9,
@@ -88,10 +88,10 @@
    "n": 10,
    "nombre": "Adjunto informe",
    "tipo": "Otros-Otros",
-   "fecha": "03-12-2026",
-   "url": "https://snifa.sma.gob.cl/General/Descargar/2072100009359",
+   "fecha": "09-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2072100009374",
    "archivo": "10_Adjunto informe.zip.zip",
-   "sha256": "ac7525b9ad017e515288c45e58935ec0858f3cc0342bc177913c075e4a892301"
+   "sha256": "2b0c0b11afb29b2cc6b77da7f05104f66894fc6babd60caa6926372dd81e4abc"
   },
   {
    "n": 11,
@@ -106,10 +106,10 @@
    "n": 12,
    "nombre": "Adjunto informe",
    "tipo": "Otros-Otros",
-   "fecha": "04-12-2026",
-   "url": "https://snifa.sma.gob.cl/General/Descargar/2072100009360",
+   "fecha": "09-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2072100009374",
    "archivo": "12_Adjunto informe.zip.zip",
-   "sha256": "0f87ea58eb8dacaf70fb30121391a0de973a3517785bc98893373be43475241e"
+   "sha256": "2b0c0b11afb29b2cc6b77da7f05104f66894fc6babd60caa6926372dd81e4abc"
   },
   {
    "n": 13,
@@ -124,10 +124,10 @@
    "n": 14,
    "nombre": "Adjunto informe",
    "tipo": "Otros-Otros",
-   "fecha": "05-12-2026",
-   "url": "https://snifa.sma.gob.cl/General/Descargar/2072100009363",
+   "fecha": "09-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2072100009374",
    "archivo": "14_Adjunto informe.zip.zip",
-   "sha256": "d00c0a3c2ff701c3024d9e2ea8ae42ee1b1288ee55184f4f5d4cd4c63d1e9760"
+   "sha256": "2b0c0b11afb29b2cc6b77da7f05104f66894fc6babd60caa6926372dd81e4abc"
   },
   {
    "n": 15,
@@ -329,30 +329,30 @@
   },
   {
    "n": 37,
-   "nombre": "CARTA ANGLO AMERICAN SUR S.A.18 DICIEMBRE",
-   "tipo": "Presentación-Reporte Titular",
-   "fecha": "18-12-2026",
-   "url": "https://snifa.sma.gob.cl/General/Descargar/2071300009395",
-   "archivo": "37_CARTA ANGLO AMERICAN SUR S.A.18 DICIEMBRE.pdf",
-   "sha256": "8f677f0b8da7dccf92a606ac45718c7d0421bb2f768ada0fd4a632ca92cd68ca"
-  },
-  {
-   "n": 38,
-   "nombre": "Adjunto informe carta 18 de diciembre",
-   "tipo": "Presentación-Anexos",
-   "fecha": "18-12-2026",
-   "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009396",
-   "archivo": "38_Adjunto informe carta 18 de diciembre.zip",
-   "sha256": "25439b3bfe045cee335670deecd47b49e68b89a0439699c775a710b495ca0c03"
-  },
-  {
-   "n": 39,
    "nombre": "Notificación RESOL 3472 advertencia y requerimiento de información",
    "tipo": "Notificación-Informa al Titular",
    "fecha": "18-12-2026",
    "url": "https://snifa.sma.gob.cl/General/Descargar/2070100009407",
-   "archivo": "39_Notificación RESOL 3472 advertencia y requerimiento de información.pdf",
+   "archivo": "37_Notificación RESOL 3472 advertencia y requerimiento de información.pdf",
    "sha256": "9c893313b4e91d8bcff5768777620ac0ec8957065ea9b79fb36f66996f0589e4"
+  },
+  {
+   "n": 38,
+   "nombre": "CARTA ANGLO AMERICAN SUR S.A.18 DICIEMBRE",
+   "tipo": "Presentación-Reporte Titular",
+   "fecha": "18-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071300009395",
+   "archivo": "38_CARTA ANGLO AMERICAN SUR S.A.18 DICIEMBRE.pdf",
+   "sha256": "8f677f0b8da7dccf92a606ac45718c7d0421bb2f768ada0fd4a632ca92cd68ca"
+  },
+  {
+   "n": 39,
+   "nombre": "Adjunto informe carta 18 de diciembre",
+   "tipo": "Presentación-Anexos",
+   "fecha": "18-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009396",
+   "archivo": "39_Adjunto informe carta 18 de diciembre.zip",
+   "sha256": "25439b3bfe045cee335670deecd47b49e68b89a0439699c775a710b495ca0c03"
   },
   {
    "n": 40,
@@ -389,6 +389,60 @@
    "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009400",
    "archivo": "43_Adjunto informe carta 20 de diciembre.zip",
    "sha256": "5df596bcef43d6e7211486178cb9987d6bcb28996aae667cc54a602364ca3c8c"
+  },
+  {
+   "n": 44,
+   "nombre": "CARTA ANGLO AMERICAN SUR S.A 21 DE DICIEMBRE",
+   "tipo": "Presentación-Reporte Titular",
+   "fecha": "21-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071300009408",
+   "archivo": "44_CARTA ANGLO AMERICAN SUR S.A 21 DE DICIEMBRE.pdf",
+   "sha256": "605566eaed17d1764e9b17cbcdeb35009da239ae30d14088f3709d2acb788e1f"
+  },
+  {
+   "n": 45,
+   "nombre": "Anexos carta 21 de diciembre de 2026",
+   "tipo": "Presentación-Anexos",
+   "fecha": "21-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009411",
+   "archivo": "45_Anexos carta 21 de diciembre de 2026.zip",
+   "sha256": "164a0c2b3e9d62f30a49982cb8200f25bf766e7da4cb280d92e252c500570a23"
+  },
+  {
+   "n": 46,
+   "nombre": "CARTA ANGLO AMERICAN 21 DICIEMBRE. Entrega de información requerida en el resuelvo cuarto, punto 1, de la Resolución Exenta N°3472",
+   "tipo": "Presentación-Respuesta a requerimiento de información",
+   "fecha": "21-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071100009409",
+   "archivo": "46_CARTA ANGLO AMERICAN 21 DICIEMBRE. Entrega de información requerida en el resuelvo cuarto, punt.pdf",
+   "sha256": "027efc770adc582183064c3065e8464e3078d1ccf280d49c047f85dd0032cfd6"
+  },
+  {
+   "n": 47,
+   "nombre": "Anexos CARTA ANGLO AMERICAN 21 DICIEMBRE. Entrega de información requerida en el resuelvo cuarto, punto 1, de la Resolución Exenta N°3472",
+   "tipo": "Presentación-Anexos",
+   "fecha": "21-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009415",
+   "archivo": "47_Anexos CARTA ANGLO AMERICAN 21 DICIEMBRE. Entrega de información requerida en el resuelvo cuart.zip",
+   "sha256": "838b5c18aabf751fd26dace2bea99c16dea953b6e45e3bebeb095d982b66e2a4"
+  },
+  {
+   "n": 48,
+   "nombre": "CARTA ANGLO AMERICAN SUR S.A 22 DE DICIEMBRE DE 2026",
+   "tipo": "Presentación-Reporte Titular",
+   "fecha": "22-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071300009412",
+   "archivo": "48_CARTA ANGLO AMERICAN SUR S.A 22 DE DICIEMBRE DE 2026.pdf",
+   "sha256": "7250039e4c3824bcb740abb6dcac29c3cdba491ad57ff3573037f4cbf61eb135"
+  },
+  {
+   "n": 49,
+   "nombre": "Anexos carta del titular de fecha 22 de diciembre de 2026",
+   "tipo": "Presentación-Anexos",
+   "fecha": "22-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009413",
+   "archivo": "49_Anexos carta del titular de fecha 22 de diciembre de 2026.zip",
+   "sha256": "bb477b8f166cc24f440180f8d1d7f81380a08a75c580b782e8f53f9aa066e51c"
   }
  ]
 }
