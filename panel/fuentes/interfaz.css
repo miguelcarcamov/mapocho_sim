@@ -1584,3 +1584,4 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 #explain .cap-tabla td:not(:first-child),#explain .cap-tabla th:not(:first-child){text-align:right}
 #explain .cap-tabla tr.activa td{background:#eef5f9;font-weight:600}
 #explain .cap-tabla td:first-child button{text-align:left}
+.separa-mar p+p{margin-top:8px}
