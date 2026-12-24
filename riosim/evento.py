@@ -291,7 +291,10 @@ class Evento:
             if q <= 0:
                 return
             es_pls = any(x["desde"] <= r["inicio"] < x["hasta"] for x in cfg["intervalos_pls"])
-            qn = min(q, sum(x["q_ls"] / 1000.0 for x in cfg.get("neutralizada_en_pls", []) if x["desde"] <= r["inicio"] < x["hasta"])) if es_pls else q
+            # en esos intervalos, el agua neutralizada es la descarga total menos la columna «Descarga PLS» del balance
+            # (desde el 19-12); si el titular no la informó, todo el intervalo es PLS
+            pls = r.get("descarga_pls") or ""
+            qn = max(0.0, q - float(pls) / 1000.0) if es_pls and pls != "" else (0.0 if es_pls else q)
             for tipo, qt, ff in (("pls", q - qn, f_pls), ("neutralizada", qn, f)):
                 if qt <= 1e-9:
                     continue

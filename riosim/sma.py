@@ -167,6 +167,8 @@ def lee_destinos(path: Path) -> list[dict]:
         "rebose_canaleta_sf": col("Rebose canaleta de relaves a río San Francisco"),
         "falla_tuberia_sf": col("Descarga Río San Francisco (falla tubería dolores)"),
         "contenida_diques": col("Descarga BSF contenida en diques"),
+        # parte de la descarga al río que es PLS (reportes desde el 19-12); el resto es agua neutralizada
+        "descarga_pls": col("Descarga PLS"),
         "descarga_sf": col("Descarga Río San Francisco Total") if col("Descarga Río San Francisco Total") is not None else col("Descarga Río San Francisco"),
     }
     jc = col("Comentarios")
