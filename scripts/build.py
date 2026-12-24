@@ -427,11 +427,19 @@ def construir_evento():
                                  tipo="descarga" if k == cfg["nodo_descarga"] else "nodo", nota=n.get("nota_z", ""))
                          for k, n in nodos_cfg.items()},
                   tramos=tramos,
-                  aportes={k: dict(Q=_f(a["Q"]), comp={e: _f(v) for e, v in a["comp"].items()}) for k, a in m["aportes"].items()},
-                  descarga=dict(nodo=cfg["nodo_descarga"], Q_hid=_f(m["descarga"]["Q_hid"]), serie=serie),
+                  aportes={k: dict(Q=_f(a["Q"]), comp={e: _f(v) for e, v in a["comp"].items()},
+                                   **({"Q_t": [[float(h), _f(q)] for h, q in a["Q_t"]]} if "Q_t" in a else {}),
+                                   **({"carga": True} if a.get("carga") else {})) for k, a in m["aportes"].items()},
+                  descarga=dict(nodo=cfg["nodo_descarga"], Q_hid=_f(m["descarga"]["Q_hid"]), serie=serie,
+                                **({"Q_hid_t": [[float(h), _f(q)] for h, q in m["descarga"]["Q_hid_t"]]} if "Q_hid_t" in m["descarga"] else {})),
                   decaimiento={k: _f(v) for k, v in m["decaimiento"].items()}, geom={k: _f(v) for k, v in m["geom"].items()},
                   dx=m["dx"], horas=cfg["horas"], salida_min=60, temperatura_c=cfg["temperatura_c"], sinuosidad=cfg["sinuosidad"])
     Red(modelo)     # valida
+    if "escala_Q_LA" in cal["mejor"] and "Q_LA" not in cal["mejor"]:
+        # Con el caudal diario medido no hay un Q_LA calibrado; los análisis del panel que necesitan un caudal
+        # único (dilución en la desembocadura, recuperación a un año) usan la mediana diaria del período
+        # simulado × la escala de la simulación representativa.
+        cal["mejor"]["Q_LA"] = float(cal["mejor"]["escala_Q_LA"]) * float(np.median([q for _, q in ev.caudal_la_diario()]))
     fondos = {}
     for k, a in cfg["aportes"].items():
         f = ev.fondo(k)

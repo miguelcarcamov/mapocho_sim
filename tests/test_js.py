@@ -107,3 +107,21 @@ def test_paridad_con_caudal_escalonado():
     m2 = dict(m, aportes={k: {q: v for q, v in a.items() if q != "Q_t"} for k, a in m["aportes"].items()})
     _, c2, _ = Red(m2).simular()
     assert any(not np.allclose(c[k], c2[k]) for k in c)    # el escalón cambia el resultado
+
+
+def test_paridad_con_q_hid_escalonado():
+    """La descarga con caudal hidráulico por régimen (Q_hid_t): ambos motores recalculan la hidráulica igual."""
+    m = modelo(horas=10)
+    m["descarga"] = dict(nodo=m["descarga"]["nodo"], Q_hid=0.3, Q_hid_t=[[0.0, 0.3], [5.0, 0.05]], serie=[
+        dict(inicio_h=0.5, fin_h=2.5, Q=0.3, comp=comp_descarga(2.5, mn=1000, cu=200, so4=5000)),
+        dict(inicio_h=6.0, fin_h=8.0, Q=0.04, comp=comp_descarga(4.0, mn=800, cu=100, so4=4000))])
+    r = subprocess.run(["node", "-e", NODE, str(RAIZ / "web/riosim.js")], input=json.dumps(m),
+                       capture_output=True, text=True, check=True)
+    js = json.loads(r.stdout)
+    t, c, _ = Red(m).simular()
+    for tramo, arr in c.items():
+        a = np.array(js["c"][tramo]).reshape(arr.shape)
+        assert np.allclose(a, arr, rtol=1e-9, atol=1e-12), tramo
+    m2 = dict(m, descarga={k: v for k, v in m["descarga"].items() if k != "Q_hid_t"})
+    _, c2, _ = Red(m2).simular()
+    assert any(not np.allclose(c[k], c2[k]) for k in c)    # el escalón cambia el resultado

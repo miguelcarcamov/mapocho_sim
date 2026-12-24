@@ -46,7 +46,9 @@
     const qHid = d.Q_hid != null ? d.Q_hid : Math.max(d.Q || 0, ...s.map(x => x.Q));
     if (s.some(x => x.Q > qHid + 1e-12)) throw new Error("Q_hid debe ser mayor o igual que todos los caudales de la serie");
     const f = d.factor != null ? d.factor : 1;
-    return { s: s.map(x => ({ t0: x.inicio_h, t1: x.fin_h, Q: x.Q * f, c: comp(x.comp) })), qHid: qHid * f };
+    // Q_hid escalonado (opcional): [[desde_h, Q_hid], ...]; cada régimen usa el vigente a su inicio
+    const qHidT = (d.Q_hid_t || []).map(([h, q]) => [+h, q * f]);
+    return { s: s.map(x => ({ t0: x.inicio_h, t1: x.fin_h, Q: x.Q * f, c: comp(x.comp) })), qHid: qHid * f, qHidT };
   }
 
   function preparar(m) {
@@ -68,20 +70,22 @@
     const sd = d ? serieDescarga(d) : null, fK = g.fK != null ? g.fK : 1;
     // regímenes de caudal: un aporte con Q_t ([[desde_h, Q], ...]) cambia de caudal en el tiempo;
     // la hidráulica se recalcula en cada cambio y las concentraciones se conservan (cuasi permanente)
-    const cortes = [...new Set(Object.values(ap).flatMap(a => (a.Q_t || []).map(x => +x[0])).filter(x => x > 0))].sort((a, b) => a - b);
+    const cortes = [...new Set(Object.values(ap).flatMap(a => (a.Q_t || []).map(x => +x[0]))
+      .concat(sd ? sd.qHidT.map(x => x[0]) : []).filter(x => x > 0))].sort((a, b) => a - b);
     const regIni = [0, ...cortes], regQ = regIni.map(t0 => {
       const q = {};
       for (const n in ap) { q[n] = ap[n].Q; for (const [d_h, qq] of ap[n].Q_t || []) if (+d_h <= t0) q[n] = qq; }
       return q;
     });
-    const regH = regQ.map(q => hidraulica(q));
-    return { llegan, orden, h: regH[0], apQ: regQ[0], regIni, regQ, regH, sd };
+    const regQh = regIni.map(t0 => { let q = sd ? sd.qHid : 0; if (sd) for (const [h, qq] of sd.qHidT) if (h <= t0) q = qq; return q; });
+    const regH = regQ.map((q, i) => hidraulica(q, regQh[i]));
+    return { llegan, orden, h: regH[0], apQ: regQ[0], qh: regQh[0], regIni, regQ, regQh, regH, sd };
 
-    function hidraulica(apQ) {
+    function hidraulica(apQ, qh) {
     const h = {};
     for (const t of orden) {
       let Q = llegan[t.de].reduce((s, u) => s + h[u.id].Q, 0) + (t.de in apQ ? apQ[t.de] : 0);
-      if (d && d.nodo === t.de) Q += sd.qHid;
+      if (d && d.nodo === t.de) Q += qh;
       if (!(Q > 0)) throw new Error(`tramo ${t.id}: caudal nulo`);
       const L = t.largo_m, nx = Math.max(4, Math.round(L / (m.dx || 200))), dx = L / nx;
       const S = t.pendiente;
@@ -110,7 +114,7 @@
       Qm += q;
     }
     if (d && d.nodo === n) {
-      const mezcla = F.map(v => (Qm > 0 ? v / Qm : 0)), qh = R.sd.qHid;
+      const mezcla = F.map(v => (Qm > 0 ? v / Qm : 0)), qh = R.qh;
       if (seg >= 0) { const x = R.sd.s[seg]; for (let s = 0; s < NS; s++) Fd[s] = x.Q * x.c[s] + (qh - x.Q) * mezcla[s]; }
       else for (let s = 0; s < NS; s++) Fd[s] = qh * mezcla[s];
     }
@@ -127,7 +131,7 @@
     const nSub = Math.max(1, Math.ceil(dtOut / dt)); dt = dtOut / nSub;
     const F = new Array(NS).fill(0), Fd = new Array(NS).fill(0);
 
-    const regimen = i => { R.h = R.regH[i]; R.apQ = R.regQ[i]; };
+    const regimen = i => { R.h = R.regH[i]; R.apQ = R.regQ[i]; R.qh = R.regQh[i]; };
     // fondo (régimen permanente sin descarga) de cada régimen: la pérdida de primer orden actúa sobre el exceso
     const fondos = R.regIni.map((_, i) => {
       regimen(i);

@@ -326,6 +326,14 @@ res = [
  {'id': 'mn_max_veces_corto', 'valor': MAXDIS[top.punto] / UC, 'lo': None, 'hi': None, 'unidad': 'veces', 'origen': f'Mn disuelto máximo medido sobre el umbral de exposición corta CCME ({es(UC)} mg/L)'},
  {'id': 'mn_max_rmla', 'valor': evm[evm.punto == 'RM-LA'].valor.max(), 'lo': None, 'hi': None, 'unidad': 'mg/L', 'origen': 'Junta Molina (RM-LA), último punto con mediciones'},
  {'id': 'mn_mar_t', 'valor': mk['mejor'] / 1000, 'lo': mk['p05'] / 1000, 'hi': mk['p95'] / 1000, 'unidad': 't', 'origen': 'modelo extrapolado al mar, 664 h; mediana y rango p05–p95'},
+ # Cifras de la calibración que el texto cita: mediana y percentiles 5–95 de las simulaciones aceptadas
+ *[{'id': i, 'valor': E['mar']['mn'][k]['p50'] / 1000, 'lo': E['mar']['mn'][k]['p05'] / 1000, 'hi': E['mar']['mn'][k]['p95'] / 1000,
+    'unidad': 't', 'origen': o} for i, k, o in (
+     ('mn_mar_med', 'kg_mar', 'Mn sobre el nivel inicial acumulado en la desembocadura; mediana y percentiles 5 y 95'),
+     ('mn_desc_med', 'kg_descargado', 'Mn descargado al San Francisco según la calibración; mediana y percentiles 5 y 95'),
+     ('mn_ret_jm_med', 'kg_retenido_jm', 'Mn retenido en el cauce aguas arriba de Junta Molina; mediana y percentiles 5 y 95'))],
+ {'id': 'vol_no_informada_med', 'valor': dd['vol_no_informada_m3']['p50'], 'lo': dd['vol_no_informada_m3']['p05'], 'hi': dd['vol_no_informada_m3']['p95'], 'unidad': 'm³', 'origen': 'aporte no informado estimado del 25 al 27-11, incluido el primer derrame'},
+ {'id': 'q_la_modelo', 'valor': E['calibracion']['mejor']['Q_LA'], 'lo': None, 'hi': None, 'unidad': 'm³/s', 'origen': 'caudal en Los Almendros de la simulación representativa (mediana diaria del período simulado)'},
  {'id': 'n_mediciones', 'valor': len(ev), 'lo': None, 'hi': None, 'unidad': 'mediciones', 'origen': 'cuatro puntos del río y el control Yerba Loca desde el 25-11'},
  {'id': 'n_docs', 'valor': len(docs['documentos']), 'lo': None, 'hi': None, 'unidad': 'documentos', 'origen': 'ficha SNIFA 536'},
  {'id': 'km_medidos', 'valor': KM['C-MOL'], 'lo': None, 'hi': None, 'unidad': 'km', 'origen': 'distancia de la descarga a Junta Molina'},
