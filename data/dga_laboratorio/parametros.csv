@@ -1,4 +1,1030 @@
 informe,emision,fecha,hora,lugar,grupo,parametro,resultado,unidad
+019/26,2026-02-13,2026-01-28,10:20,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Temperatura,"19,50",°C
+019/26,2026-02-13,2026-01-28,10:20,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,pH,"7,99",a 25 °C
+019/26,2026-02-13,2026-01-28,10:20,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Conductividad,"1567,0",µS/cm a 25 °C
+019/26,2026-02-13,2026-01-28,10:20,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Oxígeno disuelto (mg/L),"8,72",mg/L
+019/26,2026-02-13,2026-01-28,10:20,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Oxígeno disuelto (% Sat),"98,8",% Sat
+019/26,2026-02-13,2026-01-28,10:20,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Turbiedad,"23,4",NTU
+019/26,2026-02-13,2026-01-28,10:20,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Alcalinidad total,"188,0",
+019/26,2026-02-13,2026-01-28,10:20,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Iones mayores,Cloruro (Cl⁻),"192,8",mg/L
+019/26,2026-02-13,2026-01-28,10:20,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Iones mayores,Sulfato (SO₄²⁻),"305,0",mg/L
+019/26,2026-02-13,2026-01-28,10:20,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"< 0,080",mg/L
+019/26,2026-02-13,2026-01-28,10:20,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,688",mg/L
+019/26,2026-02-13,2026-01-28,10:20,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+019/26,2026-02-13,2026-01-28,10:20,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+019/26,2026-02-13,2026-01-28,10:20,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides disueltos,Zinc disuelto (Zn),"0,009",mg/L
+019/26,2026-02-13,2026-01-28,11:30,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Temperatura,"19,40",°C
+019/26,2026-02-13,2026-01-28,11:30,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,pH,"7,98",a 25 °C
+019/26,2026-02-13,2026-01-28,11:30,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Conductividad,"1523,0",µS/cm a 25 °C
+019/26,2026-02-13,2026-01-28,11:30,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Oxígeno disuelto (mg/L),"7,91",mg/L
+019/26,2026-02-13,2026-01-28,11:30,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Oxígeno disuelto (% Sat),"89,1",% Sat
+019/26,2026-02-13,2026-01-28,11:30,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Turbiedad,"134,7",NTU
+019/26,2026-02-13,2026-01-28,11:30,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Alcalinidad total,"178,0",
+019/26,2026-02-13,2026-01-28,11:30,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Iones mayores,Cloruro (Cl⁻),"153,9",mg/L
+019/26,2026-02-13,2026-01-28,11:30,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Iones mayores,Sulfato (SO₄²⁻),"400,7",mg/L
+019/26,2026-02-13,2026-01-28,11:30,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"3,927",mg/L
+019/26,2026-02-13,2026-01-28,11:30,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,110",mg/L
+019/26,2026-02-13,2026-01-28,11:30,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+019/26,2026-02-13,2026-01-28,11:30,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+019/26,2026-02-13,2026-01-28,11:30,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides disueltos,Zinc disuelto (Zn),"< 0,007",mg/L
+019/26,2026-02-13,2026-01-28,10:00,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Temperatura,"20,00",°C
+019/26,2026-02-13,2026-01-28,10:00,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,pH,"7,69",a 25 °C
+019/26,2026-02-13,2026-01-28,10:00,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Conductividad,"1768,0",µS/cm a 25 °C
+019/26,2026-02-13,2026-01-28,10:00,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Oxígeno disuelto (mg/L),"7,93",mg/L
+019/26,2026-02-13,2026-01-28,10:00,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Oxígeno disuelto (% Sat),"88,6",% Sat
+019/26,2026-02-13,2026-01-28,10:00,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Turbiedad,"63,9",NTU
+019/26,2026-02-13,2026-01-28,10:00,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Alcalinidad total,"183,0",
+019/26,2026-02-13,2026-01-28,10:00,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Iones mayores,Cloruro (Cl⁻),"218,9",mg/L
+019/26,2026-02-13,2026-01-28,10:00,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Iones mayores,Sulfato (SO₄²⁻),"406,4",mg/L
+019/26,2026-02-13,2026-01-28,10:00,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"< 0,080",mg/L
+019/26,2026-02-13,2026-01-28,10:00,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,615",mg/L
+019/26,2026-02-13,2026-01-28,10:00,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+019/26,2026-02-13,2026-01-28,10:00,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+019/26,2026-02-13,2026-01-28,10:00,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides disueltos,Zinc disuelto (Zn),"< 0,007",mg/L
+019/26,2026-02-13,2026-01-28,10:51,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Temperatura,"19,40",°C
+019/26,2026-02-13,2026-01-28,10:51,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,pH,"8,02",a 25 °C
+019/26,2026-02-13,2026-01-28,10:51,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Conductividad,"1422,0",µS/cm a 25 °C
+019/26,2026-02-13,2026-01-28,10:51,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Oxígeno disuelto (mg/L),"8,51",mg/L
+019/26,2026-02-13,2026-01-28,10:51,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Oxígeno disuelto (% Sat),"96,0",% Sat
+019/26,2026-02-13,2026-01-28,10:51,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Turbiedad,"197,2",NTU
+019/26,2026-02-13,2026-01-28,10:51,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Alcalinidad total,"170,0",
+019/26,2026-02-13,2026-01-28,10:51,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Iones mayores,Cloruro (Cl⁻),"149,7",mg/L
+019/26,2026-02-13,2026-01-28,10:51,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Iones mayores,Sulfato (SO₄²⁻),"383,7",mg/L
+019/26,2026-02-13,2026-01-28,10:51,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"2,901",mg/L
+019/26,2026-02-13,2026-01-28,10:51,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,061",mg/L
+019/26,2026-02-13,2026-01-28,10:51,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+019/26,2026-02-13,2026-01-28,10:51,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+019/26,2026-02-13,2026-01-28,10:51,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides disueltos,Zinc disuelto (Zn),"< 0,007",mg/L
+025/26,2026-02-20,2026-02-05,11:45,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Temperatura,"11,40",°C
+025/26,2026-02-20,2026-02-05,11:45,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,pH,"8,21",a 25 °C
+025/26,2026-02-20,2026-02-05,11:45,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Conductividad,"1805,0",µS/cm a 25 °C
+025/26,2026-02-20,2026-02-05,11:45,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Oxígeno disuelto (mg/L),"8,94",mg/L
+025/26,2026-02-20,2026-02-05,11:45,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Oxígeno disuelto (% Sat),"96,8",% Sat
+025/26,2026-02-20,2026-02-05,11:45,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Turbiedad,"98,6",NTU
+025/26,2026-02-20,2026-02-05,11:45,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Alcalinidad total,"97,0",
+025/26,2026-02-20,2026-02-05,11:45,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Iones mayores,Cloruro (Cl⁻),"292,0",mg/L
+025/26,2026-02-20,2026-02-05,11:45,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+025/26,2026-02-20,2026-02-05,11:45,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+025/26,2026-02-20,2026-02-05,11:45,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides totales,Zinc (Zn),"0,038",mg/L
+025/26,2026-02-20,2026-02-05,11:45,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Otros,SO4,"389,5",
+025/26,2026-02-20,2026-02-05,11:45,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Otros,N-(NO3 ),"0,204",
+025/26,2026-02-20,2026-02-05,11:45,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Otros,P-PO4,"< 0,008",
+025/26,2026-02-20,2026-02-05,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Temperatura,"15,40",°C
+025/26,2026-02-20,2026-02-05,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,pH,"8,22",a 25 °C
+025/26,2026-02-20,2026-02-05,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Conductividad,"1348,0",µS/cm a 25 °C
+025/26,2026-02-20,2026-02-05,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Oxígeno disuelto (mg/L),"9,11",mg/L
+025/26,2026-02-20,2026-02-05,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Oxígeno disuelto (% Sat),"97,9",% Sat
+025/26,2026-02-20,2026-02-05,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Turbiedad,"270,8",NTU
+025/26,2026-02-20,2026-02-05,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Alcalinidad total,"107,0",
+025/26,2026-02-20,2026-02-05,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Iones mayores,Cloruro (Cl⁻),"161,7",mg/L
+025/26,2026-02-20,2026-02-05,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+025/26,2026-02-20,2026-02-05,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+025/26,2026-02-20,2026-02-05,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides totales,Zinc (Zn),"0,046",mg/L
+025/26,2026-02-20,2026-02-05,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Otros,SO4,"338,5",
+025/26,2026-02-20,2026-02-05,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Otros,N-(NO3 ),"0,325",
+025/26,2026-02-20,2026-02-05,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Otros,P-PO4,"< 0,008",
+025/26,2026-02-20,2026-02-05,10:40,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Temperatura,"12,50",°C
+025/26,2026-02-20,2026-02-05,10:40,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,pH,"8,28",a 25 °C
+025/26,2026-02-20,2026-02-05,10:40,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Conductividad,"1495,0",µS/cm a 25 °C
+025/26,2026-02-20,2026-02-05,10:40,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Oxígeno disuelto (mg/L),"9,23",mg/L
+025/26,2026-02-20,2026-02-05,10:40,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Oxígeno disuelto (% Sat),"97,5",% Sat
+025/26,2026-02-20,2026-02-05,10:40,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Turbiedad,"85,0",NTU
+025/26,2026-02-20,2026-02-05,10:40,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Alcalinidad total,"100,0",
+025/26,2026-02-20,2026-02-05,10:40,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Iones mayores,Cloruro (Cl⁻),"192,6",mg/L
+025/26,2026-02-20,2026-02-05,10:40,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+025/26,2026-02-20,2026-02-05,10:40,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+025/26,2026-02-20,2026-02-05,10:40,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides totales,Zinc (Zn),"0,028",mg/L
+025/26,2026-02-20,2026-02-05,10:40,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Otros,SO4,"399,8",
+025/26,2026-02-20,2026-02-05,10:40,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Otros,N-(NO3 ),"0,219",
+025/26,2026-02-20,2026-02-05,10:40,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Otros,P-PO4,"< 0,008",
+037/26,2026-03-26,2026-02-19,10:25,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Temperatura,"18,30",°C
+037/26,2026-03-26,2026-02-19,10:25,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,pH,"8,38",a 25 °C
+037/26,2026-03-26,2026-02-19,10:25,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Conductividad,"1537,0",µS/cm a 25 °C
+037/26,2026-03-26,2026-02-19,10:25,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Oxígeno disuelto (mg/L),"12,80",mg/L
+037/26,2026-03-26,2026-02-19,10:25,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Oxígeno disuelto (% Sat),"141,8",% Sat
+037/26,2026-03-26,2026-02-19,10:25,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Turbiedad,"3,7",NTU
+037/26,2026-03-26,2026-02-19,10:25,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Alcalinidad total,"180,0",
+037/26,2026-03-26,2026-02-19,10:25,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Iones mayores,Cloruro (Cl⁻),"192,6",mg/L
+037/26,2026-03-26,2026-02-19,10:25,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Iones mayores,Sulfato (SO₄²⁻),"502,9",mg/L
+037/26,2026-03-26,2026-02-19,10:25,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"7,863",mg/L
+037/26,2026-03-26,2026-02-19,10:25,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,138",mg/L
+037/26,2026-03-26,2026-02-19,10:25,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+037/26,2026-03-26,2026-02-19,10:25,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+037/26,2026-03-26,2026-02-19,10:25,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides disueltos,Zinc disuelto (Zn),"< 0,007",mg/L
+037/26,2026-03-26,2026-02-19,12:00,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Temperatura,"18,00",°C
+037/26,2026-03-26,2026-02-19,12:00,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,pH,"7,87",a 25 °C
+037/26,2026-03-26,2026-02-19,12:00,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Conductividad,"1552,0",µS/cm a 25 °C
+037/26,2026-03-26,2026-02-19,12:00,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Oxígeno disuelto (mg/L),"8,15",mg/L
+037/26,2026-03-26,2026-02-19,12:00,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Oxígeno disuelto (% Sat),"90,3",% Sat
+037/26,2026-03-26,2026-02-19,12:00,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Turbiedad,"35,3",NTU
+037/26,2026-03-26,2026-02-19,12:00,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Alcalinidad total,"187,0",
+037/26,2026-03-26,2026-02-19,12:00,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Iones mayores,Cloruro (Cl⁻),"165,4",mg/L
+037/26,2026-03-26,2026-02-19,12:00,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Iones mayores,Sulfato (SO₄²⁻),"225,3",mg/L
+037/26,2026-03-26,2026-02-19,12:00,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"4,316",mg/L
+037/26,2026-03-26,2026-02-19,12:00,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,115",mg/L
+037/26,2026-03-26,2026-02-19,12:00,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+037/26,2026-03-26,2026-02-19,12:00,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+037/26,2026-03-26,2026-02-19,12:00,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides disueltos,Zinc disuelto (Zn),"< 0,007",mg/L
+037/26,2026-03-26,2026-02-19,11:05,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Temperatura,"18,20",°C
+037/26,2026-03-26,2026-02-19,11:05,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,pH,"8,15",a 25 °C
+037/26,2026-03-26,2026-02-19,11:05,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Conductividad,"1450,0",µS/cm a 25 °C
+037/26,2026-03-26,2026-02-19,11:05,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Oxígeno disuelto (mg/L),"10,44",mg/L
+037/26,2026-03-26,2026-02-19,11:05,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Oxígeno disuelto (% Sat),"115,6",% Sat
+037/26,2026-03-26,2026-02-19,11:05,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Turbiedad,"32,2",NTU
+037/26,2026-03-26,2026-02-19,11:05,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Alcalinidad total,"149,0",
+037/26,2026-03-26,2026-02-19,11:05,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Iones mayores,Cloruro (Cl⁻),"162,7",mg/L
+037/26,2026-03-26,2026-02-19,11:05,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Iones mayores,Sulfato (SO₄²⁻),"370,4",mg/L
+037/26,2026-03-26,2026-02-19,11:05,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"2,441",mg/L
+037/26,2026-03-26,2026-02-19,11:05,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,029",mg/L
+037/26,2026-03-26,2026-02-19,11:05,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+037/26,2026-03-26,2026-02-19,11:05,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+037/26,2026-03-26,2026-02-19,11:05,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides disueltos,Zinc disuelto (Zn),"< 0,007",mg/L
+055/26,2026-04-08,2026-02-26,13:30,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Temperatura,"19,80",°C
+055/26,2026-04-08,2026-02-26,13:30,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,pH,"7,84",a 25 °C
+055/26,2026-04-08,2026-02-26,13:30,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Conductividad,"1914,0",µS/cm a 25 °C
+055/26,2026-04-08,2026-02-26,13:30,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Oxígeno disuelto (mg/L),"7,53",mg/L
+055/26,2026-04-08,2026-02-26,13:30,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Oxígeno disuelto (% Sat),"84,1",% Sat
+055/26,2026-04-08,2026-02-26,13:30,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Turbiedad,"25,0",NTU
+055/26,2026-04-08,2026-02-26,13:30,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Alcalinidad total,"195,0",
+055/26,2026-04-08,2026-02-26,13:30,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Iones mayores,Cloruro (Cl⁻),"249,0",mg/L
+055/26,2026-04-08,2026-02-26,13:30,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+055/26,2026-04-08,2026-02-26,13:30,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+055/26,2026-04-08,2026-02-26,13:30,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides disueltos,Zinc disuelto (Zn),"< 0,007",mg/L
+055/26,2026-04-08,2026-02-26,13:30,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Otros,SO4,"396,8",
+055/26,2026-04-08,2026-02-26,13:30,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Otros,N-(NO3 ),"11,077",
+055/26,2026-04-08,2026-02-26,13:30,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Otros,P-PO4,"0,960",
+055/26,2026-04-08,2026-02-26,12:30,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Temperatura,"20,30",°C
+055/26,2026-04-08,2026-02-26,12:30,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,pH,"8,51",a 25 °C
+055/26,2026-04-08,2026-02-26,12:30,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Conductividad,"1717,0",µS/cm a 25 °C
+055/26,2026-04-08,2026-02-26,12:30,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Oxígeno disuelto (mg/L),"12,91",mg/L
+055/26,2026-04-08,2026-02-26,12:30,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Oxígeno disuelto (% Sat),"144,1",% Sat
+055/26,2026-04-08,2026-02-26,12:30,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Turbiedad,"30,1",NTU
+055/26,2026-04-08,2026-02-26,12:30,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Alcalinidad total,"175,0",
+055/26,2026-04-08,2026-02-26,12:30,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Iones mayores,Cloruro (Cl⁻),"216,1",mg/L
+055/26,2026-04-08,2026-02-26,12:30,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+055/26,2026-04-08,2026-02-26,12:30,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+055/26,2026-04-08,2026-02-26,12:30,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides disueltos,Zinc disuelto (Zn),"< 0,007",mg/L
+055/26,2026-04-08,2026-02-26,12:30,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Otros,SO4,"407,3",
+055/26,2026-04-08,2026-02-26,12:30,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Otros,N-(NO3 ),"5,514",
+055/26,2026-04-08,2026-02-26,12:30,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Otros,P-PO4,"0,339",
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Parámetros de terreno,Temperatura,"6,70",°C
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Parámetros de terreno,pH,"7,50",a 25 °C
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Parámetros de terreno,Conductividad,"852,0",µS/cm a 25 °C
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,65",mg/L
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Parámetros de terreno,Oxígeno disuelto (% Sat),"94,5",% Sat
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Parámetros de terreno,Turbiedad,"3,9",NTU
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Parámetros de terreno,Alcalinidad total,"42,0",
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Iones mayores,Calcio (Ca²⁺),"110,00",mg/L
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Iones mayores,Magnesio (Mg²⁺),"29,20",mg/L
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Iones mayores,Cloruro (Cl⁻),"58,7",mg/L
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Iones mayores,Sulfato (SO₄²⁻),"337,8",mg/L
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,716",mg/L
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"< 0,008",mg/L
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Metales y metaloides totales,Cobre (Cu),"0,357",mg/L
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Metales y metaloides totales,Arsénico (As),"0,010",mg/L
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Metales y metaloides totales,Hierro (Fe),"0,316",mg/L
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Metales y metaloides totales,Níquel (Ni),"0,025",mg/L
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Metales y metaloides totales,Zinc (Zn),"0,953",mg/L
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Metales y metaloides disueltos,Níquel disuelto,"0,025",mg/L
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+141/26,2026-07-13,2026-04-27,10:35,FRA OBS - RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Metales y metaloides disueltos,Zinc disuelto,"0,935",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Parámetros de terreno,Temperatura,"4,30",°C
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Parámetros de terreno,pH,"4,99",a 25 °C
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Parámetros de terreno,Conductividad,"370,1",µS/cm a 25 °C
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,97",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Parámetros de terreno,Oxígeno disuelto (% Sat),"89,3",% Sat
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Parámetros de terreno,Turbiedad,"9,5",NTU
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Parámetros de terreno,Alcalinidad total,"4,0",
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Iones mayores,Calcio (Ca²⁺),"103,00",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Iones mayores,Magnesio (Mg²⁺),"14,50",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Iones mayores,Cloruro (Cl⁻),"12,8",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Iones mayores,Sulfato (SO₄²⁻),"367,1",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,676",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"< 0,008",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides totales,Cobre (Cu),"8,710",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides totales,Arsénico (As),"0,003",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides totales,Hierro (Fe),"0,474",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides totales,Níquel (Ni),"0,035",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides totales,Zinc (Zn),"0,378",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides disueltos,Níquel disuelto,"0,035",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+141/26,2026-07-13,2026-04-27,11:00,EYL OBS - ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides disueltos,Zinc disuelto,"0,378",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Parámetros de terreno,Temperatura,"7,30",°C
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Parámetros de terreno,pH,"7,73",a 25 °C
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Parámetros de terreno,Conductividad,"199,8",µS/cm a 25 °C
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Parámetros de terreno,Oxígeno disuelto (mg/L),"10,47",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Parámetros de terreno,Oxígeno disuelto (% Sat),"99,0",% Sat
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Parámetros de terreno,Turbiedad,"2,8",NTU
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Parámetros de terreno,Alcalinidad total,"74,0",
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Iones mayores,Calcio (Ca²⁺),"28,50",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Iones mayores,Magnesio (Mg²⁺),"2,88",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Iones mayores,Cloruro (Cl⁻),"4,6",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Iones mayores,Sulfato (SO₄²⁻),"20,9",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,530",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"< 0,008",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides totales,Cobre (Cu),"< 0,007",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides totales,Arsénico (As),"0,003",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides totales,Hierro (Fe),"0,107",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides totales,Zinc (Zn),"0,008",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+141/26,2026-07-13,2026-04-27,11:30,MOL OBS - RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Parámetros de terreno,Temperatura,"10,10",°C
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Parámetros de terreno,pH,"7,88",a 25 °C
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Parámetros de terreno,Conductividad,"335,7",µS/cm a 25 °C
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,69",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Parámetros de terreno,Oxígeno disuelto (% Sat),"96,8",% Sat
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Parámetros de terreno,Turbiedad,"14,3",NTU
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Parámetros de terreno,Alcalinidad total,"52,0",
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Iones mayores,Calcio (Ca²⁺),"45,30",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Iones mayores,Magnesio (Mg²⁺),"7,51",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Iones mayores,Cloruro (Cl⁻),"1,6",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Iones mayores,Sulfato (SO₄²⁻),"114,5",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,590",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,009",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Metales y metaloides totales,Cobre (Cu),"0,010",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Metales y metaloides totales,Arsénico (As),"0,016",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Metales y metaloides totales,Hierro (Fe),"0,381",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Metales y metaloides totales,Zinc (Zn),"0,020",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+141/26,2026-07-13,2026-04-27,12:55,EA OBS - ESTERO DEL ARRAYAN EN LA MONTOSA,Metales y metaloides disueltos,Zinc disuelto,"0,007",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Parámetros de terreno,Temperatura,"11,40",°C
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Parámetros de terreno,pH,"6,14",a 25 °C
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Parámetros de terreno,Conductividad,"1,2",µS/cm a 25 °C
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,22",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Parámetros de terreno,Oxígeno disuelto (% Sat),"95,8",% Sat
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Parámetros de terreno,Turbiedad,"23,9",NTU
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Parámetros de terreno,Alcalinidad total,"96,0",
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Iones mayores,Calcio (Ca²⁺),"31,20",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Iones mayores,Magnesio (Mg²⁺),"4,65",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Iones mayores,Cloruro (Cl⁻),"1,0",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Iones mayores,Sulfato (SO₄²⁻),"19,5",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,912",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,055",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides totales,Cobre (Cu),"0,008",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides totales,Arsénico (As),"0,003",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides totales,Hierro (Fe),"0,343",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides totales,Zinc (Zn),"< 0,007",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+141/26,2026-07-13,2026-04-27,12:00,MZ-1 OBS - ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Temperatura,"5,60",°C
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,pH,"7,48",a 25 °C
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Conductividad,"393,1",µS/cm a 25 °C
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Oxígeno disuelto (mg/L),"11,03",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Oxígeno disuelto (% Sat),"98,3",% Sat
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Turbiedad,"9,8",NTU
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Alcalinidad total,"19,0",
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Iones mayores,Calcio (Ca²⁺),"53,00",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Iones mayores,Magnesio (Mg²⁺),"8,03",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Iones mayores,Cloruro (Cl⁻),"12,7",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Iones mayores,Sulfato (SO₄²⁻),"124,9",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,663",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"< 0,008",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Cobre (Cu),"1,540",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Arsénico (As),"0,003",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Hierro (Fe),"0,095",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Níquel (Ni),"0,010",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Zinc (Zn),"0,154",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Níquel disuelto,"0,010",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+167/26,2026-08-11,2026-05-25,09:40,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Zinc disuelto,"0,126",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Parámetros de terreno,Temperatura,"8,40",°C
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Parámetros de terreno,pH,"8,12",a 25 °C
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Parámetros de terreno,Conductividad,"1829,0",µS/cm a 25 °C
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Parámetros de terreno,Oxígeno disuelto (mg/L),"11,32",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Parámetros de terreno,Oxígeno disuelto (% Sat),"102,1",% Sat
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Parámetros de terreno,Turbiedad,"19,8",NTU
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Parámetros de terreno,Alcalinidad total,"182,0",
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Iones mayores,Calcio (Ca²⁺),"174,00",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Iones mayores,Magnesio (Mg²⁺),"25,50",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Iones mayores,Cloruro (Cl⁻),"238,4",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Iones mayores,Sulfato (SO₄²⁻),"442,9",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"2,277",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,431",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Metales y metaloides totales,Cobre (Cu),"0,019",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Metales y metaloides totales,Arsénico (As),"0,007",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Metales y metaloides totales,Hierro (Fe),"0,850",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Metales y metaloides totales,Zinc (Zn),"0,014",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+167/26,2026-08-11,2026-05-25,10:30,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Metales y metaloides disueltos,Zinc disuelto,"0,010",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Parámetros de terreno,Temperatura,"11,20",°C
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Parámetros de terreno,pH,"7,68",a 25 °C
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Parámetros de terreno,Conductividad,"363,5",µS/cm a 25 °C
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Parámetros de terreno,Oxígeno disuelto (mg/L),"9,69",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Parámetros de terreno,Oxígeno disuelto (% Sat),"90,5",% Sat
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Parámetros de terreno,Turbiedad,"2,3",NTU
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Parámetros de terreno,Alcalinidad total,"119,0",
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Iones mayores,Calcio (Ca²⁺),"36,90",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Iones mayores,Magnesio (Mg²⁺),"14,50",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Iones mayores,Cloruro (Cl⁻),"1,3",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Iones mayores,Sulfato (SO₄²⁻),"51,2",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"1,229",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"< 0,008",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Metales y metaloides totales,Cobre (Cu),"< 0,007",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Metales y metaloides totales,Arsénico (As),"< 0,001",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Metales y metaloides totales,Hierro (Fe),"0,059",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Metales y metaloides totales,Zinc (Zn),"< 0,007",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+167/26,2026-08-11,2026-05-25,11:30,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Parámetros de terreno,Temperatura,"8,60",°C
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Parámetros de terreno,pH,"7,95",a 25 °C
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Parámetros de terreno,Conductividad,"1787,0",µS/cm a 25 °C
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Parámetros de terreno,Oxígeno disuelto (mg/L),"10,85",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Parámetros de terreno,Oxígeno disuelto (% Sat),"98,9",% Sat
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Parámetros de terreno,Turbiedad,"14,5",NTU
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Parámetros de terreno,Alcalinidad total,"144,0",
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Iones mayores,Calcio (Ca²⁺),"181,00",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Iones mayores,Magnesio (Mg²⁺),"23,40",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Iones mayores,Cloruro (Cl⁻),"235,7",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Iones mayores,Sulfato (SO₄²⁻),"465,8",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"1,956",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,274",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Metales y metaloides totales,Cobre (Cu),"0,019",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Metales y metaloides totales,Arsénico (As),"0,009",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Metales y metaloides totales,Hierro (Fe),"0,686",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Metales y metaloides totales,Zinc (Zn),"0,011",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+168/26,2026-07-15,2026-05-25,13:00,MP-2.2 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ESTERO COLINA,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Temperatura,"7,70",°C
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,pH,"8,26",a 25 °C
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Conductividad,"2673,0",µS/cm a 25 °C
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,72",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Oxígeno disuelto (% Sat),"96,6",% Sat
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Turbiedad,"29,7",NTU
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Alcalinidad total,"105,0",
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Iones mayores,Calcio (Ca²⁺),"202,00",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Iones mayores,Magnesio (Mg²⁺),"19,50",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Iones mayores,Cloruro (Cl⁻),"573,6",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Iones mayores,Sulfato (SO₄²⁻),"420,8",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,185",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"< 0,008",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides totales,Arsénico (As) · SM 3120B,"0,032",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides totales,Cobre (Cu),"0,007",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides totales,Arsénico (As),***,mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides totales,Hierro (Fe),"1,740",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides totales,Zinc (Zn),"0,016",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+179/26,2026-07-23,2026-05-28,11:55,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Temperatura,"9,00",°C
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,pH,"8,17",a 25 °C
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Conductividad,"1867,0",µS/cm a 25 °C
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Oxígeno disuelto (mg/L),"10,47",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Oxígeno disuelto (% Sat),"97,4",% Sat
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Turbiedad,"467,3",NTU
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Alcalinidad total,*,
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Iones mayores,Calcio (Ca²⁺),"210,00",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Iones mayores,Magnesio (Mg²⁺),"23,00",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Iones mayores,Cloruro (Cl⁻),"289,5",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Iones mayores,Sulfato (SO₄²⁻),"445,1",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,416",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,010",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides totales,Arsénico (As) · SM 3120B,**,mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides totales,Cobre (Cu),"0,036",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides totales,Arsénico (As),"0,026",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides totales,Hierro (Fe),"7,560",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides totales,Zinc (Zn),"0,042",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+179/26,2026-07-23,2026-05-28,10:00,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Temperatura,"8,30",°C
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,pH,"8,36",a 25 °C
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Conductividad,"2010,0",µS/cm a 25 °C
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Oxígeno disuelto (mg/L),"10,27",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Oxígeno disuelto (% Sat),"98,5",% Sat
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Turbiedad,"17,9",NTU
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Alcalinidad total,"112,0",
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Iones mayores,Calcio (Ca²⁺),"206,00",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Iones mayores,Magnesio (Mg²⁺),"19,00",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Iones mayores,Cloruro (Cl⁻),"327,4",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Iones mayores,Sulfato (SO₄²⁻),"440,3",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,180",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"< 0,008",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides totales,Arsénico (As) · SM 3120B,**,mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides totales,Cobre (Cu),"< 0,007",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides totales,Arsénico (As),"0,010",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides totales,Hierro (Fe),"1,090",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides totales,Zinc (Zn),"0,014",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+179/26,2026-07-23,2026-05-28,11:00,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Parámetros de terreno,Temperatura,"9,80",°C
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Parámetros de terreno,pH,"8,48",a 25 °C
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Parámetros de terreno,Conductividad,"1503,0",µS/cm a 25 °C
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,75",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Parámetros de terreno,Oxígeno disuelto (% Sat),"100,3",% Sat
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Parámetros de terreno,Turbiedad,"1,0",NTU
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Parámetros de terreno,Alcalinidad total,"192,0",
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Iones mayores,Calcio (Ca²⁺),"172,00",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Iones mayores,Magnesio (Mg²⁺),"19,10",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Iones mayores,Cloruro (Cl⁻),"207,3",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Iones mayores,Sulfato (SO₄²⁻),"290,4",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,165",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"< 0,008",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides totales,Cobre (Cu),"< 0,007",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides totales,Arsénico (As),"0,005",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides totales,Hierro (Fe),"0,066",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides totales,Zinc (Zn),"0,016",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+180/26,2026-07-23,2026-05-28,12:20,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Temperatura,"10,20",°C
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,pH,"8,31",a 25 °C
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Conductividad,"1184,0",µS/cm a 25 °C
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,57",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Oxígeno disuelto (% Sat),"98,8",% Sat
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Turbiedad,"1,2",NTU
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Alcalinidad total,"83,0",
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Iones mayores,Calcio (Ca²⁺),"201,00",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Iones mayores,Magnesio (Mg²⁺),"19,20",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Iones mayores,Cloruro (Cl⁻),"64,0",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Iones mayores,Sulfato (SO₄²⁻),"450,0",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"< 0,080",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"< 0,008",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Cobre (Cu),"< 0,007",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Arsénico (As),"0,003",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Hierro (Fe),"< 0,030",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Zinc (Zn),"< 0,007",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+180/26,2026-07-23,2026-05-28,12:43,YESO NSCA OBS- RÍO YESO ANTES JUNTA RÍO MAIPO,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Temperatura,"16,40",°C
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,pH,"8,03",a 25 °C
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Conductividad,"1624,0",µS/cm a 25 °C
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Oxígeno disuelto (mg/L),"8,78",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Oxígeno disuelto (% Sat),"93,2",% Sat
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Turbiedad,"2,5",NTU
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Alcalinidad total,"170,0",
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Iones mayores,Calcio (Ca²⁺),"199,00",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Iones mayores,Magnesio (Mg²⁺),"25,80",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Iones mayores,Cloruro (Cl⁻),"208,7",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Iones mayores,Sulfato (SO₄²⁻),"328,7",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"11,249",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,738",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides totales,Cobre (Cu),"0,008",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides totales,Arsénico (As),"0,003",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides totales,Hierro (Fe),"0,065",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides totales,Zinc (Zn),"0,013",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+196/26,2026-07-24,2026-06-04,12:50,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides disueltos,Zinc disuelto,"0,009",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Temperatura,"11,70",°C
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,pH,"6,56",a 25 °C
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Conductividad,"13,1",µS/cm a 25 °C
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Oxígeno disuelto (mg/L),"10,47",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Oxígeno disuelto (% Sat),"97,7",% Sat
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Turbiedad,"10,8",NTU
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Alcalinidad total,"159,0",
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Iones mayores,Calcio (Ca²⁺),"209,00",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Iones mayores,Magnesio (Mg²⁺),"35,60",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Iones mayores,Cloruro (Cl⁻),"278,6",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Iones mayores,Sulfato (SO₄²⁻),"377,9",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"14,950",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"1,228",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides totales,Cobre (Cu),"0,009",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides totales,Arsénico (As),"0,004",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides totales,Hierro (Fe),"0,311",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides totales,Zinc (Zn),"0,012",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+196/26,2026-07-24,2026-06-04,09:45,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides disueltos,Zinc disuelto,"0,010",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Temperatura,"13,50",°C
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,pH,"8,18",a 25 °C
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Conductividad,"1675,0",µS/cm a 25 °C
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Oxígeno disuelto (mg/L),"9,88",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Oxígeno disuelto (% Sat),"99,0",% Sat
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Turbiedad,"102,7",NTU
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Alcalinidad total,"166,0",
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Iones mayores,Calcio (Ca²⁺),"203,00",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Iones mayores,Magnesio (Mg²⁺),"23,70",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Iones mayores,Cloruro (Cl⁻),"228,5",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Iones mayores,Sulfato (SO₄²⁻),"423,5",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"2,540",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,052",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides totales,Cobre (Cu),"0,014",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides totales,Arsénico (As),"0,012",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides totales,Hierro (Fe),"2,620",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides totales,Zinc (Zn),"0,016",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+196/26,2026-07-24,2026-06-04,13:30,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Temperatura,"12,60",°C
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,pH,"7,66",a 25 °C
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Conductividad,"1734,0",µS/cm a 25 °C
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Oxígeno disuelto (mg/L),"7,82",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Oxígeno disuelto (% Sat),"74,1",% Sat
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Turbiedad,"30,7",NTU
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Alcalinidad total,"155,0",
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Iones mayores,Calcio (Ca²⁺),"214,00",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Iones mayores,Magnesio (Mg²⁺),"30,60",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Iones mayores,Cloruro (Cl⁻),"227,5",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Iones mayores,Sulfato (SO₄²⁻),"423,5",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"10,449",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,465",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides totales,Cobre (Cu),"< 0,007",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides totales,Arsénico (As),"0,005",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides totales,Hierro (Fe),"0,406",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides totales,Zinc (Zn),"0,010",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+196/26,2026-07-24,2026-06-04,10:40,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides disueltos,Zinc disuelto,"0,007",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Temperatura,"12,70",°C
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,pH,"7,66",a 25 °C
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Conductividad,"1461,0",µS/cm a 25 °C
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Oxígeno disuelto (mg/L),"9,13",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Oxígeno disuelto (% Sat),"98,2",% Sat
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Turbiedad,"14,7",NTU
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Alcalinidad total,"171,0",
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Iones mayores,Calcio (Ca²⁺),"188,00",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Iones mayores,Magnesio (Mg²⁺),"26,20",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Iones mayores,Cloruro (Cl⁻),"170,4",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Iones mayores,Sulfato (SO₄²⁻),"387,6",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"3,999",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,121",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides totales,Cobre (Cu),"< 0,007",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides totales,Arsénico (As),"0,005",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides totales,Hierro (Fe),"0,281",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides totales,Zinc (Zn),"< 0,007",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+207/26,2026-07-24,2026-06-16,10:10,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Parámetros de terreno,Temperatura,"10,80",°C
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Parámetros de terreno,pH,"8,09",a 25 °C
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Parámetros de terreno,Conductividad,"210,0",µS/cm a 25 °C
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,90",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Parámetros de terreno,Oxígeno disuelto (% Sat),"97,8",% Sat
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Parámetros de terreno,Turbiedad,"0,8",NTU
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Parámetros de terreno,Alcalinidad total,"76,0",
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Iones mayores,Calcio (Ca²⁺),"26,10",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Iones mayores,Magnesio (Mg²⁺),"2,87",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Iones mayores,Cloruro (Cl⁻),"1,1",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Iones mayores,Sulfato (SO₄²⁻),"29,5",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,358",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,010",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Metales y metaloides totales,Cobre (Cu),"< 0,007",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Metales y metaloides totales,Arsénico (As),"0,016",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Metales y metaloides totales,Hierro (Fe),"< 0,030",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Metales y metaloides totales,Zinc (Zn),"< 0,007",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+208/26,2026-07-30,2026-06-16,11:55,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Parámetros de terreno,Temperatura,"13,50",°C
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Parámetros de terreno,pH,"7,38",a 25 °C
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Parámetros de terreno,Conductividad,"584,0",µS/cm a 25 °C
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,03",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Parámetros de terreno,Oxígeno disuelto (% Sat),"89,9",% Sat
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Parámetros de terreno,Turbiedad,"1,7",NTU
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Parámetros de terreno,Alcalinidad total,"135,0",
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Iones mayores,Calcio (Ca²⁺),"68,50",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Iones mayores,Magnesio (Mg²⁺),"17,70",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Iones mayores,Cloruro (Cl⁻),"35,7",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Iones mayores,Sulfato (SO₄²⁻),"88,3",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"3,046",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,019",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Metales y metaloides totales,Cobre (Cu),"< 0,007",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Metales y metaloides totales,Arsénico (As),"0,002",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Metales y metaloides totales,Hierro (Fe),"0,040",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Metales y metaloides totales,Zinc (Zn),"< 0,007",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+208/26,2026-07-30,2026-06-16,10:45,AN-1 NSCA OBS- RÍO ANGOSTURA AGUAS ARRIBA DE PUENTE CHAMPA,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Temperatura,"8,60",°C
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,pH,"8,27",a 25 °C
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Conductividad,"2001,0",µS/cm a 25 °C
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Oxígeno disuelto (mg/L),"10,65",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Oxígeno disuelto (% Sat),"99,4",% Sat
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Turbiedad,"21,2",NTU
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Alcalinidad total,"156,0",
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Iones mayores,Calcio (Ca²⁺),"221,00",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Iones mayores,Magnesio (Mg²⁺),"26,30",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Iones mayores,Cloruro (Cl⁻),"295,9",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Iones mayores,Sulfato (SO₄²⁻),"452,1",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"1,414",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,023",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Cobre (Cu),"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Arsénico (As),"0,005",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Hierro (Fe),"0,454",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Zinc (Zn),"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+219/26,2026-07-31,2026-06-17,10:55,CLAR-2 NSCA OBS- RÍO CLARILLO ANTES JUNTA RÍO MAIPO,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Parámetros de terreno,Temperatura,"8,80",°C
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Parámetros de terreno,pH,"8,26",a 25 °C
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Parámetros de terreno,Conductividad,"2029,0",µS/cm a 25 °C
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Parámetros de terreno,Oxígeno disuelto (mg/L),"10,23",mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Parámetros de terreno,Oxígeno disuelto (% Sat),"97,5",% Sat
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Parámetros de terreno,Turbiedad,"29,7",NTU
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Parámetros de terreno,Alcalinidad total,"123,0",
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Iones mayores,Calcio (Ca²⁺),"200,00",mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Iones mayores,Magnesio (Mg²⁺),"19,80",mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Iones mayores,Cloruro (Cl⁻),*,mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Iones mayores,Sulfato (SO₄²⁻),*,mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),*,mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),*,mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Metales y metaloides totales,Cobre (Cu),"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Metales y metaloides totales,Arsénico (As),"0,020",mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Metales y metaloides totales,Hierro (Fe),"0,727",mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Metales y metaloides totales,Zinc (Zn),"0,010",mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+219/26,2026-07-31,2026-06-17,11:25,MA-3 NSCA OBS- RÍO MAIPO ANTES DE CANAL SAN CARLOS,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Parámetros de terreno,Temperatura,"11,70",°C
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Parámetros de terreno,pH,"8,62",a 25 °C
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Parámetros de terreno,Conductividad,"579,0",µS/cm a 25 °C
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Parámetros de terreno,Oxígeno disuelto (mg/L),"10,15",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Parámetros de terreno,Oxígeno disuelto (% Sat),"102,4",% Sat
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Parámetros de terreno,Turbiedad,"4,6",NTU
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Parámetros de terreno,Alcalinidad total,"111,0",
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Iones mayores,Calcio (Ca²⁺),"69,30",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Iones mayores,Magnesio (Mg²⁺),"12,40",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Iones mayores,Cloruro (Cl⁻),"36,3",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Iones mayores,Sulfato (SO₄²⁻),"132,4",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"1,907",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,077",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Metales y metaloides totales,Cobre (Cu),"0,136",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Metales y metaloides totales,Arsénico (As),"0,014",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Metales y metaloides totales,Hierro (Fe),"0,691",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Metales y metaloides totales,Zinc (Zn),"0,019",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+219/26,2026-07-31,2026-06-17,12:30,MP-2.1 NSCA OBS- RIO MAPOCHO DESP DE JUNTA CON ESTERO HUALTATAS,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Parámetros de terreno,Temperatura,"14,40",°C
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Parámetros de terreno,pH,"7,65",a 25 °C
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Parámetros de terreno,Conductividad,"2170,0",µS/cm a 25 °C
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Parámetros de terreno,Oxígeno disuelto (mg/L),"7,98",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Parámetros de terreno,Oxígeno disuelto (% Sat),"81,6",% Sat
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Parámetros de terreno,Turbiedad,"33,0",NTU
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Parámetros de terreno,Alcalinidad total,"216,0",
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Iones mayores,Calcio (Ca²⁺),"183,00",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Iones mayores,Magnesio (Mg²⁺),"22,10",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Iones mayores,Cloruro (Cl⁻),"318,1",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Iones mayores,Sulfato (SO₄²⁻),"387,6",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"1,314",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"2,565",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Metales y metaloides totales,Cobre (Cu),"0,017",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Metales y metaloides totales,Arsénico (As),"0,005",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Metales y metaloides totales,Hierro (Fe),"0,830",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Metales y metaloides totales,Zinc (Zn),"0,031",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+219/26,2026-07-31,2026-06-17,10:05,MP-2.3 NSCA OBS- RÍO MAPOCHO DESPUES DE JUNTA CON ZANJON DE LA AGUADA,Metales y metaloides disueltos,Zinc disuelto,"0,025",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Parámetros de terreno,Temperatura,"7,80",°C
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Parámetros de terreno,pH,"8,25",a 25 °C
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Parámetros de terreno,Conductividad,"1970,0",µS/cm a 25 °C
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,65",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Parámetros de terreno,Oxígeno disuelto (% Sat),"96,7",% Sat
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Parámetros de terreno,Turbiedad,"11,1",NTU
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Parámetros de terreno,Alcalinidad total,"98,0",
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Iones mayores,Calcio (Ca²⁺),"130,00",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Iones mayores,Magnesio (Mg²⁺),"13,50",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Iones mayores,Cloruro (Cl⁻),"409,5",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Iones mayores,Sulfato (SO₄²⁻),"255,1",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,379",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,012",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Metales y metaloides totales,Cobre (Cu),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Metales y metaloides totales,Arsénico (As),"0,018",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Metales y metaloides totales,Hierro (Fe),"0,167",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Metales y metaloides totales,Zinc (Zn),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+222/26,2026-07-31,2026-06-18,09:55,OL NSCA OBS- RÍO OLIVARES ANTES JUNTA RÍO COLORADO,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Temperatura,"7,20",°C
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,pH,"8,45",a 25 °C
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Conductividad,"1283,0",µS/cm a 25 °C
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,85",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Oxígeno disuelto (% Sat),"97,5",% Sat
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Turbiedad,"12,4",NTU
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Parámetros de terreno,Alcalinidad total,"120,0",
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Iones mayores,Calcio (Ca²⁺),"83,00",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Iones mayores,Magnesio (Mg²⁺),"16,10",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Iones mayores,Cloruro (Cl⁻),"258,9",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Iones mayores,Sulfato (SO₄²⁻),"112,2",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,707",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"< 0,008",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Cobre (Cu),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Arsénico (As),"0,004",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Hierro (Fe),"0,225",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Metales y metaloides totales,Zinc (Zn),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+222/26,2026-07-31,2026-06-18,10:05,COL-2 NSCA OBS- RÍO COLORADO ANTES JUNTA RÍO MAIPO,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Parámetros de terreno,Temperatura,"9,50",°C
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Parámetros de terreno,pH,"8,15",a 25 °C
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Parámetros de terreno,Conductividad,"1436,0",µS/cm a 25 °C
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Parámetros de terreno,Oxígeno disuelto (mg/L),"10,56",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Parámetros de terreno,Oxígeno disuelto (% Sat),"102,5",% Sat
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Parámetros de terreno,Turbiedad,"6,1",NTU
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Parámetros de terreno,Alcalinidad total,"106,0",
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Iones mayores,Calcio (Ca²⁺),"117,00",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Iones mayores,Magnesio (Mg²⁺),"14,60",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Iones mayores,Cloruro (Cl⁻),"267,0",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Iones mayores,Sulfato (SO₄²⁻),"219,6",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,483",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,010",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides totales,Cobre (Cu),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides totales,Arsénico (As),"0,011",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides totales,Hierro (Fe),"0,081",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides totales,Zinc (Zn),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+222/26,2026-07-31,2026-06-18,11:05,VOL NSCA OBS- RÍO VOLCÁN ANTES DE RÍO MAIPO,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Parámetros de terreno,Temperatura,"9,30",°C
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Parámetros de terreno,pH,"8,13",a 25 °C
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Parámetros de terreno,Conductividad,"1788,0",µS/cm a 25 °C
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Parámetros de terreno,Oxígeno disuelto (mg/L),"10,79",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Parámetros de terreno,Oxígeno disuelto (% Sat),"102,9",% Sat
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Parámetros de terreno,Turbiedad,"12,0",NTU
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Parámetros de terreno,Alcalinidad total,"115,0",
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Iones mayores,Calcio (Ca²⁺),"208,00",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Iones mayores,Magnesio (Mg²⁺),"21,20",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Iones mayores,Cloruro (Cl⁻),"260,0",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Iones mayores,Sulfato (SO₄²⁻),"430,6",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,334",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,012",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Metales y metaloides totales,Cobre (Cu),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Metales y metaloides totales,Arsénico (As),"0,016",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Metales y metaloides totales,Hierro (Fe),"0,561",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Metales y metaloides totales,Zinc (Zn),"0,008",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+222/26,2026-07-31,2026-06-18,11:55,MA-2 NSCA OBS- RÍO MAIPO DESPUES DE ESTERO MANZANITO,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Parámetros de terreno,Temperatura,"11,30",°C
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Parámetros de terreno,pH,"8,17",a 25 °C
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Parámetros de terreno,Conductividad,"251,0",µS/cm a 25 °C
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Parámetros de terreno,Oxígeno disuelto (mg/L),"10,01",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Parámetros de terreno,Oxígeno disuelto (% Sat),"100,3",% Sat
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Parámetros de terreno,Turbiedad,"1,6",NTU
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Parámetros de terreno,Alcalinidad total,"46,0",
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Iones mayores,Calcio (Ca²⁺),"29,20",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Iones mayores,Magnesio (Mg²⁺),"4,80",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Iones mayores,Cloruro (Cl⁻),"1,2",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Iones mayores,Sulfato (SO₄²⁻),"67,8",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"< 0,080",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"< 0,008",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Metales y metaloides totales,Cobre (Cu),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Metales y metaloides totales,Arsénico (As),"0,002",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Metales y metaloides totales,Hierro (Fe),"0,075",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Metales y metaloides totales,Níquel (Ni),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Metales y metaloides totales,Zinc (Zn),"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+222/26,2026-07-31,2026-06-18,12:52,CLAR-1 NSCA OBS- RÍO CLARILLO ENTRE QUEBRADA ENCANADO Y QUEBRADA LA TINAJA,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+255/26,2026-09-04,2026-08-17,09:45,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Temperatura,"12,40",°C
+255/26,2026-09-04,2026-08-17,09:45,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,pH,"7,57",a 25 °C
+255/26,2026-09-04,2026-08-17,09:45,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Conductividad,"1149,0",µS/cm a 25 °C
+255/26,2026-09-04,2026-08-17,09:45,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Oxígeno disuelto (mg/L),"10,62",mg/L
+255/26,2026-09-04,2026-08-17,09:45,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Oxígeno disuelto (% Sat),"103,2",% Sat
+255/26,2026-09-04,2026-08-17,09:45,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Turbiedad,"98,8",NTU
+255/26,2026-09-04,2026-08-17,09:45,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Parámetros de terreno,Alcalinidad total,"126,0",
+255/26,2026-09-04,2026-08-17,09:45,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Iones mayores,Cloruro (Cl⁻),"142,0",mg/L
+255/26,2026-09-04,2026-08-17,09:45,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Iones mayores,Sulfato (SO₄²⁻),"177,3",mg/L
+255/26,2026-09-04,2026-08-17,09:45,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"3,104",mg/L
+255/26,2026-09-04,2026-08-17,09:45,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,761",mg/L
+255/26,2026-09-04,2026-08-17,09:45,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+255/26,2026-09-04,2026-08-17,09:45,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+255/26,2026-09-04,2026-08-17,09:45,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides disueltos,Plomo disuelto (Pb),"< 0,006",mg/L
+255/26,2026-09-04,2026-08-17,09:45,MP2 - NSCA C - RIO MAPOCHO EN EL MONTE,Metales y metaloides disueltos,Zinc disuelto (Zn),"0,007",mg/L
+255/26,2026-09-04,2026-08-17,11:01,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Temperatura,"11,70",°C
+255/26,2026-09-04,2026-08-17,11:01,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,pH,"7,84",a 25 °C
+255/26,2026-09-04,2026-08-17,11:01,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Conductividad,"670,0",µS/cm a 25 °C
+255/26,2026-09-04,2026-08-17,11:01,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Oxígeno disuelto (mg/L),"9,79",mg/L
+255/26,2026-09-04,2026-08-17,11:01,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Oxígeno disuelto (% Sat),"93,2",% Sat
+255/26,2026-09-04,2026-08-17,11:01,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Turbiedad,"41,8",NTU
+255/26,2026-09-04,2026-08-17,11:01,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Parámetros de terreno,Alcalinidad total,"82,0",
+255/26,2026-09-04,2026-08-17,11:01,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Iones mayores,Cloruro (Cl⁻),"49,8",mg/L
+255/26,2026-09-04,2026-08-17,11:01,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Iones mayores,Sulfato (SO₄²⁻),"135,3",mg/L
+255/26,2026-09-04,2026-08-17,11:01,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"2,913",mg/L
+255/26,2026-09-04,2026-08-17,11:01,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,090",mg/L
+255/26,2026-09-04,2026-08-17,11:01,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+255/26,2026-09-04,2026-08-17,11:01,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+255/26,2026-09-04,2026-08-17,11:01,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides disueltos,Plomo disuelto (Pb),"< 0,006",mg/L
+255/26,2026-09-04,2026-08-17,11:01,"AN1- NSCA C, - RIO ANGOSTURA EN VALDIVIA DE PAINE",Metales y metaloides disueltos,Zinc disuelto (Zn),"< 0,007",mg/L
+255/26,2026-09-04,2026-08-17,10:20,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Temperatura,"10,60",°C
+255/26,2026-09-04,2026-08-17,10:20,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,pH,"7,77",a 25 °C
+255/26,2026-09-04,2026-08-17,10:20,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Conductividad,"977,0",µS/cm a 25 °C
+255/26,2026-09-04,2026-08-17,10:20,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Oxígeno disuelto (mg/L),"10,87",mg/L
+255/26,2026-09-04,2026-08-17,10:20,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Oxígeno disuelto (% Sat),"101,3",% Sat
+255/26,2026-09-04,2026-08-17,10:20,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Turbiedad,"40,8",NTU
+255/26,2026-09-04,2026-08-17,10:20,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Parámetros de terreno,Alcalinidad total,"91,0",
+255/26,2026-09-04,2026-08-17,10:20,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Iones mayores,Cloruro (Cl⁻),"128,6",mg/L
+255/26,2026-09-04,2026-08-17,10:20,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Iones mayores,Sulfato (SO₄²⁻),"185,8",mg/L
+255/26,2026-09-04,2026-08-17,10:20,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"1,897",mg/L
+255/26,2026-09-04,2026-08-17,10:20,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,047",mg/L
+255/26,2026-09-04,2026-08-17,10:20,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+255/26,2026-09-04,2026-08-17,10:20,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+255/26,2026-09-04,2026-08-17,10:20,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides disueltos,Plomo disuelto (Pb),"< 0,006",mg/L
+255/26,2026-09-04,2026-08-17,10:20,"MA4- NSCA C, - RIO MAIPO EN PUENTE NALTAHUA",Metales y metaloides disueltos,Zinc disuelto (Zn),"< 0,007",mg/L
+256/26,2026-09-15,2026-08-18,11:20,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Temperatura,"8,60",°C
+256/26,2026-09-15,2026-08-18,11:20,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,pH,"8,18",a 25 °C
+256/26,2026-09-15,2026-08-18,11:20,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Conductividad,"1008,0",µS/cm a 25 °C
+256/26,2026-09-15,2026-08-18,11:20,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,78",mg/L
+256/26,2026-09-15,2026-08-18,11:20,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Oxígeno disuelto (% Sat),"99,4",% Sat
+256/26,2026-09-15,2026-08-18,11:20,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Turbiedad,"7,3",NTU
+256/26,2026-09-15,2026-08-18,11:20,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Parámetros de terreno,Alcalinidad total,"84,0",
+256/26,2026-09-15,2026-08-18,11:20,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Iones mayores,Cloruro (Cl⁻),"156,3",mg/L
+256/26,2026-09-15,2026-08-18,11:20,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Iones mayores,Sulfato (SO₄²⁻),"132,2",mg/L
+256/26,2026-09-15,2026-08-18,11:20,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,325",mg/L
+256/26,2026-09-15,2026-08-18,11:20,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"< 0,008",mg/L
+256/26,2026-09-15,2026-08-18,11:20,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+256/26,2026-09-15,2026-08-18,11:20,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+256/26,2026-09-15,2026-08-18,11:20,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides disueltos,Plomo disuelto (Pb),"< 0,006",mg/L
+256/26,2026-09-15,2026-08-18,11:20,MA1- NSCA C - RIO MAIPO EN LAS MELOSAS,Metales y metaloides disueltos,Zinc disuelto (Zn),"< 0,007",mg/L
+256/26,2026-09-15,2026-08-18,09:10,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Temperatura,"9,00",°C
+256/26,2026-09-15,2026-08-18,09:10,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,pH,"8,31",a 25 °C
+256/26,2026-09-15,2026-08-18,09:10,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Conductividad,"1163,0",µS/cm a 25 °C
+256/26,2026-09-15,2026-08-18,09:10,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Oxígeno disuelto (mg/L),"10,63",mg/L
+256/26,2026-09-15,2026-08-18,09:10,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Oxígeno disuelto (% Sat),"98,3",% Sat
+256/26,2026-09-15,2026-08-18,09:10,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Turbiedad,"118,1",NTU
+256/26,2026-09-15,2026-08-18,09:10,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Parámetros de terreno,Alcalinidad total,"87,0",
+256/26,2026-09-15,2026-08-18,09:10,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Iones mayores,Cloruro (Cl⁻),"176,7",mg/L
+256/26,2026-09-15,2026-08-18,09:10,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Iones mayores,Sulfato (SO₄²⁻),"191,5",mg/L
+256/26,2026-09-15,2026-08-18,09:10,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,654",mg/L
+256/26,2026-09-15,2026-08-18,09:10,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,037",mg/L
+256/26,2026-09-15,2026-08-18,09:10,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+256/26,2026-09-15,2026-08-18,09:10,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+256/26,2026-09-15,2026-08-18,09:10,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides disueltos,Plomo disuelto (Pb),"< 0,006",mg/L
+256/26,2026-09-15,2026-08-18,09:10,"MA3 - NSCA C, - RÍO MAIPO ANTES DE CLARILLO",Metales y metaloides disueltos,Zinc disuelto (Zn),"< 0,007",mg/L
+256/26,2026-09-15,2026-08-18,10:35,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Temperatura,"7,50",°C
+256/26,2026-09-15,2026-08-18,10:35,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,pH,"8,34",a 25 °C
+256/26,2026-09-15,2026-08-18,10:35,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Conductividad,"1760,0",µS/cm a 25 °C
+256/26,2026-09-15,2026-08-18,10:35,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Oxígeno disuelto (mg/L),"10,43",mg/L
+256/26,2026-09-15,2026-08-18,10:35,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Oxígeno disuelto (% Sat),"97,8",% Sat
+256/26,2026-09-15,2026-08-18,10:35,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Turbiedad,"24,9",NTU
+256/26,2026-09-15,2026-08-18,10:35,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Parámetros de terreno,Alcalinidad total,"102,0",
+256/26,2026-09-15,2026-08-18,10:35,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Iones mayores,Cloruro (Cl⁻),"317,5",mg/L
+256/26,2026-09-15,2026-08-18,10:35,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Iones mayores,Sulfato (SO₄²⁻),"279,0",mg/L
+256/26,2026-09-15,2026-08-18,10:35,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,480",mg/L
+256/26,2026-09-15,2026-08-18,10:35,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,017",mg/L
+256/26,2026-09-15,2026-08-18,10:35,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+256/26,2026-09-15,2026-08-18,10:35,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+256/26,2026-09-15,2026-08-18,10:35,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides disueltos,Plomo disuelto (Pb),"< 0,006",mg/L
+256/26,2026-09-15,2026-08-18,10:35,"MA2- NSCA C, - RÍO MAIPO EN SAN JOSÉ DE MAIPO",Metales y metaloides disueltos,Zinc disuelto (Zn),"< 0,007",mg/L
+257/26,2026-09-16,2026-08-19,09:25,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Temperatura,"6,20",°C
+257/26,2026-09-16,2026-08-19,09:25,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,pH,"8,53",a 25 °C
+257/26,2026-09-16,2026-08-19,09:25,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Conductividad,"267,2",µS/cm a 25 °C
+257/26,2026-09-16,2026-08-19,09:25,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Oxígeno disuelto (mg/L),"10,39",mg/L
+257/26,2026-09-16,2026-08-19,09:25,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Oxígeno disuelto (% Sat),"98,1",% Sat
+257/26,2026-09-16,2026-08-19,09:25,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Turbiedad,"113,0",NTU
+257/26,2026-09-16,2026-08-19,09:25,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Parámetros de terreno,Alcalinidad total,"36,0",
+257/26,2026-09-16,2026-08-19,09:25,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Iones mayores,Cloruro (Cl⁻),"13,7",mg/L
+257/26,2026-09-16,2026-08-19,09:25,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Iones mayores,Sulfato (SO₄²⁻),"51,5",mg/L
+257/26,2026-09-16,2026-08-19,09:25,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"1,651",mg/L
+257/26,2026-09-16,2026-08-19,09:25,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,146",mg/L
+257/26,2026-09-16,2026-08-19,09:25,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+257/26,2026-09-16,2026-08-19,09:25,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+257/26,2026-09-16,2026-08-19,09:25,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Plomo disuelto (Pb),"< 0,006",mg/L
+257/26,2026-09-16,2026-08-19,09:25,MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS,Metales y metaloides disueltos,Zinc disuelto (Zn),"0,036",mg/L
+257/26,2026-09-16,2026-08-19,10:39,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Parámetros de terreno,Temperatura,"13,40",°C
+257/26,2026-09-16,2026-08-19,10:39,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Parámetros de terreno,pH,"7,86",a 25 °C
+257/26,2026-09-16,2026-08-19,10:39,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Parámetros de terreno,Conductividad,"648,0",µS/cm a 25 °C
+257/26,2026-09-16,2026-08-19,10:39,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Parámetros de terreno,Oxígeno disuelto (mg/L),"8,25",mg/L
+257/26,2026-09-16,2026-08-19,10:39,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Parámetros de terreno,Oxígeno disuelto (% Sat),"81,6",% Sat
+257/26,2026-09-16,2026-08-19,10:39,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Parámetros de terreno,Turbiedad,"125,3",NTU
+257/26,2026-09-16,2026-08-19,10:39,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Parámetros de terreno,Alcalinidad total,"88,0",
+257/26,2026-09-16,2026-08-19,10:39,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Iones mayores,Cloruro (Cl⁻),"66,2",mg/L
+257/26,2026-09-16,2026-08-19,10:39,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Iones mayores,Sulfato (SO₄²⁻),"125,8",mg/L
+257/26,2026-09-16,2026-08-19,10:39,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"2,035",mg/L
+257/26,2026-09-16,2026-08-19,10:39,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,408",mg/L
+257/26,2026-09-16,2026-08-19,10:39,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+257/26,2026-09-16,2026-08-19,10:39,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+257/26,2026-09-16,2026-08-19,10:39,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Metales y metaloides disueltos,Plomo disuelto (Pb),"< 0,006",mg/L
+257/26,2026-09-16,2026-08-19,10:39,LA1- NSCA C - ESTERO LAMPA ANTES JUNTA RIO MAPOCHO,Metales y metaloides disueltos,Zinc disuelto (Zn),"0,011",mg/L
+257/26,2026-09-16,2026-08-19,11:10,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Parámetros de terreno,Temperatura,"15,10",°C
+257/26,2026-09-16,2026-08-19,11:10,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Parámetros de terreno,pH,"8,48",a 25 °C
+257/26,2026-09-16,2026-08-19,11:10,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Parámetros de terreno,Conductividad,"250,2",µS/cm a 25 °C
+257/26,2026-09-16,2026-08-19,11:10,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Parámetros de terreno,Oxígeno disuelto (mg/L),"11,76",mg/L
+257/26,2026-09-16,2026-08-19,11:10,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Parámetros de terreno,Oxígeno disuelto (% Sat),"119,4",% Sat
+257/26,2026-09-16,2026-08-19,11:10,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Parámetros de terreno,Turbiedad,"8,5",NTU
+257/26,2026-09-16,2026-08-19,11:10,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Parámetros de terreno,Alcalinidad total,"70,0",
+257/26,2026-09-16,2026-08-19,11:10,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Iones mayores,Cloruro (Cl⁻),"1,4",mg/L
+257/26,2026-09-16,2026-08-19,11:10,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Iones mayores,Sulfato (SO₄²⁻),"25,6",mg/L
+257/26,2026-09-16,2026-08-19,11:10,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"1,399",mg/L
+257/26,2026-09-16,2026-08-19,11:10,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,010",mg/L
+257/26,2026-09-16,2026-08-19,11:10,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+257/26,2026-09-16,2026-08-19,11:10,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+257/26,2026-09-16,2026-08-19,11:10,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Metales y metaloides disueltos,Plomo disuelto (Pb),"< 0,006",mg/L
+257/26,2026-09-16,2026-08-19,11:10,"PU1 - NSCA C, - ESTERO PUANGUE ANTES DE CURACAVÍ",Metales y metaloides disueltos,Zinc disuelto (Zn),"< 0,007",mg/L
+260/26,2026-09-16,2026-08-20,11:40,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Temperatura,"14,60",°C
+260/26,2026-09-16,2026-08-20,11:40,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,pH,"7,83",a 25 °C
+260/26,2026-09-16,2026-08-20,11:40,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Conductividad,"1577,0",µS/cm a 25 °C
+260/26,2026-09-16,2026-08-20,11:40,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Oxígeno disuelto (mg/L),"8,70",mg/L
+260/26,2026-09-16,2026-08-20,11:40,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Oxígeno disuelto (% Sat),"85,4",% Sat
+260/26,2026-09-16,2026-08-20,11:40,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Turbiedad,"71,1",NTU
+260/26,2026-09-16,2026-08-20,11:40,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Parámetros de terreno,Alcalinidad total,"140,0",
+260/26,2026-09-16,2026-08-20,11:40,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Iones mayores,Cloruro (Cl⁻),"173,8",mg/L
+260/26,2026-09-16,2026-08-20,11:40,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Iones mayores,Sulfato (SO₄²⁻),"248,7",mg/L
+260/26,2026-09-16,2026-08-20,11:40,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,508",mg/L
+260/26,2026-09-16,2026-08-20,11:40,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,414",mg/L
+260/26,2026-09-16,2026-08-20,11:40,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+260/26,2026-09-16,2026-08-20,11:40,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+260/26,2026-09-16,2026-08-20,11:40,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides disueltos,Plomo disuelto (Pb),"< 0,006",mg/L
+260/26,2026-09-16,2026-08-20,11:40,"PU2 - NSCA C, - ESTERO PUANGUE EN RUTA 78",Metales y metaloides disueltos,Zinc disuelto (Zn),"0,007",mg/L
+260/26,2026-09-16,2026-08-20,10:55,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Temperatura,"13,20",°C
+260/26,2026-09-16,2026-08-20,10:55,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,pH,"7,98",a 25 °C
+260/26,2026-09-16,2026-08-20,10:55,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Conductividad,"1344,0",µS/cm a 25 °C
+260/26,2026-09-16,2026-08-20,10:55,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Oxígeno disuelto (mg/L),"9,37",mg/L
+260/26,2026-09-16,2026-08-20,10:55,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Oxígeno disuelto (% Sat),"88,4",% Sat
+260/26,2026-09-16,2026-08-20,10:55,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Turbiedad,"54,4",NTU
+260/26,2026-09-16,2026-08-20,10:55,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Parámetros de terreno,Alcalinidad total,"136,0",
+260/26,2026-09-16,2026-08-20,10:55,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Iones mayores,Cloruro (Cl⁻),"174,2",mg/L
+260/26,2026-09-16,2026-08-20,10:55,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Iones mayores,Sulfato (SO₄²⁻),"254,7",mg/L
+260/26,2026-09-16,2026-08-20,10:55,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,518",mg/L
+260/26,2026-09-16,2026-08-20,10:55,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,394",mg/L
+260/26,2026-09-16,2026-08-20,10:55,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+260/26,2026-09-16,2026-08-20,10:55,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides disueltos,Níquel disuelto (Ni),"< 0,007",mg/L
+260/26,2026-09-16,2026-08-20,10:55,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides disueltos,Plomo disuelto (Pb),"< 0,006",mg/L
+260/26,2026-09-16,2026-08-20,10:55,"MA5 - NSCA C, - RIO MAIPO EN CABIMBAO",Metales y metaloides disueltos,Zinc disuelto (Zn),"< 0,007",mg/L
 391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Parámetros de terreno,Temperatura,"11,80",°C
 391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Parámetros de terreno,pH,"5,00",a 25 °C
 391/26,2026-12-03,2026-11-26,15:21,P3 - Río San Francisco en FRA NSCA Obs. (antes junta estero Yerba Loca),Parámetros de terreno,Conductividad,"1057,0",µS/cm a 25 °C
@@ -998,6 +2024,33 @@ informe,emision,fecha,hora,lugar,grupo,parametro,resultado,unidad
 412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Níquel disuelto,"< 0,007",mg/L
 412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
 412-A/26,2026-12-17,2026-12-10,09:55,Rio Molina antes de Junta Río San Francisco,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
+412/26,2026-12-22,2026-12-10,10:30,FRA NSCA OBS- RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,762",mg/L
+412/26,2026-12-22,2026-12-10,10:30,FRA NSCA OBS- RÍO SAN FRANCISCO ANTES ESTERO YERBA LOCA,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"< 0,008",mg/L
+412/26,2026-12-22,2026-12-10,10:50,EYL NSCA OBS- ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,927",mg/L
+412/26,2026-12-22,2026-12-10,10:50,EYL NSCA OBS- ESTERO YERBA LOCA ANTES JUNTA RÍO SAN FRANCISCO,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"< 0,008",mg/L
+412/26,2026-12-22,2026-12-10,09:55,MOL NSCA OBS- RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,497",mg/L
+412/26,2026-12-22,2026-12-10,09:55,MOL NSCA OBS- RÍO MOLINA ANTES JUNTA RÍO SAN FRANCISCO,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,018",mg/L
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Parámetros de terreno,Temperatura,"9,20",°C
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Parámetros de terreno,pH,"7,48",a 25 °C
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Parámetros de terreno,Conductividad,"77,3",µS/cm a 25 °C
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Parámetros de terreno,Oxígeno disuelto (mg/L),"9,68",mg/L
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Parámetros de terreno,Oxígeno disuelto (% Sat),"98,3",% Sat
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Parámetros de terreno,Turbiedad,"60,4",NTU
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Parámetros de terreno,Alcalinidad total,"38,0",
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Iones mayores,Calcio (Ca²⁺),"12,60",mg/L
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Iones mayores,Magnesio (Mg²⁺),"3,17",mg/L
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Iones mayores,Cloruro (Cl⁻),"1,0",mg/L
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Iones mayores,Sulfato (SO₄²⁻),"6,3",mg/L
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Nutrientes,Nitrato como nitrógeno (N-NO₃⁻),"0,458",mg/L
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Nutrientes,Fosfato como fósforo (P-PO₄³⁻),"0,022",mg/L
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides totales,Cromo (Cr),"< 0,007",mg/L
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides totales,Cobre (Cu),"0,011",mg/L
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides totales,Arsénico (As),"0,002",mg/L
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides totales,Hierro (Fe),"3,580",mg/L
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides totales,Plomo (Pb),"< 0,006",mg/L
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides totales,Zinc (Zn),"< 0,007",mg/L
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides disueltos,Plomo disuelto,"< 0,006",mg/L
+412/26,2026-12-22,2026-12-10,11:05,MZ-1 NSCA OBS- ESTERO MANZANITO EN PUENTE MANZANITO,Metales y metaloides disueltos,Zinc disuelto,"< 0,007",mg/L
 418/26,2026-12-22,2026-12-15,11:11,P1 Estero Plomito,Parámetros de terreno,Temperatura,"6,50",°C
 418/26,2026-12-22,2026-12-15,11:11,P1 Estero Plomito,Parámetros de terreno,pH,"6,50",a 25 °C
 418/26,2026-12-22,2026-12-15,11:11,P1 Estero Plomito,Parámetros de terreno,Conductividad,"165,4",µS/cm a 25 °C

@@ -740,7 +740,33 @@ function paint(){
  }
  // Bocatomas de agua potable (potable.js): una gota azul en el río; las que se tapan van juntas en una gota con su
  // número. El clic abre la ficha, que también lista las demás.
- if(!red&&fluvial()&&PAR!=='ph'){
+ // Bocatomas de riego directas del río (CNR), si la capa está activa: un rombo morado en el río; las que se tapan
+ // van juntas con su número. El clic abre el canal en la red de riego.
+ if(!red&&fluvial()&&window.capasMapa?.riego){
+  const grupos=[];
+  for(const c of window.tomasRiego()){
+   if(!contiene({km:c.km_rio}))continue;
+   const [x,y]=project(near(c.km_rio).xy);
+   if(x<-15||y<-15||x>W+15||y>H+15)continue;
+   const g=grupos.find(q=>Math.hypot(q.x-x,q.y-y)<(tiny?12:14));
+   if(g)g.cs.push(c);else grupos.push({x,y,cs:[c]});
+  }
+  // si la capa de agua potable está activa y una gota cae encima, el rombo baja un poco para que se vean ambos
+  const gotas=window.capasMapa.potable&&PAR!=='ph'?(window.CAPTACIONES||[]).filter(q=>contiene(q)).map(q=>project(near(q.km).xy)):[];
+  for(const q of grupos)if(gotas.some(([gx,gy])=>Math.hypot(gx-q.x,gy-q.y)<14))q.y+=15;
+  for(const {x,y,cs} of grupos){
+   const c=cs[0],n=cs.length;avoid.push([x-8,y-(n>1?14:8),x+(n>1?14:8),y+8]);
+   const g=node(marks,'g',{class:'mark toma-riego',transform:'translate('+x+','+y+')',role:'button',tabindex:0,'aria-label':'Bocatoma de riego '+cs.map(q=>q.nombre).join(', ')});
+   node(g,'rect',{x:-5,y:-5,width:10,height:10,rx:2,transform:'rotate(45)',fill:'#714299',stroke:'#fff','stroke-width':1.8});
+   if(n>1){node(g,'circle',{cx:8,cy:-8,r:6,fill:'#fff',stroke:'#714299','stroke-width':1.4});node(g,'text',{x:8,y:-8,dy:'.35em','text-anchor':'middle','font-size':9,'font-weight':700,fill:'#714299'}).text(n)}
+   node(g,'circle',{r:tiny?11:10,fill:'transparent'});
+   const tipR=()=>{const t=$('#tipMap');t.hidden=false;t.innerHTML=cs.map(q=>'<b>'+q.nombre+'</b> · km '+nf(q.km_rio,1)+' · '+fmtMn(mnAt(data[step],q.km_rio))).join('<br>')+'<br>Bocatoma de riego · CNR';
+    t.style.left=clip(x-t.offsetWidth/2,6,W-t.offsetWidth-6)+'px';t.style.top=(y<105?y+21:y-t.offsetHeight-19)+'px'};
+   g.on('click',()=>abrirRedDe(c)).on('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();abrirRedDe(c)}})
+    .on('pointerenter',e=>{if(e.pointerType!=='touch')tipR()}).on('pointerleave',hideTip).on('focus',tipR).on('blur',hideTip);
+  }
+ }
+ if(!red&&fluvial()&&PAR!=='ph'&&window.capasMapa?.potable!==false){
   const grupos=[];
   for(const c of window.CAPTACIONES||[]){
    if(!contiene(c))continue;
@@ -1408,7 +1434,7 @@ window.leyendaActual=()=>{pintarLeyenda();stageReadout()};
 const info={
  promedio:['Cómo leer las estimaciones','Ríos. El promedio representa la concentración media a lo largo del tramo a la hora elegida. Cada kilómetro pesa lo mismo. Entre dos puntos del modelo se interpola en escala logarítmica y se descuenta el tiempo que tarda el agua en llegar. El primer valor se prolonga desde el km 0,8 hasta el origen. El mínimo y el máximo se refieren al mismo momento.','Canales. Se supone una captación continua. Se divide la distancia desde la toma por la velocidad estimada para el canal y se busca la concentración que tenía el río cuando habría entrado esa agua. El cálculo omite pérdidas y mezclas. No permite saber qué pasó con el agua retenida tras un cierre.','Mar. Se estima el aporte adicional del Maipo después de la mezcla, en función del tiempo de viaje, la profundidad y la velocidad de la corriente. No hay una medición en el océano.'],
  leyenda:['Cómo leer el mapa','La escala es continua y va de la décima parte del límite de riego a cien veces el límite, en escala logarítmica: el color dice cuántas veces la norma, no una cifra suelta. El verde es agua bajo la referencia; desde el límite pasa por el ocre y el rojo hasta el magenta, cien veces por encima. La marca sobre la barra señala el límite mismo.','La línea continua muestra el parámetro elegido, simulado en el río a la hora que marque el reloj. El color de un parámetro no dice nada de los otros ni permite determinar si el agua es potable o apta para riego.','Las líneas punteadas representan canales. En el resumen, su color supone que la captación siguió abierta. El violeta indica que no hay estimación. En la simulación local de Canales la rampa es la misma, aplicada a cuánto queda de la concentración inicial.'],
- simulacion:['Manganeso estimado','Cada hora, el modelo estima la concentración de manganeso total en 13 puntos del río. Para los tramos intermedios usa los valores de los puntos vecinos.','La cifra principal es la mediana de las 100 simulaciones que mejor se ajustaron a las mediciones. El rango probable suma a la dispersión de esas simulaciones el error del modelo: 139 de las 153 mediciones de manganeso caen dentro.','Elige una fecha en la curva para ver el mapa de ese momento. Si seleccionas el máximo simulado, verás cuándo se alcanzó. El máximo medido corresponde a una muestra de laboratorio y puede ser de otra fecha.','El balance llega hasta las 14:00 del 22 de diciembre y la simulación hasta las 09:00 del 24 de diciembre.'],
+ simulacion:['Manganeso estimado','Cada hora, el modelo estima la concentración de manganeso total en 13 puntos del río. Para los tramos intermedios usa los valores de los puntos vecinos.','La cifra principal es la mediana de las 100 simulaciones que mejor se ajustaron a las mediciones. El rango probable suma a la dispersión de esas simulaciones el error del modelo: 139 de las 153 mediciones de manganeso caen dentro.','Elige una fecha en la curva para ver el mapa de ese momento. Si seleccionas el máximo simulado, verás cuándo se alcanzó. El máximo medido corresponde a una muestra de laboratorio y puede ser de otra fecha.','El balance llega hasta las 14:00 del 22 de diciembre y la simulación hasta las '+window.LBcifras.texto('{{fin_hora}} del {{fin_dia}}')+' de diciembre.'],
  alcance:['¿Cómo se mide la distancia?','El modelo identifica el punto más alejado de la descarga donde la concentración estimada supera los 0,53 mg/L a la hora elegida. La distancia sigue el curso del río.','El cálculo se basa en 13 puntos. La concentración en algunos de ellos ya podía superar los 0,53 mg/L antes del derrame. Esa distancia no permite determinar con exactitud hasta dónde llegó la descarga.']
 };
 for(const b of document.querySelectorAll('[data-info]'))b.onclick=()=>{

@@ -6,6 +6,10 @@
 // - SMA, punto de monitoreo 9-268 «Aguas arriba planta San Enrique».
 // km: distancia desde la descarga por el eje del modelo. Las tomas del estero El Arrayán (canales La Poza y El Arrayán)
 // no van: captan agua del estero, aguas arriba de su junta con el Mapocho.
+// Capas de infraestructura del menú «Capas del mapa» (observaciones.js); mapa.js las lee al dibujar.
+window.capasMapa={potable:true,riego:false};
+// Bocatomas de riego que captan directo del río, con ubicación de la CNR y su km por el eje del modelo.
+window.tomasRiego=()=>(window.__DATOS.canales||[]).filter(c=>c.tipo==='Directo'&&c.lon!=null&&c.km_rio!=null);
 window.CAPTACIONES=[
  {id:'bollo',nombre:'Canal El Bollo',km:38.48,lat:-33.363714,lon:-70.476775,ribera:'Ribera sur',
   plantas:'San Enrique y, por sus ramales, Los Domínicos',

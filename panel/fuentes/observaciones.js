@@ -20,10 +20,18 @@ const date=s=>s.slice(8,10)+'/'+s.slice(5,7);
 const active=new Set(['sensor']);let day='',view,points,filtered=[],group=null;
 const word=n=>n+' '+(n===1?t('registro','record','registro'):t('registros','records','registros'));
 const pendingNote=()=>t('SECOS y el Observatorio de la Costa UC informaron que tomaron muestras en el estuario del Maipo. Al cierre de esta versión, la fuente no incluía resultados de laboratorio. Se desconoce la concentración de metales en esas muestras.','SECOS and the UC Coastal Observatory reported sampling the Maipo estuary. The source provided no laboratory results at the time of this update. Metal concentrations in those samples remain unknown.','O SECOS e o Observatório da Costa UC informaram a coleta no estuário do Maipo. Até esta atualização, a fonte não havia divulgado resultados de laboratório. As concentrações de metais nessas amostras são desconhecidas.');
-const cut=()=>day>='2026-12-24'?
- '<span class="ob-model">'+icon('reloj')+t('Proyección del 24 dic','Dec 24 projection','Projeção de 24 dez')+'</span><span>'+t('Muestras de la empresa · 22 dic','Latest company samples · Dec 22','Amostras da empresa · 22 dez')+'</span><span>'+t('DGA en Los Almendros · 23 dic, 20:44','DGA at Los Almendros · Dec 23, 20:44','DGA em Los Almendros · 23 dez, 20h44')+'</span>':
+const C=k=>window.LBcifras.cifra(k),fin=window.__DATOS.cortes[0].fin_mapa.slice(0,10);
+const cut=()=>day>=fin?
+ '<span class="ob-model">'+icon('reloj')+t('Proyección del '+C('fin_dia')+' dic','Dec '+C('fin_dia')+' projection','Projeção de '+C('fin_dia')+' dez')+'</span><span>'+t('Muestras de la empresa · '+C('sma_ult_dia')+' dic','Latest company samples · Dec '+C('sma_ult_dia'),'Amostras da empresa · '+C('sma_ult_dia')+' dez')+'</span><span>'+t('DGA en Los Almendros · '+C('dga_ult_dia')+' dic, '+C('dga_ult_hora'),'DGA at Los Almendros · Dec '+C('dga_ult_dia')+', '+C('dga_ult_hora'),'DGA em Los Almendros · '+C('dga_ult_dia')+' dez, '+C('dga_ult_hora'))+'</span>':
  '<span>'+icon('calendar')+t('Registros acumulados hasta el ','Records through ','Registros até ')+date(day)+'</span>';
+const infra=[]; // [clave, color, nombre, nota, cantidad]
+function armarInfra(){
+ infra.length=0;
+ infra.push(['potable','#1f6fb2',t('Bocatomas de agua potable','Drinking-water intakes','Captações de água potável'),t('Aguas Cordillera en el Mapocho, según el registro de derechos de la DGA','Aguas Cordillera on the Mapocho, from the DGA water-rights register','Aguas Cordillera no Mapocho, segundo o registro de direitos da DGA'),(window.CAPTACIONES||[]).length]);
+ infra.push(['riego','#714299',t('Bocatomas de riego','Irrigation intakes','Captações de irrigação'),t('Canales que captan directo del río, según el inventario de la CNR','Canals drawing directly from the river, from the CNR inventory','Canais que captam direto do rio, segundo o inventário da CNR'),window.tomasRiego().length]);
+}
 function render(){
+ armarInfra();
  const wasOpen=!!host.querySelector('[aria-expanded=true]');
  const pending=filtered.find(r=>r.tipo==='pendiente');
  const counts=layers.map(k=>filtered.filter(r=>layer(r)===k).length);
@@ -39,6 +47,8 @@ function render(){
  <div class="ob-top"><b>${t('Mostrar en el mapa','Show on map','Mostrar no mapa')}</b><button type="button" data-hide aria-label="${t('Cerrar','Close','Fechar')}">${icon('close')}</button></div>
  <p>${t('Observatorio Ciudadano y otras fuentes · hasta el ','Citizen Observatory and other sources · through ','Observatório Cidadão e outras fontes · até ')}${date(day)}</p>
  ${layers.map((k,i)=>`<button type="button" role="switch" aria-checked="${active.has(k)}" data-layer="${k}" ${counts[i]?'':'disabled'}>${dot(k)}<span><b>${title(k)} · ${counts[i]}</b><small>${counts[i]?hints[i]:t('Sin registros a esta fecha','No records yet','Sem registros até esta data')}</small></span><span class="ob-switch"></span></button>`).join('')}
+ <p class="ob-sub">${t('Infraestructura','Infrastructure','Infraestrutura')}</p>
+ ${infra.map(([k,color,nombre,nota,n])=>`<button type="button" role="switch" aria-checked="${!!window.capasMapa[k]}" data-infra="${k}">${'<i class="ob-'+k+'" style="background:'+color+'"></i>'}<span><b>${nombre} · ${n}</b><small>${nota}</small></span><span class="ob-switch"></span></button>`).join('')}
  ${pending?`<button type="button" data-pending>${icon('reloj')}<span><b>${safe(pending.lugar)} · ${date(pending.fecha)}</b><small>${title('pendiente')}</small></span>${icon('arrow')}</button>`:''}
  <p class="ob-help">${t('Los números del mapa agrupan registros cercanos. Selecciona un punto para ver sus datos.','Numbers on the map group nearby records. Select a point for details.','Os números no mapa agrupam registros próximos. Selecione um ponto para ver os dados.')}</p>
  </div></div>
@@ -46,12 +56,13 @@ function render(){
  update();
 }
 function update(){
- const n=layers.filter(k=>active.has(k)&&filtered.some(r=>layer(r)===k)).length;
+ const n=layers.filter(k=>active.has(k)&&filtered.some(r=>layer(r)===k)).length+Object.values(window.capasMapa).filter(Boolean).length;
  const badge=host.querySelector('.ob-count');
  if(!badge)return;
  badge.textContent=n+' '+(n===1?t('activa','active','ativa'):t('activas','active','ativas'));
  badge.setAttribute('aria-label',n+' '+(n===1?t('capa activa','active layer','camada ativa'):t('capas activas','active layers','camadas ativas')));
  for(const b of host.querySelectorAll('[data-layer]')) b.setAttribute('aria-checked',String(!b.disabled&&active.has(b.dataset.layer)));
+ for(const b of host.querySelectorAll('[data-infra]')) b.setAttribute('aria-checked',String(!!window.capasMapa[b.dataset.infra]));
 }
 function toggle(open,focus=false){
  const btn=host.querySelector('[data-menu]');if(!btn)return;
@@ -63,6 +74,7 @@ host.onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-menu')){toggle(b.getAttribute('aria-expanded')!=='true');return}
  if(b.hasAttribute('data-hide')){toggle(false,true);return}
+ if(b.dataset.infra){const q=b.dataset.infra;window.capasMapa[q]=!window.capasMapa[q];update();window.Rutas?.repintar?.();return}
  const k=b.dataset.layer;
  if(k){if(active.has(k))active.delete(k);else active.add(k);update();plot();return}
  const pending=b.hasAttribute('data-pending');

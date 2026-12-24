@@ -53,12 +53,18 @@ function dibujar(){
   ejeX.append('text').attr('x',x(i)).attr('y',18).attr('text-anchor','middle').text(new Date(r.t+'Z').toLocaleDateString(lang,{day:'numeric',month:'short',timeZone:'UTC'}));
  }});
  svg.append('text').attr('class','hov-titulo-eje').attr('x',2).attr('y',M0.t+H/2).attr('transform','rotate(-90 2 '+(M0.t+H/2)+')').attr('text-anchor','middle').attr('dy','.7em').text(trc('km desde la descarga','km from the discharge','km desde a descarga'));
- // mediciones de laboratorio de la SMA, con su color medido
+ // mediciones de laboratorio de la SMA (círculos), con su color medido
  const km=new Map(M.puntos.map(p=>[p.id,p.km]));
  const med=(par==='ph'?Object.entries(window.lecturasPH||{}).flatMap(([id,s])=>s.map(r=>({punto:id,t:r.t,valor:r.valor}))):M.mediciones().filter(r=>r.param===par))
   .filter(r=>km.has(r.punto)&&Number.isFinite(r.valor)).map(r=>({...r,i:horaDe(r.t)})).filter(r=>r.i>=0&&r.i<=n-1);
  svg.append('g').selectAll('circle').data(med).join('circle').attr('class','hov-med').attr('cx',r=>x(r.i)).attr('cy',r=>y(km.get(r.punto))).attr('r',movil?2.8:3.8).attr('fill',r=>M.tono(r.valor))
   .append('title').text(r=>M.puntos.find(p=>p.id===r.punto).name+' · '+r.t.replace('T',' ')+' · '+(par==='ph'?r.valor.toFixed(2):r.valor.toLocaleString(lang,{maximumSignificantDigits:3})+' '+M.unidad().trim()));
+ // muestras del Laboratorio Ambiental DGA en el cauce principal (cuadrados), con el mismo color del mapa
+ const dgaV=v=>{if(v==null||v===''||String(v).includes('<'))return null;const n=+String(v).replace(/\./g,'').replace(',','.');return Number.isFinite(n)?n:null};
+ const dga=((window.__DATOS||{}).muestras_dga||[]).filter(r=>r.punto&&km.has(r.punto)).map(r=>({...r,valor:dgaV(r[par])})).filter(r=>r.valor!=null)
+  .map(r=>({...r,i:horaDe(r.t)})).filter(r=>r.i>=0&&r.i<=n-1),lado=movil?5.5:7.5;
+ svg.append('g').selectAll('rect').data(dga).join('rect').attr('class','hov-med hov-dga').attr('x',r=>x(r.i)-lado/2).attr('y',r=>y(km.get(r.punto))-lado/2).attr('width',lado).attr('height',lado).attr('fill',r=>M.tono(r.valor))
+  .append('title').text(r=>'DGA '+r.informe+' · '+M.puntos.find(p=>p.id===r.punto).name+' · '+r.t.replace('T',' ')+' · '+(par==='ph'?r.valor.toFixed(2):r.valor.toLocaleString(lang,{maximumSignificantDigits:3})+' '+M.unidad().trim()));
  // hora del reloj
  svg.append('line').attr('class','hov-ahora').attr('y1',M0.t).attr('y2',M0.t+H);
  svg.append('rect').attr('class','hov-zona').attr('x',M0.l).attr('y',M0.t).attr('width',W).attr('height',H).attr('fill','transparent').style('cursor','crosshair')

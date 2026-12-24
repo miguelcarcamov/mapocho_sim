@@ -28,6 +28,12 @@
 #obs24 p,#obs24-dialog p{font:inherit;font-size:12.5px;color:#506a78;line-height:1.45;margin:1px 0 8px}
 #obs24 [data-layer],#obs24 [data-pending]{width:100%;border:0;text-align:left;gap:10px;border-radius:8px;padding:11px 6px;line-height:1.45}
 #obs24 [data-layer]+[data-layer]{border-top:1px solid #e8eff0}
+#obs24 [data-infra]{width:100%;border:0;text-align:left;gap:10px;border-radius:8px;padding:11px 6px;line-height:1.45}
+#obs24 [data-infra]+[data-infra]{border-top:1px solid #e8eff0}
+#obs24 [data-infra] b{font-size:14px;font-weight:650;color:#193d4a}
+#obs24 .ob-sub{margin:10px 6px 0!important;padding-top:10px;border-top:1px solid #d5e2e5;font-weight:650;color:#193d4a!important;font-size:12px!important;text-transform:uppercase;letter-spacing:.04em}
+#obs24 i.ob-potable{border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+#obs24 i.ob-riego{border-radius:2px;transform:rotate(45deg);width:8px;height:8px}
 #obs24 [data-layer] b,#obs24 [data-pending] b{font-size:14px;font-weight:650;color:#193d4a}
 #obs24 small,#obs24-dialog small{display:block;color:#506b7a;font-size:12px;font-weight:500;margin-top:2px}
 #obs24 i,#obs24-dialog i{display:block;width:9px;height:9px;border-radius:50%;flex:none}
