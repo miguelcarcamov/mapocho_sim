@@ -55,6 +55,9 @@ ABAJO = os.environ.get("RIOSIM_ABAJO", "0") == "1"
 RESIDUAL_DIAS = os.environ.get("RIOSIM_RESIDUAL_DIAS", "0") == "1"
 DGA_LAB = os.environ.get("RIOSIM_DGA_LAB", "0") == "1"
 K_ABAJO = os.environ.get("RIOSIM_K_ABAJO", "0") == "1"
+FU_ABAJO = os.environ.get("RIOSIM_FU_ABAJO", "0") == "1"   # + velocidad propia bajo Los Almendros (fU_abajo de evento.json)
+# Rango de los factores diarios del residual (RIOSIM_RESIDUAL_DIAS=1). E3 usó 0,2–5 y cuatro días quedaron en un borde.
+RESIDUAL_M = tuple(float(x) for x in os.environ.get("RIOSIM_RESIDUAL_M", "0.1:10").split(":"))
 SITIOS_DGA = {"antes de estero yerba loca": "SF-AYL", "antes estero yerba loca": "SF-AYL", "antes junta estero yerba loca": "SF-AYL", "los almendros": "DGA-LA"}
 SIN_PRENSA = {x for x in os.environ.get("RIOSIM_SIN_PRENSA", "").split(",") if x}
 N_VIVOS = int(os.environ.get("RIOSIM_VIVOS", 1500))        # puntos vivos de nautilus
@@ -73,8 +76,8 @@ def rangos_extra(ev):
     r = {}
     if RESIDUAL_DIAS:
         for d in DIAS_RESIDUAL:
-            r[f"residual_m{d}"] = dict(min=0.2, max=5.0, log=True, nombre=f"Factor del residual, 24 h desde el {d}-12 14:00")
-    if ABAJO:
+            r[f"residual_m{d}"] = dict(min=RESIDUAL_M[0], max=RESIDUAL_M[1], log=True, nombre=f"Factor del residual, 24 h desde el {d}-12 14:00")
+    if ABAJO and "Q_arr" not in ev.cfg["rangos"]:   # evento.json ya lo trae con el rango de la DGA en La Montosa
         r["Q_arr"] = dict(min=0.3, max=5.0, log=True, nombre="Caudal del estero Arrayán (m³/s)")
     if K_ABAJO:   # mismo prior que k_mn, que incluye la pérdida nula (el supuesto de geociencias-sig)
         r["k_mn_abajo"] = dict(ev.cfg["rangos"]["k_mn"], nombre="Pérdida de Mn desde Junta Molina al mar (1/h)")
@@ -86,7 +89,9 @@ class Problema:
 
     def __init__(self, ev):
         self.ev = ev
-        self.rangos = {**C.rangos(ev), **rangos_extra(ev)}
+        # k_mn_abajo y fU_abajo están en evento.json para GLUE, pero aquí solo entran si se piden
+        apagados = {k for k, on in (("k_mn_abajo", K_ABAJO), ("fU_abajo", FU_ABAJO)) if not on}
+        self.rangos = {k: v for k, v in {**C.rangos(ev), **rangos_extra(ev)}.items() if k not in apagados}
         self.libres = [k for k, r in self.rangos.items() if r["max"] > r["min"]]
         self.fijos_rango = {k: r["min"] for k, r in self.rangos.items() if r["max"] <= r["min"]}
         self.puntos = list(ev.cfg["puntos_control"])
@@ -263,9 +268,9 @@ def main():
         print(f"  σ {k:22} ×{10 ** s['mediana']:.2f}  ({s['dias']} días, {s['n']} datos)")
 
     rangos_guardar = prob.rangos
-    ev.cfg["rangos"] = {**ev.cfg["rangos"], **rangos_extra(ev)}   # para el resumen de parámetros de salidas()
+    ev.cfg["rangos"] = dict(prob.rangos)   # para el resumen de parámetros de salidas(): solo lo que se muestreó
     meta = dict(objetivo=dict(verosimilitud="log-normal, σ por serie integrada con prior de Jeffreys; n = días con muestra",
-                              abajo=ABAJO, residual_dias=RESIDUAL_DIAS, k_abajo=K_ABAJO, sin_prensa=sorted(SIN_PRENSA),
+                              abajo=ABAJO, residual_dias=RESIDUAL_DIAS, k_abajo=K_ABAJO, fu_abajo=FU_ABAJO, residual_m=RESIDUAL_M, sin_prensa=sorted(SIN_PRENSA),
                               excluidos=sorted(C.EXCLUIR), n_vivos=N_VIVOS, f_live=F_LIVE, n_ef=N_EF),
                 metodo="Muestreo anidado (nautilus); log L = −Σ_j (n_j/2)·log(media de e² en la serie j), e = log10(modelo/medido)",
                 semilla=C.SEMILLA, n_ronda=len(w), puntaje_mediana_ronda1=None)
