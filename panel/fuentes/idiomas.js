@@ -756,6 +756,30 @@ const dic={"Cada tramo lleva la última medición de pH aguas arriba, desplazada
   "Total Zinc",
   "Zinco total"
  ],
+ "Cadmio total": [
+  "Total cadmium",
+  "Cádmio total"
+ ],
+ "Níquel total": [
+  "Total nickel",
+  "Níquel total"
+ ],
+ "Plomo total": [
+  "Total lead",
+  "Chumbo total"
+ ],
+ "Molibdeno total": [
+  "Total molybdenum",
+  "Molibdênio total"
+ ],
+ "¿Qué metales trajo el derrame?": [
+  "Which metals did the spill bring?",
+  "Quais metais o derramamento trouxe?"
+ ],
+ "El zinc, el cadmio y el níquel suben y bajan junto con el manganeso en los cuatro puntos del río, y en la misma proporción desde Túnel Ortiga hasta Junta Molina: vienen del agua descargada. Por cada miligramo de manganeso llegaron unos 0,2 mg de zinc, 0,012 mg de níquel y 0,0013 mg de cadmio. El aluminio, el arsénico, el plomo y el molibdeno también aumentaron durante el derrame y superaron sus límites en muestras donde antes casi nunca lo hacían, pero no en proporción al manganeso: lo siguen poco o crecen respecto de él aguas abajo. El agua descargada traía poco arsénico y molibdeno, así que su aumento en el río no se explica solo por ella. Con estos datos no se puede saber si viene de sedimentos removidos o de otras fuentes.": [
+  "Zinc, cadmium and nickel rise and fall together with manganese at the four river points, and in the same proportion from Túnel Ortiga to Junta Molina: they come from the discharged water. For every milligram of manganese, about 0.2 mg of zinc, 0.012 mg of nickel and 0.0013 mg of cadmium arrived. Aluminium, arsenic, lead and molybdenum also increased during the spill and exceeded their limits in samples where they rarely did before, but not in proportion to manganese: they follow it loosely or grow relative to it downstream. The discharged water carried little arsenic and molybdenum, so their increase in the river is not explained by it alone. These data cannot tell whether it comes from disturbed sediments or from other sources.",
+  "O zinco, o cádmio e o níquel sobem e descem junto com o manganês nos quatro pontos do rio, e na mesma proporção desde Túnel Ortiga até Junta Molina: vêm da água descarregada. Para cada miligrama de manganês chegaram cerca de 0,2 mg de zinco, 0,012 mg de níquel e 0,0013 mg de cádmio. O alumínio, o arsênio, o chumbo e o molibdênio também aumentaram durante o derramamento e ultrapassaram seus limites em amostras onde antes quase nunca o faziam, mas não em proporção ao manganês: acompanham-no pouco ou crescem em relação a ele rio abaixo. A água descarregada trazia pouco arsênio e molibdênio, portanto o seu aumento no rio não se explica só por ela. Com estes dados não é possível saber se vem de sedimentos removidos ou de outras fontes."
+ ],
  "Cloruro": [
   "Chloride",
   "Cloreto"

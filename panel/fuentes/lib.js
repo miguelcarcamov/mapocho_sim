@@ -8,7 +8,7 @@
   const COL = ['#00877F', '#dc782f', '#4a71bd', '#9c6da8'];
   const GRIS = 'var(--cds-chart-muted)';
   const PT = { 'SF-VTO': { n: 'Túnel Ortiga', c: COL[0] }, 'SF-PMS': { n: 'Paso Marchant', c: COL[1] }, 'SF-AYL': { n: 'Antes de Yerba Loca', c: COL[2] }, 'RM-LA': { n: 'Junta Molina', c: COL[3] }, 'YL-ASF': { n: 'Yerba Loca (control)', c: GRIS } };
-  const PAR = { mn_dis: 'Manganeso disuelto', cu_dis: 'Cobre disuelto', mn: 'Manganeso total', cu: 'Cobre total', so4: 'Sulfato', ph: 'pH', fe: 'Hierro total', ce: 'Conductividad', as: 'Arsénico total', al: 'Aluminio total', zn: 'Zinc total', cl: 'Cloruro' };
+  const PAR = { mn_dis: 'Manganeso disuelto', cu_dis: 'Cobre disuelto', mn: 'Manganeso total', cu: 'Cobre total', so4: 'Sulfato', ph: 'pH', fe: 'Hierro total', ce: 'Conductividad', as: 'Arsénico total', al: 'Aluminio total', zn: 'Zinc total', cl: 'Cloruro', cd: 'Cadmio total', ni: 'Níquel total', pb: 'Plomo total', mo: 'Molibdeno total' };
   const uni = (p) => p === 'ph' ? '' : p === 'ce' ? 'µS/cm' : 'mg/L';
   const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const MESL = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
