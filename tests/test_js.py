@@ -140,3 +140,26 @@ def test_paridad_con_q_hid_escalonado():
     m2 = dict(m, descarga={k: v for k, v in m["descarga"].items() if k != "Q_hid_t"})
     _, c2, _ = Red(m2).simular()
     assert any(not np.allclose(c[k], c2[k]) for k in c)    # el escalón cambia el resultado
+
+
+QUIM = """
+const r = require(process.argv[1]);
+const casos = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+process.stdout.write(JSON.stringify(casos.map(([ph, dic, cu, so4, al, fe, alk]) => [
+  r.alkMineralMeq(ph, dic, cu, so4, al, fe, 12), r.phMineral(alk, dic, cu, so4, al, fe, 12),
+  r.phEstado({quimica: {al: 0.07, fe: 0.01}, temperatura_c: 12}, alk, dic, cu, so4, so4)])));
+"""
+
+
+def test_paridad_acidez_mineral():
+    """La química con Al, Fe, Cu y HSO₄⁻ (#31) da lo mismo en el navegador, incluido el PLS (I fuera de Davies)."""
+    from riosim.quimica import alk_mineral_meq, ph_mineral
+    casos = [(2.7, 0.0, 2500, 45000, 3300, 450, -40.0), (4.2, 0.1, 150, 3000, 200, 30, 0.5),
+             (5.5, 0.4, 20, 800, 40, 5, 1.2), (7.4, 1.1, 2, 150, 0, 0, 0.9), (6.0, 0.6, 0, 0, 0, 0, 0.3)]
+    r = subprocess.run(["node", "-e", QUIM, str(RAIZ / "web/riosim.js")], input=json.dumps(casos),
+                       capture_output=True, text=True, check=True)
+    js = json.loads(r.stdout)
+    for (ph, dic, cu, so4, al, fe, alk), (a_js, ph_js, est_js) in zip(casos, js):
+        assert a_js == pytest.approx(float(alk_mineral_meq(ph, dic, cu, so4, al, fe, 12)), rel=1e-12, abs=1e-12)
+        assert ph_js == pytest.approx(float(ph_mineral(alk, dic, cu, so4, al, fe, 12)), abs=1e-12)
+        assert est_js == pytest.approx(float(ph_mineral(alk, dic, cu, so4, 0.07 * so4, 0.01 * so4, 12)), abs=1e-12)

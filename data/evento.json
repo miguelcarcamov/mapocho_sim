@@ -7,6 +7,13 @@
  "sinuosidad": 1.25,
  "temperatura_c": 12,
  "log10_pco2_atm": -3.0,
+ "acidez_mineral": {
+  "activa": true,
+  "aporte_fondo": "sf",
+  "punto": "SF-VTO",
+  "desde": "2026-11-25",
+  "nota": "El pH se calcula con la acidez de Al, Fe(III) y Cu(II) según el pH y con el HSO₄⁻ (riosim/quimica.py, #31). El Cu se transporta; el Al y el Fe se siguen con el SO₄ sobre el fondo, que no se pierde, con sus razones a ΔSO₄ en SF-VTO (los efluentes no informan Al ni SO₄). log10_pco2_atm queda solo para las fuentes sin pares de pH y alcalinidad: las demás usan el suyo (Evento.pco2_fuente)."
+ },
  "nodo_descarga": "DESC",
  "nodos": {
   "DESC": {
@@ -219,7 +226,8 @@
     "cu": 0.01,
     "so4": 20.5
    },
-   "nota": "sin punto SMA: mediana DGA nov–feb 2016–2025 (estación 05720001)"
+   "nota": "sin punto SMA: mediana DGA nov–feb 2016–2025 (estación 05720001)",
+  "dga_pco2": "05720001"
   },
   "arr": {
    "nodo": "C-ARR",
@@ -230,7 +238,8 @@
     "cu": 0.01,
     "so4": 79.6
    },
-   "nota": "mediana DGA nov–feb 2016–2025 (estación 05722001)"
+   "nota": "mediana DGA nov–feb 2016–2025 (estación 05722001)",
+  "dga_pco2": "05722001"
   },
   "col": {
    "nodo": "COL",

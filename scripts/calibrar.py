@@ -46,7 +46,6 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 from riosim.evento import BalanceInvalido, Evento, muestrear  # noqa: E402
-from riosim.quimica import ph_desde_alk_dic  # noqa: E402
 from riosim.red import ESPECIES, Red  # noqa: E402
 from riosim import objetivo as F  # noqa: E402
 from riosim import observaciones as O  # noqa: E402
@@ -305,7 +304,7 @@ def salidas(ev, pa, puntos, meta, rehacer=False, mejor=None, t_ini=None, extra=N
     # salidas cada 1 h: percentiles 5, 50, 95 y el mejor ajuste
     paso = int(round(60 / ev.cfg["salida_min"]))
     th = tf[::paso]
-    ph = ph_desde_alk_dic(yf[::paso, :, :, ESPECIES.index("alk")], yf[::paso, :, :, ESPECIES.index("dic")], ev.cfg["temperatura_c"])
+    ph = ev.ph(yf[::paso])
     var = {"mn": yf[::paso, :, :, ESPECIES.index("mn")], "cu": yf[::paso, :, :, ESPECIES.index("cu")],
            "so4": yf[::paso, :, :, ESPECIES.index("so4")], "ph": ph}
     r3 = lambda a: [float(f"{x:.3g}") for x in a]

@@ -22,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .quimica import alk_dic_desde_ph_pco2
+from .quimica import alk_dic_desde_ph_pco2, alk_mineral_meq, ph_desde_alk_dic, ph_mineral
 from .red import ESPECIES, comp_descarga, largo_m
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -191,6 +191,48 @@ class Evento:
         M = {"fe": 55.845, "cu": 63.546, "al": 26.982, "mn": 54.938}
         return float(sum(z * c.get(e, 0.0) / M[e] for e, z in self.cfg.get("acidez_metales", {}).items()))
 
+    # ------------------------------------------------------------ acidez mineral (#31)
+    @property
+    def mineral(self) -> bool:
+        """Química con acidez mineral (riosim/quimica.py, alk_mineral): Al, Fe(III) y Cu(II) se hidrolizan según
+        el pH y el HSO₄⁻ cuenta. Sin ella, solo carbonatos y el H⁺ libre de la descarga."""
+        return bool(self.cfg.get("acidez_mineral", {}).get("activa", False))
+
+    @_memo
+    def razones_metales(self) -> dict:
+        """Al y Fe por mg de SO₄ sobre el fondo, en el punto del río más cercano a la descarga (los efluentes no
+        informan Al ni SO₄). El modelo no los transporta: se siguen con el SO₄, que no se pierde, para que la
+        alcalinidad que llevan unida sus hidróxidos se conserve igual que ellos (con el Mn, que sí se pierde,
+        aparecía alcalinidad de la nada). Al/ΔSO₄ es el mismo en SF-VTO, SF-PMS y SF-AYL (0,074–0,079). La misma
+        razón se aplica al PLS y al agua neutralizada, al salir y en el río, para que la cuenta sea consistente."""
+        cfg = self.cfg["acidez_mineral"]
+        f0 = self.fondo_sin_metales(cfg["aporte_fondo"])["so4"]
+        so = {(m["fecha"], m["hora"]): m["valor"] for m in self.serie(cfg["punto"], "so4", desde=cfg["desde"]) if not m["censurado"]}
+        out = {"so4_fondo": f0}
+        for met in ("al", "fe"):
+            v = [m["valor"] / (so[(m["fecha"], m["hora"])] - f0) for m in self.serie(cfg["punto"], met, desde=cfg["desde"])
+                 if not m["censurado"] and (m["fecha"], m["hora"]) in so and so[(m["fecha"], m["hora"])] > 3 * f0]
+            out[met], out[f"n_{met}"] = float(np.median(v)), len(v)
+        return out
+
+    def comp_agua(self, c: dict) -> dict:
+        """Composición transportada de un agua de la descarga con pH, Mn, Cu y SO₄ medidos (DIC = 0)."""
+        if not self.mineral:
+            return comp_descarga(c["ph"], c["mn"], c["cu"], c["so4"], self.acidez_metales(c))
+        r = self.razones_metales()
+        alk = alk_mineral_meq(c["ph"], 0.0, c["cu"], c["so4"], al=r["al"] * c["so4"], fe=r["fe"] * c["so4"],
+                              T_c=self.cfg["temperatura_c"])
+        return comp_descarga(c["ph"], c["mn"], c["cu"], c["so4"], self.acidez_metales(c), alk=float(alk))
+
+    def ph(self, y):
+        """pH de un estado simulado y (..., especies); el Al y el Fe se siguen con el SO₄ de la descarga (so4d)."""
+        e = {s: y[..., i] for i, s in enumerate(ESPECIES)}
+        T = self.cfg["temperatura_c"]
+        if not self.mineral:
+            return ph_desde_alk_dic(e["alk"], e["dic"], T)
+        r = self.razones_metales()
+        return ph_mineral(e["alk"], e["dic"], e["cu"], e["so4"], al=r["al"] * e["so4d"], fe=r["fe"] * e["so4d"], T_c=T)
+
     @_memo
     def razon_so4_mn(self, punto, desde, hasta) -> float:
         """Mediana de (SO4 − fondo)/(Mn − fondo) en un punto durante la descarga: ambos vienen de ella."""
@@ -216,6 +258,15 @@ class Evento:
 
     @_memo
     def fondo(self, aporte) -> dict:
+        """Composición del aporte; con acidez mineral, la alcalinidad transportada incluye los OH que el Cu del
+        fondo tiene unidos y el HSO₄⁻ (con eso, el pH de la fuente sola sigue siendo el medido)."""
+        f = self.fondo_sin_metales(aporte)
+        if self.mineral:
+            f["alk"] = float(alk_mineral_meq(f["ph"], f["dic"], f["cu"], f["so4"], T_c=self.cfg["temperatura_c"]))
+        return f
+
+    @_memo
+    def fondo_sin_metales(self, aporte) -> dict:
         """Composición del aporte: mediana antes del evento en el punto SMA indicado, o valores fijos."""
         a = self.cfg["aportes"][aporte]
         if "fija" in a:
@@ -228,8 +279,53 @@ class Evento:
                 v = [m["valor"] for m in self.serie(a["punto_sma"], p, desde=a["desde"], hasta=a["hasta"])]
                 x[p] = float(np.median(v))
             x["ph"] = float(np.median([m["valor"] for m in self.serie(a["punto_sma"], "ph", "terreno", a["desde"], a["hasta"])]))
-        alk, dic = alk_dic_desde_ph_pco2(x["ph"], 10 ** self.cfg["log10_pco2_atm"], self.cfg["temperatura_c"])
-        return dict(alk=float(alk), dic=float(dic), mn=x["mn"], cu=x["cu"], so4=x["so4"], ph=x["ph"])
+        lp, n_lp, origen_lp = self.pco2_fuente(aporte)
+        alk, dic = alk_dic_desde_ph_pco2(x["ph"], 10 ** lp, self.cfg["temperatura_c"])
+        return dict(alk=float(alk), dic=float(dic), mn=x["mn"], cu=x["cu"], so4=x["so4"], so4d=0.0, ph=x["ph"],
+                    log10_pco2=lp, n_pco2=n_lp, origen_pco2=origen_lp)
+
+    MIN_PARES_PCO2 = 5
+
+    @_memo
+    def pco2_fuente(self, aporte):
+        """log10 pCO2 [atm] del agua de un aporte, con cuántos pares y de dónde (#31).
+
+        Con un solo pCO2 para todas las fuentes, el pH de la mezcla no depende de él (la mezcla de aguas en
+        equilibrio con el mismo CO2 conserva el CO2 y promedia el HCO3⁻), y el modelo quedaba ~0,3 alto en Los
+        Almendros. El San Francisco ácido trae mucho más CO2 que el Molina; con el de cada fuente, la mezcla lo
+        hereda. Se estima con pH y alcalinidad medidos en la misma muestra:
+        - punto SMA: laboratorio (alcalinidad) y terreno (pH) desde `pco2_desde` (por defecto el 1-1-2026)
+          hasta el fin de la ventana de fondo;
+        - estación DGA (`dga`, o `dga_pco2` para un fondo fijo): pH y alcalinidad o bicarbonato del mismo día,
+          nov–feb 2016–2025, como el fondo; si ahí hay pocos pares, todo el registro de la estación.
+        Con menos de MIN_PARES_PCO2 pares se usa log10_pco2_atm de evento.json."""
+        from datetime import date
+        from .quimica import log10_pco2_desde_ph_alk
+        a, T = self.cfg["aportes"][aporte], self.cfg["temperatura_c"]
+        lp, n, origen = None, 0, ""
+        if "punto_sma" in a:
+            desde = a.get("pco2_desde", "2026-01-01")
+            al = {(m["fecha"], m["hora"]): m["valor"] for m in self.serie(a["punto_sma"], "alcalinidad", desde=desde, hasta=a["hasta"])
+                  if not m["censurado"] and m["valor"] > 0}
+            ph = {(m["fecha"], m["hora"]): m["valor"] for m in self.serie(a["punto_sma"], "ph", "terreno", desde, a["hasta"])}
+            k = sorted(set(al) & set(ph))
+            if k:
+                v = log10_pco2_desde_ph_alk(np.array([ph[x] for x in k]), np.array([al[x] / 50.04 for x in k]), T)
+                lp, n, origen = float(np.median(v)), len(k), f"SMA {a['punto_sma']}, alcalinidad y pH de terreno, {desde} a {a['hasta']}"
+        elif "dga" in a or "dga_pco2" in a:
+            from . import dga
+            from .calidad import pco2_pares
+            if self._dga is None:
+                self._dga = dga.lee(self.raiz / "data" / "dga_mapocho_alto.csv")[0]
+            est = a.get("dga_pco2", a.get("dga"))
+            lp, n = pco2_pares(self._dga, est, date(2016, 1, 1), date(2025, 12, 31), meses={11, 12, 1, 2}, T_c=T)
+            origen = f"DGA {est}, pH y alcalinidad o bicarbonato del mismo día, nov–feb 2016–2025"
+            if n < self.MIN_PARES_PCO2:   # pocos pares en la temporada: todo el registro de la estación
+                lp, n = pco2_pares(self._dga, est, date(1900, 1, 1), date(2100, 1, 1), T_c=T)
+                origen = f"DGA {est}, pH y alcalinidad o bicarbonato del mismo día, todo el registro"
+        if lp is None or n < self.MIN_PARES_PCO2:
+            return float(self.cfg["log10_pco2_atm"]), n, "valor general de evento.json (sin pares suficientes)"
+        return lp, n, origen
 
     def _fondo_dga(self, a) -> dict:
         """Mediana DGA nov–feb 2016–2025 en la estación del aporte; Mn supuesto si la estación no lo mide."""
@@ -274,7 +370,7 @@ class Evento:
             """Composición en cada bloque horario: la del centro de la parte del bloque que cae en [a, b]."""
             def g(h0):
                 c = self.composicion_interpolada(tipo, (max(h0, a) + min(h0 + 1, b)) / 2)
-                return comp_descarga(c["ph"], c["mn"], c["cu"], c["so4"], self.acidez_metales(c))
+                return self.comp_agua(c)
             return g
 
         # Sin balance: el caudal baja en línea recta desde el último informado hasta `cierre_frac` de él al detenerse.
@@ -301,7 +397,7 @@ class Evento:
                 c = self.composicion(tipo, (a + b) / 2)
                 fuente = c.pop("fuente")
                 out.append(dict(nombre=nombre, tipo=tipo, fuente=fuente, crudo=c, comp_h=comp_h(tipo, a, b), inicio_h=a, fin_h=b,
-                                comp=comp_descarga(c["ph"], c["mn"], c["cu"], c["so4"], self.acidez_metales(c)),
+                                comp=self.comp_agua(c),
                                 q=lambda h0, a=a, b=b, qt=qt, ff=ff: qt * ff * forma(h0, a, b), **extra))
 
         for r in self.descargas:
@@ -314,11 +410,11 @@ class Evento:
             fin = ini + np.asarray(p["rebalse_duracion_h"], float)
             cp = self.composicion("pls_rebalse", w0)
             out.append(dict(nombre="rebalse", tipo="pls", fuente=cp.pop("fuente"), crudo=cp, estimado=True,
-                            comp=comp_descarga(cp["ph"], cp["mn"], cp["cu"], cp["so4"], self.acidez_metales(cp)),
+                            comp=self.comp_agua(cp),
                             q=lambda h0: np.asarray(p["rebalse_Q"], float) * solape(h0, h0 + 1, ini, fin)))
             cn = self.composicion("neutralizada", w0)
             out.append(dict(nombre="no_informada", tipo="neutralizada", fuente=cn.pop("fuente"), crudo=cn, estimado=True,
-                            comp=comp_descarga(cn["ph"], cn["mn"], cn["cu"], cn["so4"], self.acidez_metales(cn)),
+                            comp=self.comp_agua(cn),
                             q=lambda h0: np.asarray(p.get("no_informada_Q", 0.0), float) * solape(h0, h0 + 1, fin, w1)))
         if "residual_Q" in p:
             tr = horas(self.t0, *cfg["residual"]["desde"].split("T"))
@@ -335,7 +431,7 @@ class Evento:
                 c = h0 + 0.5
                 return next((v for a, v in dias if a <= c < a + 24), 1.0)
             out.append(dict(nombre="residual", tipo="neutralizada", fuente=cr.pop("fuente"), crudo=cr, estimado=True,
-                            comp=comp_descarga(cr["ph"], cr["mn"], cr["cu"], cr["so4"], self.acidez_metales(cr)),
+                            comp=self.comp_agua(cr),
                             q=lambda h0: (1.0 - abajo) * q0 * por_dia(h0) * np.exp(-max(0.0, h0 + 0.5 - tr) / tau) * solape(h0, h0 + 1, tr, H)))
         return out
 
@@ -511,7 +607,7 @@ class Evento:
             q_t.append([h, ab * media])
             h = h1
         m["aportes"] = dict(m["aportes"], **{"SF-ABAJO": dict(Q=0.0 * q0, Q_t=q_t, carga=True,
-                            comp=comp_descarga(cr["ph"], cr["mn"], cr["cu"], cr["so4"], self.acidez_metales(cr)))})
+                            comp=self.comp_agua(cr))})
 
     def celda(self, modelo, punto_cfg) -> tuple[str, int]:
         """(tramo, celda) del modelo donde se observa un punto de control."""

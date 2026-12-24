@@ -4,7 +4,7 @@
  */
 (function (raiz) {
   "use strict";
-  const ESPECIES = ["alk", "dic", "mn", "cu", "so4"];
+  const ESPECIES = ["alk", "dic", "mn", "cu", "so4", "so4d"];   // so4d: el SO₄ que trajo la descarga
   const NS = ESPECIES.length;
   const GEOM = { aW: 4.5, bW: 0.5, ah: 0.3, bh: 0.35 };
 
@@ -32,6 +32,50 @@
     const [K1, K2, Kw] = constantes(Tc), h = 10 ** -ph, alk = alkMeq * 1e-3;
     const frac = (h * K1 + 2 * K1 * K2) / (h * h + h * K1 + K1 * K2);
     return (alk - Kw / h + h) / frac * 1e3;
+  }
+
+  // ---------- acidez mineral (igual que alk_mineral y ph_mineral en riosim/quimica.py, #31)
+  const METALES = {
+    al: [26.982, 3, [-5.00, -10.1, -16.9, -22.7], 10.8],
+    fe: [55.845, 3, [-2.19, -5.67, -12.56, -21.6], 4.891],
+    cu: [63.546, 2, [-8.0, -13.68, -26.9, -39.6], 8.674],
+  };
+  const LOG_K_HSO4 = 1.988, M_SO4 = 96.06;
+  const gamma = (z, I) => { const r = Math.sqrt(I); return 10 ** (-0.51 * z * z * (r / (1 + r) - 0.3 * I)); };
+  const fuerzaIonica = so4 => Math.min(0.002 + 4 * so4 / M_SO4 * 1e-3, 0.5);
+  function ohUnidos(h, total, metal, I) {
+    const [, z, logb, logks] = METALES[metal], gz = gamma(z, I);
+    let suma = 1, oh = 0;
+    logb.forEach((lb, j) => { const b = 10 ** lb * gz / (gamma(z - j - 1, I) * h ** (j + 1)); suma += b; oh += (j + 1) * b; });
+    const libre = Math.min(total / suma, 10 ** logks * h ** z / gz);
+    return libre * oh + z * Math.max(total - libre * suma, 0);
+  }
+  function alkMineral(h, dic, cu, so4, al, fe, Tc) {
+    const [K1, K2, Kw] = constantes(Tc), I = fuerzaIonica(so4), g1 = gamma(1, I), g2 = gamma(2, I);
+    const co2 = dic / (1 + K1 / (h * g1) + K1 * K2 / (h * h * g2));
+    let a = co2 * (K1 / (h * g1) + 2 * K1 * K2 / (h * h * g2)) + Kw / (h * g1) - h / g1;
+    const r = 10 ** LOG_K_HSO4 * g2 * h / g1;
+    a -= so4 / M_SO4 * 1e-3 * r / (1 + r);
+    for (const [met, c] of [['al', al], ['fe', fe], ['cu', cu]]) if (c > 0) a += ohUnidos(h, c / METALES[met][0] * 1e-3, met, I);
+    return a;
+  }
+  // Alk* [meq/L] de un agua con pH medido (DIC en mmol/L; metales y SO₄ en mg/L)
+  const alkMineralMeq = (ph, dicMmol, cu = 0, so4 = 0, al = 0, fe = 0, Tc = 15) =>
+    alkMineral(10 ** -ph, dicMmol * 1e-3, cu, so4, al, fe, Tc) * 1e3;
+  function phMineral(alkMeq, dicMmol, cu = 0, so4 = 0, al = 0, fe = 0, Tc = 15, iters = 60) {
+    const alk = alkMeq * 1e-3, dic = dicMmol * 1e-3;
+    let lo = 0, hi = 14;
+    for (let i = 0; i < iters; i++) {
+      const mid = 0.5 * (lo + hi);
+      if (alkMineral(10 ** -mid, dic, cu, so4, al, fe, Tc) - alk < 0) lo = mid; else hi = mid;
+    }
+    return 0.5 * (lo + hi);
+  }
+  // pH de un estado [alk, dic, mn, cu, so4, so4d] del modelo m: con m.quimica (razones Al y Fe a SO₄ de la
+  // descarga), con acidez mineral; sin ella, solo carbonatos. Igual que Evento.ph.
+  function phEstado(m, alk, dic, cu, so4, so4d) {
+    const q = m.quimica;
+    return q ? phMineral(alk, dic, cu, so4, q.al * so4d, q.fe * so4d, m.temperatura_c) : phDesdeAlkDic(alk, dic, m.temperatura_c);
   }
 
   // ---------- red
@@ -194,10 +238,11 @@
   }
 
   // Igual que comp_descarga en riosim/red.py
-  function compDescarga(ph, mn = 0, cu = 0, so4 = 0, acidezExtra = 0) {
-    return { alk: -(10 ** -ph) * 1e3 - acidezExtra, dic: 0, mn, cu, so4 };
+  function compDescarga(ph, mn = 0, cu = 0, so4 = 0, acidezExtra = 0, alk = null) {
+    const a = alk == null ? -(10 ** -ph) * 1e3 : alk;
+    return { alk: a - acidezExtra, dic: 0, mn, cu, so4, so4d: so4 };
   }
 
-  const api = { ESPECIES, simular, serieDescarga, phDesdeAlkDic, dicDesdePhAlk, constantes, compDescarga };
+  const api = { ESPECIES, simular, serieDescarga, phDesdeAlkDic, dicDesdePhAlk, constantes, compDescarga, alkMineralMeq, phMineral, phEstado };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else raiz.riosim = api;
 })(typeof window !== "undefined" ? window : globalThis);
