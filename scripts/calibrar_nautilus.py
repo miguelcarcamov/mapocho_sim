@@ -220,8 +220,13 @@ class Problema:
         """Verosimilitud vectorizada para nautilus: u es (n, d) en el cubo unitario."""
         p = self.a_parametros(u)
         n = len(next(iter(p.values())))
-        t, y = C.simular(self.ev, p, n, self.hasta, self.puntos)
-        return self.log_l(t, y)
+        ok = C.validos(self.ev, p, n, self.hasta)
+        out = np.full(n, -np.inf)          # balance de caudal imposible: fuera del espacio físico
+        if ok.any():
+            pv = {k: np.asarray(v)[ok] for k, v in p.items()}
+            t, y = C.simular(self.ev, pv, int(ok.sum()), self.hasta, self.puntos)
+            out[ok] = self.log_l(t, y)
+        return out
 
 
 def main():

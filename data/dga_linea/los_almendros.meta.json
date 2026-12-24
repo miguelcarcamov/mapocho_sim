@@ -7,10 +7,11 @@
  "licencia_recopilacion": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.es",
  "recopilacion": "Minería Transparente, https://mineriatransparente.cl/data/los-bronces/dga/datos_dga_mapocho.xlsx",
  "verificacion": "coincide valor a valor con las descargas originales DGA del 14 al 22-12-2026 publicadas en github.com/estepaLabs/mineriatransparente",
- "archivo": "datos_dga_mapocho.xlsx",
- "sha256_archivo": "5f62ecafaaae6ef0f8510ebb64b346437789dd163c7591be5677868699b931d8",
- "filas": 2465,
+ "archivo": "dga.xlsx",
+ "sha256_archivo": "b1bffd51f4ffe929afec2694827e9bff20d40f1d8373329bf61da86f84e7c6e0",
+ "filas": 2521,
  "desde": "01-11-2026 00:14",
- "hasta": "22-12-2026 16:44",
- "sha256_csv": "3c35fb22a1f27e725223b62eba71b857dfaf4065093a9f90312f5f65e8fa2b99"
+ "hasta": "23-12-2026 20:44",
+ "sha256_csv": "c38aebc7caf67dc36293aeaa10a95a689e378662e61979123996e32802edeff0",
+ "caudal": "Caudal tomado directamente de la DGA (DGASAT, valores instantáneos, consulta del 24-12-2026). La DGA revisó hacia atrás la serie preliminar: la recopilación de Minería Transparente traía caudales hasta ×2,1 los actuales (×1,1 desde el 18-11, ×1,4 el 9-12, ×2,1 el 22-12). Temperatura, precipitación y turbiedad siguen de la recopilación; conductividad y pH coinciden valor a valor con la DGA actual (2521 lecturas)."
 }

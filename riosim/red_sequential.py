@@ -121,10 +121,12 @@ class Red:
             self.serie, q_hid = serie_descarga(d)
             self.f_desc = self._v(d.get("factor", 1.0))
             self.q_hid = self._v(q_hid) * self.f_desc
+            # Q_hid escalonado (opcional): [[desde_h, Q_hid], ...]; cada régimen usa el vigente a su inicio
+            self.q_hid_t = [(float(h), self._v(q) * self.f_desc) for h, q in d.get("Q_hid_t", [])]
             self.q_serie = [self._v(x["Q"]) * self.f_desc for x in self.serie]
             self.comp_serie = [self._comp(x["comp"]) for x in self.serie]
         else:
-            self.serie = []
+            self.serie, self.q_hid_t = [], []
         self.ap = {n: dict(Q=self._v(a["Q"]), c=self._comp(a["comp"]), carga=bool(a.get("carga"))) for n, a in modelo.get("aportes", {}).items()}
         dec = modelo.get("decaimiento", {})
         self.k = np.stack([self._v(dec.get(s, 0.0)) for s in ESPECIES], axis=1) / 3600.0   # (B, ns), 1/s
@@ -132,7 +134,10 @@ class Red:
                         for t in tramos}
         # regímenes de caudal: la hidráulica se recalcula en cada cambio de un aporte con Q_t;
         # las concentraciones se conservan al cambiar (cuasi permanente)
-        cortes = sorted({float(x[0]) for a in modelo.get("aportes", {}).values() for x in a.get("Q_t", []) if float(x[0]) > 0})
+        cortes = sorted({float(x[0]) for a in modelo.get("aportes", {}).values() for x in a.get("Q_t", []) if float(x[0]) > 0}
+                        | {h for h, _ in self.q_hid_t if h > 0})
+        q_hid0 = self.q_hid if d else None
+        self.reg_qhid = []
         self.reg_ini = [0.0] + cortes
         self.reg_h, self.reg_Q = [], []
         for t0 in self.reg_ini:
@@ -142,13 +147,24 @@ class Red:
                     if float(d_h) <= t0:
                         q = qq
                 self.ap[n]["Q"] = self._v(q)
+            if d:
+                self.q_hid = next((q for h, q in reversed(self.q_hid_t) if h <= t0), q_hid0)
+            self.reg_qhid.append(self.q_hid if d else None)
             self._hidraulica()
             self.reg_h.append(self.h)
             self.reg_Q.append({n: a["Q"] for n, a in self.ap.items()})
+        if d and self.q_hid_t:   # la descarga de cada tramo de la serie cabe en el Q_hid de los regímenes que toca
+            fin = self.reg_ini[1:] + [np.inf]
+            for x, q in zip(self.serie, self.q_serie):
+                for r, (a, b) in enumerate(zip(self.reg_ini, fin)):
+                    if x["inicio_h"] < b and x["fin_h"] > a and np.any(q > self.reg_qhid[r] + 1e-12):
+                        raise ErrorRed(f"Q_hid del régimen que empieza en la hora {a:g} es menor que la descarga")
         self._regimen(0)
 
     def _regimen(self, i):
         self.h = self.reg_h[i]
+        if self.reg_qhid and self.reg_qhid[i] is not None:
+            self.q_hid = self.reg_qhid[i]
         for n, q in self.reg_Q[i].items():
             self.ap[n]["Q"] = q
 

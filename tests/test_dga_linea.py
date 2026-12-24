@@ -15,7 +15,8 @@ def test_serie_y_meta():
     meta = json.loads((RAIZ / "data/dga_linea/los_almendros.meta.json").read_text())
     assert len(ev.dga_linea) == meta["filas"]
     q = ev.caudal_medido_la("2026-11-24T14:00", "2026-12-19T14:00")
-    assert 15 < q["p05"] < q["mediana"] < q["p95"] < 30
+    # la DGA revisó la serie preliminar hacia abajo (24-12-2026): p05 9,7, mediana 15,8, p95 21,6
+    assert 5 < q["p05"] < q["mediana"] < q["p95"] < 30
 
 
 def test_mn_estimado_dentro_del_rango_ajustado():
