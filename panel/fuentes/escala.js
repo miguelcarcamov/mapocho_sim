@@ -27,6 +27,10 @@
     mn: {unidad: 'mg/L', nombre: 'Manganeso total', limite: 0.2},
     cu: {unidad: 'mg/L', nombre: 'Cobre total', limite: 0.2},
     so4: {unidad: 'mg/L', nombre: 'Sulfato', limite: 250},
+    // Metales que el modelo no transporta, estimados con el SO₄ de la descarga (#13); límites de riego
+    zn: {unidad: 'mg/L', nombre: 'Zinc total (estimado)', limite: 2},
+    cd: {unidad: 'mg/L', nombre: 'Cadmio total (estimado)', limite: 0.01},
+    ni: {unidad: 'mg/L', nombre: 'Níquel total (estimado)', limite: 0.2},
     ph: {unidad: '', nombre: 'pH', min: 1, max: 13, log: false, rampa: VIK, marcas: [1, 4, 7, 10, 13]},
     // El mar va dos o tres órdenes por debajo del río: el 85 % de la pluma queda bajo el piso de la
     // escala fluvial. Para que se lea algo usa sus propias décadas, con la misma rampa y el límite

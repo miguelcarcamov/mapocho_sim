@@ -437,6 +437,11 @@ def construir_evento():
     if ev.mineral:   # pH con acidez mineral en el navegador (riosim.js, phEstado): Al y Fe por mg de SO₄ de la descarga
         r = ev.razones_metales()
         modelo["quimica"] = dict(al=_f(r["al"]), fe=_f(r["fe"]), n_al=r["n_al"], n_fe=r["n_fe"], punto=cfg["acidez_mineral"]["punto"])
+    # Otros metales (#13): los que siguen a la descarga se estiman en el navegador como r · so4d
+    om = ev.otros_metales()
+    modelo["metales"] = {k: dict(r=_f(x["r"]), p25=_f(x["p25"]), p75=_f(x["p75"]), n=x["n"],
+                                 deriva=_f(x["deriva"][cfg["otros_metales"]["puntos"][-1]], 3))
+                         for k, x in om.items() if x["conservativo"] and k in cfg["otros_metales"]["simulables"]}
     Red(modelo)     # valida
     if "escala_Q_LA" in cal["mejor"] and "Q_LA" not in cal["mejor"]:
         # Con el caudal diario medido no hay un Q_LA calibrado; los análisis del panel que necesitan un caudal
@@ -513,6 +518,13 @@ def construir_evento():
           for k, v in ce.items()}
     return dict(
         t0=cfg["t0"], horas=cfg["horas"], modelo=modelo, fondos=fondos, puntos=puntos, control_yl=cfg["control_yl"],
+        # cocientes metal/ΔSO₄ por punto y prueba de conservación (#13), para la tabla de Metodología
+        otros_metales=dict(punto=cfg["otros_metales"]["punto"], umbral=cfg["otros_metales"]["umbral_deriva"],
+                           metales={k: dict(r=_f(x["r"], 3), p25=_f(x["p25"], 3), p75=_f(x["p75"], 3), n=x["n"],
+                                            conservativo=x["conservativo"], simulado=k in modelo["metales"],
+                                            deriva={p: _f(d, 3) for p, d in x["deriva"].items()},
+                                            deriva_ic=[_f(v, 3) for v in x["deriva_ic"]] if x["deriva_ic"] else None)
+                                    for k, x in om.items()}),
         # La hora del primer rebalse sale de la cronología documentada (ver rangos.rebalse_inicio_h en
         # data/evento.json), no del borde de un rango ancho. El panel trae un corrector que atrasaba
         # ese frente 7 horas en las series ya calculadas; esta bandera le dice que no hay nada que
