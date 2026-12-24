@@ -34,11 +34,21 @@ def _sig(v: float, n: int = 3) -> float:
     return float(f"{v:.{n}g}")
 
 
+# Punto del cauce principal de cada estación DGA (las demás son afluentes o canales y no tienen punto del modelo).
+PUNTO_DGA = (("SAN FRANCISCO ANTES", "SF-AYL"), ("FRA NSCA", "SF-AYL"), ("LOS ALMENDROS", "DGA-LA"), ("HUALTATAS", "HUA"))
+
+
+def _punto_dga(lugar: str) -> str | None:
+    u = lugar.upper().replace("Á", "A").replace("Í", "I")
+    return next((pt for clave, pt in PUNTO_DGA if clave in u), None)
+
+
 def dga_laboratorio() -> tuple[list[dict], list[dict]]:
     d = RAIZ / "data/dga_laboratorio"
     meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
     url = {k: v["url"] for k, v in meta["informes"].items()}
     m = [dict(ambito=r["ambito"], informe=r["informe"], emision=r["emision"], t=f"{r['fecha']}T{r['hora']}", lugar=r["lugar"],
+              punto=_punto_dga(r["lugar"]) if r["ambito"] == "rio" else None,
               **{k: r[k] for k in ("mn", "mn_dis", "cu", "cu_dis", "so4", "ph")}, url=url[r["informe"]])
          for r in csv.DictReader(open(d / "muestras.csv", encoding="utf-8"))]
     p = [dict(r, url=url[r["informe"]]) for r in csv.DictReader(open(d / "parametros.csv", encoding="utf-8"))]

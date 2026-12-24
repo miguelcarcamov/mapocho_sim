@@ -14,16 +14,16 @@ for nombre in ['analisis','mapa','anual','informe','traduccion','relieve']:
 G={p.stem:json.loads(p.read_text(encoding='utf-8'))['rows'] for p in Path('datos_dash').glob('*.json')}
 import datetime as dt
 def iso(t):return dt.datetime.fromisoformat(t)
-assert E['ficha']['n_documentos']==49 and E['horas']==715
-assert G['pluma'][-1]['t']=='2026-12-24T09:00'
-assert E['dga_linea']['meta']['hasta']=='23-12-2026 20:44'
+# Las fechas de corte (fin de la simulación, última lectura DGA) salen de los datos; el texto las lee de «resumen»
+# (cifras_texto.py). El balance de la empresa sí está transcrito más abajo (documento 49): si cambia, falla aquí.
+assert E['ficha']['n_documentos']>=49 and E['horas']==len(E['calibracion']['t_h'])-1
 assert G['descarga'][-1]['fin']=='2026-12-22T14:00'
 # Keep the source's timestamps and values alongside the 3-hour aggregates.
 G['dga_lecturas']=[dict(t=t,q_m3s=q,ce_uScm=ce,ph=ph) for t,q,ce,ph in E['dga_linea']['serie']]
 G['dga_mn']=[dict(t=t,mn_est=v,mn_lo=a,mn_hi=b) for t,v,a,b in E['dga_linea']['mn']]
 G['balance_modelo']=[dict(t=(iso(E['t0'])+dt.timedelta(hours=r['h'])).isoformat(timespec='minutes'),**r) for r in E['descarga']['no_informada']]
 G['cortes']=[dict(inicio=E['t0'],fin_mapa=G['pluma'][-1]['t'],fin_balance=G['descarga'][-1]['fin'],cese_informado='2026-12-20T23:51',fin_dga=G['dga_lecturas'][-1]['t'],fin_dga_mn=G['dga_mn'][-1]['t'],modelo=M['procedencia']['commit'],url='https://miguelcarcamov.github.io/mapocho_sim/')]
-G['fuentes'].append(dict(fuente='Simulación de Los Bronces · Miguel Cárcamo Vásquez',aporta='Estimaciones de manganeso en 13 puntos del río cada hora. El modelo incluye el episodio del 19 y 20 de diciembre.',periodo='24-11-2026 14:00 a 24-12-2026 09:00',registros=len(G['pluma']),url=G['cortes'][0]['url'],consultado='2026-12-22',tipo='Modelo calibrado · '+M['procedencia']['commit']))
+G['fuentes'].append(dict(fuente='Simulación de Los Bronces · Miguel Cárcamo Vásquez',aporta='Estimaciones de manganeso en 13 puntos del río cada hora. El modelo incluye el episodio del 19 y 20 de diciembre.',periodo='{} a {}'.format(*(iso(t).strftime('%d-%m-%Y %H:%M') for t in (E['t0'],G['pluma'][-1]['t']))),registros=len(G['pluma']),url=G['cortes'][0]['url'],consultado='2026-12-22',tipo='Modelo calibrado · '+M['procedencia']['commit']))
 G['fuentes'][2]['aporta']='Caudal, conductividad y pH en Los Almendros cada 30 minutos. La concentración de manganeso se estima a partir de la conductividad.'
 G['fuentes'][2]['tipo']='DGA, datos preliminares recopilados por Minería Transparente (CC BY 4.0)'
 G['fuentes'][5]['fuente']='Prensa y antecedentes de la cronología'
@@ -39,7 +39,7 @@ G['intervalo_estimado']=[]  # El documento 49 cubre el intervalo.
 G['comparaciones'][2].update(cifra=340254/2500, titulo='Volumen informado por la empresa',texto='Cada piscina olímpica contiene 2.500 m³. La comparación usa los 340.254 m³ que figuran en el balance hasta las 14:00 del 22 de diciembre.', origen='Volumen informado por Los Bronces dividido por 2.500 m³.')
 for r in G['resumen']:
  if r['id']=='vol_no_informado':r['origen']='Suma de las medianas de dos aportes estimados. Parte del aporte residual podría ser manganeso que vuelve al agua desde el lecho.'
- if r['id']=='mn_mar_t':r['origen']='Manganeso por encima del nivel natural acumulado en la desembocadura hasta el 24 de diciembre a las 09:00. Mediana y percentiles 5 y 95.'
+ if r['id']=='mn_mar_t':r['origen']='Manganeso por encima del nivel natural acumulado en la desembocadura hasta el '+iso(G['pluma'][-1]['t']).strftime('%d-%m-%Y %H:%M')+'. Mediana y percentiles 5 y 95.'
 G['oceano_resumen'][0]['texto']='Concentración inicial en el centro de la franja de mezcla costera'
 G['oceano_resumen'][1]['texto']='Distancia a la que la concentración baja de 7,98 mg/L, referencia para agua dulce'
 G['oceano_resumen'][2]['texto']='Distancia a la que la concentración baja de 0,53 mg/L, referencia para agua dulce'
@@ -147,9 +147,12 @@ for fuente,url,nota,n,periodo in [
  ('Observatorio Ciudadano Río Mapocho','https://ocdmapocho.cl/mediciones.php','Cuatro mediciones ciudadanas y cinco sitios del Gobierno de Santiago y Lo Barnechea. Se omiten duplicados del SNIFA.',9,'26/11–22/12'),
  ('Observatorio Ciudadano · reportes','https://ocdmapocho.cl/mapa.php','Reportes ambientales desde el primer derrame. Ubicaciones aproximadas. Se excluyen relatos, fotografías y datos de salud.',24,'25/11–23/12'),
  ('Alerta Sanitaria','https://alertasanitaria.cl/data/mediciones.csv','Contraste de siete resultados por muestra en cinco estaciones durante dos días. Cada valor se cuenta una sola vez.',70,'21–22/12'),
- ('Laboratorio Ambiental DGA','https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/','Diez informes de laboratorio. Se incluye el seguimiento de la cuenca del Maipo en los informes 423 y 424.',36,'26/11–17/12'),
+ ('Laboratorio Ambiental DGA','https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/',f"{len({r['informe'] for r in db['muestras_dga']})} informes de laboratorio: el seguimiento del derrame y el monitoreo de rutina de la cuenca del Maipo desde enero, que da el nivel de fondo.",len(db['muestras_dga']),'{}–{}'.format(*(f"{int(t[8:10])}/{int(t[5:7])}" for t in (min(r['t'] for r in db['muestras_dga']),max(r['t'] for r in db['muestras_dga']))))),
  ('SECOS y Observatorio de la Costa UC',db['observaciones_territoriales'][0]['url'] if db['observaciones_territoriales'][0]['tipo']=='pendiente' else next(x['url'] for x in db['observaciones_territoriales'] if x['tipo']=='pendiente'),'Muestreo en el estuario. Ubicación de referencia, sin resultados incorporados.',1,'23/12')]:
  db['fuentes'].append(dict(fuente=fuente,url=url,aporta=nota,periodo=periodo+' de 2026',registros=n,consultado='2026-12-24',tipo='Seguimiento complementario'))
+# Cifras que cita el texto: se calculan aquí, después de todas las tablas (panel/analisis/cifras_texto.py).
+from cifras_texto import filas as cifras_texto
+db['resumen'] += cifras_texto(db, E)
 orden += [k for k in db if k not in orden]
 assert set(db)==set(orden)
 datos={k:db[k] for k in orden}
