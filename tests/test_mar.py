@@ -171,3 +171,25 @@ def test_sulfato_con_el_fondo_del_mar(campos):
     assert so4["fondo_mar_mg_L"] == pytest.approx(2779, abs=5) and "Millero" in so4["fondo_mar_fuente"]
     assert so4["fondo_mar_mg_L"] > so4["limite_riego_mg_L"]
     assert all("fondo_mar_mg_L" not in campos["especies"][e] for e in ("mn", "cu"))
+
+
+def test_remocion_log_uniforme():
+    """#64: el Mn se sortea log-uniforme entre 0,002 y 0,30 por día; las demás especies, uniforme."""
+    cfg = dict(remocion_dia={"mn": [0.002, 0.3], "cu": [0.01, 0.1]}, remocion_log=["mn"])
+    k = PM.sortear_remocion(np.random.default_rng(0), cfg, "mn", 20000)
+    assert k.min() >= 0.002 and k.max() <= 0.3
+    assert abs(np.median(k) - np.sqrt(0.002 * 0.3)) / np.sqrt(0.002 * 0.3) < 0.05   # mediana geométrica
+    c = PM.sortear_remocion(np.random.default_rng(0), cfg, "cu", 20000)
+    assert abs(np.median(c) - 0.055) < 0.003
+    with pytest.raises(ValueError):
+        PM.sortear_remocion(np.random.default_rng(0), dict(remocion_dia={"zn": [0.0, 0.02]}, remocion_log=["zn"]), "zn", 5)
+
+
+def test_supuestos_del_mar_con_fuente():
+    """#64: cada especie y el espesor declaran su fuente o que no la tienen."""
+    cfg = json.loads((RAIZ / "data/evento.json").read_text())["mar_deriva"]
+    for k in ["espesor_m", *cfg["remocion_dia"]]:
+        assert cfg["fuentes"].get(k), k
+    campos = json.loads((RAIZ / "data/mar/campos.json").read_text())
+    assert campos["remocion_dia"] == cfg["remocion_dia"] and campos["remocion_log"] == cfg["remocion_log"]
+    assert campos["fuentes_supuestos"] == cfg["fuentes"]

@@ -31,12 +31,14 @@
  },
  "mar_deriva": {
   "espesor_m": [2.0, 10.0],
-  "remocion_dia": {"mn": [0.02, 0.3], "cu": [0.01, 0.1], "so4": [0.0, 0.0], "zn": [0.0, 0.02], "cd": [0.0, 0.02], "ni": [0.0, 0.02]},
+  "remocion_dia": {"mn": [0.002, 0.3], "cu": [0.01, 0.1], "so4": [0.0, 0.0], "zn": [0.0, 0.02], "cd": [0.0, 0.02], "ni": [0.0, 0.02]},
+  "remocion_log": ["mn"],
+  "fuentes": {"espesor_m": "Límite superior: en primavera y verano el agua de baja salinidad del Maipo queda en los primeros 10 m (Piñones et al., 2005, Estuarine, Coastal and Shelf Science, https://www.sciencedirect.com/science/article/pii/S0272771405002258) y solo con crecidas grandes llega a unos 15 m (Salcedo-Castro et al., 2023, Ocean Science 19, 1687–1703, doi:10.5194/os-19-1687-2023). El límite inferior de 2 m es un supuesto sin medición directa.", "mn": "Oxidación del Mn(II) en agua de mar: sin bacterias es muy lenta, con vida media de unos 340 días a pH 8, unos 0,002 por día (Morgan, 2005, Geochimica et Cosmochimica Acta, https://www.sciencedirect.com/science/article/pii/S0016703704004533); con oxidación bacteriana pasa a días o semanas (Tebo y Emerson, 1986, Biogeochemistry, doi:10.1007/BF02180192). Por eso el rango es log-uniforme.", "cu": "Sin fuente aplicable al Maipo: la floculación del Cu al mezclarse con el mar solo está medida en experimentos con ríos del Caspio y del golfo Pérsico, con resultados muy dispersos. El rango es un supuesto (#64).", "zn": "Sin fuente aplicable al Maipo, igual que el Cu: el rango es un supuesto (#64).", "cd": "Casi conservativo: en agua de mar el Cd tiende a soltarse de las partículas al formar complejos con el cloruro (Comans y van Dijk, 1988, Nature 336, 151–154, doi:10.1038/336151a0).", "ni": "Casi conservativo en estuarios con pocas partículas en suspensión.", "so4": "Conservativo: es un ion mayor del agua de mar."},
   "semilla": 63,
   "fondo_mar": {"so4": {"mol_kg": 0.0282354, "masa_molar_g_mol": 96.06, "densidad_kg_L": 1.02476,
                         "fuente": "Composición de referencia del agua de mar, salinidad 35: Millero et al. (2008), Deep-Sea Research I 55, 50–72, doi:10.1016/j.dsr.2007.10.001; densidad a 20 °C (TEOS-10)"}},
   "umbral_mg_L": {"mn": 0.0001, "cu": 0.0001, "so4": 0.125, "zn": 0.001, "cd": 0.000005, "ni": 0.0001},
-  "nota": "Supuestos de la ponderación en el mar (#63), por revisar con literatura: espesor de la capa superficial donde se mezcla la pluma (log-uniforme) y remoción en agua de mar por día (uniforme): oxidación y precipitación del Mn, adsorción del Cu; Zn, Cd y Ni casi conservativos; SO₄ conservativo. Sin fuente verificada todavía: los rangos son amplios a propósito y se muestran como parte de la banda."
+  "nota": "Supuestos de la ponderación en el mar (#63, #64): espesor de la capa superficial donde se mezcla la pluma (log-uniforme) y remoción en agua de mar por día: uniforme, salvo las especies de remocion_log, que es log-uniforme. Las fuentes de cada rango están en fuentes; el Cu y el Zn no tienen una fuente aplicable al Maipo."
  },
  "nodo_descarga": "DESC",
  "nodos": {
