@@ -4,6 +4,9 @@ from statistics import median
 import csv,math
 from interpolar import en_rio
 raiz=Path(__file__).resolve().parent
+# Duración de la descarga del 19 y 20 de diciembre, de las 00:15 a las 23:51 del día siguiente (cronología).
+DESCARGA_H=47+36/60
+
 def simular(db):
  nombres={'mn_dis':'Manganeso','cu_dis':'Cobre','al_dis':'Aluminio','id78':'Hierro','zn_dis':'Zinc','id41':'Cobalto','id107':'Plata','id95':'Níquel','id27':'Cadmio'}
  with (raiz/'data/sma/mediciones.csv').open(encoding='utf-8-sig') as f:
@@ -19,8 +22,7 @@ def simular(db):
  sims=db['simulaciones_canales']=[];metales=db['resultados_metales']=[]
  # Solo los canales del recorrido del derrame llevan concentraciones. Para el resto se calcula el tiempo de viaje.
  vinculados={c['codigo'] for c in db['canales']}|{'MAL-UNION','JV-LOMATTA'}
- # Duración de la descarga del 19 y 20 de diciembre, de las 00:15 a las 23:51 del día siguiente.
- DESCARGA=(47+36/60)*3600
+ DESCARGA=DESCARGA_H*3600
  for c in canales:
   k=c['codigo'];m=cat[k];L=(m['longitud_km'] or 5)*1000
   es_mer=k=='05753010001100000000000'

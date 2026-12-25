@@ -391,6 +391,9 @@ res = [
  {'id': 'n_docs', 'valor': len(docs['documentos']), 'lo': None, 'hi': None, 'unidad': 'documentos', 'origen': 'ficha SNIFA 536'},
  {'id': 'km_medidos', 'valor': KM['C-MOL'], 'lo': None, 'hi': None, 'unidad': 'km', 'origen': 'distancia de la descarga a Junta Molina'},
  {'id': 'km_total', 'valor': KM['MAR'], 'lo': None, 'hi': None, 'unidad': 'km', 'origen': 'distancia de la descarga al mar'},
+ {'id': 'fdis_vida', 'valor': 100 * FDIS, 'lo': None, 'hi': None, 'unidad': '%', 'origen': 'fracción disuelta del Mn con que se completa el disuelto que falta (vida acuática)'},
+ {'id': 'dga_excl_malas', 'valor': EXCL_DGA['no_positivas_o_ph_invalido'], 'lo': None, 'hi': None, 'unidad': 'valores', 'origen': 'serie histórica DGA: valores no positivos o con pH fuera de 0–14'},
+ {'id': 'dga_excl_atipicas', 'valor': EXCL_DGA['atipicas_x100'], 'lo': None, 'hi': None, 'unidad': 'valores', 'origen': 'serie histórica DGA: valores a más de 100 veces (o menos de 1/100) de la mediana de su estación'},
  {'id': 'dias_evento', 'valor': (ev.ts.max() - INI).days, 'lo': None, 'hi': None, 'unidad': 'días', 'origen': f'del 25-11 a la última muestra ({ev.ts.max():%d-%m-%Y})'},
 ]
 guardar('resumen', res, 'cifras de cabecera, cada una con su origen')
