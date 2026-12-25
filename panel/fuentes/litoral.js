@@ -299,7 +299,7 @@ function construir(el){
  <div class="ocn-grid"><div class="ocn-pane">
  <div class="ocn-map"><svg class="ocn-svg" role="img" aria-label="${title()}"></svg>
  <div class="ocn-mapkey"><b class="ocn-titulo">${title()}${unidadCapa()}</b><div class="ocn-ley">${ley()}</div><div class="ocn-hour"></div></div>
- ${`<div class="ocn-capas"><select class="ocn-esp" aria-label="${t('Especie','Species','Espécie')}">${ESPS.map(e=>`<option value="${e}">${nombreEsp(e)}</option>`).join('')}</select><select class="ocn-q" aria-label="${t('Percentil','Percentile','Percentil')}"><option value="1">${t('Mediana','Median','Mediana')}</option><option value="2">${t('Prob. sobre el límite','Prob. above limit','Prob. acima do limite')}</option></select></div>`}
+ ${`<div class="ocn-capas">${home?'':`<select class="ocn-esp" aria-label="${t('Especie','Species','Espécie')}">${ESPS.map(e=>`<option value="${e}">${nombreEsp(e)}</option>`).join('')}</select>`}<select class="ocn-q" aria-label="${t('Qué muestra el mapa','What the map shows','O que o mapa mostra')}"></select></div>`}
  <div class="ocn-modes"><button data-zoom="coast">${t('Costa','Coast','Costa')}</button><button data-zoom="fit">${t('Deriva','Drift','Deriva')}</button><button data-zoom="mouth">Llolleo</button></div>
  <div class="ocn-more"><button data-zoom="+">+</button><button data-zoom="−">−</button></div>
  <div class="ocn-foot">© OpenStreetMap · OpenFreeMap · Mapzen</div><div class="ocn-pop" hidden></div>
@@ -315,12 +315,18 @@ function construir(el){
  let timeline;
  const root=$('.ocn-map'),svg=d3.select($('.ocn-svg')),panel=$('.ocn-pop');timeline=chart($('.ocn-chart'));
  const selE=$('.ocn-esp'),selQ=$('.ocn-q');
- {selE.value=capaSel.esp;selQ.value=String(capaSel.q);
-  const cambio=()=>{capaSel.esp=selE.value;selQ.options[1].disabled=sinLimite(capaSel.esp);if(sinLimite(capaSel.esp))selQ.value='1';capaSel.q=+selQ.value;
+ // En el Resumen la especie la elige el selector de arriba (#68): aquí solo qué se muestra de ella.
+ const opcionesQ=()=>{if(sinLimite(capaSel.esp))capaSel.q=1;
+  const o=sinLimite(capaSel.esp)?[[1,t('Exceso sobre el agua de mar','Excess over seawater','Excesso sobre a água do mar')]]
+   :[[1,t('Mediana','Median','Mediana')],[2,t('Prob. sobre el límite','Prob. above limit','Prob. acima do limite')]];
+  if(selQ.dataset.esp!==capaSel.esp+short()){selQ.innerHTML=o.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');selQ.dataset.esp=capaSel.esp+short()}
+  if(selE)selE.value=capaSel.esp;selQ.value=String(capaSel.q)};
+ {opcionesQ();
+  const cambio=e=>{if(e?.target===selQ)capaSel.q=+selQ.value;if(selE)capaSel.esp=selE.value;opcionesQ();
    for(const a of controles)a.update(true);resumen(global);
    document.querySelectorAll('[data-zona=mar]').forEach(e=>tarjeta(e,global));
    window.cambiarParametro?.(capaSel.esp)};
-  selE.onchange=selQ.onchange=cambio}
+  if(selE)selE.onchange=cambio;selQ.onchange=cambio}
  const plus=$('.ocn-next'),prev=$('.ocn-start'),play=$('.ocn-play'),slider=$('input');
  plus.title=t('Avanzar tres horas','Forward three hours','Avançar três horas');prev.title=t('Retroceder tres horas','Back three hours','Voltar três horas');
  plus.setAttribute('aria-label',plus.title);prev.setAttribute('aria-label',prev.title);
@@ -408,8 +414,7 @@ function construir(el){
  function update(forzar=false){
   const i=frameIndex(),a=filas[i],empty=!a,b=fila(i);
   $('.ocn-titulo').textContent=title()+unidadCapa();$('.ocn-ley').innerHTML=ley();
-  if(sinLimite(capaSel.esp))capaSel.q=1;selQ.options[1].disabled=sinLimite(capaSel.esp);
-  selE.value=capaSel.esp;selQ.value=String(capaSel.q);
+  opcionesQ();
   if(forzar||timeline.esp!==capaSel.esp){timeline=chart($('.ocn-chart'));timeline.esp=capaSel.esp;$('.ocn-metodo').innerHTML=metodo()}
   $('.ocn-bal-tit').textContent=t('Balance de ','Balance of ','Balanço de ')+nombreEsp(capaSel.esp).toLowerCase();
   $('.ocn-unidad').textContent=timeline.unidad;
