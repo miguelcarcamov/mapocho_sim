@@ -66,7 +66,8 @@ EXCLUIR = {x for x in os.environ.get("RIOSIM_EXCLUIR", "").split(",") if x}
 # Rangos distintos para un experimento, sin editar los datos: "Q_LA:21.08:21.08,fK:0.2:2".
 # Con los dos extremos iguales, el parámetro queda fijo en ese valor.
 RANGOS = dict(x.split(":", 1) for x in filter(None, os.environ.get("RIOSIM_RANGOS", "").split(",")))
-SALIDA = Path(os.environ.get("RIOSIM_SALIDA", RAIZ / "data" / "calibracion.json"))
+PUBLICADA = RAIZ / "data" / "calibracion.json"
+SALIDA = Path(os.environ.get("RIOSIM_SALIDA", PUBLICADA))
 # Con RIOSIM_OBJETIVO=vero, las rondas ordenan por la verosimilitud de scripts/calibrar_nautilus.py
 # (σ por serie integrada, n = días con muestra) en vez del puntaje con pesos fijos.
 OBJETIVO = os.environ.get("RIOSIM_OBJETIVO", "glue")
@@ -214,9 +215,20 @@ def retenida_jm(ev, pa, M, t, y_jm):
     return desc - pasa
 
 
-def main(rehacer: bool = False) -> None:
+def protegida(rehacer: bool, publicar: bool, salida: Path = None) -> bool:
+    """La calibración publicada es la de nautilus (scripts/calibrar_nautilus.py, #73). Una corrida GLUE nueva
+    no la sobrescribe salvo que se pida con --glue-publicar; con RIOSIM_SALIDA va a otro archivo."""
+    salida = SALIDA if salida is None else salida
+    return not rehacer and not publicar and Path(salida).resolve() == PUBLICADA.resolve()
+
+
+def main(rehacer: bool = False, publicar: bool = False) -> None:
     """Con `rehacer` no sortea nada: vuelve a correr el conjunto ya aceptado (y su mejor miembro, el primero)
     con la descarga y los fijos vigentes. Sirve para corregir la descarga sin cambiar de parámetros."""
+    if protegida(rehacer, publicar):
+        sys.exit("calibrar.py sin --rehacer-bandas es GLUE y sobrescribiría data/calibracion.json, que es la "
+                 "calibración de nautilus (#73). Para calibrar: scripts/calibrar_nautilus.py. Para un experimento "
+                 "GLUE: RIOSIM_SALIDA=/ruta/x.json. Para publicar GLUE de todos modos: --glue-publicar.")
     t_ini = time.time()
     ev = Evento()
     rng = np.random.default_rng(SEMILLA)
@@ -241,7 +253,8 @@ def main(rehacer: bool = False) -> None:
             import calibrar_nautilus as CN
             prob = CN.Problema(ev)
             if [pc["punto_sma"] for pc in prob.puntos] != [pc["punto_sma"] for pc in puntos]:
-                raise SystemExit("la verosimilitud con prensa aguas abajo no se puede usar en las rondas GLUE")
+                raise SystemExit("la verosimilitud con prensa aguas abajo no se puede usar en las rondas GLUE: "
+                                 "RIOSIM_ABAJO=0 RIOSIM_RESIDUAL_DIAS=0 (nautilus las activa por defecto, #73)")
             global puntaje
             _puntaje_glue = puntaje
             puntaje = lambda ev_, t_, y_, pts, orden=None: (-prob.log_l(t_, y_), {})
@@ -464,4 +477,4 @@ if __name__ == "__main__":
     if "--verificar-paralelo" in sys.argv:
         i = sys.argv.index("--verificar-paralelo")
         sys.exit(verificar_paralelo(int(sys.argv[i + 1]) if len(sys.argv) > i + 1 else 40))
-    main(rehacer="--rehacer-bandas" in sys.argv)
+    main(rehacer="--rehacer-bandas" in sys.argv, publicar="--glue-publicar" in sys.argv)

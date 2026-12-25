@@ -1,8 +1,8 @@
 """Calibración bayesiana del modelo del evento con nautilus (muestreo anidado), en vez de GLUE.
 
-    python scripts/calibrar_nautilus.py                    # -> data/calibracion.json
-    RIOSIM_ABAJO=1 python scripts/calibrar_nautilus.py     # + mediciones de prensa aguas abajo
-    RIOSIM_RESIDUAL_DIAS=1 python scripts/calibrar_nautilus.py   # + residual con un factor por día, 7 al 17-12
+    python scripts/calibrar_nautilus.py                    # -> data/calibracion.json, con el objetivo de E4 (#73)
+    RIOSIM_ABAJO=0 python scripts/calibrar_nautilus.py     # sin las mediciones de prensa aguas abajo
+    RIOSIM_RESIDUAL_DIAS=0 python scripts/calibrar_nautilus.py   # residual sin un factor por día, 7 al 17-12
     RIOSIM_K_ABAJO=1 python scripts/calibrar_nautilus.py        # + pérdida de Mn propia desde Junta Molina al mar (#9)
     RIOSIM_DGA_LAB=1 python scripts/calibrar_nautilus.py      # + muestras del laboratorio de la DGA
     RIOSIM_PENDIENTE=1 python scripts/calibrar_nautilus.py    # + cociente de pendientes SO4/Mn por punto (#46)
@@ -57,8 +57,10 @@ from riosim import objetivo as F                            # noqa: E402
 from riosim import observaciones as O                       # noqa: E402
 from riosim.evento import Evento                            # noqa: E402
 
-ABAJO = os.environ.get("RIOSIM_ABAJO", "0") == "1"
-RESIDUAL_DIAS = os.environ.get("RIOSIM_RESIDUAL_DIAS", "0") == "1"
+# Por defecto, el objetivo de E4, la calibración publicada (#69, #73): prensa aguas abajo y un factor del residual
+# por día. Un test compara estos valores con el `objetivo` guardado en data/calibracion.json.
+ABAJO = os.environ.get("RIOSIM_ABAJO", "1") == "1"
+RESIDUAL_DIAS = os.environ.get("RIOSIM_RESIDUAL_DIAS", "1") == "1"
 # Rango de los factores diarios del residual (RIOSIM_RESIDUAL_DIAS=1). E3 usó 0,2–5 y cuatro días quedaron en un borde.
 RESIDUAL_M = tuple(float(x) for x in os.environ.get("RIOSIM_RESIDUAL_M", "0.1:10").split(":"))
 DGA_LAB = os.environ.get("RIOSIM_DGA_LAB", "0") == "1"
@@ -204,7 +206,8 @@ def main():
     rangos_guardar = prob.rangos
     ev.cfg["rangos"] = {**ev.cfg["rangos"], **rangos_extra(ev)}   # para el resumen de parámetros de salidas()
     meta = dict(objetivo=dict(verosimilitud="log-normal, σ por serie integrada con prior de Jeffreys; n = días con muestra",
-                              abajo=ABAJO, residual_dias=RESIDUAL_DIAS, k_abajo=K_ABAJO, pendiente=PENDIENTE, sin_prensa=sorted(SIN_PRENSA),
+                              abajo=ABAJO, residual_dias=RESIDUAL_DIAS, residual_m=list(RESIDUAL_M), k_abajo=K_ABAJO, pendiente=PENDIENTE,
+                              dga_lab=DGA_LAB, sin_prensa=sorted(SIN_PRENSA),
                               excluidos=sorted(C.EXCLUIR), n_vivos=N_VIVOS, f_live=F_LIVE, n_ef=N_EF),
                 metodo="Muestreo anidado (nautilus); log L = −Σ_j (n_j/2)·log(media de e² en la serie j), e = log10(modelo/medido)",
                 semilla=C.SEMILLA, n_ronda=len(w), puntaje_mediana_ronda1=None)
