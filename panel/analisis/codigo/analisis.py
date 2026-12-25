@@ -1,7 +1,7 @@
 # Análisis para el dashboard "Derrame de Los Bronces" a partir del repositorio riosim (M. Cárcamo).
 # Entradas: web/datos.json, data/sma/mediciones.csv, data/dga_mapocho_alto.csv, data/dga_linea/*.csv, data/sma/documentos.json
 # Salidas: un JSON {rows, meta} por conjunto de datos en datos_dash/
-import json, os, math, numpy as np, pandas as pd
+import glob, json, os, math, numpy as np, pandas as pd
 from scipy import stats
 
 R = '.'
@@ -298,7 +298,58 @@ if CA:
 um = [{'param': par, 'referencia': u['nombre'], 'limite': (f"{u['rango'][0]} a {u['rango'][1]}" if 'rango' in u else u['max']), 'que_es': u['tipo'], 'estado': u['estado']} for par, us in D['umbrales'].items() for u in us]
 guardar('umbrales', um, 'web/datos.json → umbrales (riosim/normas.py)')
 cp = [{'parametro': v['nombre'], 'mejor': v['mejor'], 'p05': v['p05'], 'p50': v['p50'], 'p95': v['p95'], 'minimo_buscado': v['min'], 'maximo_buscado': v['max'], 'amplitud': (v['p95'] - v['p05']) / (v['max'] - v['min'])} for v in E['calibracion']['parametros'].values() if v['max'] > v['min']]
-guardar('calibracion', cp, 'web/datos.json → evento.calibracion.parametros (GLUE/ABC, 1.200 corridas por ronda, 100 aceptadas, semilla 2026)')
+CAL = E['calibracion']
+guardar('calibracion', cp, 'web/datos.json → evento.calibracion.parametros (' + (
+    f"nautilus, log Z {CAL['nautilus']['log_z']:.2f}, {CAL['aceptados']} simulaciones del posterior" if CAL.get('nautilus') else
+    f"GLUE/ABC, {CAL['n_ronda']} corridas por ronda, {CAL['aceptados']} aceptadas, semilla {CAL['semilla']}") + ')')
+
+# Posterior de nautilus: la calibración de referencia y las corridas con los mismos datos (solo entre ellas se
+# comparan las log Z). La de referencia es la que tiene la log Z de evento.calibracion; su muestra completa está
+# en data/experimentos/<corrida>.npz (scripts/calibrar_nautilus.py → guardar_muestra).
+def experimentos():
+    z = (CAL.get('nautilus') or {}).get('log_z')
+    exps = {}
+    for f in sorted(glob.glob(f'{R}/../../data/experimentos/*.json')):
+        d = json.load(open(f))
+        if d.get('nautilus') and os.path.exists(f[:-5] + '.npz'):
+            exps[os.path.basename(f)[:-5]] = (d, f[:-5] + '.npz')
+    ref = next((k for k, (d, _) in exps.items() if z is not None and abs(d['nautilus']['log_z'] - z) < 1e-9), None)
+    if ref is None:
+        return None, {}
+    huella = json.dumps(exps[ref][0].get('entradas'), sort_keys=True)
+    return ref, {k: v for k, v in exps.items() if json.dumps(v[0].get('entradas'), sort_keys=True) == huella}
+
+REF_POST, EXPS = experimentos()
+if REF_POST:
+    post, evid = [], []
+    for nom, (d, npz) in EXPS.items():
+        z = np.load(npz)
+        w = z['peso'] / z['peso'].sum()
+        rangos = d['rangos_usados']
+        for j, k in enumerate(map(str, z['nombres'])):
+            r = rangos[k]
+            if r['max'] <= r['min']:
+                continue
+            lg = bool(r.get('log'))
+            tr = (lambda v: np.log10(v)) if lg else (lambda v: v)
+            bordes = np.linspace(tr(r['min']), tr(r['max']), 21)
+            dens, _ = np.histogram(tr(z['valores'][:, j]), bins=bordes, weights=w, density=True)
+            nombre = d['parametros'].get(k, {}).get('nombre', k)
+            for b in range(20):
+                post.append({'corrida': nom, 'referencia': nom == REF_POST, 'parametro': k, 'nombre': nombre, 'log': lg,
+                             'x0': 10 ** bordes[b] if lg else bordes[b], 'x1': 10 ** bordes[b + 1] if lg else bordes[b + 1],
+                             'densidad': dens[b], 'prior': 1 / (bordes[-1] - bordes[0])})
+        pa, mar = d['parametros'], d['mar']['mn']
+        evid.append({'corrida': nom, 'referencia': nom == REF_POST, 'log_z': d['nautilus']['log_z'],
+                     'dlog_z': d['nautilus']['log_z'] - EXPS[REF_POST][0]['nautilus']['log_z'],
+                     'n_efectivo': d['nautilus']['n_efectivo'], 'n_muestras': d['nautilus']['n_muestras'],
+                     'q_sf_min': d['rangos_usados']['Q_SF']['min'], 'q_sf_max': d['rangos_usados']['Q_SF']['max'],
+                     'q_sf_p50': pa['Q_SF']['p50'], 'q_sf_p05': pa['Q_SF']['p05'], 'q_sf_p95': pa['Q_SF']['p95'],
+                     'k_mn_p50': pa['k_mn']['p50'], 'mn_descargado_t': mar['kg_descargado']['p50'] / 1e3,
+                     'mn_mar_t': mar['kg_mar']['p50'] / 1e3, 'mn_mar_p05_t': mar['kg_mar']['p05'] / 1e3,
+                     'mn_mar_p95_t': mar['kg_mar']['p95'] / 1e3})
+    guardar('posterior', post, 'data/experimentos/<corrida>.npz: muestra ponderada de nautilus, histograma en 20 tramos del rango a priori (log10 si el prior es log-uniforme)')
+    guardar('evidencia', evid, 'data/experimentos/<corrida>.json: corridas de nautilus con los mismos datos que la calibración de referencia')
 docs = json.load(open(f'{R}/data/sma/documentos.json'))
 guardar('documentos_sma', [{'n': d['n'], 'nombre': d['nombre'], 'tipo': d['tipo'], 'fecha': d['fecha'], 'url': d['url']} for d in docs['documentos']], 'data/sma/documentos.json (ficha SNIFA 536, consultada el ' + docs['consultado'] + ')')
 P = D['procedencia']; ml = E['dga_linea']['meta']

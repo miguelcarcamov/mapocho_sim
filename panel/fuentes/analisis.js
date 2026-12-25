@@ -46,11 +46,11 @@
     f.g.append('path').attr('class', 'lb-line').style('stroke', COL[2]).attr('d', d3.line().x((r) => x(r.x)).y((r) => y(r.m))(s));
     f.g.selectAll(null).data(o).join('circle').attr('class', 'lb-pt').attr('r', 3).attr('cx', (r) => x(r.x)).attr('cy', (r) => y(r.v)).style('fill', COL[1]);
     f.g.selectAll(null).data(ce).join('circle').attr('r', 1.9).attr('cx', (r) => x(r.x)).attr('cy', (r) => y(r.v)).style('fill', COL[3]);
-    const pts = s.map((r) => ({ x: r.x, rows: [fDH(r.x), ['mediana', fv(r.m) + ' mg/L', COL[2]], [par === 'so4' ? 'intervalo de las 100 simulaciones seleccionadas' : 'rango probable, con el error del modelo', fv(r.lo) + ' a ' + fv(r.hi)]] }))
+    const pts = s.map((r) => ({ x: r.x, rows: [fDH(r.x), ['mediana', fv(r.m) + ' mg/L', COL[2]], [par === 'so4' ? window.LBcifras.texto('intervalo de las {{cal_m}} simulaciones del conjunto') : 'rango probable, con el error del modelo', fv(r.lo) + ' a ' + fv(r.hi)]] }))
       .concat(o.map((r) => ({ x: r.x, rows: [fDH(r.x), ['medido', fv(r.v) + ' mg/L', COL[1]]] })))
       .concat(ce.map((r) => ({ x: r.x, rows: [fDH(r.x), ['estimado con la conductividad', fv(r.v) + ' mg/L', COL[3]], ['rango de la estimación', fv(r.lo) + ' a ' + fv(r.hi)]] })));
     L.hover(f, x, pts);
-    L.legend(f, [{ n: 'Mediana de las 100 simulaciones', c: COL[2] }, { n: par === 'so4' ? 'Intervalo entre los percentiles 5 y 95' : 'Rango probable, con el error del modelo', c: COL[2], band: 1 }].concat(conMed ? [{ n: 'Mediciones entregadas a la SMA', c: COL[1], dot: 1 }] : [], ce.length ? [{ n: 'Estimación con la conductividad de la DGA', c: COL[3], dot: 1 }] : []));
+    L.legend(f, [{ n: window.LBcifras.texto('Mediana de las {{cal_m}} simulaciones'), c: COL[2] }, { n: par === 'so4' ? 'Intervalo entre los percentiles 5 y 95' : 'Rango probable, con el error del modelo', c: COL[2], band: 1 }].concat(conMed ? [{ n: 'Mediciones entregadas a la SMA', c: COL[1], dot: 1 }] : [], ce.length ? [{ n: 'Estimación con la conductividad de la DGA', c: COL[3], dot: 1 }] : []));
   }
   dash.draw('a-sim', (el) => banda(el, ST.spt, ST.spar, true));
   dash.draw('t-dias', (el) => banda(el, ST.dpt, ST.dpar, false));
@@ -235,6 +235,58 @@
   dash.draw('f-umb', (tb) => {
     const D = L.need(tb, 'umbrales'); if (!D) return;
     L.tabla(tb, D[0], [{ f: (r) => PAR[r.param] || r.param }, { f: (r) => r.referencia }, { f: (r) => typeof r.limite === 'number' ? fv(r.limite) : String(r.limite).replace(/\./g, ','), num: true }, { f: (r) => r.que_es }, { f: (r) => r.estado }]);
+  });
+  // ---------- Posterior de nautilus: cuánto acotan los datos cada parámetro, frente al prior y a otra corrida
+  // (mismos datos, otro prior). Densidad por tramo del rango a priori; en log10 si el prior es log-uniforme.
+  const etiquetaCorrida = (e, ref) => e.referencia ? 'Calibración usada'
+    : (e.q_sf_min !== ref.q_sf_min || e.q_sf_max !== ref.q_sf_max) ? 'Q_SF acotado a ' + fv(e.q_sf_min) + '–' + fv(e.q_sf_max) + ' m³/s' : e.corrida;
+  dash.draw('f-post', (el) => {
+    const D = L.need(el, 'posterior', 'evidencia'); if (!D) return;
+    const rows = D[0], ev = D[1].slice().sort((a, b) => b.referencia - a.referencia), ref = ev[0];
+    const color = new Map(ev.map((e, i) => [e.corrida, COL[i === 0 ? 0 : i]]));
+    const pars = [...new Set(rows.map((r) => r.parametro))];
+    const W0 = el.clientWidth || 900, cols = W0 > 860 ? 4 : W0 > 560 ? 3 : W0 > 480 ? 2 : 1, ch = cols === 1 ? 92 : 104;
+    const f = L.frame(el, { h: Math.ceil(pars.length / cols) * ch + 8, m: { t: 6, r: 6, b: 2, l: 6 }, label: 'Distribución posterior de cada parámetro según nautilus, frente al rango a priori' });
+    const cw = f.w / cols, pad = { l: 14, r: cols === 1 ? 30 : 18, t: 24, b: 20 };
+    pars.forEach((k, n) => {
+      const R = rows.filter((r) => r.parametro === k), lg = R[0].log;
+      const g = f.g.append('g').attr('transform', 'translate(' + (n % cols) * cw + ',' + Math.floor(n / cols) * ch + ')');
+      const w = cw - pad.l - pad.r, h = ch - pad.t - pad.b;
+      const x = (lg ? d3.scaleLog() : d3.scaleLinear()).domain([d3.min(R, (r) => r.x0), d3.max(R, (r) => r.x1)]).range([pad.l, pad.l + w]);
+      const y = d3.scaleLinear().domain([0, d3.max(R, (r) => Math.max(r.densidad, r.prior)) * 1.08]).range([pad.t + h, pad.t]);
+      // el nombre completo queda en el texto (así lo traduce idiomas.js); el svg interior lo recorta al ancho del panel
+      g.append('svg').attr('width', w + pad.r - 6).attr('height', 20).style('overflow', 'hidden').append('text').attr('class', 'lb-lab').attr('x', pad.l).attr('y', 14).text(R[0].nombre)
+        .append('title').text(R[0].nombre);
+      // en escala log, solo potencias de 10 (y los extremos si no cabe ninguna), para que no se monten las cifras
+      const [d0, d1] = x.domain(), pot = d3.range(Math.ceil(Math.log10(d0) - 1e-9), Math.floor(Math.log10(d1) + 1e-9) + 1).map((e) => 10 ** e);
+      const marcas = lg ? (pot.length >= 2 ? pot : [d0, ...pot, d1].filter((v, i, a) => a.indexOf(v) === i)) : x.ticks(w > 150 ? 3 : 2);
+      g.append('g').attr('class', 'lb-ax').attr('transform', 'translate(0,' + (pad.t + h) + ')')
+        .call(d3.axisBottom(x).tickSizeOuter(0).tickValues(marcas).tickFormat((v) => fv(v)));
+      g.append('line').attr('class', 'lb-ref').attr('x1', x.range()[0]).attr('x2', x.range()[1]).attr('y1', y(R[0].prior)).attr('y2', y(R[0].prior));
+      ev.forEach((e) => {
+        const S = R.filter((r) => r.corrida === e.corrida); if (!S.length) return;
+        const pts = S.flatMap((r) => [[x(r.x0), y(r.densidad)], [x(r.x1), y(r.densidad)]]);
+        if (e.referencia) g.append('path').attr('class', 'lb-area').style('fill', color.get(e.corrida))
+          .attr('d', d3.area().x((p) => p[0]).y0(y(0)).y1((p) => p[1])(pts));
+        g.append('path').attr('class', 'lb-line').style('stroke', color.get(e.corrida)).style('stroke-width', e.referencia ? 2 : 1.6).attr('d', d3.line()(pts));
+      });
+      g.append('rect').attr('x', pad.l).attr('y', pad.t).attr('width', w).attr('height', h).attr('fill', 'transparent')
+        .on('pointermove', (evt) => {
+          const p = d3.pointer(evt, f.g.node()), xv = x.invert(d3.pointer(evt, g.node())[0]);
+          const lin = [R[0].nombre + ': ' + fv(xv)];
+          ev.forEach((e) => { const r = R.find((q) => q.corrida === e.corrida && q.x0 <= xv && xv <= q.x1); if (r) lin.push([etiquetaCorrida(e, ref), (r.densidad / r.prior).toLocaleString('es-CL', { maximumFractionDigits: 1 }) + ' × el prior', color.get(e.corrida)]); });
+          L.showTip(f, p[0], p[1], lin);
+        })
+        .on('pointerleave', () => L.hideTip(f));
+    });
+    L.legend(f, ev.map((e) => ({ n: etiquetaCorrida(e, ref), c: color.get(e.corrida), band: e.referencia ? 1 : 0 })).concat([{ n: 'A priori (uniforme en el rango)', c: GRIS }]));
+  });
+  dash.draw('f-evid', (tb) => {
+    const D = L.need(tb, 'evidencia'); if (!D) return;
+    const ev = D[0].slice().sort((a, b) => b.referencia - a.referencia), ref = ev[0];
+    L.tabla(tb, ev, [{ f: (e) => etiquetaCorrida(e, ref) }, { f: (e) => nf(e.log_z, 1), num: true }, { f: (e) => e.referencia ? '—' : nf(e.dlog_z, 1), num: true },
+      { f: (e) => nf(e.n_efectivo, 0), num: true }, { f: (e) => fv(e.q_sf_p50) + ' (' + fv(e.q_sf_p05) + '–' + fv(e.q_sf_p95) + ')', num: true },
+      { f: (e) => nf(e.mn_descargado_t, 0) + ' t', num: true }, { f: (e) => nf(e.mn_mar_t, 0) + ' t (' + nf(e.mn_mar_p05_t, 0) + '–' + nf(e.mn_mar_p95_t, 0) + ')', num: true }], (e) => e.corrida);
   });
   dash.draw('f-cal', (tb) => {
     const D = L.need(tb, 'calibracion'); if (!D) return;

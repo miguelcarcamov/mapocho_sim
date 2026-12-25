@@ -230,6 +230,12 @@ def main(rehacer: bool = False) -> None:
             pa[k][0] = previa["mejor"][k]      # el conjunto se guarda redondeado; el mejor, exacto
         if len(next(iter(pa.values()))) != M:
             raise ValueError("el conjunto guardado no tiene M miembros")
+        # parámetros que solo existen en un experimento (factores diarios del residual de nautilus): su rango y
+        # nombre vienen de la calibración guardada, para el resumen de salidas()
+        for k in pa:
+            if k not in ev.cfg["rangos"]:
+                r = previa["parametros"][k]
+                ev.cfg["rangos"][k] = dict(nombre=r["nombre"], min=r["min"], max=r["max"])
     else:
         if OBJETIVO == "vero":
             import calibrar_nautilus as CN
@@ -266,8 +272,15 @@ def main(rehacer: bool = False) -> None:
                         log_l=-s if OBJETIVO == "vero" else None, puntaje=s,
                         peso=np.isin(np.arange(len(s)), acept).astype(float), ronda=np.repeat([1, 2], N), metodo="glue")
 
-    if OBJETIVO == "vero":
+    if OBJETIVO == "vero" and not rehacer:
         puntaje = _puntaje_glue          # las salidas informan el error por punto con el puntaje de siempre
+    extra = None
+    if rehacer and previa.get("nautilus"):
+        # rehacer las bandas de una calibración con nautilus: el método, el objetivo y la evidencia son los suyos
+        meta = {k: previa[k] for k in ("objetivo", "metodo", "semilla", "n_ronda", "puntaje_mediana_ronda1")}
+        extra = {k: previa[k] for k in ("nautilus", "error_modelo", "prensa_ajuste", "pendiente_ajuste", "rangos_usados")
+                 if k in previa}
+        return salidas(ev, pa, puntos, meta, rehacer=True, t_ini=t_ini, extra=extra)
     meta = dict(objetivo=dict(ordena="verosimilitud" if OBJETIVO == "vero" else "puntaje", pesos=PESOS, peso_carga=PESO_CARGA, excluidos=sorted(EXCLUIR), n=N),
                 metodo="GLUE/ABC por rechazo en dos rondas; puntaje = media cuadrática, por punto, del RMSE en log10 de Mn (peso 1) y Cu (peso 0,5); RM-LA no entra (mezcla incompleta); en Los Almendros, Mn estimado desde la conductividad DGA en línea",
                 semilla=SEMILLA, n_ronda=N,
