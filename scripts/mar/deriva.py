@@ -61,8 +61,18 @@ def carpeta(corrientes):
     return SALIDA if corrientes == "hycom" else SALIDA / corrientes
 
 
+_CF = {}
+
+
 def forzado_cf(corrientes="hycom"):
-    """Arma, desde la caché, dos netCDF CF que OpenDrift lee con su lector genérico."""
+    """Arma, desde la caché, dos netCDF CF que OpenDrift lee con su lector genérico. Una vez por proceso: con
+    --variante todas, los lectores de la variante anterior siguen abiertos y el archivo no se puede reescribir."""
+    if corrientes not in _CF:
+        _CF[corrientes] = _forzado_cf(corrientes)
+    return _CF[corrientes]
+
+
+def _forzado_cf(corrientes):
     fh = sorted((CACHE / corrientes).glob("*.npz"))
     fv = sorted((CACHE / "viento").glob("*.npz"))
     if not fh or not fv:
