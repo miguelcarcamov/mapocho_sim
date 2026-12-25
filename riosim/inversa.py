@@ -27,6 +27,7 @@ import math
 import multiprocessing
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
+from typing import NamedTuple
 
 import numpy as np
 from scipy.optimize import minimize
@@ -186,13 +187,21 @@ class Transporte:
                      suma=(self.respuesta(base.horaria(self.horas) @ s_b[:, None]), G @ s_b[:, None]))
         out = {}
         for prueba, (y_a, y_b) in pares.items():
-            for (nombre, a, _, _), (_, b, _, _) in zip(obs.predecir(self.t, y_a), obs.predecir(self.t, y_b)):
-                rel = np.abs(b - a) / np.maximum(np.abs(a), PISO)
-                out.setdefault(nombre, {})[prueba] = dict(mediana=float(np.median(rel)), maximo=float(np.max(rel)))
+            for la, lb in zip(obs.predecir(self.t, y_a), obs.predecir(self.t, y_b)):
+                rel = np.abs(lb.prediccion - la.prediccion) / np.maximum(np.abs(la.prediccion), PISO)
+                out.setdefault(la.nombre, {})[prueba] = dict(mediana=float(np.median(rel)), maximo=float(np.max(rel)))
         return out
 
 
 # ── Lo que se mide ────────────────────────────────────────────────────────────────────────────────────
+
+class Lectura(NamedTuple):
+    """Lo que leería una serie: una predicción por miembro del lote, junto a lo medido."""
+    nombre: str
+    t_h: np.ndarray           # (n_obs,) hora de cada dato (la del centro de la ventana en la carga y la prensa)
+    prediccion: np.ndarray    # (n_obs, B)
+    medido: np.ndarray        # (n_obs,)
+
 
 class Observaciones:
     """Las mediciones de una especie, con las mismas series de calibrar_nautilus.Problema, y el operador
@@ -204,47 +213,64 @@ class Observaciones:
         import calibrar as C                                  # scripts/: lo importa quien arma el Problema
         self.C, self.ev, self.puntos, self.idx = C, prob.ev, prob.puntos, prob.idx
         i = C.ESPECIES.index(especie)
-        self.series = [(nombre, j, tt, v, dias) for nombre, j, ii, tt, v, dias in prob.series if ii == i]
+        self.series = [(nombre, j, tt, v) for nombre, j, ii, tt, v, _ in prob.series if ii == i]
         self.prensa = prob.prensa if especie == "mn" else []
         self.carga = especie == "mn" and C.PESO_CARGA > 0 and "carga" not in C.EXCLUIR
 
     @property
     def ultima_hora(self) -> float:
-        return max(float(tt.max()) for _, _, tt, _, _ in self.series)
+        return max(float(tt.max()) for _, _, tt, _ in self.series)
 
-    def predecir(self, t, y) -> list[tuple[str, np.ndarray, np.ndarray, int]]:
-        """Por serie: (nombre, predicción (n_obs, B), medido (n_obs,), días con muestra). y es (nt, npuntos, B)."""
+    def dia(self, t_h: np.ndarray) -> np.ndarray:
+        """Día calendario de cada hora, como cuenta Problema los días con muestra."""
+        return np.floor((np.asarray(t_h) + self.ev.t0.hour) / 24).astype(int)
+
+    def predecir(self, t, y) -> list[Lectura]:
+        """Lo que leería cada serie en la simulación y (nt, npuntos, B)."""
         C, y4 = self.C, y[..., None]
-        out = [(nombre, C.serie_observable(self.ev, t, y4, self.idx[j], self.puntos[j], 0, tt).T, v, dias)
-               for nombre, j, tt, v, dias in self.series]
+        out = [Lectura(nombre, tt, C.serie_observable(self.ev, t, y4, self.idx[j], self.puntos[j], 0, tt).T, v)
+               for nombre, j, tt, v in self.series]
         if self.carga:
             jla = next(j for j, pc in enumerate(self.puntos) if pc["punto_sma"] == "DGA-LA")
-            pred, med = [], []
+            th, pred, med = [], [], []
             for a, b in C.VENTANAS_CARGA:
                 tt, qq, vv = C.carga_obs(self.ev, a, b)
                 sim = C.serie_observable(self.ev, t, y4, self.idx[jla], self.puntos[jla], 0, tt)
+                th.append((tt[0] + tt[-1]) / 2)
                 pred.append(((sim - C.FONDO_LA_MN) * qq[None, :]).sum(axis=1))
                 med.append((np.maximum(vv - C.FONDO_LA_MN, 0) * qq).sum())
-            out.append(("carga|DGA-LA", np.array(pred), np.array(med), len(med)))
+            out.append(Lectura("carga|DGA-LA", np.array(th), np.array(pred), np.array(med)))
         if self.prensa:
-            pred = [y[(t >= h0) & (t <= h1), j, :].mean(axis=0) for j, h0, h1, *_ in self.prensa]
-            out.append(("prensa|aguas abajo", np.array(pred), np.array([v for _, _, _, v, *_ in self.prensa]), len(pred)))
+            out.append(Lectura("prensa|aguas abajo",
+                               np.array([(h0 + h1) / 2 for _, h0, h1, *_ in self.prensa]),
+                               np.array([y[(t >= h0) & (t <= h1), j, :].mean(axis=0) for j, h0, h1, *_ in self.prensa]),
+                               np.array([v for _, _, _, v, *_ in self.prensa])))
         return out
 
     def lineal(self, t, y0, G) -> list["Serie"]:
         """Las series como funciones afines de s: predicción = a₀ + A·s."""
         base = self.predecir(t, y0)
         resp = self.predecir(t, y0 + G)                       # c₀ + G_b por columna; restar c₀ deja L·G_b
-        return [Serie(nombre, a0[:, 0], ab - a0, v, dias) for (nombre, a0, v, dias), (_, ab, _, _) in zip(base, resp)]
+        return [Serie(b.nombre, self.dia(b.t_h), b.prediccion[:, 0], r.prediccion - b.prediccion, b.medido)
+                for b, r in zip(base, resp)]
 
 
 @dataclass
 class Serie:
+    """Una serie como función afín de la fuente: lo que leería con s es a₀ + A·s."""
     nombre: str
-    a0: np.ndarray        # (n_obs,)  predicción sin masa en la descarga
+    dia: np.ndarray       # (n_obs,) día calendario de cada dato
+    a0: np.ndarray        # (n_obs,) predicción sin masa en la descarga
     A: np.ndarray         # (n_obs, n_bloques)
     medido: np.ndarray    # (n_obs,)
-    dias: int
+
+    @property
+    def dias(self) -> int:
+        """Días distintos con muestra: el n de la verosimilitud (las muestras de un día no son independientes)."""
+        return len(np.unique(self.dia))
+
+    def tomar(self, sel: np.ndarray) -> "Serie":
+        return Serie(self.nombre, self.dia[sel], self.a0[sel], self.A[sel], self.medido[sel])
 
 
 # ── Desajuste y regularización ────────────────────────────────────────────────────────────────────────
@@ -254,26 +280,27 @@ class Desajuste:
 
     def __init__(self, series: list[Serie]):
         self.series = series
-        self.log_medido = [np.log10(s.medido) for s in series]
+        self.dias = [s.dias for s in series]
 
-    def _e(self, serie, log_v, s):
+    @staticmethod
+    def residuos(serie: Serie, s: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """(c, e, activo): la predicción con piso, e = log10(c/medido) y dónde no actúa el piso."""
         c = serie.a0 + serie.A @ s
         cc = np.maximum(c, PISO)
-        return cc, np.log10(cc) - log_v, c > PISO
+        return cc, np.log10(cc / serie.medido), c > PISO
 
     def __call__(self, s: np.ndarray) -> tuple[float, np.ndarray]:
         f, g = 0.0, np.zeros_like(s)
-        for serie, log_v in zip(self.series, self.log_medido):
-            c, e, activo = self._e(serie, log_v, s)
+        for serie, n in zip(self.series, self.dias):
+            c, e, activo = self.residuos(serie, s)
             m = np.mean(e ** 2) + 1e-12
-            f += 0.5 * serie.dias * math.log(m)
-            g += (serie.dias / (m * len(e))) * (serie.A.T @ (activo * e / (c * math.log(10))))
+            f += 0.5 * n * math.log(m)
+            g += (n / (m * len(e))) * (serie.A.T @ (activo * e / (c * math.log(10))))
         return f, g
 
     def sigmas(self, s: np.ndarray) -> dict[str, float]:
         """Factor de error típico por serie, 10^rms(e), como lo informa calibrar_nautilus."""
-        return {serie.nombre: float(10 ** math.sqrt(np.mean(self._e(serie, lv, s)[1] ** 2)))
-                for serie, lv in zip(self.series, self.log_medido)}
+        return {serie.nombre: float(10 ** math.sqrt(np.mean(self.residuos(serie, s)[1] ** 2))) for serie in self.series}
 
 
 def variacion_total(x: np.ndarray, eps: float = 1e-3) -> tuple[float, np.ndarray]:
@@ -348,3 +375,40 @@ def esquina(curva: list[Reconstruccion]) -> int:
     lr = np.log10(np.maximum([r.rugosidad for r in curva], 1e-12))
     dist = np.hypot((f - f.min()) / (np.ptp(f) or 1.0), (lr - lr.min()) / (np.ptp(lr) or 1.0))
     return int(len(dist) - 1 - np.argmin(dist[::-1]))
+
+
+def validacion_cruzada(series: list[Serie], sigma: dict[str, float], lams, n: int, pliegues: int = 5,
+                       regularizador: str = "tv", escala: float = 1.0, x0: np.ndarray | None = None
+                       ) -> tuple[np.ndarray, np.ndarray]:
+    """Qué tan bien predice cada λ los días que no vio.
+
+    Los días con muestra se reparten en `pliegues` grupos intercalados (el k-ésimo día va al grupo k mod
+    pliegues), así cada grupo recorre todo el evento. Por grupo se reconstruye con el resto y se evalúa lo
+    dejado fuera con la densidad log-normal, −log p = Σ e² / (2σ²) + constante.
+
+    `sigma` (log10, por serie) es el error del modelo que estimó la calibración. No se estima del ajuste:
+    con λ chico la reconstrucción clava las series de pocos datos (4 de las 5 de prensa, una de las dos
+    ventanas de carga) y una σ ≈ 0 haría infinito el castigo de lo dejado fuera.
+
+    Devuelve los λ ordenados y −log p de cada grupo (pliegues, λ): menor es mejor.
+    """
+    lams = np.sort(np.asarray(lams, float))
+    dias = np.unique(np.concatenate([s.dia for s in series]))
+    grupo = dict(zip(dias, np.arange(len(dias)) % pliegues))
+    puntaje = np.zeros((pliegues, len(lams)))
+    for g in range(pliegues):
+        fuera = [np.array([grupo[d] == g for d in s.dia]) for s in series]
+        entreno = Desajuste([s.tomar(~m) for s, m in zip(series, fuera) if (~m).any()])
+        prueba = [s.tomar(m) for s, m in zip(series, fuera) if m.any()]
+        for i, r in enumerate(curva_l(entreno, lams, n, regularizador, escala, x0)):
+            puntaje[g, i] = sum(np.sum(Desajuste.residuos(s, r.s)[1] ** 2) / (2 * sigma[s.nombre] ** 2) for s in prueba)
+    return lams, puntaje
+
+
+def un_error_estandar(puntaje: np.ndarray) -> int:
+    """El λ más grande (la fuente más simple) cuyo puntaje medio queda a menos de un error estándar del
+    mejor. El error estándar sale de la dispersión entre grupos. `puntaje` es (pliegues, λ), con λ creciente."""
+    media = puntaje.mean(axis=0)
+    i = int(np.argmin(media))
+    tope = media[i] + puntaje[:, i].std(ddof=1) / math.sqrt(len(puntaje))
+    return int(np.flatnonzero(media <= tope).max())

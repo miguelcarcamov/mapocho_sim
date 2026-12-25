@@ -4,7 +4,8 @@ import numpy as np
 import pytest
 
 pytest.importorskip("scipy")
-from riosim.inversa import Base, Desajuste, Serie, reconstruir, suavidad, variacion_total  # noqa: E402
+from riosim.inversa import (Base, Desajuste, Serie, reconstruir, suavidad, un_error_estandar,  # noqa: E402
+                            validacion_cruzada, variacion_total)
 
 
 def gradiente_numerico(f, x, h=1e-6):
@@ -40,7 +41,7 @@ def series_sinteticas(rng, s_verdad, ruido=0.0):
         A = rng.uniform(0, 1, (n, len(s_verdad))) * (rng.uniform(size=(n, len(s_verdad))) < 0.4)
         a0 = rng.uniform(0.05, 0.2, n)
         medido = (a0 + A @ s_verdad) * 10 ** (ruido * rng.standard_normal(n))
-        out.append(Serie(nombre, a0, A, medido, dias))
+        out.append(Serie(nombre, np.repeat(np.arange(dias), -(-n // dias))[:n], a0, A, medido))
     return out
 
 
@@ -60,3 +61,19 @@ def test_reconstruye_una_fuente_por_tramos():
     assert np.all(r.s >= 0)
     assert np.allclose(r.s, verdad, atol=0.05)
     assert all(v < 1.01 for v in r.sigmas.values())
+
+
+def test_validacion_cruzada_prefiere_un_lambda_intermedio_con_ruido():
+    rng = np.random.default_rng(4)
+    verdad = np.repeat([0.0, 3.0, 1.0, 0.0, 2.0], 4)
+    series = []
+    for nombre, n in (("mn|A", 120), ("mn|B", 60)):
+        A = rng.uniform(0, 1, (n, len(verdad))) * (rng.uniform(size=(n, len(verdad))) < 0.3)
+        a0 = rng.uniform(0.05, 0.2, n)
+        series.append(Serie(nombre, np.arange(n) // 3, a0, A, (a0 + A @ verdad) * 10 ** (0.15 * rng.standard_normal(n))))
+    lams, puntaje = validacion_cruzada(series, {"mn|A": 0.15, "mn|B": 0.15}, np.logspace(-4, 3, 8), len(verdad),
+                                       pliegues=4)
+    assert puntaje.shape == (4, len(lams)) and np.all(np.isfinite(puntaje))
+    k = int(np.argmin(puntaje.sum(axis=0)))
+    assert 0 < k < len(lams) - 1                          # ni sin regularizar ni aplanado
+    assert k <= un_error_estandar(puntaje) < len(lams) - 1
