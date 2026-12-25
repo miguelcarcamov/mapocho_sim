@@ -1,0 +1,293 @@
+25 parámetros libres; 14 series de laboratorio y conductividad; prensa: 5 mediciones
+130 incógnitas, 16 series; superposición: error máximo 3.2e-03; λ = 14.7 (validación cruzada (un error estándar))
+  inversión: 10/100 miembros, 138 s
+  inversión: 20/100 miembros, 220 s
+  inversión: 30/100 miembros, 331 s
+  inversión: 40/100 miembros, 410 s
+  inversión: 50/100 miembros, 494 s
+  inversión: 60/100 miembros, 584 s
+  inversión: 70/100 miembros, 673 s
+  inversión: 80/100 miembros, 764 s
+  inversión: 90/100 miembros, 853 s
+  inversión: 100/100 miembros, 952 s
+  25/100
+  50/100
+  75/100
+  100/100
+  25/100
+  50/100
+  75/100
+  100/100
+log L, modelo directo (p05 – p50 – p95): paramétrica 458 – 466 – 471; desde el río 585 – 595 – 600
+inversión guardada en /home/miguel/Documents/wt-rio/data/experimentos/descarga_desde_rio.json
+Red completa con el conjunto aceptado
+  25/100
+  50/100
+  75/100
+  100/100
+puntaje del mejor 0.1889 (puesto 52 de 100)
+representativo: miembro 44, a ×1.01 de la mediana (el mejor, a ×1.03)
+Masa al mar: conjunto sin pérdida (cota conservativa)
+  25/100
+  50/100
+  75/100
+  100/100
+  mn: descargado 333 t, al mar 69.4 t (39.3–124.6); sin pérdida 328.7 t
+  cu: descargado 353 t, al mar 253.7 t (134.5–361.2); sin pérdida 347.9 t
+{
+ "escala_Q_LA": {
+  "nombre": "Escala del caudal medido en Los Almendros",
+  "min": 0.95,
+  "max": 1.05,
+  "p05": 0.95853,
+  "p50": 1.0085,
+  "p95": 1.045,
+  "mejor": 1.0374729090753383
+ },
+ "Q_SF": {
+  "nombre": "Caudal del San Francisco antes de Yerba Loca (m³/s)",
+  "min": 1.27,
+  "max": 9.0,
+  "p05": 1.76585,
+  "p50": 2.2275,
+  "p95": 2.59235,
+  "mejor": 2.221072337817245
+ },
+ "Q_yl": {
+  "nombre": "Caudal del Yerba Loca (m³/s)",
+  "min": 0.1,
+  "max": 3.0,
+  "p05": 2.1674,
+  "p50": 4.257,
+  "p95": 4.9337,
+  "mejor": 4.802769201606501
+ },
+ "factor": {
+  "nombre": "Factor sobre el caudal de descarga informado (agua neutralizada, 27-11 al 18-12)",
+  "min": 0.5,
+  "max": 5.0,
+  "p05": 0.65038,
+  "p50": 0.8244,
+  "p95": 0.915755,
+  "mejor": 0.8451808128654379
+ },
+ "factor_pls": {
+  "nombre": "Factor sobre el caudal de PLS informado (19 y 20-12)",
+  "min": 0.5,
+  "max": 5.0,
+  "p05": 0.50673,
+  "p50": 0.55835,
+  "p95": 0.7022149999999999,
+  "mejor": 0.560835073840959
+ },
+ "k_mn": {
+  "nombre": "Pérdida de Mn (1/h)",
+  "min": 0.0,
+  "max": 0.1,
+  "p05": 0.0185465,
+  "p50": 0.03494,
+  "p95": 0.049223499999999996,
+  "mejor": 0.034172059171017975
+ },
+ "k_cu": {
+  "nombre": "Pérdida de Cu (1/h)",
+  "min": 0.0,
+  "max": 0.5,
+  "p05": 0.0003768,
+  "p50": 0.0061315,
+  "p95": 0.01854299999999999,
+  "mejor": 0.002897996708968036
+ },
+ "fK": {
+  "nombre": "Multiplicador de la dispersión",
+  "min": 0.2,
+  "max": 5.0,
+  "p05": 0.217615,
+  "p50": 0.7827,
+  "p95": 3.812,
+  "mejor": 0.9459530724342796
+ },
+ "rebalse_inicio_h": {
+  "nombre": "Inicio del rebalse del 25-11 (h desde t0)",
+  "min": 13.667,
+  "max": 13.667,
+  "p05": 13.67,
+  "p50": 13.67,
+  "p95": 13.67,
+  "mejor": 13.667
+ },
+ "rebalse_duracion_h": {
+  "nombre": "Duración del rebalse (h)",
+  "min": 3.167,
+  "max": 3.167,
+  "p05": 3.167,
+  "p50": 3.167,
+  "p95": 3.167,
+  "mejor": 3.167
+ },
+ "rebalse_Q": {
+  "nombre": "Caudal del rebalse que llegó al río (m³/s)",
+  "min": 0.088,
+  "max": 0.746,
+  "p05": 0.27736,
+  "p50": 0.44345,
+  "p95": 0.704715,
+  "mejor": 0.6132073495669162
+ },
+ "fU": {
+  "nombre": "Velocidad del agua sobre Los Almendros (multiplicador)",
+  "min": 1.0,
+  "max": 1.8,
+  "p05": 1.19295,
+  "p50": 1.2435,
+  "p95": 1.2981,
+  "mejor": 1.2295909250401977
+ },
+ "no_informada_Q": {
+  "nombre": "Caudal neutralizado no informado, 25–27-11 (m³/s)",
+  "min": 0.01,
+  "max": 1.0,
+  "p05": 0.0499235,
+  "p50": 0.062695,
+  "p95": 0.0830075,
+  "mejor": 0.06293844529323168
+ },
+ "residual_Q": {
+  "nombre": "Fuente residual al 07-12 (m³/s equivalentes de agua neutralizada)",
+  "min": 0.002,
+  "max": 0.3,
+  "p05": 0.0261855,
+  "p50": 0.044,
+  "p95": 0.098799,
+  "mejor": 0.026332286480949423
+ },
+ "residual_tau_h": {
+  "nombre": "Tiempo de decaimiento de la fuente residual (h)",
+  "min": 24,
+  "max": 3000,
+  "p05": 313.68,
+  "p50": 1116.0,
+  "p95": 2433.7,
+  "mejor": 2298.2486486593475
+ },
+ "Q_arr": {
+  "nombre": "Caudal del estero Arrayán (m³/s)",
+  "min": 3.0,
+  "max": 6.0,
+  "p05": 3.138,
+  "p50": 4.4015,
+  "p95": 5.8506,
+  "mejor": 3.576826605041688
+ },
+ "residual_m07": {
+  "nombre": "Factor del residual, 24 h desde el 07-12 14:00",
+  "min": 0.1,
+  "max": 10.0,
+  "p05": 0.140365,
+  "p50": 0.2753,
+  "p95": 0.51983,
+  "mejor": 0.41752723738802994
+ },
+ "residual_m08": {
+  "nombre": "Factor del residual, 24 h desde el 08-12 14:00",
+  "min": 0.1,
+  "max": 10.0,
+  "p05": 0.22165,
+  "p50": 0.60455,
+  "p95": 1.18115,
+  "mejor": 0.7892475068898509
+ },
+ "residual_m09": {
+  "nombre": "Factor del residual, 24 h desde el 09-12 14:00",
+  "min": 0.1,
+  "max": 10.0,
+  "p05": 0.26512,
+  "p50": 0.46315,
+  "p95": 0.8613,
+  "mejor": 0.6857922086660063
+ },
+ "residual_m10": {
+  "nombre": "Factor del residual, 24 h desde el 10-12 14:00",
+  "min": 0.1,
+  "max": 10.0,
+  "p05": 0.41647500000000004,
+  "p50": 0.889,
+  "p95": 1.4489999999999996,
+  "mejor": 1.1516188721818121
+ },
+ "residual_m11": {
+  "nombre": "Factor del residual, 24 h desde el 11-12 14:00",
+  "min": 0.1,
+  "max": 10.0,
+  "p05": 0.384215,
+  "p50": 0.68235,
+  "p95": 1.30785,
+  "mejor": 1.876481366149063
+ },
+ "residual_m12": {
+  "nombre": "Factor del residual, 24 h desde el 12-12 14:00",
+  "min": 0.1,
+  "max": 10.0,
+  "p05": 0.36811,
+  "p50": 0.68615,
+  "p95": 1.2484,
+  "mejor": 1.0928089685672815
+ },
+ "residual_m13": {
+  "nombre": "Factor del residual, 24 h desde el 13-12 14:00",
+  "min": 0.1,
+  "max": 10.0,
+  "p05": 0.7275,
+  "p50": 1.3885,
+  "p95": 2.53815,
+  "mejor": 2.145443531882206
+ },
+ "residual_m14": {
+  "nombre": "Factor del residual, 24 h desde el 14-12 14:00",
+  "min": 0.1,
+  "max": 10.0,
+  "p05": 0.111305,
+  "p50": 0.2444,
+  "p95": 0.5882111283780277,
+  "mejor": 0.5872117140821345
+ },
+ "residual_m15": {
+  "nombre": "Factor del residual, 24 h desde el 15-12 14:00",
+  "min": 0.1,
+  "max": 10.0,
+  "p05": 0.240895,
+  "p50": 0.472353605362391,
+  "p95": 0.8817949999999998,
+  "mejor": 0.471307210724782
+ },
+ "residual_m16": {
+  "nombre": "Factor del residual, 24 h desde el 16-12 14:00",
+  "min": 0.1,
+  "max": 10.0,
+  "p05": 0.119975,
+  "p50": 0.20215,
+  "p95": 0.4904549999999999,
+  "mejor": 0.1899749751369694
+ },
+ "residual_m17": {
+  "nombre": "Factor del residual, 24 h desde el 17-12 14:00",
+  "min": 0.1,
+  "max": 10.0,
+  "p05": 0.10426,
+  "p50": 0.1624,
+  "p95": 0.32591000000000003,
+  "mejor": 0.23278005695463694
+ },
+ "miembro_agua": {
+  "nombre": "Miembro de la descarga reconstruida",
+  "min": 0,
+  "max": 99,
+  "p05": 4.95,
+  "p50": 49.5,
+  "p95": 94.05,
+  "mejor": 0.0
+ }
+}
+{'mn|SF-VTO': 0.108, 'mn|SF-PMS': 0.095, 'mn|SF-AYL': 0.092, 'mn|RM-LA': 0.236, 'mn|DGA-LA': 0.308, 'cu|SF-VTO': 0.247, 'cu|SF-PMS': 0.199, 'cu|SF-AYL': 0.151, 'cu|RM-LA': 0.27, 'so4|SF-VTO': 0.127, 'so4|SF-PMS': 0.098, 'so4|SF-AYL': 0.12, 'so4|RM-LA': 0.225, 'so4|DGA-LA': 0.18, 'carga|DGA-LA 12-01': 0.261, 'carga|DGA-LA 12-19': 0.174}
+listo en 1153 s -> /home/miguel/Documents/wt-rio/data/experimentos/calibracion_descarga_rio.json
+listo en 1153 s
