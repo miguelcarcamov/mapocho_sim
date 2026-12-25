@@ -73,9 +73,10 @@ def test_mapas_cada_3_h_y_umbral(tmp_path, monkeypatch):
     ev = EvFalso()
     out = PM.ponderar(ev, flujo=tmp_path / "flujo.npz", salida=tmp_path / "a.json")
     assert [m["t_h"] for m in out["especies"]["mn"]["mapas"]] == [0.0, 3.0, 6.0]
-    ev.cfg["mar_deriva"]["umbral_mg_L"]["mn"] = 1e3         # nada lo supera: mapas vacíos
-    out = PM.ponderar(ev, flujo=tmp_path / "flujo.npz", salida=tmp_path / "b.json")
-    assert all(not m["c"] for m in out["especies"]["mn"]["mapas"])
+    ev.cfg["mar_deriva"]["umbral_mg_L"]["mn"] = 1e3         # nada supera el umbral: solo quedan celdas con
+    out = PM.ponderar(ev, flujo=tmp_path / "flujo.npz", salida=tmp_path / "b.json")   # algún miembro sobre el límite
+    for m in out["especies"]["mn"]["mapas"]:
+        assert all(np.array(m["c"]).reshape(-1, 3)[:, 2] > 0)
 
 
 def test_remocion_reduce_con_la_edad(tmp_path, monkeypatch):
@@ -103,3 +104,16 @@ def test_balance_cierra(tmp_path, monkeypatch):
     # al final ya salió todo lo soltado (la respuesta sintética pone cada bloque entero en su primera hora)
     assert e[-1] == pytest.approx(d[-1] + r[-1] + s[-1], rel=1e-2)
     assert r[-1] > 0 and np.all(np.array(b["dist_p90_km"]["p50"]) >= 0)
+
+
+def test_probabilidad_de_superar_el_limite(tmp_path, monkeypatch):
+    """La tercera columna es el % de miembros sobre el límite de riego: 0 con flujo ínfimo, 100 con uno enorme."""
+    respuesta(tmp_path)
+    monkeypatch.setattr(PM, "RESPUESTAS", tmp_path)
+    t_h = np.arange(0, 7, 0.5)
+    for escala, esperado in ((1e-9, 0), (1e3, 100)):
+        f = escala * np.ones((len(t_h), 3))
+        PM.guardar_flujo(t_h, {"mn": f, "cu": f, "so4": f}, 0, tmp_path / "flujo.npz")
+        out = PM.ponderar(EvFalso(), flujo=tmp_path / "flujo.npz", salida=tmp_path / "a.json", mapas_cada_h=1)
+        c = np.array(out["especies"]["mn"]["mapas"][6]["c"]).reshape(-1, 3)
+        assert set(c[:, 2]) <= {esperado} and (esperado == 0 or len(c))

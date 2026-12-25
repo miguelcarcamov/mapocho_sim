@@ -125,7 +125,8 @@ def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=3, respuestas=Non
                parametros={v: json.loads(str(rs[v]["parametros"])) for v in variantes},
                malla=dict(lat0=float(lats[0]), lon0=float(lons[0]), celda=float(np.diff(lats[:2])[0]), nlat=len(lats), nlon=len(lons)),
                espesor_m=cfg["espesor_m"], remocion_dia=cfg["remocion_dia"], nota=cfg["nota"], miembros=M,
-               niveles_por_decada=NIVELES, celdas_delta=True, especies={})
+               niveles_por_decada=NIVELES, celdas_delta=True, columnas=["dcelda", "nivel_p50", "prob_limite_pct"],
+               especies={})
     for esp, f in especies.items():
         k = rng.uniform(*cfg["remocion_dia"][esp], M) / 86400.0           # 1/s
         campos = np.zeros((len(horas_mapa), nc, M), np.float32)
@@ -168,17 +169,20 @@ def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=3, respuestas=Non
         p = lambda a, q: np.percentile(a, q, axis=-1)
         p50, p95 = p(campos, 50), p(campos, 95)
         # Compacto: nivel = round(NIVELES·log10(mg/L)), entero; celdas con p95 sobre el umbral de la especie.
-        # Cada mapa: [Δcelda, n50, n95, Δcelda, ...]; un nivel bajo el umbral se guarda como el piso. El p05 de los
-        # mapas no se guarda: casi siempre queda bajo el umbral y pesa tanto como los otros dos.
+        # Cada mapa: [Δcelda, n50, prob, Δcelda, ...]: nivel de la mediana (bajo el umbral, el piso) y el % de
+        # miembros sobre el límite de riego. Los percentiles 5 y 95 de los mapas no se guardan: el 95 celda por
+        # celda junta los miembros más altos de cada lugar y ninguna corrida da ese mapa; quedan en el balance.
         umbral = cfg["umbral_mg_L"][esp]
         piso = int(np.floor(NIVELES * np.log10(umbral))) - 1
         nivel = lambda x: np.maximum(np.round(NIVELES * np.log10(np.maximum(x, 1e-30))), piso).astype(int)
         mapas = []
         for i, it in enumerate(horas_mapa):
-            cel = np.where(p95[i] > umbral)[0]
+            # probabilidad de superar el límite de riego: % de miembros sobre el límite en esa celda y hora
+            prob = np.round(100 * (campos[i] > lim).mean(axis=-1)).astype(int)
+            cel = np.where((p95[i] > umbral) | (prob > 0))[0]
             # celda como diferencia con la anterior (crecientes): números cortos, JSON más liviano
             dcel = np.diff(cel, prepend=0)
-            mapas.append(dict(t_h=float(t_sal[it]), c=np.column_stack([dcel, nivel(p50[i, cel]), nivel(p95[i, cel])]).ravel().tolist()))
+            mapas.append(dict(t_h=float(t_sal[it]), c=np.column_stack([dcel, nivel(p50[i, cel]), prob[cel]]).ravel().tolist()))
         ton = lambda kg: _q(kg / 1e3, [5, 50, 95])
         bal = dict(entrada_t=ton(entra), disuelto_t=ton(disu), removido_t=ton(dentro - disu),
                    salio_t=ton(np.maximum(entra - dentro, 0)),

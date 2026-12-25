@@ -31,6 +31,7 @@ function tablaDe(esp){
   tablaMar.set(esp,{a,b,table:Array.from({length:1001},(_,j)=>d3.rgb(window.ESCALA.color('mar_'+esp,10**(a+(b-a)*j/1000))))})}
  return tablaMar.get(esp)}
 const capaCache=new Map();
+const TABLA_PROB={table:Array.from({length:1001},(_,j)=>d3.rgb(window.ESCALA.color('prob',j/1000)))};
 function propiaEn(i){
  const fila=filas[i],vacio=Object.assign([],{grid:GRID_MAR,key:'mar|vacío'});
  if(!fila)return vacio;
@@ -39,11 +40,16 @@ function propiaEn(i){
  if(k<0||k>=mapas.length)return vacio;
  const key=capaSel.esp+'|'+capaSel.q+'|'+k;
  if(capaCache.has(key))return capaCache.get(key);
- const c=mapas[k].c,nl=MAR.malla.nlon,v=[],tb=tablaDe(capaSel.esp),q=capaSel.q;
- // bajo el mínimo de la escala la celda queda transparente: si no, el piso del conjunto pinta todo el mar
- const piso=tb.a*NV;
+ const c=mapas[k].c,nl=MAR.malla.nlon,v=[],q=capaSel.q,prob=q===2;
+ const tb=prob?TABLA_PROB:tablaDe(capaSel.esp);
+ // Mediana: bajo el mínimo de la escala la celda queda transparente (si no, el piso del conjunto pinta todo el
+ // mar). Probabilidad: las celdas en 0 % no se dibujan.
+ const piso=prob?1:tb.a*NV;
  let cel=0;for(let j=0;j<c.length;j+=3){cel=MAR.celdas_delta?cel+c[j]:c[j];if(c[j+q]>=piso)v.push([Math.floor(cel/nl),cel%nl,c[j+q]])}
- Object.assign(v,{grid:GRID_MAR,key,t_h:mapas[k].t_h,table:tb.table,toIdx:L=>(L/NV-tb.a)/(tb.b-tb.a)*1000,valor:z=>10**(z[2]/NV)});
+ Object.assign(v,{grid:GRID_MAR,key,t_h:mapas[k].t_h,table:tb.table,
+  toIdx:prob?(P=>P*10):(L=>(L/NV-tb.a)/(tb.b-tb.a)*1000),
+  valor:prob?(z=>z[2]/100):(z=>10**(z[2]/NV)),
+  texto:prob?(z=>z[2]+' % '+t('de los miembros sobre el límite','of members above the limit','dos membros acima do limite')):(z=>{const x=10**(z[2]/NV);return '≈ '+f(x,x<1e-3?6:x<.01?4:x<10?3:0)+' mg/L'})});
  if(capaCache.size>80)capaCache.delete(capaCache.keys().next().value);
  capaCache.set(key,v);return v}
 const finMar=()=>{const m=MAR.especies.mn.mapas,d=new Date(t0Mar+m[m.length-1].t_h*36e5);
@@ -56,14 +62,17 @@ D.balance_litoral=filas.map((r,i)=>{const o={hora:r.hora,c_max_mgL:MAR.especies.
  for(const e of ESPS){const b=BAL(e);for(const k in b)o[e+'_'+k+'_p50']=b[k].p50[i];o[e+'_disuelto_t_p05']=b.disuelto_t.p05[i];o[e+'_disuelto_t_p95']=b.disuelto_t.p95[i]}
  return o});
 D.fuente_litoral=[{modelo:'OpenDrift (OceanDrift)',corrientes:MAR.corrientes.join(' + '),viento:'Open-Meteo',miembros:MAR.miembros,variantes:MAR.variantes.join(' '),espesor_m:MAR.espesor_m.join('–'),t0_local:MAR.t0_local}];
-const escalaMar=()=>'mar_'+capaSel.esp;
+const escalaMar=()=>capaSel.q===2?'prob':'mar_'+capaSel.esp;
 const labels=()=>{const E=window.ESCALA,P=escalaMar();
+ const lim=E.dominio(P).limite;
  return '<div class="barra-mn"><span style="background:'+E.gradiente(P)+'"></span>'+
-  '<i style="left:'+(100*E.fraccion(P,E.dominio(P).limite)).toFixed(1)+'%"></i></div>'+
+  (lim?'<i style="left:'+(100*E.fraccion(P,lim)).toFixed(1)+'%"></i>':'')+'</div>'+
   '<div class="cortes-cont">'+E.marcas(P).map(m=>'<span style="left:'+(m.f*100).toFixed(1)+
   '%">'+m.t+'</span>').join('')+'</div>';};
 const aviso=()=>t('Simulación sin mediciones locales en el mar. Las celdas no confirman contaminación en una playa.','Simulation without local sea samples. Cells cannot establish contamination at a beach.','Simulação sem medições locais no mar. As células não confirmam contaminação em praias.');
-const title=()=>nombreEsp(capaSel.esp)+' '+t('en el mar','at sea','no mar')+' · '+(capaSel.q===1?t('mediana','median','mediana'):t('percentil 95','95th percentile','percentil 95'));
+const title=()=>capaSel.q===1?nombreEsp(capaSel.esp)+' '+t('en el mar','at sea','no mar')+' · '+t('mediana','median','mediana')
+ :nombreEsp(capaSel.esp)+' · '+t('probabilidad de superar el límite de riego','probability of exceeding the irrigation limit','probabilidade de superar o limite de irrigação')+' ('+f(MAR.especies[capaSel.esp].limite_riego_mg_L,MAR.especies[capaSel.esp].limite_riego_mg_L<0.1?2:1)+' mg/L)';
+const unidadCapa=()=>capaSel.q===1?' (mg/L)':'';
 const FORZ=MAR.corrientes.join(' + ');
 const credCapa=()=>'OpenDrift · '+FORZ+' · Open-Meteo · '+t('conjunto calibrado','calibrated ensemble','conjunto calibrado');
 const resol=()=>'2 × 2 km';
@@ -130,7 +139,7 @@ function resumen(k){
  const j=indice(k),m=j<0||k<llegaMar?null:filas[j];
  for(const e of [$('#clave-mar'),$('#clave-comparacion')]){
  if(!e)continue;
- e.innerHTML='<div><b>'+title()+' · mg/L</b><div class="ocn-cred">'+credCapa()+'</div></div>'+(m?ley()+'<div><b>'+t('Simulación','Simulation','Simulação')+' · '+t('Mapa','Map','Mapa')+' '+fecha(times[j])+'</b><div class="ocn-cred">'+t('Celdas de 2 km','2 km cells','Células de 2 km')+'</div></div>':'<small>'+espera()+'</small>')+'<button type="button" class="ocn-ir">'+t('Ver toda la costa ↗','View full coast ↗','Ver toda a costa ↗')+'</button>';
+ e.innerHTML='<div><b>'+title()+(capaSel.q===1?' · mg/L':'')+'</b><div class="ocn-cred">'+credCapa()+'</div></div>'+(m?ley()+'<div><b>'+t('Simulación','Simulation','Simulação')+' · '+t('Mapa','Map','Mapa')+' '+fecha(times[j])+'</b><div class="ocn-cred">'+t('Celdas de 2 km','2 km cells','Células de 2 km')+'</div></div>':'<small>'+espera()+'</small>')+'<button type="button" class="ocn-ir">'+t('Ver toda la costa ↗','View full coast ↗','Ver toda a costa ↗')+'</button>';
  e.querySelector('button').onclick=()=>window.mostrarZona('PAC')
  }
 }
@@ -264,9 +273,9 @@ function metodo(){
  return p('Se sueltan partículas cada hora en la desembocadura del Maipo y OpenDrift las mueve con la corriente superficial y una fracción del viento. Como la deriva de una sustancia disuelta no depende de cuánta masa lleva, se corre una sola vez y después se le asigna a cada hora de suelta la masa que el modelo del río entrega al mar, miembro por miembro del conjunto calibrado ('+MAR.miembros+' miembros).',
    'Particles are released every hour at the Maipo mouth and OpenDrift moves them with the surface current and a fraction of the wind. Because the drift of a dissolved substance does not depend on its mass, it runs once and each release hour then gets the mass the river model delivers to the sea, member by member of the calibrated ensemble ('+MAR.miembros+' members).',
    'Partículas são soltas a cada hora na foz do Maipo e o OpenDrift as move com a corrente superficial e uma fração do vento. Como a deriva de uma substância dissolvida não depende da massa, ela roda uma vez e cada hora de soltura recebe a massa que o modelo do rio entrega ao mar, membro a membro do conjunto calibrado ('+MAR.miembros+' membros).')
-  +p('La incertidumbre del mar entra por '+nv+' variantes de deriva: '+nf+' forzados de corrientes ('+FORZ+'), arrastre del viento de '+vi+' y difusividad horizontal de '+di+' m²/s. A cada miembro le toca una variante, un espesor de mezcla entre '+f(MAR.espesor_m[0],0)+' y '+f(MAR.espesor_m[1],0)+' m y una remoción entre '+f(rk[0],2)+' y '+f(rk[1],2)+' por día para esta especie. Los mapas muestran la mediana o el percentil 95 de esos miembros.',
-   'Sea uncertainty enters through '+nv+' drift variants: '+nf+' current forcings ('+FORZ+'), wind drag of '+vi+' and horizontal diffusivity of '+di+' m²/s. Each member gets a variant, a mixing depth between '+f(MAR.espesor_m[0],0)+' and '+f(MAR.espesor_m[1],0)+' m and a removal rate between '+f(rk[0],2)+' and '+f(rk[1],2)+' per day for this species. Maps show the median or the 95th percentile of those members.',
-   'A incerteza do mar entra por '+nv+' variantes de deriva: '+nf+' forçantes de correntes ('+FORZ+'), arrasto do vento de '+vi+' e difusividade horizontal de '+di+' m²/s. Cada membro recebe uma variante, uma espessura de mistura entre '+f(MAR.espesor_m[0],0)+' e '+f(MAR.espesor_m[1],0)+' m e uma remoção entre '+f(rk[0],2)+' e '+f(rk[1],2)+' por dia para esta espécie. Os mapas mostram a mediana ou o percentil 95 desses membros.')
+  +p('La incertidumbre del mar entra por '+nv+' variantes de deriva: '+nf+' forzados de corrientes ('+FORZ+'), arrastre del viento de '+vi+' y difusividad horizontal de '+di+' m²/s. A cada miembro le toca una variante, un espesor de mezcla entre '+f(MAR.espesor_m[0],0)+' y '+f(MAR.espesor_m[1],0)+' m y una remoción entre '+f(rk[0],2)+' y '+f(rk[1],2)+' por día para esta especie. El mapa muestra la mediana de esos miembros o, en la otra vista, el porcentaje de miembros que superan el límite de riego en cada celda: «30 %» quiere decir que 30 de cada 100 miembros lo superan ahí a esa hora.',
+   'Sea uncertainty enters through '+nv+' drift variants: '+nf+' current forcings ('+FORZ+'), wind drag of '+vi+' and horizontal diffusivity of '+di+' m²/s. Each member gets a variant, a mixing depth between '+f(MAR.espesor_m[0],0)+' and '+f(MAR.espesor_m[1],0)+' m and a removal rate between '+f(rk[0],2)+' and '+f(rk[1],2)+' per day for this species. The map shows the median of those members or, in the other view, the share of members above the irrigation limit in each cell: “30%” means 30 out of 100 members exceed it there at that time.',
+   'A incerteza do mar entra por '+nv+' variantes de deriva: '+nf+' forçantes de correntes ('+FORZ+'), arrasto do vento de '+vi+' e difusividade horizontal de '+di+' m²/s. Cada membro recebe uma variante, uma espessura de mistura entre '+f(MAR.espesor_m[0],0)+' e '+f(MAR.espesor_m[1],0)+' m e uma remoção entre '+f(rk[0],2)+' e '+f(rk[1],2)+' por dia para esta espécie. O mapa mostra a mediana desses membros ou, na outra vista, a porcentagem de membros acima do limite de irrigação em cada célula: “30 %” quer dizer que 30 de cada 100 membros o superam ali naquela hora.')
   +p('«Removido» es lo que sale del agua por la remoción supuesta (oxidación, adsorción, sedimentación) sin separar los procesos; «salió del área» es lo que dejó el recuadro del mapa antes de removerse. El espesor y la remoción todavía no tienen una fuente verificada. Sin mediciones en el mar no se puede validar la concentración; el satélite solo muestra hacia dónde va el agua turbia del río. Los colores se suavizan entre celdas de 2 km; un área sin color no descarta presencia.',
    '“Removed” is what leaves the water through the assumed removal (oxidation, adsorption, settling), without separating processes; “left the area” is what crossed the map boundary before being removed. Depth and removal ranges still lack a verified source. Without sea measurements concentrations cannot be validated; satellite images only show where the turbid river water goes. Colors are smoothed between 2 km cells; uncolored areas do not rule out presence.',
    '“Removido” é o que sai da água pela remoção suposta (oxidação, adsorção, sedimentação), sem separar processos; “saiu da área” é o que deixou o recorte do mapa antes de ser removido. Espessura e remoção ainda não têm fonte verificada. Sem medições no mar não é possível validar a concentração; o satélite só mostra para onde vai a água turva do rio. As cores são suavizadas entre células de 2 km; áreas sem cor não descartam presença.')
@@ -284,8 +293,8 @@ function construir(el){
  <div class="ocn-timebar"><input type="range" min="0" max="${NT-1}" step="1" aria-label="${t('Hora del análisis marino','Ocean model time','Hora do modelo marinho')}"><div>${[0,.25,.5,.75,1].map(q=>'<span>'+fecha(times[Math.round(q*(NT-1))]).split(' ·')[0]+'</span>').join('')}</div></div>
  <div class="ocn-grid"><div class="ocn-pane">
  <div class="ocn-map"><svg class="ocn-svg" role="img" aria-label="${title()}"></svg>
- <div class="ocn-mapkey"><b class="ocn-titulo">${title()} (mg/L)</b><div class="ocn-ley">${ley()}</div><div class="ocn-hour"></div></div>
- ${`<div class="ocn-capas"><select class="ocn-esp" aria-label="${t('Especie','Species','Espécie')}">${ESPS.map(e=>`<option value="${e}">${nombreEsp(e)}</option>`).join('')}</select><select class="ocn-q" aria-label="${t('Percentil','Percentile','Percentil')}"><option value="1">${t('Mediana','Median','Mediana')}</option><option value="2">${t('Percentil 95','95th percentile','Percentil 95')}</option></select></div>`}
+ <div class="ocn-mapkey"><b class="ocn-titulo">${title()}${unidadCapa()}</b><div class="ocn-ley">${ley()}</div><div class="ocn-hour"></div></div>
+ ${`<div class="ocn-capas"><select class="ocn-esp" aria-label="${t('Especie','Species','Espécie')}">${ESPS.map(e=>`<option value="${e}">${nombreEsp(e)}</option>`).join('')}</select><select class="ocn-q" aria-label="${t('Percentil','Percentile','Percentil')}"><option value="1">${t('Mediana','Median','Mediana')}</option><option value="2">${t('Prob. sobre el límite','Prob. above limit','Prob. acima do limite')}</option></select></div>`}
  <div class="ocn-modes"><button data-zoom="coast">${t('Costa','Coast','Costa')}</button><button data-zoom="fit">${t('Deriva','Drift','Deriva')}</button><button data-zoom="mouth">Llolleo</button></div>
  <div class="ocn-more"><button data-zoom="+">+</button><button data-zoom="−">−</button></div>
  <div class="ocn-foot">© OpenStreetMap · OpenFreeMap · Mapzen</div><div class="ocn-pop" hidden></div>
@@ -363,8 +372,7 @@ function construir(el){
   }
   if(!found){panel.hidden=true;return}
   const [a,b]=xy(found,g);
-  const vm=vals.valor(found);
-  panel.textContent='≈ '+f(vm,vm<1e-3?6:vm<.01?4:vm<10?3:0)+' mg/L · '+f(-b-g.dlat/2,2)+'° S · '+f(-a-g.dlon/2,2)+'° W';
+  panel.textContent=vals.texto(found)+' · '+f(-b-g.dlat/2,2)+'° S · '+f(-a-g.dlon/2,2)+'° W';
   panel.hidden=false;panel.style.left=Math.max(5,Math.min(w-panel.offsetWidth-6,px+10))+'px';panel.style.top=(py<93?py+15:py-43)+'px'
  }
  svg.on('pointermove',e=>{if(!e.buttons)pick(e)}).on('click',pick).on('pointerleave',()=>panel.hidden=true);
@@ -392,7 +400,7 @@ function construir(el){
  const ob=new ResizeObserver(()=>{if(root.clientWidth)draw(true)});ob.observe(root);
  function update(forzar=false){
   const i=frameIndex(),a=filas[i],empty=!a,b=fila(i);
-  $('.ocn-titulo').textContent=title()+' (mg/L)';$('.ocn-ley').innerHTML=ley();
+  $('.ocn-titulo').textContent=title()+unidadCapa();$('.ocn-ley').innerHTML=ley();
   selE.value=capaSel.esp;selQ.value=String(capaSel.q);
   if(forzar||timeline.esp!==capaSel.esp){timeline=chart($('.ocn-chart'));timeline.esp=capaSel.esp;$('.ocn-metodo').innerHTML=metodo()}
   $('.ocn-bal-tit').textContent=t('Balance de ','Balance of ','Balanço de ')+nombreEsp(capaSel.esp).toLowerCase();

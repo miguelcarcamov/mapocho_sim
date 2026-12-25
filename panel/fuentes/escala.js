@@ -15,6 +15,10 @@
   // Rampas de Fabio Crameri, «Scientific colour maps» (zenodo.org/records/8409685, CC BY 4.0).
   // HAWAII es hawaii invertida desde el 10 % (sin el celeste del extremo), en 16 pasos.
   const HAWAII = [[147,234,227], [138,234,205], [141,231,171], [154,222,132], [168,205,92], [175,185,63], [177,164,48], [175,143,45], [172,125,48], [168,110,54], [165,96,61], [161,84,68], [158,71,77], [153,56,89], [147,37,103], [138,0,121]];
+  // Probabilidad (mar, #63): rampa secuencial de un solo tono, morado de claro a oscuro, para que no se
+  // confunda con la de concentraciones. Empieza en un lila ya visible: el 0 % no se dibuja y las probabilidades
+  // bajas tienen que distinguirse del mar del fondo.
+  const MORADO = [[196, 160, 212], [172, 125, 196], [160, 110, 182], [124, 72, 154], [84, 39, 119], [45, 12, 75]];
   const VIK = [[39, 4, 8], [84, 41, 35], [128, 78, 61], [167, 111, 85], [197, 154, 132],
                [224, 200, 188], [247, 245, 244], [188, 208, 221], [128, 166, 189], [81, 129, 160],
                [56, 92, 122], [31, 53, 83], [2, 10, 39]];
@@ -40,6 +44,8 @@
           min: 0.001, max: 2, marcas: [0.001, 0.01, 0.2, 2]},
     // Los canales no muestran una concentración sino cuánto queda de la inicial: misma rampa, para
     // que cada color signifique lo mismo en todo el panel.
+    prob: {unidad: '%', nombre: 'Probabilidad de superar el límite de riego', min: 0, max: 1, log: false,
+           rampa: MORADO, marcas: [0, .25, .5, .75, 1], porciento: true},
     frac: {unidad: '%', nombre: 'Fracción del valor inicial', min: 0, max: 1, log: false,
            marcas: [0, .25, .5, .75, 1], porciento: true},
   };
