@@ -185,18 +185,44 @@ def _metodo(db: dict, E: dict, fila, hechas: list[dict]) -> None:
     fila("val_dentro_pct", 100 * inc["mn"]["dentro_con"] / n, "lo mismo en porcentaje", "%")
     fila("val_sin", inc["mn"]["dentro_sin"], "muestras de Mn dentro del 90 % central de las simulaciones, sin error")
     fila("val_sin_pct", 100 * inc["mn"]["dentro_sin"] / n, "lo mismo en porcentaje", "%")
-    fila("val_valid", inc["mn"]["dentro_validacion"], "muestras dentro al calcular el factor dejando fuera un punto cada vez")
-    fila("val_valid_pct", 100 * inc["mn"]["dentro_validacion"] / n, "lo mismo en porcentaje", "%")
-    fila("err_mn", inc["mn"]["factor"], "factor de error del modelo para el exceso de Mn", "veces")
-    fila("err_cu", inc["cu"]["factor"], "factor de error del modelo para el exceso de Cu", "veces")
+    if inc["mn"].get("metodo") == "sigma":   # calibración bayesiana: rango predictivo con σ por serie
+        for par in ("mn", "cu"):
+            fs = [q["factor"] for q in inc[par]["por_punto"].values()]
+            fila(f"sig_{par}", st.median(fs), f"error típico del modelo (10^σ) en {par}, mediana de las estaciones", "veces", lo=min(fs), hi=max(fs))
+    else:                                   # GLUE: factor F conformal sobre el exceso
+        fila("val_valid", inc["mn"]["dentro_validacion"], "muestras dentro al calcular el factor dejando fuera un punto cada vez")
+        fila("val_valid_pct", 100 * inc["mn"]["dentro_validacion"] / n, "lo mismo en porcentaje", "%")
+        fila("err_mn", inc["mn"]["factor"], "factor de error del modelo para el exceso de Mn", "veces")
+        fila("err_cu", inc["cu"]["factor"], "factor de error del modelo para el exceso de Cu", "veces")
 
-    # --- GLUE y simulación representativa
-    fila("glue_semilla", C["semilla"], "semilla del muestreo")
-    fila("glue_ronda", C["n_ronda"], "combinaciones por ronda")
-    fila("glue_total", 2 * C["n_ronda"], "combinaciones en las dos rondas")
-    fila("glue_acept", C["aceptados"], "simulaciones aceptadas")
-    fila("glue_mejor", C["puntaje_mejor"], "mejor puntaje J")
-    fila("glue_corte", C["puntaje_corte"], "puntaje de corte J")
+    # --- Calibración (nautilus o GLUE) y simulación representativa
+    fila("cal_m", C["aceptados"], "simulaciones del conjunto con que se calculan las bandas")
+    if C.get("nautilus"):
+        N, ob = C["nautilus"], C["objetivo"]
+        fila("naut_libres", sum(r["max"] > r["min"] for r in C["rangos_usados"].values()), "parámetros libres de la calibración")
+        fila("naut_dias", sum(k.startswith("residual_m") for k in C["rangos_usados"]), "días con su propio factor del residual")
+        fila("naut_vivos", ob["n_vivos"], "puntos vivos de nautilus")
+        fila("naut_flive", 100 * ob["f_live"], "fracción de la evidencia en los puntos vivos al detenerse", "%")
+        fila("naut_logz", N["log_z"], "logaritmo de la evidencia (log Z) de la calibración usada")
+        fila("naut_neff", N["n_efectivo"], "tamaño efectivo de la muestra del posterior")
+        fila("naut_n", N["n_muestras"], "puntos evaluados por nautilus")
+        fila("naut_horas", N["segundos"] / 3600, "horas de cálculo en 8 núcleos", "h")
+        q = C["parametros"]["Q_SF"]
+        fila("cal_qsf", q["p50"], "caudal del San Francisco sobre la descarga, mediana del posterior", "m³/s", lo=q["p05"], hi=q["p95"])
+        alt = [e for e in db.get("evidencia", []) if not e["referencia"]]
+        if alt:   # otra corrida con los mismos datos y otro prior de Q_SF: comparable por log Z
+            a = alt[0]
+            fila("naut_alt_dz", -a["dlog_z"], "cuánto menor es la log Z con Q_SF acotado al trazador")
+            fila("naut_alt_qmin", a["q_sf_min"], "mínimo del rango de Q_SF de la corrida alternativa", "m³/s")
+            fila("naut_alt_qmax", a["q_sf_max"], "máximo del rango de Q_SF de la corrida alternativa", "m³/s")
+            fila("naut_alt_q", a["q_sf_p50"], "mediana de Q_SF en la corrida alternativa", "m³/s")
+    else:
+        fila("glue_semilla", C["semilla"], "semilla del muestreo")
+        fila("glue_ronda", C["n_ronda"], "combinaciones por ronda")
+        fila("glue_total", 2 * C["n_ronda"], "combinaciones en las dos rondas")
+        fila("glue_acept", C["aceptados"], "simulaciones aceptadas")
+        fila("glue_mejor", C["puntaje_mejor"], "mejor puntaje J")
+        fila("glue_corte", C["puntaje_corte"], "puntaje de corte J")
     mj = C["mejor"]
     fila("rep_fk", mj["fK"], "multiplicador de la dispersión, simulación representativa")
     fila("rep_k_mn", mj["k_mn"], "tasa de pérdida del Mn, simulación representativa", "1/h")
