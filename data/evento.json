@@ -31,12 +31,14 @@
  },
  "mar_deriva": {
   "espesor_m": [2.0, 10.0],
-  "remocion_dia": {"mn": [0.02, 0.3], "cu": [0.01, 0.1], "so4": [0.0, 0.0], "zn": [0.0, 0.02], "cd": [0.0, 0.02], "ni": [0.0, 0.02]},
+  "remocion_dia": {"mn": [0.002, 0.3], "cu": [0.01, 0.1], "so4": [0.0, 0.0], "zn": [0.0, 0.02], "cd": [0.0, 0.02], "ni": [0.0, 0.02]},
+  "remocion_log": ["mn"],
+  "fuentes": {"espesor_m": "La pluma del Maipo alcanza 10–15 m de espesor con los caudales altos de invierno (isohalina de 34 a 10–15 m en julio y septiembre: Salcedo-Castro et al., 2020, Regional Studies in Marine Science 38, 101389, doi:10.1016/j.rsma.2020.101389; hasta 15 m con la isohalina de 34,2 en crecidas: Salcedo-Castro et al., 2023, Ocean Science 19, 1687–1703, doi:10.5194/os-19-1687-2023) y en verano y otoño se reduce tanto que a veces no se detecta (2023). El máximo de 10 m queda en el borde inferior de ese rango; el mínimo de 2 m es un supuesto sin medición directa.", "mn": "Sin bacterias, la vida media del Mn(II) en agua de mar a pH ≈ 8 y aire saturado es de unos 340 días, ≈ 0,002 por día (Morgan, 2005, Geochimica et Cosmochimica Acta 69, 35–48, doi:10.1016/j.gca.2004.06.013). Con oxidación microbiana, el Mn disuelto de un estuario se renovó en 0,7 a 11 días, 0,09 a 1,4 por día (Sunda y Huntsman, 1987, Limnology and Oceanography 32, 552–564, doi:10.4319/lo.1987.32.3.0552). El rango es log-uniforme desde el valor sin bacterias hasta 0,30 por día, la mitad en escala logarítmica del rango microbiano; en ese estudio la tasa aumentaba con la temperatura (Q10 = 2).", "cu": "Sin fuente aplicable al Maipo: el rango es un supuesto (#64).", "zn": "Sin fuente aplicable al Maipo: el rango es un supuesto (#64).", "cd": "Casi conservativo: al mezclarse el agua de río con el mar, el Cd se moviliza desde las partículas por procesos de complejación (Comans y van Dijk, 1988, Nature 336, 151–154, doi:10.1038/336151a0).", "ni": "Casi conservativo: supuesto sin fuente verificada (#64).", "so4": "Conservativo: es un ion mayor del agua de mar (Millero et al., 2008, en fondo_mar)."},
   "semilla": 63,
   "fondo_mar": {"so4": {"mol_kg": 0.0282354, "masa_molar_g_mol": 96.06, "densidad_kg_L": 1.02476,
                         "fuente": "Composición de referencia del agua de mar, salinidad 35: Millero et al. (2008), Deep-Sea Research I 55, 50–72, doi:10.1016/j.dsr.2007.10.001; densidad a 20 °C (TEOS-10)"}},
   "umbral_mg_L": {"mn": 0.0001, "cu": 0.0001, "so4": 0.125, "zn": 0.001, "cd": 0.000005, "ni": 0.0001},
-  "nota": "Supuestos de la ponderación en el mar (#63), por revisar con literatura: espesor de la capa superficial donde se mezcla la pluma (log-uniforme) y remoción en agua de mar por día (uniforme): oxidación y precipitación del Mn, adsorción del Cu; Zn, Cd y Ni casi conservativos; SO₄ conservativo. Sin fuente verificada todavía: los rangos son amplios a propósito y se muestran como parte de la banda."
+  "nota": "Supuestos de la ponderación en el mar (#63, #64): espesor de la capa superficial donde se mezcla la pluma (log-uniforme) y remoción en agua de mar por día: uniforme, salvo las especies de remocion_log, que es log-uniforme. Las fuentes de cada rango están en fuentes; el Cu y el Zn no tienen una fuente aplicable al Maipo."
  },
  "nodo_descarga": "DESC",
  "nodos": {

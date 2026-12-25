@@ -80,6 +80,17 @@ def masa_por_bloque(t_h, flujo, bloque_h, nb):
 NIVELES = 20     # niveles por década en los mapas compactos (0,05 décadas, un 12 %)
 
 
+def sortear_remocion(rng, cfg, esp, M):
+    """Remoción por día de cada miembro: uniforme en el rango, o log-uniforme si la especie está en remocion_log
+    (#64: la oxidación del Mn va de ~0,002/día sin bacterias a días con oxidación bacteriana)."""
+    lo, hi = cfg["remocion_dia"][esp]
+    if esp in cfg.get("remocion_log", []):
+        if not 0 < lo < hi:
+            raise ValueError(f"remoción log-uniforme de {esp} necesita 0 < mínimo < máximo, no {lo}–{hi}")
+        return np.exp(rng.uniform(np.log(lo), np.log(hi), M))
+    return rng.uniform(lo, hi, M)
+
+
 def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=3, respuestas=None):
     from riosim.evento import Evento
     ev = ev or Evento(RAIZ)
@@ -124,11 +135,12 @@ def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=3, respuestas=Non
                fuentes={v: json.loads(str(rs[v]["fuentes"])) for v in variantes},
                parametros={v: json.loads(str(rs[v]["parametros"])) for v in variantes},
                malla=dict(lat0=float(lats[0]), lon0=float(lons[0]), celda=float(np.diff(lats[:2])[0]), nlat=len(lats), nlon=len(lons)),
-               espesor_m=cfg["espesor_m"], remocion_dia=cfg["remocion_dia"], nota=cfg["nota"], miembros=M,
+               espesor_m=cfg["espesor_m"], remocion_dia=cfg["remocion_dia"], remocion_log=cfg.get("remocion_log", []),
+               fuentes_supuestos=cfg.get("fuentes", {}), nota=cfg["nota"], miembros=M,
                niveles_por_decada=NIVELES, celdas_delta=True, columnas=["dcelda", "nivel_p50", "prob_limite_pct"],
                especies={})
     for esp, f in especies.items():
-        k = rng.uniform(*cfg["remocion_dia"][esp], M) / 86400.0           # 1/s
+        k = sortear_remocion(rng, cfg, esp, M) / 86400.0                 # 1/s
         campos = np.zeros((len(horas_mapa), nc, M), np.float32)
         serie_max = np.zeros((nt, M), np.float32)
         # balance por miembro, en kg: disuelto dentro del dominio, removido (dentro, por k) y lo que salió
