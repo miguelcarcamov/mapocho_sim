@@ -7,6 +7,9 @@
   "lam": 10.0,
   "criterio": "validación cruzada (un error estándar)",
   "bloque_h": 6.0,
+  "incognitas": 126,
+  "series": 16,
+  "lambda_propio": 20,
   "menos_log_l": {
    "reconstruida": -587.0957787604336,
    "calibrada": -430.5467009171588,

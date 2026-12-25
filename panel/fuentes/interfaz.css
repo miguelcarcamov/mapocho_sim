@@ -1590,3 +1590,7 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 #explain .cap-tabla tr.activa td{background:#eef5f9;font-weight:600}
 #explain .cap-tabla td:first-child button{text-align:left}
 .separa-mar p+p{margin-top:8px}
+
+/* Detalle técnico de Metodología (fuentes/tecnico.js) */
+.mt-tec .mt-tec-t{margin:30px 0 6px;padding-top:16px;border-top:1px solid #dde7ef;font-size:1.05em}
+.mt-tec ul{margin:.4em 0 1em;padding-left:1.2em}.mt-tec li{margin:.25em 0}.mt-tec code{font-size:.86em;overflow-wrap:anywhere}
