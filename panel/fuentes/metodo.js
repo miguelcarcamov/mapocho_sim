@@ -12,6 +12,48 @@ const eq=x=>'<div class="met-eq mt-eq">'+x+'</div>';
 const para=x=>'<p>'+x+'</p>';
 const clock=$('#alcance .reloj-zona');
 let refreshProfile=()=>{};
+// La descarga estimada desde el río (problema inverso, #45): el caudal de agua neutralizada y de PLS que explica a la
+// vez el Mn, el Cu y el sulfato medidos, en 200 simulaciones de la calibración (panel/analisis/descarga_reconstruida.py).
+function descargaReconstruida(box,t,n){
+ const Q=D.descarga_reconstruida,S=D.descarga_reconstruida_resumen;
+ if(!box||!Q||!Q.length)return;
+ const r=id=>S.find(x=>x.id===id),neu=r('neutralizada_30nov_7dic'),res=r('neutralizada_7dic_19dic'),pls=r('pls_19_20dic'),mnT=r('mn_total');
+ const mil=x=>n(x/1000,0)+' '+t('mil m³','thousand m³','mil m³');
+ const pct=Math.round(100*neu.p05/neu.informado)+'–'+Math.round(100*neu.p95/neu.informado)+' %';
+ const qRes=n(res.p50/(12*86.4),0)+' L/s',veces=n(res.p50/res.informado,1);
+ const tipos=[['neutralizada',t('Agua neutralizada','Neutralized water','Água neutralizada')],['pls',t('Solución ácida (PLS)','Acid solution (PLS)','Solução ácida (PLS)')]];
+ const series=[['_informado_ls','#5d7383',1.4,'',t('Informado por la empresa','Reported by the company','Informado pela empresa')],
+  ['_calibrado_ls','#bb650b',1.2,'4 3',t('Calibración del mapa','Map calibration','Calibração do mapa')],
+  ['_reconstruido_p50_ls','#b51d43',2,'',t('Estimado desde el río (mediana y rango 5–95 %)','Estimated from the river (median and 5–95% range)','Estimado a partir do rio (mediana e faixa 5–95%)')]];
+ box.insertAdjacentHTML('beforeend','<h4>'+t('¿Cuánta agua muestra el río?','How much water does the river show?','Quanta água o rio mostra?')+'</h4>'+
+  para(t(`También se hizo el cálculo al revés. A partir de las mediciones del río se estimó cuánta agua tuvo que entrar cada seis horas. El manganeso, el cobre y el sulfato se ajustaron juntos. Entre el 30 de noviembre y el 7 de diciembre, el río muestra entre ${pct} del agua neutralizada informada. El derrame de solución ácida del 19 y 20 de diciembre coincide con lo informado. Entre el 7 y el 19 de diciembre siguieron entrando cerca de ${qRes}, unas ${veces} veces lo informado.`,
+   `The calculation was also run in reverse. River measurements were used to estimate how much water had to enter every six hours. Manganese, copper and sulfate were fitted together. From November 30 to December 7 the river shows ${pct} of the reported neutralized water. The December 19–20 acid solution spill matches the report. From December 7 to 19, about ${qRes} kept entering, roughly ${veces} times the reported flow.`,
+   `O cálculo também foi feito ao contrário. A partir das medições do rio estimou-se quanta água teve de entrar a cada seis horas. Manganês, cobre e sulfato foram ajustados juntos. De 30 de novembro a 7 de dezembro, o rio mostra entre ${pct} da água neutralizada informada. O vazamento de solução ácida de 19 e 20 de dezembro coincide com o informado. De 7 a 19 de dezembro continuaram entrando cerca de ${qRes}, umas ${veces} vezes o informado.`))+
+  '<figure class="mt-qrec" style="margin:.6em 0 1em"></figure>'+
+  def([tipos[0][1]+' · 30/11–7/12',mil(neu.p50),t('Informada: ','Reported: ','Informada: ')+mil(neu.informado)],
+   [tipos[1][1]+' · 19–20/12',mil(pls.p50),t('Informada: ','Reported: ','Informada: ')+mil(pls.informado)],
+   [t('Manganeso que entró al río','Manganese entering the river','Manganês que entrou no rio'),n(mnT.p50,0)+' t',n(mnT.p05,0)+'–'+n(mnT.p95,0)+' t · '+t('informado: ','reported: ','informado: ')+n(mnT.informado,0)+' t'])+
+  para(t('Son estimaciones del modelo, no mediciones de caudal. Los datos no permiten distinguir si se informó de más, si parte del agua no llegó al cauce o si el río llevaba más caudal que el supuesto. El sulfato del agua neutralizada no se midió en el efluente: se estimó con la razón entre sulfato y manganeso del río.',
+   'These are model estimates, not flow measurements. The data cannot tell whether flows were over-reported, part of the water never reached the channel, or the river carried more water than assumed. Sulfate in the neutralized water was not measured in the effluent; it was estimated from the river sulfate-to-manganese ratio.',
+   'São estimativas do modelo, não medições de vazão. Os dados não permitem distinguir se houve informação a mais, se parte da água não chegou ao leito ou se o rio levava mais vazão que a suposta. O sulfato da água neutralizada não foi medido no efluente; foi estimado pela razão entre sulfato e manganês do rio.')));
+ const fig=box.querySelector('.mt-qrec'),W=720,H=330,m={l:46,r:10,t:20,b:24},gap=40,alto=(H-m.t-m.b-gap)/2;
+ const tm=s=>new Date(s+':00Z'),x=d3.scaleUtc([tm(Q[0].inicio),tm(Q.at(-1).fin)],[m.l,W-m.r]);
+ const svg=d3.select(fig).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('width','100%').style('font-size','11px').attr('role','img')
+  .attr('aria-label',t('Caudal de la descarga cada seis horas: informado, calibrado y estimado desde el río','Discharge flow every six hours: reported, calibrated and estimated from the river','Vazão da descarga a cada seis horas: informada, calibrada e estimada a partir do rio'));
+ tipos.forEach(([k,nombre],i)=>{
+  const y0=m.t+i*(alto+gap),tope=d3.max(Q,d=>Math.max(d[k+'_informado_ls'],d[k+'_calibrado_ls'],d[k+'_reconstruido_p95_ls']));
+  const y=d3.scaleLinear([0,tope],[y0+alto,y0]).nice(),g=svg.append('g');
+  g.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(3).tickFormat(v=>n(v,0))).call(a=>a.select('.domain').remove());
+  g.append('g').attr('transform',`translate(0,${y0+alto})`).call(d3.axisBottom(x).ticks(d3.utcDay.every(4)).tickFormat(d3.utcFormat('%d/%m')));
+  g.append('text').attr('x',m.l).attr('y',y0-7).attr('font-weight',600).text(nombre+' · L/s');
+  g.selectAll(null).data(Q).join('rect').attr('x',d=>x(tm(d.inicio))).attr('width',d=>Math.max(0,x(tm(d.fin))-x(tm(d.inicio))))
+   .attr('y',d=>y(d[k+'_reconstruido_p95_ls'])).attr('height',d=>y(d[k+'_reconstruido_p05_ls'])-y(d[k+'_reconstruido_p95_ls'])).attr('fill','#b51d43').attr('opacity',.18);
+  const paso=c=>Q.map((d,j)=>(j?'L':'M')+x(tm(d.inicio))+','+y(d[c])+'L'+x(tm(d.fin))+','+y(d[c])).join('');
+  for(const [c,color,ancho,trazo] of series)g.append('path').attr('d',paso(k+c)).attr('fill','none').attr('stroke',color).attr('stroke-width',ancho).attr('stroke-dasharray',trazo);
+ });
+ fig.insertAdjacentHTML('beforeend','<figcaption style="display:flex;flex-wrap:wrap;gap:.3em 1.2em;font-size:.85em">'+series.map(([,color,ancho,trazo,nombre])=>
+  `<span><svg width="22" height="8" aria-hidden="true"><line x1="0" x2="22" y1="4" y2="4" stroke="${color}" stroke-width="${ancho+.6}" stroke-dasharray="${trazo}"/></svg> ${nombre}</span>`).join('')+'</figcaption>');
+}
 window.perfilMetodo=h=>refreshProfile(h);
 window.actualizarMetodo=({chem:p,labName,n,t,full,offshore,cuRef,acute})=>{
  const ph=p==='ph',mn=p==='mn',cu=p==='cu',metal=mn||cu;
@@ -92,6 +134,7 @@ window.actualizarMetodo=({chem:p,labName,n,t,full,offshore,cuRef,acute})=>{
  (ph?para(phNote)+para(t('Entre dos muestras del efluente, se interpola la concentración de iones hidrógeno. Promediar directamente dos valores de pH alteraría la acidez estimada.','Between effluent samples the model interpolates hydrogen ion concentration. Averaging pH values directly would distort estimated acidity.','Entre amostras do efluente, interpola-se a concentração de íons hidrogênio. A média direta do pH distorceria a acidez estimada.'))+eq('H ≈ 10<sup>−pH</sup> &nbsp; · &nbsp; H(t) = (1 − w) H₁ + w H₂')+para(t('w es la fracción de tiempo transcurrida entre las dos muestras.','w is the fraction of time elapsed between the two samples.','w é a fração de tempo transcorrida entre as duas amostras.')):
  para(t('Para estimar la masa que entra cada segundo se multiplica el caudal de descarga por la concentración del efluente. Si falta esa concentración, el volumen por sí solo no permite conocer la masa.','Mass input per second is the discharge rate times the effluent concentration. Volume alone cannot determine that mass.','A massa por segundo é a vazão da descarga multiplicada pela concentração no efluente. O volume por si só não determina a massa.'))+eq('ṁ (mg/s) = Q (L/s) × C (mg/L)'))+
  (ph?'':def(['Túnel Ortiga · '+simulated,v(start['SF-VTO']),fmt(start.t)],[low+' · '+simulated,v(origin['SF-VTO']),fmt(origin.t)],[t('Fin de la serie','End of series','Fim da série'),v(end['SF-VTO']),fmt(end.t)])),'formula');
+ descargaReconstruida($('#met-caudal .mt-content'),t,n);
  const k=metal?D.calibracion.find(r=>r.parametro.startsWith('Pérdida de '+(mn?'Mn':'Cu'))):null;
  const tributary=D.fondos_rio.find(r=>r.nodo==='C-ARR');
  section(5,'¿Cómo cambia el agua al mezclarse?','How does mixing change the water?','Como a mistura altera a água?',
