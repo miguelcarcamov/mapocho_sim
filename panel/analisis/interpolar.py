@@ -21,7 +21,8 @@ def preparar(bandas, inicio, derrame_h=0):
         viaje.append(dict(punto=punto, km=km, llegada_h=round(j - 1 + (u - s[j - 1]) / (s[j] - s[j - 1]), 3)))
     t0 = viaje[0]['llegada_h']
     for r in viaje:
-        r['horas'] = round(r.pop('llegada_h') - t0, 3)
+        r['llegada_h'] = round(r['llegada_h'], 3)        # horas desde el inicio de la simulación
+        r['horas'] = round(r['llegada_h'] - t0, 3)
         r['derrame_h'] = round(derrame_h, 3)
     assert all(a['horas'] < b['horas'] for a, b in zip(viaje, viaje[1:]))
     series = [dict(serie=q, punto=p, inicio=inicio, paso_h=1, mn=bandas[p]['mn'][q]) for q in ('mejor', 'p05', 'p95') for p, _ in TRAMOS]

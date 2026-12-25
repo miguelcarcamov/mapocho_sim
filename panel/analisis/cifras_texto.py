@@ -127,6 +127,19 @@ def filas(db: dict, E: dict) -> list[dict]:
     fila("llolleo_fin", de[fin]["mn_mejor_mg_L"], "Mn total en el agua dulce de Llolleo a la última hora", "mg/L",
          de[fin]["mn_p05_mg_L"], de[fin]["mn_p95_mg_L"])
     fila("llolleo_24h", de[antes]["mn_mejor_mg_L"], "lo mismo, 24 horas antes", "mg/L")
+    # Campo cercano en el Pacífico (recorridos.js, transporte.js): caudal y nivel inicial que usa el cálculo
+    eb = [x["el_bajo_veces"] for x in db["metales_municipales"] if x["metal"] in ("Manganeso", "Cobre")]
+    fila("elbajo_veces_min", math.floor(min(eb)), "veces el límite de riego que superaron a la vez el Cu y el Mn en Camino El Bajo (informe municipal)", "veces")
+    inv, can = db["inventario_cnr"], db["canales"]
+    fila("cnr_n", sum(1 for x in inv if x["codigo"].isdigit()), "trazados de la CNR con código de cuenca 057")
+    fila("cnr_vinc", len(can), "trazados de la CNR vinculados al recorrido del derrame")
+    fila("cnr_directos", sum(1 for x in can if x["tipo"] == "Directo"), "de ellos, captaciones directas")
+    fila("cnr_ramales", sum(1 for x in can if x["tipo"] == "Ramal"), "de ellos, ramales")
+    fila("canales_perfiles", len(db["simulaciones_canales"]), "canales con caudal y tiempo de viaje")
+    from simular_canales import DESCARGA_H
+    fila("canal_descarga_h", DESCARGA_H, "duración de la descarga del 19 y 20-12 que usan los canales", "h")
+    fila("q_llolleo", db["base_transporte"][0]["q_maipo_m3s"], "caudal del modelo en Llolleo (suma de los aportes)", "m³/s")
+    fila("mar_fondo", db["desembocadura"][0]["mn_mejor_mg_L"], "Mn en Llolleo antes del derrame, que se resta en el mar", "mg/L")
 
     # --- Recuperación
     rj = next(x for x in db["recuperacion"] if x["punto"] == "RM-LA")
@@ -243,6 +256,10 @@ def _metodo(db: dict, E: dict, fila, hechas: list[dict]) -> None:
     tv = {x["punto"]: x["horas"] for x in db["tiempo_viaje"]}
     for pt, k in (("RM-LA", "jm"), ("PFA", "pfa"), ("MAI", "mai"), ("MAR", "mar")):
         fila(f"viaje_{k}_h", tv[pt] - tv["SF-VTO"], f"horas del primer frente de Túnel Ortiga a {pt}", "h")
+    t0 = _f(E["t0"])
+    lj = next(x for x in db["tiempo_viaje"] if x["punto"] == "RM-LA")["llegada_h"]
+    fila("frente_jm_hora", (t0 + dt.timedelta(minutes=10 * round(lj * 6))).strftime("%H:%M"),
+         "hora a la que el primer frente (mitad de la subida) llega a Junta Molina el 25-11, a los 10 min")
     fila("km_sin_muestras", R["km_total"] - R["km_medidos"], "km de cauce entre Junta Molina y el mar, sin muestras de laboratorio", "km")
     fila("sim_horas", len(db["pluma"]), "valores horarios por punto en la simulación")
 

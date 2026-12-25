@@ -40,8 +40,8 @@ def test_hay_marcas():
     assert len(_marcas()) > 30
 
 
-# La entrada del estudio oceánico de Jorge Álvarez es un dato de ese estudio, no de nuestro modelo.
-TONELADAS_FIJAS = {"327"}
+# Ninguna masa en toneladas queda escrita a mano: la del estudio oceánico (327 t) salió con #82.
+TONELADAS_FIJAS: set[str] = set()
 
 
 def test_toneladas_con_marca():
@@ -49,3 +49,12 @@ def test_toneladas_con_marca():
     texto = (FUENTES / "plantilla.html").read_text(encoding="utf-8")
     sueltas = [m.group(1) for m in re.finditer(r"(?<![\w{.,])(\d[\d.,]*)\s*toneladas", texto)]
     assert not [n for n in sueltas if n not in TONELADAS_FIJAS], f"toneladas sin marca: {sueltas}"
+
+
+def test_sin_cifras_viejas_del_mar_ni_de_la_red():
+    """#82 y #49: cifras que dependen de la calibración o de los datos y estaban escritas a mano."""
+    texto = (FUENTES / "plantilla.html").read_text(encoding="utf-8")
+    viejas = ["estudio marino tarda", "327 toneladas", "67,9 m³/s", "0,194 mg/L", "216,72 km", "29,39 km",
+              "47,6 horas", "el 89 % del total", "87 valores no positivos", "hacia las 09:30", "904 trazados",
+              "142 trazados", "906 perfiles", "el mapa del mar es un pronóstico"]
+    assert not [v for v in viejas if v in texto]
