@@ -53,7 +53,8 @@ def test_conserva_la_masa(tmp_path, monkeypatch):
     n = out["niveles_por_decada"]
     dlat, dlon = 0.02 * 111e3, 0.02 * 111e3
     masa = 0.0
-    c = np.array(m["c"]).reshape(-1, 3)                 # [celda, nivel p50, nivel p95]
+    c = np.array(m["c"]).reshape(-1, 3)                 # [Δcelda, nivel p50, nivel p95]
+    c[:, 0] = np.cumsum(c[:, 0])
     for cel, n50, _n95 in c:
         lat = lats[cel // len(lons)]
         masa += 10 ** (n50 / n) * 1e-3 * (dlat * dlon * np.cos(np.radians(lat))) * 5.0
@@ -87,3 +88,18 @@ def test_remocion_reduce_con_la_edad(tmp_path, monkeypatch):
     con = PM.ponderar(EvFalso(k=(5.0, 5.0)), flujo=tmp_path / "flujo.npz", salida=tmp_path / "b.json", mapas_cada_h=1)
     a, b = sin["especies"]["mn"]["max_mg_L"]["p50"][6], con["especies"]["mn"]["max_mg_L"]["p50"][6]
     assert 0 < b < a
+
+
+def test_balance_cierra(tmp_path, monkeypatch):
+    """entrada = disuelto + removido + salió, en cada hora y percentil (sin remoción, removido = 0)."""
+    respuesta(tmp_path)
+    monkeypatch.setattr(PM, "RESPUESTAS", tmp_path)
+    t_h = np.arange(0, 7, 0.5)
+    f = np.ones((len(t_h), 3))
+    PM.guardar_flujo(t_h, {"mn": f, "cu": f, "so4": f}, 0, tmp_path / "flujo.npz")
+    b = PM.ponderar(EvFalso(k=(2.0, 2.0)), flujo=tmp_path / "flujo.npz", salida=tmp_path / "a.json",
+                    mapas_cada_h=1)["especies"]["mn"]["balance"]
+    e, d, r, s = (np.array(b[k]["p50"]) for k in ("entrada_t", "disuelto_t", "removido_t", "salio_t"))
+    # al final ya salió todo lo soltado (la respuesta sintética pone cada bloque entero en su primera hora)
+    assert e[-1] == pytest.approx(d[-1] + r[-1] + s[-1], rel=1e-2)
+    assert r[-1] > 0 and np.all(np.array(b["dist_p90_km"]["p50"]) >= 0)

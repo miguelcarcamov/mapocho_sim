@@ -40,6 +40,17 @@ def guardar_flujo(t_h, flujos: dict, mejor: int, ruta=FLUJO):
 
 
 CORTO = {"hycom": "HYCOM", "smoc": "SMOC"}
+BOCA = (-33.630, -71.660)      # punto de suelta (deriva.py, SUELTA): las distancias se miden desde aquí
+
+
+def limite_riego(esp):
+    """Límite NCh 1333 de riego (mg/L), el mismo que ancla las escalas de color del panel."""
+    from riosim import normas
+    return next(u["max"] for u in normas.UMBRALES[esp] if u["id"] == "nch1333")
+
+
+def _q(a, qs):
+    return [[float(f"{x:.3g}") for x in np.percentile(a, q, axis=-1)] for q in qs]
 
 
 def _respuestas(carpeta=None):
@@ -100,6 +111,13 @@ def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=3, respuestas=Non
     t_sal = r0["t_salida_h"][:nt]
     assert all(np.allclose(rs[v]["t_salida_h"][:nt], t_sal) for v in variantes)
     nt, nc = len(t_sal), len(lats) * len(lons)
+    # distancia de cada celda a la boca (km), en orden creciente, para la distancia que encierra el 90 %
+    la_c = np.repeat(lats, len(lons)) + float(np.diff(lats[:2])[0]) / 2
+    lo_c = np.tile(lons, len(lats)) + float(np.diff(lons[:2])[0]) / 2
+    dist = np.hypot((la_c - BOCA[0]) * 111.32, (lo_c - BOCA[1]) * 111.32 * np.cos(np.radians(BOCA[0])))
+    orden = np.argsort(dist)
+    dist_o = dist[orden]
+    area_km2 = area_c / 1e6
     horas_mapa = [i for i in range(nt) if abs(t_sal[i] / mapas_cada_h - round(t_sal[i] / mapas_cada_h)) < 1e-6]
     out = dict(t0_local=str(r0["t0_local"]), utc_local=int(r0["utc_local"]), variantes=variantes,
                corrientes=sorted({CORTO.get(v.split(":")[0], v.split(":")[0]) for v in variantes}),
@@ -107,11 +125,17 @@ def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=3, respuestas=Non
                parametros={v: json.loads(str(rs[v]["parametros"])) for v in variantes},
                malla=dict(lat0=float(lats[0]), lon0=float(lons[0]), celda=float(np.diff(lats[:2])[0]), nlat=len(lats), nlon=len(lons)),
                espesor_m=cfg["espesor_m"], remocion_dia=cfg["remocion_dia"], nota=cfg["nota"], miembros=M,
-               niveles_por_decada=NIVELES, especies={})
+               niveles_por_decada=NIVELES, celdas_delta=True, especies={})
     for esp, f in especies.items():
         k = rng.uniform(*cfg["remocion_dia"][esp], M) / 86400.0           # 1/s
         campos = np.zeros((len(horas_mapa), nc, M), np.float32)
         serie_max = np.zeros((nt, M), np.float32)
+        # balance por miembro, en kg: disuelto dentro del dominio, removido (dentro, por k) y lo que salió
+        # del dominio sin removerse; más la distancia que encierra el 90 % de la masa y el área sobre el
+        # límite de riego
+        entra = np.zeros((nt, M)); dentro = np.zeros((nt, M)); disu = np.zeros((nt, M))
+        d90 = np.zeros((nt, M), np.float32); area_lim = np.zeros((nt, M), np.float32)
+        lim = limite_riego(esp)
         for v in variantes:
             jv = [j for j in range(M) if asig[j] == v]
             if not jv:
@@ -119,21 +143,32 @@ def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=3, respuestas=Non
             r = rs[v]
             nb = len(r["soltadas"])
             mb = masa_por_bloque(t_h, f[:, jv], bh, nb)                     # (nb, mv) kg
-            dentro = r["it"] < nt
-            r = {k: r[k][dentro] for k in ("it", "celda", "bloque", "cuenta")} | {"soltadas": r["soltadas"]}
+            en_eje = r["it"] < nt
+            r = {k: r[k][en_eje] for k in ("it", "celda", "bloque", "cuenta")} | {"soltadas": r["soltadas"]}
+            suelto = np.clip((t_sal[:, None] - np.arange(nb)[None, :] * bh) / bh, 0, 1)    # (nt, nb)
             frac = r["cuenta"] / np.maximum(r["soltadas"][r["bloque"]], 1)   # fracción de su bloque en la celda
             edad = (t_sal[r["it"]] - (r["bloque"] + 0.5) * bh) * 3600.0
             for jj, j in enumerate(jv):
-                kg = frac * mb[r["bloque"], jj] * np.exp(-k[j] * np.maximum(edad, 0))
+                kg0 = frac * mb[r["bloque"], jj]
+                kg = kg0 * np.exp(-k[j] * np.maximum(edad, 0))
+                dentro[:, j] = np.bincount(r["it"], kg0, minlength=nt)[:nt]
+                disu[:, j] = np.bincount(r["it"], kg, minlength=nt)[:nt]
+                # lo que ya entró, con la misma partición en bloques que la deriva: cada bloque se suelta
+                # parejo en sus bh horas
+                entra[:, j] = suelto @ mb[:, jj]
                 c = np.zeros((nt, nc))
                 np.add.at(c, (r["it"], r["celda"]), kg)
                 c = c / (area_c[None, :] * H[j]) * 1e3                       # kg/m³ → mg/L
                 serie_max[:, j] = c.max(axis=1)
+                cs = np.cumsum(c[:, orden], axis=1)
+                tot = cs[:, -1:]
+                d90[:, j] = np.where(tot[:, 0] > 0, dist_o[np.argmax(cs >= 0.9 * tot, axis=1)], np.nan)
+                area_lim[:, j] = (c > lim) @ area_km2
                 campos[:, :, j] = c[horas_mapa]
         p = lambda a, q: np.percentile(a, q, axis=-1)
         p50, p95 = p(campos, 50), p(campos, 95)
         # Compacto: nivel = round(NIVELES·log10(mg/L)), entero; celdas con p95 sobre el umbral de la especie.
-        # Cada mapa: [celda, n50, n95, celda, ...]; un nivel bajo el umbral se guarda como el piso. El p05 de los
+        # Cada mapa: [Δcelda, n50, n95, Δcelda, ...]; un nivel bajo el umbral se guarda como el piso. El p05 de los
         # mapas no se guarda: casi siempre queda bajo el umbral y pesa tanto como los otros dos.
         umbral = cfg["umbral_mg_L"][esp]
         piso = int(np.floor(NIVELES * np.log10(umbral))) - 1
@@ -141,8 +176,14 @@ def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=3, respuestas=Non
         mapas = []
         for i, it in enumerate(horas_mapa):
             cel = np.where(p95[i] > umbral)[0]
-            mapas.append(dict(t_h=float(t_sal[it]), c=np.column_stack([cel, nivel(p50[i, cel]), nivel(p95[i, cel])]).ravel().tolist()))
-        out["especies"][esp] = dict(
+            # celda como diferencia con la anterior (crecientes): números cortos, JSON más liviano
+            dcel = np.diff(cel, prepend=0)
+            mapas.append(dict(t_h=float(t_sal[it]), c=np.column_stack([dcel, nivel(p50[i, cel]), nivel(p95[i, cel])]).ravel().tolist()))
+        ton = lambda kg: _q(kg / 1e3, [5, 50, 95])
+        bal = dict(entrada_t=ton(entra), disuelto_t=ton(disu), removido_t=ton(dentro - disu),
+                   salio_t=ton(np.maximum(entra - dentro, 0)),
+                   dist_p90_km=_q(np.nan_to_num(d90), [5, 50, 95]), area_sobre_limite_km2=_q(area_lim, [5, 50, 95]))
+        out["especies"][esp] = dict(limite_riego_mg_L=lim, balance={k: dict(zip(("p05", "p50", "p95"), v)) for k, v in bal.items()},
             unidad="mg/L", umbral_mg_L=umbral, mapas=mapas,
             max_mg_L=dict(p05=[float(f"{x:.3g}") for x in p(serie_max, 5)], p50=[float(f"{x:.3g}") for x in p(serie_max, 50)],
                           p95=[float(f"{x:.3g}") for x in p(serie_max, 95)]),
