@@ -162,3 +162,12 @@ def test_campos_al_dia_con_el_flujo(campos):
         m = campos["especies"][esp]["masa_entrada_kg"]
         assert m["p50"] == pytest.approx(float(np.median(masa)), rel=1e-6), esp
         assert m["p95"] == pytest.approx(float(np.percentile(masa, 95)), rel=1e-6), esp
+
+
+def test_sulfato_con_el_fondo_del_mar(campos):
+    """El agua de mar ya trae ~2,8 g/L de SO₄ (Millero et al. 2008), sobre el límite de riego: el panel no da
+    probabilidad para esa especie. El fondo sale de la composición de referencia en evento.json, no a mano."""
+    so4 = campos["especies"]["so4"]
+    assert so4["fondo_mar_mg_L"] == pytest.approx(2779, abs=5) and "Millero" in so4["fondo_mar_fuente"]
+    assert so4["fondo_mar_mg_L"] > so4["limite_riego_mg_L"]
+    assert all("fondo_mar_mg_L" not in campos["especies"][e] for e in ("mn", "cu"))

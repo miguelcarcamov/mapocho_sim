@@ -62,15 +62,18 @@ D.balance_litoral=filas.map((r,i)=>{const o={hora:r.hora,c_max_mgL:MAR.especies.
  for(const e of ESPS){const b=BAL(e);for(const k in b)o[e+'_'+k+'_p50']=b[k].p50[i];o[e+'_disuelto_t_p05']=b.disuelto_t.p05[i];o[e+'_disuelto_t_p95']=b.disuelto_t.p95[i]}
  return o});
 D.fuente_litoral=[{modelo:'OpenDrift (OceanDrift)',corrientes:MAR.corrientes.join(' + '),viento:'Open-Meteo',miembros:MAR.miembros,variantes:MAR.variantes.join(' '),espesor_m:MAR.espesor_m.join('–'),t0_local:MAR.t0_local}];
+const fondoMar=e=>MAR.especies[e].fondo_mar_mg_L||0;
+const sinLimite=e=>fondoMar(e)>=MAR.especies[e].limite_riego_mg_L;   // SO₄: el mar ya trae ~2,8 g/L
+const notaFondo=e=>t('El agua de mar ya tiene ≈ ','Seawater already holds ≈ ','A água do mar já tem ≈ ')+f(fondoMar(e),0)+' mg/L '+t('de ','of ','de ')+nombreEsp(e).toLowerCase()+' (Millero et al., 2008)'+t(', más que el límite de riego (',', more than the irrigation limit (',', mais que o limite de irrigação (')+limTxt(MAR.especies[e].limite_riego_mg_L)+' mg/L)'+t('. El mapa muestra solo el exceso que aporta el río; no se calcula la probabilidad de superar el límite.','. The map shows only the excess added by the river; the probability of exceeding the limit is not computed.','. O mapa mostra só o excesso trazido pelo rio; a probabilidade de superar o limite não é calculada.');
 const escalaMar=()=>capaSel.q===2?'prob':'mar_'+capaSel.esp;
 const labels=()=>{const E=window.ESCALA,P=escalaMar();
- const lim=E.dominio(P).limite;
+ const lim=P==='mar_'+capaSel.esp&&sinLimite(capaSel.esp)?null:E.dominio(P).limite;
  return '<div class="barra-mn"><span style="background:'+E.gradiente(P)+'"></span>'+
   (lim?'<i style="left:'+(100*E.fraccion(P,lim)).toFixed(1)+'%"></i>':'')+'</div>'+
   '<div class="cortes-cont">'+E.marcas(P).map(m=>'<span style="left:'+(m.f*100).toFixed(1)+
   '%">'+m.t+'</span>').join('')+'</div>';};
 const aviso=()=>t('Simulación sin mediciones locales en el mar. Las celdas no confirman contaminación en una playa.','Simulation without local sea samples. Cells cannot establish contamination at a beach.','Simulação sem medições locais no mar. As células não confirmam contaminação em praias.');
-const title=()=>capaSel.q===1?nombreEsp(capaSel.esp)+' '+t('en el mar','at sea','no mar')+' · '+t('mediana','median','mediana')
+const title=()=>capaSel.q===1?nombreEsp(capaSel.esp)+' '+t('en el mar','at sea','no mar')+(sinLimite(capaSel.esp)?' · '+t('exceso sobre el agua de mar','excess over seawater','excesso sobre a água do mar'):'')+' · '+t('mediana','median','mediana')
  :nombreEsp(capaSel.esp)+' · '+t('probabilidad de superar el límite de riego','probability of exceeding the irrigation limit','probabilidade de superar o limite de irrigação')+' ('+limTxt(MAR.especies[capaSel.esp].limite_riego_mg_L)+' mg/L)';
 const unidadCapa=()=>capaSel.q===1?' (mg/L)':'';
 const FORZ=MAR.corrientes.join(' + ');
@@ -313,7 +316,7 @@ function construir(el){
  const root=$('.ocn-map'),svg=d3.select($('.ocn-svg')),panel=$('.ocn-pop');timeline=chart($('.ocn-chart'));
  const selE=$('.ocn-esp'),selQ=$('.ocn-q');
  {selE.value=capaSel.esp;selQ.value=String(capaSel.q);
-  const cambio=()=>{capaSel.esp=selE.value;capaSel.q=+selQ.value;
+  const cambio=()=>{capaSel.esp=selE.value;selQ.options[1].disabled=sinLimite(capaSel.esp);if(sinLimite(capaSel.esp))selQ.value='1';capaSel.q=+selQ.value;
    for(const a of controles)a.update(true);resumen(global);
    document.querySelectorAll('[data-zona=mar]').forEach(e=>tarjeta(e,global))};
   selE.onchange=selQ.onchange=cambio}
@@ -404,6 +407,7 @@ function construir(el){
  function update(forzar=false){
   const i=frameIndex(),a=filas[i],empty=!a,b=fila(i);
   $('.ocn-titulo').textContent=title()+unidadCapa();$('.ocn-ley').innerHTML=ley();
+  if(sinLimite(capaSel.esp))capaSel.q=1;selQ.options[1].disabled=sinLimite(capaSel.esp);
   selE.value=capaSel.esp;selQ.value=String(capaSel.q);
   if(forzar||timeline.esp!==capaSel.esp){timeline=chart($('.ocn-chart'));timeline.esp=capaSel.esp;$('.ocn-metodo').innerHTML=metodo()}
   $('.ocn-bal-tit').textContent=t('Balance de ','Balance of ','Balanço de ')+nombreEsp(capaSel.esp).toLowerCase();
@@ -421,7 +425,7 @@ function construir(el){
   $('.ocn-kpis').innerHTML=data.map(([l,v])=>'<div><span>'+l+'</span><b>'+masa(v)+'</b></div>').join('');
   if(home)document.querySelector('#cifras-costa').innerHTML=$('.ocn-kpis').innerHTML;
   $('.ocn-rango').innerHTML=!b?(home?t('El modelo fluvial aún no registra la llegada del derrame a Llolleo.','The river model has yet to show the spill reaching Llolleo.','O modelo fluvial ainda não indica a chegada do derramamento a Llolleo.'):nulos()):t('Medianas del conjunto. La franja es el rango del disuelto (percentiles 5 a 95): ','Ensemble medians. The band is the dissolved range (5th to 95th percentiles): ','Medianas do conjunto. A faixa é a faixa do dissolvido (percentis 5 a 95): ')+masa(b.disuelto_t[0])+' – '+masa(b.disuelto_t[2])+'.';
-  $('.ocn-extra').innerHTML=!b?'':t('El 90 % de la masa disuelta está a menos de ','90% of the dissolved mass is within ','90% da massa dissolvida está a menos de ')+'<b>'+f(b.dist_p90_km[1],0)+' km</b>'+t(' de la desembocadura',' of the river mouth',' da foz')+' ('+f(b.dist_p90_km[0],0)+'–'+f(b.dist_p90_km[2],0)+'). <b>'+f(b.area_sobre_limite_km2[1],0)+' km²</b> '+t('sobre el límite de riego','above the irrigation limit','acima do limite de irrigação')+' ('+limTxt(MAR.especies[capaSel.esp].limite_riego_mg_L)+' mg/L)'+t(' en la malla de 2 km.',' on the 2 km grid.',' na grade de 2 km.');
+  $('.ocn-extra').innerHTML=!b?'':t('El 90 % de la masa disuelta está a menos de ','90% of the dissolved mass is within ','90% da massa dissolvida está a menos de ')+'<b>'+f(b.dist_p90_km[1],0)+' km</b>'+t(' de la desembocadura',' of the river mouth',' da foz')+' ('+f(b.dist_p90_km[0],0)+'–'+f(b.dist_p90_km[2],0)+'). '+(sinLimite(capaSel.esp)?notaFondo(capaSel.esp):'<b>'+f(b.area_sobre_limite_km2[1],0)+' km²</b> '+t('sobre el límite de riego','above the irrigation limit','acima do limite de irrigação')+' ('+limTxt(MAR.especies[capaSel.esp].limite_riego_mg_L)+' mg/L)'+t(' en la malla de 2 km.',' on the 2 km grid.',' na grade de 2 km.'));
   $('.ocn-notice').textContent=empty?nulos():aviso();
   timeline(i);draw(forzar)
  }

@@ -187,7 +187,10 @@ def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=3, respuestas=Non
         bal = dict(entrada_t=ton(entra), disuelto_t=ton(disu), removido_t=ton(dentro - disu),
                    salio_t=ton(np.maximum(entra - dentro, 0)),
                    dist_p90_km=_q(np.nan_to_num(d90), [5, 50, 95]), area_sobre_limite_km2=_q(area_lim, [5, 50, 95]))
-        out["especies"][esp] = dict(limite_riego_mg_L=lim, balance={k: dict(zip(("p05", "p50", "p95"), v)) for k, v in bal.items()},
+        fm = cfg.get("fondo_mar", {}).get(esp)          # lo que el agua de mar ya trae (SO₄ ≈ 2,8 g/L)
+        extra = dict(fondo_mar_mg_L=round(fm["mol_kg"] * fm["masa_molar_g_mol"] * fm["densidad_kg_L"] * 1e3, 1),
+                     fondo_mar_fuente=fm["fuente"]) if fm else {}
+        out["especies"][esp] = dict(**extra, limite_riego_mg_L=lim, balance={k: dict(zip(("p05", "p50", "p95"), v)) for k, v in bal.items()},
             unidad="mg/L", umbral_mg_L=umbral, mapas=mapas,
             max_mg_L=dict(p05=[float(f"{x:.3g}") for x in p(serie_max, 5)], p50=[float(f"{x:.3g}") for x in p(serie_max, 50)],
                           p95=[float(f"{x:.3g}") for x in p(serie_max, 95)]),
