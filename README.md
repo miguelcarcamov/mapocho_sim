@@ -88,7 +88,7 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 | Archivo | Qué hace |
 |---|---|
 | `riosim/red_nb.py` | Transporte 1D en una red de tramos, con el bucle de tiempo compilado con numba (`riosim/red_sequential.py` es la misma simulación en numpy, solo como referencia legible; no se usa). El caudal de cada tramo es la suma de los aportes aguas arriba (continuidad por construcción) y el flujo de masa en las uniones es exacto (conservación verificada por test) |
-| `riosim/inversa.py` | La descarga como problema inverso lineal (#45): con la hidráulica de un miembro fija, c = c₀ + G·s; reconstruye el flujo de masa s(t) ≥ 0 por bloques con la verosimilitud de nautilus más variación total o suavidad (L-BFGS-B de scipy) y elige λ por la curva L. Lo corre `scripts/fuente_inversa.py` |
+| `riosim/inversa.py` | La descarga como problema inverso lineal (#45): con la hidráulica de un miembro fija, c = c₀ + G·x. La incógnita es el flujo de masa de una especie o el caudal de cada tipo de agua (neutralizada, PLS), que ajusta Mn, Cu y SO4 a la vez; x ≥ 0 por bloques con la verosimilitud de nautilus más variación total o suavidad (L-BFGS-B de scipy), λ por validación cruzada (o el codo de la curva L si es plana) y un conjunto con miembros del posterior. Lo corre `scripts/fuente_inversa.py` |
 | `web/riosim.js` | El mismo algoritmo para el navegador; `tests/test_js.py` verifica que dé lo mismo que Python |
 | `riosim/quimica.py` | Carbonatos: (alcalinidad, DIC) → pH; fondo desde pH y pCO2 |
 | `riosim/dga.py`, `riosim/calidad.py` | Lectura de la base DGA, control de calidad (marca sin borrar), datos censurados (`<`), resúmenes |
