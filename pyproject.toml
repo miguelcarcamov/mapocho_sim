@@ -22,6 +22,8 @@ mapa = ["pillow>=10", "mapbox-vector-tile>=2.1"]
 panel = ["numpy==2.3.5", "pandas==2.2.3", "scipy==1.17.0", "shapely>=2.0"]
 # calibración bayesiana con nautilus (scripts/calibrar_nautilus.py)
 calibracion = ["nautilus-sampler>=1.0.6"]
+# fuente como problema inverso lineal (riosim/inversa.py, scripts/fuente_inversa.py): L-BFGS-B
+inversa = ["scipy>=1.13"]
 # figuras de los experimentos (scripts/graficos_posterior.py); cmcrameri da las mismas escalas del panel
 graficos = ["matplotlib>=3.9", "corner>=2.2", "cmcrameri>=2.0"]
 
