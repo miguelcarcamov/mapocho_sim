@@ -542,7 +542,8 @@ def construir_evento():
         residual_desde=cfg["residual"]["desde"], nota_residual=cfg["residual"]["nota"]),
         fuentes={k: v["nota"] for k, v in cfg["fuentes"].items()},
         ce=ce, calibracion={k: cal[k] for k in ("metodo", "semilla", "n_ronda", "aceptados", "puntaje_mejor", "puntaje_corte",
-                                                 "puntaje_mediana_ronda1", "error_por_punto", "parametros", "mejor", "t_h", "bandas", "incertidumbre")},
+                                                 "puntaje_mediana_ronda1", "error_por_punto", "parametros", "mejor", "t_h", "bandas", "incertidumbre")}
+        | {k: cal[k] for k in ("objetivo", "nautilus", "rangos_usados") if k in cal},
         ficha=dict(url=docs["url"], consultado=docs["consultado"], n_documentos=len(docs["documentos"])),
         mar=cal["mar"], nota_mar=cfg["nota_mar"], nota_acidez=cfg["nota_acidez"], prensa=cfg["prensa_aguas_abajo"],
         dga_linea=dga_linea, nota_rmla=next(pc["nota"] for pc in cfg["puntos_control"] if pc["punto_sma"] == "RM-LA"),

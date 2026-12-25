@@ -152,5 +152,7 @@ def test_rango_con_sigma_para_calibracion_bayesiana():
         for par in ("mn", "cu", "so4"):
             b = p[par]
             assert all(a <= m <= c for a, m, c in zip(b["p05"], b["mejor"], b["p95"]))
+    # la calibración publicada (E4, nautilus) usa el mismo rango predictivo y cubre ~90 % de las muestras
     publicada = json.loads((Path(__file__).resolve().parents[1] / "data/calibracion.json").read_text())
-    assert "factor" in vista_pagina(ev, publicada)["incertidumbre"]["mn"]
+    inc = vista_pagina(ev, publicada)["incertidumbre"]["mn"]
+    assert inc["metodo"] == "sigma" and 0.85 <= inc["dentro_con"] / inc["n"] <= 0.97
