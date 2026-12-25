@@ -318,7 +318,8 @@ function construir(el){
  {selE.value=capaSel.esp;selQ.value=String(capaSel.q);
   const cambio=()=>{capaSel.esp=selE.value;selQ.options[1].disabled=sinLimite(capaSel.esp);if(sinLimite(capaSel.esp))selQ.value='1';capaSel.q=+selQ.value;
    for(const a of controles)a.update(true);resumen(global);
-   document.querySelectorAll('[data-zona=mar]').forEach(e=>tarjeta(e,global))};
+   document.querySelectorAll('[data-zona=mar]').forEach(e=>tarjeta(e,global));
+   window.cambiarParametro?.(capaSel.esp)};
   selE.onchange=selQ.onchange=cambio}
  const plus=$('.ocn-next'),prev=$('.ocn-start'),play=$('.ocn-play'),slider=$('input');
  plus.title=t('Avanzar tres horas','Forward three hours','Avançar três horas');prev.title=t('Retroceder tres horas','Back three hours','Voltar três horas');
@@ -442,7 +443,15 @@ function idioma(){
 }
 function hora(k){cronica(document.querySelector('.mapcard'),D.pluma[k].t,false);if(global===k)return;global=k;pause();cambiar(indice(k),true);resumen(k)}
 function vista(v,k){pause();hora(k);if(v==='mar')for(const a of controles)if(a.el.id==='oceano-home')a.update()}
-window.Litoral={mini,hora,vista,tarjeta,idioma};
+// El mapa del Resumen y el panel del mar muestran la misma especie (#63: ya no es solo el Mn)
+const tieneMar=p=>!!MAR?.especies?.[p];
+function especie(p){
+ if(!tieneMar(p)||capaSel.esp===p)return;
+ capaSel.esp=p;if(sinLimite(p))capaSel.q=1;
+ for(const a of controles)a.update(true);resumen(global);
+ document.querySelectorAll('[data-zona=mar]').forEach(e=>tarjeta(e,global));
+}
+window.Litoral={mini,hora,vista,tarjeta,idioma,tieneMar,especie};
 document.addEventListener('leave-map',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-sub],[data-tab]'))pause()});
 idioma();

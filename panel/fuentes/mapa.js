@@ -364,10 +364,10 @@ function menu(){
  document.querySelectorAll('[data-vista]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vista===(window.coastMode?'mar':vista)));
  $('#explore').dataset.vista=vista;
  const etiqueta=$('#explore .supuesto');
- $('#alcance-vista').textContent=mar?'Manganeso disuelto':enRed?par().nombre+' en el canal':par().titulo;
+ $('#alcance-vista').textContent=mar?par().nombre+' en el mar':enRed?par().nombre+' en el canal':par().titulo;
  $('.medallon use').setAttribute('href',mar?'#ic-ola':enRed?'#ic-canal':'#ic-gota');
  etiqueta.textContent=PAR==='ph'&&!mar?'Mediciones de la SMA y la DGA, sin simulación.':mar?'Simulación de deriva con OpenDrift.':enRed?'Escenario con la toma abierta.':'Modelo basado en muestras del río.';
- $('#ocean-byline').hidden=!mar;window.Litoral.vista(vista,step);$('#clave-mar').hidden=PAR!=='mn'||!['todo','maipo','mar'].includes(vista);
+ $('#ocean-byline').hidden=!mar;window.Litoral.vista(vista,step);$('#clave-mar').hidden=!window.Litoral.tieneMar(PAR)||!['todo','maipo','mar'].includes(vista);
  $('#zoombase').title=vista==='todo'?'Encuadrar todo el recorrido':'Centrar este tramo';
  $('#zoombase').setAttribute('aria-label',$('#zoombase').title);
  $('#station').hidden=!z;
@@ -390,7 +390,7 @@ function menu(){
   $('#zona-bajada').textContent=(canal.tipo==='Ramal'?'Ramal de '+canal.matriz+'. ':'')+(m.nombre==='Las Mercedes'?'La toma se cerró el 19 de diciembre. ':m.nombre.includes('Mallarauco')?'Se informó un cierre en Mallarauco. ':'')+(r?'¿Qué concentración llegaría a '+nf(r.km_desde_toma,1)+' km de la toma si estuviera abierta?':'No se pudo reconstruir el recorrido del agua hasta este punto.');
  }else{
   marVista.value=R.sol.mar;
-  $('#zona-titulo').textContent='Manganeso disuelto en el mar';
+  $('#zona-titulo').textContent=par().nombre+' en el mar';
   $('#zona-bajada').textContent='Simulación de las corrientes frente a la costa de Chile.';
  }
  $('#leyenda-tramo').innerHTML=enRed?'El cuadrado indica la bocatoma y el círculo, el punto de referencia.':mar?'Simulación de deriva oceánica con OpenDrift.':'<i class="circle"></i> Estación con muestras de la SMA <i class="dot"></i> Punto del modelo'+(vista==='todo'?' · El triángulo marca la descarga.':' · El trazo fino muestra el resto del río.');
@@ -612,8 +612,8 @@ window.mapaRio={par:()=>PAR,paso:()=>step,datos:()=>data,puntos:points,tono:v=>t
 // (en pH, el mínimo medido), los trazos del mapa y la leyenda. La geometría,
 // la hora y la selección no se tocan.
 function cambiarParametro(p){
- if(!PARS[p]||p===PAR)return;if(vista==='mar'&&p!=='mn'){cambiarVista('maipo','MAR');window.coastMode=true} else if(window.coastMode&&p==='mn'){window.coastMode=false;queueMicrotask(()=>cambiarVista('mar'))}
- PAR=p;$('#par-vista').value=p;data=D[par().clave]||D.pluma;limiteRiego=limiteDe(p);
+ if(!PARS[p]||p===PAR)return;if(vista==='mar'&&!window.Litoral.tieneMar(p)){cambiarVista('maipo','MAR');window.coastMode=true} else if(window.coastMode&&window.Litoral.tieneMar(p)){window.coastMode=false;queueMicrotask(()=>cambiarVista('mar'))}
+ PAR=p;$('#par-vista').value=p;data=D[par().clave]||D.pluma;limiteRiego=limiteDe(p);window.Litoral?.especie(p);
  for(const q of points){
   q.peak=Math.max(0,p==='ph'?d3.minIndex(data,r=>r[q.id]):d3.maxIndex(data,r=>r[q.id]));
   q.obs=obsDe(q.id,p);
@@ -650,7 +650,7 @@ function drawWater(){
  marks.selectAll('.gauge').attr('fill',p=>waterTone(mnAt(data[step],p.km),p.km));
  marks.selectAll('.escenario-punto').attr('fill',k=>{const v=PAR==='mn'?R.canal(data[step].h,k):null;return v==null?'#fff':waterTone(v,principal(lasM).km_rio)});
  coast.selectAll('*').remove();
- if(PAR!=='mn'||!['todo','maipo'].includes(vista))return;
+ if(!window.Litoral.tieneMar(PAR)||!['todo','maipo'].includes(vista))return;
  const [mx,my]=project(near(217).xy);
  trazarMar(coast,mx,my,S,vista==='mar',W,k=>{pause();if(vista!=='mar')cambiarVista('mar');else controlRuta('mar',k)});
 }
@@ -930,7 +930,7 @@ function tip(p,x,y){
 }
 function hideTip(){$('#tipMap').hidden=true}
 function cambiarVista(id,station=null,limpia=true){
- window.coastMode=id==='mar'&&PAR!=='mn';if(window.coastMode){id='maipo';station='MAR'}
+ window.coastMode=id==='mar'&&!window.Litoral.tieneMar(PAR);if(window.coastMode){id='maipo';station='MAR'}
  pause();hideTip();ocultarCanal();detener();
  vista=id;libre=null;enCanal=id==='mar'?'PAC':false;mostrarRed=id==='todo'||id==='mapocho';
  if(id==='red'&&limpia){filtroCanal.value='';cargarCanales()}
@@ -1101,7 +1101,7 @@ function drawChart(){
  $('#siteNote').textContent=d?(p.id==='RM-LA'?'Aquí termina la serie de la SMA. ':'')+(PAR==='ph'?'El valor más ácido se midió el ':'El máximo se midió el ')+t.getDate()+' de '+L.MESL[t.getMonth()]+' a las '+d.t.slice(-5)+'.':p.id==='DGA-LA'?'La DGA midió pH, conductividad y caudal. Lo que muestra el mapa es una estimación.':'En este punto no hay muestras del derrame en la serie de la SMA.';
  $('#moreData').innerHTML=(p.id==='DGA-LA'?'Ver lecturas de la DGA':d?'Ver mediciones':'Ver el recorrido estimado')+'<svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg>';
  $('#moreData').onclick=()=>{if(p.id==='DGA-LA')return $('.dgajump').click();if(d){const par=$('[data-st=par]');par.value=PAR;L.ST.par=PAR;L.ST.umb='vida_corto';L.ST.cmppt=p.id;$('[data-st=cmppt]').value=p.id;L.ST.hpar=PAR;$('[data-st=hpar]').value=PAR}$(d?'[data-tab="medido"]':'[data-go="alcance"]').click()};
- if(p.id==='MAR'&&PAR==='mn'){
+ if(p.id==='MAR'&&window.Litoral.tieneMar(PAR)){
   $('#siteNote').textContent='Es la concentración estimada en el Maipo antes de que se mezcle con el agua de mar.';
   $('#moreData').innerHTML='Ver el análisis del mar <svg class="ico" aria-hidden="true"><use href="#ic-arrow"/></svg>';
   $('#moreData').onclick=()=>$('#detalle-mar').click();
@@ -1345,7 +1345,7 @@ function stageReadout(){
   const label=({cu:tr('Cobre','Copper','Cobre'),ph:'pH',so4:tr('Sulfato','Sulfate','Sulfato')})[PAR];
   msg=label+' · '+tr(`${out} de 13 puntos fuera de la referencia de riego. La simulación evalúa este parámetro por separado. Un tramo dentro de la referencia no confirma la recuperación del río.`,`${out} of 13 sites outside the irrigation reference. The simulation evaluates this parameter on its own. A stretch within the reference does not confirm river recovery.`,`${out} de 13 locais fora da referência de irrigação. A simulação avalia este parâmetro separadamente. Um trecho dentro da referência não confirma a recuperação do rio.`);
  }
- if(vista==='mar')msg=early?tr('Antes de la primera descarga.','Before the first spill.','Antes do primeiro despejo.'):tr('El mapa del mar estima la dispersión del manganeso disuelto. Las barras indican descargas en Los Bronces.','The sea map estimates dissolved manganese dispersion. Bars show releases at Los Bronces.','O mapa marinho estima a dispersão do manganês dissolvido. As barras indicam despejos em Los Bronces.');
+ if(vista==='mar')msg=early?tr('Antes de la primera descarga.','Before the first spill.','Antes do primeiro despejo.'):tr('El mapa del mar estima la dispersión '+{mn:'del manganeso',cu:'del cobre',so4:'del sulfato'}[PAR]+'. Las barras indican descargas en Los Bronces.','The sea map estimates the dispersion of '+{mn:'manganese',cu:'copper',so4:'sulfate'}[PAR]+'. Bars show releases at Los Bronces.','O mapa marinho estima a dispersão '+{mn:'do manganês',cu:'do cobre',so4:'do sulfato'}[PAR]+'. As barras indicam despejos em Los Bronces.');
  if(PAR==='ph'&&fluvial()&&(late||date<'2026-11-26')){
   msg=tr('Cada tramo muestra la última medición de pH aguas arriba, desplazada por el tiempo de viaje. El gris indica que no hay medición reciente o que el tramo queda aguas abajo de Los Almendros. No se usa el pH simulado porque el modelo no reprodujo la acidez medida.','Each reach shows the latest pH measurement upstream, shifted by the travel time. Gray means no recent measurement or a reach downstream of Los Almendros. Simulated pH is not used because the model did not reproduce the measured acidity.','Cada trecho mostra a última medição de pH a montante, deslocada pelo tempo de viagem. O cinza indica que não há medição recente ou que o trecho fica a jusante de Los Almendros. O pH simulado não é usado porque o modelo não reproduziu a acidez medida.');
  }
