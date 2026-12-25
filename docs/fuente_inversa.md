@@ -34,7 +34,8 @@ hora, para que el río muestre lo que se midió.
    suave que no predice peor. Si la validación no distingue entre λ, se usa el codo de la curva L.
 5. **La incertidumbre sale del posterior de la calibración.** Se sortean 200 simulaciones del
    posterior de nautilus, cada una con su hidráulica, y se reconstruye la descarga para cada una. En
-   20 de ellas se volvió a elegir λ: los totales cambian menos de 10 %.
+   20 de ellas se volvió a elegir λ: los totales cambian entre −13 % y +9 %, menos
+   que la dispersión entre simulaciones.
 
 ## Resultados (mediana y rango del 5 % al 95 % de los 200 miembros)
 
