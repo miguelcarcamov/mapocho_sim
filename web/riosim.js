@@ -182,8 +182,13 @@
       const f = {};
       for (const t of R.orden) {
         entrada(m, R, t, f, -1, F, Fd, true);
-        const h = R.h[t.id], a = new Float64Array(NS * h.nx);
-        for (let s = 0; s < NS; s++) a.fill(F[s] / h.Q, s * h.nx, (s + 1) * h.nx);
+        const h = R.h[t.id], a = new Float64Array(NS * h.nx), kf = t.decaimiento_fondo || {};
+        for (let s = 0; s < NS; s++) {
+          a.fill(F[s] / h.Q, s * h.nx, (s + 1) * h.nx);
+          // el fondo mismo se pierde a lo largo del tramo (#84): c(x) = c_entrada·exp(−k·x/U), como en riosim/red.py
+          const k = (kf[ESPECIES[s]] || 0) / 3600;
+          if (k > 0) for (let i = 0; i < h.nx; i++) a[s * h.nx + i] *= Math.exp(-k * (i + 0.5) * h.dx / h.U);
+        }
         f[t.id] = a;
       }
       return f;
@@ -198,6 +203,9 @@
     // igual que en riosim/red.py
     const dec = m.decaimiento || {}, decae = {};
     for (const t of R.orden) { const dt_ = t.decaimiento || {}; decae[t.id] = ESPECIES.map(s => Math.exp(-((s in dt_ ? dt_[s] : dec[s]) || 0) / 3600 * dt)); }
+    // sumidero del fondo (#84): −k_f·c_fondo, que mantiene el fondo que decae a lo largo del tramo
+    const kfondo = {};
+    for (const t of R.orden) { const kf = t.decaimiento_fondo || {}; kfondo[t.id] = ESPECIES.map(s => (kf[s] || 0) / 3600); }
     const segmento = th => { if (R.sd) for (let i = 0; i < R.sd.s.length; i++) if (R.sd.s[i].t0 <= th && th < R.sd.s[i].t1) return i; return -1; };
     const buf = {};
     for (const t of R.orden) {
@@ -223,8 +231,11 @@
             fl[j] = h.U * cara - h.K * dj / h.dx;
           }
           fl[0] = F[s] / h.A;                        // entrada exacta (unión conservativa)
-          const f0 = fondo[t.id], ds = decae[t.id][s];
-          for (let i = 0; i < nx; i++) { const v = cc[o + i] - dt / h.dx * (fl[i + 1] - fl[i]); b.nuevo[o + i] = ds === 1 ? v : f0[o + i] + (v - f0[o + i]) * ds; }
+          const f0 = fondo[t.id], ds = decae[t.id][s], kf = kfondo[t.id][s];
+          for (let i = 0; i < nx; i++) {
+            const v = cc[o + i] - dt / h.dx * (fl[i + 1] - fl[i]);
+            b.nuevo[o + i] = (ds === 1 ? v : f0[o + i] + (v - f0[o + i]) * ds) - (kf > 0 ? dt * kf * f0[o + i] : 0);
+          }
         }
       }
       for (const t of R.orden) { const tmp = c[t.id]; c[t.id] = buf[t.id].nuevo; buf[t.id].nuevo = tmp; }

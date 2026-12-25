@@ -68,6 +68,7 @@ EXCLUIR = {x for x in os.environ.get("RIOSIM_EXCLUIR", "").split(",") if x}
 RANGOS = dict(x.split(":", 1) for x in filter(None, os.environ.get("RIOSIM_RANGOS", "").split(",")))
 PUBLICADA = RAIZ / "data" / "calibracion.json"
 SALIDA = Path(os.environ.get("RIOSIM_SALIDA", PUBLICADA))
+K_CU_ALTO = 0.06       # 1/h: la pérdida de Cu más alta que admiten las muestras DGA aguas abajo de Junta Molina (#70)
 # Con RIOSIM_OBJETIVO=vero, las rondas ordenan por la verosimilitud de scripts/calibrar_nautilus.py
 # (σ por serie integrada, n = días con muestra) en vez del puntaje con pesos fijos.
 OBJETIVO = os.environ.get("RIOSIM_OBJETIVO", "glue")
@@ -353,6 +354,10 @@ def salidas(ev, pa, puntos, meta, rehacer=False, mejor=None, t_ini=None, extra=N
     q_out = np.asarray(mm["descarga"]["Q_hid"], float) + sum(np.asarray(a_["Q"], float) for a_ in mm["aportes"].values())
     q_out = np.broadcast_to(q_out, (M,))
     _, ycons = simular(ev, {**pf, "k_mn": np.zeros(M), "k_cu": np.zeros(M), **({"k_mn_abajo": np.zeros(M)} if "k_mn_abajo" in pf else {})}, M, None, [todos_puntos[imar]])
+    # Cu con la pérdida más alta que admiten las muestras DGA aguas abajo (#70): junto con «sin pérdida», acota
+    # el Cu que llega al mar, que la calibración no acota (k_cu queda pegado al borde inferior del prior)
+    print(f"Masa al mar: Cu con k_cu = {K_CU_ALTO} /h (#70)")
+    _, ycu_alto = simular(ev, {**pf, "k_cu": np.full(M, K_CU_ALTO)}, M, None, [todos_puntos[imar]])
     dts = ev.cfg["salida_min"] * 60.0
     serie = ev.serie_descarga(pf)
     mar = {}
@@ -364,6 +369,7 @@ def salidas(ev, pa, puntos, meta, rehacer=False, mejor=None, t_ini=None, extra=N
                    for x in serie) * 3600 / 1000.0
         q = lambda v: dict(p05=float(np.percentile(v, 5)), p50=float(np.median(v)), p95=float(np.percentile(v, 95)), mejor=float(v[mejor]))
         mar[esp] = dict(kg_descargado=q(desc), kg_mar=q(cal[-1]), kg_mar_sin_perdida=q(con[-1]),
+                        **({"kg_mar_k_alto": q(acum(ycu_alto[:, 0, :, i])[-1]), "k_alto": K_CU_ALTO} if esp == "cu" else {}),
                         acum_kg=dict(p05=r3(np.percentile(cal[::paso], 5, axis=1)), p50=r3(np.median(cal[::paso], axis=1)), sin_perdida_p50=r3(np.median(con[::paso], axis=1)), p95=r3(np.percentile(cal[::paso], 95, axis=1)),
                                      mejor=r3(cal[::paso, mejor]), sin_perdida=r3(con[::paso, mejor]),
                                      sin_perdida_p95=r3(np.percentile(con[::paso], 95, axis=1))))
