@@ -50,14 +50,28 @@ PISO = 1e-6          # concentración mínima antes del logaritmo, como en calib
 
 @dataclass(frozen=True)
 class Base:
-    """Bloques de `bloque_h` horas entre `inicio_h` y `fin_h` (el último puede ser más corto)."""
+    """Bloques de `bloque_h` horas entre `inicio_h` y `fin_h` (el último puede ser más corto). Con `cortes`,
+    los bordes son esos (ver `refinada`)."""
     inicio_h: float
     fin_h: float
     bloque_h: float
+    cortes: tuple[float, ...] = ()
 
     @property
     def bordes(self) -> np.ndarray:
+        if self.cortes:
+            return np.array(self.cortes, float)
         return np.append(np.arange(self.inicio_h, self.fin_h - 1e-9, self.bloque_h), self.fin_h)
+
+    def refinada(self, ventanas: list[tuple[float, float]], fino_h: float) -> Base:
+        """La misma base con bloques de `fino_h` horas dentro de las ventanas: un pulso corto (una solución
+        ácida de pocas horas) no se puede representar con bloques de 6 h."""
+        b = set(self.bordes.tolist())
+        for a, z in ventanas:
+            a, z = max(a, self.inicio_h), min(z, self.fin_h)
+            b |= set(np.arange(math.floor(a), z, fino_h).tolist()) | {z}
+        b = sorted(x for x in b if self.inicio_h <= x <= self.fin_h)
+        return Base(self.inicio_h, self.fin_h, self.bloque_h, tuple(b))
 
     @property
     def n(self) -> int:
@@ -409,9 +423,10 @@ class Serie:
 class Desajuste:
     """f(x) = −log L de calibrar_nautilus, con su gradiente: Σ_j (n_j/2)·log(media de e²)."""
 
-    def __init__(self, series: list[Serie]):
-        self.series = series
-        self.dias = [s.dias for s in series]
+    def __init__(self, series: list[Serie], pesos: dict[str, float] | None = None):
+        """`pesos` multiplica el número de días de una serie (por nombre): cuánto cuenta en la verosimilitud."""
+        self.series, self.pesos = series, dict(pesos or {})
+        self.dias = [s.dias * self.pesos.get(s.nombre, 1.0) for s in series]
 
     @staticmethod
     def residuos(serie: Serie, x: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -527,7 +542,7 @@ def esquina(curva: list[Reconstruccion]) -> int:
 
 def validacion_cruzada(series: list[Serie], sigma: dict[str, float], lams, n: int, pliegues: int = 5,
                        regularizador: Regularizador | str = "tv", escala: float | np.ndarray = 1.0,
-                       x0: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
+                       x0: np.ndarray | None = None, pesos: dict[str, float] | None = None) -> tuple[np.ndarray, np.ndarray]:
     """Qué tan bien predice cada λ los días que no vio.
 
     Los días con muestra se reparten en `pliegues` grupos intercalados (el k-ésimo día va al grupo k mod
@@ -538,18 +553,22 @@ def validacion_cruzada(series: list[Serie], sigma: dict[str, float], lams, n: in
     con λ chico la reconstrucción clava las series de pocos datos (4 de las 5 de prensa, una de las dos
     ventanas de carga) y una σ ≈ 0 haría infinito el castigo de lo dejado fuera.
 
+    Con `pesos`, cada serie pesa igual que en el ajuste (Desajuste), también en lo dejado fuera.
+
     Devuelve los λ ordenados y −log p de cada grupo (pliegues, λ): menor es mejor.
     """
+    pesos = dict(pesos or {})
     lams = np.sort(np.asarray(lams, float))
     dias = np.unique(np.concatenate([s.dia for s in series]))
     grupo = dict(zip(dias, np.arange(len(dias)) % pliegues))
     puntaje = np.zeros((pliegues, len(lams)))
     for g in range(pliegues):
         fuera = [np.array([grupo[d] == g for d in s.dia]) for s in series]
-        entreno = Desajuste([s.tomar(~m) for s, m in zip(series, fuera) if (~m).any()])
+        entreno = Desajuste([s.tomar(~m) for s, m in zip(series, fuera) if (~m).any()], pesos)
         prueba = [s.tomar(m) for s, m in zip(series, fuera) if m.any()]
         for i, r in enumerate(curva_l(entreno, lams, n, regularizador, escala, x0)):
-            puntaje[g, i] = sum(np.sum(Desajuste.residuos(s, r.x)[1] ** 2) / (2 * sigma[s.nombre] ** 2) for s in prueba)
+            puntaje[g, i] = sum(pesos.get(s.nombre, 1.0) * np.sum(Desajuste.residuos(s, r.x)[1] ** 2) / (2 * sigma[s.nombre] ** 2)
+                                for s in prueba)
     return lams, puntaje
 
 

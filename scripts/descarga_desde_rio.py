@@ -48,6 +48,10 @@ PERCENTILES = (5, 50, 95)
 def argumentos():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--bloque", type=float, default=6.0, help="horas por bloque")
+    ap.add_argument("--fino", type=float, default=0.0,
+                    help="horas por bloque dentro de las ventanas de PLS (rebalse e intervalos de PLS); 0: como el resto")
+    ap.add_argument("--igualar-abajo", action="store_true",
+                    help="las series aguas abajo de San Francisco cuentan tantos días como las de San Francisco")
     ap.add_argument("--lambdas", default="1e-2:1e2:25", help="min:max:n, en escala log")
     ap.add_argument("--pliegues", type=int, default=5)
     ap.add_argument("--miembros", type=int, default=0, help="solo los primeros N (0: todo el conjunto)")
@@ -72,9 +76,9 @@ def conjunto_publicado(ev) -> tuple[dict, dict]:
 class Inversion:
     """El problema inverso de un miembro: transporte con su hidráulica, G, y el desajuste afín en x."""
 
-    def __init__(self, ev, prob, op, bloque):
-        self.ev, self.prob, self.op, self.bloque = ev, prob, op, bloque
-        self.base = None
+    def __init__(self, ev, prob, op, bloque, fino=0.0, igualar_abajo=False):
+        self.ev, self.prob, self.op, self.bloque, self.fino, self.igualar = ev, prob, op, bloque, fino, igualar_abajo
+        self.base, self.pesos = None, {}
 
     def caudales_parametricos(self, p, horas) -> dict[str, np.ndarray]:
         """Caudal por tipo de agua (m³/s) por bloque, según la descarga paramétrica del miembro."""
@@ -88,12 +92,25 @@ class Inversion:
         tr = I.Transporte(self.ev, p, self.prob.puntos, self.prob.hasta, nucleos=C.NUCLEOS)
         if self.base is None:   # desde que la descarga tiene caudal hasta la última muestra
             self.base = I.Base(float(np.flatnonzero(tr.q_hid > 0)[0]), min(float(tr.horas), math.ceil(self.op.ultima_hora)), self.bloque)
+            if self.fino:
+                self.base = self.base.refinada(I.ventanas_pls(self.ev), self.fino)
             self.aguas = I.aguas(self.ev, self.base, tr.fondo_descarga, tr.horas, self.op.especies)
         fuente = I.FuenteAguas(self.base, self.aguas)
         y0 = tr.sin_descarga()
         G = tr.green(fuente)
-        des = I.Desajuste(self.op.lineal(tr.t, y0, G))
+        series = self.op.lineal(tr.t, y0, G)
+        if self.igualar and not self.pesos:
+            self.pesos = pesos_abajo(series)
+        des = I.Desajuste(series, self.pesos)
         return tr, fuente, des, fuente.desde_partes(self.caudales_parametricos(p, tr.horas))
+
+
+def pesos_abajo(series) -> dict[str, float]:
+    """Que cada serie aguas abajo de San Francisco cuente tantos días como la serie de San Francisco con más
+    días: RM-LA, el registro continuo y la carga de Los Almendros y la prensa son la restricción de masa
+    aguas abajo, y con sus pocos días pesan menos que las tres estaciones de San Francisco."""
+    ref = max(s.dias for s in series if "SF-" in s.nombre)
+    return {s.nombre: ref / s.dias for s in series if "SF-" not in s.nombre and s.dias < ref}
 
 
 def escala(fuente, x) -> np.ndarray:
@@ -121,7 +138,7 @@ def main():
     fijos = {k: np.full(M, v) for k, v in ev.cfg["fijos"].items()}
     prob = CN.Problema(ev)
     op = I.Operador(ev, prob.obs)
-    inv = Inversion(ev, prob, op, a.bloque)
+    inv = Inversion(ev, prob, op, a.bloque, a.fino, a.igualar_abajo)
     sigma = {k: e["mediana"] for k, e in cal["error_modelo"].items()}
     lo, hi, n = a.lambdas.split(":")
     lams = np.logspace(math.log10(float(lo)), math.log10(float(hi)), int(n))
@@ -136,7 +153,9 @@ def main():
             R = I.por_tramos("tv", fuente.tramos)
             sup = tr.prueba_superposicion(op, fuente, xp, tr.sin_descarga(), tr.green(fuente))
             curva = I.curva_l(des, lams, fuente.n, R, esc, xp / esc)
-            _, cv = I.validacion_cruzada(des.series, sigma, lams, fuente.n, a.pliegues, R, esc, xp / esc)
+            _, cv = I.validacion_cruzada(des.series, sigma, lams, fuente.n, a.pliegues, R, esc, xp / esc, inv.pesos)
+            if inv.pesos:
+                print("pesos: " + ", ".join(f"{k} ×{v:.1f}" for k, v in inv.pesos.items()), flush=True)
             k, motivo = I.elegir_lambda(curva, cv)
             lam, x0 = curva[k].lam, curva[k].x / esc
             print(f"{fuente.n} incógnitas, {len(des.series)} series; superposición: error máximo "
@@ -158,10 +177,11 @@ def main():
     pa_rio = {**pa, "miembro_agua": np.arange(M, dtype=float)}
 
     # 3. la verosimilitud de la calibración, con el modelo directo, para las dos descargas
+    rms = lambda t, y: {n: np.sqrt(np.mean(r ** 2, axis=0)).tolist() for n, r, _ in prob.residuos(t, y)}  # noqa: E731
     t, y = C.simular(ev, {**fijos, **pa}, M, prob.hasta, prob.puntos)
-    ll_param = prob.log_l(t, y)
+    ll_param, rms_param = prob.log_l(t, y), rms(t, y)
     t, y = C.simular(ev_rio, {**fijos, **pa_rio}, M, prob.hasta, prob.puntos)
-    ll_rio = prob.log_l(t, y)
+    ll_rio, rms_rio = prob.log_l(t, y), rms(t, y)
     for m in range(M):
         ajuste[m].update(log_l_parametrica=float(ll_param[m]), log_l_reconstruida=float(ll_rio[m]))
     q = lambda v: " – ".join(f"{x:.0f}" for x in np.percentile(v, PERCENTILES))
@@ -171,7 +191,8 @@ def main():
     vol = lambda Y, tipo: np.array([fuente.partes(x)[tipo] @ dur for x in Y])
     out = dict(calibracion=str(PUBLICADA.relative_to(RAIZ)), miembros=M, lam=lam, criterio=motivo, bloque_h=a.bloque,
                t0=ev.t0.isoformat(), bordes_h=inv.base.bordes.tolist(), incognitas=fuente.n, series=[s.nombre for s in des.series],
-               superposicion=sup, ajuste=ajuste,
+               fino_h=a.fino, pesos=inv.pesos, superposicion=sup, ajuste=ajuste,
+               rmse_log10=dict(parametrica=rms_param, reconstruida=rms_rio),
                volumen_m3={t: dict(reconstruida=vol(X, t).tolist(), parametrica=vol(Xp, t).tolist()) for t in I.TIPOS},
                x=X.round(6).tolist(), x_parametrica=Xp.round(6).tolist())
     Path(a.salida).write_text(json.dumps(out, ensure_ascii=False))

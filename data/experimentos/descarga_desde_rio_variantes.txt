@@ -1,0 +1,27 @@
+                          paramétrica          6 h   1 h en PLS        pesos  1 h + pesos
+λ                                   –         14.7        0.681         46.4         31.6
+incógnitas                          –          130          316          130          316
+log L (p50)                       466          595          673          473          471
+RMSE mn|SF-VTO                  0.309        0.108        0.033        0.274        0.282
+RMSE mn|SF-PMS                  0.283        0.096        0.113        0.279        0.286
+RMSE mn|SF-AYL                  0.268        0.093        0.101        0.221        0.241
+RMSE mn|RM-LA                   0.214        0.233        0.077        0.246        0.250
+RMSE mn|DGA-LA                  0.236        0.307        0.257        0.221        0.231
+RMSE cu|SF-VTO                  0.323        0.247        0.250        0.290        0.271
+RMSE cu|SF-PMS                  0.257        0.201        0.221        0.271        0.252
+RMSE cu|SF-AYL                  0.201        0.151        0.160        0.214        0.226
+RMSE cu|RM-LA                   0.158        0.265        0.179        0.219        0.212
+RMSE so4|SF-VTO                 0.314        0.127        0.098        0.279        0.270
+RMSE so4|SF-PMS                 0.276        0.099        0.138        0.274        0.258
+RMSE so4|SF-AYL                 0.236        0.120        0.130        0.221        0.221
+RMSE so4|RM-LA                  0.184        0.222        0.113        0.218        0.205
+RMSE so4|DGA-LA                 0.195        0.180        0.167        0.168        0.176
+RMSE carga|DGA-LA               0.007        0.223        0.150        0.001        0.002
+RMSE prensa|aguas abajo         0.156        0.182        0.119        0.139        0.105
+volumen neutralizada (mil m³)          266          190          206          268          273
+volumen pls (mil m³)               45           83           64           49           45
+mn al mar (t)                      76           69           67           79           80
+cu al mar (t)                     208          254          228          225          219
+máx Mn SF-VTO (mg/L)              241          322          319          235          223
+máx Mn DGA-LA (mg/L)             42.9           65           59         42.4           42
+máx Mn MAR (mg/L)               0.597        0.729        0.629        0.594        0.565
