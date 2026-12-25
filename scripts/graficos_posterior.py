@@ -30,7 +30,7 @@ TEXTO, TEXTO2, GRILLA = "#191919", "#666666", "#e6e6e6"
 
 def _todos_extra():
     """Rangos de los parámetros de los experimentos, aunque la corrida no los use."""
-    r = {f"residual_m{d:02d}": dict(min=0.2, max=5.0, log=True, nombre=f"Factor del residual desde el {d:02d}-12") for d in range(7, 18)}
+    r = {f"residual_m{d:02d}": dict(min=0.1, max=10.0, log=True, nombre=f"Factor del residual desde el {d:02d}-12") for d in range(7, 18)}
     r["Q_arr"] = dict(min=0.3, max=5.0, log=True, nombre="Caudal del estero Arrayán (m³/s)")
     return r
 

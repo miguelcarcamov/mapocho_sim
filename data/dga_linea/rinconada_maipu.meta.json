@@ -1,0 +1,20 @@
+{
+ "estacion": "Río Mapocho en Puente Rinconada de Maipú",
+ "codigo_bna": "05737029-7",
+ "fuente": "DGA, Sistema Hidrométrico en Línea (datos preliminares)",
+ "url_dga": "https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm",
+ "consulta": {
+  "desde": "20/11/2026",
+  "hasta": "23/12/2026",
+  "tipo": "valores instantáneos",
+  "parametros": [
+   "05737029-7_12_Caudal (m3/seg)"
+  ],
+  "fecha": "2026-12-23"
+ },
+ "filas": 1594,
+ "con_dato": {
+  "q_m3s": 1594
+ },
+ "sha256_csv": "189be5d0fcf9d27851216f5f3b06b21ffc44ca6aef581837af963d91acf73c4f"
+}

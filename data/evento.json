@@ -463,11 +463,14 @@
  ],
  "fijos": {
   "cierre_frac": 0.3,
-  "Q_arr": 1.0,
   "Q_col": 4.0,
   "Q_zan": 8.0,
-  "Q_mai": 30.0,
-  "Q_pua": 2.0
+  "Q_mai": 234.6,
+  "Q_pua": 14.3
+ },
+ "fijos_notas": {
+  "Q_mai": "DGA en línea, medianas del 1 al 22-12-2026: Maipo en Cabimbao (280.6) menos Mapocho en Puente Rinconada de Maipú (31.7) menos Estero Puangue en Ruta 78 (14.3) m³/s (data/dga_linea). Antes, 30 m³/s ilustrativos.",
+  "Q_pua": "DGA en línea, Estero Puangue en Ruta 78 (05746001-6): mediana 14.3 m³/s del 1 al 22-12-2026. Antes, 2 m³/s ilustrativos."
  },
  "rangos": {
   "escala_Q_LA": {
@@ -554,9 +557,16 @@
   },
   "residual_tau_h": {
    "min": 24,
-   "max": 800,
+   "max": 3000,
    "log": true,
-   "nombre": "Tiempo de decaimiento de la fuente residual (h)"
+   "nombre": "Tiempo de decaimiento de la fuente residual (h)",
+   "nota": "Máximo subido de 800 a 3000 h: en E1 y E2 el posterior quedaba pegado al tope, que ya supera las 664 h simuladas."
+  },
+  "Q_arr": {
+   "min": 3.0,
+   "max": 6.0,
+   "nombre": "Caudal del estero Arrayán (m³/s)",
+   "nota": "DGA en línea, Estero Arrayán en La Montosa (05722001-5): mediana 4,4 m³/s del 1 al 22-12 (3,3–7,2). Las captaciones de agua potable del Arrayán toman parte antes de la junta. Antes, 1 m³/s fijo."
   }
  },
  "control_calidad": [

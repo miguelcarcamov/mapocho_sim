@@ -59,6 +59,8 @@ from riosim.evento import Evento                            # noqa: E402
 
 ABAJO = os.environ.get("RIOSIM_ABAJO", "0") == "1"
 RESIDUAL_DIAS = os.environ.get("RIOSIM_RESIDUAL_DIAS", "0") == "1"
+# Rango de los factores diarios del residual (RIOSIM_RESIDUAL_DIAS=1). E3 usó 0,2–5 y cuatro días quedaron en un borde.
+RESIDUAL_M = tuple(float(x) for x in os.environ.get("RIOSIM_RESIDUAL_M", "0.1:10").split(":"))
 DGA_LAB = os.environ.get("RIOSIM_DGA_LAB", "0") == "1"
 K_ABAJO = os.environ.get("RIOSIM_K_ABAJO", "0") == "1"
 PENDIENTE = os.environ.get("RIOSIM_PENDIENTE", "0") == "1"
@@ -78,8 +80,8 @@ def rangos_extra(ev):
     r = {}
     if RESIDUAL_DIAS:
         for d in DIAS_RESIDUAL:
-            r[f"residual_m{d}"] = dict(min=0.2, max=5.0, log=True, nombre=f"Factor del residual, 24 h desde el {d}-12 14:00")
-    if ABAJO:
+            r[f"residual_m{d}"] = dict(min=RESIDUAL_M[0], max=RESIDUAL_M[1], log=True, nombre=f"Factor del residual, 24 h desde el {d}-12 14:00")
+    if ABAJO and "Q_arr" not in ev.cfg["rangos"]:   # evento.json ya lo trae con el rango de la DGA en La Montosa
         r["Q_arr"] = dict(min=0.3, max=5.0, log=True, nombre="Caudal del estero Arrayán (m³/s)")
     if K_ABAJO:   # mismo prior que k_mn, que incluye la pérdida nula (el supuesto de geociencias-sig)
         r["k_mn_abajo"] = dict(ev.cfg["rangos"]["k_mn"], nombre="Pérdida de Mn desde Junta Molina al mar (1/h)")

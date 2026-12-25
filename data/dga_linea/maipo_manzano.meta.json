@@ -1,0 +1,24 @@
+{
+ "estacion": "Río Maipo en El Manzano",
+ "codigo_bna": "05710001-K",
+ "fuente": "DGA, Sistema Hidrométrico en Línea (datos preliminares)",
+ "url_dga": "https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm",
+ "consulta": {
+  "desde": "20/11/2026",
+  "hasta": "23/12/2026",
+  "tipo": "valores instantáneos",
+  "parametros": [
+   "05710001-K_12_Caudal (m3/seg)",
+   "05710001-K_23_Conductividad especif.25Â° (us/cm)",
+   "05710001-K_24_PH (ph)"
+  ],
+  "fecha": "2026-12-23"
+ },
+ "filas": 1623,
+ "con_dato": {
+  "q_m3s": 1623,
+  "ce_us_cm": 1529,
+  "ph": 1529
+ },
+ "sha256_csv": "b3c0d91721f050db8abb4fb4f8269667db8ba6e5230da4ce7d20bcb29cdd8c3f"
+}
