@@ -156,3 +156,32 @@ def test_rango_con_sigma_para_calibracion_bayesiana():
     publicada = json.loads((Path(__file__).resolve().parents[1] / "data/calibracion.json").read_text())
     inc = vista_pagina(ev, publicada)["incertidumbre"]["mn"]
     assert inc["metodo"] == "sigma" and 0.85 <= inc["dentro_con"] / inc["n"] <= 0.97
+
+
+def test_calibracion_publicada_es_nautilus_con_el_objetivo_por_defecto(monkeypatch):
+    """#73: data/calibracion.json es de nautilus y `python scripts/calibrar_nautilus.py`, sin variables de
+    entorno, calibra con el mismo objetivo; GLUE no la sobrescribe sin --glue-publicar."""
+    import importlib
+    import json
+    import sys as _sys
+    raiz = Path(__file__).resolve().parents[1]
+    for k in ("RIOSIM_ABAJO", "RIOSIM_RESIDUAL_DIAS", "RIOSIM_RESIDUAL_M", "RIOSIM_K_ABAJO", "RIOSIM_VIVOS",
+              "RIOSIM_FLIVE", "RIOSIM_NEF", "RIOSIM_SIN_PRENSA", "RIOSIM_SALIDA", "RIOSIM_PENDIENTE", "RIOSIM_DGA_LAB"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.syspath_prepend(str(raiz / "scripts"))
+    for m in ("calibrar_nautilus", "calibrar"):
+        _sys.modules.pop(m, None)
+    CN = importlib.import_module("calibrar_nautilus")
+    C = importlib.import_module("calibrar")
+    cal = json.loads((raiz / "data/calibracion.json").read_text())
+    assert "nautilus" in cal["metodo"] and cal.get("nautilus", {}).get("log_z") is not None
+    obj = cal["objetivo"]
+    assert obj["abajo"] == CN.ABAJO and obj["residual_dias"] == CN.RESIDUAL_DIAS
+    assert obj["k_abajo"] == CN.K_ABAJO and obj["sin_prensa"] == sorted(CN.SIN_PRENSA)
+    assert obj.get("pendiente", False) == CN.PENDIENTE and obj.get("dga_lab", False) == CN.DGA_LAB
+    assert tuple(obj["residual_m"]) == CN.RESIDUAL_M
+    assert (obj["n_vivos"], obj["f_live"], obj["n_ef"]) == (CN.N_VIVOS, CN.F_LIVE, CN.N_EF)
+    assert C.protegida(rehacer=False, publicar=False, salida=C.PUBLICADA)
+    assert not C.protegida(rehacer=True, publicar=False, salida=C.PUBLICADA)
+    assert not C.protegida(rehacer=False, publicar=True, salida=C.PUBLICADA)
+    assert not C.protegida(rehacer=False, publicar=False, salida=raiz / "data/experimentos/x.json")
