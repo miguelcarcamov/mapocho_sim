@@ -150,6 +150,8 @@ for fuente,url,nota,n,periodo in [
  ('Laboratorio Ambiental DGA','https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/',f"{len({r['informe'] for r in db['muestras_dga']})} informes de laboratorio: el seguimiento del derrame y el monitoreo de rutina de la cuenca del Maipo desde enero, que da el nivel de fondo.",len(db['muestras_dga']),'{}–{}'.format(*(f"{int(t[8:10])}/{int(t[5:7])}" for t in (min(r['t'] for r in db['muestras_dga']),max(r['t'] for r in db['muestras_dga']))))),
  ('SECOS y Observatorio de la Costa UC',db['observaciones_territoriales'][0]['url'] if db['observaciones_territoriales'][0]['tipo']=='pendiente' else next(x['url'] for x in db['observaciones_territoriales'] if x['tipo']=='pendiente'),'Muestreo en el estuario. Ubicación de referencia, sin resultados incorporados.',1,'23/12')]:
  db['fuentes'].append(dict(fuente=fuente,url=url,aporta=nota,periodo=periodo+' de 2026',registros=n,consultado='2026-12-24',tipo='Seguimiento complementario'))
+from descarga_reconstruida import cargar as reconstruida   # sección 04: la descarga estimada desde el río (#45)
+reconstruida(db)
 # Cifras que cita el texto: se calculan aquí, después de todas las tablas (panel/analisis/cifras_texto.py).
 from cifras_texto import filas as cifras_texto
 db['resumen'] += cifras_texto(db, E)
