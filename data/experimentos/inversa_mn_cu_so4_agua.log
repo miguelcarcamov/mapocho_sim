@@ -1,0 +1,37 @@
+14 parámetros libres; 14 series de laboratorio y conductividad; prensa: 5 mediciones
+mn+cu+so4, caudal por tipo de agua: 126 incógnitas, bloques de 6 h entre las horas 10 y 645; series: mn|SF-VTO, mn|SF-PMS, mn|SF-AYL, mn|RM-LA, mn|DGA-LA, carga|DGA-LA, prensa|aguas abajo, cu|SF-VTO, cu|SF-PMS, cu|SF-AYL, cu|RM-LA, so4|SF-VTO, so4|SF-PMS, so4|SF-AYL, so4|RM-LA, so4|DGA-LA
+  superposición: error relativo máximo 3.2e-03
+  λ: un error estándar 10 (mínimo en 0.681), codo 21.5; validación cruzada (un error estándar) → 10
+  reconstruida −log L  -587.10   mn 333 t  cu 352 t  so4 9935 t  neutralizada 191 mil m³  pls 83 mil m³
+  miembro      −log L  -430.55   mn 364 t  cu 282 t  so4 9937 t  neutralizada 267 mil m³  pls 46 mil m³
+  informada    −log L  -211.39   mn 404 t  cu 362 t  so4 11450 t  neutralizada 270 mil m³  pls 70 mil m³
+  conjunto: 10/200 miembros, 586 s
+  conjunto: 20/200 miembros, 1159 s
+  conjunto: 30/200 miembros, 1244 s
+  conjunto: 40/200 miembros, 1306 s
+  conjunto: 50/200 miembros, 1374 s
+  conjunto: 60/200 miembros, 1439 s
+  conjunto: 70/200 miembros, 1511 s
+  conjunto: 80/200 miembros, 1577 s
+  conjunto: 90/200 miembros, 1646 s
+  conjunto: 100/200 miembros, 1723 s
+  conjunto: 110/200 miembros, 1790 s
+  conjunto: 120/200 miembros, 1861 s
+  conjunto: 130/200 miembros, 1944 s
+  conjunto: 140/200 miembros, 2014 s
+  conjunto: 150/200 miembros, 2093 s
+  conjunto: 160/200 miembros, 2168 s
+  conjunto: 170/200 miembros, 2249 s
+  conjunto: 180/200 miembros, 2316 s
+  conjunto: 190/200 miembros, 2386 s
+  conjunto: 200/200 miembros, 2455 s
+  conjunto (p05 – p50 – p95):
+  reconstruida mn 268 – 329 – 392 t; cu 284 – 350 – 418 t; so4 7989 – 9830 – 11755 t; neutralizada 155 – 189 – 225 mil m³; pls 68 – 83 – 99 mil m³
+  paramétrica  mn 300 – 355 – 407 t; cu 244 – 278 – 327 t; so4 8331 – 9708 – 11130 t; neutralizada 212 – 261 – 302 mil m³; pls 40 – 45 – 55 mil m³
+  λ propio de 20 miembros: 0.67 – 1 – 15 (común 10)
+    mn_kg: con su λ cambia -0.8% (mediana), -4.3% a +1.5%
+    cu_kg: con su λ cambia -4.2% (mediana), -9.7% a +0.1%
+    so4_kg: con su λ cambia -2.6% (mediana), -6.4% a +0.2%
+    neutralizada_m3: con su λ cambia +3.5% (mediana), -4.5% a +9.0%
+    pls_m3: con su λ cambia -5.9% (mediana), -13.3% a +0.0%
+listo en 2516 s -> /tmp/claude-1000/s/170687810399/scratchpad/inv_agua_200.json

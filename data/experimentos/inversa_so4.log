@@ -1,0 +1,29 @@
+14 parámetros libres; 14 series de laboratorio y conductividad; prensa: 5 mediciones
+so4: 78 bloques de 6 h entre las horas 10 y 478; series: so4|SF-VTO, so4|SF-PMS, so4|SF-AYL, so4|RM-LA, so4|DGA-LA
+  superposición: error relativo máximo 2.9e-04
+  λ: validación cruzada 14.7 (mínimo en 6.81), codo de la curva L 10 → 14.7
+  reconstruida masa   4108.6 t   −log L  -135.87
+  miembro      masa   7138.3 t   −log L  -107.18
+  informada    masa   7025.1 t   −log L   -65.67
+  conjunto: 10/200 miembros, 41 s
+  conjunto: 20/200 miembros, 76 s
+  conjunto: 30/200 miembros, 128 s
+  conjunto: 40/200 miembros, 165 s
+  conjunto: 50/200 miembros, 206 s
+  conjunto: 60/200 miembros, 244 s
+  conjunto: 70/200 miembros, 288 s
+  conjunto: 80/200 miembros, 326 s
+  conjunto: 90/200 miembros, 367 s
+  conjunto: 100/200 miembros, 414 s
+  conjunto: 110/200 miembros, 454 s
+  conjunto: 120/200 miembros, 496 s
+  conjunto: 130/200 miembros, 546 s
+  conjunto: 140/200 miembros, 588 s
+  conjunto: 150/200 miembros, 636 s
+  conjunto: 160/200 miembros, 680 s
+  conjunto: 170/200 miembros, 729 s
+  conjunto: 180/200 miembros, 768 s
+  conjunto: 190/200 miembros, 809 s
+  conjunto: 200/200 miembros, 851 s
+  masa (p05 – p50 – p95): reconstruida 3714 – 4081 – 4653 t; paramétrica 5549 – 6829 – 7844 t
+listo en 868 s -> /tmp/claude-1000/s/170687810399/scratchpad/inv_so4_200.json

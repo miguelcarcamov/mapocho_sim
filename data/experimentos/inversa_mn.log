@@ -1,0 +1,29 @@
+14 parámetros libres; 14 series de laboratorio y conductividad; prensa: 5 mediciones
+mn: 106 bloques de 6 h entre las horas 10 y 645; series: mn|SF-VTO, mn|SF-PMS, mn|SF-AYL, mn|RM-LA, mn|DGA-LA, carga|DGA-LA, prensa|aguas abajo
+  superposición: error relativo máximo 2.2e-03
+  λ: validación cruzada 1 (mínimo en 0.147), codo de la curva L 6.81 → 1
+  reconstruida masa    324.5 t   −log L  -335.23
+  miembro      masa    367.1 t   −log L  -173.85
+  informada    masa    404.2 t   −log L   -66.82
+  conjunto: 10/200 miembros, 55 s
+  conjunto: 20/200 miembros, 104 s
+  conjunto: 30/200 miembros, 175 s
+  conjunto: 40/200 miembros, 226 s
+  conjunto: 50/200 miembros, 282 s
+  conjunto: 60/200 miembros, 335 s
+  conjunto: 70/200 miembros, 394 s
+  conjunto: 80/200 miembros, 447 s
+  conjunto: 90/200 miembros, 504 s
+  conjunto: 100/200 miembros, 568 s
+  conjunto: 110/200 miembros, 623 s
+  conjunto: 120/200 miembros, 681 s
+  conjunto: 130/200 miembros, 750 s
+  conjunto: 140/200 miembros, 808 s
+  conjunto: 150/200 miembros, 873 s
+  conjunto: 160/200 miembros, 934 s
+  conjunto: 170/200 miembros, 1001 s
+  conjunto: 180/200 miembros, 1055 s
+  conjunto: 190/200 miembros, 1112 s
+  conjunto: 200/200 miembros, 1169 s
+  masa (p05 – p50 – p95): reconstruida 261 – 322 – 385 t; paramétrica 303 – 358 – 411 t
+listo en 1208 s -> /tmp/claude-1000/s/170687810399/scratchpad/inv_mn_200.json
