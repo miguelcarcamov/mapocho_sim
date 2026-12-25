@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Si usa este software o sus resultados, por favor cítelo así. Cada release tiene su DOI en Zenodo."
+title: "riosim: derrame de Los Bronces en el estero San Francisco y el río Mapocho"
+type: software
+authors:
+  - family-names: "Cárcamo Vásquez"
+    given-names: "Miguel"
+    affiliation: "Departamento de Ingeniería Informática (DIINF), Universidad de Santiago de Chile"
+  - family-names: "Villalobos Cid"
+    given-names: "Manuel"
+    affiliation: "Departamento de Ingeniería Informática (DIINF), Universidad de Santiago de Chile"
+license: GPL-3.0-or-later
+repository-code: "https://github.com/miguelcarcamov/mapocho_sim"
+url: "https://miguelcarcamov.github.io/mapocho_sim/"
+abstract: >-
+  Modelo 1D de transporte de Mn, Cu y sulfato en la red San Francisco–Mapocho–Maipo hasta el mar, calibrado
+  con nested sampling (nautilus) contra los datos entregados a la SMA y la DGA, y panel web reproducible del
+  derrame de Los Bronces (noviembre–diciembre de 2026).
+keywords:
+  - transporte de contaminantes
+  - río Mapocho
+  - Los Bronces
+  - manganeso
+  - cobre
+  - problemas inversos

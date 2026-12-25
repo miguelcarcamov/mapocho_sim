@@ -1,8 +1,21 @@
 [project]
 name = "riosim"
-version = "2.0.0"
+version = "2026.12.24.2"
 description = "Derrame de Los Bronces en el estero San Francisco y el río Mapocho: simulación 1D y monitoreo histórico DGA"
+readme = "README.md"
 requires-python = ">=3.11"
+authors = [
+    { name = "Miguel Cárcamo Vásquez" },
+    { name = "Manuel Villalobos Cid" },
+]
+keywords = ["transporte de contaminantes", "río Mapocho", "Los Bronces", "manganeso", "cobre", "modelo 1D", "nautilus"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Hydrology",
+    "Natural Language :: Spanish",
+]
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 dependencies = [
@@ -12,6 +25,12 @@ dependencies = [
     "openpyxl>=3.1",
     "numba>=0.60",
 ]
+
+[project.urls]
+Homepage = "https://miguelcarcamov.github.io/mapocho_sim/"
+Source = "https://github.com/miguelcarcamov/mapocho_sim"
+Issues = "https://github.com/miguelcarcamov/mapocho_sim/issues"
+Changelog = "https://github.com/miguelcarcamov/mapocho_sim/releases"
 
 [dependency-groups]
 dev = ["pytest>=8"]

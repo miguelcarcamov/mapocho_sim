@@ -1,0 +1,13 @@
+# Notas automáticas de los releases (gh release create --generate-notes), agrupadas por etiqueta de los PR.
+changelog:
+  exclude:
+    labels: [duplicate, invalid, wontfix]
+  categories:
+    - title: Correcciones
+      labels: [bug]
+    - title: Novedades
+      labels: [enhancement]
+    - title: Documentación
+      labels: [documentation]
+    - title: Otros cambios
+      labels: ["*"]

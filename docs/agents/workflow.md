@@ -127,6 +127,12 @@ the real priorities.
 - creating any new label;
 - changing the priority of something the user already asked for.
 
+### 3.5 Sprints and releases
+
+A sprint does not have to end with a release. Propose a «versión X» PR to the user at the end of a sprint when
+`master` gained something worth citing or installing: new data, a recalibration, a model change. The maintainer
+merges it and pushes the tag (`docs/publicar.md`).
+
 ## 4. Feature work
 
 1. Read the issue and the affected code. If the expected behaviour or a scientific choice is open,

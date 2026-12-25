@@ -52,6 +52,10 @@ Grupos de `pyproject.toml`: `dev` (pytest), `panel` (análisis del panel: pandas
 dos archivos y regenerar el lock con `uv lock`. El grupo opcional `descarga` (playwright) solo sirve para bajar
 documentos del SNIFA de nuevo y no va en `environment.yml`.
 
+## Versiones
+
+Una sola versión, CalVer `AAAA.M.D.N`, para el paquete, la página y cada [release](https://github.com/miguelcarcamov/mapocho_sim/releases). Cada release trae la página, los datos y la calibración, y Zenodo le da un DOI. El modelo se instala con `pip install riosim`; los datos del evento se bajan aparte, como `datos-<versión>.zip` del release. Cómo se publica: [docs/publicar.md](docs/publicar.md).
+
 ## Uso
 
 Con conda, los mismos comandos sin `uv run`.

@@ -1,0 +1,107 @@
+name: publicar
+
+# Un release por tag (#80). El mantenedor, después de revisar y mergear el PR «versión X» en master:
+#     git fetch origin && git tag -a vX origin/master -m "vX" && git push origin vX
+# Este workflow hace, en orden:
+#   1. comprueba que el tag es la versión de pyproject.toml y que está en master;
+#   2. corre los tests;
+#   3. construye el paquete y la página;
+#   4. publica en PyPI con Trusted Publishing (entorno «pypi»);
+#   5. crea el release de GitHub con notas y archivos.
+# Zenodo archiva el release y le da un DOI (integración activada en zenodo.org).
+# No publica la página: eso lo hace pagina.yml en cada push a master.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4   # paridad Python–JS (tests/test_js.py)
+        with:
+          node-version: "22"
+      - name: El tag es la versión de pyproject.toml y está en master
+        run: |
+          python3 scripts/version.py --comprobar "$GITHUB_REF_NAME"
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/master || { echo "el tag no está en master"; exit 1; }
+      - run: uv sync --locked --group dev --group panel
+      - name: Tests
+        run: uv run pytest -q
+      - name: Paquete (sdist y wheel)
+        run: uv build
+      - name: Página y datos, como pagina.yml
+        run: |
+          uv run python scripts/build.py
+          uv run python scripts/panel_datos.py
+          (cd panel/analisis && uv run --group panel python -X utf8 recalcular.py)
+          (cd panel && uv run python generar.py)
+      - name: Archivos del release
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          mkdir -p release
+          cp panel/index.html "release/pagina-$V.html"
+          cp web/datos.json "release/datos-web-$V.json"
+          cp data/calibracion.json "release/calibracion-$V.json"
+          git archive --format=zip --prefix="riosim-datos-$V/" -o "release/datos-$V.zip" "$GITHUB_SHA" data LICENSE README.md
+          (cd release && sha256sum * > "SHA256SUMS-$V.txt")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: release/
+
+  pypi:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/riosim
+    permissions:
+      id-token: write   # Trusted Publishing: sin claves guardadas
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  release:
+    needs: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release/
+      - name: Release de GitHub (notas desde los PR, agrupadas por etiqueta en .github/release.yml)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" dist/* release/* \
+            --verify-tag --generate-notes --title "riosim $V" \
+            --notes "Página: https://miguelcarcamov.github.io/mapocho_sim/ · PyPI: https://pypi.org/project/riosim/$V/ · Datos: datos-$V.zip (descomprimir y usar Evento(raiz=...) o RIOSIM_RAIZ)."
