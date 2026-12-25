@@ -1,0 +1,9 @@
+---
+description: "Project rules for mapocho_sim (riosim). Always applies."
+alwaysApply: true
+---
+
+`AGENTS.md` at the repository root is the single source of truth for every agent; read it before any task,
+and the files in `docs/agents/` it points to. Key rules: never push to `master` (it publishes the site) and never
+merge PRs; open PRs against `master`; every reported bug gets an issue closed by the fix PR; no hand-written
+figures; verified citations only; ask the user instead of assuming.
