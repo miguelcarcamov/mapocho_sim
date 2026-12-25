@@ -39,11 +39,19 @@ def guardar_flujo(t_h, flujos: dict, mejor: int, ruta=FLUJO):
                         **{f"f_{k}": np.asarray(v, np.float32) for k, v in flujos.items()})
 
 
+CORTO = {"hycom": "HYCOM", "smoc": "SMOC"}
+
+
 def _respuestas(carpeta=None):
+    """Sin carpeta: todos los forzados de corrientes (data/mar/respuesta/ y sus subcarpetas), como parte de la
+    incertidumbre; cada variante se llama «forzado:variante». Con carpeta, solo esa."""
+    archivos = (sorted(Path(carpeta).glob("respuesta_*.npz")) if carpeta else
+                sorted(RESPUESTAS.glob("respuesta_*.npz")) + sorted(RESPUESTAS.glob("*/respuesta_*.npz")))
     rs = {}
-    for f in sorted(Path(carpeta or RESPUESTAS).glob("respuesta_*.npz")):
+    for f in archivos:
         r = np.load(f, allow_pickle=False)
-        rs[str(r["variante"])] = r
+        cor = str(r["corrientes"]) if "corrientes" in r.files else "hycom"
+        rs[f"{cor}:{r['variante']}"] = r
     return rs
 
 
@@ -87,10 +95,14 @@ def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=3, respuestas=Non
     lats, lons, bh = r0["lats"], r0["lons"], float(r0["bloque_h"])
     area = (float(np.diff(lats[:2])[0]) * 111e3) * (float(np.diff(lons[:2])[0]) * 111e3 * np.cos(np.radians(lats)))
     area_c = np.repeat(area, len(lons))                                   # m², por celda (fila mayor)
-    t_sal = r0["t_salida_h"]
+    # eje común: los forzados terminan a horas distintas; se corta en el más corto
+    nt = min(len(rs[v]["t_salida_h"]) for v in variantes)
+    t_sal = r0["t_salida_h"][:nt]
+    assert all(np.allclose(rs[v]["t_salida_h"][:nt], t_sal) for v in variantes)
     nt, nc = len(t_sal), len(lats) * len(lons)
     horas_mapa = [i for i in range(nt) if abs(t_sal[i] / mapas_cada_h - round(t_sal[i] / mapas_cada_h)) < 1e-6]
     out = dict(t0_local=str(r0["t0_local"]), utc_local=int(r0["utc_local"]), variantes=variantes,
+               corrientes=sorted({CORTO.get(v.split(":")[0], v.split(":")[0]) for v in variantes}),
                fuentes={v: json.loads(str(rs[v]["fuentes"])) for v in variantes},
                parametros={v: json.loads(str(rs[v]["parametros"])) for v in variantes},
                malla=dict(lat0=float(lats[0]), lon0=float(lons[0]), celda=float(np.diff(lats[:2])[0]), nlat=len(lats), nlon=len(lons)),
@@ -107,6 +119,8 @@ def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=3, respuestas=Non
             r = rs[v]
             nb = len(r["soltadas"])
             mb = masa_por_bloque(t_h, f[:, jv], bh, nb)                     # (nb, mv) kg
+            dentro = r["it"] < nt
+            r = {k: r[k][dentro] for k in ("it", "celda", "bloque", "cuenta")} | {"soltadas": r["soltadas"]}
             frac = r["cuenta"] / np.maximum(r["soltadas"][r["bloque"]], 1)   # fracción de su bloque en la celda
             edad = (t_sal[r["it"]] - (r["bloque"] + 0.5) * bh) * 3600.0
             for jj, j in enumerate(jv):

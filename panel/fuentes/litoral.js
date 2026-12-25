@@ -49,7 +49,7 @@ puntos.forEach((g,j)=>{const sobre=g.filter(z=>val(z[2])*razonGrupo[j]>0.01).len
 // marca igual, así que la lectura es la misma aunque los números del eje cambien.
 const color=n=>window.ESCALA.color('mar',val(n));
 // --- Nuestra deriva (#63) -----------------------------------------------------------------------
-// Campos propios por especie, con bandas del conjunto calibrado: OpenDrift con corrientes de HYCOM y
+// Campos propios por especie, con bandas del conjunto calibrado: OpenDrift con corrientes de HYCOM y SMOC (ambas en el conjunto) y
 // viento de Open-Meteo (scripts/mar/). Se dibujan con el mismo suavizado y la misma rampa; cada
 // especie con las décadas del mar ancladas a su límite de riego (escala.js, mar_<especie>). La capa
 // de Álvarez queda como contraste.
@@ -94,7 +94,8 @@ const labels=()=>{const E=window.ESCALA,P=escalaMar();
 const aviso=()=>t('Simulación sin mediciones locales en el mar. Las celdas no confirman contaminación en una playa.','Simulation without local sea samples. Cells cannot establish contamination at a beach.','Simulação sem medições locais no mar. As células não confirmam contaminação em praias.');
 const title=()=>propia()?nombreEsp(capaSel.esp)+' '+t('en el mar','at sea','no mar')+' · '+(capaSel.q===1?t('mediana','median','mediana'):t('percentil 95','95th percentile','percentil 95'))
  :t('Manganeso disuelto en el mar','Dissolved manganese at sea','Manganês dissolvido no mar');
-const credCapa=()=>propia()?'OpenDrift · HYCOM · Open-Meteo · '+t('conjunto calibrado','calibrated ensemble','conjunto calibrado'):'OpenDrift · '+autor;
+const FORZ=MAR&&MAR.corrientes?MAR.corrientes.join(' + '):'HYCOM';
+const credCapa=()=>propia()?'OpenDrift · '+FORZ+' · Open-Meteo · '+t('conjunto calibrado','calibrated ensemble','conjunto calibrado'):'OpenDrift · '+autor;
 const resol=()=>propia()?'2 × 2 km':'3 × 3 km';
 const proyectado=i=>i>=0&&times[i]>info.pronostico_despues_de;
 const tipo=i=>i<0?t('Sin datos','No data','Sem dados'):proyectado(i)?t('Pronóstico','Forecast','Previsão'):t('Simulación','Simulation','Simulação');
@@ -289,7 +290,7 @@ function construir(el){
  const $=s=>el.querySelector(s)||host?.querySelector(s);
  const frameIndex=()=>home?(global<llegaMar?-1:indice(global)):i;
  el.innerHTML=`
- <div class="ocn-head"><div><h2>${t('Del Maipo al Pacífico','From the Maipo to the Pacific','Do Maipo ao Pacífico')}</h2><div class="ocn-cred">${MAR?t('Deriva propia (OpenDrift · HYCOM · Open-Meteo) y, como contraste, análisis oceánico de','Own drift (OpenDrift · HYCOM · Open-Meteo) and, for comparison, ocean analysis by','Deriva própria (OpenDrift · HYCOM · Open-Meteo) e, como contraste, análise oceânica de')+' '+autor:t('Análisis oceánico de','Ocean analysis by','Análise oceânica de')+' '+autor+' · OpenDrift'}</div></div>
+ <div class="ocn-head"><div><h2>${t('Del Maipo al Pacífico','From the Maipo to the Pacific','Do Maipo ao Pacífico')}</h2><div class="ocn-cred">${MAR?t('Deriva propia (OpenDrift · '+FORZ+' · Open-Meteo) y, como contraste, análisis oceánico de','Own drift (OpenDrift · '+FORZ+' · Open-Meteo) and, for comparison, ocean analysis by','Deriva própria (OpenDrift · '+FORZ+' · Open-Meteo) e, como contraste, análise oceânica de')+' '+autor:t('Análisis oceánico de','Ocean analysis by','Análise oceânica de')+' '+autor+' · OpenDrift'}</div></div>
  <div class="ocn-controls"><button class="ocn-start" type="button">‹</button><button class="ocn-play" type="button">▶︎</button><button class="ocn-next" type="button">›</button><span class="ocn-time"></span><button class="ocn-reset" type="button">${t('Hora del río','River time','Hora do rio')}</button></div></div>
  <div class="ocn-timebar"><input type="range" min="0" max="${filas.length-1}" step="1" aria-label="${t('Hora del análisis marino','Ocean model time','Hora do modelo marinho')}"><div><span>26 ${t('nov','Nov','nov')}</span><span>5 ${t('dic','Dec','dez')}</span><span>14 ${t('dic','Dec','dez')}</span><span>22 ${t('dic','Dec','dez')}</span><span>31 ${t('dic','Dec','dez')}</span></div></div>
  <div class="ocn-grid"><div class="ocn-pane">
