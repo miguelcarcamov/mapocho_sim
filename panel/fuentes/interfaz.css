@@ -823,6 +823,10 @@ html[lang=pt] #explore[data-vista=mar] .mapkey .key-title:before{content:"Rio ·
 .ocn-modes button{border:none;font-size:12px;padding:6px 8px}.ocn-more{right:13px;top:107px;display:grid;overflow:hidden}
 .ocn-more button{font-size:18px;padding:5px 10px;border:none;border-radius:0}
 .ocn-foot{right:4px;bottom:3px;font-size:10px;color:#305065;background:#fffd;padding:2px}
+.ocn-capas{position:absolute;left:13px;bottom:48px;display:flex;gap:4px;flex-wrap:wrap;background:#fffffffa;border-radius:9px;box-shadow:0 2px 9px #18395217;padding:4px}
+.ocn .ocn-capas select{font:inherit;font-size:12px;line-height:1.2;height:auto;min-height:0;width:auto;margin:0;border:1px solid #c8d9e1;border-radius:6px;padding:4px 6px;background:white;color:#163a4e}
+.ocn-fuente-bal{margin:-4px 0 6px}
+.ocn-capas select:disabled{opacity:.45}
 .ocn-notice{font-size:13px;line-height:1.4;padding:11px 15px;color:#344e5e}
 .ocn-pop{background:#142d45;color:white;pointer-events:none;padding:8px;border-radius:5px;font-size:12px}
 .ocn-data{padding:clamp(16px,1.55vw,28px);display:flex;justify-content:space-between;flex-direction:column;gap:12px}

@@ -11,7 +11,11 @@ data/relieve/vectores/
 panel/fuentes/conjuntos.js
 panel/fuentes/datos_riosim.js
 panel/fuentes/riosim.js
+panel/fuentes/mar_deriva.js
 panel/analisis/datos_dash/
 panel/index.html
 panel/datos.json
 web/_prueba/
+data/mar/cache/
+data/mar/respuesta/*.nc
+data/mar/respuesta/*/*.nc

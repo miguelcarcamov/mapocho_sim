@@ -35,6 +35,12 @@ def main() -> None:
     (FUENTES / "datos_riosim.js").write_text(texto, encoding="utf-8")
     (FUENTES / "riosim.js").write_text((RAIZ / "web/riosim.js").read_text(), encoding="utf-8")
     print(f"datos_riosim.js  {len(texto) / 1024:.0f} KB   (de {len(json.dumps(d)) / 1024:.0f} KB)")
+    # El mar (#63): campos de la deriva ponderada (scripts/mar/ponderar.py) y la costa (scripts/mar/costa.py)
+    campos, costa = RAIZ / "data/mar/campos.json", RAIZ / "data/mar/costa.json"
+    mar = ("window.__MAR = " + (campos.read_text().strip() if campos.exists() else "null") + ";\n"
+           "window.__COSTA = " + (costa.read_text().strip() if costa.exists() else "null") + ";\n")
+    (FUENTES / "mar_deriva.js").write_text(mar, encoding="utf-8")
+    print(f"mar_deriva.js    {len(mar) / 1024:.0f} KB" + ("" if campos.exists() else "   (sin data/mar/campos.json)"))
 
 
 if __name__ == "__main__":

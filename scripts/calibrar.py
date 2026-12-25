@@ -347,6 +347,8 @@ def salidas(ev, pa, puntos, meta, rehacer=False, mejor=None, t_ini=None, extra=N
         print(f"  {esp}: descargado {mar[esp]['kg_descargado']['p50']/1000:.0f} t, al mar {mar[esp]['kg_mar']['p50']/1000:.1f} t "
               f"({mar[esp]['kg_mar']['p05']/1000:.1f}–{mar[esp]['kg_mar']['p95']/1000:.1f}); sin pérdida {mar[esp]['kg_mar_sin_perdida']['p50']/1000:.1f} t")
 
+    campos_mar(ev, th, q_out, yf[::paso, imar], mejor)
+
     resumen = {k: dict(nombre=ev.cfg["rangos"][k]["nombre"], min=ev.cfg["rangos"][k]["min"], max=ev.cfg["rangos"][k]["max"],
                        p05=float(np.percentile(v, 5)), p50=float(np.median(v)), p95=float(np.percentile(v, 95)),
                        mejor=float(v[mejor])) for k, v in pa.items()}
@@ -369,6 +371,38 @@ def salidas(ev, pa, puntos, meta, rehacer=False, mejor=None, t_ini=None, extra=N
     print(json.dumps(resumen, ensure_ascii=False, indent=1))
     print({k: round(v["mejor"], 3) for k, v in out["error_por_punto"].items()})
     print(f"listo en {time.time() - t_ini:.0f} s -> {SALIDA}")
+
+
+def campos_mar(ev, th, q_out, y_mar, mejor):
+    """Flujo al mar por especie y miembro (exceso sobre el fondo, kg/s) y, con él, los campos en el mar con
+    bandas (#63, scripts/mar/ponderar.py). y_mar: concentraciones en la desembocadura, forma (nt, M, especies)."""
+    flujos = {esp: q_out[None, :] * (y_mar[:, :, ESPECIES.index(esp)] - y_mar[:1, :, ESPECIES.index(esp)]) / 1000.0
+              for esp in ("mn", "cu", "so4")}
+    sys.path.insert(0, str(RAIZ / "scripts" / "mar"))
+    import ponderar as PM
+    PM.guardar_flujo(th, flujos, mejor)
+    PM.ponderar(ev)
+
+
+def agregar_mar() -> None:
+    """Rehace los campos en el mar con el conjunto vigente de data/calibracion.json, sin recalibrar: simula
+    los miembros aceptados hasta la desembocadura y pondera la respuesta de la deriva.
+
+        uv run python scripts/calibrar.py --mar
+    """
+    ev = Evento(RAIZ)
+    cal = json.loads(SALIDA.read_text())
+    pa = {k: np.asarray(v, float) for k, v in cal["conjunto"].items()}
+    M = len(next(iter(pa.values())))
+    pf = {**{k: np.full(M, v) for k, v in ev.cfg["fijos"].items()}, **pa}
+    mar = [p for p in ev.cfg["puntos_sin_datos"] if p.get("id") == "MAR"]
+    t, y = simular(ev, pf, M, None, mar)
+    mm = ev.modelo(pf, lote=M)
+    q_out = np.broadcast_to(np.asarray(mm["descarga"]["Q_hid"], float)
+                            + sum(np.asarray(a_["Q"], float) for a_ in mm["aportes"].values()), (M,))
+    paso = int(round(60 / ev.cfg["salida_min"]))
+    mejor = 0     # el conjunto se guarda con el mejor primero (ver agregar_retenida)
+    campos_mar(ev, t[::paso], q_out, y[::paso, 0], mejor)
 
 
 def verificar_paralelo(n=40):
@@ -410,6 +444,8 @@ def agregar_retenida() -> None:
 
 
 if __name__ == "__main__":
+    if "--mar" in sys.argv:
+        sys.exit(agregar_mar())
     if "--retenida" in sys.argv:
         sys.exit(agregar_retenida())
     if "--verificar-paralelo" in sys.argv:

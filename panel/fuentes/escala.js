@@ -15,6 +15,10 @@
   // Rampas de Fabio Crameri, «Scientific colour maps» (zenodo.org/records/8409685, CC BY 4.0).
   // HAWAII es hawaii invertida desde el 10 % (sin el celeste del extremo), en 16 pasos.
   const HAWAII = [[147,234,227], [138,234,205], [141,231,171], [154,222,132], [168,205,92], [175,185,63], [177,164,48], [175,143,45], [172,125,48], [168,110,54], [165,96,61], [161,84,68], [158,71,77], [153,56,89], [147,37,103], [138,0,121]];
+  // Probabilidad (mar, #63): rampa secuencial de un solo tono, morado de claro a oscuro, para que no se
+  // confunda con la de concentraciones. Empieza en un lila ya visible: el 0 % no se dibuja y las probabilidades
+  // bajas tienen que distinguirse del mar del fondo.
+  const MORADO = [[196, 160, 212], [172, 125, 196], [160, 110, 182], [124, 72, 154], [84, 39, 119], [45, 12, 75]];
   const VIK = [[39, 4, 8], [84, 41, 35], [128, 78, 61], [167, 111, 85], [197, 154, 132],
                [224, 200, 188], [247, 245, 244], [188, 208, 221], [128, 166, 189], [81, 129, 160],
                [56, 92, 122], [31, 53, 83], [2, 10, 39]];
@@ -40,11 +44,22 @@
           min: 0.001, max: 2, marcas: [0.001, 0.01, 0.2, 2]},
     // Los canales no muestran una concentración sino cuánto queda de la inicial: misma rampa, para
     // que cada color signifique lo mismo en todo el panel.
+    prob: {unidad: '%', nombre: 'Probabilidad de superar el límite de riego', min: 0, max: 1, log: false,
+           rampa: MORADO, marcas: [0, .25, .5, .75, 1], porciento: true},
     frac: {unidad: '%', nombre: 'Fracción del valor inicial', min: 0, max: 1, log: false,
            marcas: [0, .25, .5, .75, 1], porciento: true},
   };
+  // Cada especie en el mar (mar_mn, mar_cu, …, #63): misma rampa, décadas del mar ancladas a su límite de
+  // riego, de la 200.ª parte a diez veces el límite. Para el manganeso es exactamente la escala «mar».
+  function delMar(param) {
+    const e = BASE[param.slice(4)];
+    if (!e || e.log === false) return null;
+    const l = e.limite;
+    return {unidad: e.unidad, nombre: e.nombre.replace(/ total| \(estimado\)/g, '') + ' en el mar', limite: l,
+            min: l / 200, max: l * 10, marcas: [l / 200, l / 20, l, l * 10]};
+  }
   function dominio(param, limite) {
-    const b = BASE[param] || BASE.mn;
+    const b = (param.startsWith('mar_') && delMar(param)) || BASE[param] || BASE.mn;
     if (b.log === false) return b;
     const l = limite > 0 ? limite : b.limite;
     // Casi todas las concentraciones se anclan al límite de riego: una década por debajo, dos por
@@ -91,7 +106,7 @@
       const d = dominio(param, limite);
       if (!d.log) return (d.marcas || [d.min, d.max]).map((v) => ({
         v, f: fraccion(param, v), t: d.porciento ? Math.round(v * 100) + ' %' : String(v)}));
-      const dec = (x) => x >= 100 ? 0 : x >= 1 ? 1 : x >= 0.1 ? 2 : x >= 0.01 ? 3 : 4;
+      const dec = (x) => x >= 100 ? 0 : x >= 1 ? 1 : x >= 0.1 ? 2 : x >= 0.01 ? 3 : x >= 0.001 ? 4 : 5;
       // Por omisión las marcas son múltiplos del límite de riego, que es lo que importa en el río.
       // Si el parámetro trae las suyas escritas, como el mar, se respetan.
       return (d.marcas || [0.1, 1, 10, 100].map((k) => d.limite * k)).map((v0) => {

@@ -1,0 +1,16 @@
+# Entorno aparte para la deriva en el mar (#63): OpenDrift es pesado y tiene licencia GPL-2.0, así que no
+# entra en environment.yml. Solo lo necesitan scripts/mar/forzado.py y scripts/mar/deriva.py; la ponderación
+# por miembro (scripts/mar/ponderar.py), que corre en cada recalibración, usa el entorno principal.
+#   micromamba create -f environment-mar.yml
+name: mapocho_mar
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - opendrift
+  - numpy
+  - xarray
+  - netcdf4
+  - requests
+  - copernicusmarine
+  - pip
