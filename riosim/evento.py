@@ -618,6 +618,11 @@ class Evento:
             # mayormente disuelto (#9).
             arriba = set(cfg.get("tramos_k_arriba", ("sf-a", "sf-b", "sf-c")))
             tramos = [t if t["id"] in arriba else dict(t, decaimiento=dict(t.get("decaimiento", {}), mn=p["k_mn_abajo"])) for t in tramos]
+        if getattr(self, "decaimiento_fondo", None):
+            # el fondo también se pierde en estos tramos (#84): {tramo: {especie: k (1/h) o nombre de un parámetro}}
+            val = lambda v: np.asarray(p[v], float) if isinstance(v, str) else v   # noqa: E731
+            tramos = [dict(t, decaimiento_fondo={e: val(v) for e, v in self.decaimiento_fondo[t["id"]].items()})
+                      if t["id"] in self.decaimiento_fondo else t for t in tramos]
         if "fU" in p:      # velocidad sobre Los Almendros, donde hay tiempos de llegada medidos; más abajo, sin cambio
             tramos = [dict(t, f_vel=p["fU"]) if t["id"] in cfg["tramos_fU"] else t for t in tramos]
         m = dict(nodos={k: v for k, v in nodos.items() if k in usados}, tramos=tramos, aportes=aportes,

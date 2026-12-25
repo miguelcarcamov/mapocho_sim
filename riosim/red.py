@@ -100,6 +100,9 @@ class Red:
     aportes: {nodo: {Q, comp: {especie: valor}, Q_t?: [[desde_h, Q], ...]}}  (Q_t: caudal escalonado en el tiempo)
     descarga:{nodo, Q, inicio_h, duracion_h, comp} o {nodo, serie, Q_hid?, factor?}
     decaimiento: {especie: k (1/h)}   (un tramo puede traer su propio `decaimiento`, que reemplaza al general)
+             un tramo puede traer también `decaimiento_fondo` {especie: k (1/h)}: el fondo mismo se pierde a lo
+             largo del tramo (#84). El régimen permanente inicial decae en el tramo y un sumidero −k·c_fondo lo
+             mantiene: sin descarga, la red no se mueve de ese fondo.
     sinuosidad, dx, geom (aW, bW, ah, bh, fK), horas, salida_min, cfl, lote
     observar: [[tramo, celda], ...]  -> guarda solo esas celdas (Montecarlo)
     """
@@ -137,6 +140,8 @@ class Red:
         # por tramo: el general, salvo las especies que el tramo redefine
         self.k_tramo = {t["id"]: np.stack([self._v(t.get("decaimiento", {}).get(s, dec.get(s, 0.0))) for s in ESPECIES], axis=1) / 3600.0
                         for t in tramos}
+        self.kf_tramo = {t["id"]: np.stack([self._v(t.get("decaimiento_fondo", {}).get(s, 0.0)) for s in ESPECIES], axis=1) / 3600.0
+                         for t in tramos}
         # regímenes de caudal: la hidráulica se recalcula en cada cambio de un aporte con Q_t;
         # las concentraciones se conservan al cambiar (cuasi permanente)
         cortes = sorted({float(x[0]) for a in modelo.get("aportes", {}).values() for x in a.get("Q_t", []) if float(x[0]) > 0}
@@ -286,7 +291,12 @@ class Red:
             f = {}
             for t in self.orden:
                 F, _ = self._entrada(t, f, -1, fondo=True)
-                f[t["id"]] = np.repeat((F / self.h[t["id"]]["Q"][:, None])[:, :, None], self.h[t["id"]]["nx"], axis=2)
+                h = self.h[t["id"]]
+                f[t["id"]] = np.repeat((F / h["Q"][:, None])[:, :, None], h["nx"], axis=2)
+                kf = self.kf_tramo[t["id"]]
+                if np.any(kf > 0):     # el fondo se pierde a lo largo del tramo: c(x) = c_entrada·exp(−k·x/U)
+                    x = (np.arange(h["nx"]) + 0.5) * h["dx"]
+                    f[t["id"]] = f[t["id"]] * np.exp(-kf[:, :, None] * x[None, None, :] / h["U"][:, None, None])
             fondos.append(f)
         self._regimen(0)
 
@@ -324,6 +334,9 @@ class Red:
         terminal = np.array([t["a"] not in {u["de"] for u in self.tramos} for t in orden])
         fondo_flat = np.stack([np.concatenate([fondos[r][t["id"]] for t in orden], axis=2) for r in range(R)])
         c0 = fondo_flat[0].copy()
+        kf_flat = np.concatenate([np.repeat(self.kf_tramo[t["id"]][:, :, None], nx[i], axis=2) for i, t in enumerate(orden)], axis=2)
+        sumidero = kf_flat[None] * fondo_flat                     # (R, B, ns, celdas): −k_f·c_fondo, por segundo
+        hay_sumidero = bool(np.any(kf_flat > 0))
 
         observar = m.get("observar")
         if observar:
@@ -334,7 +347,7 @@ class Red:
         salida, c, entra, sale, descarga, perdido = _nucleo(
             c0, fondo_flat, nx, dx, off, hid["Q"], hid["U"], hid["K"], hid["A"], up_ptr, up_idx,
             tiene_ap, ap_Q, ap_c, i_desc, nseg, seg_ini, seg_fin, q_serie, comp_serie, q_hid, terminal,
-            np.array(self.reg_ini, float), decae, hay_decaimiento, dt, n_out, n_sub, celdas)
+            np.array(self.reg_ini, float), decae, hay_decaimiento or hay_sumidero, sumidero, hay_sumidero, dt, n_out, n_sub, celdas)
         # la red queda en el régimen del último paso
         self._regimen(max([r for r in range(R) if (n_out * n_sub - 1) * dt / 3600.0 >= self.reg_ini[r]], default=0))
         cd = {t["id"]: c[:, :, off[i]:off[i + 1]] for i, t in enumerate(orden)}
@@ -365,7 +378,7 @@ def comp_descarga(ph, mn=0.0, cu=0.0, so4=0.0, acidez_extra=0.0, alk=None):
 @njit(cache=True)
 def _nucleo(c, fondo, nx, dx, off, Qh, Uh, Kh, Ah, up_ptr, up_idx, tiene_ap, ap_Q, ap_c, i_desc, nseg,
             seg_ini, seg_fin, q_serie, comp_serie, q_hid, terminal, reg_ini, decae, hay_decaimiento,
-            dt, n_out, n_sub, celdas):
+            sumidero, hay_sumidero, dt, n_out, n_sub, celdas):
     """El bucle de tiempo de Red.simular (numba; sin compilar con NUMBA_DISABLE_JIT=1). Estado c
     (B, especies, celdas de todos los tramos seguidas). Devuelve las
     celdas pedidas en cada salida, el estado final y el balance (entra, sale, descarga, perdido)."""
@@ -453,6 +466,8 @@ def _nucleo(c, fondo, nx, dx, off, Qh, Uh, Kh, Ah, up_ptr, up_idx, tiene_ap, ap_
                         if hay_decaimiento:
                             f0 = fondo[reg, b, s, o + j]
                             tras = f0 + (v - f0) * decae[i, b, s]
+                            if hay_sumidero:
+                                tras -= dt * sumidero[reg, b, s, o + j]
                             suma += v - tras
                             v = tras
                         nuevo[b, s, o + j] = v
