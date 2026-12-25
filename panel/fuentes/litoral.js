@@ -71,14 +71,15 @@ const labels=()=>{const E=window.ESCALA,P=escalaMar();
   '%">'+m.t+'</span>').join('')+'</div>';};
 const aviso=()=>t('Simulación sin mediciones locales en el mar. Las celdas no confirman contaminación en una playa.','Simulation without local sea samples. Cells cannot establish contamination at a beach.','Simulação sem medições locais no mar. As células não confirmam contaminação em praias.');
 const title=()=>capaSel.q===1?nombreEsp(capaSel.esp)+' '+t('en el mar','at sea','no mar')+' · '+t('mediana','median','mediana')
- :nombreEsp(capaSel.esp)+' · '+t('probabilidad de superar el límite de riego','probability of exceeding the irrigation limit','probabilidade de superar o limite de irrigação')+' ('+f(MAR.especies[capaSel.esp].limite_riego_mg_L,MAR.especies[capaSel.esp].limite_riego_mg_L<0.1?2:1)+' mg/L)';
+ :nombreEsp(capaSel.esp)+' · '+t('probabilidad de superar el límite de riego','probability of exceeding the irrigation limit','probabilidade de superar o limite de irrigação')+' ('+limTxt(MAR.especies[capaSel.esp].limite_riego_mg_L)+' mg/L)';
 const unidadCapa=()=>capaSel.q===1?' (mg/L)':'';
 const FORZ=MAR.corrientes.join(' + ');
 const credCapa=()=>'OpenDrift · '+FORZ+' · Open-Meteo · '+t('conjunto calibrado','calibrated ensemble','conjunto calibrado');
 const resol=()=>'2 × 2 km';
 const tipo=i=>i<0?t('Sin datos','No data','Sem dados'):t('Simulación','Simulation','Simulação');
 // Masa en t, o en kg si es chica (cadmio, níquel)
-const masa=v=>v==null?'—':v===0?'0 <small>t</small>':v>=1?f(v,1)+' <small>t</small>':v>=0.01?f(v,2)+' <small>t</small>':f(v*1e3,v*1e3>=1?1:2)+' <small>kg</small>';
+const limTxt=v=>f(v,v>=10?0:v>=0.1?1:v>=0.01?2:3);
+const masa=v=>v==null?'—':v===0?'0 <small>t</small>':v>=100?f(v,0)+' <small>t</small>':v>=1?f(v,1)+' <small>t</small>':v>=0.01?f(v,2)+' <small>t</small>':f(v*1e3,v*1e3>=1?1:2)+' <small>kg</small>';
 const ley=()=>'<div class="ocn-scale">'+labels()+'</div>';
 let global=D.pluma.length-1,i=indice(global),timer=0;
 const controles=[],lugares=[['La Serena',-71.25,-29.90],['Los Vilos',-71.51,-31.91],['Valparaíso',-71.62,-33.05],['Llolleo',-71.625,-33.627],['Pichilemu',-72,-34.39],['Constitución',-72.41,-35.33]];
@@ -249,9 +250,10 @@ function chart(a){
  const escala=tope<0.05?1e3:1,u=v=>v*escala;          // kg si la masa es chica
  const paso10=Math.pow(10,Math.floor(Math.log10(u(tope))))/2,alto=Math.ceil(u(tope)*1.08/paso10)*paso10;
  const svg=d3.select(a).html('').attr('viewBox','0 0 430 122'),x=d3.scaleLinear([0,NT-1],[29,423]),y=d3.scaleLinear([0,alto],[100,5]);
+ const decTick=Math.max(0,-Math.floor(Math.log10(d3.tickStep(0,alto,3))));
  for(const v of d3.ticks(0,alto,3)){
   svg.append('path').attr('d','M29 '+y(v)+'H423').attr('stroke','#dce5eb');
-  svg.append('text').attr('x',24).attr('y',y(v)+3).attr('text-anchor','end').text(v)
+  svg.append('text').attr('x',24).attr('y',y(v)+3).attr('text-anchor','end').text(f(v,decTick))
  }
  const marcas=[0,.25,.5,.75,1].map(q=>Math.round(q*(NT-1)));
  for(const j of marcas)svg.append('text').attr('x',x(j)).attr('y',117).attr('text-anchor',j===NT-1?'end':j===0?'start':'middle').text(fecha(times[j]).split(' ·')[0]);
@@ -336,6 +338,7 @@ function construir(el){
   const [l,r]=d3.extent(bounds,p=>p[0]),[up,down]=d3.extent(bounds,p=>p[1]);
   const top=w>550?37:93,pad=w>550?45:27;
   const factor=Math.min((w-2*pad)/(r-l),(h-top-36)/(down-up))*zoom;
+  if(!(factor>0)){prevFrame=null;return}   // contenedor aún sin alto (móvil al cargar)
   const offset=w>550?Math.min(37,w*.06):0;
   projection=coord=>{const [a,b]=toKm(coord);return [w*.48+offset+dx+(a-(r+l)/2)*factor,top+(h-top-36)/2+dy+(b-(up+down)/2)*factor]};
   const [tx,ty]=projection([-74.53125,-28.304380682962773]),[bx,by]=projection([-68.90625,-36.59788913307021]);
@@ -418,7 +421,7 @@ function construir(el){
   $('.ocn-kpis').innerHTML=data.map(([l,v])=>'<div><span>'+l+'</span><b>'+masa(v)+'</b></div>').join('');
   if(home)document.querySelector('#cifras-costa').innerHTML=$('.ocn-kpis').innerHTML;
   $('.ocn-rango').innerHTML=!b?(home?t('El modelo fluvial aún no registra la llegada del derrame a Llolleo.','The river model has yet to show the spill reaching Llolleo.','O modelo fluvial ainda não indica a chegada do derramamento a Llolleo.'):nulos()):t('Medianas del conjunto. La franja es el rango del disuelto (percentiles 5 a 95): ','Ensemble medians. The band is the dissolved range (5th to 95th percentiles): ','Medianas do conjunto. A faixa é a faixa do dissolvido (percentis 5 a 95): ')+masa(b.disuelto_t[0])+' – '+masa(b.disuelto_t[2])+'.';
-  $('.ocn-extra').innerHTML=!b?'':t('El 90 % de la masa disuelta está a menos de ','90% of the dissolved mass is within ','90% da massa dissolvida está a menos de ')+'<b>'+f(b.dist_p90_km[1],0)+' km</b>'+t(' de la desembocadura',' of the river mouth',' da foz')+' ('+f(b.dist_p90_km[0],0)+'–'+f(b.dist_p90_km[2],0)+'). <b>'+f(b.area_sobre_limite_km2[1],0)+' km²</b> '+t('sobre el límite de riego','above the irrigation limit','acima do limite de irrigação')+' ('+f(MAR.especies[capaSel.esp].limite_riego_mg_L,MAR.especies[capaSel.esp].limite_riego_mg_L<0.1?2:1)+' mg/L)'+t(' en la malla de 2 km.',' on the 2 km grid.',' na grade de 2 km.');
+  $('.ocn-extra').innerHTML=!b?'':t('El 90 % de la masa disuelta está a menos de ','90% of the dissolved mass is within ','90% da massa dissolvida está a menos de ')+'<b>'+f(b.dist_p90_km[1],0)+' km</b>'+t(' de la desembocadura',' of the river mouth',' da foz')+' ('+f(b.dist_p90_km[0],0)+'–'+f(b.dist_p90_km[2],0)+'). <b>'+f(b.area_sobre_limite_km2[1],0)+' km²</b> '+t('sobre el límite de riego','above the irrigation limit','acima do limite de irrigação')+' ('+limTxt(MAR.especies[capaSel.esp].limite_riego_mg_L)+' mg/L)'+t(' en la malla de 2 km.',' on the 2 km grid.',' na grade de 2 km.');
   $('.ocn-notice').textContent=empty?nulos():aviso();
   timeline(i);draw(forzar)
  }

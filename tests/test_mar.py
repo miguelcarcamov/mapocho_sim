@@ -53,9 +53,9 @@ def test_conserva_la_masa(tmp_path, monkeypatch):
     n = out["niveles_por_decada"]
     dlat, dlon = 0.02 * 111e3, 0.02 * 111e3
     masa = 0.0
-    c = np.array(m["c"]).reshape(-1, 3)                 # [Δcelda, nivel p50, nivel p95]
+    c = np.array(m["c"]).reshape(-1, 3)                 # [Δcelda, nivel p50, % de miembros sobre el límite]
     c[:, 0] = np.cumsum(c[:, 0])
-    for cel, n50, _n95 in c:
+    for cel, n50, _prob in c:
         lat = lats[cel // len(lons)]
         masa += 10 ** (n50 / n) * 1e-3 * (dlat * dlon * np.cos(np.radians(lat))) * 5.0
     # masa soltada por bloque = ∫ flujo en las horas del bloque (gradient: medio paso en los extremos)
@@ -117,3 +117,48 @@ def test_probabilidad_de_superar_el_limite(tmp_path, monkeypatch):
         out = PM.ponderar(EvFalso(), flujo=tmp_path / "flujo.npz", salida=tmp_path / "a.json", mapas_cada_h=1)
         c = np.array(out["especies"]["mn"]["mapas"][6]["c"]).reshape(-1, 3)
         assert set(c[:, 2]) <= {esperado} and (esperado == 0 or len(c))
+
+
+# --- el campos.json versionado, el que lee el panel (rehacerlo toma ~8 min: aquí solo se revisa) ---
+CAMPOS = RAIZ / "data/mar/campos.json"
+
+
+@pytest.fixture(scope="module")
+def campos():
+    return json.loads(CAMPOS.read_text())
+
+
+def test_campos_versionados_coherentes(campos):
+    """Columnas, malla, percentiles ordenados y probabilidades entre 0 y 100 en todas las especies."""
+    from riosim import normas
+    assert campos["columnas"] == ["dcelda", "nivel_p50", "prob_limite_pct"] and campos["celdas_delta"]
+    assert set(campos["corrientes"]) == {"HYCOM", "SMOC"} and campos["miembros"] >= 50
+    g = campos["malla"]
+    ncel = g["nlat"] * g["nlon"]
+    assert {"mn", "cu", "so4"} <= set(campos["especies"])
+    for esp, e in campos["especies"].items():
+        lim = next(u["max"] for u in normas.UMBRALES[esp] if u["id"] == "nch1333")
+        assert e["limite_riego_mg_L"] == pytest.approx(lim), esp
+        nt = len(e["balance"]["entrada_t"]["p50"])
+        for k, v in e["balance"].items():
+            a = np.array([v["p05"], v["p50"], v["p95"]])
+            assert a.shape == (3, nt) and np.all(a >= 0), (esp, k)
+            assert np.all(a[0] <= a[1] + 1e-9) and np.all(a[1] <= a[2] + 1e-9), (esp, k)
+        assert np.all(np.diff(e["balance"]["entrada_t"]["p50"]) >= -1e-9), esp   # lo que entra solo se acumula
+        horas = [m["t_h"] for m in e["mapas"]]
+        assert horas == sorted(horas) and set(np.diff(horas)) == {3.0}, esp
+        for m in e["mapas"]:
+            c = np.array(m["c"], dtype=np.int64).reshape(-1, 3)
+            cel = np.cumsum(c[:, 0])
+            assert np.all(np.diff(cel) > 0) and (len(cel) == 0 or (cel[0] >= 0 and cel[-1] < ncel)), esp
+            assert np.all((c[:, 2] >= 0) & (c[:, 2] <= 100)), esp
+
+
+def test_campos_al_dia_con_el_flujo(campos):
+    """La masa que entra en campos.json sale del flujo_mar.npz versionado: si se recalibra y no se repondera, falla."""
+    f = np.load(RAIZ / "data/mar/flujo_mar.npz")
+    for esp in ("mn", "cu", "so4"):
+        masa = np.trapezoid(np.maximum(f["f_" + esp], 0), f["t_h"] * 3600, axis=0)   # solo el exceso
+        m = campos["especies"][esp]["masa_entrada_kg"]
+        assert m["p50"] == pytest.approx(float(np.median(masa)), rel=1e-6), esp
+        assert m["p95"] == pytest.approx(float(np.percentile(masa, 95)), rel=1e-6), esp
