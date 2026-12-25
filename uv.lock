@@ -1240,7 +1240,7 @@ wheels = [
 
 [[package]]
 name = "riosim"
-version = "2.0.0"
+version = "2026.12.24.2"
 source = { editable = "." }
 dependencies = [
     { name = "numba" },

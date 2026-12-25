@@ -23,6 +23,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 
+import riosim                                        # noqa: E402
 from riosim import dga, normas                       # noqa: E402
 from riosim.calidad import fondo                     # noqa: E402
 from riosim.quimica import alk_dic_desde_ph_pco2      # noqa: E402
@@ -601,7 +602,7 @@ def main():
             dga=meta_dga, ultima_medicion=max(m.fecha for m in meds).isoformat(),
             entradas={p: sha(p)[:16] for p in ENTRADAS}, commit=git_commit(),
             versiones=dict(python=sys.version.split()[0], numpy=version("numpy"), pyproj=version("pyproj")),
-            riosim=version("riosim") if _instalado() else "local"),
+            riosim=riosim.__version__),
     )
     js = json.dumps(datos, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     (RAIZ / "web/datos.json").write_text(js)
@@ -637,14 +638,6 @@ def fraccion_disuelta(med):
                             p10=_f(todos[int(0.1 * len(todos))], 3),
                             p90=_f(todos[min(len(todos) - 1, int(0.9 * len(todos)))], 3))
     return out
-
-
-def _instalado():
-    try:
-        version("riosim")
-        return True
-    except Exception:
-        return False
 
 
 if __name__ == "__main__":

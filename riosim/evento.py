@@ -16,6 +16,7 @@ import datetime as dt
 import functools
 import json
 import math
+import os
 import statistics as st
 from collections import defaultdict
 from pathlib import Path
@@ -25,7 +26,9 @@ import numpy as np
 from .quimica import alk_dic_desde_ph_pco2, alk_mineral_meq, ph_desde_alk_dic, ph_mineral
 from .red import ESPECIES, comp_descarga, largo_m
 
-RAIZ = Path(__file__).resolve().parents[1]
+# Raíz con la carpeta data/: el repositorio, o, con riosim instalado desde PyPI, la copia de los datos adjunta a cada
+# release (datos-<versión>.zip). Se da con Evento(raiz=...) o con la variable RIOSIM_RAIZ.
+RAIZ = Path(os.environ.get("RIOSIM_RAIZ", Path(__file__).resolve().parents[1]))
 
 
 def _memo(f):
@@ -59,6 +62,11 @@ class BalanceInvalido(ValueError):
 class Evento:
     def __init__(self, raiz: Path = RAIZ):
         self.raiz = Path(raiz)
+        if not (self.raiz / "data" / "evento.json").exists():
+            raise FileNotFoundError(
+                f"no hay data/evento.json en {self.raiz}. Con riosim instalado, baje datos-<versión>.zip del release "
+                "(https://github.com/miguelcarcamov/mapocho_sim/releases), descomprímalo y use Evento(raiz=<carpeta>) "
+                "o RIOSIM_RAIZ=<carpeta>.")
         self.cfg = json.loads((self.raiz / "data" / "evento.json").read_text())
         self.t0 = dt.datetime.fromisoformat(self.cfg["t0"])
         self.puntos = json.loads((self.raiz / "data" / "sma" / "puntos.json").read_text())
