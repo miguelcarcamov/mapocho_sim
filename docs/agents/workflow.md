@@ -22,9 +22,13 @@
 - **Agents never close issues by hand.** They close through the merged PR, or when the user asks.
 - **Open an issue for loose ends found while working** (a limitation, an unverified number, a
   follow-up). Do not widen the current PR.
-- **Labels in use:** `bug`, `enhancement`, `documentation`, `question`, `help wanted`, `good first
-  issue`, `duplicate`, `invalid`, `wontfix`, `accessibility`. Do not create new labels without the
-  user's approval (see §3.4).
+- **Labels in use:**
+  - kind: `bug`, `enhancement`, `documentation`, `question`, `help wanted`, `good first issue`,
+    `duplicate`, `invalid`, `wontfix`, `accessibility`;
+  - prioritisation (§3): `valor:1`…`valor:5`, `costo:1h`, `costo:2h`, `costo:4h`, `costo:8h`,
+    `costo:16h` (round up; above 16 h, split the issue), and `pesado`.
+  Do not create other labels without the user's approval (§3.4).
+- **Dependencies** go in the issue body as one line: `Depende de: #45, #62`.
 
 ## 2. Branches, commits and PRs
 
@@ -68,8 +72,9 @@ within a capacity.
    Their cost is subtracted from the capacity.
 2. Ask the user for the **capacity** of the cycle (hours, or number of PRs they can review).
    Never assume it.
-3. Estimate `valor` and `costo` for every open issue. Write the estimate and its reasoning as a
-   comment on the issue, or keep it in the plan you show the user.
+3. Estimate `valor` and `costo` for every open issue that lacks them. Propose the labels and a
+   one-line reason per issue to the user. Once approved, set them (`gh issue edit N --add-label
+   valor:3,costo:8h,pesado`). Change an existing estimate only with the user's agreement.
 4. Solve the 0/1 knapsack with `scripts/mochila.py`. It is exact dynamic programming over integer
    hours. It honours precedence: an item is taken only together with its open prerequisites, and
    prerequisites that are not in the list count as closed. It can cap the number of heavy jobs in
@@ -80,6 +85,12 @@ within a capacity.
    python scripts/mochila.py issues.json --capacidad 12 --max-pesados 1 --obligatorios 70
    ```
    `issues.json` is a list of `{"numero", "titulo", "valor", "costo", "pesado", "depende_de"}`.
+   To read the estimates straight from the GitHub labels and the `Depende de:` lines:
+   ```bash
+   gh issue list --state open --limit 200 --json number,title,labels,body > abiertos.json
+   python scripts/mochila.py abiertos.json --gh --capacidad 12
+   ```
+   Issues without an estimate are listed separately, so they can be estimated.
 5. **Present the selection, the excluded items and the order to the user, and wait for approval.**
    The knapsack is a recommendation, not a decision.
 6. Order the approved items:
@@ -105,7 +116,8 @@ the real priorities.
 
 - the value scale for a given issue, when the agent is unsure;
 - the capacity;
-- creating labels such as `valor:1`…`valor:5` and `costo:<h>` to store the estimates on GitHub;
+- setting or changing `valor`/`costo`/`pesado` labels on issues;
+- creating any new label;
 - changing the priority of something the user already asked for.
 
 ## 4. Feature work

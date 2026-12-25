@@ -10,13 +10,24 @@ abiertos del repositorio; el resultado es una recomendación que se muestra al u
 
 issues.json: lista de {"numero", "titulo", "valor", "costo", "pesado", "depende_de"}. Las dependencias que no
 están en la lista se dan por cerradas.
+
+O directo desde las etiquetas de GitHub (valor:1…valor:5, costo:1h…costo:16h, pesado) y las líneas
+«Depende de: #45, #46» del cuerpo de cada issue:
+
+    gh issue list --state open --limit 200 --json number,title,labels,body > abiertos.json
+    python scripts/mochila.py abiertos.json --gh --capacidad 12
+
+Los issues sin valor o sin costo quedan fuera de la mochila y se listan aparte, para estimarlos.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+import re
 from pathlib import Path
+
+DEPENDE = re.compile(r"^\s*depende de\s*:?(.*)$", re.IGNORECASE | re.MULTILINE)
 
 
 def _orden_topologico(items):
@@ -38,6 +49,22 @@ def _orden_topologico(items):
     for it in sorted(items, key=lambda it: it["numero"]):
         visitar(it["numero"], [])
     return orden
+
+
+def desde_gh(issues):
+    """Convierte la salida de `gh issue list --json number,title,labels,body` en (items, sin_estimar)."""
+    items, sin = [], []
+    for i in issues:
+        nombres = [e["name"] for e in i.get("labels", [])]
+        valor = [int(n.split(":")[1]) for n in nombres if re.fullmatch(r"valor:[1-5]", n)]
+        costo = [float(n.split(":")[1][:-1]) for n in nombres if re.fullmatch(r"costo:\d+(\.\d+)?h", n)]
+        deps = sorted({int(x) for linea in DEPENDE.findall(i.get("body") or "") for x in re.findall(r"#(\d+)", linea)})
+        it = dict(numero=i["number"], titulo=i.get("title", ""), pesado="pesado" in nombres, depende_de=deps)
+        if len(valor) != 1 or len(costo) != 1:
+            sin.append(it)
+            continue
+        items.append(dict(it, valor=valor[0], costo=costo[0]))
+    return items, sin
 
 
 def elegir(items, capacidad, max_pesados=None, obligatorios=()):
@@ -102,11 +129,14 @@ def elegir(items, capacidad, max_pesados=None, obligatorios=()):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("issues", type=Path)
+    ap.add_argument("--gh", action="store_true", help="el archivo es la salida de gh issue list --json number,title,labels,body")
     ap.add_argument("--capacidad", type=float, required=True, help="horas disponibles en el ciclo")
     ap.add_argument("--max-pesados", type=int, default=None, help="máximo de trabajos pesados en el ciclo")
     ap.add_argument("--obligatorios", default="", help="números separados por coma que entran sí o sí")
     a = ap.parse_args(argv)
-    items = json.loads(a.issues.read_text(encoding="utf-8"))
+    items, sin = json.loads(a.issues.read_text(encoding="utf-8")), []
+    if a.gh:
+        items, sin = desde_gh(items)
     oblig = [int(x) for x in a.obligatorios.split(",") if x.strip()]
     elegidos, valor, costo = elegir(items, a.capacidad, a.max_pesados, oblig)
     sel = {it["numero"] for it in elegidos}
@@ -118,6 +148,10 @@ def main(argv=None):
     for it in sorted(items, key=lambda it: it["numero"]):
         if it["numero"] not in sel:
             print(f"  #{it['numero']:<4} v{it['valor']:<2} {it['costo']:>5g} h  {it.get('titulo', '')}")
+    if sin:
+        print("Sin estimar (falta una etiqueta valor:N o costo:Nh, o hay más de una):")
+        for it in sin:
+            print(f"  #{it['numero']:<4} {it['titulo']}")
     return 0
 
 

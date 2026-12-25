@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from mochila import elegir  # noqa: E402
+from mochila import desde_gh, elegir  # noqa: E402
 
 EJEMPLO = [   # docs/agents/workflow.md §3.3
     dict(numero=70, valor=3, costo=6, pesado=True, depende_de=[]),
@@ -73,3 +73,14 @@ def test_igual_a_fuerza_bruta():
                     mejor = max(mejor, sum(it["valor"] for it in comb))
         _, valor, costo = elegir(items, cap, tope)
         assert valor == mejor and costo <= cap
+
+
+def test_desde_etiquetas_de_github():
+    gh = [dict(number=70, title="Cu", body="texto\nDepende de: #45, #62\n", labels=[{"name": "valor:3"}, {"name": "costo:8h"}, {"name": "pesado"}]),
+          dict(number=49, title="cifras", body=None, labels=[{"name": "valor:4"}, {"name": "costo:2h"}, {"name": "enhancement"}]),
+          dict(number=17, title="sin costo", body="", labels=[{"name": "valor:2"}])]
+    items, sin = desde_gh(gh)
+    assert [it["numero"] for it in sin] == [17]
+    a, b = sorted(items, key=lambda it: -it["numero"])
+    assert (a["valor"], a["costo"], a["pesado"], a["depende_de"]) == (3, 8.0, True, [45, 62])
+    assert (b["valor"], b["costo"], b["pesado"], b["depende_de"]) == (4, 2.0, False, [])
