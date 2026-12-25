@@ -43,8 +43,17 @@
     frac: {unidad: '%', nombre: 'Fracción del valor inicial', min: 0, max: 1, log: false,
            marcas: [0, .25, .5, .75, 1], porciento: true},
   };
+  // Cada especie en el mar (mar_mn, mar_cu, …, #63): misma rampa, décadas del mar ancladas a su límite de
+  // riego, de la 200.ª parte a diez veces el límite. Para el manganeso es exactamente la escala «mar».
+  function delMar(param) {
+    const e = BASE[param.slice(4)];
+    if (!e || e.log === false) return null;
+    const l = e.limite;
+    return {unidad: e.unidad, nombre: e.nombre.replace(/ total| \(estimado\)/g, '') + ' en el mar', limite: l,
+            min: l / 200, max: l * 10, marcas: [l / 200, l / 20, l, l * 10]};
+  }
   function dominio(param, limite) {
-    const b = BASE[param] || BASE.mn;
+    const b = (param.startsWith('mar_') && delMar(param)) || BASE[param] || BASE.mn;
     if (b.log === false) return b;
     const l = limite > 0 ? limite : b.limite;
     // Casi todas las concentraciones se anclan al límite de riego: una década por debajo, dos por
@@ -91,7 +100,7 @@
       const d = dominio(param, limite);
       if (!d.log) return (d.marcas || [d.min, d.max]).map((v) => ({
         v, f: fraccion(param, v), t: d.porciento ? Math.round(v * 100) + ' %' : String(v)}));
-      const dec = (x) => x >= 100 ? 0 : x >= 1 ? 1 : x >= 0.1 ? 2 : x >= 0.01 ? 3 : 4;
+      const dec = (x) => x >= 100 ? 0 : x >= 1 ? 1 : x >= 0.1 ? 2 : x >= 0.01 ? 3 : x >= 0.001 ? 4 : 5;
       // Por omisión las marcas son múltiplos del límite de riego, que es lo que importa en el río.
       // Si el parámetro trae las suyas escritas, como el mar, se respetan.
       return (d.marcas || [0.1, 1, 10, 100].map((k) => d.limite * k)).map((v0) => {

@@ -7,7 +7,8 @@ La ponderación (scripts/mar/ponderar.py) le pone después a cada bloque de suel
 cada miembro del conjunto calibrado, y la remoción de cada especie según la edad (e^(−k·edad)). Así cada
 recalibración da campos y bandas sin volver a correr la deriva.
 
-Modelo: OpenDrift, OceanDrift, con corrientes superficiales de HYCOM y viento de Open-Meteo (scripts/mar/forzado.py)
+Modelo: OpenDrift, OceanDrift, con corrientes superficiales de HYCOM (o, con --corrientes smoc, Mercator SMOC,
+que ya trae Stokes y marea; salida en data/mar/respuesta/smoc/) y viento de Open-Meteo (scripts/mar/forzado.py)
 y la línea de costa GSHHG de OpenDrift. Variantes (incertidumbre del propio mar): arrastre del viento en la capa
 superficial (wind_drift_factor) y difusividad horizontal.
 
@@ -48,24 +49,41 @@ VARIANTES = {           # arrastre del viento (fracción) y difusividad horizont
 }
 
 
-def forzado_cf():
+CORRIENTES = {   # forzado de corrientes: carpeta de la caché y descripción
+    "hycom": "HYCOM ESPC-D-V02, foto diaria 12 UTC",
+    "smoc": "Mercator SMOC vía Open-Meteo Marine, horario (corriente + Stokes + marea)",
+}
+
+
+def carpeta(corrientes):
+    """HYCOM es el forzado de referencia (data/mar/respuesta/); los demás van en una subcarpeta, para que la
+    ponderación no los mezcle con él sin decidirlo."""
+    return SALIDA if corrientes == "hycom" else SALIDA / corrientes
+
+
+def forzado_cf(corrientes="hycom"):
     """Arma, desde la caché, dos netCDF CF que OpenDrift lee con su lector genérico."""
-    fh = sorted((CACHE / "hycom").glob("*.npz"))
+    fh = sorted((CACHE / corrientes).glob("*.npz"))
     fv = sorted((CACHE / "viento").glob("*.npz"))
     if not fh or not fv:
         raise SystemExit("Falta el forzado: correr scripts/mar/forzado.py")
     h = [np.load(f) for f in fh]
-    tc = np.array([np.datetime64(str(x["hora"])) for x in h])
+    if corrientes == "hycom":
+        tc = np.array([np.datetime64(str(x["hora"])) for x in h])
+        uu, vv = [x["u"] for x in h], [x["v"] for x in h]
+    else:       # horario: un archivo por día con 24 horas
+        tc = np.concatenate([np.array(x["horas"], dtype="datetime64[m]") for x in h])
+        uu, vv = [x["u"] for x in h], [x["v"] for x in h]
     # HYCOM marca como tierra las celdas pegadas a la costa (1/12°, ~7 km): sin relleno, la suelta y la franja
     # costera quedarían con corriente cero. Se rellenan con la celda de mar más cercana.
     from scipy import ndimage
-    tierra = ~np.isfinite(h[0]["u"])
+    tierra = ~np.isfinite(uu[0] if corrientes == "hycom" else uu[0][0])
     _, (jj, ii) = ndimage.distance_transform_edt(tierra, return_indices=True)
-    rell = lambda a: np.where(np.isfinite(a), a, a[jj, ii])
+    rell = lambda a: np.where(np.isfinite(a), a, a[..., jj, ii])
     cor = xr.Dataset(
-        dict(x_sea_water_velocity=(("time", "lat", "lon"), np.stack([rell(x["u"]) for x in h]),
+        dict(x_sea_water_velocity=(("time", "lat", "lon"), (np.stack if corrientes == "hycom" else np.concatenate)([rell(x) for x in uu]),
                                    dict(standard_name="x_sea_water_velocity", units="m s-1")),
-             y_sea_water_velocity=(("time", "lat", "lon"), np.stack([rell(x["v"]) for x in h]),
+             y_sea_water_velocity=(("time", "lat", "lon"), (np.stack if corrientes == "hycom" else np.concatenate)([rell(x) for x in vv]),
                                    dict(standard_name="y_sea_water_velocity", units="m s-1"))),
         coords=dict(time=tc, lat=("lat", h[0]["lat"], dict(standard_name="latitude", units="degrees_north")),
                     lon=("lon", h[0]["lon"], dict(standard_name="longitude", units="degrees_east"))))
@@ -76,11 +94,11 @@ def forzado_cf():
              y_wind=(("time", "lat", "lon"), np.concatenate([x["v"] for x in v]), dict(standard_name="y_wind", units="m s-1"))),
         coords=dict(time=tv, lat=("lat", v[0]["lat"], dict(standard_name="latitude", units="degrees_north")),
                     lon=("lon", v[0]["lon"], dict(standard_name="longitude", units="degrees_east"))))
-    rc, rv = CACHE / "corrientes_cf.nc", CACHE / "viento_cf.nc"
+    rc, rv = CACHE / f"corrientes_{corrientes}_cf.nc", CACHE / "viento_cf.nc"
     cor.to_netcdf(rc)
     vie.to_netcdf(rv)
     fin = min(tc[-1], tv[-1])
-    fuentes = dict(corrientes=f"HYCOM ESPC-D-V02, {len(fh)} días ({fh[0].stem}–{fh[-1].stem})",
+    fuentes = dict(corrientes=f"{CORRIENTES[corrientes]}, {len(fh)} días ({fh[0].stem}–{fh[-1].stem})",
                    viento=sorted({str(x["fuente"]) for x in v}))
     return rc, rv, tc[0], fin, fuentes
 
@@ -91,19 +109,19 @@ def malla():
     return lats, lons
 
 
-def correr(variante, dias=None):
+def correr(variante, dias=None, corrientes="hycom"):
     from opendrift.models.oceandrift import OceanDrift
     from opendrift.readers import reader_netCDF_CF_generic
 
     par = VARIANTES[variante]
-    rc, rv, t_ini_forz, t_fin_forz, fuentes = forzado_cf()
+    rc, rv, t_ini_forz, t_fin_forz, fuentes = forzado_cf(corrientes)
     ev = json.loads((RAIZ / "data/evento.json").read_text())
     t0_local = dt.datetime.fromisoformat(ev["t0"])
     t0 = t0_local - dt.timedelta(hours=UTC_LOCAL)          # UTC
     t_fin = min(t_fin_forz.astype("datetime64[s]").astype(dt.datetime), t0 + dt.timedelta(days=dias)) if dias \
         else t_fin_forz.astype("datetime64[s]").astype(dt.datetime)
     # las corrientes son fotos diarias a las 12 UTC: antes de la primera se usa la primera
-    print(f"Variante {variante}: {par}; sueltas del {t0} al {t_fin} UTC")
+    print(f"Variante {variante}, corrientes {corrientes}: {par}; sueltas del {t0} al {t_fin} UTC")
 
     o = OceanDrift(loglevel=logging.WARNING)
     o.add_reader([reader_netCDF_CF_generic.Reader(str(rc)), reader_netCDF_CF_generic.Reader(str(rv))])
@@ -115,8 +133,9 @@ def correr(variante, dias=None):
     n = horas * POR_HORA
     o.seed_elements(lon=SUELTA["lon"], lat=SUELTA["lat"], radius=SUELTA["radio_m"], number=n,
                     time=[t0, t_fin], wind_drift_factor=par["viento"])
-    SALIDA.mkdir(parents=True, exist_ok=True)
-    nc = SALIDA / f"trayectorias_{variante}.nc"
+    sal = carpeta(corrientes)
+    sal.mkdir(parents=True, exist_ok=True)
+    nc = sal / f"trayectorias_{variante}.nc"
     o.run(end_time=t_fin, time_step=PASO_S, time_step_output=SALIDA_S, outfile=str(nc),
           export_variables=["lon", "lat", "status", "age_seconds"])
 
@@ -143,12 +162,12 @@ def correr(variante, dias=None):
     primera = np.argmax(np.isfinite(lon), axis=1)
     sb = entero((t_out_h[primera] - edad[np.arange(len(primera)), primera] / 3600.0) / BLOQUE_H)
     soltadas = np.bincount(sb[sb >= 0], minlength=int(blo_u.max()) + 1)
-    out = SALIDA / f"respuesta_{variante}.npz"
+    out = sal / f"respuesta_{variante}.npz"
     np.savez_compressed(out, t_salida_h=t_out_h.astype(np.float32), celda=(resto % (len(lats) * len(lons))).astype(np.int32),
                         it=(resto // (len(lats) * len(lons))).astype(np.int32), bloque=blo_u, cuenta=cuenta.astype(np.int32),
                         soltadas=soltadas.astype(np.int32), lats=lats, lons=lons, bloque_h=BLOQUE_H, t0_local=ev["t0"],
                         utc_local=UTC_LOCAL, variante=variante, parametros=json.dumps(par), fuentes=json.dumps(fuentes),
-                        suelta=json.dumps(SUELTA))
+                        suelta=json.dumps(SUELTA), corrientes=corrientes)
     print(f"  {n} partículas, {len(tiempos)} horas de salida, {len(u)} registros → {out.relative_to(RAIZ)}")
     print(f"  dentro del dominio al final: {np.mean(ok[:, -1][np.isfinite(lon[:, -1])]) if np.isfinite(lon[:, -1]).any() else 0:.0%}")
     return out
@@ -158,9 +177,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--variante", default="base", choices=[*VARIANTES, "todas"])
     ap.add_argument("--dias", type=float, default=None, help="acortar (pruebas)")
+    ap.add_argument("--corrientes", default="hycom", choices=list(CORRIENTES))
     a = ap.parse_args()
     for v in (VARIANTES if a.variante == "todas" else [a.variante]):
-        correr(v, a.dias)
+        correr(v, a.dias, a.corrientes)
 
 
 if __name__ == "__main__":

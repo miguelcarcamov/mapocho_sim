@@ -39,9 +39,9 @@ def guardar_flujo(t_h, flujos: dict, mejor: int, ruta=FLUJO):
                         **{f"f_{k}": np.asarray(v, np.float32) for k, v in flujos.items()})
 
 
-def _respuestas():
+def _respuestas(carpeta=None):
     rs = {}
-    for f in sorted(RESPUESTAS.glob("respuesta_*.npz")):
+    for f in sorted(Path(carpeta or RESPUESTAS).glob("respuesta_*.npz")):
         r = np.load(f, allow_pickle=False)
         rs[str(r["variante"])] = r
     return rs
@@ -58,11 +58,14 @@ def masa_por_bloque(t_h, flujo, bloque_h, nb):
     return m
 
 
-def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=24):
+NIVELES = 20     # niveles por década en los mapas compactos (0,05 décadas, un 12 %)
+
+
+def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=3, respuestas=None):
     from riosim.evento import Evento
     ev = ev or Evento(RAIZ)
     cfg = ev.cfg["mar_deriva"]
-    rs = _respuestas()
+    rs = _respuestas(respuestas)
     if not rs or not Path(flujo).exists():
         print("  mar: faltan respuestas de deriva o el flujo al mar; no se ponderan campos")
         return None
@@ -92,7 +95,7 @@ def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=24):
                parametros={v: json.loads(str(rs[v]["parametros"])) for v in variantes},
                malla=dict(lat0=float(lats[0]), lon0=float(lons[0]), celda=float(np.diff(lats[:2])[0]), nlat=len(lats), nlon=len(lons)),
                espesor_m=cfg["espesor_m"], remocion_dia=cfg["remocion_dia"], nota=cfg["nota"], miembros=M,
-               t_salida_h=[float(x) for x in t_sal], especies={})
+               niveles_por_decada=NIVELES, especies={})
     for esp, f in especies.items():
         k = rng.uniform(*cfg["remocion_dia"][esp], M) / 86400.0           # 1/s
         campos = np.zeros((len(horas_mapa), nc, M), np.float32)
@@ -114,15 +117,19 @@ def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=24):
                 serie_max[:, j] = c.max(axis=1)
                 campos[:, :, j] = c[horas_mapa]
         p = lambda a, q: np.percentile(a, q, axis=-1)
-        p50, p95, p05 = p(campos, 50), p(campos, 95), p(campos, 5)
-        piso = 1e-4 * max(float(p95.max()), 1e-30)
+        p50, p95 = p(campos, 50), p(campos, 95)
+        # Compacto: nivel = round(NIVELES·log10(mg/L)), entero; celdas con p95 sobre el umbral de la especie.
+        # Cada mapa: [celda, n50, n95, celda, ...]; un nivel bajo el umbral se guarda como el piso. El p05 de los
+        # mapas no se guarda: casi siempre queda bajo el umbral y pesa tanto como los otros dos.
+        umbral = cfg["umbral_mg_L"][esp]
+        piso = int(np.floor(NIVELES * np.log10(umbral))) - 1
+        nivel = lambda x: np.maximum(np.round(NIVELES * np.log10(np.maximum(x, 1e-30))), piso).astype(int)
         mapas = []
         for i, it in enumerate(horas_mapa):
-            cel = np.where(p95[i] > piso)[0]
-            mapas.append(dict(t_h=float(t_sal[it]), celdas=[[int(c), float(f"{p05[i, c]:.3g}"), float(f"{p50[i, c]:.3g}"),
-                                                            float(f"{p95[i, c]:.3g}")] for c in cel]))
+            cel = np.where(p95[i] > umbral)[0]
+            mapas.append(dict(t_h=float(t_sal[it]), c=np.column_stack([cel, nivel(p50[i, cel]), nivel(p95[i, cel])]).ravel().tolist()))
         out["especies"][esp] = dict(
-            unidad="mg/L", mapas=mapas,
+            unidad="mg/L", umbral_mg_L=umbral, mapas=mapas,
             max_mg_L=dict(p05=[float(f"{x:.3g}") for x in p(serie_max, 5)], p50=[float(f"{x:.3g}") for x in p(serie_max, 50)],
                           p95=[float(f"{x:.3g}") for x in p(serie_max, 95)]),
             masa_entrada_kg=dict(p05=float(np.percentile(np.trapezoid(f, t_h * 3600, axis=0), 5)),
@@ -137,4 +144,12 @@ def ponderar(ev=None, flujo=FLUJO, salida=CAMPOS, mapas_cada_h=24):
 
 
 if __name__ == "__main__":
-    ponderar()
+    # sin argumentos: el forzado de referencia; con --corrientes smoc, la otra carpeta a otro JSON (comparación)
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--corrientes", default=None)
+    a = ap.parse_args()
+    if a.corrientes:
+        ponderar(respuestas=RESPUESTAS / a.corrientes, salida=CAMPOS.with_name(f"campos_{a.corrientes}.json"))
+    else:
+        ponderar()

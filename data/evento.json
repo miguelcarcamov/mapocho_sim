@@ -33,6 +33,7 @@
   "espesor_m": [2.0, 10.0],
   "remocion_dia": {"mn": [0.02, 0.3], "cu": [0.01, 0.1], "so4": [0.0, 0.0], "zn": [0.0, 0.02], "cd": [0.0, 0.02], "ni": [0.0, 0.02]},
   "semilla": 63,
+  "umbral_mg_L": {"mn": 0.0001, "cu": 0.0001, "so4": 0.125, "zn": 0.001, "cd": 0.000005, "ni": 0.0001},
   "nota": "Supuestos de la ponderación en el mar (#63), por revisar con literatura: espesor de la capa superficial donde se mezcla la pluma (log-uniforme) y remoción en agua de mar por día (uniforme): oxidación y precipitación del Mn, adsorción del Cu; Zn, Cd y Ni casi conservativos; SO₄ conservativo. Sin fuente verificada todavía: los rangos son amplios a propósito y se muestran como parte de la banda."
  },
  "nodo_descarga": "DESC",

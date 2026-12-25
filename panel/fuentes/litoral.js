@@ -48,16 +48,54 @@ puntos.forEach((g,j)=>{const sobre=g.filter(z=>val(z[2])*razonGrupo[j]>0.01).len
 // a 1,2 mg/L y con el rango fluvial el 85 % quedaría de un solo color. El límite de riego se
 // marca igual, así que la lectura es la misma aunque los números del eje cambien.
 const color=n=>window.ESCALA.color('mar',val(n));
-const xy=([a,b])=>[info.lon0+b*info.dlon,info.lat0+a*info.dlat];
+// --- Nuestra deriva (#63) -----------------------------------------------------------------------
+// Campos propios por especie, con bandas del conjunto calibrado: OpenDrift con corrientes de HYCOM y
+// viento de Open-Meteo (scripts/mar/). Se dibujan con el mismo suavizado y la misma rampa; cada
+// especie con las décadas del mar ancladas a su límite de riego (escala.js, mar_<especie>). La capa
+// de Álvarez queda como contraste.
+const MAR=window.__MAR||null,ESPS=MAR?['mn','cu','zn','cd','ni','so4'].filter(e=>MAR.especies[e]):[];
+const NOMBRES={mn:['Manganeso','Manganese','Manganês'],cu:['Cobre','Copper','Cobre'],zn:['Zinc','Zinc','Zinco'],cd:['Cadmio','Cadmium','Cádmio'],ni:['Níquel','Nickel','Níquel'],so4:['Sulfato','Sulfate','Sulfato']};
+const capaSel={fuente:MAR?'propia':'alvarez',esp:'mn',q:1};
+const propia=()=>!!MAR&&capaSel.fuente==='propia';
+const nombreEsp=e=>t(...NOMBRES[e]);
+const GRID_ALV={lon0:info.lon0,lat0:info.lat0,dlon:info.dlon,dlat:info.dlat};
+const GRID_MAR=MAR&&{lon0:MAR.malla.lon0,lat0:MAR.malla.lat0,dlon:MAR.malla.celda,dlat:MAR.malla.celda};
+const t0Mar=MAR?Date.parse(MAR.t0_local.slice(0,16)+'Z'):0,NV=MAR?.niveles_por_decada||20;
+const tablaMar=new Map();
+function tablaDe(esp){
+ if(!tablaMar.has(esp)){const d=window.ESCALA.dominio('mar_'+esp),a=Math.log10(d.min),b=Math.log10(d.max);
+  tablaMar.set(esp,{a,b,table:Array.from({length:1001},(_,j)=>d3.rgb(window.ESCALA.color('mar_'+esp,10**(a+(b-a)*j/1000))))})}
+ return tablaMar.get(esp)}
+const capaCache=new Map();
+function propiaEn(i){
+ const fila=filas[i],vacio=Object.assign([],{grid:GRID_MAR,key:'mar|vacío'});
+ if(!fila)return vacio;
+ const mapas=MAR.especies[capaSel.esp].mapas,paso=mapas.length>1?mapas[1].t_h-mapas[0].t_h:3;
+ const th=(Date.parse(fila.hora.replace(' ','T')+'Z')-t0Mar)/36e5,k=Math.floor((th-mapas[0].t_h)/paso+1e-6);
+ if(k<0||k>=mapas.length)return vacio;
+ const key=capaSel.esp+'|'+capaSel.q+'|'+k;
+ if(capaCache.has(key))return capaCache.get(key);
+ const c=mapas[k].c,nl=MAR.malla.nlon,v=[],tb=tablaDe(capaSel.esp),q=capaSel.q;
+ for(let j=0;j<c.length;j+=3)v.push([Math.floor(c[j]/nl),c[j]%nl,c[j+q]]);
+ Object.assign(v,{grid:GRID_MAR,key,t_h:mapas[k].t_h,table:tb.table,toIdx:L=>(L/NV-tb.a)/(tb.b-tb.a)*1000,valor:z=>10**(z[2]/NV)});
+ if(capaCache.size>80)capaCache.delete(capaCache.keys().next().value);
+ capaCache.set(key,v);return v}
+const finMar=()=>{if(!MAR)return '';const m=MAR.especies.mn.mapas,d=new Date(t0Mar+m[m.length-1].t_h*36e5);
+ return d.getUTCDate()+' '+(d.getUTCMonth()===10?t('nov','Nov','nov'):t('dic','Dec','dez'))};
+const xy=([a,b],g=GRID_ALV)=>[g.lon0+b*g.dlon,g.lat0+a*g.dlat];
 const gridData=puntos.flatMap((grupo,j)=>grupo.map(z=>{const [lon,lat]=xy(z),kg=razonGrupo[j];return {hora:times[j*3],lat_sur:+lat.toFixed(6),lon_oeste:+lon.toFixed(6),nivel:z[2],mn_disuelto_aprox_mg_L:+(val(z[2])*kg).toPrecision(4)}}));
 D.balance_litoral=filas;D.grilla_litoral=gridData;D.fuente_litoral=[info];
-const labels=()=>{const E=window.ESCALA;
- return '<div class="barra-mn"><span style="background:'+E.gradiente('mar')+'"></span>'+
-  '<i style="left:'+(100*E.fraccion('mar',.2)).toFixed(1)+'%"></i></div>'+
-  '<div class="cortes-cont">'+E.marcas('mar').map(m=>'<span style="left:'+(m.f*100).toFixed(1)+
+const escalaMar=()=>propia()?'mar_'+capaSel.esp:'mar';
+const labels=()=>{const E=window.ESCALA,P=escalaMar();
+ return '<div class="barra-mn"><span style="background:'+E.gradiente(P)+'"></span>'+
+  '<i style="left:'+(100*E.fraccion(P,E.dominio(P).limite)).toFixed(1)+'%"></i></div>'+
+  '<div class="cortes-cont">'+E.marcas(P).map(m=>'<span style="left:'+(m.f*100).toFixed(1)+
   '%">'+m.t+'</span>').join('')+'</div>';};
 const aviso=()=>t('Simulación sin mediciones locales en el mar. Las celdas no confirman contaminación en una playa.','Simulation without local sea samples. Cells cannot establish contamination at a beach.','Simulação sem medições locais no mar. As células não confirmam contaminação em praias.');
-const title=()=>t('Manganeso disuelto en el mar','Dissolved manganese at sea','Manganês dissolvido no mar');
+const title=()=>propia()?nombreEsp(capaSel.esp)+' '+t('en el mar','at sea','no mar')+' · '+(capaSel.q===1?t('mediana','median','mediana'):t('percentil 95','95th percentile','percentil 95'))
+ :t('Manganeso disuelto en el mar','Dissolved manganese at sea','Manganês dissolvido no mar');
+const credCapa=()=>propia()?'OpenDrift · HYCOM · Open-Meteo · '+t('conjunto calibrado','calibrated ensemble','conjunto calibrado'):'OpenDrift · '+autor;
+const resol=()=>propia()?'2 × 2 km':'3 × 3 km';
 const proyectado=i=>i>=0&&times[i]>info.pronostico_despues_de;
 const tipo=i=>i<0?t('Sin datos','No data','Sem dados'):proyectado(i)?t('Pronóstico','Forecast','Previsão'):t('Simulación','Simulation','Simulação');
 const ley=()=>'<div class="ocn-scale">'+labels()+'</div>';
@@ -69,9 +107,11 @@ const line=d3.line(), nulos=()=>t('La serie del mar comienza el 26 de noviembre 
 const rasters=new Map(),clipKeys=new WeakMap();
 let nextKey=0;
 const table=Array.from({length:1001},(_,j)=>d3.rgb(color(j/10)));
+puntos.forEach((g,j)=>Object.assign(g,{grid:GRID_ALV,key:'alv|'+j,table,toIdx:n=>n*10+(desfase.get(g)||0),valor:z=>val(z[2])*(razonGrupo[j]||0)}));
+const capa=i=>propia()?propiaEn(i):datos(i);
 function surface(values){
  if(rasters.has(values))return rasters.get(values);
- const off=desfase.get(values)||0;
+ const toIdx=values.toIdx||(n=>n*10+(desfase.get(values)||0)),tab=values.table||table;
  const x0=d3.min(values,c=>c[1])-2,y0=d3.min(values,c=>c[0])-2,x1=d3.max(values,c=>c[1])+3,y1=d3.max(values,c=>c[0])+3;
  const res=16,w=(x1-x0)*res,h=(y1-y0)*res;
  const weights=new Float32Array(w*h),levels=new Float32Array(w*h);
@@ -88,7 +128,7 @@ function surface(values){
  const ctx=canvas.getContext('2d'),out=ctx.createImageData(w,h),data=out.data;
  for(let p=0;p<weights.length;p++){
   const a=weights[p];if(a<.045)continue;
-  const u=Math.min(1,(a-.045)/.86),c=table[Math.max(0,Math.min(1000,Math.round(levels[p]*10/a+off)))];
+  const u=Math.min(1,(a-.045)/.86),c=tab[Math.max(0,Math.min(1000,Math.round(toIdx(levels[p]/a))))];
   data[4*p]=c.r;data[4*p+1]=c.g;data[4*p+2]=c.b;data[4*p+3]=Math.round(246*u*u*(3-2*u))
  }
  ctx.putImageData(out,0,0);
@@ -100,7 +140,7 @@ function leer(q,proy,values,mini=false){
  const node=q.node();
  if(!values.length){q.selectAll('*').remove();return}
  let id=clipKeys.get(node);if(!id){id='mask-mar-'+(++nextKey);clipKeys.set(node,id)}
- const box=surface(values),[x,y]=proy(xy([box.y1,box.x0])),[u,v]=proy(xy([box.y0,box.x1]));
+ const box=surface(values),g=values.grid||GRID_ALV,[x,y]=proy(xy([box.y1,box.x0],g)),[u,v]=proy(xy([box.y0,box.x1],g));
  const mask=q.selectAll('clipPath').data([id]).join('clipPath').attr('id',id);
  const geom=costa.filter(([lon,lat],i)=>!mini||i<3||lat< -31.9&&lat> -35.2||lon>-70.5);
  mask.selectAll('path').data([1]).join('path').attr('clip-rule','evenodd').attr('d','M-100000,-100000H100000V100000H-100000ZM'+geom.map(proy).map(([a,b])=>a.toFixed(2)+','+b.toFixed(2)).join('L')+'Z');
@@ -112,7 +152,7 @@ function leer(q,proy,values,mini=false){
 const llegaMar=D.pluma.findIndex(r=>r.MAR>1.05*D.pluma[0].MAR),espera=()=>t('Según el modelo del río, el primer frente todavía no llega al mar.','According to the river model, the first front has not reached the ocean yet.','Segundo o modelo do rio, a primeira frente ainda não chegou ao mar.');
 function mini(g,k,project,action){
  const a=indice(k),q=g.append('g').attr('class','costa-real hit-label').on('click',action);
- leer(q,p=>project(...p),k<llegaMar?[]:datos(a),true);
+ leer(q,p=>project(...p),!propia()&&k<llegaMar?[]:capa(a),true);
  const [x,y]=project(-71.625,-33.627);
  q.append('circle').attr('cx',x).attr('cy',y).attr('r',12).attr('fill','transparent');
 }
@@ -120,7 +160,7 @@ function resumen(k){
  const j=indice(k),m=j<0||k<llegaMar?null:filas[j];
  for(const e of [$('#clave-mar'),$('#clave-comparacion')]){
  if(!e)continue;
- e.innerHTML='<div><b>'+title()+' · mg/L</b><div class="ocn-cred">OpenDrift · '+autor+'</div></div>'+(m?ley()+'<div><b>'+tipo(cuadrante(j)*3)+' · '+t('Mapa','Map','Mapa')+' '+fecha(times[cuadrante(j)*3])+'</b><div class="ocn-cred">'+t('Vista parcial · Resolución de 3 km','3 km cells · Partial view','Células de 3 km · Vista parcial')+'</div></div>':'<small>'+espera()+'</small>')+'<button type="button" class="ocn-ir">'+t('Ver toda la costa ↗','View full coast ↗','Ver toda a costa ↗')+'</button>';
+ e.innerHTML='<div><b>'+title()+' · mg/L</b><div class="ocn-cred">'+credCapa()+'</div></div>'+(m?ley()+'<div><b>'+(propia()?t('Simulación','Simulation','Simulação'):tipo(cuadrante(j)*3))+' · '+t('Mapa','Map','Mapa')+' '+fecha(times[propia()?j:cuadrante(j)*3])+'</b><div class="ocn-cred">'+(propia()?t('Celdas de 2 km','2 km cells','Células de 2 km'):t('Vista parcial · Resolución de 3 km','3 km cells · Partial view','Células de 3 km · Vista parcial'))+'</div></div>':'<small>'+espera()+'</small>')+'<button type="button" class="ocn-ir">'+t('Ver toda la costa ↗','View full coast ↗','Ver toda a costa ↗')+'</button>';
  e.querySelector('button').onclick=()=>window.mostrarZona('PAC')
  }
 }
@@ -249,18 +289,20 @@ function construir(el){
  const $=s=>el.querySelector(s)||host?.querySelector(s);
  const frameIndex=()=>home?(global<llegaMar?-1:indice(global)):i;
  el.innerHTML=`
- <div class="ocn-head"><div><h2>${t('Del Maipo al Pacífico','From the Maipo to the Pacific','Do Maipo ao Pacífico')}</h2><div class="ocn-cred">${t('Análisis oceánico de','Ocean analysis by','Análise oceânica de')} ${autor} · OpenDrift</div></div>
+ <div class="ocn-head"><div><h2>${t('Del Maipo al Pacífico','From the Maipo to the Pacific','Do Maipo ao Pacífico')}</h2><div class="ocn-cred">${MAR?t('Deriva propia (OpenDrift · HYCOM · Open-Meteo) y, como contraste, análisis oceánico de','Own drift (OpenDrift · HYCOM · Open-Meteo) and, for comparison, ocean analysis by','Deriva própria (OpenDrift · HYCOM · Open-Meteo) e, como contraste, análise oceânica de')+' '+autor:t('Análisis oceánico de','Ocean analysis by','Análise oceânica de')+' '+autor+' · OpenDrift'}</div></div>
  <div class="ocn-controls"><button class="ocn-start" type="button">‹</button><button class="ocn-play" type="button">▶︎</button><button class="ocn-next" type="button">›</button><span class="ocn-time"></span><button class="ocn-reset" type="button">${t('Hora del río','River time','Hora do rio')}</button></div></div>
  <div class="ocn-timebar"><input type="range" min="0" max="${filas.length-1}" step="1" aria-label="${t('Hora del análisis marino','Ocean model time','Hora do modelo marinho')}"><div><span>26 ${t('nov','Nov','nov')}</span><span>5 ${t('dic','Dec','dez')}</span><span>14 ${t('dic','Dec','dez')}</span><span>22 ${t('dic','Dec','dez')}</span><span>31 ${t('dic','Dec','dez')}</span></div></div>
  <div class="ocn-grid"><div class="ocn-pane">
  <div class="ocn-map"><svg class="ocn-svg" role="img" aria-label="${title()}"></svg>
- <div class="ocn-mapkey"><b>${title()} (mg/L)</b>${ley()}<div class="ocn-hour"></div></div>
+ <div class="ocn-mapkey"><b class="ocn-titulo">${title()} (mg/L)</b><div class="ocn-ley">${ley()}</div><div class="ocn-hour"></div></div>
+ ${MAR?`<div class="ocn-capas"><select class="ocn-fuente" aria-label="${t('Fuente de la deriva','Drift source','Fonte da deriva')}"><option value="propia">${t('Nuestra deriva','Our drift','Nossa deriva')}</option><option value="alvarez">${t('Álvarez (contraste)','Álvarez (comparison)','Álvarez (contraste)')}</option></select><select class="ocn-esp" aria-label="${t('Especie','Species','Espécie')}">${ESPS.map(e=>`<option value="${e}">${nombreEsp(e)}</option>`).join('')}</select><select class="ocn-q" aria-label="${t('Percentil','Percentile','Percentil')}"><option value="1">${t('Mediana','Median','Mediana')}</option><option value="2">${t('Percentil 95','95th percentile','Percentil 95')}</option></select></div>`:''}
  <div class="ocn-modes"><button data-zoom="coast">${t('Costa','Coast','Costa')}</button><button data-zoom="fit">${t('Deriva','Drift','Deriva')}</button><button data-zoom="mouth">Llolleo</button></div>
  <div class="ocn-more"><button data-zoom="+">+</button><button data-zoom="−">−</button></div>
  <div class="ocn-foot">© OpenStreetMap · OpenFreeMap · Mapzen</div><div class="ocn-pop" hidden></div>
  </div><div class="ocn-notice"></div>
  </div><aside class="ocn-data">
  <div class="ocn-label">${t('Balance de manganeso','Manganese balance','Balanço de manganês')} <strong class="ocn-type"></strong></div>
+ <div class="ocn-cred ocn-fuente-bal" hidden>${t('Del estudio de Álvarez; el mapa muestra nuestra deriva','From the Álvarez study; the map shows our drift','Do estudo de Álvarez; o mapa mostra nossa deriva')}</div>
  <div class="ocn-kpis"></div>
  <div class="ocn-key"><b>${t('Disuelto','Dissolved','Dissolvido')}</b><b>${t('Hundido','Settled','Depositado')}</b><span>${t('Toneladas','Tonnes','Toneladas')}</span></div>
  <svg class="ocn-chart"></svg><p class="ocn-rango"></p><p class="ocn-extra"></p></aside></div>
@@ -270,6 +312,12 @@ function construir(el){
  <p>${t('Jorge Álvarez Ossandón también simuló la mezcla con agua de mar mediante PHREEQC. El hierro y el aluminio tienden a precipitar y parte del cobre deja de estar disuelta. El mapa muestra solo manganeso disuelto.','Jorge Álvarez Ossandón also modeled seawater mixing with PHREEQC. Iron and aluminum tend to precipitate, and some copper leaves solution. The map displays only dissolved manganese.','Jorge Álvarez Ossandón também simulou a mistura com a água do mar no PHREEQC. Ferro e alumínio tendem a precipitar, e parte do cobre sai da solução. O mapa mostra apenas manganês dissolvido.')}</p>
  <a href="${info.fuente}" target="_blank" rel="noopener">GitHub · @jaossandon ↗</a> · <a href="https://jaossandon.github.io/geociencias-sig/derrame-mapocho-oceano/web/informe.html" target="_blank" rel="noopener">${t('Informe original','Original report','Relatório original')} ↗</a> · <button class="ocn-csv">${t('Descargar balance','Download balance','Baixar balanço')} ↓</button></details>`;
  const root=$('.ocn-map'),svg=d3.select($('.ocn-svg')),panel=$('.ocn-pop'),timeline=chart($('.ocn-chart'));
+ const selF=$('.ocn-fuente'),selE=$('.ocn-esp'),selQ=$('.ocn-q');
+ if(selF){selF.value=capaSel.fuente;selE.value=capaSel.esp;selQ.value=String(capaSel.q);
+  const cambio=()=>{capaSel.fuente=selF.value;capaSel.esp=selE.value;capaSel.q=+selQ.value;
+   for(const a of controles)a.update(true);resumen(global);
+   document.querySelectorAll('[data-zona=mar]').forEach(e=>tarjeta(e,global))};
+  selF.onchange=selE.onchange=selQ.onchange=cambio}
  const plus=$('.ocn-next'),prev=$('.ocn-start'),play=$('.ocn-play'),slider=$('input');
  plus.title=t('Avanzar tres horas','Forward three hours','Avançar três horas');prev.title=t('Retroceder tres horas','Back three hours','Voltar três horas');
  plus.setAttribute('aria-label',plus.title);prev.setAttribute('aria-label',prev.title);
@@ -283,11 +331,11 @@ function construir(el){
  function draw(frame=false){
   const i=frameIndex();
   if(!root.clientWidth)return;
-  const values=datos(i),malla=cuadrante(i);
+  const values=capa(i),malla=values.key||capaSel.fuente+'|vacío';
   if(!frame&&prevFrame===malla&&w===root.clientWidth&&h===root.clientHeight)return;
   prevFrame=malla;w=root.clientWidth;h=root.clientHeight;svg.attr('viewBox','0 0 '+w+' '+h);
   const toKm=([u,v])=>[(u+71.625)*93,-(v+33.627)*111.32];
-  let bounds=mode==='coast'?[[-154,-430],[83,163]]:mode==='mouth'?[[-29,-23],[20,22]]:[[-40,-40],[26,39],...values.map(c=>toKm(xy(c)))];
+  let bounds=mode==='coast'?[[-154,-430],[83,163]]:mode==='mouth'?[[-29,-23],[20,22]]:[[-40,-40],[26,39],...values.map(c=>toKm(xy(c,values.grid)))];
   const [l,r]=d3.extent(bounds,p=>p[0]),[up,down]=d3.extent(bounds,p=>p[1]);
   const top=w>550?37:93,pad=w>550?45:27;
   const factor=Math.min((w-2*pad)/(r-l),(h-top-36)/(down-up))*zoom;
@@ -320,14 +368,15 @@ function construir(el){
  function pick(e){
   const i=frameIndex();
   const [px,py]=d3.pointer(e,svg.node());let found=null,best=Infinity;
-  for(const z of datos(i)){
-   const [a,b]=xy(z),[x,y]=projection([a+info.dlon/2,b+info.dlat/2]),[u,v]=projection([a,b]),dist=Math.max(Math.abs(x-px),Math.abs(y-py));
+  const vals=capa(i),g=vals.grid||GRID_ALV;
+  for(const z of vals){
+   const [a,b]=xy(z,g),[x,y]=projection([a+g.dlon/2,b+g.dlat/2]),[u,v]=projection([a,b]),dist=Math.max(Math.abs(x-px),Math.abs(y-py));
    if(dist<Math.max(6,Math.abs(u-x)+1,Math.abs(v-y)+1)&&dist<best){best=dist;found=z}
   }
   if(!found){panel.hidden=true;return}
-  const [a,b]=xy(found);
-  const vm=val(found[2])*(razonGrupo[cuadrante(i)]||0);
-  panel.textContent='≈ '+f(vm,vm<.01?4:3)+' mg/L · '+f(-b-info.dlat/2,2)+'° S · '+f(-a-info.dlon/2,2)+'° W';
+  const [a,b]=xy(found,g);
+  const vm=vals.valor?vals.valor(found):val(found[2])*(razonGrupo[cuadrante(i)]||0);
+  panel.textContent='≈ '+f(vm,vm<1e-3?6:vm<.01?4:vm<10?3:0)+' mg/L · '+f(-b-g.dlat/2,2)+'° S · '+f(-a-g.dlon/2,2)+'° W';
   panel.hidden=false;panel.style.left=Math.max(5,Math.min(w-panel.offsetWidth-6,px+10))+'px';panel.style.top=(py<93?py+15:py-43)+'px'
  }
  svg.on('pointermove',e=>{if(!e.buttons)pick(e)}).on('click',pick).on('pointerleave',()=>panel.hidden=true);
@@ -353,12 +402,17 @@ function construir(el){
    root.after(group);group.append(controls,bar);
  }
  const ob=new ResizeObserver(()=>{if(root.clientWidth)draw(true)});ob.observe(root);
- function update(){
-  const i=frameIndex(),a=filas[i],empty=!a;if(!home)cronica(el, a?.hora||D.pluma[global].t,true);
+ function update(forzar=false){
+  const i=frameIndex(),a=filas[i],empty=!a;
+  $('.ocn-titulo').textContent=title()+' (mg/L)';$('.ocn-ley').innerHTML=ley();
+  if(selF){selF.value=capaSel.fuente;selE.value=capaSel.esp;selQ.value=String(capaSel.q);selE.disabled=selQ.disabled=!propia()}
+  const fb=$('.ocn-fuente-bal');if(fb)fb.hidden=!propia();if(!home)cronica(el, a?.hora||D.pluma[global].t,true);
   slider.value=Math.max(0,i);prev.disabled=i<=0;plus.disabled=i>=filas.length-1;
   $('.ocn-time').textContent=!a?'—':fecha(a.hora);
   $('.ocn-type').textContent=tipo(i);$('.ocn-type').classList.toggle('future',proyectado(i));
-  $('.ocn-hour').textContent=empty?(home?t('El frente aún no llega a Llolleo','The front has not reached Llolleo yet','A frente ainda não chegou a Llolleo'):nulos()):t('Última grilla','Latest grid','Última grade')+' · '+fecha(times[cuadrante(i)*3])+' · 3 × 3 km';
+  const vp=propia()?capa(i):null;
+  $('.ocn-hour').textContent=propia()?(vp.t_h==null?t('Nuestra deriva cubre hasta el ','Our drift runs through ','Nossa deriva vai até ')+finMar()+t(' (último forzado disponible)',' (latest forcing available)',' (último forçante disponível)'):t('Mapa cada 3 h','Map every 3 h','Mapa a cada 3 h')+' · '+fecha(new Date(t0Mar+vp.t_h*36e5).toISOString().slice(0,16))+' · '+resol())
+   :empty?(home?t('El frente aún no llega a Llolleo','The front has not reached Llolleo yet','A frente ainda não chegou a Llolleo'):nulos()):t('Última grilla','Latest grid','Última grade')+' · '+fecha(times[cuadrante(i)*3])+' · 3 × 3 km';
   if(home)document.querySelector('#ley-movil-mar .ocn-hour').textContent=$('.ocn-hour').textContent;
   const data=[[t('Llegó al mar','Reached the ocean','Chegou ao mar'),a?.masa_entrada_t],[t('Sigue disuelto','Still dissolved','Segue dissolvido'),a?.disuelto_t],[t('Óxidos en suspensión','Suspended oxides','Óxidos em suspensão'),a?.oxidos_t],[t('Se hundió','Settled','Afundou'),a?.fondo_t]];
   $('.ocn-kpis').innerHTML=data.map(([l,v])=>'<div><span>'+l+'</span><b>'+f(v,v>0&&v<1?2:1)+' <small>t</small></b></div>').join('');
@@ -366,7 +420,7 @@ function construir(el){
   $('.ocn-rango').textContent=!a?(home?t('El modelo fluvial aún no registra la llegada del derrame a Llolleo.','The river model has yet to show the spill reaching Llolleo.','O modelo fluvial ainda não indica a chegada do derramamento a Llolleo.'):nulos()):t('La franja muestra el rango del manganeso disuelto (percentiles 5 a 95).','The band shows dissolved manganese between the 5th and 95th percentiles.','A faixa indica o manganês dissolvido entre os percentis 5 e 95.')+' '+f(a.disuelto_p5_t)+' – '+f(a.disuelto_p95_t)+' t.';
   $('.ocn-extra').innerHTML=!a?'':t('El 90 % de las partículas se encuentra a menos de ','90% of particles are within ','90% das partículas estão a menos de ')+'<b>'+f(a.dist_p90_km,0)+' km</b>'+t(' de la desembocadura.',' of the river mouth.',' da foz.')+' <b>'+f(a.area_sobre_0_01_km2,0)+' km²</b> '+t('con más de 0,01 mg/L en la malla de 3 km.','above 0.01 mg/L on the 3 km grid.','acima de 0,01 mg/L na grade de 3 km.');
   $('.ocn-notice').textContent=empty?nulos():aviso()+' '+t('Este estudio calcula que el primer frente tarda unas 31 horas en llegar al mar. El modelo del río de este tablero calcula unas 45 horas.','This study estimates that the first front takes about 31 hours to reach the ocean. The river model in this dashboard estimates about 45 hours.','Este estudo calcula que a primeira frente leva cerca de 31 horas para chegar ao mar. O modelo do rio deste painel calcula cerca de 45 horas.');
-  timeline(i);draw()
+  timeline(i);draw(forzar)
  }
  return {update,play,el,stop:()=>ob.disconnect()}
 }

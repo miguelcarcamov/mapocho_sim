@@ -14,7 +14,8 @@ import ponderar as PM  # noqa: E402
 class EvFalso:
     def __init__(self, k=(0.0, 0.0), H=(5.0, 5.0)):
         self.cfg = dict(mar_deriva=dict(espesor_m=list(H), semilla=1, nota="prueba",
-                                        remocion_dia={e: list(k) for e in ("mn", "cu", "so4")}),
+                                        remocion_dia={e: list(k) for e in ("mn", "cu", "so4")},
+                                        umbral_mg_L={e: 1e-6 for e in ("mn", "cu", "so4")}),
                         otros_metales=dict(simulables=[]))
 
     def otros_metales(self):
@@ -48,14 +49,32 @@ def test_conserva_la_masa(tmp_path, monkeypatch):
     PM.guardar_flujo(t_h, {"mn": f, "cu": f, "so4": f}, 0, tmp_path / "flujo.npz")
     out = PM.ponderar(EvFalso(), flujo=tmp_path / "flujo.npz", salida=tmp_path / "campos.json", mapas_cada_h=1)
     m = out["especies"]["mn"]["mapas"][6]               # hora 6: los dos bloques ya salieron
+    assert m["t_h"] == 6.0
+    n = out["niveles_por_decada"]
     dlat, dlon = 0.02 * 111e3, 0.02 * 111e3
     masa = 0.0
-    for c, _p05, p50, _p95 in m["celdas"]:
-        lat = lats[c // len(lons)]
-        masa += p50 * 1e-3 * (dlat * dlon * np.cos(np.radians(lat))) * 5.0
+    c = np.array(m["c"]).reshape(-1, 3)                 # [celda, nivel p50, nivel p95]
+    for cel, n50, _n95 in c:
+        lat = lats[cel // len(lons)]
+        masa += 10 ** (n50 / n) * 1e-3 * (dlat * dlon * np.cos(np.radians(lat))) * 5.0
     # masa soltada por bloque = ∫ flujo en las horas del bloque (gradient: medio paso en los extremos)
     esperado = PM.masa_por_bloque(t_h, f[:, :1], 3, 2).sum()
-    assert masa == pytest.approx(esperado, rel=2e-3)    # 3 cifras significativas en el JSON
+    # niveles de 1/20 de década: cada celda queda a ±6 % (10^(1/40) − 1)
+    assert masa == pytest.approx(esperado, rel=0.06)
+
+
+def test_mapas_cada_3_h_y_umbral(tmp_path, monkeypatch):
+    respuesta(tmp_path)
+    monkeypatch.setattr(PM, "RESPUESTAS", tmp_path)
+    t_h = np.arange(0, 7, 0.5)
+    f = np.ones((len(t_h), 3))
+    PM.guardar_flujo(t_h, {"mn": f, "cu": f, "so4": f}, 0, tmp_path / "flujo.npz")
+    ev = EvFalso()
+    out = PM.ponderar(ev, flujo=tmp_path / "flujo.npz", salida=tmp_path / "a.json")
+    assert [m["t_h"] for m in out["especies"]["mn"]["mapas"]] == [0.0, 3.0, 6.0]
+    ev.cfg["mar_deriva"]["umbral_mg_L"]["mn"] = 1e3         # nada lo supera: mapas vacíos
+    out = PM.ponderar(ev, flujo=tmp_path / "flujo.npz", salida=tmp_path / "b.json")
+    assert all(not m["c"] for m in out["especies"]["mn"]["mapas"])
 
 
 def test_remocion_reduce_con_la_edad(tmp_path, monkeypatch):

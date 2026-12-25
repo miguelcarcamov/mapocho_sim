@@ -3,8 +3,12 @@
 Corrientes: HYCOM ESPC-D-V02, global 1/12°, una foto diaria a las 12 UTC (data.hycom.org, «freely available»).
 El archivo de cada día pesa ~3 GB por variable, pero está en netCDF3 sin comprimir: se lee la cabecera y se
 piden por rango HTTP solo las filas de latitud del dominio en la capa superficial (~0,3 MB por variable y día).
-No pide cuenta. Limitación: una foto diaria, sin marea; Copernicus Marine (horario, con marea) se sumará como
-segundo forzado.
+No pide cuenta. Limitación: una foto diaria, sin marea ni deriva de Stokes.
+
+Corrientes, segundo forzado: Mercator SMOC (Copernicus Marine, doi:10.48670/moi-00017) tal como lo sirve la API
+Marine de Open-Meteo, sin cuenta. Horario, 1/12°, y suma corriente media + deriva de Stokes + marea («Eulerian,
+Waves and Tides»). Es el forzado del estudio de Álvarez, así que permite separar el efecto de las corrientes del
+de nuestros supuestos de deriva.
 
 Viento a 10 m: Open-Meteo (CC BY 4.0), horario, en una grilla de puntos del dominio. Los días con reanálisis
 (archive-api, ERA5) salen de ahí; los últimos, que el reanálisis aún no cubre, del pronóstico con días pasados.
@@ -20,6 +24,8 @@ import datetime as dt
 import json
 import struct
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -35,6 +41,8 @@ INICIO = "2026-11-24"
 HYCOM = ("https://data.hycom.org/datasets/ESPC-D-V02/data/daily_netcdf/{a}/"
          "US058GCOM-OPSnce.espc-d-031-hycom_fcst_glby008_{d}12_M0000_{v}3z.nc")
 PASO_VIENTO = 0.25   # grados
+MARINE = "https://marine-api.open-meteo.com/v1/marine"
+PASO_SMOC = 1 / 12   # grados; la malla de SMOC está corrida 1/24° respecto de los grados enteros
 
 
 # ------------------------------------------------------------------ netCDF3 por rangos
@@ -229,6 +237,63 @@ def descargar_viento(desde, hasta):
             print(f"  viento {dia}: {nombre}")
 
 
+# ------------------------------------------------------------------ SMOC (Open-Meteo Marine)
+def puntos_smoc():
+    eje = lambda a, b: np.arange(np.ceil((a - PASO_SMOC / 2) / PASO_SMOC) * PASO_SMOC + PASO_SMOC / 2, b + 1e-9, PASO_SMOC)
+    return eje(*DOMINIO["lat"]), eje(*DOMINIO["lon"])
+
+
+def descargar_smoc(desde, hasta, tanda=100):
+    """u y v horarias (m/s, hacia donde va la corriente). cell_selection=sea: un punto en tierra toma la celda de
+    mar más cercana, que es el relleno costero que HYCOM necesita aparte."""
+    d = CACHE / "smoc"
+    d.mkdir(parents=True, exist_ok=True)
+    faltan = [desde + dt.timedelta(days=k) for k in range((hasta - desde).days + 1)
+              if not (d / f"{desde + dt.timedelta(days=k):%Y%m%d}.npz").exists()]
+    if not faltan:
+        return
+    lats, lons = puntos_smoc()
+    la, lo = (x.ravel() for x in np.meshgrid(lats, lons, indexing="ij"))
+    res = []
+    for k in range(0, len(la), tanda):
+        q = (f"{MARINE}?latitude={','.join(f'{x:.4f}' for x in la[k:k + tanda])}"
+             f"&longitude={','.join(f'{x:.4f}' for x in lo[k:k + tanda])}"
+             f"&hourly=ocean_current_velocity,ocean_current_direction&wind_speed_unit=ms&timezone=GMT"
+             f"&cell_selection=sea&start_date={faltan[0]}&end_date={faltan[-1]}")
+        for intento in range(8):     # la API gratuita limita las llamadas por minuto (cada punto cuenta)
+            try:
+                with urllib.request.urlopen(urllib.request.Request(q, headers=UA), timeout=300) as r:
+                    x = json.loads(r.read())
+                break
+            except urllib.error.HTTPError as e:
+                if e.code != 429 or intento == 7:
+                    raise
+                print(f"  SMOC: límite por minuto de Open-Meteo, espero ({k}/{len(la)} puntos)")
+                time.sleep(65)
+        res += x if isinstance(x, list) else [x]
+    assert res[0]["hourly_units"]["ocean_current_velocity"] == "m/s"
+    horas = res[0]["hourly"]["time"]
+    forma = (len(horas), len(lats), len(lons))
+    vel = np.array([x["hourly"]["ocean_current_velocity"] for x in res], float).T.reshape(forma)
+    dirn = np.array([x["hourly"]["ocean_current_direction"] for x in res], float).T.reshape(forma)
+    u, v = vel * np.sin(np.radians(dirn)), vel * np.cos(np.radians(dirn))    # dirección oceanográfica: hacia
+    celdas = len({(x["latitude"], x["longitude"]) for x in res})
+    malos = ~np.isfinite(u).all(axis=0)
+    if malos.any():       # celdas sin dato en todo el período (p. ej. una celda de mar sin corriente): vecina
+        from scipy import ndimage
+        _, (jj, ii) = ndimage.distance_transform_edt(malos, return_indices=True)
+        u, v = u[:, jj, ii], v[:, jj, ii]
+        print(f"  SMOC: {malos.sum()} de {malos.size} puntos sin dato, rellenos con la celda vecina")
+    for dia in faltan:
+        ks = [k for k, h in enumerate(horas) if h.startswith(f"{dia}") and np.isfinite(u[k]).all()]
+        if len(ks) < 24:
+            continue
+        np.savez_compressed(d / f"{dia:%Y%m%d}.npz", u=u[ks].astype(np.float32), v=v[ks].astype(np.float32),
+                            lat=lats, lon=lons, horas=np.array([horas[k] for k in ks]),
+                            fuente="Mercator SMOC vía Open-Meteo Marine (corriente + Stokes + marea)")
+        print(f"  SMOC {dia}: {u.shape[1:]}, {celdas} celdas de mar distintas")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--desde", default=INICIO)
@@ -239,6 +304,8 @@ def main():
     print(f"Forzado del {desde} al {hasta}, dominio {DOMINIO}")
     print("Corrientes (HYCOM ESPC-D-V02, una foto diaria a las 12 UTC)")
     descargar_hycom(desde, hasta)
+    print("Corrientes (Mercator SMOC vía Open-Meteo Marine, horario)")
+    descargar_smoc(desde, hasta)
     print("Viento a 10 m (Open-Meteo)")
     descargar_viento(desde, hasta)
 
