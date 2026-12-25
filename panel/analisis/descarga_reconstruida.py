@@ -62,7 +62,8 @@ def exportar(ruta: Path, destino: Path = DATOS):
     salida = dict(
         procedencia=dict(rama='fuente-inversa', archivo='data/experimentos/inversa_mn_cu_so4_agua.json',
                          calibracion=d['referencia'], miembros=ens['miembros'], lam=d['elegida']['lam'],
-                         criterio=d['motivo'], bloque_h=d['bloque_h'],
+                         criterio=d['motivo'], bloque_h=d['bloque_h'], incognitas=len(d['escala']),
+                         series=len(d['elegida']['sigmas']), lambda_propio=len(ens['lambda_propio']),
                          menos_log_l=dict(reconstruida=d['elegida']['menos_log_l'], calibrada=con['miembro']['menos_log_l'],
                                           informada=con['informada']['menos_log_l']),
                          nota='Mediana y percentiles 5 y 95 de 200 simulaciones del posterior. Los rangos por período suman '
@@ -77,6 +78,9 @@ def cargar(db):
     d = json.loads(DATOS.read_text(encoding='utf-8'))
     db['descarga_reconstruida'] = d['bloques']
     db['descarga_reconstruida_resumen'] = d['resumen']
+    pr = d['procedencia']
+    db['descarga_reconstruida_procedencia'] = [dict({k: v for k, v in pr.items() if k != 'menos_log_l'},
+                                                    **{f'menos_log_l_{k}': v for k, v in pr['menos_log_l'].items()})]
 
 
 if __name__ == '__main__':
