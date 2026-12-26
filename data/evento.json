@@ -598,6 +598,7 @@
    }
   ]
  },
+ "corte_descarga": {"inicio": "2026-12-05T14:00", "nota": "Con el parámetro fin_descarga_h (RIOSIM_CORTE=1), el bloque del balance que empieza a esta hora se detiene antes de su fin, con el mismo volumen, y el residual parte en el corte. Túnel Ortiga midió 13 mg/L de Mn el 6-12 a las 08:20, cuando el bloque, repartido parejo, da 223 en el modelo.", "fuente": "https://github.com/miguelcarcamov/mapocho_sim/issues/86"},
  "residual": {
   "desde": "2026-12-07T14:00",
   "nota": "Después de que el titular informa detenida la descarga (06-12 20:00), el río sigue con Mn de 4 a 36 mg/L en Túnel Ortiga, más de lo que explican las descargas informadas (0–26 L/s). Se representa con una fuente residual de agua neutralizada que decae exponencialmente; puede ser descarga no informada (filtraciones) o removilización de Mn depositado en el cauce: con estos datos no se distinguen."

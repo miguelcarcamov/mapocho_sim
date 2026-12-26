@@ -6,6 +6,8 @@
     RIOSIM_K_ABAJO=1 python scripts/calibrar_nautilus.py        # + pérdida de Mn propia desde Junta Molina al mar (#9)
     RIOSIM_DGA_LAB=1 python scripts/calibrar_nautilus.py      # + muestras del laboratorio de la DGA
     RIOSIM_PENDIENTE=1 python scripts/calibrar_nautilus.py    # + cociente de pendientes SO4/Mn por punto (#46)
+    RIOSIM_CORTE=1 python scripts/calibrar_nautilus.py        # + hora de corte de la descarga del 5-12, residual desde ahí (#86)
+    RIOSIM_CANALES=1 python scripts/calibrar_nautilus.py      # + Mn del laboratorio DGA en bocatomas de canales (#86)
     RIOSIM_SALIDA=/ruta/x.json ...                         # otro archivo de salida (experimentos)
 
 Qué cambia respecto de scripts/calibrar.py
@@ -38,6 +40,15 @@ Laboratorio de la DGA (RIOSIM_DGA_LAB=1): las muestras de data/dga_laboratorio e
 de Yerba Loca y en Los Almendros entran como series propias (Mn, Cu y sulfato, este último solo antes de
 la fase ácida), con su σ aparte: son de otro laboratorio que el de la empresa. Los resultados bajo el
 límite de detección se omiten. Las de canales no entran (no hay caudal) y sirven para validar.
+
+Corte de la descarga (RIOSIM_CORTE=1, #86): el balance diario reparte 584 L/s parejo del 5-12 14:00 al 6-12 14:00,
+pero Túnel Ortiga midió 13 mg/L de Mn el 6-12 a las 08:20 (el modelo, 223) y el Mn de conductividad en Los
+Almendros cae desde las 10:00 del 6-12. `fin_descarga_h` es la hora, desde el 5-12 14:00, en que esa descarga se
+detiene, con el volumen del balance conservado. El residual parte en el corte, y no el 7-12 14:00 (antes quedaba un
+hueco sin fuente), con factores diarios también para los bloques del 5 y el 6-12.
+
+Canales DGA (RIOSIM_CANALES=1, #86): el Mn total de las bocatomas de nueve canales del Mapocho (7 y 9-12), con una σ
+común. Cada día cuenta una vez. Las Mercedes y Las Manresas quedan fuera (#70).
 """
 from __future__ import annotations
 
@@ -66,6 +77,9 @@ RESIDUAL_M = tuple(float(x) for x in os.environ.get("RIOSIM_RESIDUAL_M", "0.1:10
 DGA_LAB = os.environ.get("RIOSIM_DGA_LAB", "0") == "1"
 K_ABAJO = os.environ.get("RIOSIM_K_ABAJO", "0") == "1"
 PENDIENTE = os.environ.get("RIOSIM_PENDIENTE", "0") == "1"
+CORTE = os.environ.get("RIOSIM_CORTE", "0") == "1"
+CANALES = os.environ.get("RIOSIM_CANALES", "0") == "1"
+RANGO_CORTE_H = (6.0, 24.0)   # desde el 5-12 14:00: entre las 20:00 del 5-12 y el fin del bloque (6-12 14:00)
 SIN_PRENSA = {x for x in os.environ.get("RIOSIM_SIN_PRENSA", "").split(",") if x}
 N_VIVOS = int(os.environ.get("RIOSIM_VIVOS", 1500))        # puntos vivos de nautilus
 LOTE_NAUT = int(os.environ.get("RIOSIM_LOTE", 400))        # evaluaciones por llamada (se reparten entre núcleos)
@@ -74,7 +88,8 @@ N_EF = int(os.environ.get("RIOSIM_NEF", 2000))             # tamaño efectivo de
 # nautilus usa 0.01; con 0.05 la log Z cambia menos de 0.05 y E1 se ahorraba ~1/3 de las llamadas
 # (log Z ya no se movía de +390.38 entre f_live 0.05 y el final, con N_eff >> 2000).
 F_LIVE = float(os.environ.get("RIOSIM_FLIVE", 0.05))
-DIAS_RESIDUAL = [f"{d:02d}" for d in range(7, 18)]          # bloques del balance: 07-12 14:00 … 18-12 14:00
+# bloques del balance: 07-12 14:00 … 18-12 14:00; con el corte, el residual parte antes y suma los del 5 y el 6-12
+DIAS_RESIDUAL = [f"{d:02d}" for d in range(5 if CORTE else 7, 18)]
 
 
 def rangos_extra(ev):
@@ -85,6 +100,8 @@ def rangos_extra(ev):
             r[f"residual_m{d}"] = dict(min=RESIDUAL_M[0], max=RESIDUAL_M[1], log=True, nombre=f"Factor del residual, 24 h desde el {d}-12 14:00")
     if ABAJO and "Q_arr" not in ev.cfg["rangos"]:   # evento.json ya lo trae con el rango de la DGA en La Montosa
         r["Q_arr"] = dict(min=0.3, max=5.0, log=True, nombre="Caudal del estero Arrayán (m³/s)")
+    if CORTE:
+        r["fin_descarga_h"] = dict(min=RANGO_CORTE_H[0], max=RANGO_CORTE_H[1], nombre="Corte de la descarga del 5-12 (h desde las 14:00)")
     if K_ABAJO:   # mismo prior que k_mn, que incluye la pérdida nula (el supuesto de geociencias-sig)
         r["k_mn_abajo"] = dict(ev.cfg["rangos"]["k_mn"], nombre="Pérdida de Mn desde Junta Molina al mar (1/h)")
     return r
@@ -101,12 +118,13 @@ class Problema:
         # las series, armadas una vez (riosim/observaciones.py): las mismas que GLUE, más el laboratorio DGA
         # y la prensa si se piden; las de puntos sin puntaje o excluidos no se calculan
         self.obs = O.armar(ev, especies=tuple(C.PESOS), excluir=C.EXCLUIR, carga=C.PESO_CARGA > 0, dga_lab=DGA_LAB,
-                           prensa=ABAJO, sin_prensa=SIN_PRENSA, solo_objetivo=True, raiz=RAIZ, pendiente=PENDIENTE)
+                           prensa=ABAJO, sin_prensa=SIN_PRENSA, solo_objetivo=True, raiz=RAIZ, pendiente=PENDIENTE,
+                           canales=CANALES)
         self.puntos, self.hasta = self.obs.puntos, self.obs.hasta
         self.prensa = next(([(j, h0, h1, v, pid, fecha) for (j, h0, h1, pid, fecha), v in zip(s.filas, s.v)]
                             for s in self.obs.series if s.tipo == "prensa"), [])
         for s in self.obs.series:
-            if s.nombre.endswith("·DGA"):
+            if s.nombre.endswith("·DGA") and not s.nombre.startswith("mn|canal "):
                 print(f"  DGA laboratorio {s.nombre.split('|')[0]} en {s.nombre.split('|')[1][:-4]}: {len(s.v)} muestras")
         for s in self.obs.series:
             if s.tipo == "pendiente":
@@ -207,7 +225,7 @@ def main():
     ev.cfg["rangos"] = {**ev.cfg["rangos"], **rangos_extra(ev)}   # para el resumen de parámetros de salidas()
     meta = dict(objetivo=dict(verosimilitud="log-normal, σ por serie integrada con prior de Jeffreys; n = días con muestra",
                               abajo=ABAJO, residual_dias=RESIDUAL_DIAS, residual_m=list(RESIDUAL_M), k_abajo=K_ABAJO, pendiente=PENDIENTE,
-                              dga_lab=DGA_LAB, sin_prensa=sorted(SIN_PRENSA),
+                              dga_lab=DGA_LAB, sin_prensa=sorted(SIN_PRENSA), corte=CORTE, canales=CANALES,
                               excluidos=sorted(C.EXCLUIR), n_vivos=N_VIVOS, f_live=F_LIVE, n_ef=N_EF),
                 metodo="Muestreo anidado (nautilus); log L = −Σ_j (n_j/2)·log(media de e² en la serie j), e = log10(modelo/medido)",
                 semilla=C.SEMILLA, n_ronda=len(w), puntaje_mediana_ronda1=None)

@@ -44,6 +44,11 @@ HORAS_MUESTREO = ("08:00", "18:00")   # prensa sin hora: ventana de terreno
 UMBRAL_PENDIENTE = 0.5            # mg/L de Mn: bajo esto el SO4 lo fija el fondo y no el derrame
 REF_PENDIENTE = "SF-VTO"          # primer punto bajo la descarga: la pendiente que trae el efluente
 N_BOOTSTRAP = 400
+# Bocatomas de canales con laboratorio DGA (#86): nombre en el informe → nombre en el catastro CNR (km del cauce).
+# Las Mercedes y Las Manresas quedan fuera: no parecen agua del río en la bocatoma (#70).
+CANALES_DGA = {"esperanza alto": "Esperanza Alto", "esperanza bajo": "Esperanza Bajo", "bombilla": "Bombilla",
+               "tuc castillo": "TUC Castillo y Santa Cruz", "san josé": "San José Dos", "lo aguirre": "Lo Aguirre",
+               "paico": "El Paico", "san miguel": "San Miguel", "romero": "Romero"}
 SITIOS_DGA = {"antes de estero yerba loca": "SF-AYL", "antes estero yerba loca": "SF-AYL",
               "antes junta estero yerba loca": "SF-AYL", "los almendros": "DGA-LA"}
 
@@ -159,6 +164,42 @@ def series_dga_lab(ev, especies, puntos, raiz):
     return out
 
 
+def series_canales_dga(ev, puntos, raiz):
+    """Mn total del laboratorio DGA en bocatomas de canales del Mapocho (7 y 9-12), una serie por canal con una
+    σ común (grupo «mn|canales·DGA»). Agrega a `puntos` un punto por canal, en su km del cauce. Los canales de un
+    mismo día comparten el error del modelo, así que cada día cuenta una vez: un canal pesa 1/(canales del día)."""
+    import json
+    red = json.loads((Path(raiz) / "panel/analisis/data/red_cnr.json").read_text())
+    km = {x["nombre"]: x["km_rio"] for x in red if x.get("rio") == "Mapocho" and x.get("km_rio") is not None}
+    # km de cada nodo sobre el cauce, desde la descarga, como scripts/build.py (la geometría no depende de los parámetros)
+    m = ev.modelo({**{k: (r["min"] + r["max"]) / 2 for k, r in ev.cfg["rangos"].items()}, **ev.cfg["fijos"]})
+    sale = {t["de"]: t for t in m["tramos"]}
+    km_nodo, n_ = {ev.cfg["nodo_descarga"]: 0.0}, ev.cfg["nodo_descarga"]
+    while n_ in sale:
+        km_nodo[sale[n_]["a"]] = km_nodo[n_] + sale[n_]["largo_m"] / 1000
+        n_ = sale[n_]["a"]
+    filas = []
+    with open(Path(raiz) / "data/dga_laboratorio/muestras.csv", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            nombre = next((v for k, v in CANALES_DGA.items() if k in r["lugar"].lower()), None)
+            x = r["mn"].strip()
+            if r["ambito"] != "canal" or nombre is None or not x or x.startswith("<"):
+                continue
+            filas.append((nombre, r["fecha"], horas(ev.t0, r["fecha"], r["hora"]), float(x.replace(",", "."))))
+    por_dia = {}
+    for _, f, _, _ in filas:
+        por_dia[f] = por_dia.get(f, 0) + 1
+    out = []
+    for nombre, f, tt, v in filas:
+        k = km[nombre]
+        t = next(t for t in m["tramos"] if t["de"] in km_nodo and t["a"] in km_nodo and km_nodo[t["de"]] <= k < km_nodo[t["a"]])
+        fr = (k - km_nodo[t["de"]]) / (km_nodo[t["a"]] - km_nodo[t["de"]])
+        puntos.append(dict(punto_sma="canal " + nombre, tramo=t["id"], fraccion=fr, corto=nombre, puntaje=False))
+        out.append(Serie(f"mn|canal {nombre}·DGA", "puntual", len(puntos) - 1, ESPECIES.index("mn"), np.array([tt]),
+                         np.array([v]), 1.0 / por_dia[f], grupo="mn|canales·DGA"))
+    return out
+
+
 def theil_sen(x, y):
     """Pendiente de Theil–Sen de y contra x: la mediana de las pendientes entre todos los pares. x e y pueden
     traer un eje de lote adelante, (..., n); devuelve (...)."""
@@ -249,13 +290,14 @@ def puntos_prensa(ev, sin_prensa=()):
 
 
 def armar(ev, especies=("mn", "cu", "so4"), excluir=(), carga=True, dga_lab=False, prensa=False, sin_prensa=(),
-          solo_objetivo=False, raiz=None, pendiente=False):
+          solo_objetivo=False, raiz=None, pendiente=False, canales=False):
     """Todas las series de una calibración o un contraste.
 
     especies: parámetros que se comparan en los puntos de control. excluir: puntos (o "carga") fuera del
     objetivo. carga: la carga integrada en Los Almendros. dga_lab: laboratorio de la DGA. prensa: mediciones
     de prensa aguas abajo, salvo los puntos de sin_prensa. solo_objetivo: deja fuera las series que no
-    entran (nautilus no las calcula). pendiente: los cocientes de pendiente SO4/Mn (#46)."""
+    entran (nautilus no las calcula). pendiente: los cocientes de pendiente SO4/Mn (#46). canales: Mn del
+    laboratorio DGA en bocatomas de canales (#86)."""
     excluir = set(excluir)
     puntos = list(ev.cfg["puntos_control"])
     series = series_control(ev, especies, puntos, excluir)
@@ -277,8 +319,11 @@ def armar(ev, especies=("mn", "cu", "so4"), excluir=(), carga=True, dga_lab=Fals
         if pr:
             series.append(Serie("prensa|aguas abajo", "prensa", -1, ESPECIES.index("mn"), np.array([]),
                                 np.array([r["mn"] for r in filas], float), len(pr), filas=pr))
-            # la red se corta en el nodo final del tramo más lejano con prensa (no hace falta llegar al mar)
-            orden = [t["id"] for t in ev.cfg["tramos"]]
-            ultimo = max((pc for pc in puntos if "tramo" in pc), key=lambda pc: orden.index(pc["tramo"]))
-            hasta = ev.cfg["tramos"][orden.index(ultimo["tramo"])]["a"]
+    if canales:
+        series += series_canales_dga(ev, puntos, raiz or ev.raiz)
+    if prensa or canales:
+        # la red se corta en el nodo final del tramo más lejano con un punto (no hace falta llegar al mar)
+        orden = [t["id"] for t in ev.cfg["tramos"]]
+        ultimo = max((pc for pc in puntos if "tramo" in pc), key=lambda pc: orden.index(pc["tramo"]))
+        hasta = ev.cfg["tramos"][orden.index(ultimo["tramo"])]["a"]
     return Observaciones(puntos, series, hasta)
