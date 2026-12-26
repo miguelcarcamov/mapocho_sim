@@ -65,3 +65,5 @@ Reaches and nodes are listed in `architecture.md` §4.
 4. Run `pytest`, build the page, check the methodology (posterior and evidence), the summary map
    (all species, all views) and the sea panel.
 5. The PR description lists the before → after table of headline figures.
+6. Run `scripts/auditar_cifras.py --copias` (and `--modelo` after a recalibration). Every hand-written figure that
+   comes from the model or the data becomes `{{id}}` (`calibration-pipeline.md` §2b).

@@ -18,7 +18,7 @@ Stages P1–P8 are pipeline steps. They are not experiments: experiments are nam
 | **P5** Source as a linear inverse problem | Per posterior member, with its hydraulics fixed, estimate the discharge per time block (`x ≥ 0`, TV or smooth regularisation, λ by validation or the L-curve). See `science.md` §5 | `riosim/inversa.py`, `scripts/fuente_inversa.py` (branch `fuente-inversa`, not in `master`) | `panel/analisis/data/descarga_reconstruida.json` | **diagnostic only**: shown in Methodology §04. It does not feed P6–P8 (#45, #77) |
 | **P6** Bands and mass to the sea | Re-runs the published parameter set (P3 + P4) with the current code and data | `scripts/calibrar.py --rehacer-bandas` | bands and mass to the sea in `data/calibracion.json`, `data/mar/flujo_mar.npz` | production |
 | **P7** Sea | Drift with OpenDrift, weighted by the member fluxes of P6 | `scripts/mar/deriva.py`, `scripts/mar/ponderar.py` | `data/mar/respuesta/`, `data/mar/campos.json` | production |
-| **P8** Contrasts and page | Checks against data that did **not** enter P2–P4, then the page build (CI) | `scripts/contraste/*`, `scripts/build.py`, `panel/analisis/recalcular.py`, `panel/generar.py` | `data/contraste_*.json`, `web/datos.json`, `panel/index.html` | production |
+| **P8** Contrasts and page | Checks against data that did **not** enter P2–P4, then the page build (CI), then the audit of hand-written figures (§2b) | `scripts/contraste/*`, `scripts/build.py`, `panel/analisis/recalcular.py`, `panel/generar.py` | `data/contraste_*.json`, `web/datos.json`, `panel/index.html` | production |
 
 Heavy stages are P2 (hours), P4 (minutes to an hour), P5 (hours), P6 (about 17 min) and P7 (hours).
 Run them one at a time (AGENTS.md rule 7).
@@ -36,6 +36,26 @@ Run from the first affected stage down to P8. Never skip a stage in between.
 | a new promoted experiment (P3) | P4 → P8 | P3 itself is the user's decision |
 | only data that do not enter P2–P4 (contrasts, press downstream not used, panel-only tables) | P8 | no |
 | P5 code or settings | P5 → page | no for the diagnostic. Yes if P5 should start feeding P6 |
+
+## 2b. After P6 or P7: figures written by hand
+
+Marked figures (`{{id}}`) update by themselves in P8. Hand-written figures do not. After any re-run of
+P6 or P7, and after a promotion (P3), build the page and run:
+
+```bash
+uv run python scripts/auditar_cifras.py --copias   # hand-written figures equal to a computed figure (minimum check)
+uv run python scripts/auditar_cifras.py --modelo   # every hand-written figure with a model unit (full check)
+```
+
+For each hit, decide:
+- **A fixed fact** (an event date, a regulatory limit, a quoted measurement or a source's value):
+  leave it.
+- **A value that comes from the model or the data:** turn it into `{{id}}` in
+  `panel/analisis/cifras_texto.py`, or compute it in JS from `window.__DATOS`, in the same PR, with
+  its range (AGENTS.md rule 4).
+
+`--copias` only catches copies of figures that are in the `resumen` table. A value copied from
+another table, or one whose computed source is gone, needs `--modelo`. List the reviewed hits in the PR.
 
 ## 3. Experiments
 

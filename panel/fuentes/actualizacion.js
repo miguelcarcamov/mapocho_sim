@@ -101,7 +101,10 @@ function history(){
  ${table([control,title+' · '+ex,title+' · '+now,'22/12 06:00 · '+ex,when(fin)+' · '+now],items)}
  ${download('cambios_modelo',t('Comparar los cuatro parámetros','Compare all four parameters','Comparar os quatro parâmetros'))}
  <h4>${t('Cómo interpretar las diferencias','Interpreting the changes','Como interpretar as diferenças')}</h4>
- <p>${t('El máximo simulado en Junta Molina es 43,4 mg/L. La muestra del 20 registró 95,25 mg/L.','The model peak at Junta Molina is 43.4 mg/L. The December 20 sample yielded 95.25 mg/L.','O máximo simulado em Junta Molina é de 43,4 mg/L. A amostra do dia 20 registrou 95,25 mg/L.')}</p>
+ <p>${(()=>{const s=D.simulacion.filter(r=>r.punto==='RM-LA'&&r.param==='mn'),m=s.reduce((a,r)=>r.mejor>a.mejor?r:a,s[0]);
+  const o=D.mediciones.filter(r=>r.punto==='RM-LA'&&r.param==='mn'&&Number.isFinite(r.valor)).reduce((a,r)=>!a||r.valor>a.valor?r:a,null);
+  const v=x=>fmt(Number(x.toPrecision(3))),sm=`${v(m.mejor)} mg/L (${v(m.p05)}–${v(m.p95)}, ${when(m.t)})`,om=`${fmt(o.valor)} mg/L (${when(o.t)})`;
+  return t(`El máximo simulado en Junta Molina es ${sm}. La muestra más alta registró ${om}.`,`The model peak at Junta Molina is ${sm}. The highest sample yielded ${om}.`,`O máximo simulado em Junta Molina é de ${sm}. A amostra mais alta registrou ${om}.`)})()}</p>
 
  <h4>${t('Mediciones incorporadas','Additional measurements','Medições incorporadas')}</h4>
  <p>${t('Se mantienen los 1.493 registros de la serie principal. El panel añade 25 muestras de la DGA, cuatro de San Enrique y 20 lecturas preliminares de Los Almendros hasta las 16:44 del 22 de diciembre. Se presentan por separado para contrastar el modelo. No se usaron para recalibrarlo ni para prolongar la simulación.','The original 1,493 records are unchanged. The panel adds 25 DGA samples, four from San Enrique and 20 preliminary readings through December 22 at 16:44. They are provided for comparison and were not used to refit or extend the model.','Os 1.493 registros originais foram mantidos. Adicionamos 25 amostras da DGA, quatro de San Enrique e 20 leituras até 22 de dezembro às 16:44. São dados para comparação, sem recalibrar nem estender o modelo.')}</p>
