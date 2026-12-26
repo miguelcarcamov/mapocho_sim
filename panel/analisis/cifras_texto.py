@@ -266,6 +266,10 @@ def _metodo(db: dict, E: dict, fila, hechas: list[dict]) -> None:
     tv = {x["punto"]: x["horas"] for x in db["tiempo_viaje"]}
     for pt, k in (("RM-LA", "jm"), ("PFA", "pfa"), ("MAI", "mai"), ("MAR", "mar")):
         fila(f"viaje_{k}_h", tv[pt] - tv["SF-VTO"], f"horas del primer frente de Túnel Ortiga a {pt}", "h")
+    mq = E["molina_q"]                                            # scripts/build.py, caudal_molina
+    for k, d in (("ini", mq["inicio"]), ("fin", mq["fin"])):
+        fila(f"mol_q_{k}", d["p50"], f"caudal limpio del Molina al {'inicio' if k == 'ini' else 'final'} de la simulación "
+             "(mediana del conjunto; p05–p95)", "m³/s", d["p05"], d["p95"])
     t0 = _f(E["t0"])
     lj = next(x for x in db["tiempo_viaje"] if x["punto"] == "RM-LA")["llegada_h"]
     fila("frente_jm_hora", (t0 + dt.timedelta(minutes=10 * round(lj * 6))).strftime("%H:%M"),
