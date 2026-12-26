@@ -207,7 +207,8 @@ def vista_pagina(ev, cal):
             bandas[p][par] = dict(mejor=b["p50"], p05=lo, p95=hi)
     mar = {}
     for esp, m in cal["mar"].items():
-        mar[esp] = {k: dict(v, mejor=v["p50"]) for k, v in m.items() if k != "acum_kg"}
+        # los cuantiles con la mediana como cifra principal; los números sueltos (k_alto, #70) pasan tal cual
+        mar[esp] = {k: dict(v, mejor=v["p50"]) if isinstance(v, dict) else v for k, v in m.items() if k != "acum_kg"}
         a = m["acum_kg"]
         mar[esp]["acum_kg"] = dict(a, mejor=a["p50"], sin_perdida=a["sin_perdida_p50"])
     rep = cal["representativo"]

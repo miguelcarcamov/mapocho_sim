@@ -273,6 +273,17 @@ def _metodo(db: dict, E: dict, fila, hechas: list[dict]) -> None:
     for f, k in ((0.3, "esc30"), (0.1, "esc10"), (0.0, "esc0")):
         fila(f"{k}_mar", paso * queda ** f / 1000, f"Mn al mar con el {round(100 * f)} % de la pérdida bajo Junta Molina "
              "(aproximación exponencial sobre las medianas)", "t")
+    # Cu al mar (#70): la calibración no acota la pérdida de Cu en el río (k_cu queda en el borde del prior), así que
+    # se da entre la pérdida más alta que admiten las muestras DGA aguas abajo y ninguna pérdida
+    cm = E["mar"]["cu"]
+    t_ = lambda q: dict(lo=q["p05"] / 1000, hi=q["p95"] / 1000)   # noqa: E731
+    fila("cu_mar", cm["kg_mar"]["p50"] / 1000, "Cu sobre el nivel inicial acumulado en la desembocadura, con el k_cu de la "
+         "calibración; mediana y percentiles 5 y 95", "t", **t_(cm["kg_mar"]))
+    fila("cu_mar_alto", cm["kg_mar_k_alto"]["p50"] / 1000, "Cu al mar con la pérdida más alta que admiten las muestras DGA "
+         "aguas abajo (#70); mediana y percentiles 5 y 95", "t", **t_(cm["kg_mar_k_alto"]))
+    fila("cu_mar_sin", cm["kg_mar_sin_perdida"]["p50"] / 1000, "Cu al mar sin pérdida en el río (cota superior); mediana y "
+         "percentiles 5 y 95", "t", **t_(cm["kg_mar_sin_perdida"]))
+    fila("cu_k_alto", cm["k_alto"], "pérdida de Cu más alta que admiten las muestras DGA aguas abajo de Junta Molina (#70)", "1/h")
     # Las Mercedes: caudal del río en la bocatoma = Los Almendros + Arrayán + Colina + Zanjón
     ap = E["modelo"]["aportes"]
     q_rio = R["q_la_modelo"] + sum(ap[k]["Q"] for k in ("C-ARR", "COL", "ZAN"))
