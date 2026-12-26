@@ -197,10 +197,17 @@
 .rx .rd-graph{min-width:0}
 #duracion .rx-key span:last-child:before{background:repeating-linear-gradient(130deg,#d3dce0,#d3dce0 3px,#8799a2 3px,#8799a2 4px)}
 
-#explore #river-stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 15px;padding:10px 16px;align-items:baseline;background:#edf6f9;color:#234657;font-size:13px;line-height:1.4;border-top:1px solid #d6e3e7;font-weight:450}
+#explore #river-stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 15px;padding:5px 16px;align-items:center;background:#edf6f9;color:#234657;font-size:13px;line-height:1.4;border-top:1px solid #d6e3e7;font-weight:450}
 #explore #river-stage[data-phase=late]{background:#fff6e8;color:#694012;border-color:#eeddbc}
 #stage-clock{font-size:13px;font-weight:750;color:#18374b;white-space:nowrap;font-variant-numeric:tabular-nums}
-#stage-details{grid-column:2;min-width:0}
+#stage-corto{min-width:0}
+#stage-ver{font:inherit;font-weight:700;color:#095f62;background:none;border:0;padding:4px 0 4px 10px;min-height:30px;cursor:pointer;white-space:nowrap}
+#stage-ver::after{content:'';display:inline-block;width:7px;height:7px;margin:0 2px 2px 8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#stage-ver[aria-expanded=true]::after{transform:rotate(-135deg);margin-bottom:-2px}
+#stage-ver:hover{text-decoration:underline;text-underline-offset:3px}
+#stage-mas{grid-column:1/-1;min-width:0;padding:2px 0 8px}
+#stage-mas #stage-explain{margin:0 0 6px;max-width:110ch;line-height:1.48}
+#stage-details{min-width:0}
 #stage-details summary{font-weight:700;cursor:pointer;color:#095f62;width:fit-content}
 #stage-details p{margin:6px 0;max-width:90ch;line-height:1.48;color:#243d50}
 #point-change{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;font-size:13px;margin:4px 0;color:#214960}
@@ -214,16 +221,16 @@
 #explore .mapcard .playbar :is(#mp-rango:focus:not(:focus-visible)){outline:none;box-shadow:none}
 @container(max-width:350px){#explore .tick-river:nth-child(even){display:none}}
 @media(max-width:800px){
- #explore #river-stage{grid-template-columns:1fr;padding:8px 12px;gap:3px;font-size:12px}
- #stage-details{grid-column:1}
+ #explore #river-stage{grid-template-columns:minmax(0,1fr) auto;padding:5px 12px;gap:0 10px;font-size:12px}
+ #stage-corto{grid-column:1/-1;grid-row:2;padding-bottom:4px}
  #explore .mapcard>.mapkey{height:auto;min-height:66px}
 }
 
 .lb .lb-foot .app-build strong{font-size:14px;font-weight:750}
 
-#sample-check{grid-column:2;font-weight:600;color:#244a55;font-size:12px}
+#sample-check{margin-bottom:6px;font-weight:600;color:#244a55;font-size:12px}
 #sample-check.diff{border-left:3px solid #bd2431;background:#fff0ef;color:#8a2025;padding:5px 8px}
-@media(max-width:800px){#sample-check{grid-column:1}}
+
 #explore .mapkey .cortes-cont span:last-child{transform:translateX(-95%)}
 #explore .mapkey .cortes-cont span:first-child{transform:none}
 
@@ -303,3 +310,12 @@
  #ph-revision .nn-table tbody td{display:flex;justify-content:space-between;text-align:right;gap:6px;white-space:normal;overflow-wrap:anywhere;padding:4px 0;border:0;font-size:13px}
  #ph-revision .nn-table tbody td:before{content:attr(data-field-name);font-weight:600;text-align:left;color:#405563}
 }
+
+/* Impacto. La cronología se despliega bajo el mapa y las fichas se leen por grupos. */
+#registros .rg-fechas{margin:14px 0;border-block:1px solid #dce7e7}
+#registros .rg-fechas summary{padding:13px 4px;color:#00695f;font-weight:700;cursor:pointer;font-size:14px}
+#registros .rg-fechas .rg-crono{margin:0;padding-top:0}
+#registros .rg-siguientes{display:block;margin:18px auto 12px;min-height:44px;padding:10px 22px;border-radius:9px;background:#e6f5f2;border:1px solid #8cc6bc;color:#006359;font:inherit;font-weight:700;cursor:pointer}
+#registros .rg-siguientes:hover{background:#cfefe8}
+#registros :is(.rg-siguientes,.rg-fechas summary):focus-visible{outline:3px solid #166993;outline-offset:2px}
+#registros .rg-caso{scroll-margin-top:90px}
