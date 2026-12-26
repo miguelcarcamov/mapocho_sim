@@ -41,9 +41,11 @@ function recovery(){
  for(const b of buttons){
  const p=b.dataset.chem,a=evidence(p),s=a.status(a.latest);
  b.dataset.level=s;
- b.innerHTML=`<span>${names()[p]}</span><span class="rx-state">${s==='low'?t('Más ácido','More acidic','Mais ácido'):s==='high'?t('Por encima','Above','Acima'):t('En rango','In range','Na faixa')}</span><small>${conc(a.latest.valor,p)} · ${full(dayOf(a.latest))}</small>`;
+ const e=(D.estimacion_final||[]).find(r=>r.punto===point&&r.param===p);
+ // La etiqueta sigue la última medición (evidencia directa); la estimación del modelo va aparte, con su rango.
+ b.innerHTML=`<span>${names()[p]}</span><span class="rx-state">${s==='low'?t('Más ácido','More acidic','Mais ácido'):s==='high'?t('Por encima','Above','Acima'):t('En rango','In range','Na faixa')}</span><small>${t('Medido','Measured','Medido')}: ${conc(a.latest.valor,p)} · ${full(dayOf(a.latest))}</small>${e?`<small class="rx-est">${t('Estimado','Estimated','Estimado')} ${full(e.t.slice(0,10)).replace(/ \d{4}$/,"")} ${e.t.slice(11,16)}: <span class="rx-nw">${conc(e.mejor,p)} (${n(e.p05,p==='ph'?2:3)}–${n(e.p95,p==='ph'?2:3)})</span></small>`:''}`;
  }
- const headline=()=>{txt('#titulo-duracion',all);const np=m.pre.length,d0=longDate(m.pre[0].t),d1=longDate(m.pre.at(-1).t);txt('#nota-duracion',namePt(point)+' · '+t(`Última muestra de cada parámetro frente a las ${np} muestras previas al derrame, del ${d0} al ${d1}.`,`Last sample for each indicator compared with the ${np} pre-spill samples, from ${d0} to ${d1}.`,`Última amostra de cada parâmetro comparada às ${np} amostras anteriores ao derramamento, de ${d0} a ${d1}.`))};
+ const headline=()=>{txt('#titulo-duracion',all);const np=m.pre.length,p0=m.pre[0].t,p1=m.pre.at(-1).t,d1=longDate(p1),d0=p0.slice(0,7)===p1.slice(0,7)?String(+p0.slice(8,10)):longDate(p0);txt('#nota-duracion',namePt(point)+' · '+t(`Última muestra de cada parámetro frente a las ${np} muestras previas al derrame, del ${d0} al ${d1}.`,`Last sample for each indicator compared with the ${np} pre-spill samples, from ${d0} to ${d1}.`,`Última amostra de cada parâmetro comparada às ${np} amostras anteriores ao derramamento, de ${d0} a ${d1}.`))};
  const mode=chem==='mn'?`<div class="rx-mode"><button data-mode="obs" aria-pressed="${!projection}">${t('Mediciones','Measurements','Medições')}</button><button data-mode="proj" aria-pressed="${projection}">${t('Proyección desde el ','Projection from ','Projeção a partir de ')+full(simEnd.slice(0,10))}</button></div>`:'';
  const switchMode=()=>document.querySelectorAll('.rx-mode button').forEach(b=>b.onclick=()=>{projection=b.dataset.mode==='proj';recovery()});
  if(projection){
