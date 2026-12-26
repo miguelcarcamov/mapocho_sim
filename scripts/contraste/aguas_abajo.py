@@ -74,8 +74,8 @@ e = float(np.exp(np.sqrt(np.mean(np.log(razones) ** 2))))
 print(f"\n{len(razones)} comparaciones: sesgo ×{g:.2f} (media geométrica de modelo/medido), "
       f"error típico ×{e:.2f}, el mismo orden que contra las mediciones de la SMA.")
 print(f"Todas superan el límite de riego de la NCh 1333 ({LIM_RIEGO} mg/L) por uno o dos órdenes.")
-print("El modelo queda alto, y no es un asunto de fracciones: se ajusta contra el Mn total de la SMA, "
-      "igual que lo medido aquí. En las 160 muestras con las dos fracciones, la disuelta es el 90 % de la total.")
+print(f"El modelo queda {'alto' if g > 1.25 else 'bajo' if g < 0.8 else 'cerca de lo medido'} (el p50 es el máximo del día). "
+      "No es un asunto de fracciones: se ajusta contra el Mn total de la SMA, igual que lo medido aquí.")
 
 if "--guardar" in sys.argv:
     destino = RAIZ / "data/contraste_abajo.json"
