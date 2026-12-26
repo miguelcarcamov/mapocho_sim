@@ -196,6 +196,10 @@ def _metodo(db: dict, E: dict, fila, hechas: list[dict]) -> None:
     fila("val_n", n, "muestras de Mn de laboratorio en las cuatro estaciones del ajuste")
     fila("val_dentro", inc["mn"]["dentro_con"], "muestras de Mn dentro del rango probable (con el error del modelo)")
     fila("val_dentro_pct", 100 * inc["mn"]["dentro_con"] / n, "lo mismo en porcentaje", "%")
+    fila("val_n_cu", inc["cu"]["n"], "muestras de Cu de laboratorio en las cuatro estaciones del ajuste")
+    fila("val_dentro_cu", inc["cu"]["dentro_con"], "muestras de Cu dentro del rango probable (con el error del modelo)")
+    fila("val_n_so4", inc["so4"]["n"], "muestras de sulfato de laboratorio en las cuatro estaciones del ajuste")
+    fila("val_dentro_so4", inc["so4"]["dentro_con"], "muestras de sulfato dentro del rango probable (con el error del modelo)")
     fila("val_sin", inc["mn"]["dentro_sin"], "muestras de Mn dentro del 90 % central de las simulaciones, sin error")
     fila("val_sin_pct", 100 * inc["mn"]["dentro_sin"] / n, "lo mismo en porcentaje", "%")
     if inc["mn"].get("metodo") == "sigma":   # calibración bayesiana: rango predictivo con σ por serie
