@@ -79,8 +79,8 @@ _TRABAJO = {}
 
 def modelo_sin_descarga(m):
     """El mismo río, con los mismos caudales de cada día, sin la masa que trajo la descarga. Es el fondo contra
-    el que se mide el exceso: el fondo NO es constante, porque el Molina (agua limpia) bajó de 13 a 3,6 m³/s
-    durante el evento y el San Francisco, que ya traía Mn, pesa cada vez más en la mezcla."""
+    el que se mide el exceso: el fondo NO es constante, porque el Molina (agua limpia) baja durante el evento
+    (cifras mol_q_ini y mol_q_fin) y el San Francisco, que ya traía Mn, pesa cada vez más en la mezcla."""
     serie, q_hid = serie_descarga(m["descarga"])       # el caudal hidráulico se conserva: solo se quita la masa
     d = dict(m["descarga"], Q_hid=q_hid, serie=[dict(x, Q=np.zeros_like(np.asarray(x["Q"], float))) for x in serie])
     ap = {n: dict(a, Q_t=[[h, 0.0 * np.asarray(q, float)] for h, q in a.get("Q_t", [])]) if a.get("carga") else a

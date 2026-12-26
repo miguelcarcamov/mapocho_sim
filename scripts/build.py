@@ -429,6 +429,19 @@ def segundo_derrame(ev):
                       else ev.cfg["descarga_supuesta_reemplazada"]["nota"]))
 
 
+def caudal_molina(ev, mejor: dict, C: dict) -> dict:
+    """Caudal limpio del Molina al inicio y al final de la simulación, en el conjunto calibrado (m³/s). No se
+    mide: es lo que falta en Los Almendros después de los otros aportes, así que su rango sale del conjunto."""
+    n = len(C["factor"])
+    p = {k: np.asarray(v, float) for k, v in C.items()}
+    for k, v in (mejor | ev.cfg["fijos"]).items():
+        p.setdefault(k, np.full(n, v, float) if isinstance(v, (int, float)) else v)
+    q = ev.modelo(p, lote=n)["aportes"]["C-MOL"]["Q_t"]
+    pct = lambda a: dict(p05=_f(np.percentile(a, 5), 3), p50=_f(np.median(a), 3), p95=_f(np.percentile(a, 95), 3))
+    return dict(inicio=pct(np.broadcast_to(np.asarray(q[0][1], float), (n,))),
+                fin=pct(np.broadcast_to(np.asarray(q[-1][1], float), (n,))), hora_fin=q[-1][0])
+
+
 def construir_evento():
     ev = Evento(RAIZ)
     cfg = ev.cfg
@@ -572,6 +585,7 @@ def construir_evento():
         vol_informado_m3=_f(informado, 4), ventana=cfg["rebalse"]["ventana"], nota_no_informada=cfg["rebalse"]["nota"],
         residual_desde=cfg["residual"]["desde"], nota_residual=cfg["residual"]["nota"]),
         fuentes={k: v["nota"] for k, v in cfg["fuentes"].items()},
+        molina_q=caudal_molina(ev, mejor, C),
         ce=ce, calibracion={k: cal[k] for k in ("metodo", "semilla", "n_ronda", "aceptados", "puntaje_mejor", "puntaje_corte",
                                                  "puntaje_mediana_ronda1", "error_por_punto", "parametros", "mejor", "t_h", "bandas", "incertidumbre")}
         | {k: cal[k] for k in ("objetivo", "nautilus", "rangos_usados") if k in cal},
