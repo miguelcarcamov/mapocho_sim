@@ -25,7 +25,9 @@ def preparar(bandas, inicio, derrame_h=0):
         r['horas'] = round(r['llegada_h'] - t0, 3)
         r['derrame_h'] = round(derrame_h, 3)
     assert all(a['horas'] < b['horas'] for a, b in zip(viaje, viaje[1:]))
-    series = [dict(serie=q, punto=p, inicio=inicio, paso_h=1, mn=bandas[p]['mn'][q]) for q in ('mejor', 'p05', 'p95') for p, _ in TRAMOS]
+    # mediana y rango probable (p05–p95, con el error del modelo) de los parámetros simulados que muestra el mapa (#85)
+    series = [dict(serie=q, punto=p, inicio=inicio, paso_h=1, **{par: bandas[p][par][q] for par in ('mn', 'cu', 'so4')})
+              for q in ('mejor', 'p05', 'p95') for p, _ in TRAMOS]
     return viaje, series
 
 def en_rio(db, km, h, serie='mejor'):

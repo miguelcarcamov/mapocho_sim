@@ -140,16 +140,13 @@ const centers={'Santiago':[2578.88,1034.88],'Colina':[2544.25,625],'Curacaví':[
 const fixed=points.map(p=>p.km);
 window.mnEnRio=(r,k,s)=>mnAt(r,k,s,'mn');
 window.aguaRio=(p,h,k)=>mnAt({h},k,'mejor',p);
-const capas={};
-for(const p of ['cu','so4']){
- const rows=D[PARS[p].clave];
- capas[p]=Object.fromEntries(points.map(pt=>[pt.id,rows.map(r=>r[pt.id])]));
-}
 // Entre dos puntos se descuenta el tiempo de viaje del agua. Así el color avanza con el frente y no aparece antes de que llegue.
 // Es el mismo cálculo de analisis/interpolar.py.
+// horario[serie][parámetro][punto]: mediana (mejor) y rango probable (p05, p95) de Mn, Cu y sulfato, cada hora.
 const viaje=new Map(D.tiempo_viaje.map(r=>[r.punto,r.horas])),horario={mejor:{},p05:{},p95:{}};
-for(const r of D.serie_horaria)horario[r.serie][r.punto]=r.mn;
-const finSerie=horario.mejor.MAR.length-1,derrameH=D.tiempo_viaje[0].derrame_h??0;
+for(const r of D.serie_horaria)for(const p of ['mn','cu','so4'])(horario[r.serie][p]??={})[r.punto]=r[p];
+const conRango=()=>PAR!=='ph';   // el pH se muestra medido, sin simulación ni rango
+const finSerie=horario.mejor.mn.MAR.length-1,derrameH=D.tiempo_viaje[0].derrame_h??0;
 // pH por tramo, sin simulación: cada tramo lleva la medición del punto con pH más cercano aguas arriba,
 // tomada a la hora en que salió de ahí el agua que ahora pasa por el tramo (mismo tiempo de viaje que los
 // metales). No se interpola entre puntos ni se calcula mezcla. Aguas abajo de Los Almendros, el último
@@ -166,7 +163,7 @@ window.phTramo=phTramo;
 const aHora=(s,h)=>{h=Math.min(finSerie,Math.max(0,h));const i=Math.floor(h);return i>=finSerie?s[finSerie]:s[i]+(s[i+1]-s[i])*(h-i)};
 function mnAt(row,km,serie='mejor',p=PAR) {
  if(p==='ph')return phTramo(row.h,km)?.valor??null;
- const s=p==='mn'?horario[serie]:capas[p],i=d3.bisectLeft(fixed,km);
+ const s=horario[serie][p],i=d3.bisectLeft(fixed,km);
  // Antes del primer rebalse todo el río está en su nivel previo: el borde del frente no puede adelantarse.
  if(row.h<=derrameH)row={...row,h:-1e4};
  if(i===0)return aHora(s[points[0].id],row.h);
@@ -1123,7 +1120,7 @@ function drawChart(){
  const w=root.clientWidth;if(w<30){cursor=null;return}
  const h=root.clientHeight||145, top=10,bot=h-26,left=32,right=w-6;
  const plot=d3.select(root).append('svg').attr('width',w).attr('height',h).attr('role','img').attr('aria-label',par().nombre+' simulado en '+p.name+', '+(PAR==='ph'?'mínimo ':'máximo ')+fmt(mnAt(data[p.peak],p.km)));
- const x=d3.scaleLinear([0,last],[left,right]),y=d3.scaleLinear([0,d3.max(data,r=>PAR==="mn"?Math.max(mnAt(r,p.km),mnAt(r,p.km,"p95")):mnAt(r,p.km))],[bot,top]).nice(3);
+ const x=d3.scaleLinear([0,last],[left,right]),y=d3.scaleLinear([0,d3.max(data,r=>conRango()?Math.max(mnAt(r,p.km),mnAt(r,p.km,"p95")):mnAt(r,p.km))],[bot,top]).nice(3);
  const defs=plot.append('defs').append('linearGradient').attr('id','fadeMN').attr('x2',0).attr('y2',1);
  for(const [k,v] of [[0,.27],[1,.022]])node(defs,'stop',{offset:k,'stop-color':'#028a84','stop-opacity':v});
  const yvalues=y.ticks(3);
@@ -1134,7 +1131,7 @@ function drawChart(){
  [0,Math.round(last/3),Math.round(last*2/3),last].forEach(i=>node(plot,'text',{x:x(i),y:h-6,'text-anchor':i===last?'end':i===0?'start':'middle'}).text(day(i)));
  const value=r=>y(mnAt(r,p.km));
  const area=d3.area().x((r,i)=>x(i)).y0(bot).y1(value),line=d3.line().x((r,i)=>x(i)).y(value);
- if(PAR==='mn'){
+ if(conRango()){
   const envelope=d3.area().x((r,i)=>x(i)).y0(r=>y(mnAt(r,p.km,'p05'))).y1(r=>y(mnAt(r,p.km,'p95')));
   node(plot,'path',{d:envelope(data),fill:'#dbe2df',class:'mn-band'});
  }else node(plot,'path',{d:area(data),fill:'url(#fadeMN)'});
@@ -1320,8 +1317,8 @@ function stageReadout(){
    $('#riesgo-mn b').textContent=tr('Dos informes discrepan. Ver Mediciones.','Two reports disagree. See Measurements.','Dois relatórios divergem. Veja Medições.');
   }
  }
- $('#mn-rango').textContent=PAR==='mn'?tr('Rango probable, con el error del modelo','Likely range, including model error','Faixa provável, com o erro do modelo')+' · '+fmtLocal(mnAt(data[step],km,'p05'))+' – '+fmtV(mnAt(data[step],km,'p95')):'';
- if(PAR==='mn'&&fmtLocal(mnAt(data[step],km,'p05'))===fmtLocal(mnAt(data[step],km,'p95')))$('#mn-rango').textContent=tr('El rango probable se reduce a un solo valor con este redondeo.','The likely range rounds to one value.','A faixa provável resulta em um valor após o arredondamento.');
+ $('#mn-rango').textContent=conRango()?tr('Rango probable, con el error del modelo','Likely range, including model error','Faixa provável, com o erro do modelo')+' · '+fmtLocal(mnAt(data[step],km,'p05'))+' – '+fmtV(mnAt(data[step],km,'p95')):'';
+ if(conRango()&&fmtLocal(mnAt(data[step],km,'p05'))===fmtLocal(mnAt(data[step],km,'p95')))$('#mn-rango').textContent=tr('El rango probable se reduce a un solo valor con este redondeo.','The likely range rounds to one value.','A faixa provável resulta em um valor após o arredondamento.');
  if(early&&PAR!=='ph')$('#mn-rango').textContent=tr('Valor inicial del modelo, antes del primer derrame.','Initial model value, before the spill.','Valor inicial do modelo, antes do derramamento.');
  const ev=datoQ(date), source=ev===horasDescarga[0];
  let msg;
@@ -1382,7 +1379,7 @@ function update(){
  const infoRiego=$('#riesgo-mn');
  infoRiego.querySelector('b').textContent=comparacion(v);
  infoRiego.style.setProperty('--color-ref',tone(v));
- $('#ficha-rio .evolucion').firstChild.textContent=par().titulo;$('#mn-rango').hidden=PAR!=='mn';$('#mn-rango').textContent='Rango probable, con el error del modelo: de '+rango(step,site().km)+' mg/L.';
+ $('#ficha-rio .evolucion').firstChild.textContent=par().titulo;$('#mn-rango').hidden=!conRango();$('#mn-rango').textContent='Rango probable, con el error del modelo: de '+rango(step,site().km)+par().unidad+'.';
  const previa=libre?null:D.parametros_sma.find(q=>q.param===PAR&&q.punto===site().id)?.mediana_previa;
  $('#mn-previo').hidden=previa==null;
  if(previa!=null)$('#mn-previo').textContent='Mediana de enero a noviembre, antes del derrame · '+fmtMn(previa);
@@ -1394,7 +1391,7 @@ function update(){
    st.style.setProperty('--color-ref',waterTone(cs,63.3));st.title=comparacion(cs);
    st.querySelector('strong').textContent=fmtMn(cs);
    st.querySelector('span').textContent=comparacion(cs);
-   st.querySelector('small').hidden=PAR!=='mn';st.querySelector('small').textContent='Rango · '+rango(step,63.3)+par().unidad;
+   st.querySelector('small').hidden=!conRango();st.querySelector('small').textContent='Rango · '+rango(step,63.3)+par().unidad;
  }
  if(fluvial()&&current==='PFA'){
    const msg=$('#siteNote');
@@ -1446,7 +1443,10 @@ const info={
 for(const b of document.querySelectorAll('[data-info]'))b.onclick=()=>{
  pause();const key=b.dataset.info,[head,...body]=info[key];$('#info-title').textContent=key==='simulacion'?par().titulo:head;
  if(PAR==='ph')body.splice(0,body.length,'El pH se muestra solo con mediciones. El modelo dio valores más altos que los medidos y no reprodujo la acidez de diciembre, por eso no se usa en el mapa ni en las fichas.','Se usa la última lectura de las 24 horas previas a la hora elegida. La SMA tiene cuatro puntos entre Túnel Ortiga y Junta Molina, y la DGA mide cada 30 minutos en Los Almendros desde el 2 de diciembre. Entre los puntos, cada tramo lleva la medición del punto anterior aguas arriba, desplazada por el tiempo de viaje del agua. Sin lectura reciente, o aguas abajo de Los Almendros, el mapa queda en gris.');
- else if(key==='simulacion'&&PAR!=='mn')body.splice(0,body.length,'El modelo estima '+par().nombre+' en 13 puntos del río cada hora. En los tramos intermedios usa el tiempo de viaje y los valores de ambos extremos.');
+ else if(key==='simulacion'&&PAR!=='mn')body.splice(0,body.length,PAR==='cu'?'Cada hora, el modelo estima la concentración de cobre total en 13 puntos del río. En los tramos intermedios usa el tiempo de viaje y los valores de ambos extremos.':'Cada hora, el modelo estima la concentración de sulfato en 13 puntos del río. En los tramos intermedios usa el tiempo de viaje y los valores de ambos extremos.',
+  window.LBcifras.texto(PAR==='cu'?'La cifra principal es la mediana de las {{cal_m}} simulaciones del conjunto calibrado. El rango probable suma a la dispersión de esas simulaciones el error del modelo: {{val_dentro_cu}} de las {{val_n_cu}} mediciones de cobre caen dentro.'
+   :'La cifra principal es la mediana de las {{cal_m}} simulaciones del conjunto calibrado. El rango probable suma a la dispersión de esas simulaciones el error del modelo: {{val_dentro_so4}} de las {{val_n_so4}} mediciones de sulfato caen dentro.'),
+  ...(PAR==='cu'?['Aguas abajo de Junta Molina, el rango del cobre no incluye la incertidumbre de cuánto cobre pierde el río: los datos admiten de casi nada a {{cu_k_alto:2}} por hora, y el modelo usa una pérdida cercana a la menor.'].map(window.LBcifras.texto):[]));
  $('#info-text').innerHTML=body.map((t,i)=>'<p>'+t+'</p>'+(key==='leyenda'&&i===0?'<div class="barra-mn" style="margin:10px 0 2px"><span style="background:'+
    window.ESCALA.gradiente(PAR)+'"></span></div><div class="cortes-cont">'+
    window.ESCALA.marcas(PAR,limiteRiego).map(x=>'<span style="left:'+(x.f*100).toFixed(1)+'%">'+x.t+'</span>').join('')+
