@@ -2480,7 +2480,7 @@ const dic={"Cada tramo lleva la última medición de pH aguas arriba, desplazada
   "Amostras do ajuste"
  ],
  "Mediana previa (mg/L)": [
-  "Pre-middle (mg/L)",
+  "Pre-spill median (mg/L)",
   "Mediana prévia (mg/L)"
  ],
  "Días para reducir el exceso a la mitad": [
@@ -2488,12 +2488,12 @@ const dic={"Cada tramo lleva la última medición de pH aguas arriba, desplazada
   "Dias para reduzir o excesso para metade"
  ],
  "Descenso rápido (días)": [
-  "Rapid descent (days)",
-  "Descenso rápido (dias)"
+  "Fast decline (days)",
+  "Queda rápida (dias)"
  ],
  "Descenso lento (días)": [
-  "Slow descent (days)",
-  "Descenso lento (dias)"
+  "Slow decline (days)",
+  "Queda lenta (dias)"
  ],
  "Valor p": [
   "P value",
@@ -7525,6 +7525,30 @@ Object.assign(dic,{
  "22 dic., simulado (mg/L)": [
   "Dec 22, simulated (mg/L)",
   "22 dez., simulado (mg/L)"
+ ],
+ "Al cese (mg/L)": [
+  "At the stop (mg/L)",
+  "No término (mg/L)"
+ ],
+ "Al cese, 20 dic. (mg/L)": [
+  "At the stop, Dec 20 (mg/L)",
+  "No término, 20 dez. (mg/L)"
+ ],
+ "Última muestra (mg/L)": [
+  "Last sample (mg/L)",
+  "Última amostra (mg/L)"
+ ],
+ "Última muestra, 23 dic. (mg/L)": [
+  "Last sample, Dec 23 (mg/L)",
+  "Última amostra, 23 dez. (mg/L)"
+ ],
+ "Simulado (mg/L)": [
+  "Simulated (mg/L)",
+  "Simulado (mg/L)"
+ ],
+ "Simulado, 25 dic. (mg/L)": [
+  "Simulated, Dec 25 (mg/L)",
+  "Simulado, 25 dez. (mg/L)"
  ],
  "Descargar las 1.296 simulaciones ↓": [
   "Download the 1.296 simulations ↓",

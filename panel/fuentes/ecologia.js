@@ -18,7 +18,9 @@ const full=d=>new Date(d+'T00:00Z').toLocaleDateString(lc,{day:'numeric',month:'
 const labName=p=>names()[p]+(['mn','cu','fe'].includes(p)?' total':'');
 const modelTitle=()=>t('Proyección sin nuevas descargas','Projection with no new discharges','Projeção sem novos despejos');
 let projection=false, picked=null;
-const firstSpill='2026-11-25', stop='2026-12-20T23:51', lastDate='2026-12-25';
+// Fin de la simulación (partida de la proyección) y cese del 4.º episodio: salen de los datos (recalcular.py, cortes).
+const firstSpill='2026-11-25', simEnd=D.cortes[0].fin_mapa, stop=D.cortes[0].cese_principal, lastDate=simEnd.slice(0,10);
+const longDate=s=>new Date(s.slice(0,10)+'T00:00Z').toLocaleDateString(lc,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 function evidence(key){
  const rows=D.mediciones.filter(r=>r.punto===point&&r.param===key&&Number.isFinite(r.valor)).sort((a,b)=>a.t.localeCompare(b.t));
  const pre=rows.filter(r=>r.t<firstSpill),post=rows.filter(r=>r.t>=firstSpill);
@@ -41,8 +43,8 @@ function recovery(){
  b.dataset.level=s;
  b.innerHTML=`<span>${names()[p]}</span><span class="rx-state">${s==='low'?t('Más ácido','More acidic','Mais ácido'):s==='high'?t('Por encima','Above','Acima'):t('En rango','In range','Na faixa')}</span><small>${conc(a.latest.valor,p)} · ${full(dayOf(a.latest))}</small>`;
  }
- const headline=()=>{txt('#titulo-duracion',all);txt('#nota-duracion',namePt(point)+' · '+t('Última muestra de cada parámetro frente a las cuatro muestras del 21 al 24 de noviembre de 2026.','Last sample for each indicator compared with four samples from 21–24 November 2026.','Última amostra de cada parâmetro comparada às quatro amostras de 21 a 24 de novembro de 2026.'))};
- const mode=chem==='mn'?`<div class="rx-mode"><button data-mode="obs" aria-pressed="${!projection}">${t('Mediciones','Measurements','Medições')}</button><button data-mode="proj" aria-pressed="${projection}">${t('Proyección desde el 25 dic 2026','Projection from 25 Dec 2026','Projeção a partir de 25 dez 2026')}</button></div>`:'';
+ const headline=()=>{txt('#titulo-duracion',all);const np=m.pre.length,d0=longDate(m.pre[0].t),d1=longDate(m.pre.at(-1).t);txt('#nota-duracion',namePt(point)+' · '+t(`Última muestra de cada parámetro frente a las ${np} muestras previas al derrame, del ${d0} al ${d1}.`,`Last sample for each indicator compared with the ${np} pre-spill samples, from ${d0} to ${d1}.`,`Última amostra de cada parâmetro comparada às ${np} amostras anteriores ao derramamento, de ${d0} a ${d1}.`))};
+ const mode=chem==='mn'?`<div class="rx-mode"><button data-mode="obs" aria-pressed="${!projection}">${t('Mediciones','Measurements','Medições')}</button><button data-mode="proj" aria-pressed="${projection}">${t('Proyección desde el ','Projection from ','Projeção a partir de ')+full(simEnd.slice(0,10))}</button></div>`:'';
  const switchMode=()=>document.querySelectorAll('.rx-mode button').forEach(b=>b.onclick=()=>{projection=b.dataset.mode==='proj';recovery()});
  if(projection){
  projectionView();headline();
@@ -52,7 +54,7 @@ function recovery(){
  headline();txt('[data-sub="du-meses"]',t('Por fecha','By date','Por data'));
  $('#tecnico').hidden=chem!=='mn';$('#du-anio').hidden=! (point==='RM-LA');
  const recent=dayOf(m.latest),preRange=n(m.lo)+' – '+n(m.hi)+unit(chem),stamp=r=>full(dayOf(r))+' · '+r.t.slice(11,16);
- const endNote=recent>='2026-12-21'?t('Hay muestras posteriores al cese informado.','Some samples were taken after the reported stop.','Há amostras posteriores ao término informado.'):recent<'2026-12-19'?t('La última muestra es anterior a las descargas del 19 y 20 de diciembre.','The last sample predates the 19–20 December discharges.','A última amostra é anterior aos despejos de 19 e 20 de dezembro.'):t('La última muestra se tomó antes de que terminara la descarga del 20 de diciembre a las 23:51.','The last sample was taken before the discharge ended at 23:51 on 20 December.','A última amostra foi coletada antes do fim do despejo às 23h51 de 20 de dezembro.');
+ const endNote=m.latest.t>stop?t('Hay muestras posteriores al cese informado (','Some samples were taken after the reported stop (','Há amostras posteriores ao término informado (')+full(stop.slice(0,10))+' · '+stop.slice(11,16)+').':recent<'2026-12-19'?t('La última muestra es anterior a las descargas del 19 y 20 de diciembre.','The last sample predates the 19–20 December discharges.','A última amostra é anterior aos despejos de 19 e 20 de dezembro.'):t('La última muestra se tomó antes de que terminara la descarga del 20 de diciembre a las 23:51.','The last sample was taken before the discharge ended at 23:51 on 20 December.','A última amostra foi coletada antes do fim do despejo às 23h51 de 20 de dezembro.');
  const high=ph?9:d3.max(m.rows,r=>r.valor)*1.09;
  const low=ph?Math.max(0,Math.floor(d3.min(m.rows,r=>r.valor))-.5):0;
  const y=v=>100*(high-v)/(high-low),x=i=>100*i/last;
@@ -136,7 +138,7 @@ function projectionView(){
  const bname=jm?t('Sin el derrame','Without the spill','Sem o derramamento'):t('Nivel previo','Previous level','Nível anterior');
  const title=t('¿Cómo cambia la calidad del agua?','How does water quality change?','Como muda a qualidade da água?');
  txt('#titulo-duracion',title);
- txt('#nota-duracion',sim?t('La proyección supone que no hay nuevos vertidos desde el 25 de diciembre de 2026 a las 23:00. Para saber si el río se recuperó hacen falta nuevas muestras y estudios de la vida acuática.','The recovery projection assumes no new discharges after 23:00 on 25 December 2026. Recovery requires confirmation from water samples and ecological surveys.','A projeção de recuperação pressupõe que não haja novos despejos após as 23h de 25 de dezembro de 2026. É preciso confirmar a recuperação com amostras e estudos da vida aquática.'):t('Estas son las mediciones disponibles. Para este parámetro no hay una proyección de recuperación.','These are the available measurements. No recovery projection is available for this indicator.','Estas são as medições disponíveis. Não há projeção de recuperação para este parâmetro.'));
+ txt('#nota-duracion',sim?t('La proyección supone que no hay nuevos vertidos desde el '+longDate(simEnd)+' a las '+simEnd.slice(11,16)+'. Para saber si el río se recuperó hacen falta nuevas muestras y estudios de la vida acuática.','The recovery projection assumes no new discharges after '+simEnd.slice(11,16)+' on '+longDate(simEnd)+'. Recovery requires confirmation from water samples and ecological surveys.','A projeção de recuperação pressupõe que não haja novos despejos após as '+simEnd.slice(11,16)+' de '+longDate(simEnd)+'. É preciso confirmar a recuperação com amostras e estudos da vida aquática.'):t('Estas son las mediciones disponibles. Para este parámetro no hay una proyección de recuperación.','These are the available measurements. No recovery projection is available for this indicator.','Estas são as medições disponíveis. Não há projeção de recuperação para este parâmetro.'));
  txt('[data-sub="du-meses"]',t('Por fecha','By date','Por data'));
  txt('#curva-detalle',t('Consultar muestras y cálculos','Samples and calculations','Amostras e cálculos'));
  $('#tecnico').hidden=!sim;$('#du-anio').hidden=!jm;
