@@ -165,8 +165,15 @@ class Problema:
         """Verosimilitud vectorizada para nautilus: u es (n, d) en el cubo unitario."""
         p = self.a_parametros(u)
         n = len(next(iter(p.values())))
-        t, y = C.simular(self.ev, p, n, self.hasta, self.puntos)
-        return self.log_l(t, y)
+        # un sorteo cuyo balance de caudal no cierra (el Molina bajo 0,3 m³/s algún día) queda fuera del prior:
+        # verosimilitud −∞ (calibrar.validos). Con el corte de la descarga (#86) el volumen se concentra y puede pasar.
+        ok = C.validos(self.ev, p, n, self.hasta)
+        out = np.full(n, -np.inf)
+        if ok.any():
+            q = {k: np.asarray(v)[ok] for k, v in p.items()}
+            t, y = C.simular(self.ev, q, int(ok.sum()), self.hasta, self.puntos)
+            out[ok] = self.log_l(t, y)
+        return out
 
 
 def main():
