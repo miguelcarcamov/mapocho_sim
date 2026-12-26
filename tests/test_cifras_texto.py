@@ -56,5 +56,5 @@ def test_sin_cifras_viejas_del_mar_ni_de_la_red():
     texto = (FUENTES / "plantilla.html").read_text(encoding="utf-8")
     viejas = ["estudio marino tarda", "327 toneladas", "67,9 m³/s", "0,194 mg/L", "216,72 km", "29,39 km",
               "47,6 horas", "el 89 % del total", "87 valores no positivos", "hacia las 09:30", "904 trazados",
-              "142 trazados", "906 perfiles", "el mapa del mar es un pronóstico"]
+              "142 trazados", "906 perfiles", "el mapa del mar es un pronóstico", "10,16 m"]
     assert not [v for v in viejas if v in texto]

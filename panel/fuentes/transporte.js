@@ -4,7 +4,8 @@
 const D=window.__DATOS,B=D.bocatoma_horaria,M=D.desembocadura,P=D.base_transporte[0];
 const b=B.map(r=>r.rio_mg_L),m=M.map(r=>Math.max(0,r.mn_mejor_mg_L-r.mn_fondo_mg_L)),be=B.map(r=>Math.max(0,r.rio_mg_L-r.fondo_mg_L));
 const ini=B.findIndex(r=>r.t===P.fecha_cierre+'T00:00'),fin=ini+24,N=B.length-1;
-const sol={km:21,v:1,q:10.16,cierre:ini,mar:5,mezcla:0};
+// caudal de referencia de Las Mercedes: la cifra merc_q de la tabla «resumen» (panel/analisis/cifras_texto.py)
+const sol={km:21,v:1,q:D.resumen.find(r=>r.id==='merc_q').valor,cierre:ini,mar:5,mezcla:0};
 const mez=D.supuestos_costa;
 const num=v=>v==null?null:Math.round(v*1e6)/1e6;
 const at=(s,h)=>h<0||h>N?null:s[Math.floor(h)]+(s[Math.ceil(h)]-s[Math.floor(h)])*(h%1);
