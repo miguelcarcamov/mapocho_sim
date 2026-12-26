@@ -1,0 +1,103 @@
+#explore:not(.expanded)>.chemrow,#explore:not(.expanded) .tramo-menu,#explore:not(.expanded):not(.ux-open)>#obs24,#explore:not(.expanded):not(.ux-open)>#ux-points,#explore.expanded #ux-tools .ux-route,#gw-main .gw-legend,.gw-no-w #gw-main [data-open]{display:none!important}
+#explore:not(.expanded) .seleccion-tiempo #par-vista{display:block!important;color:#00655e;border:1px solid #a9ccc9;background-color:#f4fcfa;font-weight:700}
+#explore:not(.expanded) .seleccion-tiempo select{border-radius:9px;padding:8px 10px;min-height:40px;font-size:14px}
+#explore:not(.expanded) .seleccion-tiempo{flex-wrap:wrap;justify-content:flex-end;row-gap:5px}
+#explore:not(.expanded)>.vista-resumen{margin-bottom:15px;gap:9px;flex-wrap:wrap}
+#ux-tools{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:7px 11px;background:#fff;border-radius:13px;border:1px solid #cfdee3;font:600 14px/1.4 'DM Sans',sans-serif}
+#ux-tools #gw-main{display:contents}
+#ux-tools #gw-main[hidden]{display:none!important}
+#ux-tools .gw-tools{grid-column:1;grid-row:1;gap:6px 17px}
+#ux-tools .gw-tools label{font-size:14px;min-height:40px;font-weight:600;color:#163c50}
+#ux-tools .gw-tools input{width:18px;height:18px}
+#ux-tools .gw-tools strong{font-size:13px;font-weight:650;color:#567180}
+#ux-tools .ux-route{grid-column:2;grid-row:1;display:flex;align-items:center;gap:10px;justify-content:flex-end}
+#ux-tools :is(#ux-more,#ux-area){background:#f4f8f9;color:#1c4455;cursor:pointer;border:1px solid #c9dce1;border-radius:8px;font:inherit;min-height:40px;padding:7px 12px}
+#ux-tools #ux-more{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:white;color:#006861}
+#ux-tools #ux-more[aria-expanded=true]{background:#e1f3ef;border-color:#5fa09b}
+#ux-more svg{width:15px;height:15px}
+#ux-more[aria-expanded=true] svg{transform:rotate(180deg)}
+#ux-tools #ux-area{max-width:205px}
+#ux-tools .gw-reach{grid-column:1/-1;grid-row:2;background:#f4f8fa;margin:5px 0 2px;border-radius:8px;font-size:13px;gap:6px 14px}
+#ux-tools .gw-reach strong{font-size:13px}
+#ux-tools .gw-reach select{min-height:34px}
+#explore:not(.expanded)>#obs24{padding:10px 6px;margin:2px 0}
+#explore:not(.expanded)>#ux-points{min-height:0;margin:0 0 4px;padding:6px 10px;justify-content:flex-start}
+#explore:not(.expanded)>#ux-points #navegar-puntos{flex:1;justify-content:flex-start}
+#explore:not(.expanded)>#ux-points #station{max-width:min(360px,58vw);flex:1}
+#explore:not(.expanded) .cinta-mapa{padding:9px 4px}
+#explore:not(.expanded) :is(button,input,select,summary,[tabindex]):focus-visible,#gw-dialog :focus-visible,#simulador :focus-visible{outline:3px solid #126b96;outline-offset:3px}
+#explore .gw-tools label:has(input:focus-visible){outline:2px solid #126b96;outline-offset:1px;border-radius:6px}
+#explore .gw-tools label input:focus-visible{outline:none}
+@media(max-width:1080px){
+ #ux-tools .gw-tools{gap:5px 10px}
+ #ux-tools .gw-tools strong{display:none}
+ #ux-tools #ux-area{width:165px}
+ #explore:not(.expanded) .seleccion-tiempo{justify-content:flex-start}
+}
+@media(max-width:960px){
+ #ux-tools{grid-template-columns:1fr;row-gap:5px;padding:6px 10px}
+ #ux-tools .ux-route{grid-row:2;grid-column:1;justify-content:flex-start}
+ #ux-tools .gw-reach{grid-row:3}
+ #ux-tools .gw-tools{justify-content:flex-start;column-gap:16px}
+ #ux-tools #ux-area{width:auto}
+}
+@media(max-width:690px){
+ #explore:not(.expanded) .seleccion-tiempo{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
+ #explore:not(.expanded) .seleccion-tiempo select{width:100%;min-width:0;font-size:13px;padding-inline:5px}
+ #explore:not(.expanded) .seleccion-tiempo #volver-final{grid-column:1/-1}
+ #explore:not(.expanded)>.vista-resumen{margin-bottom:8px}
+ #ux-tools{padding:4px 8px 8px;row-gap:3px}
+ #ux-tools .gw-tools{justify-content:space-between;gap:3px 5px}
+ #ux-tools .gw-tools label{font-size:clamp(12px,3.35vw,14px);min-height:44px;padding:1px 0;gap:4px}
+ #ux-tools .gw-tools input{width:16px;height:16px}
+ #ux-tools .ux-route{display:grid;grid-template-columns:1fr 1.1fr;gap:6px}
+ #ux-tools :is(#ux-area,#ux-more){padding:6px 5px;font-size:12.5px;min-width:0;width:100%;min-height:42px;gap:3px}
+ #ux-tools .gw-launch{min-height:40px;margin-bottom:3px;width:100%;justify-content:center}
+ #ux-tools .gw-reach{padding:7px 8px;gap:5px 7px;font-size:12px;justify-content:space-between}
+ #ux-tools .gw-reach strong{font-size:12px}
+ #ux-tools .gw-reach select{min-height:39px;margin:0;flex:1}
+ #ux-tools .gw-reach .gw-esc-mapa{width:100%}
+ #ux-tools .gw-reach .gw-total{flex:1 1 100%}
+ #ux-tools .gw-reach>strong{display:none}
+ .gw-bar .gw-scale-items{gap:5px 11px}
+ #explore:not(.expanded) .cinta-mapa{padding:8px 0}
+ #explore:not(.expanded)>#ux-points{padding:6px 4px}
+ #explore:not(.expanded)>#obs24{padding:6px 0}
+}
+
+#ux-tools #gw-main[hidden]~.ux-route{grid-column:1/-1}
+#explore .supuesto[data-forecast="yes"]{color:#814805;font-weight:600}
+@media(max-width:690px){
+ #explore .mapcard>.mapkey{grid-template-columns:minmax(0,1fr);height:auto;gap:1px}
+ #explore .mapcard>.mapkey>:is(.key-title,#ley-barra,#ley-cortes,#ley-ref){grid-column:1/-1;width:100%}
+ #explore .mapcard>.mapkey #ley-barra{grid-row:2;height:10px;margin:3px 0}
+ #explore .mapcard>.mapkey #ley-cortes{grid-row:3}
+ #explore .mapcard>.mapkey #ley-ref{grid-row:4}
+}
+/* Vista ampliada: el mapa crece. Quedan a la vista el parámetro, la fecha, las capas y el recorrido; la nota se reduce. */
+#explore.expanded #ux-tools{padding:3px 11px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1001px){
+ #explore.expanded{grid-template-rows:auto auto auto minmax(0,1fr)}
+ #explore.expanded>.chemrow{grid-row:1;grid-column:1!important;margin:0}
+ #explore.expanded>.vista-resumen{grid-row:1;grid-column:2;margin:0;align-self:center}
+ #explore.expanded>:is(#ux-tools){grid-row:2;grid-column:1/-1}
+ #explore.expanded>#ux-points{grid-row:3;grid-column:1/-1}
+ #explore.expanded>:is(.mapcard,.reading){grid-row:4}
+}
+@media(max-width:1000px){#explore.expanded{overflow:auto}#explore.expanded>*{flex:none!important}#explore.expanded .scape{min-height:max(320px,52svh)}}
+/* Notebooks de pantalla baja: el mapa, la nota y la reproducción caben en la primera vista. */
+@media(min-width:1001px) and (max-height:760px){
+ #explore:not(.expanded){--hmap:322px}
+ #explore:not(.expanded)>.vista-resumen{margin-bottom:6px}
+ #explore:not(.expanded) .playbuttons{align-self:start}
+ #explore:not(.expanded) .trackbox{display:flex;flex-direction:column}
+ #explore:not(.expanded) .trackbox .clave-descargas{order:9}
+}
+#val-canales caption{text-align:left;padding:10px 14px;font-size:14px;line-height:1.45;color:#38505c}
+/* En pantallas táctiles, los botones chicos conservan su tamaño y amplían el área que responde al dedo. */
+@media(max-width:1000px),(pointer:coarse){
+ .lb [data-info],#peakSim,#moreData,#promedio{position:relative}
+ .lb [data-info]::after{content:'';position:absolute;inset:-12px}
+ :is(#peakSim,#moreData,#promedio)::after{content:'';position:absolute;inset:-9px -6px}
+}
+#registros .rg-ancho dd a{display:inline-block;min-height:24px;line-height:24px}

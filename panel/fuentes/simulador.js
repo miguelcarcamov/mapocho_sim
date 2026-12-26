@@ -38,7 +38,7 @@
     ['so4', 'Sulfato', 'mg/L', 0, 100000, 100],
   ];
   const SELLO = {pub: ['s-dato', 'publicado'], sup: ['s-explora', 'supuesto'],
-                 sin: ['s-no', 'sin dato'], cal: ['s-modelo', 'calibrado'], tuyo: ['s-explora', 'tu valor']};
+                 sin: ['s-no', 'sin dato'], sma: ['s-dato', 'medido'], est: ['s-explora', 'estimado'], cal: ['s-modelo', 'calibrado'], tuyo: ['s-explora', 'tu valor']};
   // Zn, Cd y Ni no se transportan: se estiman con el Mn que trajo la descarga (el simulado sobre el de la celda al
   // inicio) por el cociente metal/ΔMn medido cerca de la descarga (#13). Solo los que siguen a la descarga hasta
   // Los Almendros (D.modelo.metales); igual que Evento.otros_metales y scripts/contraste/otros_metales.py.
@@ -52,11 +52,11 @@
   const NS = R.ESPECIES.length;
   const UNIDAD = {mn: 'mg/L', cu: 'mg/L', so4: 'mg/L', ph: '', zn: 'mg/L', cd: 'mg/L', ni: 'mg/L'};
   const PRESETS = Object.assign(
-    {evento: {nombre: 'Evento real 24-11 → 22-12 (calibrado)'}}, D.presets);
+    {evento: {nombre: 'Evento 24-11 → 25-12 (simulado)'}}, D.presets);
   const PUNTOS = ['SF-VTO', 'RM-LA', 'MAI', 'MAR']
     .map((id) => D.evento.puntos.find((p) => p.id === id)).filter(Boolean);
 
-  let preset = 'evento', param = 'mn', refI = 0, ti = 0, S = null, timer = null, montado = false;
+  let revision = 0, preset = 'evento', param = 'mn', refI = 0, ti = 0, S = null, timer = null, montado = false;
 
   // ---------------------------------------------------------------- formulario
   function campo(id, nombre, unidad, lo, hi, paso, valor) {
@@ -69,14 +69,34 @@
   function construirFormulario() {
     $('#sim-presets').innerHTML = Object.entries(PRESETS)
       .map(([k, p]) => `<button type="button" class="sim-preset" data-k="${k}">${esc(p.nombre)}</button>`).join('');
+    $('#sim-elegir').replaceChildren(...Object.entries(PRESETS).map(([k,p])=>new Option(p.nombre,k)));
+    $('#sim-elegir').onchange=e=>aplicarPreset(e.target.value);
     $('#sim-descarga').innerHTML = CAMPOS.map(([k, n, u, lo, hi, st]) =>
       campo('sim-d-' + k, n, u, lo, hi, st, '')).join('') +
-      campo('sim-d-acidez', 'Acidez extra', 'mmol/L', 0, 500, 1, 0);
+      campo('sim-d-acidez', 'Acidez extra', 'meq/L', 0, 500, 1, 0);
     $('#sim-caudales').innerHTML = Object.keys(D.modelo.aportes).map((n) =>
-      `<label class="sim-campo" for="sim-q-${n}"><span>${esc(nombreNodo(n))}</span>` +
-      `<input type="number" id="sim-q-${n}" min="0.05" max="500" step="0.1" value="${D.modelo.aportes[n].Q}"></label>`).join('');
+      `<label class="sim-campo" for="sim-q-${n}"><span>${esc(APORTES[n]?.[0] || nombreNodo(n))}` +
+      `<b class="lb-sello" id="sim-q-${n}-sello"></b></span>` +
+      `<input type="number" id="sim-q-${n}" min="0.05" max="500" step="any"></label>`).join('');
     $('#sim-params').innerHTML = PARAMS.map(([k, n]) =>
       `<button type="button" class="sim-chip" data-p="${k}">${esc(n)}</button>`).join('');
+    $('#cl-species').replaceChildren(...PARAMS.map(([k,name])=>new Option(name,k)));
+    $('#cl-species').onchange=e=>$('#sim-params [data-p="'+e.target.value+'"]').click();
+  }
+  // Qué agua entra en cada nodo. Se nombra el afluente que se suma ahí y no el punto («Junta Molina»), que se leería
+  // como el caudal del Mapocho en ese lugar.
+  const APORTES = {DESC: ['San Francisco sobre la descarga', 'cal'], 'C-YL': ['Estero Yerba Loca', 'cal'],
+    'C-MOL': ['Río Molina', 'cal'], 'C-ARR': ['Estero Arrayán', 'cal'], COL: ['Mapocho urbano y Estero Colina', 'sup'],
+    ZAN: ['Zanjón de la Aguada y aguas tratadas', 'sup'], MAI: ['Río Maipo antes del Mapocho', 'sma'],
+    PUA: ['Estero Puangue', 'sma']};
+  const vigente = (a, h) => (a.Q_t || []).reduce((q, [t, v]) => (+t <= h ? v : q), a.Q);
+  // Caudal de cada aporte al empezar el episodio. El Molina sigue la serie diaria de la DGA.
+  const caudalInicial = (n, k) => +vigente(D.modelo.aportes[n], (PRESETS[k] || {}).desde_h || 0).toFixed(3);
+  function ponerCaudales(k) {
+    for (const n in D.modelo.aportes) {
+      $('#sim-q-' + n).value = caudalInicial(n, k);
+      marcar($('#sim-q-' + n + '-sello'), (APORTES[n] || [])[1] || 'sup');
+    }
   }
   const nombreNodo = (id) => ((D.modelo.nodos || {})[id] || {}).corto || id;
 
@@ -89,10 +109,12 @@
       inp.disabled = ev;
       if (ev) {
         inp.value = ''; inp.placeholder = 'serie';
-        marcar(sello, 'pub'); if (nota) nota.textContent = c === 'Q_ls'
+        marcar(sello, {Q_ls: 'cal', duracion_h: 'cal', so4: 'est', acidez: 'cal'}[c] || 'sma'); if (nota) nota.textContent = c === 'Q_ls'
           ? 'serie horaria: lo informado a la SMA × el factor calibrado, más lo no informado estimado'
           : c === 'duracion_h' ? `${fechaHora(0)} → ${fechaHora(D.evento.horas)}`
-          : 'muestra diaria del efluente o del PLS vigente en cada momento';
+          : c === 'acidez' ? 'sin acidez adicional: el Al, el Fe y el Cu ya cuentan'
+          : c === 'so4' ? 'estimado con el cociente SO₄/Mn medido en el río'
+          : 'muestra diaria del efluente o del PLS, interpolada entre muestras';
         continue;
       }
       const v = p[c];
@@ -101,13 +123,16 @@
       marcar(sello, v ? v.fuente : 'sup');
       if (nota) nota.textContent = v ? (v.nota || '') : 'sin acidez adicional';
     }
+    ponerCaudales(k);
     $('#sim-horas').disabled = ev;
+    $('#sim-horas').value = ev ? D.evento.horas : Math.min(240, Math.ceil((p.duracion_h.v + 72) / 24) * 24);
     $('#sim-horasnota').textContent = ev
       ? `Fijo en ${D.evento.horas} h: ${fechaHora(0)} → ${fechaHora(D.evento.horas)}.`
       : 'Entre 6 y 240 horas.';
     $('#sim-presetnota').textContent = ev
       ? 'Reconstrucción del evento con una sola simulación, la más parecida a la mediana de las 100 que mejor se ajustaron. Los caudales del río se pueden cambiar.'
-      : 'Escenario hipotético: una descarga constante desde la hora 0, sobre el río calibrado. Al cambiar cualquier valor pasa a ser tuyo.';
+      : 'Escenario hipotético: una descarga constante desde la hora 0, con el caudal que tenía el río ese día. Al cambiar cualquier valor pasa a ser tuyo.';
+    $('#sim-elegir').value=k;
     for (const b of $$('.sim-preset')) b.setAttribute('aria-pressed', String(b.dataset.k === k));
     ti = 0;
     recalcular();
@@ -132,8 +157,19 @@
   function recalcular() {
     const base = preset === 'evento' ? D.evento.modelo : D.modelo;
     const m = JSON.parse(JSON.stringify(base));
-    for (const n in m.aportes) m.aportes[n].Q = Math.max(0.05, num('#sim-q-' + n));
+    for (const n in m.aportes) {
+      const a = m.aportes[n], q = Math.max(0.05, num('#sim-q-' + n)), q0 = caudalInicial(n, preset);
+      // El evento conserva la forma diaria medida y la escala con el valor que escribe el usuario, para que
+      // cambiar un caudal tenga efecto en todos los días.
+      if (preset === 'evento') { if (q !== q0 && a.Q_t) a.Q_t = a.Q_t.map(([h, v]) => [h, v * q / q0]); }
+      else delete a.Q_t;
+      if (q !== q0 || preset !== 'evento') a.Q = q;
+    }
     if (preset !== 'evento') {
+      // Un episodio propio no tiene fecha: usa la condición del día con que se asocia. La velocidad ajustada del Mapocho
+      // bajo vale solo si ese día las bocatomas ya estaban cerradas (`f_vel_desde`).
+      const dia = (PRESETS[preset] || {}).desde_h || 0;
+      for (const t of m.tramos) if (t.f_vel_desde != null) { if (dia < t.f_vel_desde) delete t.f_vel; delete t.f_vel_desde; }
       m.horas = Math.min(240, Math.max(6, num('#sim-horas')));
       m.salida_min = 10;
       const Q = Math.max(0, num('#sim-d-Q_ls')) / 1000;
@@ -144,7 +180,7 @@
       };
     }
     const t0 = performance.now();
-    try { S = R.simular(m); S.m = m; } catch (e) {
+    try { S = R.simular(m); S.m = m; S.fondo = null; revision++; } catch (e) {
       $('#sim-calc').textContent = 'No se pudo simular: ' + e.message; return;
     }
     $('#sim-calc').innerHTML =
@@ -156,12 +192,28 @@
     rango.value = ti;
     dibujarDias();
     dibujar();
+    // El fondo toma otra corrida igual de larga: se calcula después de dibujar, para no demorar la respuesta.
+    const actual = S;
+    clearTimeout(recalcular.t);
+    recalcular.t = setTimeout(() => { if (S === actual) { fondo(); dibujar(); } }, 30);
   }
+
+  // El río de fondo: los mismos caudales sin la descarga. Con caudales fijos es el estado inicial; en el evento
+  // el Molina baja y el fondo sube, así que restar el valor inicial le cargaba a la descarga Mn que ya venía.
+  function fondo() {
+    if (S.fondo) return S.fondo;
+    const varia = Object.values(S.m.aportes).some((a) => a.Q_t) || (S.m.descarga || {}).Q_hid_t;
+    const F = varia ? R.simular(R.sinDescarga(S.m)) : null;
+    S.fondo = F ? (tramo, k, j) => F.c[tramo][k * NS * S.h[tramo].nx + j] : (tramo, k, j) => S.c[tramo][j];
+    return S.fondo;
+  }
+  // valor de la especie s sin la descarga, en la celda i y el paso k
+  const valorFondo = (tramo, k, s, i) => fondo()(tramo, k, s * S.h[tramo].nx + i);
 
   function valor(tramo, k, i) {
     const h = S.h[tramo], c = S.c[tramo], nx = h.nx, o = (s) => (k * NS + s) * nx + i;
     if (param === 'ph') return R.phEstado(S.m, c[o(0)], c[o(1)], c[o(3)], c[o(4)], c[o(5)]);
-    if (esMetal(param)) return METALES[param].r * Math.max(c[o(2)] - c[(0 * NS + 2) * nx + i], 0);   // sin el fondo
+    if (esMetal(param)) return METALES[param].r * Math.max(c[o(2)] - valorFondo(tramo, k, 2, i), 0);   // sin el fondo
     return c[o(IDX[param])];
   }
 
@@ -219,16 +271,29 @@
     return {s, tx, ty, px: (p) => [p.xy[0] * s + tx, p.xy[1] * s + ty]};
   }
 
-  // Etiquetas de los hitos, ya separadas cuando dos caen juntas (Junta Molina y Los Almendros
-  // distan 6 km y a esta escala se pisan): se ordenan por altura y se empujan hacia abajo.
-  function etiquetasHitos(enc, pares, k, W, sep) {
+  // Etiquetas de los hitos. Junta Molina, Los Almendros y Santiago caen muy juntos a esta escala: para cada una se
+  // prueban posiciones a ambos lados y a distinta altura hasta encontrar una que no pise otra etiqueta, otro punto
+  // ni el borde del mapa. `sep` es el alto de una línea y `letra`, el ancho medio de un carácter.
+  function etiquetasHitos(enc, pares, k, W, sep, letra = 6.3, libre = null) {
     const es = HITOS.map(([, km, nombre]) => {
       const [x, y] = enc.px(hitoCerca(km));
-      return {x, y, ty: y, izq: x > W * 0.72, texto: `${nombre} · ${textoValor(valorKm(pares, km, k))}`};
-    }).sort((a_, b_) => a_.ty - b_.ty);
-    for (let i = 1; i < es.length; i++)
-      if (es[i].ty - es[i - 1].ty < sep && Math.abs(es[i].x - es[i - 1].x) < 170)
-        es[i].ty = es[i - 1].ty + sep;
+      const texto = `${nombre} · ${textoValor(valorKm(pares, km, k))}`;
+      return {x, y, texto, ancho: texto.length * letra};
+    });
+    const cajas = es.map((e) => [e.x - sep * .4, e.y - sep * .4, e.x + sep * .4, e.y + sep * .4]).concat(libre ? [libre] : []);
+    const choca = (c, otras) => otras.filter((o) => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1]).length;
+    const alturas = [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5];
+    for (const e of [...es].sort((p, q) => p.y - q.y)) {
+      let mejor = null;
+      for (const d of alturas) for (const izq of e.x > W * .6 ? [true, false] : [false, true]) {
+        const x0 = izq ? e.x - sep * .6 - e.ancho : e.x + sep * .6, ty = e.y + d * sep;
+        const c = [x0, ty - sep * .5, x0 + e.ancho, ty + sep * .5];
+        const fuera = x0 < 3 || x0 + e.ancho > W - 3;
+        const costo = choca(c, cajas) * 100 + (fuera ? 1000 : 0) + Math.abs(d) * 3;
+        if (!mejor || costo < mejor.costo) mejor = {costo, izq, ty, c};
+      }
+      e.izq = mejor.izq; e.ty = mejor.ty; cajas.push(mejor.c);
+    }
     return es;
   }
   // Valor simulado en un kilómetro del cauce, en el paso de tiempo k.
@@ -276,9 +341,13 @@
     }
     svg.select('.sim-cauce').selectAll('line').attr('stroke', (d) => color(vAt(d.km)));
 
+    window.GW.sync(true,S.t_h[ti]);
+    window.GW.sim(svg,q=>px({xy:proj([q.lon,q.lat])}),W,H,clave,km=>color(vAt(km)),param,revision);
     const marcas = svg.select('.sim-marcas');
     marcas.selectAll('*').remove();
-    for (const e of etiquetasHitos({px}, pares, ti, W, 15)) {
+    const ley = caja.parentElement.querySelector('.mapkey'), lr = ley && ley.getBoundingClientRect(), cr = caja.getBoundingClientRect();
+    const libre = lr && lr.top < cr.bottom && lr.bottom > cr.top ? [lr.left - cr.left, lr.top - cr.top, lr.right - cr.left + 4, lr.bottom - cr.top + 4] : null;
+    for (const e of etiquetasHitos({px}, pares, ti, W, 17, 6.6, libre)) {
       marcas.append('circle').attr('cx', e.x).attr('cy', e.y).attr('r', 4.5)
         .attr('fill', '#fff').attr('stroke', '#163547').attr('stroke-width', 1.6);
       if (Math.abs(e.ty - e.y) > 1)
@@ -288,6 +357,14 @@
         .attr('text-anchor', e.izq ? 'end' : 'start').text(e.texto);
     }
   }
+  window.gwSimRepaint=()=>{if(S&&montado)dibujarMapa()};
+  window.gwEvent=()=>preset==='evento';
+  window.gwSimSeries=(km,p)=>{
+    if(!S)return null;
+    const pares=porKm(), [,id,i]=pares.find(x=>x[0]>=km)||pares.at(-1);
+    const nx=S.h[id].nx,values=S.c[id];
+    return S.t_h.map((h,k)=>[h/24,values[(k*NS+IDX[p])*nx+i],valorFondo(id,k,IDX[p],i)]);
+  };
   const textoValor = (v) => param === 'ph' ? `pH ${nf(v, 1)}`
     : `${nf(v, v >= 10 ? 0 : v >= 1 ? 2 : v >= 0.01 ? 3 : 4)} mg/L`;
   // color de una posición de la barra, para dibujar el degradado en el canvas del video
@@ -304,7 +381,8 @@
     for (const t of S.m.tramos) {
       const nx = S.h[t.id].nx, km0 = KM[t.de] ?? 0, largo = t.largo_m / 1000;
       for (let i = 0; i < nx; i++) {
-        const v = valor(t.id, ti, i), v0 = valor(t.id, 0, i);
+        const v = valor(t.id, ti, i);
+        const v0 = !S.fondo || param === 'ph' || esMetal(param) ? valor(t.id, 0, i) : valorFondo(t.id, ti, IDX[param], i);
         const fuera = fueraDeNorma(v, L), antes = fueraDeNorma(v0, L);
         if (fuera && (!antes || (param === 'ph' ? Math.abs(v - v0) > 0.3 : v > 1.5 * v0)))
           frente = Math.max(frente ?? 0, km0 + (i + 0.5) / nx * largo);
@@ -312,13 +390,13 @@
     }
     const ult = S.m.tramos.find((t) => t.a === 'MAR');
     let kg = 0;
-    if (ult && param !== 'ph') {
+    if (ult && param !== 'ph' && S.fondo) {
       const h = S.h[ult.id], nx = h.nx, s = R.ESPECIES.indexOf(esMetal(param) ? 'mn' : param);
       const f = esMetal(param) ? METALES[param].r : 1;
-      const cAt = (j) => f * S.c[ult.id][(j * NS + s) * nx + nx - 1];
-      for (let j = 1; j <= ti; j++) kg += h.Q * (cAt(j) - cAt(0)) * (S.t_h[j] - S.t_h[j - 1]) * 3600 / 1000;
+      const flujo = (j) => S.caudal(ult.id, S.t_h[j]) * f * (S.c[ult.id][(j * NS + s) * nx + nx - 1] - valorFondo(ult.id, j, s, nx - 1));
+      for (let j = 1; j <= ti; j++) kg += (flujo(j) + flujo(j - 1)) / 2 * (S.t_h[j] - S.t_h[j - 1]) * 3600 / 1000;
     }
-    const masa = kg < 1 ? '0' : kg < 1000 ? `${nf(kg, 0)} kg` : `${nf(kg / 1000, kg < 1e4 ? 1 : 0)} t`;
+    const masa = !S.fondo ? '…' : kg < 1 ? '0' : kg < 1000 ? `${nf(kg, 0)} kg` : `${nf(kg / 1000, kg < 1e4 ? 1 : 0)} t`;
     $('#sim-numeros').innerHTML =
       `<div><span><span>Frente sobre</span> ${esc(u ? u.nombre : 'la referencia')}</span>` +
       `<b>${frente == null ? '<span>ninguno</span>' : `km ${nf(frente, 0)}`}</b></div>` +
@@ -371,13 +449,11 @@
       .tickFormat((h) => preset === 'evento' ? fechaHora(h).slice(0, 6) : `${h} h`);
     svg.append('g').attr('transform', `translate(0,${H - mg.b})`).attr('class', 'sim-eje').call(ejeX);
     svg.append('g').attr('transform', `translate(${mg.l},0)`).attr('class', 'sim-eje')
-      .call(d3.axisLeft(y).ticks(5, '~g'));
+      .call(d3.axisLeft(y).ticks(5).tickFormat((v) => log && !Number.isInteger(+Math.log10(v).toFixed(6)) ? '' : v.toLocaleString('es-CL', {maximumFractionDigits: 4})));
     const u = refActual(), lim = u ? (u.max ?? u.min) : null;
     if (lim != null && lim >= y.domain()[0] && lim <= y.domain()[1]) {
       svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y(lim)).attr('y2', y(lim))
         .attr('class', 'sim-umbral');
-      svg.append('text').attr('x', W - mg.r).attr('y', y(lim) - 5).attr('text-anchor', 'end')
-        .attr('class', 'sim-umbral-t').text(u.nombre);
     }
     const col = ['#006f68', '#ecac0b', '#ef5a12', '#810831'];
     series.forEach((s, i) => {
@@ -386,6 +462,9 @@
       svg.append('path').datum(s.v).attr('fill', 'none').attr('stroke', col[i % col.length])
         .attr('stroke-width', 2).attr('d', linea);
     });
+    if (lim != null && lim >= y.domain()[0] && lim <= y.domain()[1])
+      svg.append('text').attr('x', mg.l + 6).attr('y', y(lim) - 6)
+        .attr('class', 'sim-umbral-t').text(textoRef(u));
     svg.append('line').attr('class', 'sim-ahora')
       .attr('x1', x(S.t_h[ti])).attr('x2', x(S.t_h[ti])).attr('y1', mg.t).attr('y2', H - mg.b);
     $('#sim-serieley').innerHTML = series.map((s, i) =>
@@ -467,7 +546,7 @@
     }
     // hitos
     g.font = `650 ${12 * e}px "DM Sans", system-ui, sans-serif`; g.textBaseline = 'middle';
-    for (const et of etiquetasHitos(enc, pares, k, W, 17 * e)) {
+    for (const et of etiquetasHitos(enc, pares, k, W, 17 * e, 6.7 * e)) {
       g.beginPath(); g.arc(et.x, et.y, 4.5 * e, 0, 7);
       g.fillStyle = '#fff'; g.fill(); g.lineWidth = 1.6 * e; g.strokeStyle = '#163547'; g.stroke();
       if (Math.abs(et.ty - et.y) > 1) {
@@ -576,15 +655,17 @@
     });
     $('#sim-params').addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
-      param = b.dataset.p;
+      param = b.dataset.p; $('#cl-species').value=param;
       for (const x of $$('.sim-chip')) x.setAttribute('aria-pressed', String(x.dataset.p === param));
       refI = 0; llenarReferencias(); dibujar();
     });
     $('#sim-referencia').addEventListener('change', (e) => { refI = +e.target.value; dibujar(); });
     $('#sim-form').addEventListener('input', (e) => {
-      if (e.target.id.startsWith('sim-d-')) marcar($('#' + e.target.id + '-sello'), 'tuyo');
+      if(e.target.id==='sim-elegir')return;
+      if (e.target.id.startsWith('sim-d-') || e.target.id.startsWith('sim-q-')) marcar($('#' + e.target.id + '-sello'), 'tuyo');
       clearTimeout(montar.t); montar.t = setTimeout(recalcular, 250);
     });
+    $('#sim-reset').addEventListener('click', () => aplicarPreset(preset));
     $('#sim-rango').addEventListener('input', (e) => { ti = +e.target.value; dibujar(); });
     $('#rs-play').addEventListener('click', reproducir);
     $('#sim-vid-btn').addEventListener('click', grabarVideo);

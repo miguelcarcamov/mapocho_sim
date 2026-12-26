@@ -10,7 +10,7 @@ DESCARGA_H=47+36/60
 def simular(db):
  nombres={'mn_dis':'Manganeso','cu_dis':'Cobre','al_dis':'Aluminio','id78':'Hierro','zn_dis':'Zinc','id41':'Cobalto','id107':'Plata','id95':'Níquel','id27':'Cadmio'}
  with (raiz/'data/sma/mediciones.csv').open(encoding='utf-8-sig') as f:
-  brutos=[r for r in csv.DictReader(f) if r['punto']=='RM-LA' and r['grupo']=='laboratorio' and r['unidad']=='mg/L' and '2026-11-25'<=r['fecha']<='2026-12-22']
+  brutos=[r for r in csv.DictReader(f) if r['punto']=='RM-LA' and r['grupo']=='laboratorio' and r['unidad']=='mg/L' and '2026-11-25'<=r['fecha']<='2026-12-23']
  met=db['referencias_metales']=[]
  for par,metal in nombres.items():
   rows=[r for r in brutos if r['parametro']==par]
@@ -60,4 +60,4 @@ def simular(db):
  ('FAO · Estructuras de conducción del agua','https://www.fao.org/fishery/docs/CDrom/FAO_Training/FAO_Training/General/x6708s/x6708s08.htm','Cálculo de velocidad y caudal mediante la ecuación de Manning, apartado 25. Las dimensiones son supuestas.'),
  ('CNR · Proyecto Santiago Sur, 1998','https://bibliotecadigital.ciren.cl/handle/123456789/10181','Referencia histórica del canal Las Mercedes en la central Carena, p. 10.'),
  ('Canal Las Mercedes · serie de Carena','https://es.wikipedia.org/wiki/Canal_Las_Mercedes#Caudal_y_r%C3%A9gimen','Transcripción de la tabla histórica de la CNR. Media de 10,16 m³/s en Carena. No corresponde a un aforo del derrame.')]:
-  db['fuentes'].append(dict(fuente=nombre,aporta=desc,periodo='Referencia',registros=None,url=url,consultado='2026-12-22',tipo='Cartografía y métodos'))
+  db['fuentes'].append(dict(fuente=nombre,aporta=desc,periodo='Referencia',registros=None,url=url,consultado='2026-12-23',tipo='Cartografía y métodos'))
