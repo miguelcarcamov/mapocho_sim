@@ -1,0 +1,590 @@
+{
+ "huella": "d0926b887a8e",
+ "vigente": {
+  "merc": [
+   {
+    "especie": "cu",
+    "fecha": "2026-12-21",
+    "hora": "05:45",
+    "medido": 0.93,
+    "p05": 8.809999999999999,
+    "p50": 10.85,
+    "p95": 24.575,
+    "lo": 5.56,
+    "hi": 30.55,
+    "dentro_conjunto": false,
+    "dentro_pagina": false
+   },
+   {
+    "especie": "cu",
+    "fecha": "2026-12-21",
+    "hora": "17:20",
+    "medido": 1.46,
+    "p05": 0.7183333333333316,
+    "p50": 0.855999999999999,
+    "p95": 3.819999999999843,
+    "lo": 0.44399999999999934,
+    "hi": 4.416666666666509,
+    "dentro_conjunto": true,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "cu",
+    "fecha": "2026-12-22",
+    "hora": "05:25",
+    "medido": 0.625,
+    "p05": 0.5651666666666667,
+    "p50": 0.7380000000000004,
+    "p95": 0.8675000000000007,
+    "lo": 0.37133333333333346,
+    "hi": 1.4216666666666673,
+    "dentro_conjunto": true,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "cu",
+    "fecha": "2026-12-22",
+    "hora": "17:15",
+    "medido": 0.4965,
+    "p05": 0.5615000000000001,
+    "p50": 0.72925,
+    "p95": 0.856,
+    "lo": 0.36775,
+    "hi": 1.4,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "cu",
+    "fecha": "2026-12-23",
+    "hora": "05:15",
+    "medido": 0.4575,
+    "p05": 0.534,
+    "p50": 0.696,
+    "p95": 0.8242499999999999,
+    "lo": 0.3505,
+    "hi": 1.3425,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "mn",
+    "fecha": "2026-12-19",
+    "hora": "17:00",
+    "medido": 2.4,
+    "p05": 5.42,
+    "p50": 10.2,
+    "p95": 14.3,
+    "lo": 3.42,
+    "hi": 26.5,
+    "dentro_conjunto": false,
+    "dentro_pagina": false
+   },
+   {
+    "especie": "mn",
+    "fecha": "2026-12-21",
+    "hora": "05:45",
+    "medido": 4.032,
+    "p05": 4.5825000000000005,
+    "p50": 5.585,
+    "p95": 11.075000000000001,
+    "lo": 2.2375,
+    "hi": 17.200000000000003,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "mn",
+    "fecha": "2026-12-21",
+    "hora": "17:20",
+    "medido": 2.495,
+    "p05": 0.7549999999999991,
+    "p50": 0.913666666666665,
+    "p95": 2.2766666666666038,
+    "lo": 0.3673333333333327,
+    "hi": 3.329999999999939,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "mn",
+    "fecha": "2026-12-22",
+    "hora": "05:25",
+    "medido": 0.737,
+    "p05": 0.6000833333333335,
+    "p50": 0.7120000000000004,
+    "p95": 0.8620000000000009,
+    "lo": 0.28733333333333344,
+    "hi": 1.7733333333333348,
+    "dentro_conjunto": true,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "mn",
+    "fecha": "2026-12-22",
+    "hora": "17:15",
+    "medido": 0.49,
+    "p05": 0.56525,
+    "p50": 0.6415,
+    "p95": 0.75725,
+    "lo": 0.261,
+    "hi": 1.5925,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "mn",
+    "fecha": "2026-12-23",
+    "hora": "05:15",
+    "medido": 0.564,
+    "p05": 0.48675,
+    "p50": 0.5654999999999999,
+    "p95": 0.659,
+    "lo": 0.22875,
+    "hi": 1.3975,
+    "dentro_conjunto": true,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "so4",
+    "fecha": "2026-12-21",
+    "hora": "05:45",
+    "medido": 306.9,
+    "p05": 414.25,
+    "p50": 466.5,
+    "p95": 878.25,
+    "lo": 220.0,
+    "hi": 1240.0,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "so4",
+    "fecha": "2026-12-21",
+    "hora": "17:20",
+    "medido": 262.6,
+    "p05": 199.0,
+    "p50": 209.33333333333326,
+    "p95": 290.666666666663,
+    "lo": 99.76666666666664,
+    "hi": 474.99999999999784,
+    "dentro_conjunto": true,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "so4",
+    "fecha": "2026-12-22",
+    "hora": "05:25",
+    "medido": 183.6,
+    "p05": 193.58333333333337,
+    "p50": 203.0,
+    "p95": 214.58333333333337,
+    "lo": 96.9,
+    "hi": 426.0,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "so4",
+    "fecha": "2026-12-22",
+    "hora": "17:15",
+    "medido": 196.7,
+    "p05": 192.0,
+    "p50": 200.75,
+    "p95": 211.75,
+    "lo": 95.875,
+    "hi": 420.5,
+    "dentro_conjunto": true,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "so4",
+    "fecha": "2026-12-23",
+    "hora": "05:15",
+    "medido": 181.8,
+    "p05": 189.0,
+    "p50": 196.0,
+    "p95": 207.0,
+    "lo": 93.6,
+    "hi": 411.0,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   }
+  ],
+  "maipo": {
+   "mn": {
+    "medidos": [
+     0.509,
+     0.628,
+     0.662,
+     0.741,
+     0.97,
+     1.08
+    ],
+    "n": 6,
+    "media_geometrica": 0.7400450968110611,
+    "modelo": [
+     0.73,
+     0.794
+    ],
+    "p05": 0.31,
+    "p95": 1.29,
+    "lo": 0.212,
+    "hi": 2.19,
+    "dentro_pagina": 6,
+    "fondo": 0.161,
+    "exceso_medido_t_dia": [
+     6.633245260799999,
+     11.03720731095244,
+     17.517104582400002
+    ],
+    "al_mar_t": 84.03880041427469
+   },
+   "cu": {
+    "medidos": [
+     0.098,
+     0.205,
+     0.282,
+     0.378,
+     0.541,
+     0.764
+    ],
+    "n": 6,
+    "media_geometrica": 0.30986218436426183,
+    "modelo": [
+     2.37,
+     2.6
+    ],
+    "p05": 0.46,
+    "p95": 3.63,
+    "lo": 0.409,
+    "hi": 5.31,
+    "dentro_pagina": 2,
+    "fondo": 0.0548,
+    "exceso_medido_t_dia": [
+     0.82343734272,
+     4.861752947251539,
+     13.51809637632
+    ],
+    "al_mar_t": 170.91444462435425
+   }
+  },
+  "caudal_cabimbao": {
+   "mediana_m3s": 220.614,
+   "n": 48
+  },
+  "dentro": {
+   "mn": {
+    "n": 6,
+    "conjunto": 2,
+    "pagina": 5
+   },
+   "cu": {
+    "n": 5,
+    "conjunto": 2,
+    "pagina": 4
+   },
+   "so4": {
+    "n": 5,
+    "conjunto": 2,
+    "pagina": 5
+   }
+  }
+ },
+ "fuentes": {
+  "merc": "ACHIPIA, Minutas Técnicas N°12, 13 y 14 (22 y 23-12-2026)",
+  "maipo": "Centro de Acción Climática PUCV, informe preliminar del 24-12-2026 (laboratorios PUCV y UPLA)",
+  "maipo_url": "https://www.biobiochile.cl/static/documentos/2026/12/rio-maipo.pdf"
+ },
+ "sin_ajuste": {
+  "merc": [
+   {
+    "especie": "cu",
+    "fecha": "2026-12-21",
+    "hora": "05:45",
+    "medido": 0.93,
+    "p05": 21.825,
+    "p50": 30.275,
+    "p95": 36.075,
+    "lo": 15.25,
+    "hi": 56.5,
+    "dentro_conjunto": false,
+    "dentro_pagina": false
+   },
+   {
+    "especie": "cu",
+    "fecha": "2026-12-21",
+    "hora": "17:20",
+    "medido": 1.46,
+    "p05": 6.363333333333321,
+    "p50": 8.929999999999984,
+    "p95": 10.733333333333315,
+    "lo": 4.4833333333333245,
+    "hi": 16.733333333333302,
+    "dentro_conjunto": false,
+    "dentro_pagina": false
+   },
+   {
+    "especie": "cu",
+    "fecha": "2026-12-22",
+    "hora": "05:25",
+    "medido": 0.625,
+    "p05": 0.2715833333333334,
+    "p50": 0.4405833333333334,
+    "p95": 0.7165833333333333,
+    "lo": 0.20358333333333337,
+    "hi": 0.9531666666666667,
+    "dentro_conjunto": true,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "cu",
+    "fecha": "2026-12-22",
+    "hora": "17:15",
+    "medido": 0.4965,
+    "p05": 0.278,
+    "p50": 0.45475,
+    "p95": 0.73775,
+    "lo": 0.209,
+    "hi": 0.9824999999999999,
+    "dentro_conjunto": true,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "cu",
+    "fecha": "2026-12-23",
+    "hora": "05:15",
+    "medido": 0.4575,
+    "p05": 0.278,
+    "p50": 0.45575,
+    "p95": 0.736,
+    "lo": 0.209,
+    "hi": 0.98175,
+    "dentro_conjunto": true,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "mn",
+    "fecha": "2026-12-19",
+    "hora": "17:00",
+    "medido": 2.4,
+    "p05": 0.724,
+    "p50": 1.03,
+    "p95": 1.41,
+    "lo": 0.394,
+    "hi": 2.66,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "mn",
+    "fecha": "2026-12-21",
+    "hora": "05:45",
+    "medido": 4.032,
+    "p05": 7.5375,
+    "p50": 9.48,
+    "p95": 14.05,
+    "lo": 3.7675,
+    "hi": 25.225,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "mn",
+    "fecha": "2026-12-21",
+    "hora": "17:20",
+    "medido": 2.495,
+    "p05": 2.8233333333333293,
+    "p50": 3.6599999999999944,
+    "p95": 5.0633333333333255,
+    "lo": 1.4399999999999977,
+    "hi": 9.473333333333319,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "mn",
+    "fecha": "2026-12-22",
+    "hora": "05:25",
+    "medido": 0.737,
+    "p05": 0.653,
+    "p50": 0.897,
+    "p95": 1.24,
+    "lo": 0.347,
+    "hi": 2.32,
+    "dentro_conjunto": true,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "mn",
+    "fecha": "2026-12-22",
+    "hora": "17:15",
+    "medido": 0.49,
+    "p05": 0.666,
+    "p50": 0.9125000000000001,
+    "p95": 1.28,
+    "lo": 0.35375,
+    "hi": 2.3775,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "mn",
+    "fecha": "2026-12-23",
+    "hora": "05:15",
+    "medido": 0.564,
+    "p05": 0.666,
+    "p50": 0.90575,
+    "p95": 1.27,
+    "lo": 0.35175,
+    "hi": 2.36,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "so4",
+    "fecha": "2026-12-21",
+    "hora": "05:45",
+    "medido": 306.9,
+    "p05": 836.25,
+    "p50": 925.0,
+    "p95": 1087.5,
+    "lo": 438.75,
+    "hi": 1972.5,
+    "dentro_conjunto": false,
+    "dentro_pagina": false
+   },
+   {
+    "especie": "so4",
+    "fecha": "2026-12-21",
+    "hora": "17:20",
+    "medido": 262.6,
+    "p05": 389.33333333333303,
+    "p50": 422.99999999999955,
+    "p95": 463.3333333333328,
+    "lo": 200.99999999999977,
+    "hi": 889.6666666666657,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "so4",
+    "fecha": "2026-12-22",
+    "hora": "05:25",
+    "medido": 183.6,
+    "p05": 204.0,
+    "p50": 218.0,
+    "p95": 239.0,
+    "lo": 103.0,
+    "hi": 459.0,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "so4",
+    "fecha": "2026-12-22",
+    "hora": "17:15",
+    "medido": 196.7,
+    "p05": 205.0,
+    "p50": 220.0,
+    "p95": 242.0,
+    "lo": 104.0,
+    "hi": 463.0,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   },
+   {
+    "especie": "so4",
+    "fecha": "2026-12-23",
+    "hora": "05:15",
+    "medido": 181.8,
+    "p05": 204.0,
+    "p50": 219.0,
+    "p95": 242.0,
+    "lo": 104.0,
+    "hi": 461.0,
+    "dentro_conjunto": false,
+    "dentro_pagina": true
+   }
+  ],
+  "maipo": {
+   "mn": {
+    "medidos": [
+     0.509,
+     0.628,
+     0.662,
+     0.741,
+     0.97,
+     1.08
+    ],
+    "n": 6,
+    "media_geometrica": 0.7400450968110611,
+    "modelo": [
+     0.184,
+     0.393
+    ],
+    "p05": 0.174,
+    "p95": 0.711,
+    "lo": 0.0751,
+    "hi": 1.15,
+    "dentro_pagina": 6,
+    "fondo": 0.161,
+    "exceso_medido_t_dia": [
+     6.633245260799999,
+     11.03720731095244,
+     17.517104582400002
+    ],
+    "al_mar_t": 76.01037997308586
+   },
+   "cu": {
+    "medidos": [
+     0.098,
+     0.205,
+     0.282,
+     0.378,
+     0.541,
+     0.764
+    ],
+    "n": 6,
+    "media_geometrica": 0.30986218436426183,
+    "modelo": [
+     0.0356,
+     1.5
+    ],
+    "p05": 0.0241,
+    "p95": 2.12,
+    "lo": 0.0174,
+    "hi": 3.0,
+    "dentro_pagina": 6,
+    "fondo": 0.0656,
+    "exceso_medido_t_dia": [
+     0.61757800704,
+     4.65589361157154,
+     13.312237040640001
+    ],
+    "al_mar_t": 206.54827255747395
+   }
+  },
+  "caudal_cabimbao": {
+   "mediana_m3s": 220.614,
+   "n": 48
+  },
+  "dentro": {
+   "mn": {
+    "n": 6,
+    "conjunto": 1,
+    "pagina": 6
+   },
+   "cu": {
+    "n": 5,
+    "conjunto": 3,
+    "pagina": 3
+   },
+   "so4": {
+    "n": 5,
+    "conjunto": 0,
+    "pagina": 4
+   }
+  }
+ }
+}

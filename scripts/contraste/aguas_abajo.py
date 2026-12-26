@@ -1,14 +1,13 @@
-"""¿Acierta el modelo aguas abajo del último punto que entró en la calibración?
+"""¿Qué tan cerca queda el modelo de las cinco mediciones de manganeso publicadas bajo la junta con el Molina?
 
-La calibración usa cinco puntos con muestras de laboratorio entregadas a la SMA; el último está en
-la junta con el Molina (km 29 del cauce). Más abajo el modelo extrapola, y ese tramo es el que
-nadie verificó.
-
-Hay cuatro mediciones conocidas más abajo, ninguna en la calibración: dos del laboratorio AirTestLab
-por encargo de la Municipalidad de Lo Barnechea, dos del estudio del Gobierno de Santiago y una de
-la SEREMI de Salud. Todas vienen de notas de prensa que citan informes no publicados por la
+Las muestras de laboratorio entregadas a la SMA llegan hasta la junta con el Molina (km 29 del cauce).
+Más abajo hay cinco mediciones publicadas: dos del laboratorio AirTestLab por encargo de la
+Municipalidad de Lo Barnechea, dos del estudio del Gobierno de Santiago y una de la SEREMI de Salud.
+Desde el experimento E4 las cinco entran en la calibración (scripts/calibrar_nautilus.py, objetivo
+`abajo`), así que esta tabla muestra el ajuste alcanzado y no una prueba independiente. Las pruebas con
+datos que no se usaron están en scripts/contraste/terceros_abajo.py y scripts/ajuste_abajo.py. Todas vienen de notas de prensa que citan informes no publicados por la
 autoridad; cada valor está verificado en su propia nota y guardado en data/evento.json con su
-fuente. Ninguna informa la hora de la muestra, así que el modelo se resume sobre el día entero.
+fuente. Ninguna informa la hora de la muestra, así que se comparan con el máximo simulado de ese día.
 
     uv run python scripts/contraste/aguas_abajo.py            # solo lo imprime
     uv run python scripts/contraste/aguas_abajo.py --guardar  # y lo deja en data/contraste_abajo.json
@@ -47,8 +46,8 @@ orden = [pc["punto_sma"] for pc in puntos]
 t, y = C.simular(ev, p, n, None, puntos)
 i_mn = C.ESPECIES.index("mn")
 
-print("Mediciones aguas abajo de la junta con el Molina (km 29), ninguna usada en la calibración.")
-print("Sin hora de muestreo: el modelo se resume sobre el día entero.\n")
+print("Mediciones aguas abajo de la junta con el Molina (km 29). Las cinco entran en la calibración desde E4.")
+print("Sin hora de muestreo: se comparan con el máximo simulado de ese día.\n")
 print(f"{'punto':22} {'fecha':11} {'medido':>8} {'p05':>7} {'p50':>7} {'p95':>7} {'mod/med':>8}  quién")
 razones, salida = [], []
 for r in filas:

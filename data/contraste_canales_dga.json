@@ -1,0 +1,1799 @@
+{
+ "huella": "d0926b887a8e",
+ "fondo_dga": {
+  "HUA": {
+   "estacion": "05730060",
+   "mediana": 0.395,
+   "n": 6
+  },
+  "COL": {
+   "estacion": "05730058",
+   "mediana": 0.071,
+   "n": 5
+  },
+  "ZAN": {
+   "estacion": "05737020",
+   "mediana": 0.0615,
+   "n": 6
+  }
+ },
+ "vigente": {
+  "filas": [
+   {
+    "especie": "mn",
+    "lugar": "Las Mercedes",
+    "km": 90.47,
+    "fecha": "2026-12-07",
+    "hora": "11:54",
+    "quien": "DGA",
+    "medido": 6.02,
+    "modelo": [
+     2.484908539699537,
+     4.125763237527046,
+     6.2201618997202255
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Las Mercedes",
+    "km": 90.47,
+    "fecha": "2026-12-07",
+    "hora": "11:54",
+    "quien": "DGA",
+    "medido": 0.218,
+    "modelo": [
+     1.5629458344007945,
+     2.7494237434878483,
+     3.8838975320474236
+    ],
+    "decantada": true
+   },
+   {
+    "especie": "so4",
+    "lugar": "Las Mercedes",
+    "km": 90.47,
+    "fecha": "2026-12-07",
+    "hora": "11:54",
+    "quien": "DGA",
+    "medido": 393.8,
+    "modelo": [
+     272.8097848328864,
+     358.9216614677186,
+     432.4645774366933
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Esperanza Alto",
+    "km": 91.19,
+    "fecha": "2026-12-07",
+    "hora": "13:46",
+    "quien": "DGA",
+    "medido": 2.37,
+    "modelo": [
+     0.6223306846775621,
+     0.744769284986001,
+     0.9419913653205366
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Esperanza Alto",
+    "km": 91.19,
+    "fecha": "2026-12-07",
+    "hora": "13:46",
+    "quien": "DGA",
+    "medido": 1.46,
+    "modelo": [
+     0.5026873092345677,
+     0.6989252837357656,
+     0.8798401568361984
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Esperanza Alto",
+    "km": 91.19,
+    "fecha": "2026-12-07",
+    "hora": "13:46",
+    "quien": "DGA",
+    "medido": 157.2,
+    "modelo": [
+     164.33318537797214,
+     172.03566547700578,
+     181.5114138867244
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Esperanza Bajo",
+    "km": 99.1,
+    "fecha": "2026-12-07",
+    "hora": "14:26",
+    "quien": "DGA",
+    "medido": 2.59,
+    "modelo": [
+     0.96024069046526,
+     1.6949248872708145,
+     3.2427777821460406
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Esperanza Bajo",
+    "km": 99.1,
+    "fecha": "2026-12-07",
+    "hora": "14:26",
+    "quien": "DGA",
+    "medido": 1.23,
+    "modelo": [
+     0.7208004499779059,
+     1.248066250633957,
+     2.0664638285737333
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Esperanza Bajo",
+    "km": 99.1,
+    "fecha": "2026-12-07",
+    "hora": "14:26",
+    "quien": "DGA",
+    "medido": 171.5,
+    "modelo": [
+     189.10196566633056,
+     232.4860753450758,
+     301.08963402613324
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Bombilla",
+    "km": 97.37,
+    "fecha": "2026-12-07",
+    "hora": "14:56",
+    "quien": "DGA",
+    "medido": 3.87,
+    "modelo": [
+     0.6251668216551869,
+     0.8212022459084112,
+     1.3000829443956807
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Bombilla",
+    "km": 97.37,
+    "fecha": "2026-12-07",
+    "hora": "14:56",
+    "quien": "DGA",
+    "medido": 2.11,
+    "modelo": [
+     0.4922592619510356,
+     0.7406960219110256,
+     1.0597781235804458
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Bombilla",
+    "km": 97.37,
+    "fecha": "2026-12-07",
+    "hora": "14:56",
+    "quien": "DGA",
+    "medido": 172.8,
+    "modelo": [
+     167.03227844426587,
+     176.28485551930066,
+     196.91525282245507
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "TUC Castillo y Santa Cruz",
+    "km": 98.8,
+    "fecha": "2026-12-07",
+    "hora": "15:24",
+    "quien": "DGA",
+    "medido": 2.03,
+    "modelo": [
+     0.6012858019001032,
+     0.7519669900538801,
+     1.0512204399747427
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "TUC Castillo y Santa Cruz",
+    "km": 98.8,
+    "fecha": "2026-12-07",
+    "hora": "15:24",
+    "quien": "DGA",
+    "medido": 0.875,
+    "modelo": [
+     0.46565300733504095,
+     0.7123793358097641,
+     0.9468925562238284
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "TUC Castillo y Santa Cruz",
+    "km": 98.8,
+    "fecha": "2026-12-07",
+    "hora": "15:24",
+    "quien": "DGA",
+    "medido": 184.2,
+    "modelo": [
+     165.38686679752902,
+     173.83041397200373,
+     188.1806748661345
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "TUC Chiñihue y Chacón",
+    "km": 122.47,
+    "fecha": "2026-12-09",
+    "hora": "10:23",
+    "quien": "DGA",
+    "medido": 0.409,
+    "modelo": [
+     0.30620178683273297,
+     0.3612870953210612,
+     0.5156512335254491
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "TUC Chiñihue y Chacón",
+    "km": 122.47,
+    "fecha": "2026-12-09",
+    "hora": "10:23",
+    "quien": "DGA",
+    "medido": 0.166,
+    "modelo": [
+     0.24638769040394565,
+     0.43280208279865107,
+     0.5793101947582489
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "TUC Chiñihue y Chacón",
+    "km": 122.47,
+    "fecha": "2026-12-09",
+    "hora": "10:23",
+    "quien": "DGA",
+    "medido": 293.6,
+    "modelo": [
+     152.20251720985092,
+     159.24912458137058,
+     168.9520846776031
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Las Manresas",
+    "km": 122.68,
+    "fecha": "2026-12-09",
+    "hora": "10:38",
+    "quien": "DGA",
+    "medido": 0.156,
+    "modelo": [
+     0.3061929999074204,
+     0.3611853413735461,
+     0.5154469765352403
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Las Manresas",
+    "km": 122.68,
+    "fecha": "2026-12-09",
+    "hora": "10:38",
+    "quien": "DGA",
+    "medido": 0.031,
+    "modelo": [
+     0.2463215333359363,
+     0.43267591015687384,
+     0.5790983799902755
+    ],
+    "decantada": true
+   },
+   {
+    "especie": "so4",
+    "lugar": "Las Manresas",
+    "km": 122.68,
+    "fecha": "2026-12-09",
+    "hora": "10:38",
+    "quien": "DGA",
+    "medido": 343.1,
+    "modelo": [
+     152.20784748500512,
+     159.25150523644808,
+     168.96887814045317
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "San José Dos",
+    "km": 125.33,
+    "fecha": "2026-12-09",
+    "hora": "10:45",
+    "quien": "DGA",
+    "medido": 0.688,
+    "modelo": [
+     0.30391174709440494,
+     0.35816683544402067,
+     0.508303570220415
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "San José Dos",
+    "km": 125.33,
+    "fecha": "2026-12-09",
+    "hora": "10:45",
+    "quien": "DGA",
+    "medido": 0.363,
+    "modelo": [
+     0.23987780581167883,
+     0.42838742209328584,
+     0.5775982352823762
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "San José Dos",
+    "km": 125.33,
+    "fecha": "2026-12-09",
+    "hora": "10:45",
+    "quien": "DGA",
+    "medido": 205.0,
+    "modelo": [
+     152.19349792169578,
+     159.24668492956675,
+     168.9288900518021
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-09",
+    "hora": "11:21",
+    "quien": "DGA",
+    "medido": 0.756,
+    "modelo": [
+     0.3087520345964209,
+     0.36577775532072015,
+     0.5248063320633485
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-09",
+    "hora": "11:21",
+    "quien": "DGA",
+    "medido": 0.384,
+    "modelo": [
+     0.2579565651273231,
+     0.4384591912026897,
+     0.5879553416031759
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-09",
+    "hora": "11:21",
+    "quien": "DGA",
+    "medido": 184.2,
+    "modelo": [
+     152.19459201975909,
+     159.22327072440606,
+     168.959024981118
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "El Paico",
+    "km": 115.83,
+    "fecha": "2026-12-09",
+    "hora": "11:42",
+    "quien": "DGA",
+    "medido": 1.13,
+    "modelo": [
+     0.3106367760256099,
+     0.36971799826581275,
+     0.529990781808397
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "El Paico",
+    "km": 115.83,
+    "fecha": "2026-12-09",
+    "hora": "11:42",
+    "quien": "DGA",
+    "medido": 0.598,
+    "modelo": [
+     0.26641368949326727,
+     0.44172750568847996,
+     0.5941810399227377
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "El Paico",
+    "km": 115.83,
+    "fecha": "2026-12-09",
+    "hora": "11:42",
+    "quien": "DGA",
+    "medido": 158.2,
+    "modelo": [
+     152.1779496017559,
+     159.20665175019664,
+     168.94543075755354
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "San Miguel",
+    "km": 117.0,
+    "fecha": "2026-12-09",
+    "hora": "11:56",
+    "quien": "DGA",
+    "medido": 1.05,
+    "modelo": [
+     0.3097921393655081,
+     0.3680183826299853,
+     0.5275009047172079
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "San Miguel",
+    "km": 117.0,
+    "fecha": "2026-12-09",
+    "hora": "11:56",
+    "quien": "DGA",
+    "medido": 0.532,
+    "modelo": [
+     0.26273507385463507,
+     0.4401105989994448,
+     0.5914249035063329
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "San Miguel",
+    "km": 117.0,
+    "fecha": "2026-12-09",
+    "hora": "11:56",
+    "quien": "DGA",
+    "medido": 155.6,
+    "modelo": [
+     152.18189623950087,
+     159.20803189497516,
+     168.94867182050018
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Romero",
+    "km": 98.81,
+    "fecha": "2026-12-09",
+    "hora": "12:27",
+    "quien": "DGA",
+    "medido": 1.19,
+    "modelo": [
+     0.3341210162412499,
+     0.40182298134777156,
+     0.5583319049997093
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Romero",
+    "km": 98.81,
+    "fecha": "2026-12-09",
+    "hora": "12:27",
+    "quien": "DGA",
+    "medido": 0.622,
+    "modelo": [
+     0.32576812139308614,
+     0.472166426383142,
+     0.6142174354599964
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Romero",
+    "km": 98.81,
+    "fecha": "2026-12-09",
+    "hora": "12:27",
+    "quien": "DGA",
+    "medido": 142.9,
+    "modelo": [
+     152.2397875160238,
+     159.39346453156074,
+     169.00878810137928
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Mapocho después de Las Hualtatas",
+    "km": 44.095163840031994,
+    "fecha": "2026-12-17",
+    "hora": "09:50",
+    "quien": "DGA",
+    "medido": 0.875,
+    "modelo": [
+     0.7203338821574946,
+     0.9208912662450492,
+     1.3523571377671122
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Mapocho después de Las Hualtatas",
+    "km": 44.095163840031994,
+    "fecha": "2026-12-17",
+    "hora": "09:50",
+    "quien": "DGA",
+    "medido": 0.913,
+    "modelo": [
+     1.0575559866587743,
+     1.274048678041446,
+     1.5342711508302334
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Mapocho después de Las Hualtatas",
+    "km": 44.095163840031994,
+    "fecha": "2026-12-17",
+    "hora": "09:50",
+    "quien": "DGA",
+    "medido": 74.5,
+    "modelo": [
+     82.0956079852826,
+     90.50410680157198,
+     108.36878887711262
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-21",
+    "hora": "06:35",
+    "quien": "ACHIPIA",
+    "medido": 2.452,
+    "modelo": [
+     4.8828255850439435,
+     8.913323425585379,
+     12.846113704106916
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-21",
+    "hora": "06:35",
+    "quien": "ACHIPIA",
+    "medido": 3.19,
+    "modelo": [
+     10.725805239077626,
+     20.589315026932134,
+     30.22144627757474
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-21",
+    "hora": "06:35",
+    "quien": "ACHIPIA",
+    "medido": 277.5,
+    "modelo": [
+     481.0051821058698,
+     766.4304415037634,
+     962.169008321378
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-21",
+    "hora": "20:15",
+    "quien": "ACHIPIA",
+    "medido": 2.183,
+    "modelo": [
+     0.7135180474397419,
+     0.8628556741735914,
+     2.889683954993814
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-21",
+    "hora": "20:15",
+    "quien": "ACHIPIA",
+    "medido": 2.295,
+    "modelo": [
+     0.7049803845528014,
+     0.8242673579847076,
+     5.29191447788869
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-21",
+    "hora": "20:15",
+    "quien": "ACHIPIA",
+    "medido": 278.2,
+    "modelo": [
+     199.1334405137727,
+     209.21239058097808,
+     376.63532435777864
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-22",
+    "hora": "07:18",
+    "quien": "ACHIPIA",
+    "medido": 0.793,
+    "modelo": [
+     0.5677527881907855,
+     0.6835320448991982,
+     0.8187198524316402
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-22",
+    "hora": "07:18",
+    "quien": "ACHIPIA",
+    "medido": 0.575,
+    "modelo": [
+     0.511997900800244,
+     0.7149043608033683,
+     0.8543206929461312
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-22",
+    "hora": "07:18",
+    "quien": "ACHIPIA",
+    "medido": 206.5,
+    "modelo": [
+     194.0283969022563,
+     203.58100956500107,
+     215.511727443334
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-22",
+    "hora": "19:20",
+    "quien": "ACHIPIA",
+    "medido": 0.531,
+    "modelo": [
+     0.5320607143559937,
+     0.6128701227906447,
+     0.7222275352904733
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-22",
+    "hora": "19:20",
+    "quien": "ACHIPIA",
+    "medido": 0.4215,
+    "modelo": [
+     0.4720758095621791,
+     0.7017860103991489,
+     0.8309347280943805
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-22",
+    "hora": "19:20",
+    "quien": "ACHIPIA",
+    "medido": 215.1,
+    "modelo": [
+     192.63153170619972,
+     200.84564759662675,
+     211.6437164245867
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-23",
+    "hora": "07:00",
+    "quien": "ACHIPIA",
+    "medido": 0.422,
+    "modelo": [
+     0.45878512508115354,
+     0.5396765817001972,
+     0.6235821575013999
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-23",
+    "hora": "07:00",
+    "quien": "ACHIPIA",
+    "medido": 0.308,
+    "modelo": [
+     0.44590858200440786,
+     0.6672708147696378,
+     0.8078330461761446
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-23",
+    "hora": "07:00",
+    "quien": "ACHIPIA",
+    "medido": 199.9,
+    "modelo": [
+     188.8109013296535,
+     196.27523338637252,
+     207.10312616924276
+    ],
+    "decantada": false
+   }
+  ],
+  "fondo_cu": {
+   "HUA": 0.6043866451776011,
+   "COL": 0.44063616730384203,
+   "ZAN": 0.3433789595187996
+  },
+  "resumen": {
+   "mn": {
+    "todas": {
+     "n": 18,
+     "sesgo": 0.6496762425816448,
+     "error": 2.3304407134030103
+    },
+    "sin_decantadas": {
+     "n": 18,
+     "sesgo": 0.6496762425816448,
+     "error": 2.3304407134030103
+    },
+    "dga": {
+     "n": 13,
+     "sesgo": 0.5254177269547082,
+     "error": 2.43059138825697
+    },
+    "lo_aguirre": {
+     "n": 5,
+     "sesgo": 1.128227999117166,
+     "error": 2.065394998543345
+    }
+   },
+   "cu": {
+    "todas": {
+     "n": 18,
+     "sesgo": 1.4237423800043696,
+     "error": 3.0028700793417604
+    },
+    "sin_decantadas": {
+     "n": 16,
+     "sesgo": 1.0771128357910515,
+     "error": 2.062946690476262
+    },
+    "dga": {
+     "n": 11,
+     "sesgo": 0.9004968073907247,
+     "error": 1.6797742219498724
+    },
+    "lo_aguirre": {
+     "n": 5,
+     "sesgo": 1.5972579336955064,
+     "error": 2.8354387997453805
+    }
+   },
+   "so4": {
+    "todas": {
+     "n": 18,
+     "sesgo": 0.969857137168491,
+     "error": 1.4330578484738203
+    },
+    "sin_decantadas": {
+     "n": 18,
+     "sesgo": 0.969857137168491,
+     "error": 1.4330578484738203
+    },
+    "dga": {
+     "n": 13,
+     "sesgo": 0.9131759141455714,
+     "error": 1.3570460425323925
+    },
+    "lo_aguirre": {
+     "n": 5,
+     "sesgo": 1.1342437453190606,
+     "error": 1.6047718430456832
+    }
+   }
+  }
+ },
+ "sin_ajuste": {
+  "filas": [
+   {
+    "especie": "mn",
+    "lugar": "Las Mercedes",
+    "km": 90.47,
+    "fecha": "2026-12-07",
+    "hora": "11:54",
+    "quien": "DGA",
+    "medido": 6.02,
+    "modelo": [
+     2.484908539699537,
+     4.125763237527046,
+     6.2201618997202255
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Las Mercedes",
+    "km": 90.47,
+    "fecha": "2026-12-07",
+    "hora": "11:54",
+    "quien": "DGA",
+    "medido": 0.218,
+    "modelo": [
+     1.556639129334469,
+     2.817212626815092,
+     4.08307197297945
+    ],
+    "decantada": true
+   },
+   {
+    "especie": "so4",
+    "lugar": "Las Mercedes",
+    "km": 90.47,
+    "fecha": "2026-12-07",
+    "hora": "11:54",
+    "quien": "DGA",
+    "medido": 393.8,
+    "modelo": [
+     272.8097848328864,
+     358.9216614677186,
+     432.4645774366933
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Esperanza Alto",
+    "km": 91.19,
+    "fecha": "2026-12-07",
+    "hora": "13:46",
+    "quien": "DGA",
+    "medido": 2.37,
+    "modelo": [
+     0.6223306846775621,
+     0.744769284986001,
+     0.9419913653205366
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Esperanza Alto",
+    "km": 91.19,
+    "fecha": "2026-12-07",
+    "hora": "13:46",
+    "quien": "DGA",
+    "medido": 1.46,
+    "modelo": [
+     0.29549827643754484,
+     0.43385868807179684,
+     0.5704456575742357
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Esperanza Alto",
+    "km": 91.19,
+    "fecha": "2026-12-07",
+    "hora": "13:46",
+    "quien": "DGA",
+    "medido": 157.2,
+    "modelo": [
+     164.33318537797214,
+     172.03566547700578,
+     181.5114138867244
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Esperanza Bajo",
+    "km": 99.1,
+    "fecha": "2026-12-07",
+    "hora": "14:26",
+    "quien": "DGA",
+    "medido": 2.59,
+    "modelo": [
+     0.96024069046526,
+     1.6949248872708145,
+     3.2427777821460406
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Esperanza Bajo",
+    "km": 99.1,
+    "fecha": "2026-12-07",
+    "hora": "14:26",
+    "quien": "DGA",
+    "medido": 1.23,
+    "modelo": [
+     0.5408548884531214,
+     1.1660820260118478,
+     2.000610267108529
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Esperanza Bajo",
+    "km": 99.1,
+    "fecha": "2026-12-07",
+    "hora": "14:26",
+    "quien": "DGA",
+    "medido": 171.5,
+    "modelo": [
+     189.10196566633056,
+     232.4860753450758,
+     301.08963402613324
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Bombilla",
+    "km": 97.37,
+    "fecha": "2026-12-07",
+    "hora": "14:56",
+    "quien": "DGA",
+    "medido": 3.87,
+    "modelo": [
+     0.6251668216551869,
+     0.8212022459084112,
+     1.3000829443956807
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Bombilla",
+    "km": 97.37,
+    "fecha": "2026-12-07",
+    "hora": "14:56",
+    "quien": "DGA",
+    "medido": 2.11,
+    "modelo": [
+     0.3113851444735099,
+     0.4769974526133636,
+     0.8214809512309493
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Bombilla",
+    "km": 97.37,
+    "fecha": "2026-12-07",
+    "hora": "14:56",
+    "quien": "DGA",
+    "medido": 172.8,
+    "modelo": [
+     167.03227844426587,
+     176.28485551930066,
+     196.91525282245507
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "TUC Castillo y Santa Cruz",
+    "km": 98.8,
+    "fecha": "2026-12-07",
+    "hora": "15:24",
+    "quien": "DGA",
+    "medido": 2.03,
+    "modelo": [
+     0.6012858019001032,
+     0.7519669900538801,
+     1.0512204399747427
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "TUC Castillo y Santa Cruz",
+    "km": 98.8,
+    "fecha": "2026-12-07",
+    "hora": "15:24",
+    "quien": "DGA",
+    "medido": 0.875,
+    "modelo": [
+     0.29917108733469105,
+     0.44429239715433794,
+     0.6806831909511412
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "TUC Castillo y Santa Cruz",
+    "km": 98.8,
+    "fecha": "2026-12-07",
+    "hora": "15:24",
+    "quien": "DGA",
+    "medido": 184.2,
+    "modelo": [
+     165.38686679752902,
+     173.83041397200373,
+     188.1806748661345
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "TUC Chiñihue y Chacón",
+    "km": 122.47,
+    "fecha": "2026-12-09",
+    "hora": "10:23",
+    "quien": "DGA",
+    "medido": 0.409,
+    "modelo": [
+     0.30620178683273297,
+     0.3612870953210612,
+     0.5156512335254491
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "TUC Chiñihue y Chacón",
+    "km": 122.47,
+    "fecha": "2026-12-09",
+    "hora": "10:23",
+    "quien": "DGA",
+    "medido": 0.166,
+    "modelo": [
+     0.10128104126348442,
+     0.1535839313570363,
+     0.2739301662667495
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "TUC Chiñihue y Chacón",
+    "km": 122.47,
+    "fecha": "2026-12-09",
+    "hora": "10:23",
+    "quien": "DGA",
+    "medido": 293.6,
+    "modelo": [
+     152.20251720985092,
+     159.24912458137058,
+     168.9520846776031
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Las Manresas",
+    "km": 122.68,
+    "fecha": "2026-12-09",
+    "hora": "10:38",
+    "quien": "DGA",
+    "medido": 0.156,
+    "modelo": [
+     0.3061929999074204,
+     0.3611853413735461,
+     0.5154469765352403
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Las Manresas",
+    "km": 122.68,
+    "fecha": "2026-12-09",
+    "hora": "10:38",
+    "quien": "DGA",
+    "medido": 0.031,
+    "modelo": [
+     0.1011916768515125,
+     0.15344695659049748,
+     0.27370715516175065
+    ],
+    "decantada": true
+   },
+   {
+    "especie": "so4",
+    "lugar": "Las Manresas",
+    "km": 122.68,
+    "fecha": "2026-12-09",
+    "hora": "10:38",
+    "quien": "DGA",
+    "medido": 343.1,
+    "modelo": [
+     152.20784748500512,
+     159.25150523644808,
+     168.96887814045317
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "San José Dos",
+    "km": 125.33,
+    "fecha": "2026-12-09",
+    "hora": "10:45",
+    "quien": "DGA",
+    "medido": 0.688,
+    "modelo": [
+     0.30391174709440494,
+     0.35816683544402067,
+     0.508303570220415
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "San José Dos",
+    "km": 125.33,
+    "fecha": "2026-12-09",
+    "hora": "10:45",
+    "quien": "DGA",
+    "medido": 0.363,
+    "modelo": [
+     0.10094909029993804,
+     0.15273833009654447,
+     0.2738013810675338
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "San José Dos",
+    "km": 125.33,
+    "fecha": "2026-12-09",
+    "hora": "10:45",
+    "quien": "DGA",
+    "medido": 205.0,
+    "modelo": [
+     152.19349792169578,
+     159.24668492956675,
+     168.9288900518021
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-09",
+    "hora": "11:21",
+    "quien": "DGA",
+    "medido": 0.756,
+    "modelo": [
+     0.3087520345964209,
+     0.36577775532072015,
+     0.5248063320633485
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-09",
+    "hora": "11:21",
+    "quien": "DGA",
+    "medido": 0.384,
+    "modelo": [
+     0.10148937746354987,
+     0.1544395672946899,
+     0.27362286611098047
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-09",
+    "hora": "11:21",
+    "quien": "DGA",
+    "medido": 184.2,
+    "modelo": [
+     152.19459201975909,
+     159.22327072440606,
+     168.959024981118
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "El Paico",
+    "km": 115.83,
+    "fecha": "2026-12-09",
+    "hora": "11:42",
+    "quien": "DGA",
+    "medido": 1.13,
+    "modelo": [
+     0.3106367760256099,
+     0.36971799826581275,
+     0.529990781808397
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "El Paico",
+    "km": 115.83,
+    "fecha": "2026-12-09",
+    "hora": "11:42",
+    "quien": "DGA",
+    "medido": 0.598,
+    "modelo": [
+     0.10166199911197765,
+     0.1549952313150933,
+     0.2735582913786269
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "El Paico",
+    "km": 115.83,
+    "fecha": "2026-12-09",
+    "hora": "11:42",
+    "quien": "DGA",
+    "medido": 158.2,
+    "modelo": [
+     152.1779496017559,
+     159.20665175019664,
+     168.94543075755354
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "San Miguel",
+    "km": 117.0,
+    "fecha": "2026-12-09",
+    "hora": "11:56",
+    "quien": "DGA",
+    "medido": 1.05,
+    "modelo": [
+     0.3097921393655081,
+     0.3680183826299853,
+     0.5275009047172079
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "San Miguel",
+    "km": 117.0,
+    "fecha": "2026-12-09",
+    "hora": "11:56",
+    "quien": "DGA",
+    "medido": 0.532,
+    "modelo": [
+     0.10155190388734267,
+     0.15477056726252397,
+     0.2735352890565276
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "San Miguel",
+    "km": 117.0,
+    "fecha": "2026-12-09",
+    "hora": "11:56",
+    "quien": "DGA",
+    "medido": 155.6,
+    "modelo": [
+     152.18189623950087,
+     159.20803189497516,
+     168.94867182050018
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Romero",
+    "km": 98.81,
+    "fecha": "2026-12-09",
+    "hora": "12:27",
+    "quien": "DGA",
+    "medido": 1.19,
+    "modelo": [
+     0.3341210162412499,
+     0.40182298134777156,
+     0.5583319049997093
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Romero",
+    "km": 98.81,
+    "fecha": "2026-12-09",
+    "hora": "12:27",
+    "quien": "DGA",
+    "medido": 0.622,
+    "modelo": [
+     0.10698902952271812,
+     0.16253879995462495,
+     0.2977993541328702
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Romero",
+    "km": 98.81,
+    "fecha": "2026-12-09",
+    "hora": "12:27",
+    "quien": "DGA",
+    "medido": 142.9,
+    "modelo": [
+     152.2397875160238,
+     159.39346453156074,
+     169.00878810137928
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Mapocho después de Las Hualtatas",
+    "km": 44.095163840031994,
+    "fecha": "2026-12-17",
+    "hora": "09:50",
+    "quien": "DGA",
+    "medido": 0.875,
+    "modelo": [
+     0.7203338821574946,
+     0.9208912662450492,
+     1.3523571377671122
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Mapocho después de Las Hualtatas",
+    "km": 44.095163840031994,
+    "fecha": "2026-12-17",
+    "hora": "09:50",
+    "quien": "DGA",
+    "medido": 0.913,
+    "modelo": [
+     0.5083151840882365,
+     0.6492692010858945,
+     0.9056450937971642
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Mapocho después de Las Hualtatas",
+    "km": 44.095163840031994,
+    "fecha": "2026-12-17",
+    "hora": "09:50",
+    "quien": "DGA",
+    "medido": 74.5,
+    "modelo": [
+     82.0956079852826,
+     90.50410680157198,
+     108.36878887711262
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-21",
+    "hora": "06:35",
+    "quien": "ACHIPIA",
+    "medido": 2.452,
+    "modelo": [
+     5.3106222376876495,
+     7.220429973418646,
+     11.727461302004084
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-21",
+    "hora": "06:35",
+    "quien": "ACHIPIA",
+    "medido": 3.19,
+    "modelo": [
+     18.493025619556082,
+     27.77032955913532,
+     33.819111393235566
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-21",
+    "hora": "06:35",
+    "quien": "ACHIPIA",
+    "medido": 277.5,
+    "modelo": [
+     791.1482726267062,
+     876.527564917358,
+     1029.7894708321924
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-21",
+    "hora": "20:15",
+    "quien": "ACHIPIA",
+    "medido": 2.183,
+    "modelo": [
+     2.597468014878516,
+     3.5256413769723447,
+     5.732724092607503
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-21",
+    "hora": "20:15",
+    "quien": "ACHIPIA",
+    "medido": 2.295,
+    "modelo": [
+     6.707725311640634,
+     10.871485420609842,
+     14.922656351376741
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-21",
+    "hora": "20:15",
+    "quien": "ACHIPIA",
+    "medido": 278.2,
+    "modelo": [
+     430.32025144930475,
+     483.3786049333052,
+     563.233914779765
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-22",
+    "hora": "07:18",
+    "quien": "ACHIPIA",
+    "medido": 0.793,
+    "modelo": [
+     0.5138168272221195,
+     0.6519427665463482,
+     0.8486272406976504
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-22",
+    "hora": "07:18",
+    "quien": "ACHIPIA",
+    "medido": 0.575,
+    "modelo": [
+     0.23215961314221778,
+     0.41707972359280954,
+     0.828607667231555
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-22",
+    "hora": "07:18",
+    "quien": "ACHIPIA",
+    "medido": 206.5,
+    "modelo": [
+     197.48140361378015,
+     211.40179442555126,
+     225.3956074747481
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-22",
+    "hora": "19:20",
+    "quien": "ACHIPIA",
+    "medido": 0.531,
+    "modelo": [
+     0.4415646624622114,
+     0.5396736714538976,
+     0.6422300382837617
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-22",
+    "hora": "19:20",
+    "quien": "ACHIPIA",
+    "medido": 0.4215,
+    "modelo": [
+     0.164487383731946,
+     0.2529967686792546,
+     0.34626912807588506
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-22",
+    "hora": "19:20",
+    "quien": "ACHIPIA",
+    "medido": 215.1,
+    "modelo": [
+     193.06547898609293,
+     203.30084789976002,
+     215.20345151386005
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "mn",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-23",
+    "hora": "07:00",
+    "quien": "ACHIPIA",
+    "medido": 0.422,
+    "modelo": [
+     0.4176736670437092,
+     0.48973269832519084,
+     0.5745791558727641
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "cu",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-23",
+    "hora": "07:00",
+    "quien": "ACHIPIA",
+    "medido": 0.308,
+    "modelo": [
+     0.15421830516230722,
+     0.223499721447752,
+     0.30027813295004074
+    ],
+    "decantada": false
+   },
+   {
+    "especie": "so4",
+    "lugar": "Lo Aguirre",
+    "km": 118.76,
+    "fecha": "2026-12-23",
+    "hora": "07:00",
+    "quien": "ACHIPIA",
+    "medido": 199.9,
+    "modelo": [
+     191.90838098863395,
+     200.67028041447958,
+     211.2833797816368
+    ],
+    "decantada": false
+   }
+  ],
+  "fondo_cu": {
+   "HUA": 0.17951209186111508,
+   "COL": 0.06837822609463123,
+   "ZAN": 0.040536818478882894
+  },
+  "resumen": {
+   "mn": {
+    "todas": {
+     "n": 18,
+     "sesgo": 0.6839473441336148,
+     "error": 2.240302027222035
+    },
+    "sin_decantadas": {
+     "n": 18,
+     "sesgo": 0.6839473441336148,
+     "error": 2.240302027222035
+    },
+    "dga": {
+     "n": 13,
+     "sesgo": 0.5254177269547082,
+     "error": 2.43059138825697
+    },
+    "lo_aguirre": {
+     "n": 5,
+     "sesgo": 1.3575921796287114,
+     "error": 1.7156873685544953
+    }
+   },
+   "cu": {
+    "todas": {
+     "n": 18,
+     "sesgo": 0.8546059118506002,
+     "error": 3.4551212794435227
+    },
+    "sin_decantadas": {
+     "n": 16,
+     "sesgo": 0.6461958238707182,
+     "error": 2.9362913072689323
+    },
+    "dga": {
+     "n": 11,
+     "sesgo": 0.4195775707655552,
+     "error": 2.717723070363635
+    },
+    "lo_aguirre": {
+     "n": 5,
+     "sesgo": 1.6710070769343133,
+     "error": 3.4223321447663726
+    }
+   },
+   "so4": {
+    "todas": {
+     "n": 18,
+     "sesgo": 1.027753106938034,
+     "error": 1.488044995795446
+    },
+    "sin_decantadas": {
+     "n": 18,
+     "sesgo": 1.027753106938034,
+     "error": 1.488044995795446
+    },
+    "dga": {
+     "n": 13,
+     "sesgo": 0.9131759141455714,
+     "error": 1.3570460425323925
+    },
+    "lo_aguirre": {
+     "n": 5,
+     "sesgo": 1.39752024867955,
+     "error": 1.770530133871743
+    }
+   }
+  }
+ },
+ "fuentes": {
+  "dga": "DGA, Laboratorio Ambiental, informes de ensayo 407/26, 408/26 y 424/26",
+  "dga_url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental",
+  "achipia": "ACHIPIA, Minutas Técnicas N°12, 13 y 14 (22 y 23-12-2026)"
+ }
+}
