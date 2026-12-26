@@ -1,6 +1,6 @@
-**Versión 2026.12.24.2 · 24 de diciembre de 2026 a las 09:00 de Chile.**
+**Versión 2026.12.25.8 · 25 de diciembre de 2026 a las 23:02 de Chile.**
 
-Consultar [cambios, fechas de corte e integración](ACTUALIZACION_24.md). Las cifras y fechas de la documentación original que sigue corresponden a la versión anterior.
+Muestras del río hasta el 24-12 a las 12:00, caudales de la DGA hasta el 23-12 a las 20:44 y simulación hasta el 25-12 a las 14:00. Ver [los cambios](CHANGELOG.md) y [la validación](INFORME_VALIDACION.md), que indica de qué archivo sale cada cifra. Las notas de las versiones anteriores están en `docs/versiones/`.
 
 ---
 
@@ -23,17 +23,18 @@ lleva además:
    la desembocadura del Maipo (≈217 km, trazado de OpenStreetMap); los episodios hipotéticos dejan
    ajustar una descarga constante. Dibuja sobre el mismo relieve y con la misma paleta que el resto
    del panel, y permite descargar un video de la vista.
-2. **La verificación fuera de la calibración** (pestaña Mediciones): el modelo frente a las cinco
-   mediciones conocidas aguas abajo del último punto ajustado.
+2. **La comparación bajo la junta con el Molina** (pestaña Mediciones): el modelo frente a las cinco
+   mediciones publicadas aguas abajo, que entran en la calibración desde E4. Las pruebas con datos que no
+   se usaron (canales que midió la DGA, canal Lo Aguirre y Maipo bajo) están en Metodología.
 3. **La línea base del río** (pestaña Fuentes): lo que traía cada afluente antes del derrame, según
    la mediana histórica de la DGA, y los caudales medidos.
 
-**El evento según los datos entregados a la SMA** (ficha MP-016-2026 del SNIFA, 49 documentos) es la
+**El evento según los datos entregados a la SMA** (ficha MP-016-2026 del SNIFA, 56 documentos) es la
 base de todo: caudal descargado según el titular con sus revisiones y el no informado estimado; Mn,
 Cu, SO₄ y pH medidos por laboratorio ETFA en cinco puntos, comparados con el modelo calibrado; Mn
 estimado desde la conductividad de terreno; cuánto Mn llega al mar.
 
-**Límites importantes:** aguas abajo de Junta Molina (RM-LA, km 29) no hay mediciones de laboratorio entregadas a la SMA: hasta el mar el modelo extrapola con caudales supuestos. Sí hay cinco mediciones de prensa y de organismos en cuatro puntos de ese tramo, ninguna usada en la calibración; el modelo las reproduce con un sesgo de ×1,75 y un error típico de ×2,17, el mismo orden que contra las mediciones de la SMA, y acierta en el punto más lejano (canal Las Mercedes, km 91: 5,46 modelado frente a 5,56 medidos). Ver `scripts/contraste/aguas_abajo.py`. El caudal del Mapocho en Los Almendros está medido (DGA en línea); los caudales del San Francisco y el Yerba Loca no, así que el factor sobre el caudal informado sigue poco determinado.
+**Límites importantes:** aguas abajo de Junta Molina (RM-LA, km 29) no hay mediciones de laboratorio entregadas a la SMA. Hay cinco mediciones publicadas de manganeso en ese tramo, que entran en la calibración desde E4: el sesgo y el error típico del modelo en ellas se calculan con `scripts/contraste/aguas_abajo.py` y quedan en `data/contraste_abajo.json`. Bajo Los Almendros, la velocidad desde el 19 de diciembre y la pérdida de cobre se ajustan además con las muestras del canal Las Mercedes (`scripts/ajuste_abajo.py`), y el aporte que sigue después del cese del 20 de diciembre, con las muestras del 21 al 24 (`scripts/ajuste_cierre.py`). Las muestras del Maipo bajo (`scripts/contraste/terceros_abajo.py`) y las de los canales que midieron la DGA y ACHIPIA (`scripts/contraste/canales_dga.py`) no se usan y sirven de prueba. El caudal del Mapocho en el puente Rinconada de Maipú, que mide la DGA, tampoco se usa para los caudales del Mapocho y comprueba los que se suponen para los afluentes urbanos (sí entra en el del Maipo, que se calcula por diferencia) (`scripts/contraste/caudal_rinconada.py`). Entre el canal Las Mercedes y el mar el modelo extrapola: no hay mediciones que permitan ajustar ese tramo ni comprobar la masa que llega al mar. El caudal del Mapocho en Los Almendros está medido (DGA en línea); los caudales del San Francisco y el Yerba Loca no, así que el factor sobre el caudal informado sigue poco determinado.
 
 ## Instalación
 
@@ -64,7 +65,7 @@ uv run python scripts/importar_dga_linea.py datos_dga_mapocho.xlsx   # DGA en l�
 uv run python scripts/importar_dga_linea.py --san-francisco <descarga DGA>.xls   # DGA en línea, San Francisco
 uv run python scripts/calibrar.py                             # Montecarlo, ~7 min, semilla fija -> data/calibracion.json
 uv run python scripts/build.py                                # -> web/datos.json
-uv run --group dev pytest                                     # tests (49)
+uv run --group dev pytest                                     # tests
 ```
 
 `build.py` es determinista: con las mismas entradas produce los mismos bytes. La página muestra el commit, las versiones de las librerías y el hash de cada entrada.
@@ -77,10 +78,18 @@ uv run --group dev pytest                                     # tests (49)
 | `data/dga_mapocho_alto.meta.json` | SHA-256 del archivo descargado y del extracto, fecha de extracción, conteos |
 | `data/dga_linea/` | Estaciones DGA Río San Francisco antes junta Yerba Loca (caudal, 1–19 dic) y Río Mapocho en Los Almendros (05722002-3), en línea cada 30 min: caudal, conductividad, pH, turbiedad, temperatura. Datos preliminares de la DGA ([Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm)), recopilados por Minería Transparente; la conductividad tiene r = 0,99 (log) con la medida en terreno para la SMA en Junta Molina. La DGA revisa estas series después de publicarlas: el caudal de Los Almendros se tomó de la consulta directa del 24-12-2026 (ver su `.meta.json`) |
 | `data/dga_laboratorio/` | Informes de ensayo del Laboratorio Ambiental de la DGA ([sniaqa.mop.gob.cl/informes-laboratorio-ambiental](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental)): los PDF con su SHA-256 y los valores extraídos (`muestras.csv`, `parametros.csv`), verificados con `scripts/verificar_dga_laboratorio.py`. El botón «Descargar todos los resultados (CSV)» de ese sitio arma el archivo en el navegador desde el catálogo [`api/datos/informes.json`](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json); `scripts/importar_dga_laboratorio.py` lo guarda como `catalogo.json` y arma las tablas con sus 29 informes (al 23-12-2026). Las muestras de ámbito «base» son del monitoreo de rutina anterior al evento. El 412/26 repite las muestras del 10-12 del 412-A/26: de él se toma solo la muestra del estero Manzanito y los parámetros nuevos; sus columnas «Ni» se omiten porque repiten el Mn del 412-A |
-| `panel/analisis/data/observaciones24.json` | Capa de observaciones del panel: muestreos de laboratorio (SMA, DGA, municipios), mediciones y reportes ciudadanos, con fuente y enlace por registro. No entra en la calibración |
+| `panel/analisis/data/observaciones24.json` | Capa de observaciones del panel: muestreos de laboratorio (SMA, DGA, municipios), mediciones y reportes ciudadanos, con fuente y enlace por registro. No entra en la calibración; `scripts/ajuste_cierre.py` toma de aquí la lectura de la SISS en San Enrique del 24-12 a las 12:00 |
 | `data/sma/` | Documentos SNIFA (`documentos.json` con URL y SHA-256; los archivos van en `descargas/`, fuera de git), mediciones consolidadas (`mediciones.csv`), caudales de cada reporte (`descargas.csv`) y coordenadas de los puntos |
 | `data/evento.json` | Red del evento, aportes, fuentes, ventana no informada, fuente residual, rangos de calibración, control de calidad, extensión al mar |
 | `data/calibracion.json` | Resultado de `calibrar.py`: parámetros aceptados, bandas por punto, masa al mar |
+| `data/ajuste_cierre.json`, `data/ajuste_abajo.json` | Ajustes sobre el conjunto calibrado: aporte después del cese del 20-12 y Mapocho bajo Los Almendros, con cada muestra, su valor antes y después, y las pruebas que dejan muestras fuera. `data/ajuste_abajo_pruebas.json` guarda los intentos descartados y el motivo |
+| `data/contraste_terceros_abajo.json`, `data/contraste_canales_dga.json`, `data/contraste_caudal_rinconada.json`, `data/verificacion_numerica.json` | Contraste con el Maipo bajo, con los canales de riego, que no se usaron, y con el caudal medido en Rinconada de Maipú, y pruebas numéricas del transporte: balance de masa, convergencia, casos extremos, sensibilidad y error por punto |
+| `data/mediciones_terceros.csv`, `data/achipia/` | Resultados de otras instituciones (ACHIPIA, SISS, PUCV y UPLA, municipios, DGA en línea), con enlace, fracción medida y respaldo de cada valor |
+| `data/evidencia_ambiental.csv`, `data/especies_estado.csv` | Registros publicados de animales, plantas y sectores, con fecha, lugar, enlace y nivel de evidencia, y estado de conservación de cada especie nombrada |
+| `data/estado_oficial.json`, `data/bocatomas_estado.csv` | Balance oficial del 25-12, que solo se muestra como prueba, y estado publicado de las bocatomas |
+| `data/acuifero/`, `data/caudales_rios_atlas2016.csv` | Parámetros hidrogeológicos de los escenarios de pozos y caudales medios del simulador nacional, con su referencia |
+| `data/pozos/pozos_medidos.json` | Pozo de Cuncumén, medido el 20-12, con sus valores, la norma y sus antecedentes. No entra al modelo |
+| `data/mar/` | Deriva en el mar con OpenDrift y masa horaria que entrega el río (`scripts/mar/`) |
 | `data/osm/` | Relaciones OSM del Mapocho y el Maipo (© colaboradores de OpenStreetMap, ODbL) y el trazado unido con su distancia |
 | `data/vida_acuatica.json` | Ensayos de toxicidad del Mn por especie (CCME 2019, tablas 3 y 4), presencia de cada especie en Chile y en el río con su fuente, y contexto de la fauna del Mapocho, el Maipo y el San Francisco |
 | `data/los_bronces.json` | Red (nodos = estaciones DGA), aportes, puntos de control, presets de la descarga con su fuente (`pub` publicado / `sup` supuesto / `sin` sin dato), cronología y referencias |
@@ -104,10 +113,12 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 | `riosim/normas.py` | Umbrales de pH, Mn, Cu y SO4 con su fuente y estado de verificación |
 | `riosim/sma.py`, `riosim/evento.py` | Lectura de planillas SMA y balances; armado del evento (descarga por hora, fondos, red, observaciones) y Mn desde conductividad |
 | `scripts/calibrar.py` | Calibración GLUE/ABC en dos rondas contra Mn y Cu, conjunto aceptado y masa al mar |
+| `scripts/ajuste_cierre.py`, `scripts/ajuste_abajo.py` | Ajustes posteriores a la calibración, por rechazo en dos rondas. Se corren en ese orden y después `scripts/calibrar.py --rehacer-bandas` |
+| `scripts/verificar_interfaz.py` | Abre la página en un navegador y prueba la navegación, los controles y las descargas |
 | `riosim/bna.py` | Importador de los XLS del BNA |
 | `panel/` | Panel de Manuel Villalobos Cid, incorporado con su acuerdo: `panel/fuentes/` (plantilla, estilos y JavaScript), `panel/analisis/` (los cálculos que preparan sus tablas) y `panel/generar.py`, que incrusta todo en un solo `index.html`. Lee nuestro `web/datos.json` y nuestro `data/` a través de enlaces simbólicos, de modo que sus insumos y los nuestros son los mismos archivos |
 | `panel/fuentes/simulador.js` | La pestaña «Simulador»: corre `web/riosim.js` en el navegador y dibuja sobre el relieve del panel. `scripts/panel_datos.py` le prepara la red y los episodios (277 KB de los 1.567 de `datos.json`) |
-| `scripts/contraste/` | Verificaciones del modelo contra datos que no entraron en la calibración: `aguas_abajo.py` (las cinco mediciones bajo la junta con el Molina), `duelo.py` (las 138 de geociencias-sig), el trazador de sulfato y el resto |
+| `scripts/contraste/` | Verificaciones del modelo contra datos que no entraron en la calibración: `terceros_abajo.py` (canal Las Mercedes, que ajusta el Mapocho bajo, y Maipo bajo, que no se usó), `canales_dga.py` (doce canales y el Mapocho después de Las Hualtatas que midió la DGA, y canal Lo Aguirre), `verificacion_numerica.py` (balance, convergencia, extremos y sensibilidad), `aguas_abajo.py` (las cinco mediciones bajo la junta con el Molina, que entran en la calibración desde E4), `duelo.py` (las 138 de geociencias-sig), el trazador de sulfato y el resto |
 | `tests/` | Balance de masa, continuidad, solución analítica, topología, química, datos, paridad Python–JS, build determinista. Los escenarios Cajón del Maipo y Estero Lampa de la v1 viven aquí como casos de prueba |
 
 ## Supuestos principales
@@ -132,7 +143,7 @@ uv run python -m riosim.bna data/bna/*.xls > data/calidad_bna.csv
 - [x] Fichas de especies: solo las que viven en la cuenca (rojo si el río superó su umbral) o con pariente cercano en Chile (amarillo); las de otros continentes quedan en la tabla completa, porque sirven para la curva de sensibilidad pero no dicen qué pasó en este río
 - [x] NSCA Maipo verificada (D.S. 53/2013 art. 5, en D.S. 21/2023, DO 27-08-2024, CVE 2535637): no regula Cu ni Mn; pH y SO₄ sí
 - [x] NCh 409/1 Of.2005 verificada contra el texto oficial del INN: Cu 2,0, Mn 0,1 y Fe 0,3 mg/L (Tabla 1); pH 6,5–8,5 y sulfato 500 mg/L (Tabla 7); el límite se compara con el promedio del mes
-- [ ] Océano (OpenDrift / Copernicus): fuera de alcance
+- [x] Océano: deriva con OpenDrift y corrientes de Copernicus (`scripts/mar/`), sin mediciones en el mar para comprobarla
 
 ## Trabajos relacionados
 
