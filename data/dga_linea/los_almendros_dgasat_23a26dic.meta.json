@@ -1,0 +1,30 @@
+{
+ "estacion": "Río Mapocho en Los Almendros",
+ "codigo_bna": "05722002-3",
+ "fuente": "DGA, Sistema Hidrométrico en Línea (datos preliminares)",
+ "url_dga": "https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm",
+ "consulta": {
+  "desde": "23/12/2026",
+  "hasta": "26/12/2026",
+  "tipo": "valores instantáneos",
+  "parametros": [
+   "05722002-3_12_Caudal (m3/seg)",
+   "05722002-3_23_Conductividad especif.25° (us/cm)",
+   "05722002-3_24_PH (ph)"
+  ],
+  "fecha": "2026-12-26"
+ },
+ "filas": 166,
+ "con_dato": {
+  "q_m3s": 166,
+  "ce_us_cm": 166,
+  "ph": 166
+ },
+ "sha256_csv": "c7335fcce4fc7326c96a1f4491e7b751764f4035270950343413405a0330db4b",
+ "archivo": "los_almendros_dgasat_23a26dic.csv",
+ "desde": "2026-12-23T00:14",
+ "hasta": "2026-12-26T10:44",
+ "script": "scripts/bajar_dga_linea.py (misma consulta, estación 05722002-3, rango 23/12–26/12/2026)",
+ "verificacion": "Las 42 lecturas del 23-12 que ya están en los_almendros.csv coinciden valor a valor en caudal, conductividad y pH. Hay 124 lecturas nuevas, del 23-12 21:14 al 26-12 10:44.",
+ "uso": "Aún no entra en el modelo ni en el panel: riosim/evento.py y el panel leen los_almendros.csv por nombre. Incorporarla requiere extender la serie, alargar la simulación y rehacer las bandas después de E5 (ver el issue de actualización)."
+}
