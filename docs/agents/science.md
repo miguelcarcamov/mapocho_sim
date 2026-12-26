@@ -46,6 +46,14 @@ code disagree, the code and its tests are right. Report the mismatch.
 - Leopold & Maddock hydraulic geometry with **illustrative** coefficients (#10 would replace it);
 - Fischer dispersion × `fK`;
 - velocity multiplier `fU` above Los Almendros.
+- after the calibration, two small rejection fits add parameters to the accepted ensemble. Re-run them in this order
+  after any recalibration, then `scripts/calibrar.py --rehacer-bandas`:
+  - `scripts/ajuste_cierre.py`: `cierre_m`, `cierre_tau_h` (residual input after the stop reported on December 20);
+  - `scripts/ajuste_abajo.py`: `fU_bajo`, `k_cu_bajo` for the Mapocho below Los Almendros. Urban inflows are not adjusted:
+    the model flow already matches the DGA gauge at Rinconada de Maipú (`scripts/contraste/caudal_rinconada.py`). `fU_bajo` acts only
+    from `cierre_bocatomas` (`data/evento.json`, December 19), when the irrigation intakes were closed.
+    `k_cu_bajo` replaces the natural copper loss of `decaimiento_fondo` in `data/evento.json` (#84) while it is in the
+    ensemble; remove it and that one applies again. Trial F in `data/ajuste_abajo_pruebas.json` says why.
 
 Consequences:
 - arrival times depend on `fU`, `fK` and the geometry;

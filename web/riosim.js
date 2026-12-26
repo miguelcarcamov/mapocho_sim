@@ -115,17 +115,17 @@
     // regímenes de caudal: un aporte con Q_t ([[desde_h, Q], ...]) cambia de caudal en el tiempo;
     // la hidráulica se recalcula en cada cambio y las concentraciones se conservan (cuasi permanente)
     const cortes = [...new Set(Object.values(ap).flatMap(a => (a.Q_t || []).map(x => +x[0]))
-      .concat(sd ? sd.qHidT.map(x => x[0]) : []).filter(x => x > 0))].sort((a, b) => a - b);
+      .concat(sd ? sd.qHidT.map(x => x[0]) : [], m.tramos.map(t => +t.f_vel_desde || 0)).filter(x => x > 0))].sort((a, b) => a - b);
     const regIni = [0, ...cortes], regQ = regIni.map(t0 => {
       const q = {};
       for (const n in ap) { q[n] = ap[n].Q; for (const [d_h, qq] of ap[n].Q_t || []) if (+d_h <= t0) q[n] = qq; }
       return q;
     });
     const regQh = regIni.map(t0 => { let q = sd ? sd.qHid : 0; if (sd) for (const [h, qq] of sd.qHidT) if (h <= t0) q = qq; return q; });
-    const regH = regQ.map((q, i) => hidraulica(q, regQh[i]));
+    const regH = regQ.map((q, i) => hidraulica(q, regQh[i], regIni[i]));
     return { llegan, orden, h: regH[0], apQ: regQ[0], qh: regQh[0], regIni, regQ, regQh, regH, sd };
 
-    function hidraulica(apQ, qh) {
+    function hidraulica(apQ, qh, t0) {
     const h = {};
     for (const t of orden) {
       let Q = llegan[t.de].reduce((s, u) => s + h[u.id].Q, 0) + (t.de in apQ ? apQ[t.de] : 0);
@@ -135,7 +135,7 @@
       const S = t.pendiente;
       const W = g.aW * Q ** g.bW, hh = g.ah * Q ** g.bh, A = W * hh, U = Q / A;
       const K = fK * 0.011 * U * U * W * W / (hh * Math.sqrt(9.81 * hh * S));
-      const fv = t.f_vel != null ? t.f_vel : 1;   // después de K: la dispersión la ajusta fK
+      const fv = t.f_vel != null && t0 >= (t.f_vel_desde || 0) ? t.f_vel : 1;   // después de K: la dispersión la ajusta fK
       h[t.id] = { Q, L, nx, dx, S, W, h: hh / fv, A: A / fv, U: U * fv, K };
     }
     return h;
@@ -245,7 +245,18 @@
       }
     }
     const t_h = Array.from({ length: nOut + 1 }, (_, i) => i * dtOut / 3600);
-    return { t_h, c: salida, h: R.h, dt, orden: R.orden.map(t => t.id) };
+    // caudal de un tramo en el instante t (h): el del régimen vigente. `h` es solo el último régimen.
+    const caudal = (id, t) => { let i = 0; while (i + 1 < R.regIni.length && t + 1e-9 >= R.regIni[i + 1]) i++; return R.regH[i][id].Q; };
+    return { t_h, c: salida, h: R.h, dt, orden: R.orden.map(t => t.id), caudal };
+  }
+
+  // El mismo río, con los mismos caudales, sin la masa que trajo la descarga (igual que modelo_sin_descarga en
+  // scripts/calibrar.py). El fondo cambia con el caudal, así que el exceso se mide contra esta corrida.
+  function sinDescarga(m) {
+    if (!m.descarga) return m;
+    const d = Object.assign({}, m.descarga, { serie: serieDescarga(m.descarga).s.map(x => ({ inicio_h: x.t0, fin_h: x.t1, Q: 0, comp: {} })) });
+    if (d.Q_hid == null) d.Q_hid = serieDescarga(m.descarga).qHid / (m.descarga.factor != null ? m.descarga.factor : 1);
+    return Object.assign({}, m, { descarga: d });
   }
 
   // Igual que comp_descarga en riosim/red.py
@@ -254,6 +265,6 @@
     return { alk: a - acidezExtra, dic: 0, mn, cu, so4, so4d: so4 };
   }
 
-  const api = { ESPECIES, simular, serieDescarga, phDesdeAlkDic, dicDesdePhAlk, constantes, compDescarga, alkMineralMeq, phMineral, phEstado };
+  const api = { ESPECIES, simular, sinDescarga, serieDescarga, phDesdeAlkDic, dicDesdePhAlk, constantes, compDescarga, alkMineralMeq, phMineral, phEstado };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else raiz.riosim = api;
 })(typeof window !== "undefined" ? window : globalThis);

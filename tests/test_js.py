@@ -87,6 +87,29 @@ def test_paridad_con_decaimiento_por_tramo():
         assert np.allclose(a, arr, rtol=1e-9, atol=1e-12), tramo
 
 
+def test_paridad_con_fondo_que_se_pierde():
+    """El fondo que se pierde a lo largo de un tramo (`decaimiento_fondo`, #84): el navegador lo aplica igual que Python,
+    con la velocidad del tramo cambiada y un caudal escalonado."""
+    m = modelo(horas=10)
+    m["decaimiento"] = dict(mn=0.05, cu=0.02)
+    mitad = len(m["tramos"]) // 2
+    m["tramos"] = [dict(t, decaimiento=dict(cu=0.12), decaimiento_fondo=dict(cu=0.12), f_vel=1.6) if i >= mitad else t
+                   for i, t in enumerate(m["tramos"])]
+    n = next(iter(m["aportes"]))
+    m["aportes"][n] = dict(m["aportes"][n], Q_t=[[4.0, 1.5 * float(m["aportes"][n]["Q"])]])
+    r = subprocess.run(["node", "-e", NODE, str(RAIZ / "web/riosim.js")], input=json.dumps(m),
+                       capture_output=True, text=True, check=True)
+    js = json.loads(r.stdout)
+    _, c, _ = Red(m).simular()
+    for tramo, arr in c.items():
+        a = np.array(js["c"][tramo]).reshape(arr.shape)
+        assert np.allclose(a, arr, rtol=1e-9, atol=1e-12), tramo
+    sin = dict(m, tramos=[{k: v for k, v in t.items() if k != "decaimiento_fondo"} for t in m["tramos"]])
+    _, c2, _ = Red(sin).simular()
+    ultimo, cu = m["tramos"][-1]["id"], ESPECIES.index("cu")
+    assert c[ultimo][0, cu, -1] < c2[ultimo][0, cu, -1]           # el fondo sí bajó
+
+
 def test_paridad_con_decaimiento_del_fondo():
     """Tramos donde el fondo de Cu también se pierde (#84): el navegador lo aplica igual que Python."""
     m = modelo(horas=10)
@@ -119,6 +142,29 @@ def test_paridad_con_multiplicador_de_velocidad():
         assert np.allclose(a, arr, rtol=1e-9, atol=1e-12), tramo
     _, base, _ = Red(modelo(horas=10)).simular()
     assert any(b.shape != c[k].shape or not np.allclose(b, c[k]) for k, b in base.items())   # el factor sí actúa
+
+
+def test_paridad_con_velocidad_que_cambia_desde_una_hora():
+    """`f_vel_desde`: el multiplicador actúa solo desde esa hora, igual en ambos motores."""
+    m = modelo(horas=10)
+    m["tramos"] = [dict(t, f_vel=1.7, f_vel_desde=5.0) for t in m["tramos"]]
+    r = subprocess.run(["node", "-e", NODE, str(RAIZ / "web/riosim.js")], input=json.dumps(m),
+                       capture_output=True, text=True, check=True)
+    js = json.loads(r.stdout)
+    t, c, _ = Red(m).simular()
+    for tramo, arr in c.items():
+        a = np.array(js["c"][tramo]).reshape(arr.shape)
+        assert np.allclose(a, arr, rtol=1e-9, atol=1e-12), tramo
+    # antes de esa hora es la red sin multiplicador, salvo el error del paso de tiempo, que depende de la velocidad mayor
+    red = Red(dict(m, tramos=[dict(x, f_vel_desde=1e6) for x in m["tramos"]]))
+    _, sin, _ = red.simular()
+    antes = np.asarray(t) <= 5.0
+    assert all(np.abs(c[k][antes] - sin[k][antes]).max() < 1e-3 * sin[k].max() for k in c)
+    assert any(np.abs(c[k][~antes] - sin[k][~antes]).max() > 0.1 * sin[k].max() for k in c)
+    # con la hora en cero es el multiplicador de siempre
+    _, uno, _ = Red(dict(m, tramos=[dict(x, f_vel_desde=0.0) for x in m["tramos"]])).simular()
+    _, dos, _ = Red(dict(m, tramos=[{k: v for k, v in x.items() if k != "f_vel_desde"} for x in m["tramos"]])).simular()
+    assert all(np.array_equal(uno[k], dos[k]) for k in uno)
 
 
 def test_paridad_con_caudal_escalonado():

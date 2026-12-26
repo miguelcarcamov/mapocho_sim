@@ -46,7 +46,7 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 from riosim.evento import BalanceInvalido, Evento, muestrear  # noqa: E402
-from riosim.red import ESPECIES, Red  # noqa: E402
+from riosim.red import ESPECIES, Red, serie_descarga  # noqa: E402
 from riosim import objetivo as F  # noqa: E402
 from riosim import observaciones as O  # noqa: E402
 
@@ -77,6 +77,29 @@ OBJETIVO = os.environ.get("RIOSIM_OBJETIVO", "glue")
 _TRABAJO = {}
 
 
+def modelo_sin_descarga(m):
+    """El mismo río, con los mismos caudales de cada día, sin la masa que trajo la descarga. Es el fondo contra
+    el que se mide el exceso: el fondo NO es constante, porque el Molina (agua limpia) bajó de 13 a 3,6 m³/s
+    durante el evento y el San Francisco, que ya traía Mn, pesa cada vez más en la mezcla."""
+    serie, q_hid = serie_descarga(m["descarga"])       # el caudal hidráulico se conserva: solo se quita la masa
+    d = dict(m["descarga"], Q_hid=q_hid, serie=[dict(x, Q=np.zeros_like(np.asarray(x["Q"], float))) for x in serie])
+    ap = {n: dict(a, Q_t=[[h, 0.0 * np.asarray(q, float)] for h, q in a.get("Q_t", [])]) if a.get("carga") else a
+          for n, a in m["aportes"].items()}
+    return dict(m, descarga=d, aportes=ap)
+
+
+def caudal_en(red, tramo, t_h):
+    """Caudal (nt, lote) de un tramo en cada tiempo de salida: el del régimen vigente, no el del primer día."""
+    i = np.searchsorted(np.asarray(red.reg_ini), np.asarray(t_h, float) + 1e-9, side="right") - 1
+    return np.stack([h[tramo]["Q"] for h in red.reg_h])[i]
+
+
+def masa_acumulada(q, exceso, dt_s):
+    """Integral en el tiempo (trapecios) de caudal × exceso de concentración, en kg. q y exceso: (nt, miembros)."""
+    f = q * exceso
+    return np.concatenate([np.zeros((1, f.shape[1])), np.cumsum((f[1:] + f[:-1]) / 2 * dt_s, axis=0)]) / 1000.0
+
+
 def _lote(ab):
     """Un lote de combinaciones, en este proceso o en uno hijo. Lee el trabajo de la variable global
     que el padre dejó antes de abrir el pool: con fork, el hijo la hereda sin copiarla ni serializarla."""
@@ -84,6 +107,8 @@ def _lote(ab):
     ev, p, hasta, puntos = _TRABAJO["ev"], _TRABAJO["p"], _TRABAJO["hasta"], _TRABAJO["puntos"]
     q = {k: np.asarray(v)[a:b] for k, v in p.items()}
     m = ev.modelo(q, lote=b - a, hasta=hasta)
+    if _TRABAJO.get("sin_descarga"):
+        m = modelo_sin_descarga(m)
     m["observar"], _ = ev.celdas_observadas(m, puntos)
     m["n_sub"] = _TRABAJO["n_sub"]
     t, y, _ = Red(m).simular()
@@ -118,7 +143,8 @@ def sorteo_valido(ev, sortear, n, fijos, hasta="C-MOL"):
     return {k: np.concatenate([q[k] for q in partes])[:n] for k in partes[0]}
 
 
-def simular(ev, p, n, hasta, puntos):
+def simular(ev, p, n, hasta, puntos, sin_descarga=False):
+    """Corre n combinaciones. Con `sin_descarga`, el río de fondo: los mismos caudales sin la masa vertida."""
     # El lote se mantiene en LOTE pase lo que pase: Red elige un solo paso de tiempo para todo el
     # lote (el del miembro más restrictivo), así que partirlo distinto cambiaría los últimos decimales.
     # Trozos ni muy grandes (dejarían núcleos ociosos) ni muy chicos (numpy vectoriza peor y se
@@ -129,7 +155,7 @@ def simular(ev, p, n, hasta, puntos):
     # miembro avanza igual en uno o en dieciséis procesos.
     m0 = ev.modelo({k: np.asarray(v) for k, v in p.items()}, lote=n, hasta=hasta)
     n_sub = max(1, int(math.ceil((m0.get("salida_min", 10) * 60.0) / Red(m0).paso_maximo(m0.get("cfl", 0.8)))))
-    _TRABAJO.update(ev=ev, p=p, hasta=hasta, puntos=puntos, n_sub=n_sub)
+    _TRABAJO.update(ev=ev, p=p, hasta=hasta, puntos=puntos, n_sub=n_sub, sin_descarga=sin_descarga)
     if NUCLEOS == 1 or len(trozos) == 1:
         res = []
         for ab in trozos:
@@ -198,11 +224,11 @@ def desde_unidad(ev, u):
     return p
 
 
-def retenida_jm(ev, pa, M, t, y_jm):
+def retenida_jm(ev, pa, M, t, y_jm, y0_jm):
     """Manganeso retenido aguas arriba de Junta Molina en cada miembro (kg): lo descargado menos lo que pasó
-    por ese punto sobre su nivel inicial, con el caudal de Los Almendros del mismo miembro. Restar medianas
+    por ese punto sobre el fondo sin descarga (`y0_jm`), con el caudal de Los Almendros del mismo miembro. Restar medianas
     de miembros distintos no da la mediana de la diferencia."""
-    e = np.clip(y_jm - y_jm[:1], 0, None)
+    e = y_jm - y0_jm
     if "escala_Q_LA" in pa:   # caudal diario medido × escala, en el punto medio de cada paso
         qla = ev.caudal_la_diario()
         hs, qs = np.array([h for h, _ in qla]), np.array([q for _, q in qla])
@@ -292,7 +318,7 @@ def main(rehacer: bool = False, publicar: bool = False) -> None:
     if rehacer and previa.get("nautilus"):
         # rehacer las bandas de una calibración con nautilus: el método, el objetivo y la evidencia son los suyos
         meta = {k: previa[k] for k in ("objetivo", "metodo", "semilla", "n_ronda", "puntaje_mediana_ronda1")}
-        extra = {k: previa[k] for k in ("nautilus", "error_modelo", "prensa_ajuste", "pendiente_ajuste", "rangos_usados")
+        extra = {k: previa[k] for k in ("nautilus", "error_modelo", "prensa_ajuste", "pendiente_ajuste", "rangos_usados", "ajuste_abajo", "ajuste_cierre")
                  if k in previa}
         return salidas(ev, pa, puntos, meta, rehacer=True, t_ini=t_ini, extra=extra)
     meta = dict(objetivo=dict(ordena="verosimilitud" if OBJETIVO == "vero" else "puntaje", pesos=PESOS, peso_carga=PESO_CARGA, excluidos=sorted(EXCLUIR), n=N),
@@ -332,6 +358,8 @@ def salidas(ev, pa, puntos, meta, rehacer=False, mejor=None, t_ini=None, extra=N
     paso = int(round(60 / ev.cfg["salida_min"]))
     th = tf[::paso]
     ph = ev.ph(yf[::paso])
+    print("Red completa sin descarga (fondo con los caudales de cada día)")
+    _, y0 = simular(ev, {**fijos(M), **pa}, M, None, todos_puntos, sin_descarga=True)
     var = {"mn": yf[::paso, :, :, ESPECIES.index("mn")], "cu": yf[::paso, :, :, ESPECIES.index("cu")],
            "so4": yf[::paso, :, :, ESPECIES.index("so4")], "ph": ph}
     r3 = lambda a: [float(f"{x:.3g}") for x in a]
@@ -341,45 +369,55 @@ def salidas(ev, pa, puntos, meta, rehacer=False, mejor=None, t_ini=None, extra=N
         bandas[nombre] = {v: dict(p05=r3(np.percentile(a[:, j, :], 5, axis=1)), p50=r3(np.percentile(a[:, j, :], 50, axis=1)),
                                   p95=r3(np.percentile(a[:, j, :], 95, axis=1)), mejor=r3(a[:, j, mejor]))
                           for v, a in var.items()}
+        for v in ("mn", "cu", "so4"):      # mediana del río sin descarga: el exceso se mide contra esta serie
+            bandas[nombre][v]["fondo"] = r3(np.median(y0[::paso, j, :, ESPECIES.index(v)], axis=1))
     # miembro representativo: el de curva de Mn más parecida a la mediana del conjunto, en todos los puntos y horas
     lmn = np.log10(np.maximum(var["mn"], 1e-6))
     dist = np.abs(lmn - np.median(lmn, axis=2, keepdims=True)).mean(axis=(0, 1))
     rep = int(np.argmin(dist))
     print(f"representativo: miembro {rep}, a ×{10 ** dist[rep]:.2f} de la mediana (el mejor, a ×{10 ** dist[mejor]:.2f})")
-    # masa que llega al mar: exceso sobre el fondo (el fondo es estacionario, ver riosim/red.py) en la desembocadura
+    # masa que llega al mar: caudal de cada día por el exceso sobre el fondo de ese mismo momento
     print("Masa al mar: conjunto sin pérdida (cota conservativa)")
     imar = next(j for j, pc in enumerate(todos_puntos) if pc.get("id") == "MAR")
     pf = {**fijos(M), **pa}
     mm = ev.modelo(pf, lote=M)
-    q_out = np.asarray(mm["descarga"]["Q_hid"], float) + sum(np.asarray(a_["Q"], float) for a_ in mm["aportes"].values())
-    q_out = np.broadcast_to(q_out, (M,))
-    _, ycons = simular(ev, {**pf, "k_mn": np.zeros(M), "k_cu": np.zeros(M), **({"k_mn_abajo": np.zeros(M)} if "k_mn_abajo" in pf else {})}, M, None, [todos_puntos[imar]])
+    q_mar = caudal_en(Red(mm), next(t["id"] for t in mm["tramos"] if t["a"] == "MAR"), tf)
+    # sin pérdida en ningún tramo: también se anulan las pérdidas propias de aguas abajo (scripts/ajuste_abajo.py)
+    psp = {**pf, "k_mn": np.zeros(M), "k_cu": np.zeros(M),
+           **{k: np.zeros(M) for k in ("k_mn_abajo", "k_cu_bajo") if k in pf}}
+    _, ycons = simular(ev, psp, M, None, [todos_puntos[imar]])
+    _, ycons0 = simular(ev, psp, M, None, [todos_puntos[imar]], sin_descarga=True)
     # Cu con la pérdida más alta que admiten las muestras DGA aguas abajo (#70): junto con «sin pérdida», acota
     # el Cu que llega al mar, que la calibración no acota (k_cu queda pegado al borde inferior del prior)
     print(f"Masa al mar: Cu con k_cu = {K_CU_ALTO} /h (#70)")
-    _, ycu_alto = simular(ev, {**pf, "k_cu": np.full(M, K_CU_ALTO)}, M, None, [todos_puntos[imar]])
+    pca = {**pf, **{k: np.full(M, K_CU_ALTO) for k in ("k_cu", "k_cu_bajo") if k in pf}}
+    _, ycu_alto = simular(ev, pca, M, None, [todos_puntos[imar]])
+    _, ycu_alto0 = simular(ev, pca, M, None, [todos_puntos[imar]], sin_descarga=True)
     dts = ev.cfg["salida_min"] * 60.0
     serie = ev.serie_descarga(pf)
     mar = {}
     for esp in ("mn", "cu"):
         i = ESPECIES.index(esp)
-        acum = lambda y: np.cumsum(q_out[None, :] * (y[:, :] - y[:1, :]) * dts, axis=0) / 1000.0    # kg, (nt, M)
-        cal, con = acum(yf[:, imar, :, i]), acum(ycons[:, 0, :, i])
+        cal = masa_acumulada(q_mar, yf[:, imar, :, i] - y0[:, imar, :, i], dts)       # kg, (nt, M)
+        con = masa_acumulada(q_mar, ycons[:, 0, :, i] - ycons0[:, 0, :, i], dts)
         desc = sum(np.broadcast_to(np.asarray(x["Q"], float), (M,)) * np.broadcast_to(np.asarray(x["comp"][esp], float), (M,))
                    for x in serie) * 3600 / 1000.0
+        if np.any(con[-1] > desc * 1.001):      # sin pérdida no puede llegar más de lo que se vertió
+            raise AssertionError(f"{esp}: la masa en el mar sin pérdida supera la descargada")
         q = lambda v: dict(p05=float(np.percentile(v, 5)), p50=float(np.median(v)), p95=float(np.percentile(v, 95)), mejor=float(v[mejor]))
         mar[esp] = dict(kg_descargado=q(desc), kg_mar=q(cal[-1]), kg_mar_sin_perdida=q(con[-1]),
-                        **({"kg_mar_k_alto": q(acum(ycu_alto[:, 0, :, i])[-1]), "k_alto": K_CU_ALTO} if esp == "cu" else {}),
+                        **({"kg_mar_k_alto": q(masa_acumulada(q_mar, ycu_alto[:, 0, :, i] - ycu_alto0[:, 0, :, i], dts)[-1]), "k_alto": K_CU_ALTO}
+                           if esp == "cu" else {}),
                         acum_kg=dict(p05=r3(np.percentile(cal[::paso], 5, axis=1)), p50=r3(np.median(cal[::paso], axis=1)), sin_perdida_p50=r3(np.median(con[::paso], axis=1)), p95=r3(np.percentile(cal[::paso], 95, axis=1)),
                                      mejor=r3(cal[::paso, mejor]), sin_perdida=r3(con[::paso, mejor]),
                                      sin_perdida_p95=r3(np.percentile(con[::paso], 95, axis=1))))
         if esp == "mn":
             jm = next(j for j, pc in enumerate(todos_puntos) if pc.get("punto_sma") == "RM-LA")
-            mar[esp]["kg_retenido_jm"] = q(retenida_jm(ev, pf, M, tf, yf[:, jm, :, i]))
+            mar[esp]["kg_retenido_jm"] = q(retenida_jm(ev, pf, M, tf, yf[:, jm, :, i], y0[:, jm, :, i]))
         print(f"  {esp}: descargado {mar[esp]['kg_descargado']['p50']/1000:.0f} t, al mar {mar[esp]['kg_mar']['p50']/1000:.1f} t "
               f"({mar[esp]['kg_mar']['p05']/1000:.1f}–{mar[esp]['kg_mar']['p95']/1000:.1f}); sin pérdida {mar[esp]['kg_mar_sin_perdida']['p50']/1000:.1f} t")
 
-    campos_mar(ev, th, q_out, yf[::paso, imar], mejor)
+    campos_mar(ev, th, q_mar[::paso], yf[::paso, imar] - y0[::paso, imar], mejor)
 
     resumen = {k: dict(nombre=ev.cfg["rangos"][k]["nombre"], min=ev.cfg["rangos"][k]["min"], max=ev.cfg["rangos"][k]["max"],
                        p05=float(np.percentile(v, 5)), p50=float(np.median(v)), p95=float(np.percentile(v, 95)),
@@ -405,11 +443,11 @@ def salidas(ev, pa, puntos, meta, rehacer=False, mejor=None, t_ini=None, extra=N
     print(f"listo en {time.time() - t_ini:.0f} s -> {SALIDA}")
 
 
-def campos_mar(ev, th, q_out, y_mar, mejor):
-    """Flujo al mar por especie y miembro (exceso sobre el fondo, kg/s) y, con él, los campos en el mar con
-    bandas (#63, scripts/mar/ponderar.py). y_mar: concentraciones en la desembocadura, forma (nt, M, especies)."""
-    flujos = {esp: q_out[None, :] * (y_mar[:, :, ESPECIES.index(esp)] - y_mar[:1, :, ESPECIES.index(esp)]) / 1000.0
-              for esp in ("mn", "cu", "so4")}
+def campos_mar(ev, th, q_mar, exceso, mejor):
+    """Flujo al mar por especie y miembro (exceso sobre el río sin descarga, kg/s) y, con él, los campos en el mar
+    con bandas (#63, scripts/mar/ponderar.py). q_mar: caudal vigente en cada hora, forma (nt, M). exceso:
+    concentración en la desembocadura menos la del río sin descarga a la misma hora, forma (nt, M, especies)."""
+    flujos = {esp: q_mar * exceso[:, :, ESPECIES.index(esp)] / 1000.0 for esp in ("mn", "cu", "so4")}
     sys.path.insert(0, str(RAIZ / "scripts" / "mar"))
     import ponderar as PM
     PM.guardar_flujo(th, flujos, mejor)
@@ -429,12 +467,12 @@ def agregar_mar() -> None:
     pf = {**{k: np.full(M, v) for k, v in ev.cfg["fijos"].items()}, **pa}
     mar = [p for p in ev.cfg["puntos_sin_datos"] if p.get("id") == "MAR"]
     t, y = simular(ev, pf, M, None, mar)
+    _, y0 = simular(ev, pf, M, None, mar, sin_descarga=True)
     mm = ev.modelo(pf, lote=M)
-    q_out = np.broadcast_to(np.asarray(mm["descarga"]["Q_hid"], float)
-                            + sum(np.asarray(a_["Q"], float) for a_ in mm["aportes"].values()), (M,))
+    q_mar = caudal_en(Red(mm), next(x["id"] for x in mm["tramos"] if x["a"] == "MAR"), t)
     paso = int(round(60 / ev.cfg["salida_min"]))
     mejor = 0     # el conjunto se guarda con el mejor primero (ver agregar_retenida)
-    campos_mar(ev, t[::paso], q_out, y[::paso, 0], mejor)
+    campos_mar(ev, t[::paso], q_mar[::paso], y[::paso, 0] - y0[::paso, 0], mejor)
 
 
 def verificar_paralelo(n=40):
@@ -469,7 +507,8 @@ def agregar_retenida() -> None:
     pf = {**{k: np.full(M, v) for k, v in ev.cfg["fijos"].items()}, **pa}
     pc = [p for p in ev.cfg["puntos_control"] if p["punto_sma"] == "RM-LA"]
     t, y = simular(ev, pf, M, "C-MOL", pc)
-    r = retenida_jm(ev, pf, M, t, y[:, 0, :, ESPECIES.index("mn")])
+    _, y0 = simular(ev, pf, M, "C-MOL", pc, sin_descarga=True)
+    r = retenida_jm(ev, pf, M, t, y[:, 0, :, ESPECIES.index("mn")], y0[:, 0, :, ESPECIES.index("mn")])
     cal["mar"]["mn"]["kg_retenido_jm"] = dict(p05=float(np.percentile(r, 5)), p50=float(np.median(r)), p95=float(np.percentile(r, 95)), mejor=float(r[0]))
     SALIDA.write_text(json.dumps(cal, ensure_ascii=False, separators=(",", ":")) + "\n")
     print("retenido aguas arriba de Junta Molina (t):", {k: round(v / 1000, 1) for k, v in cal["mar"]["mn"]["kg_retenido_jm"].items()})

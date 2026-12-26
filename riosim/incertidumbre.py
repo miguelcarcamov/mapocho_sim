@@ -204,7 +204,7 @@ def vista_pagina(ev, cal):
                 lo, hi = ensanchar(b, val[par]["factor"])
             else:
                 lo, hi = b["p05"], b["p95"]
-            bandas[p][par] = dict(mejor=b["p50"], p05=lo, p95=hi)
+            bandas[p][par] = dict(mejor=b["p50"], p05=lo, p95=hi, **({"fondo": b["fondo"]} if "fondo" in b else {}))
     mar = {}
     for esp, m in cal["mar"].items():
         # los cuantiles con la mediana como cifra principal; los números sueltos (k_alto, #70) pasan tal cual

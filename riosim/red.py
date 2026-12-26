@@ -95,8 +95,9 @@ class Red:
     """`modelo` es el mismo diccionario que usa web/riosim.js:
 
     nodos:   {id: {lon, lat, z?}}
-    tramos:  [{id, de, a, coords: [[lon, lat], ...], pendiente?, largo_m?, f_vel?}]
-             (f_vel: multiplica la velocidad del tramo; el agua va más rápida y menos profunda)
+    tramos:  [{id, de, a, coords: [[lon, lat], ...], pendiente?, largo_m?, f_vel?, f_vel_desde?}]
+             (f_vel: multiplica la velocidad del tramo; el agua va más rápida y menos profunda. Con f_vel_desde (h),
+             solo desde esa hora: antes el tramo lleva su velocidad)
     aportes: {nodo: {Q, comp: {especie: valor}, Q_t?: [[desde_h, Q], ...]}}  (Q_t: caudal escalonado en el tiempo)
     descarga:{nodo, Q, inicio_h, duracion_h, comp} o {nodo, serie, Q_hid?, factor?}
     decaimiento: {especie: k (1/h)}   (un tramo puede traer su propio `decaimiento`, que reemplaza al general)
@@ -145,7 +146,7 @@ class Red:
         # regímenes de caudal: la hidráulica se recalcula en cada cambio de un aporte con Q_t;
         # las concentraciones se conservan al cambiar (cuasi permanente)
         cortes = sorted({float(x[0]) for a in modelo.get("aportes", {}).values() for x in a.get("Q_t", []) if float(x[0]) > 0}
-                        | {h for h, _ in self.q_hid_t if h > 0})
+                        | {h for h, _ in self.q_hid_t if h > 0} | {float(t["f_vel_desde"]) for t in tramos if t.get("f_vel_desde", 0) > 0})
         q_hid0 = self.q_hid if d else None
         self.reg_qhid = []
         self.reg_ini = [0.0] + cortes
@@ -160,7 +161,7 @@ class Red:
             if d:
                 self.q_hid = next((q for h, q in reversed(self.q_hid_t) if h <= t0), q_hid0)
             self.reg_qhid.append(self.q_hid if d else None)
-            self._hidraulica()
+            self._hidraulica(t0)
             self.reg_h.append(self.h)
             self.reg_Q.append({n: a["Q"] for n, a in self.ap.items()})
         if d and self.q_hid_t:   # la descarga de cada tramo de la serie cabe en el Q_hid de los regímenes que toca
@@ -200,7 +201,7 @@ class Red:
                 pend.remove(t)
         return orden
 
-    def _hidraulica(self):
+    def _hidraulica(self, t0=0.0):
         m, g = self.m, {**GEOM, **self.m.get("geom", {})}
         fK = self._v(g.get("fK", 1.0))
         desc = m.get("descarga")
@@ -226,7 +227,8 @@ class Red:
             A = W * h
             U = Q / A
             K = fK * 0.011 * U**2 * W**2 / (h * np.sqrt(9.81 * h * S))      # Fischer (1979)
-            fv = self._v(t.get("f_vel", 1.0))      # después de K: la dispersión la ajusta fK, no la velocidad
+            # después de K: la dispersión la ajusta fK, no la velocidad
+            fv = self._v(t.get("f_vel", 1.0) if t0 >= t.get("f_vel_desde", 0.0) else 1.0)
             h, A, U = h / fv, A / fv, U * fv
             self.h[t["id"]] = dict(Q=Q, L=L, nx=nx, dx=dx, S=S, W=W, h=h, A=A, U=U, K=K)
 
