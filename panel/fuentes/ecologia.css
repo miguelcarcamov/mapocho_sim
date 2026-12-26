@@ -142,6 +142,7 @@
 #duracion .chemrow button{display:grid;grid-template-columns:auto auto;justify-content:space-between;text-align:left;padding:11px 14px;gap:3px 6px}
 #duracion .chemrow button>span:first-child{font-size:16px}
 #duracion .chemrow small{grid-column:1/-1;font-weight:500}
+#duracion .chemrow small.rx-est{color:#566c7b;font-style:italic}.rx-nw{white-space:nowrap}
 .rx-state{font-size:12px;font-weight:700;color:var(--fg);background:var(--tint);padding:3px 7px;border-radius:6px}
 [data-level=high],[data-level=low]{--fg:#a52634;--tint:#fff0ef;--mark:#c02d3e}
 [data-level=in]{--fg:#00663f;--tint:#e4f7ee;--mark:#118250}

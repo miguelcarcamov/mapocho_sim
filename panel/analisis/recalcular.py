@@ -92,6 +92,11 @@ orden=['comparaciones', 'cronologia', 'pluma', 'resumen', 'inf_plazos', 'oceano'
 # Reconstrucción horaria en el río frente a la bocatoma. Misma interpolación que el mapa.
 from interpolar import preparar,en_rio
 db['tiempo_viaje'],db['serie_horaria']=preparar(E['calibracion']['bandas'],E['t0'],E['calibracion']['mejor']['rebalse_inicio_h'])
+# Estimación del modelo al final de la simulación en los cuatro puntos SMA, para las tarjetas de la pestaña de
+# recuperación: mediana de la simulación representativa (mejor) y rango probable p05–p95, con el error del modelo.
+_B=E['calibracion']['bandas']; _tf=(iso(E['t0'])+dt.timedelta(hours=len(_B['RM-LA']['mn']['mejor'])-1)).isoformat(timespec='minutes')
+db['estimacion_final']=[dict(punto=pt,param=par,t=_tf,mejor=_B[pt][par]['mejor'][-1],p05=_B[pt][par]['p05'][-1],p95=_B[pt][par]['p95'][-1])
+                        for pt in ('SF-VTO','SF-PMS','SF-AYL','RM-LA') for par in ('mn','cu','so4','ph') if par in _B[pt]]
 km=E['km_nodo']
 frac=(db['canal_bocatoma'][0]['km_rio']-km['COL'])/(km['MAI']-km['COL'])
 db['bocatoma_horaria']=[{'t':r['t'],'rio_mg_L':round(en_rio(db,db['canal_bocatoma'][0]['km_rio'],i),6),'fondo_mg_L':round(en_rio(db,db['canal_bocatoma'][0]['km_rio'],i,'fondo'),6)} for i,r in enumerate(db['desembocadura'])]
