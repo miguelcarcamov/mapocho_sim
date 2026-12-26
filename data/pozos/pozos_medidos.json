@@ -1,0 +1,54 @@
+[
+ {
+  "id": "APR-CUNCUMEN",
+  "corto": "Cuncumén",
+  "nombre": {
+   "es": "Pozo del agua potable rural de Cuncumén",
+   "en": "Cuncumén rural drinking-water well",
+   "pt": "Poço de água potável rural de Cuncumén"
+  },
+  "comuna": "San Antonio",
+  "lat": -33.735086,
+  "lon": -71.42386,
+  "ubicacion_aproximada": true,
+  "ubicacion_url": "https://es.wikipedia.org/wiki/Cuncum%C3%A9n_(San_Antonio)",
+  "fecha": "2026-12-20",
+  "valores": [
+   {"parametro": "mn", "signo": "", "valor": 1.004, "unidad": "mg/L", "laboratorio": "PUCV"},
+   {"parametro": "mn", "signo": "", "valor": 0.403, "unidad": "mg/L", "laboratorio": "UPLA"},
+   {"parametro": "cu", "signo": "<", "valor": 0.05, "unidad": "mg/L", "laboratorio": "PUCV"},
+   {"parametro": "cu", "signo": "", "valor": 0.038, "unidad": "mg/L", "laboratorio": "UPLA"},
+   {"parametro": "ph", "signo": "", "valor": 6.8, "unidad": "", "laboratorio": "PUCV"}
+  ],
+  "fuente": {
+   "titulo": "Centro de Acción Climática PUCV, 24/12/2026",
+   "url": "https://www.biobiochile.cl/static/documentos/2026/12/rio-maipo.pdf"
+  },
+  "antecedentes": [
+   {
+    "fecha": "2026-12-25",
+    "quien": "Asociación Regional APR's Chile, Quinta Región",
+    "es": "El hierro y el manganeso de este pozo se conocen desde 1995, cuando se creó el sistema. Entre el pozo y las casas hay dos filtros que los retiran.",
+    "en": "Iron and manganese in this well have been known since 1995, when the system was created. Two filters remove them before the water reaches homes.",
+    "pt": "O ferro e o manganês deste poço são conhecidos desde 1995, quando o sistema foi criado. Dois filtros os removem antes de a água chegar às casas.",
+    "url": "https://puranoticia.pnt.cl/region-valparaiso/solicitud-de-alerta-sanitaria-de-gobernador-mundaca-devela-versiones"
+   },
+   {
+    "fecha": "2026-12-25",
+    "quien": "PUCV",
+    "es": "El manganeso es alto, pero es habitual en los pozos de la región. Con estos datos no se puede concluir que el agua subterránea esté contaminada.",
+    "en": "Manganese is high, but this is common in the region's wells. These data do not show that the groundwater is contaminated.",
+    "pt": "O manganês é alto, mas isso é habitual nos poços da região. Com estes dados não se pode concluir que a água subterrânea esteja contaminada.",
+    "url": "https://puranoticia.pnt.cl/region-valparaiso/solicitud-de-alerta-sanitaria-de-gobernador-mundaca-devela-versiones"
+   },
+   {
+    "fecha": "2026-12-21",
+    "quien": "Seremi (s) de Obras Públicas, Valparaíso",
+    "es": "El pozo es profundo y es muy poco probable que el agua del río llegue a él.",
+    "en": "The well is deep and river water is very unlikely to reach it.",
+    "pt": "O poço é profundo e é muito pouco provável que a água do rio chegue até ele.",
+    "url": "https://puranoticia.pnt.cl/region-valparaiso/cogrid-regional-descartan-afectacion-al-agua-potable-de-san-antonio-pero"
+   }
+  ]
+ }
+]
