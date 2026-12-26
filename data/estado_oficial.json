@@ -1,0 +1,75 @@
+{
+ "nota": "Estado informado por el Gobierno. Lo lee el panel (mapa y Agua subterránea); ninguna de estas cifras va escrita a mano en los textos. Cada dato lleva la fuente donde se leyó.",
+ "fecha": "2026-12-25",
+ "hora": "07:00",
+ "lugar": "Captación San Enrique",
+ "mn_mg_L": 0.693,
+ "quien": "Balance del Gobierno del 25-12-2026 (ministro de Minería, Daniel Mas)",
+ "maximo_mg_L": 47.7,
+ "maximo_fecha": "2026-12-19",
+ "ultima": {
+  "fecha": "2026-12-25",
+  "hora": "19:00",
+  "mn_mg_L": 0.601,
+  "linea_captacion_mg_L": 0.6,
+  "bajo_la_linea": [
+   "17:00",
+   "18:00"
+  ],
+  "url": "https://www.gob.cl/reportemapocho/",
+  "nota": "Reporte Mapocho, leído el 25-12 a las 20:33. La página informa que a las 17:00 y 18:00 estuvo bajo la línea de captación, sin dar el valor. Posterior al fin de la simulación (14:00)."
+ },
+ "baja_informada_pct": 98,
+ "descarga": "El Gobierno informó que la descarga se mantiene en cero y que quedan remanentes de un dique en contacto con el río.",
+ "anterior": {
+  "fecha": "2026-12-24",
+  "hora": "12:00",
+  "mn_mg_L": 0.795,
+  "url": "https://www.gob.cl/reportemapocho/"
+ },
+ "bocatomas": {
+  "total": 19,
+  "cerradas": 18,
+  "abierta": "Mallarauco",
+  "fecha": "2026-12-24",
+  "hora": "12:00",
+  "nota": "Conteo del Reporte Mapocho (DGA) del 24-12 a las 12:00, leído a través del recopilador mapocho-status.vercel.app. La mañana del 25-12 el Gobierno no había habilitado otras bocatomas.",
+  "url": "https://www.minsal.cl/minsal-prohibe-venta-de-lechugas-regadas-con-agua-del-rio-mapocho-como-medida-preventiva-y-autoriza-la-apertura-de-la-bocatoma-mallarauco/",
+  "apertura_total": {
+   "fecha": "2026-12-25",
+   "leida": "21:18",
+   "quien": "May Chomali, ministra de Salud",
+   "medio": "Meganoticias",
+   "url": "https://www.meganoticias.cl/nacional/539493-gobierno-anuncia-reapertura-total-de-bocatomas-rio-mapocho-agua-segura-para-el-riego-25-12-2026.html",
+   "nota": "La ministra informó que Salud instruyó a Obras Públicas abrir todas las bocatomas que estaban cerradas. La nota es de las 21:18 y no cita valores de metales. El Reporte Mapocho del Gobierno también informa que se abren todas (leído el 25-12 a las 21:30). Posterior al fin de la simulación (14:00)."
+  }
+ },
+ "fuentes": [
+  {
+   "nombre": "Chilevisión · 25/12",
+   "url": "https://www.chilevision.cl/noticias/nacional/gobierno-entrega-nuevo-balance-por-emergencia-en-el-rio-mapocho-tras-derrames-en-los-bronces",
+   "aporta": "0,693 mg/L a las 07:00 en San Enrique, máximo de 47,7 mg/L el 19-12, baja de 98 %, remanentes del dique"
+  },
+  {
+   "nombre": "Cooperativa · 25/12",
+   "url": "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/mas-no-se-va-a-abrir-los-bronces-mientras-no-se-cumpla-con-lo-que-hemos/2026-12-25/113942.html",
+   "aporta": "Descarga en cero, casi siete veces la norma, apertura de Mallarauco"
+  },
+  {
+   "nombre": "Pauta · 25/12",
+   "url": "https://www.pauta.cl/actualidad/2026/12/25/manganeso-disminuye-un-98-y-gobierno-solicitara-renovar-la-paralizacion-de-la-faena-los-bronces.html",
+   "aporta": "Sin antecedentes suficientes para habilitar otras bocatomas"
+  },
+  {
+   "nombre": "Ministerio de Salud · 24/12",
+   "url": "https://www.minsal.cl/minsal-prohibe-venta-de-lechugas-regadas-con-agua-del-rio-mapocho-como-medida-preventiva-y-autoriza-la-apertura-de-la-bocatoma-mallarauco/",
+   "aporta": "Autoriza la bocatoma Mallarauco"
+  },
+  {
+   "nombre": "Meganoticias · 25/12",
+   "url": "https://www.meganoticias.cl/nacional/539493-gobierno-anuncia-reapertura-total-de-bocatomas-rio-mapocho-agua-segura-para-el-riego-25-12-2026.html",
+   "aporta": "Orden de abrir todas las bocatomas de riego"
+  }
+ ],
+ "punto_modelo": "C-ARR"
+}
