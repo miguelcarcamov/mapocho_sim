@@ -46,8 +46,8 @@ code disagree, the code and its tests are right. Report the mismatch.
 - Leopold & Maddock hydraulic geometry with **illustrative** coefficients (#10 would replace it);
 - Fischer dispersion × `fK`;
 - velocity multiplier `fU` above Los Almendros.
-- after the calibration, two small rejection fits add parameters to the accepted ensemble. Re-run them in this order
-  after any recalibration, then `scripts/calibrar.py --rehacer-bandas`:
+- after the calibration, two small rejection fits add parameters to the accepted ensemble (stage P4 of
+  `calibration-pipeline.md`). Re-run them in this order after any recalibration, then `scripts/calibrar.py --rehacer-bandas`:
   - `scripts/ajuste_cierre.py`: `cierre_m`, `cierre_tau_h` (residual input after the stop reported on December 20);
   - `scripts/ajuste_abajo.py`: `fU_bajo`, `k_cu_bajo` for the Mapocho below Los Almendros. Urban inflows are not adjusted:
     the model flow already matches the DGA gauge at Rinconada de Maipú (`scripts/contraste/caudal_rinconada.py`). `fU_bajo` acts only
@@ -88,7 +88,8 @@ Consequences:
   are fixed by documented chronology (`rebalse_inicio_h`).
 - **Evidence (log Z)** compares experiments with different objectives or priors: E1–E5 in
   `data/experimentos/`.
-  - E4 is the published reference (Δ log Z = +12.4 over E5).
+  - E4 is the published reference (Δ log Z = +12.4 over `E5_caudal_diario`). The next experiment number is E6
+    (`calibration-pipeline.md` §3).
   - Comparing log Z is valid only with the **same data** in the likelihood.
 - **Ensemble.** 100 members drawn from the posterior. Bands are the **predictive** band: ensemble
   spread ⊕ z·σ_j (z = 1.645, 90 %). Expect about 90 % coverage of lab samples. Report the actual
@@ -125,7 +126,7 @@ Solving it:
 - This is the same machinery as regularised image synthesis.
 - Repeat over posterior members to get a range.
 
-Status:
+Status (stage P5 of `calibration-pipeline.md`, diagnostic only until the user decides otherwise, #77):
 - The code is on branch `fuente-inversa` (`riosim/inversa.py`, `scripts/fuente_inversa.py`).
 - `master` holds the result (`data/descarga_reconstruida.json`) and its panel reader
   (`panel/analisis/descarga_reconstruida.py`).

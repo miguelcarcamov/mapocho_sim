@@ -25,6 +25,7 @@ Read next, as the task needs:
 | `docs/agents/architecture.md` | before touching code or data: modules, data flow, pipeline, invariants |
 | `docs/agents/data-updates.md` | when new measurements arrive, or data change in any river reach |
 | `docs/agents/science.md` | before touching the model, calibration, uncertainty, chemistry, the sea or inverse problems |
+| `docs/agents/calibration-pipeline.md` | before any calibration, fit, band rebuild or inverse run: the stages P1–P8, their order, what triggers what, experiment naming |
 | `docs/agents/workflow.md` | issues, bugs, features, prioritisation (knapsack), branches, PRs, forks |
 | `docs/agents/roles/*.md` | the role you were given in a multi-agent setup |
 

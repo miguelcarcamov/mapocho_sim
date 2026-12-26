@@ -21,6 +21,8 @@ How the repository is put together, what feeds what, and which invariants tests 
                                                                                  └─► scripts/mar/ponderar.py → data/mar/campos.json
 ```
 
+The model side of this picture runs as the stages P1–P8 of `calibration-pipeline.md`, which fixes their order and what feeds what.
+
 CI never calibrates and never runs the sea drift. It rebuilds the page from what is committed. So
 every regenerated artefact must be committed together with the change that requires it.
 
