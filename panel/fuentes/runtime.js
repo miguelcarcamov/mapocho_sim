@@ -44,6 +44,15 @@ rotulos('prensa',(r,i)=>({nota:['Se desconoce la hora y si se midió manganeso t
     });
   }
   const todos = () => Object.keys(dibujos).sort((a,b)=>Number(!['v-umb','v-est','t-est'].includes(a))-Number(!['v-umb','v-est','t-est'].includes(b))).forEach(correr);
+  // Un gráfico o tabla que se desplaza de lado tiene que poder recorrerse también con el teclado.
+  function desplazables() {
+    document.querySelectorAll('.lb-scroll,.lb-chart').forEach((el) => {
+      if (el.scrollWidth > el.clientWidth + 1) { if (!el.hasAttribute('tabindex')) { el.tabIndex = 0; el.dataset.desplaza = ''; } }
+      else if ('desplaza' in el.dataset) { el.removeAttribute('tabindex'); delete el.dataset.desplaza; }
+    });
+  }
+  let pendiente = 0;
+  const revisar = () => { clearTimeout(pendiente); pendiente = setTimeout(desplazables, 250); };
 
   window.dash = {
     data: (id) => DATOS[id] ? { status: 'ok', data: presentacion[id] || DATOS[id], refreshing: false, truncated: false }
@@ -62,6 +71,9 @@ rotulos('prensa',(r,i)=>({nota:['Se desconoce la hora y si se midió manganeso t
     clearTimeout(temporizador); temporizador = setTimeout(todos, 180);
   });
   addEventListener('DOMContentLoaded', () => setTimeout(todos, 0));
+  addEventListener('resize', revisar);
+  document.addEventListener('click', revisar);
+  document.addEventListener('DOMContentLoaded', () => new MutationObserver(revisar).observe(document.body, {subtree: true, childList: true}));
   document.addEventListener('toggle', (e) => {if(e.target.tagName==='DETAILS' && e.target.open) todos();},true);
   window.__redibujar = todos;
 })();

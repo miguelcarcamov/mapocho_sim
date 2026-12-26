@@ -127,6 +127,17 @@ class Evento:
         ult = max(int(r["documento"]) for r in filas)
         self.doc_descarga = ult
         self.descargas = [r for r in filas if int(r["documento"]) == ult and r["resumen"] == "0"]
+        if ult == 53 and any("20261223_Balance" in r["archivo"] for r in self.descargas):
+            # La nueva hoja dejó en blanco descargas históricas. Conservamos la serie previa
+            # hasta el fin del balance anterior y el horario explícito de la nota P53.
+            # El resumen de 24 h y el de 14 h se conservan en el CSV sin sumarlos dos veces.
+            self.descargas = [r for r in filas if r["documento"]=="49" and r["resumen"]=="0"]
+            ref = next(r for r in filas if r["documento"]=="53" and r["inicio"]=="2026-12-22T14:00" and r["resumen"]=="1")
+            for a,b,h,q in [("22T14:00","23T11:00",21,0),("23T11:00","23T18:18",7.3,1)]:
+                self.descargas.append(dict(ref,inicio="2026-12-"+a,fin="2026-12-"+b,horas=str(h),
+                    resumen="0",descarga_sf=str(q),descarga_pls=str(q),
+                    comentario=ref["comentario"] if q else "Sin descarga informada en este intervalo."))
+
 
     @_memo
     def _muestras_efluente(self, pu):
@@ -484,9 +495,18 @@ class Evento:
             def por_dia(h0):
                 c = h0 + 0.5
                 return next((v for a, v in dias if a <= c < a + 24), 1.0)
+
+            # Después del cese informado (evento.json → cierre) lo medido cae en días y no en semanas. `cierre_m` es el
+            # nivel del aporte al cese frente a la exponencial de diciembre, y `cierre_tau_h`, su decaimiento desde ahí
+            # (scripts/ajuste_cierre.py). Sin estos parámetros el residual sigue como antes.
+            tc = horas(self.t0, *cfg["cierre"]["desde"].split("T")) if "cierre_tau_h" in p else math.inf
+
+            def cierre(h0):
+                c = h0 + 0.5
+                return 1.0 if c <= tc else np.asarray(p["cierre_m"], float) * np.exp(-(c - tc) / np.asarray(p["cierre_tau_h"], float))
             out.append(dict(nombre="residual", tipo="neutralizada", fuente=cr.pop("fuente"), crudo=cr, estimado=True,
                             comp=self.comp_agua(cr),
-                            q=lambda h0: (1.0 - abajo) * q0 * por_dia(h0) * np.exp(-max(0.0, h0 + 0.5 - tr) / tau) * solape(h0, h0 + 1, tr, H)))
+                            q=lambda h0: (1.0 - abajo) * q0 * por_dia(h0) * cierre(h0) * np.exp(-max(0.0, h0 + 0.5 - tr) / tau) * solape(h0, h0 + 1, tr, H)))
         return out
 
     def serie_descarga(self, p: dict) -> list[dict]:
@@ -627,6 +647,25 @@ class Evento:
                       if t["id"] in self.decaimiento_fondo else t for t in tramos]
         if "fU" in p:      # velocidad sobre Los Almendros, donde hay tiempos de llegada medidos; más abajo, sin cambio
             tramos = [dict(t, f_vel=p["fU"]) if t["id"] in cfg["tramos_fU"] else t for t in tramos]
+        # Ajuste del Mapocho aguas abajo de Los Almendros (scripts/ajuste_abajo.py). Las muestras de la SMA llegan hasta
+        # Los Almendros; más abajo el cauce es otro (agua neutra, río canalizado, aportes urbanos). Dos parámetros
+        # valen solo en esos tramos del Mapocho: velocidad y pérdida de Cu. El caudal de los aportes urbanos no se toca:
+        # con sus valores el del modelo coincide con el aforo de la DGA en Rinconada de Maipú. El Maipo (tramos my-)
+        # tampoco cambia: ahí no hay muestras con hora. Sin ellos, el modelo queda como antes.
+        # La velocidad cambia solo desde el cierre de las bocatomas de riego (`cierre_bocatomas`), cuando el agua que
+        # tomaban los canales sigue por el río. Antes vale la de la calibración, que acierta en los canales del 07-12.
+        # La pérdida de Cu actúa sobre todo el cobre del agua, el natural y el de la descarga (#84): el río no distingue
+        # uno de otro. Con `k_cu_bajo` esa constante reemplaza a las de `decaimiento_fondo` de evento.json, que valen sin
+        # el ajuste: con ellas el cobre de los días del derrame queda muy bajo (prueba F, data/ajuste_abajo_pruebas.json).
+        bajo = lambda t: t["id"] not in cfg["tramos_fU"] and not t["id"].startswith("my-")
+        if "fU_bajo" in p:
+            cierre = cfg.get("cierre_bocatomas")
+            desde = {"f_vel_desde": horas(self.t0, cierre["fecha"], cierre["hora"])} if cierre else {}
+            tramos = [dict(t, f_vel=p["fU_bajo"], **desde) if bajo(t) else t for t in tramos]
+        if "k_cu_bajo" in p:
+            k = p["k_cu_bajo"]
+            tramos = [dict(t, decaimiento=dict(t.get("decaimiento", {}), cu=k),
+                           decaimiento_fondo={**t.get("decaimiento_fondo", {}), "cu": k}) if bajo(t) else t for t in tramos]
         m = dict(nodos={k: v for k, v in nodos.items() if k in usados}, tramos=tramos, aportes=aportes,
                  descarga=dict(nodo=cfg["nodo_descarga"],
                                Q_hid=q_hid, **({"Q_hid_t": qhid_t} if "escala_Q_LA" in p else {}),

@@ -282,3 +282,25 @@ def armar(ev, especies=("mn", "cu", "so4"), excluir=(), carga=True, dga_lab=Fals
             ultimo = max((pc for pc in puntos if "tramo" in pc), key=lambda pc: orden.index(pc["tramo"]))
             hasta = ev.cfg["tramos"][orden.index(ultimo["tramo"])]["a"]
     return Observaciones(puntos, series, hasta)
+
+
+def cobre_decantado(muestras, fraccion=0.5):
+    """¿El cobre de la muestra decantó antes de tomarla? Una lista de (cociente, cociente río abajo, marcada).
+
+    `muestras`: dicts con km, fecha, hora, mn y cu (total, mg/L). En estas aguas ya neutras el cobre viaja casi todo
+    pegado a partículas y cerca de la mitad del manganeso va disuelto, así que el cobre se queda atrás donde el agua se
+    detiene (una compuerta cerrada, un canal sin corriente). La muestra se marca si su cociente Cu/Mn es menor que
+    `fraccion` del de la muestra tomada río abajo ese mismo día a la hora más cercana. En agua que corre eso no puede
+    pasar: aunque el cobre no se perdiera nada, el cociente solo subiría lo que baja el manganeso entre los dos puntos,
+    menos de 1,5 veces en los 35 km que separan a estos canales."""
+    cociente = [m["cu"] / m["mn"] if m.get("cu") and m.get("mn") else None for m in muestras]
+    minutos = lambda m: int(m["hora"][:2]) * 60 + int(m["hora"][3:5])      # noqa: E731
+    out = []
+    for i, m in enumerate(muestras):
+        abajo = [j for j, o in enumerate(muestras) if m.get("hora") and o.get("hora") and o["fecha"] == m["fecha"] and o["km"] > m["km"] and cociente[j]]
+        if cociente[i] is None or not abajo:
+            out.append((cociente[i], None, False))
+            continue
+        r = cociente[min(abajo, key=lambda j: abs(minutos(muestras[j]) - minutos(m)))]
+        out.append((cociente[i], r, cociente[i] < fraccion * r))
+    return out

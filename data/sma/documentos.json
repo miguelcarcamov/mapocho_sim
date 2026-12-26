@@ -443,6 +443,76 @@
    "url": "https://snifa.sma.gob.cl/General/Descargar/2071200009413",
    "archivo": "49_Anexos carta del titular de fecha 22 de diciembre de 2026.zip",
    "sha256": "bb477b8f166cc24f440180f8d1d7f81380a08a75c580b782e8f53f9aa066e51c"
+  },
+  {
+   "n": 50,
+   "nombre": "Solicita calidad de parte interesada Aguas Cordillera S.A.",
+   "tipo": "Presentación-Otros",
+   "fecha": "16-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071400009421",
+   "archivo": "50_Solicita calidad de parte interesada Aguas Cordillera S.A..pdf",
+   "sha256": "",
+   "posicion_snifa_24": 32
+  },
+  {
+   "n": 51,
+   "nombre": "RES 3509 SMA 2026",
+   "tipo": "Resolución-Resuelve solicitud",
+   "fecha": "23-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2073300009422",
+   "archivo": "51_RES 3509 SMA 2026.pdf",
+   "sha256": "ccfcb17fbe13966e3ff542446437156980e849dc61181c8d2bc8ca80d1adc1e4",
+   "posicion_snifa_24": 51
+  },
+  {
+   "n": 52,
+   "nombre": "CARTA ANGLO AMERICAN SUR S.A 23 DE DICIEMBRE DE 2026",
+   "tipo": "Presentación-Reporte Titular",
+   "fecha": "23-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071300009424",
+   "archivo": "52_CARTA ANGLO AMERICAN SUR S.A 23 DE DICIEMBRE DE 2026.pdf",
+   "sha256": "9c454a402e3d6fad21acf73110b765c31aa1a639b99e8557d448154e7115edc7",
+   "posicion_snifa_24": 52
+  },
+  {
+   "n": 53,
+   "nombre": "ANEXOS CARTA ANGLO AMERICAN SUR S.A 23 DE DICIEMBRE DE 2026",
+   "tipo": "Presentación-Otros",
+   "fecha": "23-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071400009425",
+   "archivo": "53_ANEXOS CARTA ANGLO AMERICAN SUR S.A 23 DE DICIEMBRE DE 2026.zip",
+   "sha256": "f0875b58308517ba2607358a326dbc621b4687c74ec4d9bb18a1dc16032bd69f",
+   "posicion_snifa_24": 53
+  },
+  {
+   "n": 54,
+   "nombre": "Constancia de notificación",
+   "tipo": "Notificación-Informa a parte interesada",
+   "fecha": "24-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2070200009423",
+   "archivo": "54_Constancia de notificación.pdf",
+   "sha256": "2ff96b76ea8ed78ee8a78bc9512851fc2899d42a92266b3c89a85da22917d309",
+   "posicion_snifa_24": 54
+  },
+  {
+   "n": 55,
+   "nombre": "CARTA ANGLO AMERICAN SUR S.A. 24 DE DICIEMBRE Complementa presentación de 21 de diciembre de 2026",
+   "tipo": "Presentación-Reporte Titular",
+   "fecha": "24-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071300009426",
+   "archivo": "55_CARTA ANGLO AMERICAN SUR S.A. 24 DE DICIEMBRE Complementa presentación de 21 de diciembre de 2026.pdf",
+   "sha256": "d1ad7c828cca42be75c4a8f46a6aa1615e7bd85de75caa019c74943d2a22b453",
+   "posicion_snifa_24": 55
+  },
+  {
+   "n": 56,
+   "nombre": "CARTA ANGLO AMERICAN SUR S.A 24 DE DICIEMBRE",
+   "tipo": "Presentación-Reporte Titular",
+   "fecha": "24-12-2026",
+   "url": "https://snifa.sma.gob.cl/General/Descargar/2071300009427",
+   "archivo": "56_CARTA ANGLO AMERICAN SUR S.A 24 DE DICIEMBRE.pdf",
+   "sha256": "d1ad7c828cca42be75c4a8f46a6aa1615e7bd85de75caa019c74943d2a22b453",
+   "posicion_snifa_24": 56
   }
  ]
 }

@@ -15,6 +15,9 @@ const filas=Array.from({length:NT},(_,j)=>({hora:horaDe(j)}));
 const times=filas.map(d=>d.hora);
 const paso=fecha=>d3.bisectRight(times,fecha.replace('T',' '))-1;
 const indice=k=>paso(D.pluma[k].t);
+const fueraDeDeriva=hora=>hora.replace('T',' ').slice(0,16)>times[NT-1];
+const ultimoBalance=()=>t('Balance hasta el ','Balance through ','Balanço até ')+fecha(times[NT-1]);
+const ultimoMapa=()=>t('Último mapa marino','Latest marine map','Último mapa marinho');
 
 // --- Campos por especie -------------------------------------------------------------------------
 // Bandas del conjunto calibrado: OpenDrift con corrientes de HYCOM y de Mercator SMOC (las dos dentro del
@@ -141,9 +144,11 @@ function mini(g,k,project,action){
 }
 function resumen(k){
  const j=indice(k),m=j<0||k<llegaMar?null:filas[j];
+ const th=m?capa(j).t_h:null,fin=fueraDeDeriva(D.pluma[k].t);
+ const rotulo=th==null?finMar():(fin?ultimoMapa():t('Mapa','Map','Mapa'))+' · '+fecha(horaDe(th));
  for(const e of [$('#clave-mar'),$('#clave-comparacion')]){
  if(!e)continue;
- e.innerHTML='<div><b>'+title()+(capaSel.q===1?' · mg/L':'')+'</b><div class="ocn-cred">'+credCapa()+'</div></div>'+(m?ley()+'<div><b>'+t('Simulación','Simulation','Simulação')+' · '+t('Mapa','Map','Mapa')+' '+fecha(times[j])+'</b><div class="ocn-cred">'+t('Celdas de 2 km','2 km cells','Células de 2 km')+'</div></div>':'<small>'+espera()+'</small>')+'<button type="button" class="ocn-ir">'+t('Ver toda la costa ↗','View full coast ↗','Ver toda a costa ↗')+'</button>';
+ e.innerHTML='<div><b>'+title()+(capaSel.q===1?' · mg/L':'')+'</b><div class="ocn-cred">'+credCapa()+'</div></div>'+(m?ley()+'<div><b>'+t('Simulación','Simulation','Simulação')+' · '+rotulo+'</b><div class="ocn-cred">'+t('Celdas de 2 km','2 km cells','Células de 2 km')+'</div></div>':'<small>'+espera()+'</small>')+'<button type="button" class="ocn-ir">'+t('Ver toda la costa ↗','View full coast ↗','Ver toda a costa ↗')+'</button>';
  e.querySelector('button').onclick=()=>window.mostrarZona('PAC')
  }
 }
@@ -153,10 +158,10 @@ function tarjeta(el,h){
  el.querySelector('span').firstChild.data=t('Océano Pacífico','Pacific Ocean','Oceano Pacífico');
  const b=row&&fila(j,'mn');
  el.querySelector('strong').innerHTML=b?masa(b.disuelto_t[1]):'—';
- el.querySelector('em').textContent=row?tipo(j)+' · '+t('Mn disuelto, mediana','Dissolved Mn, median','Mn dissolvido, mediana')+' · '+t('nuestra deriva','our drift','nossa deriva'):espera();
+ el.querySelector('em').textContent=row?tipo(j)+' · '+t('Mn disuelto, mediana','Dissolved Mn, median','Mn dissolvido, mediana')+' · '+(fueraDeDeriva(D.bocatoma_horaria[h].t)?ultimoBalance():t('nuestra deriva','our drift','nossa deriva')):espera();
  const spark=el.querySelector('i');
  if(!spark.querySelector('.ocline')){
-  const seq=D.bocatoma_horaria.map(d=>{const j=paso(d.t);return j>=0&&j<NT?BAL('mn').disuelto_t.p50[j]:null});
+  const seq=D.bocatoma_horaria.map(d=>{const j=paso(d.t);return j>=0&&j<NT&&!fueraDeDeriva(d.t)?BAL('mn').disuelto_t.p50[j]:null});
   const scale=d3.scaleLinear([0,d3.max(seq)],[37,2]);
   const g=d3.select(spark).html('').append('svg').attr('viewBox','0 0 320 40').attr('preserveAspectRatio','none');
   g.append('path').attr('d',d3.line().defined(v=>v!=null).x((v,n)=>320*n/R.N).y(scale)(seq)).attr('fill','none').attr('stroke','#963468').attr('stroke-width',2);
@@ -445,6 +450,7 @@ function construir(el){
   const vp=capa(i);
   $('.ocn-hour').textContent=empty?(home?t('El frente aún no llega a Llolleo','The front has not reached Llolleo yet','A frente ainda não chegou a Llolleo'):nulos())
    :vp.t_h==null?t('Nuestra deriva cubre hasta el ','Our drift runs through ','Nossa deriva vai até ')+finMar()+t(' (último forzado disponible)',' (latest forcing available)',' (último forçante disponível)')
+   :home&&fueraDeDeriva(D.pluma[global].t)?ultimoMapa()+' · '+fecha(horaDe(vp.t_h))+' · '+ultimoBalance()
    :t('Mapa cada 3 h','Map every 3 h','Mapa a cada 3 h')+' · '+fecha(new Date(t0Mar+vp.t_h*36e5).toISOString().slice(0,16))+' · '+resol();
   if(home)document.querySelector('#ley-movil-mar .ocn-hour').textContent=$('.ocn-hour').textContent;
   const data=[[t('Llegó al mar','Reached the sea','Chegou ao mar'),b?.entrada_t[1]],[t('Disuelto en el área','Dissolved in the area','Dissolvido na área'),b?.disuelto_t[1]],[t('Removido','Removed','Removido'),b?.removido_t[1]],[t('Salió del área','Left the area','Saiu da área'),b?.salio_t[1]]];

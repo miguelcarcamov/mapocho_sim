@@ -17,9 +17,9 @@ def actualizar(db,E):
  assert v['t']=='2026-12-23T20:44'
  db['dga_lecturas']=[r for r in dga if r['t']>=db['dga_lecturas'][0]['t']]
  db['cortes'][0]['fin_dga']=v['t']
- db['cortes'][0]['corte_fuentes']='2026-12-24'
+ db['cortes'][0]['corte_fuentes']='2026-12-25'
  for j in [2,8]:db['fuentes'][j].update(periodo='01-11-2026 00:14 a 23-12-2026 20:44',registros=len(dga),consultado='2026-12-24')
- db['fuentes'][0].update(consultado='2026-12-24',aporta='Ficha 536. Anexos 45 y 49, mediciones y balance hasta el 22 de diciembre.',registros=49)
+ db['fuentes'][0].update(consultado='2026-12-24',aporta='Ficha 536. Anexos hasta el 23 de diciembre. Los números del panel son identificadores locales estables. Consultar el vínculo de cada documento.',periodo='02-12-2026 a 24-12-2026',registros=56)
  # Los múltiplos de la norma se conservan como tales cuando no se dispone del resultado analítico exacto.
  campos=['fecha','sitio','agua','mn_mg_L','veces_limite_riego','fuente','url']
  db['contraste_mn']=[dict(zip(campos,v)) for v in [

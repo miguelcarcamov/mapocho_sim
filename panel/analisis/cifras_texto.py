@@ -157,6 +157,9 @@ def filas(db: dict, E: dict) -> list[dict]:
     fila("rep_vol_m3", round(vm["volumen_ajustado_m3"], -3), "volumen equivalente con esos factores (redondeado a mil)", "m³")
     fila("residual_q_ls", 1000 * mj["residual_Q"], "caudal inicial del aporte residual desde el 07-12", "L/s")
     fila("residual_tau_h", mj["residual_tau_h"], "constante de tiempo del aporte residual", "h")
+    pc = E["calibracion"]["parametros"]                          # medianas del conjunto (scripts/ajuste_cierre.py)
+    fila("cierre_m", pc["cierre_m"]["p50"], "nivel del aporte residual al cese del 20-12, frente a la exponencial de diciembre", "veces", pc["cierre_m"]["p05"], pc["cierre_m"]["p95"])
+    fila("cierre_tau_h", pc["cierre_tau_h"]["p50"], "horas en que ese aporte cae a un 37 % después del cese", "h", pc["cierre_tau_h"]["p05"], pc["cierre_tau_h"]["p95"])
     # --- Contraste con la conductividad en Los Almendros (horas sin balance)
     for i, c in enumerate(db["contraste_almendros"], 1):
         fila(f"contraste{i}_n", c["lecturas"], f"lecturas de conductividad {c['desde']}–{c['hasta']}")
@@ -244,6 +247,9 @@ def _metodo(db: dict, E: dict, fila, hechas: list[dict]) -> None:
     fila("rep_fk", mj["fK"], "multiplicador de la dispersión, simulación representativa")
     fila("rep_k_mn", mj["k_mn"], "tasa de pérdida del Mn, simulación representativa", "1/h")
     fila("rep_k_cu", mj["k_cu"], "tasa de pérdida del Cu, simulación representativa", "1/h")
+    kc = C["parametros"]["k_cu"]
+    fila("k_cu_med", kc["p50"], "tasa de pérdida del Cu de la calibración, que vale sobre Los Almendros y en el Maipo; mediana y percentiles 5 y 95",
+         "1/h", kc["p05"], kc["p95"])
     fila("rep_fu", mj["fU"], "multiplicador de la velocidad sobre Los Almendros, simulación representativa")
     dq = E["modelo"]["descarga"]
     fila("q_hid_max", max([q for _, q in dq.get("Q_hid_t", [])] or [dq["Q_hid"]]) * dq.get("factor", 1.0),
@@ -269,6 +275,12 @@ def _metodo(db: dict, E: dict, fila, hechas: list[dict]) -> None:
 
     # --- Masa al mar y escenarios de pérdida bajo Junta Molina
     mm = E["mar"]["mn"]
+    des = db["desembocadura"]
+    fila("mar_fondo_ini", des[0]["mn_fondo_mg_L"], "Mn del Maipo en Llolleo sin el derrame, al inicio", "mg/L")
+    fila("mar_fondo_fin", des[-1]["mn_fondo_mg_L"], "Mn del Maipo en Llolleo sin el derrame, al final de la serie", "mg/L")
+    fila("mar_q", db["base_transporte"][0]["q_maipo_m3s"], "caudal medio del modelo en Llolleo durante el evento", "m³/s")
+    fila("mn_mar_cota", mm["kg_mar_sin_perdida"]["p50"] / 1000, "Mn que llegaría al mar si el río no retuviera nada; mediana", "t",
+         mm["kg_mar_sin_perdida"]["p05"] / 1000, mm["kg_mar_sin_perdida"]["p95"] / 1000)
     paso = mm["kg_descargado"]["p50"] - mm["kg_retenido_jm"]["p50"]
     queda = mm["kg_mar"]["p50"] / paso
     fila("mar_frac_jm", 100 * queda, "de la masa que pasa por Junta Molina, la que llega al mar (medianas)", "%")
@@ -281,13 +293,14 @@ def _metodo(db: dict, E: dict, fila, hechas: list[dict]) -> None:
     # se da entre la pérdida más alta que admiten las muestras DGA aguas abajo y ninguna pérdida
     cm = E["mar"]["cu"]
     t_ = lambda q: dict(lo=q["p05"] / 1000, hi=q["p95"] / 1000)   # noqa: E731
-    fila("cu_mar", cm["kg_mar"]["p50"] / 1000, "Cu sobre el nivel inicial acumulado en la desembocadura, con el k_cu de la "
-         "calibración; mediana y percentiles 5 y 95", "t", **t_(cm["kg_mar"]))
-    fila("cu_mar_alto", cm["kg_mar_k_alto"]["p50"] / 1000, "Cu al mar con la pérdida más alta que admiten las muestras DGA "
-         "aguas abajo (#70); mediana y percentiles 5 y 95", "t", **t_(cm["kg_mar_k_alto"]))
+    fila("cu_mar", cm["kg_mar"]["p50"] / 1000, "Cu por encima de lo que el río traería sin el derrame, acumulado en la desembocadura; "
+         "mediana y percentiles 5 y 95", "t", **t_(cm["kg_mar"]))
+    if "kg_mar_k_alto" in cm:      # lo escribe scripts/calibrar.py al recalcular las series
+        fila("cu_mar_alto", cm["kg_mar_k_alto"]["p50"] / 1000, "Cu al mar con la pérdida más alta que admiten las muestras DGA "
+             "aguas abajo (#70); mediana y percentiles 5 y 95", "t", **t_(cm["kg_mar_k_alto"]))
+        fila("cu_k_alto", cm["k_alto"], "pérdida de Cu más alta que admiten las muestras DGA aguas abajo de Junta Molina (#70)", "1/h")
     fila("cu_mar_sin", cm["kg_mar_sin_perdida"]["p50"] / 1000, "Cu al mar sin pérdida en el río (cota superior); mediana y "
          "percentiles 5 y 95", "t", **t_(cm["kg_mar_sin_perdida"]))
-    fila("cu_k_alto", cm["k_alto"], "pérdida de Cu más alta que admiten las muestras DGA aguas abajo de Junta Molina (#70)", "1/h")
     # Las Mercedes: caudal del río en la bocatoma = Los Almendros + Arrayán + Colina + Zanjón
     ap = E["modelo"]["aportes"]
     q_rio = R["q_la_modelo"] + sum(ap[k]["Q"] for k in ("C-ARR", "COL", "ZAN"))
@@ -298,7 +311,8 @@ def _metodo(db: dict, E: dict, fila, hechas: list[dict]) -> None:
     bh = [x for x in db["bocatoma_horaria"] if x["t"] >= "2026-12-19"]
     bm = max(bh, key=lambda x: x["rio_mg_L"])
     fila("merc_max", bm["rio_mg_L"], "Mn simulado en el río frente a la bocatoma de las Mercedes, máximo desde el 19-12", "mg/L")
-    fila("merc_max_dias", (_f(bm["t"]).date() - dt.date(2026, 12, 19)).days, "días desde el cierre del 19-12 hasta ese máximo")
+    fila("merc_max_dia", _dia(bm["t"]), "día de diciembre de ese máximo")
+    fila("merc_max_hora", bm["t"][11:16], "hora de ese máximo")
 
     # --- pH simulado frente al mínimo medido por la DGA en Los Almendros
     lec = [x for x in db["dga_lecturas"] if x["ph"] is not None]

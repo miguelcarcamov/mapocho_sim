@@ -36,6 +36,34 @@ ENTRADAS = ["data/dga_mapocho_alto.csv", "data/dga_mapocho_alto.meta.json", "dat
 BANDERA = {"": 0, "=": 0, "<": 1, ">": 3, "D": 4}    # 2 = marcado por control de calidad
 
 
+def episodios(ev, presets: dict) -> dict:
+    """Los episodios hipotéticos del simulador, con la composición que midió el laboratorio (SMA, ETFA).
+    data/los_bronces.json se escribió cuando solo había prensa y dejaba en cero lo que no se había publicado:
+    el PLS sin neutralizar aparecía sin Mn, Cu ni sulfato. Aquí se reemplaza por la mediana de las muestras del
+    efluente en las fechas del episodio, y el caudal y la duración del PLS, por los del balance del titular."""
+    out = json.loads(json.dumps(presets))
+    for k, tipo, a, b in (("neutralizada", "neutralizada", "2026-11-27", "2026-12-07"),
+                          ("peak", "neutralizada", "2026-12-02", "2026-12-07"),
+                          ("pls", "pls", "2026-12-19", "2026-12-20")):
+        c = ev.cfg["fuentes"][tipo]
+        muestras, claves = ev._muestras_efluente(c["punto"])
+        ks = [q for q in claves if a <= q[0] <= b]
+        cs = [ev.composicion(tipo, horas(ev.t0, *q)) for q in ks]
+        fechas = f"{len(ks)} muestra{'s' if len(ks) != 1 else ''} del {ks[0][0][8:]}-{ks[0][0][5:7]} al {ks[-1][0][8:]}-{ks[-1][0][5:7]}"
+        for e in ("mn", "cu", "ph", "so4"):
+            v = float(np.median([x[e] for x in cs]))
+            out[k][e] = dict(v=round(v, 2) if e == "ph" else float(f"{v:.3g}"), fuente="sma" if e != "so4" else "est",
+                             nota=f"mediana de laboratorio, {fechas}" if e != "so4"
+                             else "estimado con el cociente SO₄/Mn medido en el río")
+        out[k]["desde_h"] = horas(ev.t0, a, "00:00") if k != "neutralizada" else horas(ev.t0, a, "14:00")
+    filas = [d for d in ev.descargas if d["inicio"] >= "2026-12-19T00:00" and d["fin"] <= "2026-12-21T00:00"]
+    hs = sum(float(d["horas"]) for d in filas)
+    q = sum(float(d["horas"]) * float(d.get("descarga_pls") or d["descarga_sf"]) for d in filas) / hs
+    out["pls"]["Q_ls"] = dict(v=round(q), fuente="sma", nota="promedio del balance del titular, 19 y 20 de diciembre")
+    out["pls"]["duracion_h"] = dict(v=round(hs), fuente="sma", nota="del 19-12 a las 00:00 al 21-12 a las 00:00, según el balance")
+    return out
+
+
 def sha(p):
     return hashlib.sha256((RAIZ / p).read_bytes()).hexdigest()
 
@@ -503,8 +531,11 @@ def construir_evento():
     # caudal estimado (no informado) de la simulación representativa, por hora y por fuente
     no_inf = [dict(h=x["inicio_h"], **{k: _f(float(v) * 1000, 4) for k, v in x["partes"].items() if k != "informada"})
               for x in ev.serie_descarga(mejor) if any(k != "informada" and float(v) > 0 for k, v in x["partes"].items())]
-    tr = horas(t0, *cfg["residual"]["desde"].split("T"))
-    vol_res = C["residual_Q"] * C["residual_tau_h"] * (1 - np.exp(-(cfg["horas"] - tr) / C["residual_tau_h"])) * 3600
+    # Volumen del aporte residual de cada miembro, sumado hora a hora con los mismos factores por día y la misma caída tras
+    # el cese que usa la simulación: la exponencial sola deja fuera los factores por día (0,16 a 1,4).
+    n_c = len(C["factor"])
+    q_res = next(x["q"] for x in ev.fuentes_descarga({**{k: np.full(n_c, v) for k, v in cfg["fijos"].items()}, **C}) if x["nombre"] == "residual")
+    vol_res = sum(np.asarray(q_res(h), float) * np.ones(n_c) for h in range(int(cfg["horas"]))) * 3600
     informado = sum((dt_h(r["inicio"], r["fin"])) * float(r["descarga_sf"] or 0) / 1000 * 3600 for r in ev.descargas)
 
     ce = estimar_mn_desde_ce(ev, [pc["punto_sma"] for pc in cfg["puntos_control"] if pc["punto_sma"] != "DGA-LA"] + [cfg["control_yl"]["punto_sma"]])
@@ -591,7 +622,7 @@ def main():
     _, fondos_dga = construir_modelo(cfg, est, meds)
     evento = construir_evento()
     datos = dict(
-        evento=evento, modelo=evento["modelo"], fondos=evento["fondos"], fondos_dga=fondos_dga, presets=cfg["presets"],
+        evento=evento, modelo=evento["modelo"], fondos=evento["fondos"], fondos_dga=fondos_dga, presets=episodios(Evento(RAIZ), cfg["presets"]),
         descarga_por_defecto="evento", nodo_descarga="DESC",
         estaciones=series(meds, est), estaciones_sma=series_sma(Evento(RAIZ)), vida=vida_acuatica(Evento(RAIZ)), umbrales=normas.UMBRALES, parametros=normas.PARAMETROS, medidos=normas.MEDIDOS,
         mapas=json.loads((RAIZ / "data/relieve/mapa_base.json").read_text()),

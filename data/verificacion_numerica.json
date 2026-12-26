@@ -1,0 +1,365 @@
+{
+ "huella": "d0926b887a8e",
+ "horas": 744,
+ "representativo": {
+  "mn_t": 80.6,
+  "cu_t": 136.3
+ },
+ "balance": {
+  "mn": {
+   "vertido_t": 350.0,
+   "al_mar_sin_perdida_t": 342.0,
+   "pct": 97.7
+  },
+  "cu": {
+   "vertido_t": 261.5,
+   "al_mar_sin_perdida_t": 255.3,
+   "pct": 97.7
+  }
+ },
+ "extremos": {
+  "sin_descarga_mn_t": 0.0,
+  "cinco_veces": 5.06
+ },
+ "sensibilidad": [
+  {
+   "parametro": "factor",
+   "nombre": "Descarga informada",
+   "variacion_pct": 20,
+   "mn_menos": -12.5,
+   "mn_mas": 12.6,
+   "cu_menos": -8.2,
+   "cu_mas": 8.2
+  },
+  {
+   "parametro": "residual_Q",
+   "nombre": "Aporte residual",
+   "variacion_pct": 20,
+   "mn_menos": -1.9,
+   "mn_mas": 1.9,
+   "cu_menos": -0.8,
+   "cu_mas": 0.8
+  },
+  {
+   "parametro": "k_mn",
+   "nombre": "Pérdida de Mn",
+   "variacion_pct": 20,
+   "mn_menos": 33.0,
+   "mn_mas": -24.7,
+   "cu_menos": 0.0,
+   "cu_mas": 0.0
+  },
+  {
+   "parametro": "k_cu_bajo",
+   "nombre": "Pérdida de Cu en el Mapocho bajo",
+   "variacion_pct": 20,
+   "mn_menos": 0.0,
+   "mn_mas": 0.0,
+   "cu_menos": 5.3,
+   "cu_mas": -5.0
+  },
+  {
+   "parametro": "fU",
+   "nombre": "Velocidad hasta Los Almendros",
+   "variacion_pct": 20,
+   "mn_menos": -7.4,
+   "mn_mas": 5.3,
+   "cu_menos": -3.6,
+   "cu_mas": 2.4
+  },
+  {
+   "parametro": "fU_bajo",
+   "nombre": "Velocidad del Mapocho bajo",
+   "variacion_pct": 20,
+   "mn_menos": -2.2,
+   "mn_mas": 1.6,
+   "cu_menos": -2.2,
+   "cu_mas": 1.5
+  },
+  {
+   "parametro": "Q_zan",
+   "nombre": "Caudal del Zanjón de la Aguada",
+   "variacion_pct": 20,
+   "mn_menos": -0.3,
+   "mn_mas": 0.3,
+   "cu_menos": -0.1,
+   "cu_mas": 0.1
+  },
+  {
+   "parametro": "escala_Q_LA",
+   "nombre": "Caudal en Los Almendros",
+   "variacion_pct": 10,
+   "mn_menos": -0.7,
+   "mn_mas": 0.7,
+   "cu_menos": -0.3,
+   "cu_mas": 0.2
+  },
+  {
+   "parametro": "cierre_tau_h",
+   "nombre": "Decaimiento tras el cese",
+   "variacion_pct": 20,
+   "mn_menos": -0.2,
+   "mn_mas": 0.2,
+   "cu_menos": -0.1,
+   "cu_mas": 0.1
+  }
+ ],
+ "convergencia": [
+  {
+   "cambio": "celdas de 200 m",
+   "mn_mar_pct": 0.0,
+   "cu_mar_pct": 0.0,
+   "maximo_santiago_pct": 0.01,
+   "maximo_mar_pct": 0.0
+  },
+  {
+   "cambio": "paso de tiempo de la mitad",
+   "mn_mar_pct": 0.0,
+   "cu_mar_pct": 0.0,
+   "maximo_santiago_pct": 0.02,
+   "maximo_mar_pct": 0.0
+  }
+ ],
+ "calibracion": {
+  "mn|SF-VTO": {
+   "n": 39,
+   "sesgo": 0.98,
+   "error": 1.97,
+   "mae": 29.77,
+   "rmse": 50.48
+  },
+  "mn|SF-PMS": {
+   "n": 36,
+   "sesgo": 1.04,
+   "error": 1.86,
+   "mae": 24.78,
+   "rmse": 44.55
+  },
+  "mn|SF-AYL": {
+   "n": 38,
+   "sesgo": 0.99,
+   "error": 1.78,
+   "mae": 24.44,
+   "rmse": 36.7
+  },
+  "mn|RM-LA": {
+   "n": 44,
+   "sesgo": 0.98,
+   "error": 1.66,
+   "mae": 7.48,
+   "rmse": 11.41
+  },
+  "cu|SF-VTO": {
+   "n": 39,
+   "sesgo": 0.81,
+   "error": 2.13,
+   "mae": 31.21,
+   "rmse": 59.92
+  },
+  "cu|SF-PMS": {
+   "n": 36,
+   "sesgo": 0.84,
+   "error": 1.86,
+   "mae": 21.12,
+   "rmse": 37.53
+  },
+  "cu|SF-AYL": {
+   "n": 38,
+   "sesgo": 0.89,
+   "error": 1.62,
+   "mae": 15.76,
+   "rmse": 25.64
+  },
+  "cu|RM-LA": {
+   "n": 44,
+   "sesgo": 0.93,
+   "error": 1.53,
+   "mae": 4.79,
+   "rmse": 8.7
+  },
+  "so4|SF-VTO": {
+   "n": 26,
+   "sesgo": 0.96,
+   "error": 2.05,
+   "mae": 670.81,
+   "rmse": 1186.98
+  },
+  "so4|SF-PMS": {
+   "n": 25,
+   "sesgo": 1.14,
+   "error": 1.87,
+   "mae": 689.94,
+   "rmse": 1224.75
+  },
+  "so4|SF-AYL": {
+   "n": 27,
+   "sesgo": 1.13,
+   "error": 1.7,
+   "mae": 767.65,
+   "rmse": 1097.57
+  },
+  "so4|RM-LA": {
+   "n": 31,
+   "sesgo": 1.17,
+   "error": 1.57,
+   "mae": 224.52,
+   "rmse": 331.28
+  }
+ },
+ "san_enrique": {
+  "filas": [
+   {
+    "fecha": "2026-12-24",
+    "medido": 0.938,
+    "modelo": 1.25
+   },
+   {
+    "fecha": "2026-12-23",
+    "medido": 0.944,
+    "modelo": 1.68
+   },
+   {
+    "fecha": "2026-12-21",
+    "medido": 19.7,
+    "modelo": 18.1
+   },
+   {
+    "fecha": "2026-12-20",
+    "medido": 26.7,
+    "modelo": 42.2
+   },
+   {
+    "fecha": "2026-12-19",
+    "medido": 47.7,
+    "modelo": 35.6
+   },
+   {
+    "fecha": "2026-12-18",
+    "medido": 0.9,
+    "modelo": 1.34
+   },
+   {
+    "fecha": "2026-12-17",
+    "medido": 0.94,
+    "modelo": 1.54
+   },
+   {
+    "fecha": "2026-12-16",
+    "medido": 1.1,
+    "modelo": 1.92
+   },
+   {
+    "fecha": "2026-12-15",
+    "medido": 1.8,
+    "modelo": 3.64
+   },
+   {
+    "fecha": "2026-12-14",
+    "medido": 7.6,
+    "modelo": 5.65
+   },
+   {
+    "fecha": "2026-12-13",
+    "medido": 1.6,
+    "modelo": 2.64
+   },
+   {
+    "fecha": "2026-12-12",
+    "medido": 2.0,
+    "modelo": 2.58
+   },
+   {
+    "fecha": "2026-12-11",
+    "medido": 8.1,
+    "modelo": 2.88
+   },
+   {
+    "fecha": "2026-12-10",
+    "medido": 1.4,
+    "modelo": 1.96
+   },
+   {
+    "fecha": "2026-12-09",
+    "medido": 3.3,
+    "modelo": 2.67
+   },
+   {
+    "fecha": "2026-12-08",
+    "medido": 2.1,
+    "modelo": 1.28
+   },
+   {
+    "fecha": "2026-12-07",
+    "medido": 6.7,
+    "modelo": 6.17
+   },
+   {
+    "fecha": "2026-12-06",
+    "medido": 16.3,
+    "modelo": 24.9
+   },
+   {
+    "fecha": "2026-12-05",
+    "medido": 18.5,
+    "modelo": 23.0
+   },
+   {
+    "fecha": "2026-12-04",
+    "medido": 18.0,
+    "modelo": 24.7
+   },
+   {
+    "fecha": "2026-12-03",
+    "medido": 20.1,
+    "modelo": 16.2
+   },
+   {
+    "fecha": "2026-12-02",
+    "medido": 18.3,
+    "modelo": 10.3
+   },
+   {
+    "fecha": "2026-12-01",
+    "medido": 8.6,
+    "modelo": 6.25
+   },
+   {
+    "fecha": "2026-11-30",
+    "medido": 4.3,
+    "modelo": 2.99
+   },
+   {
+    "fecha": "2026-11-29",
+    "medido": 12.3,
+    "modelo": 3.05
+   },
+   {
+    "fecha": "2026-11-28",
+    "medido": 11.2,
+    "modelo": 1.53
+   },
+   {
+    "fecha": "2026-11-27",
+    "medido": 10.2,
+    "modelo": 2.81
+   },
+   {
+    "fecha": "2026-11-26",
+    "medido": 3.3,
+    "modelo": 2.98
+   },
+   {
+    "fecha": "2026-11-25",
+    "medido": 1.8,
+    "modelo": 19.5
+   }
+  ],
+  "hasta_el_cese": {
+   "n": 26,
+   "sesgo": 0.94,
+   "error": 2.28,
+   "mae": 4.7,
+   "rmse": 6.79
+  }
+ }
+}

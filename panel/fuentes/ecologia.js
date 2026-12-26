@@ -18,7 +18,7 @@ const full=d=>new Date(d+'T00:00Z').toLocaleDateString(lc,{day:'numeric',month:'
 const labName=p=>names()[p]+(['mn','cu','fe'].includes(p)?' total':'');
 const modelTitle=()=>t('Proyección sin nuevas descargas','Projection with no new discharges','Projeção sem novos despejos');
 let projection=false, picked=null;
-const firstSpill='2026-11-25', stop='2026-12-20T23:51', lastDate='2026-12-24';
+const firstSpill='2026-11-25', stop='2026-12-20T23:51', lastDate='2026-12-25';
 function evidence(key){
  const rows=D.mediciones.filter(r=>r.punto===point&&r.param===key&&Number.isFinite(r.valor)).sort((a,b)=>a.t.localeCompare(b.t));
  const pre=rows.filter(r=>r.t<firstSpill),post=rows.filter(r=>r.t>=firstSpill);
@@ -42,7 +42,7 @@ function recovery(){
  b.innerHTML=`<span>${names()[p]}</span><span class="rx-state">${s==='low'?t('Más ácido','More acidic','Mais ácido'):s==='high'?t('Por encima','Above','Acima'):t('En rango','In range','Na faixa')}</span><small>${conc(a.latest.valor,p)} · ${full(dayOf(a.latest))}</small>`;
  }
  const headline=()=>{txt('#titulo-duracion',all);txt('#nota-duracion',namePt(point)+' · '+t('Última muestra de cada parámetro frente a las cuatro muestras del 21 al 24 de noviembre de 2026.','Last sample for each indicator compared with four samples from 21–24 November 2026.','Última amostra de cada parâmetro comparada às quatro amostras de 21 a 24 de novembro de 2026.'))};
- const mode=chem==='mn'?`<div class="rx-mode"><button data-mode="obs" aria-pressed="${!projection}">${t('Mediciones','Measurements','Medições')}</button><button data-mode="proj" aria-pressed="${projection}">${t('Proyección desde el 24 dic 2026','Projection from 24 Dec 2026','Projeção a partir de 24 dez 2026')}</button></div>`:'';
+ const mode=chem==='mn'?`<div class="rx-mode"><button data-mode="obs" aria-pressed="${!projection}">${t('Mediciones','Measurements','Medições')}</button><button data-mode="proj" aria-pressed="${projection}">${t('Proyección desde el 25 dic 2026','Projection from 25 Dec 2026','Projeção a partir de 25 dez 2026')}</button></div>`:'';
  const switchMode=()=>document.querySelectorAll('.rx-mode button').forEach(b=>b.onclick=()=>{projection=b.dataset.mode==='proj';recovery()});
  if(projection){
  projectionView();headline();
@@ -136,7 +136,7 @@ function projectionView(){
  const bname=jm?t('Sin el derrame','Without the spill','Sem o derramamento'):t('Nivel previo','Previous level','Nível anterior');
  const title=t('¿Cómo cambia la calidad del agua?','How does water quality change?','Como muda a qualidade da água?');
  txt('#titulo-duracion',title);
- txt('#nota-duracion',sim?t('La proyección supone que no hay nuevos vertidos desde el 24 de diciembre de 2026 a las 09:00. Para saber si el río se recuperó hacen falta nuevas muestras y estudios de la vida acuática.','The model assumes discharges stopped on 20 December 2026 at 23:51. Recovery requires confirmation from water samples and ecological surveys.','O modelo supõe que os despejos terminaram em 20 de dezembro de 2026 às 23h51. É preciso confirmar a recuperação com amostras e estudos da vida aquática.'):t('Estas son las mediciones disponibles. Para este parámetro no hay una proyección de recuperación.','These are the available measurements. No recovery projection is available for this indicator.','Estas são as medições disponíveis. Não há projeção de recuperação para este parâmetro.'));
+ txt('#nota-duracion',sim?t('La proyección supone que no hay nuevos vertidos desde el 25 de diciembre de 2026 a las 23:00. Para saber si el río se recuperó hacen falta nuevas muestras y estudios de la vida acuática.','The recovery projection assumes no new discharges after 23:00 on 25 December 2026. Recovery requires confirmation from water samples and ecological surveys.','A projeção de recuperação pressupõe que não haja novos despejos após as 23h de 25 de dezembro de 2026. É preciso confirmar a recuperação com amostras e estudos da vida aquática.'):t('Estas son las mediciones disponibles. Para este parámetro no hay una proyección de recuperación.','These are the available measurements. No recovery projection is available for this indicator.','Estas são as medições disponíveis. Não há projeção de recuperação para este parâmetro.'));
  txt('[data-sub="du-meses"]',t('Por fecha','By date','Por data'));
  txt('#curva-detalle',t('Consultar muestras y cálculos','Samples and calculations','Amostras e cálculos'));
  $('#tecnico').hidden=!sim;$('#du-anio').hidden=!jm;
@@ -171,7 +171,7 @@ function projectionView(){
  ${sim?`<div class="rd-scenarios"><b>${jm?t('¿Cuánto manganeso liberan los sedimentos?','How much manganese do sediments release?','Quanto manganês os sedimentos liberam?'):t('Velocidad de descenso','Rate of decline','Velocidade de queda')}</b>
  <div class="rd-cards">${titles.map((a,i)=>`<button data-rsc="${i}"><span>${a}</span><strong></strong></button>`).join('')}</div></div>
  <div class="rd-irrig"></div>`:''}
- <div class="rd-note">${sim?jm?t('Para estimar cómo variaría el manganeso sin el derrame, el modelo usa los registros históricos de Los Almendros, otra estación del Mapocho.','The model estimates seasonal levels without the spill from historical records at Los Almendros, a different station on the Mapocho.','O modelo estima os níveis sem o derramamento com dados históricos de Los Almendros, outra estação do Mapocho.'):t('Se proyectan 90 días a partir del nivel previo de este sitio y del exceso estimado el 24 de diciembre de 2026.','This 90-day projection uses the local baseline and the excess on 24 December 2026.','A projeção de 90 dias usa o nível anterior do local e o excesso em 24 de dezembro de 2026.'):t('Cada punto muestra la última muestra del día. Si eliges una fecha sin datos, se muestra la fecha de muestreo más cercana.','Dots are the last sample of each day. Dates without data snap to the nearest sample.','Cada ponto mostra a última amostra do dia. Datas sem dados levam à amostra mais próxima.')}</div></div>`;
+ <div class="rd-note">${sim?jm?t('Para estimar cómo variaría el manganeso sin el derrame, el modelo usa los registros históricos de Los Almendros, otra estación del Mapocho.','The model estimates seasonal levels without the spill from historical records at Los Almendros, a different station on the Mapocho.','O modelo estima os níveis sem o derramamento com dados históricos de Los Almendros, outra estação do Mapocho.'):t('Se proyectan 90 días a partir del nivel previo de este sitio y del exceso estimado el 25 de diciembre de 2026.','This 90-day projection uses the local baseline and the excess on 25 December 2026.','A projeção de 90 dias usa o nível anterior do local e o excesso em 25 de dezembro de 2026.'):t('Cada punto muestra la última muestra del día. Si eliges una fecha sin datos, se muestra la fecha de muestreo más cercana.','Dots are the last sample of each day. Dates without data snap to the nearest sample.','Cada ponto mostra a última amostra do dia. Datas sem dados levam à amostra mais próxima.')}</div></div>`;
  const graph=$('#rd-plot'),bar=$('#rd-range'),date=$('#rd-date'),month=$('#rd-month');
  function draw(){
  const a=now();
@@ -250,6 +250,14 @@ function icon(q){
  return `<svg aria-hidden="true" viewBox="0 0 64 44" class="eco-icon" style="color:${colors[q.g]}"><path d="${glyph[k]}"/></svg>`
 }
 const groups=()=>({shell:t('Mariscos','Shellfish','Mariscos'),bird:t('Aves','Birds','Aves'),fish:t('Peces','Fish','Peixes'),plant:t('Plantas','Plants','Plantas'),algae:t('Algas','Algae','Algas'),insect:t('Insectos','Insects','Insetos'),invert:t('Otros invertebrados','Other invertebrates','Outros invertebrados'),amph:t('Anfibios','Amphibians','Anfíbios'),reptile:t('Reptiles','Reptiles','Répteis'),mammal:t('Mamíferos','Mammals','Mamíferos')});
+// Casos publicados sobre el grupo de esta especie (pestaña «Registros documentados»). Son del grupo, no de la especie:
+// la ficha lo dice así para no atribuir a esta especie un caso que la fuente no identificó.
+function documentados(q){
+ const g=({fish:'peces',bird:'aves',mammal:'mamiferos',amphibian:'anfibios',reptile:'reptiles',plant:'flora',algae:'flora',insect:'invertebrados',crustacean:'invertebrados',shell:'invertebrados'})[q.g];
+ const n=g&&window.Registros?window.Registros.cuenta(g):0;
+ if(!n)return '';
+ return `<p class="ec-doc"><button type="button" class="ec-link" data-registros="${g}">${t(n===1?'Hay 1 caso publicado sobre este grupo':'Hay '+n+' casos publicados sobre este grupo','There '+(n===1?'is 1 published case':'are '+n+' published cases')+' on this group',n===1?'Há 1 caso publicado sobre este grupo':'Há '+n+' casos publicados sobre este grupo')} →</button> ${t('Son registros del grupo y no prueban daño en esta especie.','They concern the group and do not prove harm to this species.','São registros do grupo e não provam dano a esta espécie.')}</p>`;
+}
 function pathway(q){
  if(chem!=='mn'){
    if(q.g==='shell')return t('Para saber si hubo cambios en los mariscos hay que comparar su crecimiento y supervivencia con los de otra zona costera.','Compare shellfish growth and survival with another coastal site.','Compare o crescimento e a sobrevivência dos mariscos com outra área costeira.')
@@ -289,7 +297,7 @@ water.push(Array.from({length:1+(end-seaStart)/hr},(_,h)=>seaLookup.get(seaStart
 const offshore=(p,h,k)=>{
  const z=Rutas.params(k,0);
  if(h<z.lag||p==='ph')return null;
- return Math.max(0,window.aguaRio(p,h-z.lag,216.72)-window.aguaRio(p,0,216.72))*z.f
+ return Math.max(0,window.aguaRio(p,h-z.lag,216.72)-window.aguaFondo(p,h-z.lag,216.72))*z.f
 };
 const coastPanel=document.createElement('div');coastPanel.id='coast-info';coastPanel.hidden=true;coastPanel.setAttribute('translate','no');
 $('#explore .primer-panel').after(coastPanel);
@@ -297,7 +305,7 @@ function previewCoast(p,h){
  if(!window.coastMode||p==='mn'){coastPanel.hidden=true;coastPanel.replaceChildren();return}
  coastPanel.hidden=false;
  const pH=p==='ph',river=window.aguaRio(p,h,216.72);
- coastPanel.innerHTML=`<strong>${names()[p]} · Llolleo</strong><span>${t('Maipo antes de la mezcla','River before mixing','Rio antes da mistura')}<b>${conc(river,p)}</b></span>${pH?'':[1,5,10,20].map(k=>`<span>${k} km · +${n(Rutas.params(k,0).lag,1)} h<b>${conc(offshore(p,h,k),p)}</b></span>`).join('')}<small>${pH?t('No hay mediciones de pH en Llolleo ni en el mar.','There are no pH measurements at Llolleo or at sea.','Não há medições de pH em Llolleo nem no mar.'):t('Escenario de mezcla en el mar a la hora elegida. Las distancias muestran el aporte adicional del río sobre su nivel inicial. Se suponen una corriente de 0,15 m/s y 5 m de profundidad. Sin dirección ni ubicación de playas.','Mixing scenario at the selected time. Values offshore show the additional river contribution above its initial level, with a current of 0.15 m/s and 5 m depth. No direction or beach locations.','Cenário de mistura na hora selecionada. Mostra o aporte adicional acima do nível inicial do rio, com corrente de 0,15 m/s e 5 m de profundidade. Sem direção ou localização de praias.')}</small>`;
+ coastPanel.innerHTML=`<strong>${names()[p]} · Llolleo</strong><span>${t('Maipo antes de la mezcla','River before mixing','Rio antes da mistura')}<b>${conc(river,p)}</b></span>${pH?'':[1,5,10,20].map(k=>`<span>${k} km · +${n(Rutas.params(k,0).lag,1)} h<b>${conc(offshore(p,h,k),p)}</b></span>`).join('')}<small>${pH?t('No hay mediciones de pH en Llolleo ni en el mar.','There are no pH measurements at Llolleo or at sea.','Não há medições de pH em Llolleo nem no mar.'):t('Escenario de mezcla en el mar a la hora elegida. Las distancias muestran el aporte del derrame, por encima de lo que el río traería sin él. Se suponen una corriente de 0,15 m/s y 5 m de profundidad. Sin dirección ni ubicación de playas.','Mixing scenario at the selected time. Values offshore show the contribution of the spill, above what the river would carry without it, with a current of 0.15 m/s and 5 m depth. No direction or beach locations.','Cenário de mistura na hora selecionada. Mostra o aporte do derramamento, acima do que o rio traria sem ele, com corrente de 0,15 m/s e 5 m de profundidade. Sem direção ou localização de praias.')}</small>`;
 }
 
 
@@ -371,7 +379,8 @@ const rank=q=>['Trichomycterus areolatus','Ardea alba','Salix humboldtiana','Ach
 taxa.sort((a,b)=>rank(a)-rank(b)||(a.c||a.n).localeCompare(b.c||b.n,'es'));
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const match=(q,z)=>z==='L'?!!q.locality:z==='W'?q.s.includes('marsh'):z==='A'||(z==='X'?q.z.includes('R')&&q.z.length>1:q.z.includes(z));
-const number=v=>n(v,v<.01?6:3);
+// Tres cifras significativas, para que un máximo simulado no parezca más preciso de lo que es.
+const number=v=>v?n(+v.toPrecision(3),v<.01?6:3):n(0,0);
 const fraction=D.fraccion_disuelta.find(x=>x.metal==='Manganeso'&&x.punto.includes('RM-LA'));
 const acute=7.98;
 function sitesFor(v,st){
@@ -478,7 +487,7 @@ function profile(q,st){
  }).join('');
  const note=q.s.includes('bay')?t('Registro del sector de San Antonio, sin ubicación en una playa específica.','San Antonio area record, not tied to a specific beach.','Registro da região de San Antonio, sem uma praia específica.'):q.z.includes('R')&&!q.p.length?t('El registro del Mapocho no identifica una de las nueve estaciones.','The Mapocho record is not tied to one of the nine sites.','O registro no Mapocho não indica uma das nove estações.'):'';
  return `<div class="ec-profile" style="--accent:${colors[q.g]}"><div class="ec-info"><div class="ec-title">${icon(q)}<div><strong>${q.c||q.n}</strong><em>${q.c?q.n:groups()[q.g]}${q.order?' · '+q.order:''}</em></div></div>
- ${verdict(q,cols)}<p>${pathway(q)}</p><div class="ec-refs">${q.s.map(s=>link(refs[s])).join(' ')+(q.n==='Perumytilus purpuratus'?link(pubs[4]):'')}</div></div>
+ ${verdict(q,cols)}<p>${pathway(q)}</p>${window.Registros?.ficha(q.n)||''}${documentados(q)}<div class="ec-refs">${q.s.map(s=>link(refs[s])).join(' ')+(q.n==='Perumytilus purpuratus'?link(pubs[4]):'')}</div></div>
  <div class="ec-water"><b>${chem==='ph'?t('pH mínimo y máximo medidos','Measured pH minimum and maximum','pH mínimo e máximo medidos'):(cols[0]?.idx===10&&chem==='mn'?t('Manganeso disuelto','Dissolved manganese','Manganês dissolvido'):labName(chem))+' · '+t('máximo horario simulado','modeled hourly peak','máximo horário simulado')}</b>
  ${lines||(chem==='ph'?'<div class="ec-loc"><b>—</b></div>':'')}<small>${note} ${cols.some(o=>o.idx===9)?t('La cifra corresponde al río antes de mezclarse con el mar.','The Maipo freshwater inflow is a reference for the wetland.','No estuário, usa-se como referência o fluxo de água doce do Maipo.'):''} ${q.locality?t('Sin estimación local para Las Cruces.','No site estimate for Las Cruces.','Sem estimativa local para Las Cruces.'):cols.some(o=>o.idx===10)&&chem==='mn'?t('Es el máximo de la zona marina, sin asignarlo a una playa.','This is the marine area peak, not a beach value.','É o máximo de toda a área marinha, sem atribuição a uma praia.'):''}</small></div></div>${allPeaks(chosenPeak(cols))}`
 }
@@ -496,7 +505,7 @@ function gallery(id,mode){
  <label>${t('Ambiente','Habitat','Ambiente')}<select class="ec-area">${regions.map(k=>opt(k,opts[k],st.zone)).join('')}</select></label>
  <label class="ec-site-wrap">${t('Punto','Site','Local')}<select class="ec-site">${opt('',t('Todo el Mapocho','Entire Mapocho','Todo o Mapocho'),st.site)}${stations.map((s,i)=>opt(i+1,s.name,st.site)).join('')}</select></label>
 
- <label class="ec-search">${t('Buscar','Search','Buscar')}<input type="search" placeholder="${t('Nombre común o científico','Common or scientific name','Nome comum ou científico')}"></label>
+ <label class="ec-search">${t('Buscar','Search','Buscar')}<input type="search" placeholder="${t('Nombre o especie','Name or species','Nome ou espécie')}"></label>
  <button class="ec-link ec-csv" type="button">↓ CSV</button></div>
  <div class="ec-groups"></div><div class="ec-summary"></div><div class="ec-detail"></div>
  <div class="bi-grid ec-grid"></div><div class="ec-pages"></div>`;
@@ -515,7 +524,7 @@ const riverFilter=st.zone==='R'||st.zone==='X';at('site-wrap').hidden=!riverFilt
   const pageCount=Math.max(1,Math.ceil(rows.length/take));st.page=Math.min(pageCount-1,st.page);
   const show=rows.slice(take*st.page,take*(st.page+1));
   const q=show.find(q=>q.n===st.selected)||show[0];st.selected=q?.n||'';
-  at('summary').innerHTML=q?`<span>${t('Cada ficha muestra el máximo simulado en el agua entre el 24 de noviembre y el 24 de diciembre de 2026. En el pH se muestran los extremos que midió la DGA en Los Almendros. Para confirmar daño se necesitan observaciones en terreno.','Cards show simulated water peaks from November 24 to December 24, 2026. For pH they show the extremes measured by the DGA at Los Almendros. Confirming harm requires field observations.','Cada ficha mostra o máximo simulado na água de 24 de novembro a 24 de dezembro de 2026. Para o pH mostra os extremos medidos pela DGA em Los Almendros. Para confirmar danos é preciso observar em campo.')}</span>`:`<span>${t('No hay registros para esta combinación.','No matching records.','Sem registros para esta combinação.')}</span>`;
+  at('summary').innerHTML=q?`<span>${t('Cada ficha muestra el máximo simulado en el agua entre el 24 de noviembre y el 25 de diciembre de 2026. En el pH se muestran los extremos que midió la DGA en Los Almendros. Para confirmar daño se necesitan observaciones en terreno.','Cards show simulated water peaks from November 24 to December 25, 2026. For pH they show the extremes measured by the DGA at Los Almendros. Confirming harm requires field observations.','Cada ficha mostra o máximo simulado na água de 24 de novembro a 25 de dezembro de 2026. Para o pH mostra os extremos medidos pela DGA em Los Almendros. Para confirmar danos é preciso observar em campo.')}</span>`:`<span>${t('No hay registros para esta combinación.','No matching records.','Sem registros para esta combinação.')}</span>`;
   at('detail').innerHTML=q?profile(q,st):'';
   at('grid').innerHTML=show.map(v=>{
    const valid=sitesFor(v,st);
@@ -530,11 +539,11 @@ const riverFilter=st.zone==='R'||st.zone==='X';at('site-wrap').hidden=!riverFilt
   at('pages').innerHTML=rows.length?`<span>${t('Registros','Records','Registros')} ${st.page*take+1}–${st.page*take+show.length} / ${rows.length}</span><span>${names()[chem]} · ${chem!=='mn'&&st.zone==='C'?(chem==='ph'?t('sin modelo marino','no marine model','sem modelo marinho'):t('mezcla a 5 km','mixing at 5 km','mistura a 5 km')):chem==='ph'?t('mín. y máx.','min. and max.','mín. e máx.'):st.zone==='L'?t('sin serie local','no site data','sem série local'):st.zone==='C'?t('disuelto','dissolved','dissolvido'):chem==='so4'?'SO₄':'total'}${chem==='ph'||st.zone==='L'?'':' · '+t('máximo horario','hourly peak','máximo horário')}</span><div><button type="button" data-dir="-1" ${st.page===0?'disabled':''}>← ${t('Anterior','Previous','Anterior')}</button> <button type="button" data-dir="1" ${st.page+1===pageCount?'disabled':''}>${t('Siguiente','Next','Próximo')} →</button></div>`:'';
   at('csv').disabled=!rows.length;
   at('csv').onclick=()=>{
-   const csv=[['nombre_local','taxon','grupo','zonas_R_Mapocho_E_humedal_C_costa','punto_de_referencia','parametro',chem==='ph'?'maximo_medido':'maximo_simulado','unidad','hora_maximo_Chile','pH_minimo','hora_minimo_Chile',chem==='ph'?'evaluacion':'evaluacion_simulada','motivo','efecto_observado','referencias'],...rows.flatMap(v=>(sitesFor(v,st).length?sitesFor(v,st):[-1]).map(i=>{
+   const cols=['nombre_local','taxon','grupo','zonas_R_Mapocho_E_humedal_C_costa','punto_de_referencia','parametro',chem==='ph'?'maximo_medido':'maximo_simulado','unidad','hora_maximo_Chile','pH_minimo','hora_minimo_Chile',chem==='ph'?'evaluacion':'evaluacion_simulada','motivo','efecto_observado','referencias'],filas=[...rows.flatMap(v=>(sitesFor(v,st).length?sitesFor(v,st):[-1]).map(i=>{
     const a=i<0?null:peakAt(i),ev=waterEvidence(v,a);
     return [v.c,v.n,gs[v.g],v.z,i<0?'':place(i),chem==='mn'&&i===10?'mn_dis':chem,a?.max??'',unit(chem).trim(),a?new Date(a.maxAt).toISOString().slice(0,16):'',chem==='ph'&&a?a.min:'',chem==='ph'&&a?new Date(a.minAt).toISOString().slice(0,16):'',ev.label,ev.short+' · '+ev.reason,'Sin confirmar',v.s.map(s=>refs[s][1]).join(' | ')]
-   }))].map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(';')).join('\r\n');
-   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='Mapocho-'+chem+'-'+st.zone+'-max.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+   }))];
+   window.bajarCSV('especies_'+(plant?'plantas':local?'rio':'costa')+'_'+chem+'_'+st.zone+'_maximos',filas.map(r=>Object.fromEntries(r.map((x,i)=>[cols[i],x]))),cols)
   };
  }
  const update=(values)=>{Object.assign(st,{page:0},values);paint()};
@@ -620,7 +629,7 @@ function references(){
  <p>${t('Con una dureza supuesta de 123 mg/L de CaCO₃, se usan referencias exploratorias de corto plazo para los metales disueltos. Para manganeso se usan 7,98 mg/L y para cobre, 0,960 × exp(0,9422 × ln(123) − 1,700) / 1000 mg/L. El pH se compara con 6,5–9. El sulfato se contrasta con 150 mg/L en MP-1 y 380 mg/L en MP-2. Estas comparaciones con máximos no evalúan cumplimiento normativo ni predicen mortalidad.','Exploratory dissolved metal benchmarks assume hardness of 123 mg/L as CaCO₃. Mn uses 7.98 mg/L and Cu uses 0.960 × exp(0.9422 × ln(123) − 1.700) / 1000 mg/L. The pH range is 6.5–9. Sulfate is compared with 150 mg/L in MP-1 and 380 mg/L in MP-2. Peaks cannot determine compliance or predict deaths.','Com dureza suposta de 123 mg/L de CaCO₃, usamos referências de curto prazo de 7,98 mg/L para Mn dissolvido e 0,960 × exp(0,9422 × ln(123) − 1,700) / 1000 mg/L para Cu dissolvido. A faixa de pH é de 6,5 a 9. Para sulfato usamos 150 mg/L em MP-1 e 380 mg/L em MP-2. Picos não determinam conformidade legal nem mortalidade.')} ${[['Mn · CCME','https://ccme.ca/en/res/2019-manganese-cwqg-scd-1601-en.pdf'],['Cu · Alaska DEC','https://dec.alaska.gov/media/16255/sonafrank-copper-and-aquatic-life-criteria.pdf#page=5'],['pH · EPA','https://www.epa.gov/sites/default/files/2018-10/documents/quality-criteria-water-1986.pdf#page=233'],['SO₄ · D.S. 53','https://www.bcn.cl/leychile/Navegar?idNorma=1063954&idParte=0']].map(link).join(' · ')}</p>
 
 
- <p>${t('Se usan los valores disponibles hasta el 24 de diciembre a las 09:00. Para el humedal se informa el Maipo antes de la mezcla y para la costa el máximo espacial horario de manganeso disuelto de OpenDrift. Son referencias regionales en fracciones distintas. Las Cruces se muestra como contexto geográfico. Las fichas no calculan dosis, mortalidad ni riesgo alimentario.','Available values to December 24 at 09:00 are used. The wetland proxy is freshwater inflow. The sea reference is the hourly spatial maximum of dissolved manganese from OpenDrift. Different fractions must be kept separate. Las Cruces is context only. No dose, mortality or food risk is calculated.','Usamos os valores disponíveis até 23 de dezembro às 06h. Para o estuário usamos água doce antes da mistura. Para a costa usamos o máximo espacial horário de manganês dissolvido do OpenDrift. São frações distintas. Las Cruces é apenas contexto. Não calculamos dose, mortalidade ou risco alimentar.')}</p>
+ <p>${t('El río se simula hasta el 25 de diciembre a las 23:00. El último mapa marino corresponde al 23 a las 08:00. Para el humedal se informa el Maipo antes de la mezcla y para la costa el máximo espacial horario de manganeso disuelto de OpenDrift. Son referencias regionales en fracciones distintas. Las Cruces se muestra como contexto geográfico. Las fichas no calculan dosis, mortalidad ni riesgo alimentario.','The river runs through December 25 at 23:00. The last marine map is for December 23 at 08:00. The wetland proxy is freshwater inflow. The sea reference is the hourly spatial maximum of dissolved manganese from OpenDrift. Different fractions must be kept separate. Las Cruces is context only. No dose, mortality or food risk is calculated.','O rio é simulado até 25 de dezembro às 23h. O último mapa marinho é de 23 de dezembro às 08h. Para o estuário usamos água doce antes da mistura. Para a costa usamos o máximo espacial horário de manganês dissolvido do OpenDrift. São frações distintas. Las Cruces é apenas contexto. Não calculamos dose, mortalidade ou risco alimentar.')}</p>
 
  <p>${t('Para cobre a 96 h se compara el intervalo estimado de cobre disuelto (2,08 % a 82,3 % del total, según 15 pares de Junta Molina) con ensayos de mortalidad de la misma especie. La química del agua y la forma de exposición difieren. El color expresa el resultado de la comparación y no la probabilidad de muerte.','The 96-hour copper screening uses dissolved fractions (2.08% to 82.3% from 15 pairs at Junta Molina) and same-species mortality tests. Water chemistry and exposure differ. Colors do not indicate mortality probabilities.','A comparação de cobre em 96 h usa frações dissolvidas de 2,08% a 82,3% com 15 pares de Junta Molina e ensaios da mesma espécie. As condições diferem. A cor não representa a probabilidade de morte.')} ${Object.values(cuStudies).map(([,name,url])=>'<a target="_blank" rel="noopener" href="'+url+'">'+name+' ↗</a>').join(' · ')}</p>
  <p>${t('En los ensayos se contrasta además la duración publicada con la mayor media de igual duración de manganeso disuelto en la serie local desde el 25 de noviembre. Se integran por trapecios muestras consecutivas, medidas o estimadas, con una separación máxima de 36 horas. Es un criterio exploratorio que evita completar vacíos prolongados. Cada ventana comienza en una hora entera.','A separate exploratory comparison uses dissolved manganese from November 25, averaging over each test duration by trapezoids between samples up to 36 hours apart, with hourly starts. Measured and estimated fractions are included.','Outra análise exploratória integra o manganês dissolvido desde 25 de novembro por trapézios entre amostras medidas ou estimadas com intervalos de até 36 horas, por períodos iguais aos dos ensaios e início a cada hora.')}</p>`;
@@ -644,7 +653,7 @@ const inMap=$('#mapa-rio .chemrow');
 $('#red-comparar h3').setAttribute('translate','no');
 $('#red-comparar h3+p').setAttribute('translate','no');
 $('#red-comparar .lb-pie').setAttribute('translate','no');
-let lastPos=[0,715,'mn','todo'];
+let lastPos=[0,window.__DATOS.pluma.length-1,'mn','todo'];
 window.compararRio=(km,h,par,vista)=>{
  lastPos=[km,h,par,vista];previewCoast(par,h);
  inMap.querySelectorAll('[data-chem]').forEach(b=>{
@@ -710,5 +719,6 @@ function render(){
  gallery('biodiversidad','river');gallery('bio-mar','sea');gallery('bio-plantas','plants');agro();recovery();references();lab();
  window.actualizarMetodo({chem,labName,n,t,full,offshore,cuRef,acute});
 }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-registros]');if(b&&window.Registros)window.Registros.abrir(b.dataset.registros)});
 lang.addEventListener('change',render);render();
 })();

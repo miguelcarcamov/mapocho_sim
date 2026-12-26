@@ -2,7 +2,7 @@
 # Antes se mezclaban los valores de ambos puntos a la misma hora. Así, cuando el frente llegaba a Colina, el tramo hasta el
 # Maipo ya aparecía contaminado, aunque el agua tarda más de 10 horas en recorrerlo.
 # Ahora cada lugar usa el valor que tuvo aguas arriba cuando esa agua pasó por ahí y el que tendrá aguas abajo cuando llegue.
-# El tiempo de viaje entre puntos sale de la propia simulación (mitad del alza del primer frente).
+# El tiempo de viaje entre puntos sale de la propia simulación (mitad del alza del primer pulso).
 import math
 
 TRAMOS = [('SF-VTO', .8), ('SF-PMS', 10.44), ('SF-AYL', 22.94), ('RM-LA', 29.39), ('NIL', 34.19), ('DGA-LA', 35.57), ('C-ARR', 39.75),
@@ -13,11 +13,12 @@ def preparar(bandas, inicio, derrame_h=0):
     derrame_h es la hora del primer rebalse: hasta entonces todo el río está en su nivel previo."""
     viaje = []
     for punto, km in TRAMOS:
-        s = bandas[punto]['mn']['mejor']
-        i = next(k for k, v in enumerate(s) if v > 1.05 * s[0])
-        cima = s[i + 10]                              # valor constante después del primer frente
-        u = s[0] + .5 * (cima - s[0])
-        j = next(k for k in range(i, i + 12) if s[k] > u)
+        # Llegada del primer pulso: hora en que el exceso sobre el río sin descarga alcanza la mitad de su primer máximo.
+        # Se mide contra `fondo` porque el nivel previo también sube unas centésimas con el caudal de cada hora, y buscar
+        # un alza de 5 % sobre la primera hora confundía ese cambio con la llegada del derrame.
+        s = [m - f for m, f in zip(bandas[punto]['mn']['mejor'], bandas[punto]['mn']['fondo'])]
+        u = .5 * max(s[:int(derrame_h) + 48])
+        j = next(k for k in range(1, len(s)) if s[k] > u)
         viaje.append(dict(punto=punto, km=km, llegada_h=round(j - 1 + (u - s[j - 1]) / (s[j] - s[j - 1]), 3)))
     t0 = viaje[0]['llegada_h']
     for r in viaje:
@@ -25,9 +26,10 @@ def preparar(bandas, inicio, derrame_h=0):
         r['horas'] = round(r['llegada_h'] - t0, 3)
         r['derrame_h'] = round(derrame_h, 3)
     assert all(a['horas'] < b['horas'] for a, b in zip(viaje, viaje[1:]))
-    # mediana y rango probable (p05–p95, con el error del modelo) de los parámetros simulados que muestra el mapa (#85)
-    series = [dict(serie=q, punto=p, inicio=inicio, paso_h=1, **{par: bandas[p][par][q] for par in ('mn', 'cu', 'so4')})
-              for q in ('mejor', 'p05', 'p95') for p, _ in TRAMOS]
+    # mediana y rango probable (p05–p95, con el error del modelo) de los parámetros simulados que muestra el mapa (#85),
+    # y el manganeso del río sin la descarga (fondo)
+    series = [dict(serie=q, punto=p, inicio=inicio, paso_h=1, **{par: bandas[p][par][q] for par in (('mn',) if q == 'fondo' else ('mn', 'cu', 'so4'))})
+              for q in ('mejor', 'p05', 'p95', 'fondo') for p, _ in TRAMOS]
     return viaje, series
 
 def en_rio(db, km, h, serie='mejor'):

@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 const D=window.__DATOS,B=D.bocatoma_horaria,M=D.desembocadura,P=D.base_transporte[0];
-const b=B.map(r=>r.rio_mg_L),m=M.map(r=>Math.max(0,r.mn_mejor_mg_L-M[0].mn_mejor_mg_L));
+const b=B.map(r=>r.rio_mg_L),m=M.map(r=>Math.max(0,r.mn_mejor_mg_L-r.mn_fondo_mg_L)),be=B.map(r=>Math.max(0,r.rio_mg_L-r.fondo_mg_L));
 const ini=B.findIndex(r=>r.t===P.fecha_cierre+'T00:00'),fin=ini+24,N=B.length-1;
 // caudal de referencia de Las Mercedes: la cifra merc_q de la tabla «resumen» (panel/analisis/cifras_texto.py)
 const sol={km:21,v:1,q:D.resumen.find(r=>r.id==='merc_q').valor,cierre:ini,mar:5,mezcla:0};
@@ -35,7 +35,7 @@ const pico=3.6*alta*P.q_maipo_m3s;
 for(const r of D.supuestos_costa)r.flujo_pico_kg_h=num(pico);
 for(const r of D.oceano_resumen)if(r.id==='flujo')r.valor=num(pico);
 const acumulado=[0];
-for(let i=1;i<=N;i++)acumulado[i]=acumulado[i-1]+3.6*(Math.max(b[i-1]-b[0],0)+Math.max(b[i]-b[0],0))/2;
+for(let i=1;i<=N;i++)acumulado[i]=acumulado[i-1]+3.6*(be[i-1]+be[i])/2;
 const masa=(h,cut=sol.cierre)=>sol.q*acumulado[Math.min(h,cut)];
 const canalKm=[0,5,15,21,28,50,75,100],marKm=[1,2,5,10];
 function calcular(){

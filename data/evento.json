@@ -1,7 +1,7 @@
 {
  "_nota": "Modelo del evento real con los datos entregados por el titular a la SMA (SNIFA, medida provisional MP-016-2026). Todo lo que no viene de esos datos está marcado como supuesto.",
  "t0": "2026-11-24T14:00",
- "horas": 715,
+ "horas": 753,
  "dx": 400,
  "salida_min": 30,
  "sinuosidad": 1.25,
@@ -15,12 +15,33 @@
   "nota": "El pH se calcula con la acidez de Al, Fe(III) y Cu(II) según el pH y con el HSO₄⁻ (riosim/quimica.py, #31). El Cu se transporta; el Al y el Fe se siguen con el SO₄ sobre el fondo, que no se pierde, con sus razones a ΔSO₄ en SF-VTO (los efluentes no informan Al ni SO₄). log10_pco2_atm queda solo para las fuentes sin pares de pH y alcalinidad: las demás usan el suyo (Evento.pco2_fuente)."
  },
  "otros_metales": {
-  "candidatos": ["zn", "cd", "ni", "as", "mo", "pb", "al", "fe"],
-  "simulables": ["zn", "cd", "ni", "as", "mo", "pb"],
+  "candidatos": [
+   "zn",
+   "cd",
+   "ni",
+   "as",
+   "mo",
+   "pb",
+   "al",
+   "fe"
+  ],
+  "simulables": [
+   "zn",
+   "cd",
+   "ni",
+   "as",
+   "mo",
+   "pb"
+  ],
   "base": "mn",
   "factor_fondo": 5.0,
   "punto": "SF-VTO",
-  "puntos": ["SF-VTO", "SF-PMS", "SF-AYL", "RM-LA"],
+  "puntos": [
+   "SF-VTO",
+   "SF-PMS",
+   "SF-AYL",
+   "RM-LA"
+  ],
   "desde": "2026-11-25",
   "aporte_fondo": "sf",
   "min_muestras": 8,
@@ -253,7 +274,7 @@
     "so4": 20.5
    },
    "nota": "sin punto SMA: mediana DGA nov–feb 2016–2025 (estación 05720001)",
-  "dga_pco2": "05720001"
+   "dga_pco2": "05720001"
   },
   "arr": {
    "nodo": "C-ARR",
@@ -265,7 +286,7 @@
     "so4": 79.6
    },
    "nota": "mediana DGA nov–feb 2016–2025 (estación 05722001)",
-  "dga_pco2": "05722001"
+   "dga_pco2": "05722001"
   },
   "col": {
    "nodo": "COL",
@@ -324,6 +345,10 @@
   {
    "desde": "2026-12-18T22:00",
    "hasta": "2026-12-21T00:00"
+  },
+  {
+   "desde": "2026-12-23T11:00",
+   "hasta": "2026-12-23T18:18"
   }
  ],
  "rebalse": {
@@ -457,6 +482,11 @@
   }
  ],
  "nota_pls": "En los intervalos de PLS, el agua neutralizada es la descarga total al río menos la columna «Descarga PLS» del balance del titular (hoja «Destino PLS y Neutralizada», desde el reporte del 19-12): 451 − 381 = 70 L/s del 19-12 18:00 al 20-12 14:00 (35.968 m³ de PLS y 5.040 m³ neutralizados, como en sus volúmenes) y 175 − 130 = 45 L/s del 20-12 14:00 a las 00:00 del 21-12. Si el titular no informa esa columna, todo el intervalo es PLS. Minería Transparente hace la misma lectura (github.com/estepaLabs/mineriatransparente, descargas.csv).",
+ "cierre_bocatomas": {
+  "fecha": "2026-12-19",
+  "hora": "00:00",
+  "nota": "Desde aquí vale el multiplicador de velocidad del Mapocho bajo Los Almendros (fU_bajo). La DGA ordenó el 19-12 cerrar las bocatomas que reciben agua del tramo afectado (Resolución Exenta DGA RMS N°2425) y ese día se cerraron las 19 del Mapocho. El modelo no representa lo que toman los canales. No se publicó la hora de cada cierre, así que se usa el inicio del día."
+ },
  "tramos_fU": [
   "sf-a",
   "sf-b",
@@ -598,6 +628,10 @@
    }
   ]
  },
+ "cierre": {
+  "desde": "2026-12-20T23:51",
+  "nota": "Cese informado por la empresa (SMA, expediente 536). Las muestras del 21 al 24-12 en el estero, en Junta Molina y en San Enrique muestran que el aporte que quedó después cae en días. Su nivel y su decaimiento se ajustan en scripts/ajuste_cierre.py."
+ },
  "residual": {
   "desde": "2026-12-07T14:00",
   "nota": "Después de que el titular informa detenida la descarga (06-12 20:00), el río sigue con Mn de 4 a 36 mg/L en Túnel Ortiga, más de lo que explican las descargas informadas (0–26 L/s). Se representa con una fuente residual de agua neutralizada que decae exponencialmente; puede ser descarga no informada (filtraciones) o removilización de Mn depositado en el cauce: con estos datos no se distinguen."
@@ -674,11 +708,11 @@
    "punto": "DGA-LA",
    "lugar": "Mapocho en Los Almendros",
    "fecha": "2026-12-03",
-   "mn": 15.13,
+   "mn": 18.73,
    "quien": "Centro de Ecología Aplicada, muestra de las 11:22 (análisis encargados por la minera)",
    "fuente": "BioBioChile, BBCL Investiga, 08-12-2026",
    "url": "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/08/manganeso-12-veces-sobre-lo-tratable-y-acido-al-rio-como-los-bronces-termino-contaminando-el-mapocho.shtml",
-   "nota": "Mn disuelto, que es lo que simula el modelo; en la misma muestra el Mn total llegó a 18,73 y el cobre a 12,71 mg/L. El mismo laboratorio midió esa mañana 165 mg/L en el túnel Ortiga y 118 en Paso Marchant."
+   "nota": "Mn total, que es lo que simula el modelo. En la misma muestra, el Mn disuelto fue de 15,13 mg/L y el cobre llegó a 12,71 mg/L. El mismo laboratorio midió esa mañana 165 mg/L en el túnel Ortiga y 118 en Paso Marchant."
   }
  ]
 }
