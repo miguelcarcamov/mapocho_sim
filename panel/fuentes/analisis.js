@@ -129,7 +129,12 @@
   });
   dash.draw('t-rec', (tb) => {
     const D = L.need(tb, 'recuperacion'); if (!D) return;
-    L.tabla(tb, D[0], [{ f: (r) => r.lugar }, { f:r=>nf(r.mn_19,2),num:true }, { f:r=>nf(r.mn_20,2),num:true }, { f:r=>nf(r.mn_inicial,2)+' ('+nf(r.mn_inicial_lo,2)+' a '+nf(r.mn_inicial_hi,2)+')',num:true }, { f: (r) => nf(r.n, 0), num: true }, { f: (r) => fv(r.fondo_previo), num: true }, { f: (r) => nf(r.vida_media_d, 1), num: true }, { f: (r) => nf(r.vida_media_rapida_d, 1), num: true },
+    // Encabezados con la fecha de cada columna, tomada de los datos. Si los puntos no comparten el día, cada celda lleva el suyo.
+    const dia = (t) => +t.slice(8, 10) + ' ' + (t.slice(5, 7) === '11' ? 'nov.' : 'dic.'), th = (k) => tb.closest('table').querySelector(`th[data-field="${k}"]`);
+    const comun = (k) => new Set(D[0].map((r) => r[k] && r[k].slice(0, 10))).size === 1;
+    const col = (k, v, titulo) => { const uno = comun(k); th(v).textContent = titulo + (uno ? ', ' + dia(D[0][0][k]) : '') + ' (mg/L)'; return { f: (r) => r[v] == null ? '—' : nf(r[v], 2) + (uno ? '' : ' · ' + dia(r[k])), num: true }; };
+    th('mn_inicial').textContent = 'Simulado, ' + dia(D[0][0].inicio) + ' (mg/L)';
+    L.tabla(tb, D[0], [{ f: (r) => r.lugar }, col('muestra_cese', 'mn_cese', 'Al cese'), col('muestra_ult', 'mn_ult', 'Última muestra'), { f:r=>nf(r.mn_inicial,2)+' ('+nf(r.mn_inicial_lo,2)+' a '+nf(r.mn_inicial_hi,2)+')',num:true }, { f: (r) => nf(r.n, 0), num: true }, { f: (r) => fv(r.fondo_previo), num: true }, { f: (r) => nf(r.vida_media_d, 1), num: true }, { f: (r) => nf(r.vida_media_rapida_d, 1), num: true },
       { f: (r) => r.vida_media_lenta_d == null ? 'Podría no disminuir' : nf(r.vida_media_lenta_d, 1) }, { f: (r) => nf(r.p_valor, 2), num: true }, { f: (r) => nf(r.vida_media_modelo_d, 1) + ' (' + nf(r.vida_media_modelo_lo_d, 1) + ' a ' + nf(r.vida_media_modelo_hi_d, 1) + ')', num: true }], (r) => r.punto);
   });
 
