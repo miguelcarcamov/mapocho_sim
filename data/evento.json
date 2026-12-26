@@ -1,7 +1,7 @@
 {
  "_nota": "Modelo del evento real con los datos entregados por el titular a la SMA (SNIFA, medida provisional MP-016-2026). Todo lo que no viene de esos datos está marcado como supuesto.",
  "t0": "2026-11-24T14:00",
- "horas": 744,
+ "horas": 753,
  "dx": 400,
  "salida_min": 30,
  "sinuosidad": 1.25,

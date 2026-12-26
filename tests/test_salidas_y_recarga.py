@@ -31,6 +31,20 @@ def test_cierre_y_travel():
     check.equal(m.parts(1.8).river,GWphysics.profile(30,src,p).at(1.8));
     """)
 
+def test_reapertura_supuesta_con_transito():
+    js("""
+    const pulse=Recarga.shifted(src,12,36,42);
+    // La toma abre dentro de un intervalo. No adelantar la muestra del día 2.
+    check.deepEqual(pulse,[[.5,0],[1.5,8],[2,0],[2.25,8],[2.5,3],[3.5,0]]);
+    const m=Recarga.combine(GWphysics,p,30,src,{dist:0},pulse);
+    check.equal(m.parts(1.8).canal,.4);
+    check.equal(m.parts(2.1).canal,0);
+    check.equal(m.parts(2.3).canal,.4);
+    check.deepEqual(Recarga.shifted(src,12,36,48),[[.5,0],[1.5,8],[2,0],[2.5,3],[3.5,0]]);
+    check.deepEqual(Recarga.shifted(src,12,36,72),Recarga.shifted(src,12,36));
+    check.deepEqual(Recarga.shifted(src,12,null,42),Recarga.shifted(src,12));
+    """)
+
 def test_media_y_sin_conexion():
     js("""
     for(const mix of [0,.1,.5,.75,1]){

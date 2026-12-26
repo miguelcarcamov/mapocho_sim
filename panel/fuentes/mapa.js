@@ -1343,13 +1343,21 @@ function stageReadout(){
  if(conRango()&&fmtLocal(mnAt(data[step],km,'p05'))===fmtLocal(mnAt(data[step],km,'p95')))$('#mn-rango').textContent=tr('El rango probable se reduce a un solo valor con este redondeo.','The likely range rounds to one value.','A faixa provável resulta em um valor após o arredondamento.');
  if(early&&PAR!=='ph')$('#mn-rango').textContent=tr('Valor inicial del modelo, antes del primer derrame.','Initial model value, before the spill.','Valor inicial do modelo, antes do derramamento.');
  const ev=datoQ(date), source=ev===horasDescarga[0];
- let msg;
+ let msg,lectura='';
  if(early){
   msg=tr('Antes del derrame. El primer rebalse comienza el 25 nov a las 03:40. Los colores comparan el nivel inicial con la referencia de riego.','Before the spill. The first overflow starts on Nov 25 at 03:40. Colors compare initial levels with the irrigation reference.','Antes do derramamento. O primeiro transbordamento começa em 25 nov às 03:40. As cores comparam o nível inicial com a referência de irrigação.');
- }else if(date>='2026-12-25T00:00'){
-  // Las cifras salen de data/estado_oficial.json; cada una lleva su fuente en la vista de pozos.
-  const O=window.__DATOS.estado_oficial,f=(v,d)=>v.toLocaleString($('#idioma').value==='en'?'en-GB':'es-CL',{minimumFractionDigits:d,maximumFractionDigits:d}),v=f(O.mn_mg_L,3),m=f(D.pluma.find(r=>r.t===O.fecha+'T'+O.hora)[O.punto_modelo],2),U=O.ultima,u=f(U.mn_mg_L,3),ver=PAR==='mn'?tr(', y es lo que muestra el mapa',', which is what the map shows',', e é o que o mapa mostra'):'';   // siempre manganeso, aunque el mapa muestre otro parámetro
-  msg=tr(`Estado oficial del 25 dic: en la captación San Enrique se informaron ${v} mg/L de manganeso a las ${O.hora}, con la descarga en cero. A las ${U.hora} la lectura fue ${u} mg/L. Con datos hasta el 24, el modelo proyecta ${m} mg/L en ese lugar a las ${O.hora}${ver}. Esa noche el Gobierno ordenó abrir todas las bocatomas de riego.`,`Official status on Dec 25: ${v} mg/L of manganese was reported at the San Enrique intake at ${O.hora}, with no discharge. At ${U.hora} the reading was ${u} mg/L. With data up to the 24th, the model projects ${m} mg/L at that place at ${O.hora}${ver}. That night the Government ordered all irrigation intakes to be opened.`,`Situação oficial em 25 dez: na captação San Enrique informou-se ${v} mg/L de manganês às ${O.hora}, sem descarga. Às ${U.hora} a leitura foi ${u} mg/L. Com dados até o dia 24, o modelo projeta ${m} mg/L nesse lugar às ${O.hora}${ver}. Nessa noite o Governo ordenou abrir todas as tomadas de irrigação.`);
+ }else if(date>=D.estado_oficial.fecha+'T00:00'&&PAR==='mn'&&fluvial()&&!window.coastMode){
+  // Mostrar solo las lecturas que ya existían a la hora seleccionada. No modifican la proyección.
+  const O=D.estado_oficial,A=O.bocatomas.apertura_total;
+  const r=[O.ultima,O].find(x=>date>=x.fecha+'T'+x.hora);
+  msg=tr('Los colores muestran la proyección del modelo con datos hasta el día anterior.','The map colors show the model projection based on data through the previous day.','As cores mostram a projeção do modelo com dados até o dia anterior.');
+  if(r){
+   const v=fmtLocal(r.mn_mg_L);
+   lectura=tr(`San Enrique · Mn medido a las ${r.hora} · ${v} mg/L · Mapa proyectado`,`San Enrique · Mn measured at ${r.hora} · ${v} mg/L · Projected map`,`San Enrique · Mn medido às ${r.hora} · ${v} mg/L · Mapa projetado`);
+   const m=fmtLocal(D.pluma.find(x=>x.t===r.fecha+'T'+r.hora)[O.punto_modelo]);
+   msg+=' '+tr(`A las ${r.hora} el modelo estimó ${m} mg/L en San Enrique. La lectura oficial se muestra solo para comparar.`,`At ${r.hora} the model estimated ${m} mg/L at San Enrique. The official reading is shown for comparison only.`,`Às ${r.hora} o modelo estimou ${m} mg/L em San Enrique. A leitura oficial aparece apenas para comparação.`);
+  }
+  if(date>=A.fecha+'T'+A.leida)msg+=' '+tr('El Gobierno ordenó abrir todas las bocatomas de riego.','The Government ordered all irrigation intakes to be opened.','O Governo ordenou abrir todas as tomadas de irrigação.');
  }else if(date>='2026-12-23T11:00'){
   msg=tr('Trampa de Piedra · 23 dic, 11:00–18:18. La empresa informó 1 L/s. Los canales se muestran con toma abierta. Para los pozos se simula un cierre desde el 19 dic.','Trampa de Piedra · Dec 23, 11:00–18:18. The operator reported 1 L/s. Canals assume open intakes. Wells assume a closure from Dec 19.','Trampa de Piedra · 23 dez, 11h–18h18. A empresa informou 1 L/s. Os canais supõem captação aberta. Os poços simulam fechamento desde 19 dez.');
  }else if(late){
@@ -1389,8 +1397,8 @@ function stageReadout(){
   msg=(n?tr(`${n} de ${k} puntos del río ${n===1?'supera':'superan'} el límite de riego.`,`${n} of ${k} river sites ${n===1?'exceeds':'exceed'} the irrigation limit.`,`${n} de ${k} pontos do rio ${n===1?'supera':'superam'} o limite de irrigação.`):tr('Ningún punto del río supera el límite de riego.','No river site exceeds the irrigation limit.','Nenhum ponto do rio supera o limite de irrigação.'))+' '+msg;
  }
  const corte=msg.search(/\.\s/),resto=corte<0?'':msg.slice(corte+1).trim();
- $('#stage-corto').textContent=corte<0?msg.replace(/\.$/,''):msg.slice(0,corte);
- line.textContent=resto;line.hidden=!resto;sampleCheck(tr,fmtV);
+ $('#stage-corto').textContent=lectura||(corte<0?msg.replace(/\.$/,''):msg.slice(0,corte));
+ line.textContent=lectura?msg:resto;line.hidden=!line.textContent;sampleCheck(tr,fmtV);
  const hint=$('#stage-details');
  hint.hidden=!(late&&PAR==='mn'&&fluvial());
  if(!hint.hidden){
@@ -1403,11 +1411,11 @@ function stageReadout(){
    `The model ends the last discharge at midnight and retains a smaller input. In Santiago on Dec 21 it estimates ${before} at 16:00, ${mid} at 17:00 and ${after} at 18:00. The current carries water with higher concentrations towards the Maipo.`,
    `O modelo encerra o último despejo à meia-noite e mantém um aporte menor. Em Santiago, em 21 de dezembro, estima ${before} às 16:00, ${mid} às 17:00 e ${after} às 18:00. A corrente leva a água com maior concentração em direção ao Maipo.`);
   hint.querySelector('p+p').textContent=tr(
-   `El 25 de diciembre a las 14:00 se estiman ${s} en Santiago y ${m} en la confluencia con el Maipo. Las muestras del 21 y 22 se concentran aguas arriba.`,
-   `At 14:00 on December 25 the estimates are ${s} in Santiago and ${m} at the Maipo confluence. Samples from December 21–22 are concentrated upstream.`,
-   `Em 25 de dezembro às 14:00 o modelo estima ${s} em Santiago e ${m} na confluência com o Maipo. As amostras de 21 e 22 se concentram a montante.`);
+   `${stamp(data[last].t)} · Se estiman ${s} en Santiago y ${m} en la confluencia con el Maipo. Las muestras del 21 y 22 se concentran aguas arriba.`,
+   `${stamp(data[last].t)} · Estimates are ${s} in Santiago and ${m} at the Maipo confluence. Samples from December 21–22 are concentrated upstream.`,
+   `${stamp(data[last].t)} · O modelo estima ${s} em Santiago e ${m} na confluência com o Maipo. As amostras de 21 e 22 se concentram a montante.`);
  }else hint.open=false;
- const ver=$('#stage-ver'),hay=!!resto||!$('#sample-check').hidden||!hint.hidden;
+ const ver=$('#stage-ver'),hay=!line.hidden||!$('#sample-check').hidden||!hint.hidden;
  ver.hidden=!hay;ver.setAttribute('aria-expanded',notaAbierta&&hay);ver.textContent=notaAbierta?tr('Ocultar detalle','Hide details','Ocultar detalhe'):tr('Ver detalle','Show details','Ver detalhe');
  $('#stage-mas').hidden=!(notaAbierta&&hay);
 }

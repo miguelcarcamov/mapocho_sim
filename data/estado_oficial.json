@@ -17,7 +17,7 @@
    "18:00"
   ],
   "url": "https://www.gob.cl/reportemapocho/",
-  "nota": "Reporte Mapocho, leído el 25-12 a las 20:33. La página informa que a las 17:00 y 18:00 estuvo bajo la línea de captación, sin dar el valor. Posterior al fin de la simulación (14:00)."
+  "nota": "Reporte Mapocho, leído el 25-12 a las 20:33. La página informa que a las 17:00 y 18:00 estuvo bajo la línea de captación, sin dar el valor. El modelo no usó esta información para ajustar sus parámetros."
  },
  "baja_informada_pct": 98,
  "descarga": "El Gobierno informó que la descarga se mantiene en cero y que quedan remanentes de un dique en contacto con el río.",
@@ -41,7 +41,7 @@
    "quien": "May Chomali, ministra de Salud",
    "medio": "Meganoticias",
    "url": "https://www.meganoticias.cl/nacional/539493-gobierno-anuncia-reapertura-total-de-bocatomas-rio-mapocho-agua-segura-para-el-riego-25-12-2026.html",
-   "nota": "La ministra informó que Salud instruyó a Obras Públicas abrir todas las bocatomas que estaban cerradas. La nota es de las 21:18 y no cita valores de metales. El Reporte Mapocho del Gobierno también informa que se abren todas (leído el 25-12 a las 21:30). Posterior al fin de la simulación (14:00)."
+   "nota": "La ministra informó que Salud instruyó a Obras Públicas abrir todas las bocatomas que estaban cerradas. La nota es de las 21:18 y no cita valores de metales. El Reporte Mapocho del Gobierno también informa que se abren todas (leído el 25-12 a las 21:30). El modelo no usó esta información para ajustar sus parámetros."
   }
  },
  "fuentes": [

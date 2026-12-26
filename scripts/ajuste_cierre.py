@@ -18,7 +18,7 @@ Datos, todos anteriores al 25-12, en tres grupos que pesan lo mismo:
     junta         Mn total en Junta Molina, 21 al 23-12 (SMA), con el operador de mezcla incompleta de la calibración
     san_enrique   Mn total junto a la captación San Enrique: laboratorio, 21 al 23-12 (SMA), y SISS, 24-12 12:00
 
-La lectura oficial del 25-12 a las 07:00 no entra: es la prueba de si la proyección llega bien hasta hoy.
+Las lecturas del 25-12 a las 07:00 y 19:00 se reservan para comprobar la proyección.
 
     uv run python scripts/ajuste_cierre.py             # ajusta y escribe data/ajuste_cierre.json
     uv run python scripts/ajuste_cierre.py --aplicar   # además agrega los parámetros a data/calibracion.json

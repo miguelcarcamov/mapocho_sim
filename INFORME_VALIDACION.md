@@ -1,3 +1,28 @@
+# Extensión de la simulación · 2026.12.25.9
+
+El mapa y el simulador del evento cubren desde el 24 de noviembre a las 14:00 hasta el 25 de diciembre a las 23:00, hora de Santiago. Se conservaron las 100 combinaciones de parámetros de la versión anterior y se volvieron a calcular las bandas con `python scripts/calibrar.py --rehacer-bandas`. Las horas adicionales son proyecciones.
+
+| Control | Resultado |
+|---|---|
+| Serie del río | 754 instantes horarios, incluidos el inicio y el cierre, con 753 intervalos |
+| San Enrique a las 19:00 del 25 | El [Reporte Mapocho](https://www.gob.cl/reportemapocho/) informa 0,601 mg/L de Mn. El modelo estima 0,825 mg/L a esa hora. Las dos lecturas del 25 se muestran para comparar y se excluyen del ajuste. |
+| San Enrique a las 23:00 del 25 | El modelo estima 0,803 mg/L. El archivo carece de medición a esa hora. |
+| Riego | Se recalcularon 107 recorridos bajo el supuesto de captación continua. |
+| Agua subterránea | El escenario de recarga considera el cierre del 19 y la reapertura desde las 21:18 del 25, con el tiempo de tránsito de cada trayecto. El horario procede del [aviso de apertura](https://www.meganoticias.cl/nacional/539493-gobierno-anuncia-reapertura-total-de-bocatomas-rio-mapocho-agua-segura-para-el-riego-25-12-2026.html). Se desconoce cuándo operó cada compuerta. Los cambios de color en los pozos son hipotéticos. |
+| Mar | Se recalculó el aporte en la desembocadura hasta el 25 a las 23:00. Las corrientes disponibles permiten mostrar mapas de deriva hasta el 23 a las 08:00 y el balance hasta las 09:00 de ese día. |
+
+Al volver a ejecutar el modelo con el conjunto archivado se observaron diferencias puntuales en las medianas de horas anteriores. Las diferencias máximas fueron 0,01 mg/L en manganeso, 0,1 mg/L en cobre, 10 mg/L en sulfato y 0,01 unidades de pH. Los parámetros archivados y el miembro representativo coinciden con los de la versión anterior.
+
+## Pruebas de esta versión
+
+- Se comprobaron las 754 marcas horarias sin huecos, las series numéricas de 15 puntos del modelo y los 107 recorridos de riego. Se verificó que el conjunto de parámetros, el mejor ajuste y el miembro representativo sean los mismos de la versión anterior.
+- La primera ejecución de la suite aprobó 163 pruebas y detectó una expectativa antigua que solo contemplaba la lectura de las 07:00. Se actualizó la prueba para verificar también la de las 19:00. La repetición pasó y comprobó que ninguna de las dos modifica el puntaje del ajuste.
+- En Chromium sin conexión se revisaron las nueve secciones en teléfono. Se verificó el cambio de lectura a las 19:00 y el cierre de las 23:00 en el mapa y en el simulador del evento, en español a 390 y 1366 px, en portugués a 390 px y en inglés a 1280 px. El escenario de referencia indicó cambios en 8 de 180 pozos tanto a las 14:00 como a las 23:00. La prolongación de nueve horas no implica que deban cambiar otros pozos.
+
+Los apartados siguientes conservan las pruebas y fechas de cierre de las versiones anteriores.
+
+---
+
 # Auditoría de interfaz · 2026.12.25.8
 
 Revisión local del 25 de diciembre de 2026. Se evaluó la organización de la información y el uso con Chromium sin conexión. No se modificaron ecuaciones, series, calibración ni fechas de corte. Se conserva abajo el informe técnico previo, incluido su alcance original.

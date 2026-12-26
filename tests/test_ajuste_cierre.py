@@ -1,5 +1,5 @@
-"""Ajuste del final del evento (scripts/ajuste_cierre.py): solo actúa después del cese informado del 20-12 y no usa la
-lectura del 25-12, que es la prueba de la proyección."""
+"""Ajuste del final del evento (scripts/ajuste_cierre.py): solo actúa después del cese informado del 20-12 y no usa las
+lecturas del 25-12, que permiten comprobar la proyección."""
 import json
 import sys
 from pathlib import Path
@@ -36,8 +36,8 @@ def test_nada_cambia_antes_del_cese():
 def test_la_lectura_de_hoy_no_entra_al_ajuste():
     obs = Z.observaciones(Evento(RAIZ))
     hoy = [o for o in obs if o["grupo"] == "hoy"]
-    assert [o["medido"] for o in hoy] == [0.693]
     limite = horas(Evento(RAIZ).t0, "2026-12-25", "00:00")
+    assert [(o["h"] - limite, o["medido"]) for o in hoy] == [(7, 0.693), (19, 0.601)]
     assert all(o["h"] < limite for o in obs if o["grupo"] in Z.GRUPOS)
     e = np.zeros((len(obs), 3))
     e[[i for i, o in enumerate(obs) if o["grupo"] == "hoy"]] = 9.0

@@ -1,5 +1,12 @@
 # Cambios
 
+## 2026.12.25.9 · 25-12-2026, 23:38 de Santiago
+
+- Se agregan nueve horas al recorrido hasta las 23:00 del 25. La serie del río contiene 754 instantes por punto desde las 14:00 del 24 de noviembre, incluidos los dos extremos.
+- Se repiten las simulaciones con las mismas 100 combinaciones de parámetros. Las lecturas de San Enrique del día 25 se comparan con el modelo a su hora y quedan fuera del ajuste.
+- La recarga de pozos a través de canales incorpora como supuesto la reapertura a las 21:18. Se respeta el tiempo de viaje por cada canal. Los colores en los pozos indican cambios simulados.
+- El último mapa en el mar es del 23 a las 08:00. El balance de deriva termina a las 09:00 de ese día. El aporte del río en la desembocadura sigue hasta las 23:00 del 25.
+
 ## 2026.12.25.8 · 25-12-2026, 23:02 de Santiago
 
 Revisión de interfaz sobre la versión 2026.12.25.7. Se conserva la base de Miguel Cárcamo en el commit `096c836`. Se mantienen los cálculos, fechas de corte, fuentes y datos.

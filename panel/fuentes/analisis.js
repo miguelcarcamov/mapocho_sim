@@ -104,7 +104,7 @@
     const ult = D[1].filter(q=>q.punto===r.punto && q.param==='mn').sort((a,b)=>b.t.localeCompare(a.t))[0];
     const resumen=(es,en,pt)=>({en,pt})[document.querySelector('#idioma').value]||es;
     const medida=ult?PT[r.punto].n+' · '+ult.t.slice(8,10)+'/12 '+ult.t.slice(11,16)+' · '+resumen('Mn total medido','Measured total Mn','Mn total medido')+' '+nf(+ult.valor,2)+' mg/L. ':'';
-    document.querySelector('#last-sample').textContent=medida+resumen('La proyección parte del valor simulado','The projection starts from the simulated value','A projeção parte do valor simulado')+' (25/12 14:00) '+nf(r.mn_inicial,3)+' mg/L ('+nf(r.mn_inicial_lo,3)+' – '+nf(r.mn_inicial_hi,3)+' mg/L).';
+    document.querySelector('#last-sample').textContent=medida+resumen('La proyección parte del valor simulado','The projection starts from the simulated value','A projeção parte do valor simulado')+' (25/12 23:00) '+nf(r.mn_inicial,3)+' mg/L ('+nf(r.mn_inicial_lo,3)+' – '+nf(r.mn_inicial_hi,3)+' mg/L).';
     const curva = d3.range(0, meses * 30.4 + 0.5, 0.5).map((d) => ({ x: d3.timeHour.offset(t0, d * 24), v: r.fondo_previo + r.exceso_inicial * Math.exp(-k * d), lo: r.fondo_previo + r.exceso_lo * Math.exp(-k * d), hi: r.fondo_previo + r.exceso_hi * Math.exp(-k * d) }));
     const paso19 = D[3].filter((q) => q.punto === ST.mpt && q.param === 'mn' && q.t >= '2026-12-18T12:00' && q.t <= r.inicio).map((q) => ({ x: tm(q.t), v: +q.mejor }));
     const o = D[1].filter((q) => q.punto === ST.mpt && q.param === 'mn').map((q) => ({ x: tm(q.t), v: +q.valor })).filter((q) => q.x >= tm('2026-12-06T00:00'));
