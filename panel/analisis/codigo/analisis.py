@@ -315,11 +315,41 @@ def experimentos():
             exps[os.path.basename(f)[:-5]] = (d, f[:-5] + '.npz')
     ref = next((k for k, (d, _) in exps.items() if z is not None and abs(d['nautilus']['log_z'] - z) < 1e-9), None)
     if ref is None:
-        return None, {}
+        return None, {}, exps
     huella = json.dumps(exps[ref][0].get('entradas'), sort_keys=True)
-    return ref, {k: v for k, v in exps.items() if json.dumps(v[0].get('entradas'), sort_keys=True) == huella}
+    return ref, {k: v for k, v in exps.items() if json.dumps(v[0].get('entradas'), sort_keys=True) == huella}, exps
 
-REF_POST, EXPS = experimentos()
+REF_POST, EXPS, TODAS = experimentos()
+
+
+# Prueba del prior del caudal del San Francisco: dos corridas con los mismos datos, una con Q_SF libre y otra acotada
+# al trazador de sulfato. Si la calibración de referencia no tiene su par, se usa el último par que lo tenga (con los
+# datos de entonces): la log Z solo se compara dentro del par.
+def prueba_qsf():
+    grupos = {}
+    for k, (d, _) in TODAS.items():
+        grupos.setdefault(json.dumps(d.get('entradas'), sort_keys=True), []).append(k)
+    ancho = lambda k: TODAS[k][0]['rangos_usados']['Q_SF']['max'] - TODAS[k][0]['rangos_usados']['Q_SF']['min']
+    pares = []
+    for ks in grupos.values():
+        ks = sorted(ks)
+        libres = [k for k in ks if ancho(k) == max(map(ancho, ks))]
+        acotadas = [k for k in ks if ancho(k) < max(map(ancho, ks))]
+        if libres and acotadas:
+            pares.append((REF_POST in ks, libres[-1], acotadas[-1]))
+    if not pares:
+        return []
+    _, li, ac = max(pares)
+    filas = []
+    for k, papel in ((li, 'libre'), (ac, 'acotada')):
+        d = TODAS[k][0]; q, r = d['parametros']['Q_SF'], d['rangos_usados']['Q_SF']
+        filas.append({'corrida': k, 'papel': papel, 'log_z': d['nautilus']['log_z'],
+                      'dlog_z': d['nautilus']['log_z'] - TODAS[li][0]['nautilus']['log_z'],
+                      'q_sf_min': r['min'], 'q_sf_max': r['max'], 'q_sf_p50': q['p50'], 'q_sf_p05': q['p05'], 'q_sf_p95': q['p95']})
+    return filas
+
+
+guardar('prueba_qsf', prueba_qsf(), 'data/experimentos/<corrida>.json: par de corridas de nautilus con los mismos datos, Q_SF libre y acotado al trazador')
 if REF_POST:
     post, evid = [], []
     for nom, (d, npz) in EXPS.items():

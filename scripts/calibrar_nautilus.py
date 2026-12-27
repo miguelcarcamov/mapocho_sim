@@ -6,8 +6,8 @@
     RIOSIM_K_ABAJO=1 python scripts/calibrar_nautilus.py        # + pérdida de Mn propia desde Junta Molina al mar (#9)
     RIOSIM_DGA_LAB=1 python scripts/calibrar_nautilus.py      # + muestras del laboratorio de la DGA
     RIOSIM_PENDIENTE=1 python scripts/calibrar_nautilus.py    # + cociente de pendientes SO4/Mn por punto (#46)
-    RIOSIM_CORTE=1 python scripts/calibrar_nautilus.py        # + hora de corte de la descarga del 5-12, residual desde ahí (#86)
-    RIOSIM_CANALES=1 python scripts/calibrar_nautilus.py      # + Mn del laboratorio DGA en bocatomas de canales (#86)
+    RIOSIM_CORTE=0 python scripts/calibrar_nautilus.py        # sin la hora de corte de la descarga del 5-12 (#86)
+    RIOSIM_CANALES=0 python scripts/calibrar_nautilus.py      # sin el Mn del laboratorio DGA en bocatomas de canales (#86)
     RIOSIM_SALIDA=/ruta/x.json ...                         # otro archivo de salida (experimentos)
 
 Qué cambia respecto de scripts/calibrar.py
@@ -77,8 +77,8 @@ RESIDUAL_M = tuple(float(x) for x in os.environ.get("RIOSIM_RESIDUAL_M", "0.1:10
 DGA_LAB = os.environ.get("RIOSIM_DGA_LAB", "0") == "1"
 K_ABAJO = os.environ.get("RIOSIM_K_ABAJO", "0") == "1"
 PENDIENTE = os.environ.get("RIOSIM_PENDIENTE", "0") == "1"
-CORTE = os.environ.get("RIOSIM_CORTE", "0") == "1"
-CANALES = os.environ.get("RIOSIM_CANALES", "0") == "1"
+CORTE = os.environ.get("RIOSIM_CORTE", "1") == "1"
+CANALES = os.environ.get("RIOSIM_CANALES", "1") == "1"
 RANGO_CORTE_H = (6.0, 24.0)   # desde el 5-12 14:00: entre las 20:00 del 5-12 y el fin del bloque (6-12 14:00)
 SIN_PRENSA = {x for x in os.environ.get("RIOSIM_SIN_PRENSA", "").split(",") if x}
 N_VIVOS = int(os.environ.get("RIOSIM_VIVOS", 1500))        # puntos vivos de nautilus

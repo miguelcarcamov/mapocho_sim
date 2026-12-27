@@ -155,7 +155,7 @@ def filas(db: dict, E: dict) -> list[dict]:
     fila("rep_factor", vm["factor_neutralizada"], "factor sobre el caudal informado de agua neutralizada, simulación representativa", "veces")
     fila("rep_factor_pls", vm["factor_solucion_acida"], "factor sobre el caudal informado de solución ácida", "veces")
     fila("rep_vol_m3", round(vm["volumen_ajustado_m3"], -3), "volumen equivalente con esos factores (redondeado a mil)", "m³")
-    fila("residual_q_ls", 1000 * mj["residual_Q"], "caudal inicial del aporte residual desde el 07-12", "L/s")
+    fila("residual_q_ls", 1000 * mj["residual_Q"], "caudal inicial del aporte residual (desde el corte del 5-12, o el 07-12 sin corte)", "L/s")
     fila("residual_tau_h", mj["residual_tau_h"], "constante de tiempo del aporte residual", "h")
     pc = E["calibracion"]["parametros"]                          # medianas del conjunto (scripts/ajuste_cierre.py)
     fila("cierre_m", pc["cierre_m"]["p50"], "nivel del aporte residual al cese del 20-12, frente a la exponencial de diciembre", "veces", pc["cierre_m"]["p05"], pc["cierre_m"]["p95"])
@@ -227,11 +227,17 @@ def _metodo(db: dict, E: dict, fila, hechas: list[dict]) -> None:
         fila("naut_neff", N["n_efectivo"], "tamaño efectivo de la muestra del posterior")
         fila("naut_n", N["n_muestras"], "puntos evaluados por nautilus")
         fila("naut_horas", N["segundos"] / 3600, "horas de cálculo en 8 núcleos", "h")
+        if "fin_descarga_h" in C["parametros"]:
+            fc = C["parametros"]["fin_descarga_h"]
+            fila("naut_corte_h", fc["p50"], "horas desde el 5-12 14:00 hasta que se detiene la descarga de ese bloque", "h",
+                 lo=fc["p05"], hi=fc["p95"])
         q = C["parametros"]["Q_SF"]
         fila("cal_qsf", q["p50"], "caudal del San Francisco sobre la descarga, mediana del posterior", "m³/s", lo=q["p05"], hi=q["p95"])
-        alt = [e for e in db.get("evidencia", []) if not e["referencia"]]
-        if alt:   # otra corrida con los mismos datos y otro prior de Q_SF: comparable por log Z
-            a = alt[0]
+        pq = {f["papel"]: f for f in db.get("prueba_qsf", [])}
+        if len(pq) == 2:   # par de corridas con los mismos datos y otro prior de Q_SF: comparable por log Z
+            a, li = pq["acotada"], pq["libre"]
+            fila("naut_qsf_libre", li["q_sf_p50"], "mediana de Q_SF con el prior libre, en la prueba del prior", "m³/s",
+                 lo=li["q_sf_p05"], hi=li["q_sf_p95"])
             fila("naut_alt_dz", -a["dlog_z"], "cuánto menor es la log Z con Q_SF acotado al trazador")
             fila("naut_alt_qmin", a["q_sf_min"], "mínimo del rango de Q_SF de la corrida alternativa", "m³/s")
             fila("naut_alt_qmax", a["q_sf_max"], "máximo del rango de Q_SF de la corrida alternativa", "m³/s")
