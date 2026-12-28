@@ -1349,8 +1349,8 @@ function stageReadout(){
  }else if(date>=D.estado_oficial.fecha+'T00:00'&&PAR==='mn'&&fluvial()&&!window.coastMode){
   // Mostrar solo las lecturas que ya existían a la hora seleccionada. No modifican la proyección.
   const O=D.estado_oficial,A=O.bocatomas.apertura_total;
-  const r=[O.ultima,O].find(x=>date>=x.fecha+'T'+x.hora);
-  const C=window.LBcifras.cifra,V=O.vigente;
+  const r=[O.vigente,O.ultima,O].find(x=>date>=x.fecha+'T'+x.hora);
+  const C=window.LBcifras.cifra,V=O.dato_26;
   msg=tr(`Los colores muestran el cálculo del modelo, con caudales de la DGA hasta el ${C('dga_ult_dia')} de diciembre a las ${C('dga_ult_hora')}.`,`The map colors show the model result, with DGA flows up to December ${C('dga_ult_dia')} at ${C('dga_ult_hora')}.`,`As cores mostram o cálculo do modelo, com vazões da DGA até ${C('dga_ult_dia')} de dezembro às ${C('dga_ult_hora')}.`);
   if(r){
    const v=fmtLocal(r.mn_mg_L);

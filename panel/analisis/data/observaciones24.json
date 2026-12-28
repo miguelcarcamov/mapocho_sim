@@ -2217,5 +2217,17 @@
   "aprox": true,
   "fecha_aprox": false,
   "id": "R-MH9GM"
+ },
+ {
+  "tipo": "puntual",
+  "fuente": "SISS · vocería del Gobierno del 27-12",
+  "lugar": "Captación San Enrique",
+  "lat": -33.36306,
+  "lon": -70.47952,
+  "fecha": "2026-12-27",
+  "hora": "07:00",
+  "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/12/27/gobierno-por-los-bronces-no-hay-nuevas-descargas-y-agua-continua-siendo-segura-desde-el-dia-1.shtml",
+  "aprox": true,
+  "MnP": 0.47
  }
 ]

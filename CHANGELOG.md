@@ -1,5 +1,25 @@
 # Cambios
 
+## 2026.12.27.3 · 27-12-2026, 22:29 de Santiago
+
+Base: `master` de `miguelcarcamov/mapocho_sim` en `3db94e5`, con la calibración E6. Los parámetros no cambian.
+
+### Modelo
+- La simulación llega al 27 de diciembre a las 23:00 (`evento.json → horas` pasa de 777 a 801). Se agregan 44 lecturas de la DGA en Los Almendros, hasta el 27 a las 08:44, tomadas de la recopilación de Minería Transparente (`data/dga_linea/los_almendros_mt_26a27dic.csv`). Desde esa hora el modelo proyecta.
+- Se rehacen las bandas, la masa al mar y el mapa marino (`calibrar.py --rehacer-bandas`).
+- `ajuste_cierre.py --evaluar` suma la lectura de la SISS del 27 a las 07:00 como prueba: 0,470 mg/L medidos y 0,506 (0,400 a 0,793) del modelo. La masa al mar no cambia: manganeso 69,5 (46,2 a 127,2) t y cobre 210,5 (148,4 a 244,9) t.
+
+### Datos
+- Estado informado por el Gobierno el 27: bocatomas, piscinas, deshielo, clausura de Sernageomin y paralización hasta el 15 de enero. Entrada nueva en Cronología.
+- `data/dga_visor/`: 425 lecturas de manganeso y cobre de la SISS y de Aguas Andinas entre el 19-11 y el 17-12, leídas del Visor ciudadano de calidad de aguas de la DGA. Entran a `data/mediciones_terceros.csv` y no al modelo. Después se cargaron las 223 estaciones del visor: 4.537 filas son posteriores al 18-11, en 44 estaciones, y los 117 pozos no tienen mediciones desde noviembre de 2025. Al cruzarlas con el repositorio faltaban cuatro muestras de la DGA del 2-12 (canal El Bollo, Mapocho en Los Almendros, Yerba Loca y Molina), que entran a `data/dga_visor/muestras_dga_2dic.csv` y a la tabla de otras instituciones. No se importó el pH, la turbiedad ni la conductividad horarias de Aguas Andinas en la llegada a planta.
+- El Observatorio Ciudadano publicó cuatro folios con fecha anterior al 25-11 (R-M4BEV, R-J4F3P, R-4ZWG6 y R-32VTY). No entran a Impacto, que solo admite casos del período del derrame.
+
+- Bombeo permanente del tranque Pérez Caldera a 36 L/s desde el 27 (La Tercera, leída): entra a la Cronología y a `estado_oficial.json`.
+
+### Pendiente
+- **Recalibración.** Esta versión solo rehace las bandas (P6) con los parámetros de E6. La ventana cambió, así que el procedimiento de `docs/agents/calibration-pipeline.md` pide P2 (nautilus, experimento E7), promoción, P4, P5 (reconstrucción), P6, P7 y P8. No se corrió: E5 tardó 106.214 s en la máquina de Miguel.
+- Los cuatro informes de 2024 y 2025 que el laboratorio de la DGA sumó a su catálogo (208/24, 335/24, 209/25-C y 457/25) se leyeron desde los datos del sitio y quedan en `data/dga_laboratorio/base_2024_2025_navegador.csv` (18 muestras de línea base). Falta pasarlos por `scripts/importar_dga_laboratorio.py` para que entren a `catalogo.json` y `muestras.csv`.
+
 ## 2026.12.26.2 · 26-12-2026, 22:45 de Santiago
 
 Base: `master` de `miguelcarcamov/mapocho_sim` en `a3dd32a`. El modelo y los datos de Los Bronces no cambian respecto de la 2026.12.26.1.

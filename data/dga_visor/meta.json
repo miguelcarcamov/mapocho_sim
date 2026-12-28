@@ -1,0 +1,22 @@
+{
+ "fuente": "DGA, Visor ciudadano de calidad de aguas",
+ "url": "https://snia.mop.gob.cl/calidad-de-las-aguas/",
+ "archivo_de_origen": "Consolidado_Reportes_LosBronces_V8-bafdad.xlsx (así lo declara data/meta.json del visor)",
+ "consultado": "2026-12-27",
+ "ultima_medicion_del_visor": "2026-12-17",
+ "estaciones_del_visor": 223,
+ "filas_del_visor": 150505,
+ "lectura": "Leído en el navegador desde data/meta.json y data/h/<estación>.json del visor. Desde este entorno no se pudo bajar el archivo completo, así que crudo.txt guarda solo el manganeso y el cobre de las estaciones de la SISS y de Aguas Andinas con datos desde el 24-11-2026, más sus muestras previas del 19-11-2026.",
+ "horas": "El visor guarda el día como fracción. Se toma como hora local: la muestra de Lo Barnechea del 26-11 a las 15:21, ya conocida por otra fuente, cae a esa misma hora.",
+ "omitidas": {
+  "203 y 210": "muestras de Lo Barnechea del 26-11, ya incluidas en panel/analisis/data/observaciones24.json"
+ },
+ "uso": "No entran a la calibración. Se muestran entre las mediciones de otras instituciones.",
+ "filas": 425,
+ "por_institucion": {
+  "Aguas Andinas": 316,
+  "SISS": 109
+ },
+ "revision_completa": "El 27-12 a las 22:30 se cargaron en el navegador las 223 estaciones. 4.537 filas son posteriores al 18-11-2026, en 44 estaciones; el resto es histórico. Los 117 pozos del visor no tienen mediciones posteriores a noviembre de 2025. Las series de Anglo American y los informes de la DGA ya estaban en el repositorio por sus fuentes originales. Faltaban cuatro muestras de la DGA del 2-12, que quedan en muestras_dga_2dic.csv con la marca < que trae el visor.",
+ "no_importado": "pH, turbiedad y conductividad horarias de Aguas Andinas en la llegada a planta (estación 1)."
+}

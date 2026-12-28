@@ -1,0 +1,14 @@
+{
+ "fuente": "DGA, Informes del Laboratorio Ambiental",
+ "url": "https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental",
+ "origen": "api/datos/informes.json del sitio, generado el 2026-12-27T00:07:58+00:00 (33 informes)",
+ "leido": "2026-12-27, en el navegador; valores transcritos con la coma decimal y la marca < del original",
+ "informes": [
+  "208/24",
+  "335/24",
+  "209/25-C",
+  "457/25"
+ ],
+ "contenido": "pH (a 25 °C), sulfato y cobre total; el 457/25 trae además cobre disuelto y manganeso total y disuelto. Los otros tres no informan manganeso.",
+ "uso": "Línea base anterior al derrame. No entra al modelo ni al panel. Falta pasarlos por scripts/importar_dga_laboratorio.py desde una máquina que alcance el sitio, para que queden en catalogo.json y muestras.csv."
+}
