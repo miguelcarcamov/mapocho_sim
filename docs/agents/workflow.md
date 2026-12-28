@@ -49,11 +49,18 @@
    commits. Then open a new branch from `master`, cherry-pick them, and open a new PR.
 6. Do not stack PRs. If B needs A, wait for A to merge, or put both in one PR and say so.
 
-## 3. Prioritising work: the knapsack
+## 3. Prioritising work: sprints and the knapsack
 
-The maintainer's time to review and the machine's time for heavy jobs are scarce. Choosing what to
-do next is a **0/1 knapsack**: select the subset of open issues that maximises total value
-within a capacity.
+Work is planned in **one-week sprints**. The maintainer's time to review and the machine's time for
+heavy jobs are scarce. Choosing what goes into a sprint is a **0/1 knapsack**: select the subset of
+open issues that maximises total value within the sprint's capacity.
+
+- **Start of the sprint:** the coordinator runs the procedure below and the user approves the plan.
+- **During the sprint:** new bugs on the published page enter as mandatory. Other new issues wait for
+  the next sprint unless the user says otherwise.
+- **End of the sprint:** report what was merged, what is still in review, and what did not fit.
+  Re-estimate what turned out bigger than its label, with the user's agreement. Unfinished items go
+  back into the next knapsack.
 
 ### 3.1 Inputs per issue
 
@@ -70,15 +77,15 @@ within a capacity.
    - bugs that make the published page wrong or broken;
    - anything the user explicitly asked for now.
    Their cost is subtracted from the capacity.
-2. Ask the user for the **capacity** of the cycle (hours, or number of PRs they can review).
-   Never assume it.
+2. Ask the user for the **capacity** of the sprint (hours, or number of PRs they can review that
+   week). Never assume it. It can change from one sprint to the next.
 3. Estimate `valor` and `costo` for every open issue that lacks them. Propose the labels and a
    one-line reason per issue to the user. Once approved, set them (`gh issue edit N --add-label
    valor:3,costo:8h,pesado`). Change an existing estimate only with the user's agreement.
 4. Solve the 0/1 knapsack with `scripts/mochila.py`. It is exact dynamic programming over integer
    hours. It honours precedence: an item is taken only together with its open prerequisites, and
    prerequisites that are not in the list count as closed. It can cap the number of heavy jobs in
-   the cycle (`--max-pesados`) and force items in (`--obligatorios`, with their prerequisites).
+   the sprint (`--max-pesados`) and force items in (`--obligatorios`, with their prerequisites).
    The search is an exact depth-first search with a fractional-knapsack bound, and the tests check
    it against brute force.
    ```bash
@@ -119,6 +126,12 @@ the real priorities.
 - setting or changing `valor`/`costo`/`pesado` labels on issues;
 - creating any new label;
 - changing the priority of something the user already asked for.
+
+### 3.5 Sprints and releases
+
+A sprint does not have to end with a release. Propose a «versión X» PR to the user at the end of a sprint when
+`master` gained something worth citing or installing: new data, a recalibration, a model change. The maintainer
+merges it and pushes the tag (`docs/publicar.md`).
 
 ## 4. Feature work
 

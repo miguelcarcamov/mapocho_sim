@@ -1,4 +1,4 @@
-**Versión 2026.12.28.1 · 28 de diciembre de 2026 a las 11:30 de Chile.**
+**Versión 2026.12.28.2 · 28 de diciembre de 2026 a las 13:35 de Chile.**
 
 Muestras del río hasta el 24-12 a las 12:00, caudales de la DGA hasta el 26-12 a las 10:44 y simulación hasta el 26-12 a las 23:00. Ver [los cambios](CHANGELOG.md) y [la validación](INFORME_VALIDACION.md), que indica de qué archivo sale cada cifra. Las notas de las versiones anteriores están en `docs/versiones/`.
 
@@ -52,6 +52,10 @@ Grupos de `pyproject.toml`: `dev` (pytest), `panel` (análisis del panel: pandas
 `uv sync --group <grupo>` para lo demás; `environment.yml` instala todo eso. Al cambiar una versión, cambiarla en los
 dos archivos y regenerar el lock con `uv lock`. El grupo opcional `descarga` (playwright) solo sirve para bajar
 documentos del SNIFA de nuevo y no va en `environment.yml`.
+
+## Versiones
+
+Una sola versión, CalVer `AAAA.M.D.N`, para el paquete, la página y cada [release](https://github.com/miguelcarcamov/mapocho_sim/releases). Cada release trae la página, los datos y la calibración, y Zenodo le da un DOI. El modelo se instala con `pip install riosim`; los datos del evento se bajan aparte, como `datos-<versión>.zip` del release. Cómo se publica: [docs/publicar.md](docs/publicar.md).
 
 ## Uso
 

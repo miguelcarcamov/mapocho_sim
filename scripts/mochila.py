@@ -1,4 +1,4 @@
-"""Qué issues abordar en un ciclo: mochila 0/1 con precedencias (docs/agents/workflow.md §3).
+"""Qué issues entran en un sprint (una semana): mochila 0/1 con precedencias (docs/agents/workflow.md §3).
 
 Cada issue tiene un valor (1–5), un costo en horas (trabajo + cómputo pesado + revisión), si necesita un trabajo
 pesado local y de qué issues depende. Se elige el subconjunto de mayor valor que cabe en la capacidad, tomando un
@@ -130,8 +130,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("issues", type=Path)
     ap.add_argument("--gh", action="store_true", help="el archivo es la salida de gh issue list --json number,title,labels,body")
-    ap.add_argument("--capacidad", type=float, required=True, help="horas disponibles en el ciclo")
-    ap.add_argument("--max-pesados", type=int, default=None, help="máximo de trabajos pesados en el ciclo")
+    ap.add_argument("--capacidad", type=float, required=True, help="horas disponibles en el sprint")
+    ap.add_argument("--max-pesados", type=int, default=None, help="máximo de trabajos pesados en el sprint")
     ap.add_argument("--obligatorios", default="", help="números separados por coma que entran sí o sí")
     a = ap.parse_args(argv)
     items, sin = json.loads(a.issues.read_text(encoding="utf-8")), []

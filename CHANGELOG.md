@@ -1,5 +1,14 @@
 # Cambios
 
+## 2026.12.28.2 · 28-12-2026, 13:35 de Santiago
+
+Base: `master` en `9359285`. El modelo, los datos y la calibración E6 no cambian.
+
+### Versiones y publicación (#80)
+- Una sola versión CalVer `AAAA.M.D.N` en `pyproject.toml`. `scripts/version.py --escribir` la copia en `uv.lock`, en la primera línea del README y en la de `panel/LEEME.txt`, con la hora de Chile; `panel/generar.py` la pone en la página (título, cita y pie). Ya no se escribe a mano.
+- `.github/workflows/publicar.yml`: un tag `v<versión>` en master corre las pruebas y publica el paquete en PyPI, la release de GitHub con la página, los datos y sus SHA-256, y el DOI de Zenodo. Los tags los crea quien mantiene el repo (`AGENTS.md`, regla 15; `docs/publicar.md`).
+- `riosim.Evento` acepta la ruta a los datos (`raiz=` o `RIOSIM_RAIZ`), para usar el paquete de PyPI con `datos-<versión>.zip`.
+
 ## 2026.12.28.1 · 28-12-2026, 11:30 de Santiago
 
 Base: `master` de `miguelcarcamov/mapocho_sim` en `3db94e5`. El modelo, la ventana simulada y la calibración E6 no cambian. Toma del PR #108 (Manuel Villalobos Cid) lo que no depende de recalibrar.

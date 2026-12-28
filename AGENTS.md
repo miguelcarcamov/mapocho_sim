@@ -28,6 +28,7 @@ Read next, as the task needs:
 | `docs/agents/calibration-pipeline.md` | before any calibration, fit, band rebuild or inverse run: the stages P1–P8, their order, what triggers what, experiment naming |
 | `docs/agents/workflow.md` | issues, bugs, features, prioritisation (knapsack), branches, PRs, forks |
 | `docs/agents/roles/*.md` | the role you were given in a multi-agent setup |
+| `docs/publicar.md` | versions, releases, PyPI and Zenodo (Spanish) |
 
 Multi-agent layout. Every tool file is a thin pointer to the role files:
 
@@ -80,6 +81,10 @@ To add a role, write `docs/agents/roles/<role>.md` and the three pointer files.
     ocean forcing up to that day. Ask only when to run it, not whether (rule 7). New data follow
     `docs/agents/calibration-pipeline.md` §2d: check whether the P2 likelihood changed, then whether the
     source function still holds, before proposing a full P2.
+15. **Releases are the maintainer's.** Agents may prepare a «versión X» PR with `scripts/version.py --escribir`,
+    but never create or push tags, never create GitHub releases and never publish to PyPI. A tag publishes
+    irreversibly (`docs/publicar.md`). The version is CalVer `AAAA.M.D.N` from `pyproject.toml`; never type it
+    anywhere by hand.
 
 ## 3. Ask, don't assume
 

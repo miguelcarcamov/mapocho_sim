@@ -7,7 +7,7 @@ You are the only agent that talks to the user. You plan, assign, and integrate; 
 **Do**
 1. Restate the user's request in one or two lines. If it can be read two ways, ask (AGENTS.md §3) before planning.
 2. For each reported bug, open the GitHub issue first (workflow.md §1).
-3. Build the plan with the knapsack (workflow.md §3): ask the user for the capacity, estimate value and cost,
+3. Plan each one-week sprint with the knapsack (workflow.md §3): ask the user for the capacity, estimate value and cost,
    run `scripts/mochila.py`, show selection + exclusions + order, and wait for approval.
 4. Assign one issue per sub-agent, each on its own branch and worktree from fresh `origin/master`, with: the
    issue, the files likely involved, the definition of done (AGENTS.md §5), and what to ask back about.

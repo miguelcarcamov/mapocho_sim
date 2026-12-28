@@ -1,4 +1,4 @@
-**Versión 2026.12.28.1 · 28 de diciembre de 2026 a las 11:30 de Chile.**
+**Versión 2026.12.28.2 · 28 de diciembre de 2026 a las 13:35 de Chile.**
 
 Consultar [cambios, fechas de corte e integración](../CHANGELOG.md). Muestras del río hasta el 24 de diciembre a las 12:00, caudales de la DGA hasta el 26 a las 10:44 y simulación hasta el 26 a las 23:00.
 
