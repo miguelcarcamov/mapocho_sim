@@ -1,0 +1,5 @@
+estacion,lugar,fecha,hora,mn,mn_dis,cu,cu_dis,so4,ph,fe,al,as,zn,ce_uScm
+108,Canal El Bollo,2026-12-02,13:50,11.3,10.9,5.19,0.327,<458.9,7.2,6.22,13.4,0.007,2,893
+137,Estero Yerba Loca antes Junta San Francisco,2026-12-02,13:06,0.732,0.395,2.44,0.141,<117.2,7.2,10.9,9.25,0.014,0.146,277.2
+190,Río Mapocho en Los Almendros,2026-12-02,14:12,12.5,11,16.6,0.352,<477.1,6.1,19.6,43.5,0.024,3.08,891
+195,Río Molina antes Río San Francisco,2026-12-02,12:42,0.733,0.013,0.033,<0.007,<9.6,6.9,14.2,16.1,0.013,0.038,90.6

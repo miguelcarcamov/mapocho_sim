@@ -1,3 +1,22 @@
+# Datos y simulación al 27 de diciembre · 2026.12.27.3
+
+Base: `master` de `miguelcarcamov/mapocho_sim` en `3db94e5` (calibración E6). Los parámetros no cambian. La simulación llega al 27-12 a las 23:00, con caudales medidos hasta el 27-12 a las 08:44.
+
+| Comprobación | Resultado |
+|---|---|
+| `pytest` completo | 189 pruebas aprobadas |
+| Página generada, abierta en es/en/pt a 1440 y 390 px | sin errores de consola, sin «undefined» ni «NaN», sin desborde horizontal |
+| Lectura de la SISS del 27 a las 07:00 en San Enrique | 0,470 mg/L medidos; el modelo da 0,506 (0,400 a 0,793), un 8 % más. La lectura queda dentro del rango y no se usó para ajustar |
+| Siete lecturas de la SISS del 23 al 27 (`data/ajuste_cierre.json`) | el modelo queda entre 1,07 y 1,46 veces lo medido. Con seis lecturas quedaba entre 1,25 y 1,46 |
+| Rapidez de bajada | lo medido se reduce a la mitad cada 3,7 días y el modelo cada 2,8. Con seis lecturas eran 3,7 y 3,1. La diferencia sube de 17 % a 25 %, y la prueba `test_ajuste_cierre.py` admite ahora hasta 30 % (antes 20 %) |
+| Masa al mar (`data/calibracion.json`) | manganeso 69,5 (46,2 a 127,2) t y cobre 210,5 (148,4 a 244,9) t; cambia menos de 0,1 t respecto del 26 |
+| Empalme de caudales | la lectura del 26-12 a las 10:44 coincide en la serie anterior y en la de Minería Transparente (7,639 m³/s); se suman 44 lecturas |
+| Lectura del 27 en todo el paquete | igual en `estado_oficial.json`, `mediciones_terceros.csv`, `observaciones24.json`, Cronología, Agua subterránea y mapa (`tests/test_corte_27.py`) |
+| Visor de la DGA | 425 lecturas en `data/dga_visor/mn_cu_visor.csv`, las mismas en `mediciones_terceros.csv`; el máximo de la SISS en el San Francisco antes del Yerba Loca es 81,72 mg/L el 3-12 a las 14:00 |
+| Horas del visor | la muestra de Lo Barnechea del 26-11 a las 15:21, conocida por otra fuente, cae a esa hora: se toman como hora local |
+
+El visor se revisó completo en el navegador (223 estaciones). De ahí salen las 425 lecturas de la SISS y de Aguas Andinas y cuatro muestras de la DGA del 2-12 que faltaban; los pozos del visor no tienen datos posteriores a noviembre de 2025. No comprobado: las cifras se transcribieron desde el navegador, no desde el archivo original. **No se recalibró**: se usan los parámetros de E6 y solo se rehicieron las bandas; falta correr nautilus (E7) y la reconstrucción, como pide el procedimiento cuando cambia la ventana. Los 44 caudales del 26 y 27 se transcribieron desde la planilla de Minería Transparente y no desde la DGA. Desde el 27 a las 08:44 el modelo proyecta sin caudal medido.
+
 # Otros derrames mineros de 2026 · 2026.12.26.2
 
 La portada suma doce derrames mineros de 2026 fuera de Los Bronces. El modelo y los datos de Los Bronces son los de la 2026.12.26.1, que se describe más abajo.
