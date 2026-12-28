@@ -2,6 +2,11 @@
 
     uv run python scripts/importar_dga_linea.py datos_dga_mapocho.xlsx
     uv run python scripts/importar_dga_linea.py --san-francisco 2026-12-19_dga_san_francisco_1-19dic.xls
+    uv run python scripts/importar_dga_linea.py --agregar data/dga_linea/los_almendros_dgasat_23a26dic.csv [datos_dga_mapocho.xlsx]
+
+Con --agregar la serie de Los Almendros se alarga con una descarga directa de la DGA (DGASAT: caudal, conductividad y pH).
+Las lecturas que ya estaban no cambian y deben coincidir valor a valor con la descarga. Si se da la planilla de Minería
+Transparente, aporta la temperatura, la precipitación y la turbiedad de las horas nuevas que tenga.
 
 La descarga de la DGA para el San Francisco (tabla HTML con extensión .xls) trae el nombre de la
 estación truncado («RIO SAN FRAN»); por sus caudales y por la red DGA corresponde a la estación
@@ -97,8 +102,49 @@ def san_francisco(origen):
     print(f"{n} filas -> {out.relative_to(RAIZ)}")
 
 
+def agregar(descarga, planilla=None):
+    """Alarga data/dga_linea/los_almendros.csv con las lecturas de `descarga` posteriores a la última guardada."""
+    out, meta_f = SALIDA / "los_almendros.csv", SALIDA / "los_almendros.meta.json"
+    serie = list(csv.DictReader(open(out, encoding="utf-8")))
+    previas = {r["fecha_hora"]: r for r in serie}
+    nuevas = list(csv.DictReader(open(descarga, encoding="utf-8")))
+    pares = (("q_m3s", "q_m3s"), ("ce_uScm", "ce_us_cm"), ("ph", "ph"))
+    comunes = [r for r in nuevas if r["fecha_hora"] in previas]
+    malas = [(r["fecha_hora"], a) for r in comunes for a, b in pares if abs(float(previas[r["fecha_hora"]][a]) - float(r[b])) > 1e-6]
+    if malas or not comunes:
+        raise SystemExit(f"la descarga no coincide con la serie guardada: {malas[:5] or 'sin horas en común'}")
+    extra = {}
+    if planilla:
+        filas = list(openpyxl.load_workbook(planilla, read_only=True)["Mediciones"].iter_rows(values_only=True))
+        extra = {r[0].strftime("%Y-%m-%dT%H:%M"): dict(temp_c=r[1], pp_mm=r[3], turbiedad_ntu=r[6]) for r in filas[1:] if r[0] is not None}
+    ultima = max(previas)
+    for r in nuevas:
+        if r["fecha_hora"] <= ultima:
+            continue
+        e = extra.get(r["fecha_hora"], {})
+        t = lambda v: "" if v is None else f"{float(v):g}"
+        serie.append(dict(fecha_hora=r["fecha_hora"], temp_c=t(e.get("temp_c")), q_m3s=t(r["q_m3s"]), pp_mm=t(e.get("pp_mm")),
+                          ce_uScm=t(r["ce_us_cm"]), ph=t(r["ph"]), turbiedad_ntu=t(e.get("turbiedad_ntu"))))
+    with open(out, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, [c for c, _ in COLS])
+        w.writeheader()
+        w.writerows(serie)
+    meta = json.loads(meta_f.read_text(encoding="utf-8"))
+    fin = lambda x: f"{x[8:10]}-{x[5:7]}-{x[:4]} {x[11:]}"
+    meta.update(filas=len(serie), hasta=fin(serie[-1]["fecha_hora"]), sha256_csv=hashlib.sha256(out.read_bytes()).hexdigest(),
+                agregado=dict(archivo=Path(descarga).name, desde=fin(min(r["fecha_hora"] for r in nuevas if r["fecha_hora"] > ultima)),
+                              hasta=fin(serie[-1]["fecha_hora"]), lecturas=len(serie) - len(previas), comprobadas=len(comunes),
+                              temperatura_y_turbiedad_hasta=fin(max((k for k in extra if k > ultima), default=ultima)),
+                              nota="Caudal, conductividad y pH directos de la DGA (DGASAT). Temperatura, precipitación y turbiedad, de la "
+                                   "recopilación de Minería Transparente, hasta donde llega."))
+    meta_f.write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(serie) - len(previas)} lecturas nuevas hasta {serie[-1]['fecha_hora']}; {len(comunes)} comprobadas")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "--san-francisco":
         san_francisco(sys.argv[2])
+    elif sys.argv[1] == "--agregar":
+        agregar(*sys.argv[2:4])
     else:
         main(sys.argv[1])

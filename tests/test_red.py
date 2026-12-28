@@ -142,3 +142,34 @@ def test_lote_igual_a_corridas_individuales(maipo):
         _, cj, _ = Red(mj).simular()
         for k in c:
             assert np.allclose(cj[k][:, 0], c[k][:, j], rtol=1e-9, atol=1e-12), (j, k)
+
+
+def _tramo_uniforme(**tramo):
+    lon0, lat0 = -70.5, -33.4
+    lon1 = lon0 + 0.2                              # ~18 km
+    return dict(nodos={"A": dict(lon=lon0, lat=lat0), "B": dict(lon=lon1, lat=lat0)},
+                tramos=[dict(id="t", de="A", a="B", pendiente=0.004, coords=[[lon0, lat0], [lon1, lat0]], **tramo)],
+                sinuosidad=1.0, dx=100.0, horas=8, salida_min=10,
+                aportes={"A": dict(Q=10.0, comp=dict(cu=1.0, mn=0.3))})
+
+
+def test_fondo_que_se_pierde_queda_quieto_sin_descarga():
+    """Con decaimiento_fondo (#84) el fondo decae como exp(−k·x/U) y, sin descarga, el sumidero lo mantiene."""
+    red = Red(_tramo_uniforme(decaimiento_fondo=dict(cu=0.5)))
+    t, c, _ = red.simular()
+    h = red.h["t"]
+    cu, mn = c["t"][:, ESPECIES.index("cu")], c["t"][:, ESPECIES.index("mn")]
+    x = (np.arange(h["nx"]) + 0.5) * h["dx"]
+    assert cu[0] == pytest.approx(np.exp(-0.5 / 3600 * x / h["U"]), rel=1e-9)
+    # la red casi no se mueve de ese fondo: el perfil inicial es el exponencial exacto y el esquema lo transporta
+    # discretizado (con k = 0,5 /h, el fondo baja ×12 en el tramo y la deriva queda bajo 1 %)
+    assert cu[-1] == pytest.approx(cu[0], rel=1e-2)
+    assert mn[-1] == pytest.approx(0.3, rel=1e-9)            # las demás especies, sin cambio
+    assert cu[0, -1] < 0.9                                    # y el fondo sí bajó
+
+
+def test_sin_decaimiento_fondo_nada_cambia():
+    """Sin la clave, el resultado es exactamente el de antes."""
+    _, a, _ = Red(_tramo_uniforme()).simular()
+    _, b, _ = Red(_tramo_uniforme(decaimiento_fondo={})).simular()
+    assert np.array_equal(a["t"], b["t"])

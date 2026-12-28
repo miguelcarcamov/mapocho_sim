@@ -9,9 +9,18 @@
  "verificacion": "coincide valor a valor con las descargas originales DGA del 14 al 22-12-2026 publicadas en github.com/estepaLabs/mineriatransparente",
  "archivo": "dga.xlsx",
  "sha256_archivo": "b1bffd51f4ffe929afec2694827e9bff20d40f1d8373329bf61da86f84e7c6e0",
- "filas": 2521,
+ "filas": 2645,
  "desde": "01-11-2026 00:14",
- "hasta": "23-12-2026 20:44",
- "sha256_csv": "c38aebc7caf67dc36293aeaa10a95a689e378662e61979123996e32802edeff0",
- "caudal": "Caudal tomado directamente de la DGA (DGASAT, valores instantáneos, consulta del 24-12-2026). La DGA revisó hacia atrás la serie preliminar: la recopilación de Minería Transparente traía caudales hasta ×2,1 los actuales (×1,1 desde el 18-11, ×1,4 el 9-12, ×2,1 el 22-12). Temperatura, precipitación y turbiedad siguen de la recopilación; conductividad y pH coinciden valor a valor con la DGA actual (2521 lecturas)."
+ "hasta": "26-12-2026 10:44",
+ "sha256_csv": "6fe02b1da54f7cccdb021829a7b1058d146dff8c2827dfebf475bf3cb9b45f6d",
+ "caudal": "Caudal tomado directamente de la DGA (DGASAT, valores instantáneos, consulta del 24-12-2026). La DGA revisó hacia atrás la serie preliminar: la recopilación de Minería Transparente traía caudales hasta ×2,1 los actuales (×1,1 desde el 18-11, ×1,4 el 9-12, ×2,1 el 22-12). Temperatura, precipitación y turbiedad siguen de la recopilación; conductividad y pH coinciden valor a valor con la DGA actual (2521 lecturas).",
+ "agregado": {
+  "archivo": "los_almendros_dgasat_23a26dic.csv",
+  "desde": "23-12-2026 21:14",
+  "hasta": "26-12-2026 10:44",
+  "lecturas": 124,
+  "comprobadas": 42,
+  "temperatura_y_turbiedad_hasta": "25-12-2026 09:44",
+  "nota": "Caudal, conductividad y pH directos de la DGA (DGASAT). Temperatura, precipitación y turbiedad, de la recopilación de Minería Transparente, hasta donde llega."
+ }
 }

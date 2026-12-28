@@ -1,0 +1,224 @@
+/* Orden de lectura para el mapa y los controles. No cambia las escalas. */
+@media screen {
+ .lb .mast{height:64px;border-color:#d6e3e7}
+ .lb .mast .brand img{max-height:43px;object-fit:contain}
+ .lb .mast .lb-tab.lb-on{color:#006c65}
+ .lb .mast .lb-tab:focus-visible{outline:2px solid #055f72;outline-offset:-3px}
+ .lb #mapa-rio{padding-top:14px}
+ .lb #mapa-rio .headrow h1{font-size:clamp(24px,2.07vw,36px);line-height:1.14;letter-spacing:-.035em}
+ #mapa-rio .headrow .firma{margin-top:6px}
+ #explore:not(.expanded)>.vista-resumen{margin-bottom:12px;padding-inline:1px}
+ #explore:not(.expanded) .seleccion-tiempo select{background-color:#fff;border:1px solid #c8d9de;cursor:pointer}
+ #explore:not(.expanded) #ux-tools{padding:6px 9px 6px 13px;border:1px solid #d0dfe3;border-radius:12px;background:#fff}
+ #ux-tools .gw-tools{gap:4px 9px}
+ #ux-tools .gw-tools label{background:#fff;border-radius:8px;border:1px solid #d7e2e4;padding:3px 10px;min-height:36px;gap:7px;color:#345160;font-size:13px;transition:background .15s}
+ #ux-tools .gw-tools label:has(input:checked){background:#e3f4ef;color:#035c55;border-color:#bee3d9}
+ #ux-tools .gw-tools label:hover{border-color:#438e86}
+ #ux-tools .gw-tools input{width:16px;height:16px}
+ #ux-tools :is(#ux-more,#ux-area){min-height:36px;font-size:13px;background-color:#fff}
+ #ux-tools #ux-more{background:#eff6f7;border-color:#d4e4e7}
+ #ux-tools #ux-more[aria-expanded=true]{background:#d8eeeb}
+ #explore:not(.expanded) .cinta-mapa{min-height:68px;padding:10px 3px}
+ #explore .cinta-mapa .onda-mini{color:#00897f}
+ #explore .indicador-ruta .supuesto[data-forecast=yes]{color:#844609}
+ #explore:not(.expanded) :is(.mapcard,.reading),.lb .sim-card,#sim-form{border-color:#cddde1;box-shadow:0 3px 10px #17384907,0 1px 2px #17384905}
+ #explore:not(.expanded) .reading{padding:16px;gap:10px;background:linear-gradient(#eff8f7 0,#fff 105px)}
+ #explore .reading .pt-top{padding-bottom:9px}
+ #explore .reading .pt-top h3{margin:4px 0;font-size:clamp(22px,1.65vw,30px)}
+ #explore .reading #riesgo-mn{background:#f5f8fa;padding:7px 10px;margin-top:9px;border-radius:5px}
+ #explore .reading #mn-rango{color:#405d6b}
+ #explore .reading .pt-bottom{padding-top:9px}
+ #explore .reading .pt-bottom .more{margin-top:8px}
+ #explore:not(.expanded) #mini{margin-top:8px}
+ #explore:not(.expanded) .mapcard .playbar{padding-block:7px}
+ #explore .mapcard .playbar #franja-descargas{height:35px}
+ #explore:not(.expanded) .mapcard .trackbox{min-width:0}
+ #sim-elegir{display:none}
+ #simulador .cl-explain{margin:0 0 8px}
+ #simulador #cl-modes{margin-bottom:5px}
+ #simulador #sim-presetnota{margin-top:0}
+ #simulador #sim-calc{margin:8px 0 0}
+ #simulador .sim-barra{gap:9px}
+ #simulador .sim-form .cl-advanced{padding-top:0}
+ #simulador #cl-run{border-radius:10px}
+}
+@media(min-width:1001px){
+ #explore:not(.expanded){--hmap:clamp(320px,calc(100svh - 425px),min(37vw,800px));column-gap:14px}
+ #explore:not(.expanded) .reading #mini{flex:1 1 110px;min-height:100px}
+ #explore:not(.expanded) .reading #ficha-rio .metric strong{font-size:clamp(37px,3vw,53px)}
+ #explore:not(.expanded) .reading .pt-desc{margin-top:0}
+ #explore:not(.expanded) .reading .pt-bottom .peak{font-size:13px;gap:4px}
+ #explore:not(.expanded) .reading .pt-bottom .peak span{gap:5px}
+ #explore:not(.expanded) .reading .metric{margin-top:2px}
+}
+@media(min-width:1001px) and (max-height:820px){
+ .lb .mast{height:56px}
+ .lb .mast .brand img{max-height:39px}
+ .lb #mapa-rio{padding-top:10px}
+ .lb #mapa-rio .headrow h1{font-size:25px}
+ #mapa-rio .headrow .firma{margin-top:3px;font-size:13px}
+ #explore:not(.expanded)>.vista-resumen{margin-bottom:9px}
+ #explore:not(.expanded) .cinta-mapa{min-height:60px;padding-block:7px}
+ #explore:not(.expanded) .mapcard .playbar{padding-block:4px}
+ #explore:not(.expanded) .mapcard .playbar #franja-descargas{height:29px}
+ #explore:not(.expanded) #river-stage{padding-block:3px}
+ #explore:not(.expanded){--hmap:clamp(302px,calc(100svh - 390px),34vw)}
+ #explore:not(.expanded) .reading{gap:7px;padding:12px 14px}
+ #explore:not(.expanded) .reading #mini{flex-basis:92px;min-height:90px;margin-top:6px}
+ #explore:not(.expanded) .reading .pt-top{padding-bottom:7px}
+ #explore:not(.expanded) .reading #riesgo-mn{margin-top:6px;padding-block:4px}
+ #explore:not(.expanded) .reading .pt-bottom{padding-top:6px}
+}
+@media(max-width:1100px){
+ #ux-tools .gw-tools strong{display:none}
+ #ux-tools .gw-tools{column-gap:6px}
+ #ux-tools .gw-tools label{padding-inline:7px}
+}
+@media(min-width:691px) and (max-width:1000px){
+ #explore:not(.expanded)>.vista-resumen{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ #explore:not(.expanded) .headrow .firma{margin-top:3px}
+ #explore:not(.expanded) .seleccion-tiempo{margin:0}
+ #explore:not(.expanded) #ux-tools{grid-template-columns:1fr auto;gap:4px}
+ #ux-tools .ux-route{grid-row:1;grid-column:2;gap:5px}
+ #ux-tools :is(#ux-more,#ux-area){font-size:12px;padding-inline:5px}
+ #ux-tools #ux-area{max-width:145px}
+ #ux-tools .gw-reach{grid-row:2}
+ #explore:not(.expanded){--hmap:clamp(295px,calc(100svh - 481px),46vw)}
+}
+@media(max-width:875px){
+ .lb .mast{height:56px}
+ .lb .mast .lb-tabs.visible{padding:10px 14px;gap:3px}
+ .mast .lb-tab.lb-on{background:#e9f6f4}
+ .lb .mast .lb-tab{padding-inline:12px;border-radius:7px}
+}
+@media(max-width:690px){
+ .lb #mapa-rio{padding-top:10px}
+ .lb #mapa-rio .headrow h1{font-size:clamp(20px,5.6vw,24px);text-wrap:balance}
+ #mapa-rio .headrow .firma{margin-top:4px}
+ #explore:not(.expanded)>.vista-resumen{margin-bottom:7px}
+ #explore:not(.expanded) .seleccion-tiempo{margin-top:7px}
+ #explore:not(.expanded) #ux-tools{padding:6px;gap:5px}
+ #ux-tools .gw-tools{gap:5px}
+ #ux-tools .gw-tools label{flex:auto;justify-content:center;padding:3px 4px;gap:4px;font-size:clamp(11.5px,3.2vw,14px);min-height:38px}
+ #ux-tools .gw-tools input{width:14px;height:14px}
+ #ux-tools :is(#ux-area,#ux-more){font-size:12.5px;min-height:38px}
+ #explore:not(.expanded){--hmap:clamp(247px,min(75vw,calc(100svh - 551px)),376px)}
+ /* Se conserva la advertencia de proyección antes del mapa. */
+ #explore:not(.expanded):is([data-vista=todo],[data-vista=mapocho]){grid-template-columns:minmax(0,3fr) minmax(0,1fr);column-gap:0}
+ #explore:not(.expanded):is([data-vista=todo],[data-vista=mapocho])>.cinta-mapa{display:contents}
+ #explore:not(.expanded) .indicador-ruta{grid-column:1/-1;padding:8px 0}
+ #explore:not(.expanded) .indicador-ruta>div{justify-content:space-between;width:100%;gap:2px 5px}
+ #explore:not(.expanded) :is(.mapcard,.reading,.pie-recorrido){grid-column:1/-1}
+ #explore:not(.expanded):is([data-vista=todo],[data-vista=mapocho]) :is(#zona-numeros,#santiago-mn){order:1;margin:12px 0 0;background:white;min-height:66px;align-content:center}
+ #explore:not(.expanded):is([data-vista=todo],[data-vista=mapocho]) #zona-numeros{grid-column:1;align-items:center;border-radius:10px 0 0 10px;padding-left:7px}
+ #explore:not(.expanded):is([data-vista=todo],[data-vista=mapocho]) #santiago-mn{grid-column:2;border-radius:0 10px 10px 0}
+ #explore:not(.expanded) .reading{order:2}
+ #explore:not(.expanded) .pie-recorrido{order:3}
+ #explore:not(.expanded) .mapcard>.mapkey{grid-template-columns:minmax(0,1fr) auto;min-height:0;height:auto;gap:1px 6px;padding:5px 10px 4px}
+ #explore:not(.expanded) .mapcard>.mapkey>.key-title{grid-row:1;grid-column:1;width:auto;justify-content:flex-start;gap:7px;min-height:23px}
+ #explore:not(.expanded) .mapcard>.mapkey #ley-ref{grid-row:1;grid-column:2;width:auto;margin:0;font-size:10.5px}
+ #explore:not(.expanded) .mapcard>.mapkey #ley-barra{height:8px}
+ #explore:not(.expanded) .mapcard>.mapkey :is(#ley-barra,#ley-cortes){grid-column:1/-1}
+ #explore:not(.expanded) .mapcard>.mapkey #nota-mn-canales{grid-column:1/-1}
+ #explore:not(.expanded) .mapcard .playbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 7px;padding:6px 9px}
+ #explore:not(.expanded) .mapcard .trackbox{display:contents}
+ #explore:not(.expanded) .mapcard .playbar :is(.playbuttons,.speed){grid-row:1}
+ #explore:not(.expanded) .mapcard .playbar .playbuttons{grid-column:1}
+ #explore:not(.expanded) .mapcard .playbar .speed{grid-column:3}
+ #explore:not(.expanded) .mapcard .playbar .clave-descargas{grid-row:1;grid-column:2;gap:1px 6px;line-height:1.15;font-size:10px}
+ #explore:not(.expanded) .mapcard .playbar .clave-descargas strong{font-size:10px}
+ #explore:not(.expanded) .mapcard .playbar :is(#franja-descargas,#mp-rango,.days){grid-column:1/-1}
+ #explore:not(.expanded) .mapcard .playbar #franja-descargas{height:28px;margin-top:3px}
+ #explore:not(.expanded) #river-stage{padding:3px 10px}
+}
+@media(max-width:690px){
+ #explore:not(.expanded) .seleccion-tiempo{margin-top:0}
+ #explore:not(.expanded) .mapcard>.mapkey>.key-title:first-child{grid-column:1!important}
+ #explore:not(.expanded) .mapcard>.mapkey #ley-ref{max-width:42vw;line-height:1.2;white-space:normal;flex-wrap:wrap;justify-content:end;text-align:right}
+ #explore:not(.expanded) .mapcard>.mapkey .key-title button[data-info]{margin:0;min-height:24px;min-width:24px}
+ #explore:not(.expanded) .mapcard>.mapkey .key-title button[data-info]:after{inset:-10px}
+ #explore:not(.expanded) .mapcard>.mapkey>.key-title{white-space:normal}
+ #explore:not(.expanded) .mapcard .playbar .event-dates{grid-column:1/-1;grid-row:4}
+ #explore:not(.expanded) .mapcard .playbar #franja-descargas{grid-row:2}
+ #explore:not(.expanded) .mapcard .playbar #mp-rango{grid-row:3}
+ #explore:not(.expanded) .mapcard .playbar .clave-descargas{display:contents}
+ #explore:not(.expanded) .mapcard .playbar .clave-descargas strong{grid-row:1;grid-column:2;text-align:center;font-size:11px;line-height:1.22}
+ #explore:not(.expanded) .mapcard .playbar .clave-descargas span{grid-row:5;white-space:normal;margin-top:5px;line-height:1.24;font-size:10.5px}
+ #explore:not(.expanded) .mapcard .playbar .clave-descargas i{flex:none;width:9px;height:9px}
+ #explore:not(.expanded) .mapcard .playbar{grid-template-columns:auto minmax(0,1fr) minmax(26%,auto);gap:0 5px;padding-block:4px 7px}
+ #explore:not(.expanded) .mapcard .playbar .speed{justify-self:end}
+ #explore:not(.expanded){--hmap:clamp(238px,min(75vw,calc(100svh - 588px)),375px)}
+ #explore:not(.expanded) .indicador-ruta .supuesto{font-size:clamp(10.5px,2.8vw,12px)}
+ #explore:not(.expanded) .indicador-ruta b{font-size:clamp(12px,3.17vw,14px)}
+ #explore:not(.expanded) .reading #ficha-rio .metric-label button{min-height:26px}
+ #explore:not(.expanded) .reading #ficha-rio .metric-label button:after{inset:-8px 0}
+}
+@media(max-width:960px){
+ #simulador>h2{font-size:23px;margin-bottom:10px}
+ #simulador .sim-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #simulador #sim-form{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px 10px;margin:0;padding:11px 12px}
+ #sim-form>h3{margin:0;font-size:14px}
+ #simulador #sim-presets{display:none}
+ #sim-elegir{display:block;width:100%;min-width:0;font:600 14px 'DM Sans',sans-serif;color:#075f59;background:#effaf7;border:1px solid #9accc5;border-radius:8px;padding:7px;min-height:42px;text-overflow:ellipsis}
+ #simulador #sim-calc,#simulador .cl-advanced{grid-column:1/-1;margin:0}
+ #simulador #sim-calc{font-size:12px}
+ #simulador .cl-advanced summary{padding:8px 0 2px}
+ #simulador .sim-card .sim-barra{padding:10px 12px;gap:7px}
+ #simulador .sim-card .sim-ref{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;font-size:12px}
+ #simulador .sim-ref select{width:auto;min-width:0;max-width:100%}
+ #simulador .sim-card .scape{min-height:clamp(255px,72vw,370px)}
+ #simulador #cl-modes{margin:0 0 4px}
+ #simulador #cl-modes button{min-height:40px;padding:6px 10px}
+ #simulador #cl-national .cl-geo,#simulador #cl-national .cl-rest{display:contents}
+ #cl-national .cl-geo>:is(.cl-key,.cl-deposit-filter),#cl-national .cl-rest>:not(#cl-run){order:2}
+ #cl-national #cl-run{margin:9px 0 5px;order:1}
+ #cl-national .cl-geo .cl-map{min-width:0}
+ #cl-national .cl-top{gap:0 12px}
+ #cl-national .cl-top strong{font-size:17px}
+ #cl-national .cl-top span{font-size:12px}
+ #simulador .cl-explain{margin-bottom:4px}
+ #simulador{padding-top:12px}
+}
+@media(min-width:1001px){
+ #explore:not(.expanded) .mapcard .playbar{padding-block:6px}
+ #explore:not(.expanded) .mapcard .playbar #franja-descargas{height:32px}
+}
+/* Fundido de los bordes cuando la extensión del fondo no cubre el marco completo. */
+#cuenca{background:linear-gradient(90deg,#b3c8d0,#dfe9eb 49%,#ebefec)}
+#cuenca .basemap{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+@media(max-width:690px){
+ #explore:not(.expanded) .mapcard .playbar .clave-descargas strong{font-size:10.5px;text-wrap:balance}
+ #simulador .sim-card .sim-ref{white-space:nowrap}
+ #explore:not(.expanded) .mapcard .playbar{grid-template-columns:auto minmax(0,1fr) 26%}
+ #explore:not(.expanded) .mapcard .playbar .clave-descargas span{font-size:clamp(10px,2.65vw,12px)}
+}
+@media(max-width:374px){
+ #explore:not(.expanded) .mapcard .playbar{grid-template-columns:auto minmax(0,1fr) 23%;padding-inline:6px}
+ #explore:not(.expanded) .mapcard .playbar .clave-descargas strong{font-size:10px}
+ #explore:not(.expanded) .mapcard .playbar .clave-descargas span{font-size:10px}
+ #explore:not(.expanded) .mapcard .playbar .clave-descargas i{margin-right:3px}
+ #ux-tools .gw-tools{gap:4px}
+ #ux-tools .gw-tools label{padding-inline:2px;gap:3px}
+}
+@media(min-width:961px){
+ #simulador:not(.cl-on){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:22px}
+ #simulador:not(.cl-on)>.sim-grid{grid-column:1/-1}
+ #simulador:not(.cl-on)>:is(h2,#cl-modes,.cl-explain){margin:0 0 16px}
+ #simulador:not(.cl-on)>.cl-explain[open]{grid-row:2;grid-column:1/-1}
+}
+#simulador #rs-play{display:inline-grid;place-items:center;background:#007970;color:white;width:40px;height:40px;border-radius:50%;flex:none}
+#simulador #rs-play:hover{background:#005e59}
+#simulador #rs-play svg{fill:currentColor;width:21px;height:21px}
+#simulador .sim-form>#sim-presetnota{margin-top:12px}
+@media(min-width:961px) and (max-height:820px){
+ .lb #simulador{padding-top:16px}
+ #simulador .sim-card .scape{min-height:clamp(310px,calc(100svh - 420px),400px)}
+ #simulador .sim-barra{padding-block:9px}
+ #simulador #sim-numeros{padding-block:8px}
+}
+@media(max-width:359px){
+ #explore:not(.expanded) .seleccion-tiempo{grid-template-columns:minmax(0,1fr) auto}
+ #explore:not(.expanded) .seleccion-tiempo #par-vista{grid-column:1/-1}
+ #explore:not(.expanded) .scape .tools{bottom:40px}
+ #explore:not(.expanded) .scape .credits{font-size:8px}
+}

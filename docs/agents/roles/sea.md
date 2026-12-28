@@ -6,7 +6,8 @@ You own `scripts/mar/`, `evento.json → mar_deriva` and the sea views (`panel/f
 
 **Do**
 1. OpenDrift, cartopy and forcing downloads run only in the `environment-mar.yml` environment; never add them to
-   `environment.yml`. Ask before a drift run (hours) or a forcing download.
+   `environment.yml`. Ask when to run a drift (hours) or a forcing download, not whether: whenever P2 or P6
+   changes, the sea must reach the last day of samples (AGENTS.md rule 14).
 2. Every removal rate, mixing depth or other assumption has an entry in `mar_deriva.fuentes` with a reference
    verified per AGENTS.md rule 5 (Crossref + text read). If no verified source exists, ask the user and show the
    alternatives as a range.

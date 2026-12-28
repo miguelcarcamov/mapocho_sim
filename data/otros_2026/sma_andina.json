@@ -1,0 +1,91 @@
+{
+ "fuente": "SMA, informe técnico de fiscalización, División Andina de Codelco",
+ "url": "https://snifa.sma.gob.cl/General/Descargar/1104205618",
+ "agua_ovejeria": {
+  "nota": "Laguna de aguas claras del tranque Ovejería, seis muestras de octubre a diciembre de 2018, mg/L. Un null es un valor bajo el límite de detección.",
+  "so4": [
+   1908,
+   1876,
+   1920,
+   1882,
+   2010,
+   1857
+  ],
+  "mn": [
+   0.217,
+   0.261,
+   0.223,
+   0.238,
+   0.269,
+   0.281
+  ],
+  "mo": [
+   0.63,
+   0.635,
+   0.59,
+   0.59,
+   0.63,
+   0.58
+  ],
+  "cu": [
+   null,
+   0.145,
+   0.08,
+   null,
+   null,
+   0.286
+  ],
+  "ce_uScm": [
+   3456,
+   3475,
+   3529,
+   3573,
+   3544,
+   3568
+  ]
+ },
+ "relave_andina": {
+  "nota": "Fracción sólida y seca del relave «cola total», agosto a octubre de 2018, porcentaje en peso.",
+  "cu": [
+   0.102,
+   0.082,
+   0.099
+  ],
+  "mn": [
+   0.05,
+   0.041,
+   0.046
+  ],
+  "mo": [
+   0.007,
+   0.008,
+   0.009
+  ],
+  "zn": [
+   0.01,
+   0.008,
+   0.01
+  ],
+  "pb": [
+   0.001,
+   0.001,
+   0.002
+  ]
+ },
+ "derrame_2019": {
+  "inicio": "2019-01-23T13:12",
+  "duracion_h": 2,
+  "volumen_m3": 1705,
+  "relave_seco_m3": 338,
+  "agua_m3": 1367,
+  "distancia_bl10_km": 1.5,
+  "maximo_hora": "2019-01-23T14:26",
+  "ce_maxima_uScm": 334,
+  "alza_pct": 80,
+  "vuelta_hora": "2019-01-23T16:26",
+  "dilucion_sma": [
+   20,
+   30
+  ]
+ }
+}

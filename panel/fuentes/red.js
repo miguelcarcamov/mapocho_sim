@@ -97,6 +97,8 @@ function filtrar(){
  const incompatible=tipo.selectedOptions[0]?.disabled;
  if(incompatible)tipo.value='todo';
  visibles=grupo.filter(c=>match(c,tipo.value)&&q.split(/\s+/).every(w=>fichado.get(c.codigo).includes(w)));
+ // Con texto en el buscador, primero el canal que se llama así, después los que empiezan con ese texto y al final sus derivados.
+ if(q){const orden=c=>{const n=texto(c.nombre),m=texto(nombre(c)).replace(/^canal /,'');return n===q||m===q?0:n.startsWith(q)||m.startsWith(q)?1:2};visibles=visibles.map((c,i)=>[orden(c),i,c]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}
  const ayuda=$('#filtro-ayuda');ayuda.hidden=!incompatible;
  if(incompatible)ayuda.textContent='Ese filtro no tiene coincidencias en este sistema. Se muestran todos los tipos de registro.';
  const exact=visibles.find(c=>texto(c.nombre)===q||texto(nombre(c)).replace(/^canal /,'')===q);
@@ -222,7 +224,7 @@ function pulso(c,svg,puntos,w,h,esquema){
  const centro=foco.append('circle').attr('r',6.7);
  const sinPerfil=active==='ph'?trc('El pH solo se muestra donde se midió. Consulta las muestras de la DGA.','pH is shown only at sampling sites. See DGA measurements.','O pH aparece apenas nos locais de coleta. Consulte as medições da DGA.'):trc('Sin ruta continua desde una bocatoma del modelo. Solo se calcula el tiempo de viaje local.','No continuous route from a modeled intake. Local travel time only.','Sem trajeto contínuo desde uma captação do modelo. Apenas tempo de viagem local.');
  const sinHora=trc('La hora de entrada queda fuera de la serie.','Entry time falls outside the series.','A hora de entrada está fora da série.');
- const cierre=matriz()?.nombre==='Las Mercedes'?trc('Cierre informado el 19 de diciembre.','Closure reported on 19 December.','Fechamento informado em 19 de dezembro.'):matriz()?.nombre?.includes('Mallarauco')?trc('Se informó un cierre preventivo en la zona.','A preventive closure was reported in this area.','Foi informado um fechamento preventivo na área.'):aviso(matriz()||c)?trc('Hay un aviso de cierre.','A closure was reported.','Há um aviso de fechamento.'):'';
+ const cierre=matriz()?.nombre==='Las Mercedes'?trc('Cierre informado el 19 de diciembre. El 25 el Gobierno ordenó abrir todas las bocatomas.','Closure reported on December 19. On December 25 the Government ordered all intakes to be opened.','Fechamento informado em 19 de dezembro. No dia 25 o Governo ordenou abrir todas as tomadas.'):matriz()?.nombre?.includes('Mallarauco')?trc('Reabierta el 24 de diciembre, según informó el Gobierno. Antes hubo un cierre preventivo en la zona.','Reopened on December 24, as the Government reported. A preventive closure had been in place in this area.','Reaberta em 24 de dezembro, segundo o Governo. Antes houve um fechamento preventivo na área.'):aviso(matriz()||c)?trc('Tuvo aviso de cierre. El 25 de diciembre el Gobierno ordenó abrir todas las bocatomas.','A closure was reported. On December 25 the Government ordered all intakes to be opened.','Teve aviso de fechamento. Em 25 de dezembro o Governo ordenou abrir todas as tomadas.'):'';
  $('#sim-sub').textContent=(esquema?trc('Esquema','Schematic','Esquema'):fuente(c))+' · '+nf(a.km,2)+' km';
  $('#sim-nombre').textContent=nombre(c);
  $('#sim-encabezado').textContent=nombre(c)+' · '+tituloQ();
@@ -285,23 +287,35 @@ function detalle(){
  const ram=c!==p;
  const zona=p.nombre.includes('Mallarauco');
  const vinculo=(clave,etiqueta)=>'<a target="_blank" rel="noopener noreferrer" href="'+D.fuentes_22.find(v=>v.clave===clave).url+'">'+etiqueta+'</a>';
- const avisoFuente=zona?'El aviso se refiere a la zona de Mallarauco, sin detallar cada compuerta. '+vinculo('mall22','El Maipo'):p.estado+' · '+vinculo('can2',p.referencia);
+ const apertura=D.estado_oficial.bocatomas.apertura_total;
+ const avisoFuente=zona?'El Gobierno informó la apertura de la bocatoma de Mallarauco el 24 de diciembre. El 25 ordenó abrir todas las demás. El aviso de cierre del 22 se refería a la zona, sin detallar cada compuerta. '+vinculo('mall22','El Maipo'):p.estado+' · '+vinculo('can2',p.referencia)+' <span>El 25 de diciembre el Gobierno ordenó abrir todas las bocatomas de riego.</span> <a target="_blank" rel="noopener noreferrer" href="'+apertura.url+'">'+apertura.medio+'</a>';
  info.innerHTML='<div><h4>'+limpieza(c.nombre)+'</h4><span>'+limpieza(ram?'Ramal de '+p.nombre:'Canal con captación directa')+' · '+nf(c.km_trazado,2)+' km de trazado</span></div>'+
  '<div><b>'+rios(p)+'</b><span>'+(p.km_rio!=null?'Km '+nf(p.km_rio,2)+' del recorrido'+(ram?' · Bocatoma de '+limpieza(p.nombre):''):'Sin una ubicación comparable en el río')+'</span></div>'+
- '<div><b>'+(zona?'Cierre en la zona · 22 dic':aviso(p)?'Cierre informado':'Estado sin confirmar')+'</b><span>'+(aviso(p)||zona?(ram?'Canal matriz · ':'')+avisoFuente:'No se encontró un aviso individual para este canal.')+'</span></div>';
+ '<div><b>'+(zona?'Reabierta el 24 dic · cierre previo del 22 dic':aviso(p)?'Cierre informado':'Estado sin confirmar')+'</b><span>'+(aviso(p)||zona?(ram?'Canal matriz · ':'')+avisoFuente:'No se encontró un aviso individual para este canal.')+'</span></div>';
  if(active==='ph'){leer.innerHTML='<p class="lb-p">No se estima el pH del río en las bocatomas. Consulta las muestras de la DGA en los 12 puntos de riego.</p>';return}
  if(!serie.has(p.codigo)){
   leer.innerHTML='<p class="lb-p">No se estimó la concentración. '+(p.lon==null?'No se pudo asociar una bocatoma a este trazado.':p.distancia_m>500?'La bocatoma queda a más de 500 metros del recorrido simulado.':'Esta captación está fuera del tramo simulado del Maipo.')+(p.nombre==='Corral Quemado'?' El 1 de diciembre se midió manganeso en el río San Francisco, en el sector de Corral Quemado. El resultado equivalía a 96,8 veces el límite de riego. Se desconoce la concentración dentro del canal.':'')+'</p>';return;
  }
  const [a,b]=picos.get(p.codigo);
  const tit=ram?'La curva corresponde al río frente a la captación de '+limpieza(p.nombre)+'. Se desconoce cuánto llegó a este ramal.':'La curva muestra el valor de '+(active==='ph'?'pH':riverName().toLowerCase())+' en el río junto a la bocatoma. Para saber cuánto entró al canal se necesitan datos de apertura y caudal.';
- leer.innerHTML='<div class="red-metricas"><div><span>Hora seleccionada</span><b id="red-ahora">'+conc(serie.get(p.codigo)[paso].v)+'</b><small id="red-fecha">'+dia(serie.get(p.codigo)[paso].x)+'</small></div>'+resumen('Máximo antes del 19 dic',conc(a.v),dia(a.x))+resumen('Máximo desde el 19 dic',conc(b.v),dia(b.x))+'</div><p class="lb-p">'+tit+(active==='mn'&&p.nombre==='Las Mercedes'?' En una muestra del 2 de diciembre se midieron <b>5,56 mg/L</b> en la bocatoma.':'')+'</p>';
+ leer.innerHTML='<div class="red-metricas"><div><span>Hora seleccionada</span><b id="red-ahora">'+conc(serie.get(p.codigo)[paso].v)+'</b><small id="red-fecha">'+dia(serie.get(p.codigo)[paso].x)+'</small><small id="red-veces">'+frenteAlLimite(serie.get(p.codigo)[paso].v)+'</small></div>'+resumen('Máximo antes del 19 dic',conc(a.v),dia(a.x))+resumen('Máximo desde el 19 dic',conc(b.v),dia(b.x))+(normaRiego(active)?resumen('Límite de riego',nf(normaRiego(active),normaRiego(active)<1?2:0)+(active==='ph'?'':' mg/L'),b.v>normaRiego(active)?'El máximo desde el 19 dic lo supera '+(b.v/normaRiego(active)).toLocaleString('es-CL',{maximumFractionDigits:1})+' veces':'El máximo desde el 19 dic queda bajo el límite'):'')+'</div>'+cuando(serie.get(p.codigo))+'<p class="lb-p">'+tit+(active==='mn'&&p.nombre==='Las Mercedes'?' En una muestra del 2 de diciembre se midieron <b>5,56 mg/L</b> en la bocatoma.':'')+'</p>';
  actualizar();
+}
+// La hora elegida frente al límite de riego del parámetro, con el mismo cálculo de la portada.
+function frenteAlLimite(v){
+ const n=normaRiego(active);if(!n||!Number.isFinite(v))return'';
+ return v<=n?'Bajo el límite de riego':(v/n).toLocaleString('es-CL',{maximumFractionDigits:v/n<10?1:0})+' veces el límite de riego';
+}
+// Desde cuándo el río junto a la bocatoma queda bajo el límite de riego en la simulación, o si no baja antes de que termine.
+function cuando(s){
+ const n=normaRiego(active);if(!n||!s?.length)return'';
+ let i=s.length-1;while(i>=0&&!(s[i].v>n))i--;
+ return '<p class="lb-p"><b>'+(i<0?'En la simulación el río no supera el límite de riego en este punto.':i===s.length-1?'Al terminar la simulación ('+dia(s[i].x)+') el río junto a la bocatoma sigue sobre el límite de riego.':'En la simulación el río junto a la bocatoma queda bajo el límite de riego desde el '+dia(s[i+1].x)+'.')+'</b> Es una proyección del modelo. No reemplaza un análisis del agua del canal.</p>';
 }
 function actualizar(){
  repintarRio?.();pintarClaves();
  const d=serie.get(matriz()?.codigo)?.[paso];if(!d||!$('#red-ahora'))return;
- $('#red-ahora').textContent=conc(d.v);$('#red-fecha').textContent=dia(d.x);
+ $('#red-ahora').textContent=conc(d.v);$('#red-fecha').textContent=dia(d.x);if($('#red-veces'))$('#red-veces').textContent=frenteAlLimite(d.v);
  if(marcador)marcador(d);
 }
 window.pintarRed=h=>{paso=Math.min(fin,Math.max(0,Math.round(h)));if(!$('#regantes').hidden){actualizar();comparar()}else if(pintarPerfil)pintarPerfil()};
@@ -319,6 +333,13 @@ dash.draw('serie-red',el=>{
  const inicio=x(tm('2026-12-19'));
  f.g.append('rect').attr('x',inicio).attr('width',f.w-inicio).attr('height',f.h).attr('fill','#fff3e5');
  L.axes(f,x,y,{xf:L.fD,ylab:riverName()+(active==='ph'?'':' (mg/L)')+' · Simulación'});
+ const tope=normaRiego(active);
+ if(tope&&tope<=y.domain()[1]){
+  f.g.append('line').attr('x2',f.w).attr('y1',y(tope)).attr('y2',y(tope)).attr('stroke','#b3261e').attr('stroke-width',1.4).attr('stroke-dasharray','5 3');
+  const ley=f.g.append('g').attr('transform','translate(6,10)');
+  ley.append('line').attr('x2',22).attr('stroke','#b3261e').attr('stroke-width',1.4).attr('stroke-dasharray','5 3');
+  ley.append('text').attr('x',28).attr('dy','.34em').attr('font-size',12).attr('fill','#9c1f18').attr('paint-order','stroke').attr('stroke','#fff').attr('stroke-width',3).text('Límite de riego · '+nf(tope,tope<1?2:0)+(active==='ph'?'':' mg/L'));
+ }
  f.g.append('path').attr('d',d3.line().x(d=>x(d.x)).y(d=>y(d.v))(s)).attr('stroke',color).attr('stroke-width',2).attr('fill','none');
  f.g.append('text').attr('x',f.w).attr('text-anchor','end').attr('y',-3).attr('font-size',11).attr('fill','#95520b').text('Desde el 19 dic');
  const marca=f.g.append('line').attr('y2',f.h).attr('stroke',morado).attr('stroke-dasharray','3 2'), dot=f.g.append('circle').attr('r',4.5).attr('stroke','white').attr('fill',morado);
@@ -405,7 +426,7 @@ function comparar(){
  $('#red-comparar').style.display=active==='ph'?'none':'';
  tabla.innerHTML=filas.map(r=>'<tr><td><button translate="no" data-elegir="'+r.canal.codigo+'">'+limpieza(r.canal.nombre)+'</button></td><td>'+rios(r.canal)+'</td><td>'+nf(r.km,2)+'</td><td><div style="--porc:'+100*r.actual/mayor+'%">'+conc(r.actual)+'</div></td><td>'+conc(r.antes)+'</td><td>'+conc(r.despues)+'</td><td>'+(r.horas<0?'—':nf(r.horas,0)+' h')+'</td></tr>').join('');
  const lim=normaRiego(active),con=filas.filter(r=>r.horas>0),med=d3.median(filas.filter(r=>r.horas>=0),r=>r.horas);
- $('#red-resumen-riego').innerHTML=lim==null?'':'<b>'+con.length+' de '+filas.length+'</b> <span>bocatomas tuvieron el río sobre la norma de riego</span> <span>('+nf(lim,lim<1?2:0)+' mg/L, NCh 1333)</span> <span>y sobre el doble de su nivel previo al derrame al menos una hora.</span> <span>Mediana:</span> <b>'+nf(med,0)+' h</b> <span>de 665.</span>';
+ $('#red-resumen-riego').innerHTML=lim==null?'':'<b>'+con.length+' de '+filas.length+'</b> <span>bocatomas tuvieron el río sobre la norma de riego</span> <span>('+nf(lim,lim<1?2:0)+' mg/L, NCh 1333)</span> <span>y sobre el doble de su nivel previo al derrame al menos una hora.</span> <span>Mediana:</span> <b>'+nf(med,0)+' h</b> <span>de '+nf(pl.at(-1).h-pl[0].h,0)+'.</span>';
 }
 $('#orden-red').onchange=()=>{comparar();$('.red-tabla').scrollTop=0};
 $('#ranking-red').onclick=ev=>{

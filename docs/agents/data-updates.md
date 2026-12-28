@@ -37,6 +37,9 @@ new data
        contrast   → re-run the contrast script and report whether the model still reproduces the data
 ```
 
+Before recommending (b), apply `calibration-pipeline.md` §2d. A longer window or new flows never change the P2
+likelihood, so (a) plus the sea is enough. For new samples, first check whether the source function still holds.
+
 Rule of thumb for the recommendation: if the new data fall **within** the range the model already
 reproduces, (a) is enough. If they are outside the predictive band, or add a new series, or change
 the discharge, recommend (b). The user decides.
@@ -49,10 +52,10 @@ Reaches and nodes are listed in `architecture.md` §4.
 |---|---|---|---|---|
 | **Source** (DESC) | SMA/SNIFA balances (`data/sma/descargas.csv`), effluent compositions, unreported windows | the forcing of everything downstream | `factor`, `factor_pls`, `rebalse_*`, `no_informada_Q`, `residual_*` | `bajar_sma.py` + `extraer_sma.py` → PR. Then usually recalibration (ask). The inverse discharge reconstruction (#45) must also be redone; its code lives on branch `fuente-inversa`. `panel/analisis/descarga_reconstruida.py` only reads its result. |
 | **San Francisco** (sf-a, sf-b, sf-c: SF-VTO, SF-PMS, SF-AYL) | SMA/ETFA lab samples, DGA flow above Yerba Loca (`data/dga_linea/san_francisco.csv`), DGA lab | likelihood (lab); flow is used as information on `Q_SF` | `Q_SF`, `Q_yl`, `factor`, `k_mn`, `k_cu`, `fK` (dilution vs loss, #62) | import, then (a) or (b). Re-run `scripts/contraste/caudal_sf_trazador.py` and `pendiente_so4_mn.py` if SO4 or Mn change. |
-| **Junta Molina / Los Almendros** (sf-c→map-1: RM-LA, DGA-LA) | SMA lab at RM-LA; DGA 30-min Q, CE, pH, turbidity at Los Almendros | likelihood: lab, Mn and SO4 from conductivity, load windows | `escala_Q_LA`, mixing operator β (from conductivity only), `factor` | `importar_dga_linea.py` (or `bajar_dga_linea.py`). The CE→Mn regression (`estimar_mn_desde_ce`) is refitted automatically; check its r² in the log. The DGA revises preliminary series backwards: diff the new file against the old one and report the changes. |
+| **Junta Molina / Los Almendros** (sf-c→map-1: RM-LA, DGA-LA) | SMA lab at RM-LA; DGA 30-min Q, CE, pH, turbidity at Los Almendros | likelihood: lab, Mn and SO4 from conductivity, load windows | `escala_Q_LA`, mixing operator β (from conductivity only), `factor` | `importar_dga_linea.py` (or `bajar_dga_linea.py`). With `--agregar` a DGASAT download extends the Los Almendros series and the stored rows stay as they are. The CE→Mn regression (`estimar_mn_desde_ce`) is refitted automatically; check its r² in the log. The DGA revises preliminary series backwards: diff the new file against the old one and report the changes. |
 | **Upper Mapocho to Maipo** (map-2 … mb-3: C-ARR, HUA, COL, ZAN, MAI) | press, municipal or citizen values; DGA lab; DGA flows of tributaries (Arrayán) | press is in the likelihood with `RIOSIM_ABAJO=1` (E4 default); the rest goes to contrasts | `fU`, `Q_arr`, and losses below Junta Molina (weakly identified, #17, #70) | add to `evento.json → prensa_aguas_abajo` with source and URL, then `scripts/contraste/aguas_abajo.py`. Ask before recalibrating. |
 | **Lower Maipo to the mouth** (my-1 … my-4: CHO, PUA, CAB, MAR) | DGA flows Maipo and Puangue (`data/dga_linea/maipo_*`, `puangue_*`), estuary samples | fixed inputs (`fijos`: `Q_mai`, `Q_pua`) and contrasts | mass to the sea (dilution, not mass) | update `fijos` and `fijos_notas` with the DGA source, then (a). The mass to the sea and the sea fields change. |
-| **Sea** (beyond MAR) | new forcing days (HYCOM, SMOC, Open-Meteo), sea measurements | drift response (unit mass); measurements would be validation only | removal and mixing depth (`mar_deriva`, cited) | when the river ensemble changes, `ponderar.py` runs inside `--rehacer-bandas` (needs `data/mar/respuesta/`). New forcing or a longer window needs `scripts/mar/forzado.py` + `deriva.py` in `environment-mar.yml` (hours; ask). |
+| **Sea** (beyond MAR) | new forcing days (HYCOM, SMOC, Open-Meteo), sea measurements | drift response (unit mass); measurements would be validation only | removal and mixing depth (`mar_deriva`, cited) | when the river ensemble changes, `ponderar.py` runs inside `--rehacer-bandas` (needs `data/mar/respuesta/`). New forcing or a longer window needs `scripts/mar/forzado.py` + `deriva.py` in `environment-mar.yml` (hours; ask when). The sea always reaches the last day of samples (AGENTS.md rule 14). |
 
 ## 3. After any model re-run
 
@@ -65,3 +68,5 @@ Reaches and nodes are listed in `architecture.md` §4.
 4. Run `pytest`, build the page, check the methodology (posterior and evidence), the summary map
    (all species, all views) and the sea panel.
 5. The PR description lists the before → after table of headline figures.
+6. Run `scripts/auditar_cifras.py --copias` (and `--modelo` after a recalibration). Every hand-written figure that
+   comes from the model or the data becomes `{{id}}` (`calibration-pipeline.md` §2b).

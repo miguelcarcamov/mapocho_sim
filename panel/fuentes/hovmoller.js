@@ -39,11 +39,12 @@ function dibujar(){
  g.drawImage(tmp,0,0,img.width,img.height,M0.l,M0.t,W,H*(FILAS-1)*DKM/KM_MAX+H*DKM/KM_MAX);
  svg.attr('width',ancho).attr('height',alto).attr('viewBox',[0,0,ancho,alto]).selectAll('*').remove();
  // puntos de control
- const pts=svg.append('g').attr('class','hov-puntos');
+ const pts=svg.append('g').attr('class','hov-puntos');let abajo=-99;
  for(const p of M.puntos){
   const yy=y(p.km),rot=ROTULOS.has(p.id);
   pts.append('line').attr('x1',M0.l).attr('x2',M0.l+W).attr('y1',yy).attr('y2',yy).attr('stroke','#fff').attr('stroke-opacity',rot?.75:.35).attr('stroke-width',rot?1:.6).attr('stroke-dasharray',rot?null:'3 3');
-  if(rot)pts.append('text').attr('x',M0.l-6).attr('y',yy).attr('dy','.32em').attr('text-anchor','end').text(movil?p.name.replace(' · mar','').split(' ').slice(-1)[0]:p.name.replace(' · mar',''));
+  // Dos puntos muy cercanos (Junta Molina y Los Almendros) dejan 13 px entre sus rótulos para que no se tapen.
+  if(rot)pts.append('text').attr('x',M0.l-6).attr('y',abajo=Math.max(yy,abajo+13)).attr('dy','.32em').attr('text-anchor','end').text(movil?p.name.replace(' · mar','').split(' ').slice(-1)[0]:p.name.replace(' · mar',''));
  }
  // eje de fechas: un rótulo cada 5 días
  const ejeX=svg.append('g').attr('class','hov-eje').attr('transform','translate(0,'+(M0.t+H)+')');

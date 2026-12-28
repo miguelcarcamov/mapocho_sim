@@ -146,9 +146,10 @@ def lee_destinos(path: Path) -> list[dict]:
     """
     path = Path(path)
     wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
-    if "Destino PLS y Neutralizada" not in wb.sheetnames:
+    hoja = next((h for h in ("Destino PLS y Neutralizada", "Destino PLS - Neutralizada") if h in wb.sheetnames), None)
+    if hoja is None:
         return []
-    filas = list(wb["Destino PLS y Neutralizada"].iter_rows(values_only=True))
+    filas = list(wb[hoja].iter_rows(values_only=True))
     i = next(k for k, r in enumerate(filas) if any(str(c).strip() == "Nombre" for c in r if c is not None))
     cab = [re.sub(r"\s+", " ", str(c)).strip() if c is not None else "" for c in filas[i]]
     destino = [str(c).strip() if c is not None else "" for c in filas[i + 1]] if i + 1 < len(filas) else []

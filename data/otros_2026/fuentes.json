@@ -1,0 +1,50 @@
+[
+ {
+  "archivo": "casos.json",
+  "que": "Fecha, lugar, material y volumen de cada caso, con su fuente. Lo que no está publicado va como supuesto, con su rango y su motivo.",
+  "url": "",
+  "consultado": "2026-12-26"
+ },
+ {
+  "archivo": "geoquimica_sernageomin.csv",
+  "que": "Muestras geoquímicas de los depósitos de relaves de cada faena, en ppm. SERNAGEOMIN las vincula al depósito si caen a menos de 100 m. El cobre, zinc, plomo, arsénico, molibdeno y cadmio bajo el límite de detección van como los informa la fuente.",
+  "url": "https://www.sernageomin.cl/catastro-relaves.html",
+  "consultado": "2026-12-26"
+ },
+ {
+  "archivo": "caudales_dga_cr2.csv",
+  "que": "Caudal medio mensual de las estaciones de la DGA, compilado por el CR2 (versión 2018). Solo el mes de cada derrame.",
+  "url": "https://www.cr2.cl/datos-de-caudales/",
+  "consultado": "2026-12-26"
+ },
+ {
+  "archivo": "recorridos.json",
+  "que": "Trazado del río desde el punto de entrada, con la distancia en km y el área de cuenca de HydroRIVERS en km². Los esteros y el río Toqui son de OpenStreetMap (ODbL).",
+  "url": "https://www.openstreetmap.org/copyright",
+  "consultado": "2026-12-26"
+ },
+ {
+  "archivo": "canales_cnr.json",
+  "que": "Canales de la Comisión Nacional de Riego cuya fuente es el río de cada caso y que nacen a menos de 1,6 km del recorrido. Trazado simplificado.",
+  "url": "https://ideserver.sma.gob.cl/arcgis/rest/services/IDE/Recursos_hidricos_glaciares/MapServer/3",
+  "consultado": "2026-12-26"
+ },
+ {
+  "archivo": "pozos.json",
+  "que": "Pozos de la red de la DGA y sistemas de agua potable rural de la DOH a menos de 3 km del recorrido.",
+  "url": "https://mapas2.mop.gob.cl/",
+  "consultado": "2026-12-26"
+ },
+ {
+  "archivo": "quebradas_dga.txt",
+  "que": "Quebradas y esteros de la red de drenaje de la DGA alrededor de cada recorrido, simplificados. Solo dibujan el fondo del mapa.",
+  "url": "https://ideserver.sma.gob.cl/arcgis/rest/services/IDE/Recursos_hidricos_glaciares/MapServer/2",
+  "consultado": "2026-12-26"
+ },
+ {
+  "archivo": "sma_andina.json",
+  "que": "Composición del relave y del agua de relave de Andina, y mediciones del derrame del 23 de enero de 2019 en el río Blanco.",
+  "url": "https://snifa.sma.gob.cl/General/Descargar/1104205618",
+  "consultado": "2026-12-26"
+ }
+]

@@ -1,0 +1,33 @@
+{
+  "corte": "2026-12-24",
+  "cuenca": "057",
+  "fuentes": {
+    "nivel": {
+      "url": "https://mapas2.mop.gob.cl/niveles_estaticos_pozos_historico.zip",
+      "sha256": "359cae06e0fd2db47aa48960f03977b0344eab53efebda9906f9cc4f93ffc1d7"
+    },
+    "calidad": {
+      "url": "https://mapas2.mop.gob.cl/calidad_agua_historico.zip",
+      "sha256": "00aec5760f871c0dbf9120cfe5e64d08a219bff4d39067f9b9640947cec3c5d8"
+    },
+    "catastro": {
+      "url": "https://mapas2.mop.gob.cl/",
+      "sha256": "bee4dc48448d399afb9fe0cd0425a4195603ba588c7478ae07dfc2c32b43a6bd"
+    }
+  },
+  "criterio": "Unión por código de las estaciones con nivel, los pozos del catastro y las estaciones de calidad con POZO en su nombre o código en los conjuntos anteriores. Se conserva la primera posición disponible en ese orden. Distancia a la traza del modelo en EPSG 32719. Los códigos individuales pueden compartir coordenadas.",
+  "niveles": [
+    "fecha",
+    "nivel_m",
+    "observación"
+  ],
+  "lab": [
+    "fecha",
+    "hora",
+    "parámetro",
+    "operador",
+    "valor",
+    "unidad",
+    "código de parámetro"
+  ]
+}

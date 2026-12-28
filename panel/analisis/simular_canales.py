@@ -4,10 +4,13 @@ from statistics import median
 import csv,math
 from interpolar import en_rio
 raiz=Path(__file__).resolve().parent
+# Duración de la descarga del 19 y 20 de diciembre, de las 00:15 a las 23:51 del día siguiente (cronología).
+DESCARGA_H=47+36/60
+
 def simular(db):
  nombres={'mn_dis':'Manganeso','cu_dis':'Cobre','al_dis':'Aluminio','id78':'Hierro','zn_dis':'Zinc','id41':'Cobalto','id107':'Plata','id95':'Níquel','id27':'Cadmio'}
  with (raiz/'data/sma/mediciones.csv').open(encoding='utf-8-sig') as f:
-  brutos=[r for r in csv.DictReader(f) if r['punto']=='RM-LA' and r['grupo']=='laboratorio' and r['unidad']=='mg/L' and '2026-11-25'<=r['fecha']<='2026-12-22']
+  brutos=[r for r in csv.DictReader(f) if r['punto']=='RM-LA' and r['grupo']=='laboratorio' and r['unidad']=='mg/L' and '2026-11-25'<=r['fecha']<='2026-12-23']
  met=db['referencias_metales']=[]
  for par,metal in nombres.items():
   rows=[r for r in brutos if r['parametro']==par]
@@ -19,8 +22,7 @@ def simular(db):
  sims=db['simulaciones_canales']=[];metales=db['resultados_metales']=[]
  # Solo los canales del recorrido del derrame llevan concentraciones. Para el resto se calcula el tiempo de viaje.
  vinculados={c['codigo'] for c in db['canales']}|{'MAL-UNION','JV-LOMATTA'}
- # Duración de la descarga del 19 y 20 de diciembre, de las 00:15 a las 23:51 del día siguiente.
- DESCARGA=(47+36/60)*3600
+ DESCARGA=DESCARGA_H*3600
  for c in canales:
   k=c['codigo'];m=cat[k];L=(m['longitud_km'] or 5)*1000
   es_mer=k=='05753010001100000000000'
@@ -58,4 +60,4 @@ def simular(db):
  ('FAO · Estructuras de conducción del agua','https://www.fao.org/fishery/docs/CDrom/FAO_Training/FAO_Training/General/x6708s/x6708s08.htm','Cálculo de velocidad y caudal mediante la ecuación de Manning, apartado 25. Las dimensiones son supuestas.'),
  ('CNR · Proyecto Santiago Sur, 1998','https://bibliotecadigital.ciren.cl/handle/123456789/10181','Referencia histórica del canal Las Mercedes en la central Carena, p. 10.'),
  ('Canal Las Mercedes · serie de Carena','https://es.wikipedia.org/wiki/Canal_Las_Mercedes#Caudal_y_r%C3%A9gimen','Transcripción de la tabla histórica de la CNR. Media de 10,16 m³/s en Carena. No corresponde a un aforo del derrame.')]:
-  db['fuentes'].append(dict(fuente=nombre,aporta=desc,periodo='Referencia',registros=None,url=url,consultado='2026-12-22',tipo='Cartografía y métodos'))
+  db['fuentes'].append(dict(fuente=nombre,aporta=desc,periodo='Referencia',registros=None,url=url,consultado='2026-12-23',tipo='Cartografía y métodos'))

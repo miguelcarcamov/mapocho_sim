@@ -1,0 +1,939 @@
+[
+ {
+  "id": "camion-b12",
+  "pozo_cercano": {
+   "nombre": "SG 1",
+   "codigo": "02700006",
+   "km": 107.3
+  },
+  "fecha": "2026-01-30",
+  "nombre": {
+   "es": "Camión con ácido, Ruta B-12",
+   "en": "Acid truck, Route B-12",
+   "pt": "Caminhão com ácido, Rota B-12"
+  },
+  "corto": {
+   "es": "Ruta B-12",
+   "en": "Route B-12",
+   "pt": "Rota B-12"
+  },
+  "lugar": {
+   "es": "Km 97, entre Mejillones y Tocopilla",
+   "en": "Km 97, between Mejillones and Tocopilla",
+   "pt": "Km 97, entre Mejillones e Tocopilla"
+  },
+  "lon": -70.13,
+  "lat": -22.52,
+  "ubicacion": "aproximada",
+  "estado": "confirmado",
+  "clase": "acido",
+  "que": {
+   "es": "Un camión volcó y derramó cerca de 3.500 litros de ácido sulfúrico. El suelo lo absorbió y no llegó a la calzada.",
+   "en": "A truck overturned and spilled about 3,500 litres of sulfuric acid. The soil absorbed it and it did not reach the road.",
+   "pt": "Um caminhão tombou e derramou cerca de 3.500 litros de ácido sulfúrico. O solo absorveu o ácido, que não chegou à pista."
+  },
+  "material": {
+   "es": "Ácido sulfúrico",
+   "en": "Sulfuric acid",
+   "pt": "Ácido sulfúrico"
+  },
+  "volumen_m3": {
+   "valor": 3.5,
+   "min": 3.5,
+   "max": 3.5,
+   "tipo": "dato"
+  },
+  "fuentes": [
+   [
+    "Cooperativa",
+    "https://cooperativa.cl/noticias/pais/region-de-antofagasta/camionero-murio-tras-volcamiento-y-posterior-incendio-en-ruta-de-tocopilla/2026-01-30/200036.html"
+   ]
+  ]
+ },
+ {
+  "id": "camion-hornitos",
+  "pozo_cercano": {
+   "nombre": "SNYMM2",
+   "codigo": "02740001",
+   "km": 103.9
+  },
+  "fecha": "2026-04-16",
+  "nombre": {
+   "es": "Camión con ácido, Hornitos",
+   "en": "Acid truck, Hornitos",
+   "pt": "Caminhão com ácido, Hornitos"
+  },
+  "corto": "Hornitos",
+  "lugar": {
+   "es": "Ruta 1, km 86, Mejillones",
+   "en": "Route 1, km 86, Mejillones",
+   "pt": "Rota 1, km 86, Mejillones"
+  },
+  "lon": -70.28,
+  "lat": -22.92,
+  "ubicacion": "aproximada",
+  "estado": "confirmado",
+  "clase": "acido",
+  "que": {
+   "es": "Un camión volcó y derramó ácido sulfúrico en la ruta, cerca del balneario Hornitos.",
+   "en": "A truck overturned and spilled sulfuric acid on the road, near the Hornitos beach resort.",
+   "pt": "Um caminhão tombou e derramou ácido sulfúrico na estrada, perto do balneário Hornitos."
+  },
+  "material": {
+   "es": "Ácido sulfúrico",
+   "en": "Sulfuric acid",
+   "pt": "Ácido sulfúrico"
+  },
+  "volumen_m3": {
+   "valor": 3.5,
+   "min": 0.1,
+   "max": 15,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "Nadie publicó el volumen. Se parte de 3,5 m³, el volumen del volcamiento de la Ruta B-12. El máximo es una cisterna completa de 28 toneladas.",
+    "en": "No volume was published. The starting value is 3.5 m³, as in the Route B-12 accident. The maximum is a full 28-tonne tanker.",
+    "pt": "O volume não foi publicado. Parte-se de 3,5 m³, o volume do acidente da Rota B-12. O máximo é um tanque cheio de 28 toneladas."
+   }
+  },
+  "fuentes": [
+   [
+    "Portal Antofagasta",
+    "https://www.portalantofagasta.cl/volcamiento-de-camion-con-acido-sulfurico-genera-emergencia-en-mejillones/"
+   ]
+  ]
+ },
+ {
+  "id": "camion-calama",
+  "pozo_cercano": {
+   "nombre": "Moctezuma",
+   "codigo": "02110018",
+   "km": 10.3
+  },
+  "fecha": "2026-06-24",
+  "nombre": {
+   "es": "Camión con ácido, Calama",
+   "en": "Acid truck, Calama",
+   "pt": "Caminhão com ácido, Calama"
+  },
+  "corto": "Calama",
+  "lugar": {
+   "es": "Ruta 25, km 108, Calama",
+   "en": "Route 25, km 108, Calama",
+   "pt": "Rota 25, km 108, Calama"
+  },
+  "lon": -68.98,
+  "lat": -22.5,
+  "ubicacion": "aproximada",
+  "estado": "confirmado",
+  "clase": "acido",
+  "que": {
+   "es": "Un camión volcó y derramó parte del ácido sulfúrico en la calzada.",
+   "en": "A truck overturned and spilled part of its sulfuric acid on the road.",
+   "pt": "Um caminhão tombou e derramou parte do ácido sulfúrico na pista."
+  },
+  "material": {
+   "es": "Ácido sulfúrico",
+   "en": "Sulfuric acid",
+   "pt": "Ácido sulfúrico"
+  },
+  "volumen_m3": {
+   "valor": 3.5,
+   "min": 0.1,
+   "max": 15,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "Nadie publicó el volumen. Se parte de 3,5 m³, el volumen del volcamiento de la Ruta B-12. El máximo es una cisterna completa de 28 toneladas.",
+    "en": "No volume was published. The starting value is 3.5 m³, as in the Route B-12 accident. The maximum is a full 28-tonne tanker.",
+    "pt": "O volume não foi publicado. Parte-se de 3,5 m³, o volume do acidente da Rota B-12. O máximo é um tanque cheio de 28 toneladas."
+   }
+  },
+  "fuentes": [
+   [
+    "Timeline Antofagasta",
+    "https://www.timeline.cl/mantienen-monitoreo-de-la-emergencia-derrame-de-acido-sulfurico-tras-volcamiento-de-camion-en-ruta-cercana-a-calama/"
+   ]
+  ]
+ },
+ {
+  "id": "cenizas",
+  "fecha": "2026-07-17",
+  "fecha_fin": "2026-07-20",
+  "nombre": {
+   "es": "Minera Las Cenizas",
+   "en": "Las Cenizas mine",
+   "pt": "Mineradora Las Cenizas"
+  },
+  "corto": "Las Cenizas",
+  "lugar": {
+   "es": "Cabildo, río La Ligua",
+   "en": "Cabildo, La Ligua river",
+   "pt": "Cabildo, rio La Ligua"
+  },
+  "lon": -71.079769,
+  "lat": -32.423178,
+  "ubicacion": "deposito",
+  "estado": "confirmado",
+  "clase": "contacto",
+  "recorrido": "cenizas",
+  "canales": "cenizas",
+  "rio": "Río La Ligua",
+  "que": {
+   "es": "Las piscinas se llenaron con la lluvia y la piscina N.º 4 descargó agua en contacto con relave a la quebrada Rincón del Chinchorro. En el río La Ligua, el aluminio, el cobre, el manganeso y el plomo superaron el límite por un tiempo, según la SMA. Cerraron cuatro sistemas de agua potable rural.",
+   "en": "The ponds filled with rain and pond No. 4 discharged water that had been in contact with tailings into the Rincón del Chinchorro ravine. In the La Ligua river, aluminium, copper, manganese and lead exceeded the limit for a time, according to the environmental regulator (SMA). Four rural drinking-water systems were closed.",
+   "pt": "As lagoas encheram com a chuva e a lagoa N.º 4 descarregou água em contato com rejeito na ravina Rincón del Chinchorro. No rio La Ligua, o alumínio, o cobre, o manganês e o chumbo superaram o limite por um tempo, segundo o órgão ambiental (SMA). Quatro sistemas de água potável rural foram fechados."
+  },
+  "material": {
+   "es": "Agua en contacto con relave",
+   "en": "Water in contact with tailings",
+   "pt": "Água em contato com rejeito"
+  },
+  "quimica": "cen4",
+  "sustancias": [
+   "mn",
+   "cu",
+   "pb"
+  ],
+  "volumen_m3": {
+   "valor": 1000,
+   "min": 100,
+   "max": 10000,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "Nadie publicó el volumen. Se parte de 1.000 m³ y se puede mover entre 100 y 10.000 m³.",
+    "en": "No volume was published. The starting value is 1,000 m³, adjustable from 100 to 10,000 m³.",
+    "pt": "O volume não foi publicado. Parte-se de 1.000 m³, ajustável de 100 a 10.000 m³."
+   }
+  },
+  "duracion_h": {
+   "valor": 12,
+   "min": 6,
+   "max": 48,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "Nadie publicó cuánto duró. Se suponen 12 horas de lluvia intensa.",
+    "en": "No duration was published. Twelve hours of heavy rain are assumed.",
+    "pt": "A duração não foi publicada. Supõem-se 12 horas de chuva intensa."
+   }
+  },
+  "estacion": "5221002",
+  "mes": "07",
+  "area_estacion": 1841,
+  "caudal_inicial": "alto",
+  "punto": {
+   "nombre": "Peñablanca",
+   "lon": -71.0972,
+   "lat": -32.4627
+  },
+  "fuentes": [
+   [
+    "Superintendencia del Medio Ambiente",
+    "https://portal.sma.gob.cl/index.php/contingencia-en-minera-las-cenizas-sma-abrio-investigacion-y-coordina-fiscalizaciones-en-el-lugar/"
+   ],
+   [
+    "Pressenza",
+    "https://www.pressenza.com/es/2026/08/relave-de-minera-las-cenizas-dejo-a-penablanca-sin-su-sistema-de-agua-potable-tras-lluvias-de-julio/"
+   ]
+  ]
+ },
+ {
+  "id": "delta",
+  "fecha": "2026-07-18",
+  "fecha_fin": "2026-07-23",
+  "nombre": {
+   "es": "Planta Delta de ENAMI",
+   "en": "ENAMI Delta plant",
+   "pt": "Planta Delta da ENAMI"
+  },
+  "corto": {
+   "es": "Planta Delta",
+   "en": "Delta plant",
+   "pt": "Planta Delta"
+  },
+  "lugar": {
+   "es": "Ovalle",
+   "en": "Ovalle",
+   "pt": "Ovalle"
+  },
+  "lon": -71.228122,
+  "lat": -30.508634,
+  "ubicacion": "deposito",
+  "estado": "confirmado",
+  "clase": "contacto",
+  "recorrido": "delta",
+  "rio": "Quebrada Talhuén",
+  "hipotetico": true,
+  "que": {
+   "es": "Cayeron más de 200 mm de lluvia y el agua sobrepasó el muro del depósito de relaves espesados. El material quedó en terrenos vecinos y no hay un río afectado documentado. La simulación muestra qué pasaría si bajara por la quebrada Talhuén.",
+   "en": "More than 200 mm of rain fell and water overtopped the wall of the thickened tailings deposit. The material stayed on neighbouring land and no affected river is documented. The simulation shows what would happen if it flowed down the Talhuén ravine.",
+   "pt": "Choveu mais de 200 mm e a água ultrapassou o muro do depósito de rejeitos espessados. O material ficou em terrenos vizinhos e não há rio afetado documentado. A simulação mostra o que aconteceria se descesse pela ravina Talhuén."
+  },
+  "material": {
+   "es": "Relave y agua de lluvia",
+   "en": "Tailings and rainwater",
+   "pt": "Rejeito e água de chuva"
+  },
+  "quimica": "delta",
+  "sustancias": [
+   "cu",
+   "mn",
+   "zn"
+  ],
+  "volumen_m3": {
+   "valor": 1000,
+   "min": 100,
+   "max": 10000,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "Nadie publicó el volumen. Se parte de 1.000 m³ y se puede mover entre 100 y 10.000 m³.",
+    "en": "No volume was published. The starting value is 1,000 m³, adjustable from 100 to 10,000 m³.",
+    "pt": "O volume não foi publicado. Parte-se de 1.000 m³, ajustável de 100 a 10.000 m³."
+   }
+  },
+  "duracion_h": {
+   "valor": 12,
+   "min": 6,
+   "max": 48,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "Nadie publicó cuánto duró. Se suponen 12 horas de lluvia intensa.",
+    "en": "No duration was published. Twelve hours of heavy rain are assumed.",
+    "pt": "A duração não foi publicada. Supõem-se 12 horas de chuva intensa."
+   }
+  },
+  "caudal_supuesto": [
+   0.05,
+   0.5,
+   5
+  ],
+  "area_estacion": 1,
+  "caudal_inicial": "alto",
+  "punto": {
+   "nombre": "El Talhuén",
+   "lon": -71.2758,
+   "lat": -30.5619
+  },
+  "fuentes": [
+   [
+    "Diario Minero",
+    "https://diariominero.cl/index.php/mineria/1358-enami-despliega-plan-de-contencion-en-relave-de-ovalle-tras-temporal"
+   ],
+   [
+    "El Desconcierto, en Terram",
+    "https://www.terram.cl/el-desconcierto-derrame-en-relave-de-enami-tensiona-relacion-con-vecinos-de-ovalle-que-buscan-ser-reubicados/"
+   ]
+  ]
+ },
+ {
+  "id": "mauro",
+  "fecha": "2026-07-21",
+  "nombre": {
+   "es": "Tranque El Mauro, Los Pelambres",
+   "en": "El Mauro dam, Los Pelambres",
+   "pt": "Barragem El Mauro, Los Pelambres"
+  },
+  "corto": "El Mauro",
+  "lugar": {
+   "es": "Los Vilos, estero Pupío",
+   "en": "Los Vilos, Pupío stream",
+   "pt": "Los Vilos, riacho Pupío"
+  },
+  "lon": -71.022827,
+  "lat": -31.965276,
+  "ubicacion": "deposito",
+  "estado": "confirmado",
+  "clase": "drenes",
+  "recorrido": "mauro",
+  "canales": "mauro",
+  "rio": "Estero Pupío",
+  "que": {
+   "es": "Fallaron las bombas de las piscinas de drenaje del tranque y el agua rebosó hacia el estero Pupío, según la comunidad. Las organizaciones del valle pidieron no tomar agua de la red en Caimanes. El municipio encontró cobre en los sedimentos sobre el primer valor guía en tres sectores. La empresa dice que el lecho está parecido a 2024.",
+   "en": "The pumps of the dam’s drainage ponds failed and the water overflowed into the Pupío stream, according to the community. Valley organisations asked people in Caimanes not to drink tap water. The municipality found copper in the sediments above the first guideline value at three sites. The company says the stream bed is similar to 2024.",
+   "pt": "As bombas das lagoas de drenagem da barragem falharam e a água transbordou para o riacho Pupío, segundo a comunidade. As organizações do vale pediram que não se bebesse água da rede em Caimanes. O município encontrou cobre nos sedimentos acima do primeiro valor de referência em três setores. A empresa diz que o leito está parecido com 2024."
+  },
+  "material": {
+   "es": "Agua de los drenes del muro",
+   "en": "Water from the dam drains",
+   "pt": "Água dos drenos do muro"
+  },
+  "quimica": "agua_relave",
+  "quimica_nota": {
+   "es": "No hay análisis publicado del agua descargada. Se usa la composición del agua de relave del tranque Ovejería, que midió la SMA en 2018.",
+   "en": "No analysis of the discharged water was published. The composition of tailings water at the Ovejería dam, measured by the SMA in 2018, is used.",
+   "pt": "Não há análise publicada da água descarregada. Usa-se a composição da água de rejeito da barragem Ovejería, medida pela SMA em 2018."
+  },
+  "sustancias": [
+   "mo",
+   "so4",
+   "mn"
+  ],
+  "volumen_m3": {
+   "valor": 18700,
+   "min": 1000,
+   "max": 37400,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "Nadie publicó el volumen. Se parte de una piscina de drenaje llena, 18.700 m³. El máximo son las dos piscinas, según el informe de la SMA de 2013.",
+    "en": "No volume was published. The starting value is one full drainage pond, 18,700 m³. The maximum is both ponds, according to the 2013 SMA report.",
+    "pt": "O volume não foi publicado. Parte-se de uma lagoa de drenagem cheia, 18.700 m³. O máximo são as duas lagoas, segundo o relatório da SMA de 2013."
+   }
+  },
+  "caudal_descarga_ls": {
+   "valor": 168,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "La duración sale de dividir el volumen por 168 L/s, el caudal del sistema de drenes que anotó la SMA en 2013.",
+    "en": "The duration is the volume divided by 168 L/s, the drain flow recorded by the SMA in 2013.",
+    "pt": "A duração é o volume dividido por 168 L/s, a vazão do sistema de drenos registrada pela SMA em 2013."
+   }
+  },
+  "estacion": "4810001",
+  "mes": "07",
+  "area_estacion": 176,
+  "caudal_inicial": "alto",
+  "punto": {
+   "nombre": "Caimanes",
+   "lon": -71.1338,
+   "lat": -31.9262
+  },
+  "fuentes": [
+   [
+    "La Serena Online, el municipio",
+    "https://laserenaonline.cl/2026/10/10/municipalidad-de-los-vilos-informa-resultados-del-analisis-de-sedimentos-del-estero-pupio-y-remite-antecedentes-a-la-sma/"
+   ],
+   [
+    "La Serena Online, la empresa",
+    "https://laserenaonline.cl/2026/10/12/los-pelambres-informa-resultado-de-nuevos-analisis-de-sedimentos-en-el-estero-pupio/"
+   ],
+   [
+    "Radio Los Vilos",
+    "https://radiolosvilos.cl/2026/07/22/falla-en-el-tranque-el-mauro-de-minera-los-pelambres-provoca-vertido-y-restringe-consumo-de-agua/"
+   ],
+   [
+    "SMA, informe de 2013",
+    "https://snifa.sma.gob.cl/General/Descargar/1404180786"
+   ]
+  ]
+ },
+ {
+  "id": "toqui",
+  "pozo_cercano": {
+   "nombre": "Pozo El Toqui",
+   "codigo": "11303004",
+   "km": 14.2
+  },
+  "fecha": "2026-08-05",
+  "nombre": {
+   "es": "Minera El Toqui",
+   "en": "El Toqui mine",
+   "pt": "Mineradora El Toqui"
+  },
+  "corto": "El Toqui",
+  "lugar": {
+   "es": "Alto Mañihuales, Aysén",
+   "en": "Alto Mañihuales, Aysén",
+   "pt": "Alto Mañihuales, Aysén"
+  },
+  "lon": -71.951644,
+  "lat": -45.03702,
+  "ubicacion": "deposito",
+  "estado": "confirmado",
+  "clase": "relave",
+  "recorrido": "toqui",
+  "rio": "Río Toqui",
+  "nombres": [
+   [
+    0,
+    "Río Toqui"
+   ],
+   [
+    10.2,
+    "Río Mañihuales"
+   ]
+  ],
+  "hipotetico": true,
+  "que": {
+   "es": "Se rompió una tubería que llevaba relave a la planta de espesado. La SMA fue al lugar y dice que la imagen que circuló no muestra una descarga directa al río Toqui. La simulación muestra qué habría pasado si el relave llegaba al río.",
+   "en": "A pipe carrying tailings to the thickening plant broke. The SMA visited the site and says the image that circulated does not show a direct discharge to the Toqui river. The simulation shows what would have happened had the tailings reached the river.",
+   "pt": "Rompeu-se um tubo que levava rejeito à planta de espessamento. A SMA foi ao local e diz que a imagem que circulou não mostra uma descarga direta no rio Toqui. A simulação mostra o que teria acontecido se o rejeito chegasse ao rio."
+  },
+  "material": {
+   "es": "Relave",
+   "en": "Tailings",
+   "pt": "Rejeito"
+  },
+  "quimica": "rosa",
+  "sustancias": [
+   "as",
+   "zn",
+   "pb"
+  ],
+  "volumen_m3": {
+   "valor": 10,
+   "min": 1,
+   "max": 50,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "Nadie publicó el volumen. Se parte de 10 m³ y se puede mover entre 1 y 50 m³. En los dos derrames de Andina de 2026 sí se publicó: de 1 a 5 m³ en el primero y 40 m³ en el segundo.",
+    "en": "No volume was published. The starting value is 10 m³, adjustable from 1 to 50 m³. It was published for the two 2026 Andina spills: 1 to 5 m³ in the first and 40 m³ in the second.",
+    "pt": "O volume não foi publicado. Parte-se de 10 m³, ajustável de 1 a 50 m³. Nos dois vazamentos da Andina de 2026 ele foi publicado: de 1 a 5 m³ no primeiro e 40 m³ no segundo."
+   }
+  },
+  "duracion_h": {
+   "valor": 1,
+   "min": 0.25,
+   "max": 6,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "Nadie publicó cuánto duró. Se supone 1 hora.",
+    "en": "No duration was published. One hour is assumed.",
+    "pt": "A duração não foi publicada. Supõe-se 1 hora."
+   }
+  },
+  "estacion": "11308001",
+  "mes": "08",
+  "area_estacion": 4374,
+  "caudal_inicial": "medio",
+  "punto": {
+   "nombre": {
+    "es": "Boca del río Toqui",
+    "en": "Mouth of the Toqui river",
+    "pt": "Foz do rio Toqui"
+   },
+   "lon": -72.0276,
+   "lat": -44.9907
+  },
+  "fuentes": [
+   [
+    "Ministerio del Medio Ambiente",
+    "https://mma.gob.cl/autoridades-fiscalizan-incidente-registrado-en-faena-minera-el-toqui/"
+   ],
+   [
+    "Reporte Minero",
+    "https://www.reporteminero.cl/noticia/noticias/2026/08/sma-fiscaliza-incidente-relaves-minera-el-toqui-aysen"
+   ]
+  ]
+ },
+ {
+  "id": "florida",
+  "fecha": "2026-08-17",
+  "nombre": {
+   "es": "Minera Florida",
+   "en": "Minera Florida",
+   "pt": "Minera Florida"
+  },
+  "corto": "Minera Florida",
+  "lugar": {
+   "es": "El Asiento, Alhué",
+   "en": "El Asiento, Alhué",
+   "pt": "El Asiento, Alhué"
+  },
+  "lon": -71.040284,
+  "lat": -34.046963,
+  "ubicacion": "deposito",
+  "estado": "confirmado",
+  "clase": "relave",
+  "recorrido": "florida",
+  "canales": "florida",
+  "rio": "Estero Alhué",
+  "que": {
+   "es": "Vecinos y municipio informaron un rebalse de relave que bajó por un camino hasta un estero, a pocos metros de los pozos de agua potable de Alhué. El municipio mandó muestras a Sernageomin.",
+   "en": "Residents and the municipality reported a tailings overflow that ran down a road to a stream, a few metres from Alhué’s drinking-water wells. The municipality sent samples to Sernageomin.",
+   "pt": "Moradores e o município relataram um transbordo de rejeito que desceu por uma estrada até um riacho, a poucos metros dos poços de água potável de Alhué. O município enviou amostras ao Sernageomin."
+  },
+  "material": {
+   "es": "Relave",
+   "en": "Tailings",
+   "pt": "Rejeito"
+  },
+  "quimica": "flor",
+  "sustancias": [
+   "as",
+   "zn",
+   "pb"
+  ],
+  "volumen_m3": {
+   "valor": 10,
+   "min": 1,
+   "max": 50,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "Nadie publicó el volumen. Se parte de 10 m³ y se puede mover entre 1 y 50 m³. En los dos derrames de Andina de 2026 sí se publicó: de 1 a 5 m³ en el primero y 40 m³ en el segundo.",
+    "en": "No volume was published. The starting value is 10 m³, adjustable from 1 to 50 m³. It was published for the two 2026 Andina spills: 1 to 5 m³ in the first and 40 m³ in the second.",
+    "pt": "O volume não foi publicado. Parte-se de 10 m³, ajustável de 1 a 50 m³. Nos dois vazamentos da Andina de 2026 ele foi publicado: de 1 a 5 m³ no primeiro e 40 m³ no segundo."
+   }
+  },
+  "duracion_h": {
+   "valor": 1,
+   "min": 0.25,
+   "max": 6,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "Nadie publicó cuánto duró. Se supone 1 hora.",
+    "en": "No duration was published. One hour is assumed.",
+    "pt": "A duração não foi publicada. Supõe-se 1 hora."
+   }
+  },
+  "estacion": "6043001",
+  "mes": "08",
+  "area_estacion": 808,
+  "caudal_inicial": "medio",
+  "punto": {
+   "nombre": "Villa Alhué",
+   "lon": -71.101,
+   "lat": -34.0266
+  },
+  "fuentes": [
+   [
+    "Radioprensa",
+    "https://radioprensa.cl/noticia/vecinos-denuncian-rebalse-de-tranque-de-relave-de-minera-florida-y-advierten-riesgo-para-el-agua-potable-de-alhue"
+   ]
+  ]
+ },
+ {
+  "id": "punitaqui",
+  "fecha": "2026-09-26",
+  "nombre": {
+   "es": "Faena minera de Punitaqui",
+   "en": "Punitaqui mine site",
+   "pt": "Mina de Punitaqui"
+  },
+  "corto": "Punitaqui",
+  "lugar": {
+   "es": "Punitaqui, estero Punitaqui",
+   "en": "Punitaqui, Punitaqui stream",
+   "pt": "Punitaqui, riacho Punitaqui"
+  },
+  "lon": -71.2262,
+  "lat": -30.8585,
+  "ubicacion": "deposito",
+  "estado": "sin_confirmar",
+  "clase": "relave",
+  "recorrido": "punitaqui",
+  "canales": "punitaqui",
+  "rio": "Estero Punitaqui",
+  "hipotetico": true,
+  "que": {
+   "es": "La seremi del Medio Ambiente investiga una denuncia de derrame. No hay resultado publicado. La simulación muestra qué pasaría si llegara al estero.",
+   "en": "The regional environment office is investigating a spill report. No result has been published. The simulation shows what would happen if it reached the stream.",
+   "pt": "A secretaria regional do Meio Ambiente investiga uma denúncia de vazamento. Não há resultado publicado. A simulação mostra o que aconteceria se chegasse ao riacho."
+  },
+  "material": {
+   "es": "Relave",
+   "en": "Tailings",
+   "pt": "Rejeito"
+  },
+  "quimica": "pun3",
+  "sustancias": [
+   "cu",
+   "mn",
+   "zn"
+  ],
+  "volumen_m3": {
+   "valor": 10,
+   "min": 1,
+   "max": 50,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "Nadie publicó el volumen. Se parte de 10 m³ y se puede mover entre 1 y 50 m³. En los dos derrames de Andina de 2026 sí se publicó: de 1 a 5 m³ en el primero y 40 m³ en el segundo.",
+    "en": "No volume was published. The starting value is 10 m³, adjustable from 1 to 50 m³. It was published for the two 2026 Andina spills: 1 to 5 m³ in the first and 40 m³ in the second.",
+    "pt": "O volume não foi publicado. Parte-se de 10 m³, ajustável de 1 a 50 m³. Nos dois vazamentos da Andina de 2026 ele foi publicado: de 1 a 5 m³ no primeiro e 40 m³ no segundo."
+   }
+  },
+  "duracion_h": {
+   "valor": 1,
+   "min": 0.25,
+   "max": 6,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "Nadie publicó cuánto duró. Se supone 1 hora.",
+    "en": "No duration was published. One hour is assumed.",
+    "pt": "A duração não foi publicada. Supõe-se 1 hora."
+   }
+  },
+  "estacion": "4557002",
+  "mes": "09",
+  "area_estacion": 1283,
+  "caudal_inicial": "medio",
+  "punto": {
+   "nombre": "Chalinga",
+   "lon": -71.4047,
+   "lat": -30.7557
+  },
+  "fuentes": [
+   [
+    "Radio Ruta Norte",
+    "https://radiorutanorte.cl/noticias/seremi-del-medio-ambiente-investiga-eventual-derrame-en-faena-minera-de-punitaqu"
+   ]
+  ]
+ },
+ {
+  "id": "andina-nov",
+  "fecha": "2026-11-05",
+  "nombre": {
+   "es": "Codelco Andina, primer derrame",
+   "en": "Codelco Andina, first spill",
+   "pt": "Codelco Andina, primeiro vazamento"
+  },
+  "corto": {
+   "es": "Andina, 1.º",
+   "en": "Andina, 1st",
+   "pt": "Andina, 1.º"
+  },
+  "lugar": {
+   "es": "Los Andes, río Blanco",
+   "en": "Los Andes, Blanco river",
+   "pt": "Los Andes, rio Blanco"
+  },
+  "lon": -70.255276,
+  "lat": -32.999284,
+  "ubicacion": "aproximada",
+  "estado": "confirmado",
+  "clase": "relave",
+  "recorrido": "andina",
+  "canales": "andina",
+  "rio": "Río Blanco",
+  "nombres": [
+   [
+    0,
+    "Río Blanco"
+   ],
+   [
+    11.5,
+    "Río Aconcagua"
+   ]
+  ],
+  "que": {
+   "es": "Una obstrucción en el sistema que transporta relave hizo que entre 1 y 5 m³ escurrieran hacia el río Blanco.",
+   "en": "A blockage in the tailings transport system caused between 1 and 5 m³ to run off towards the Blanco river.",
+   "pt": "Uma obstrução no sistema que transporta rejeito fez com que entre 1 e 5 m³ escorressem para o rio Blanco."
+  },
+  "material": {
+   "es": "Relave",
+   "en": "Tailings",
+   "pt": "Rejeito"
+  },
+  "quimica": "cola_andina",
+  "sustancias": [
+   "cu",
+   "mn",
+   "mo"
+  ],
+  "volumen_m3": {
+   "valor": 3,
+   "min": 1,
+   "max": 5,
+   "tipo": "dato"
+  },
+  "duracion_h": {
+   "valor": 0.5,
+   "min": 0.1,
+   "max": 3,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "Nadie publicó cuánto duró. Se suponen 30 minutos.",
+    "en": "No duration was published. Thirty minutes are assumed.",
+    "pt": "A duração não foi publicada. Supõem-se 30 minutos."
+   }
+  },
+  "estacion": "5402001",
+  "mes": "11",
+  "area_estacion": 391,
+  "caudal_inicial": "medio",
+  "punto": {
+   "nombre": {
+    "es": "Junta con el Juncal",
+    "en": "Juncal confluence",
+    "pt": "Confluência com o Juncal"
+   },
+   "km": 11.4
+  },
+  "fuentes": [
+   [
+    "Emol",
+    "https://www.emol.com/noticias/Nacional/2026/12/22/1220648/codelco-andina-derrame-rio-blanco.html"
+   ],
+   [
+    "SMA, composición del relave",
+    "https://snifa.sma.gob.cl/General/Descargar/1104205618"
+   ]
+  ]
+ },
+ {
+  "id": "teniente",
+  "fecha": "2026-12-02",
+  "nombre": {
+   "es": "Codelco El Teniente",
+   "en": "Codelco El Teniente",
+   "pt": "Codelco El Teniente"
+  },
+  "corto": "El Teniente",
+  "lugar": {
+   "es": "Machalí, río Coya",
+   "en": "Machalí, Coya river",
+   "pt": "Machalí, rio Coya"
+  },
+  "lon": -70.4704,
+  "lat": -34.1205,
+  "ubicacion": "aproximada",
+  "estado": "negado",
+  "clase": "contacto",
+  "recorrido": "coya",
+  "canales": "coya",
+  "rio": "Río Coya",
+  "nombres": [
+   [
+    0,
+    "Río Coya"
+   ],
+   [
+    13.3,
+    "Río Cachapoal"
+   ]
+  ],
+  "hipotetico": true,
+  "que": {
+   "es": "Circuló un registro de un supuesto derrame en el río Coya. Codelco niega que haya llegado al río. La simulación muestra qué pasaría si hubiera llegado.",
+   "en": "A recording of an alleged spill into the Coya river circulated. Codelco denies it reached the river. The simulation shows what would have happened if it had.",
+   "pt": "Circulou um registro de um suposto vazamento no rio Coya. A Codelco nega que tenha chegado ao rio. A simulação mostra o que aconteceria se tivesse chegado."
+  },
+  "material": {
+   "es": "Agua en contacto con relave",
+   "en": "Water in contact with tailings",
+   "pt": "Água em contato com rejeito"
+  },
+  "quimica": "cauq",
+  "sustancias": [
+   "cu",
+   "mo",
+   "mn"
+  ],
+  "volumen_m3": {
+   "valor": 100,
+   "min": 10,
+   "max": 1000,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "Nadie publicó el volumen. Se parte de 100 m³ y se puede mover entre 10 y 1.000 m³.",
+    "en": "No volume was published. The starting value is 100 m³, adjustable from 10 to 1,000 m³.",
+    "pt": "O volume não foi publicado. Parte-se de 100 m³, ajustável de 10 a 1.000 m³."
+   }
+  },
+  "duracion_h": {
+   "valor": 1,
+   "min": 0.25,
+   "max": 6,
+   "tipo": "supuesto",
+   "nota": {
+    "es": "Nadie publicó cuánto duró. Se supone 1 hora.",
+    "en": "No duration was published. One hour is assumed.",
+    "pt": "A duração não foi publicada. Supõe-se 1 hora."
+   }
+  },
+  "estacion": "6008003",
+  "mes": "12",
+  "area_estacion": 260,
+  "caudal_inicial": "medio",
+  "punto": {
+   "nombre": "Coya",
+   "km": 13
+  },
+  "fuentes": [
+   [
+    "El Tipógrafo",
+    "https://eltipografo.cl/2026/12/un-registro-viral-y-una-respuesta-de-codelco-el-teniente-la-controversia-por-un-supuesto-derrame-en-el-rio-coya"
+   ]
+  ]
+ },
+ {
+  "id": "andina-dic",
+  "fecha": "2026-12-08",
+  "nombre": {
+   "es": "Codelco Andina, segundo derrame",
+   "en": "Codelco Andina, second spill",
+   "pt": "Codelco Andina, segundo vazamento"
+  },
+  "corto": {
+   "es": "Andina, 2.º",
+   "en": "Andina, 2nd",
+   "pt": "Andina, 2.º"
+  },
+  "lugar": {
+   "es": "Los Andes, río Blanco",
+   "en": "Los Andes, Blanco river",
+   "pt": "Los Andes, rio Blanco"
+  },
+  "lon": -70.255276,
+  "lat": -32.999284,
+  "ubicacion": "aproximada",
+  "estado": "confirmado",
+  "clase": "agua",
+  "recorrido": "andina",
+  "canales": "andina",
+  "rio": "Río Blanco",
+  "nombres": [
+   [
+    0,
+    "Río Blanco"
+   ],
+   [
+    11.5,
+    "Río Aconcagua"
+   ]
+  ],
+  "que": {
+   "es": "Un espesador se embancó y 40 m³ de agua de proceso tocaron el río Blanco durante unos 30 minutos. Codelco lo fecha el 8 de diciembre y el delegado regional, el 12 y 13.",
+   "en": "A thickener silted up and 40 m³ of process water reached the Blanco river over some 30 minutes. Codelco dates it 8 December; the regional delegate, 12–13 December.",
+   "pt": "Um espessador assoreou e 40 m³ de água de processo atingiram o rio Blanco durante cerca de 30 minutos. A Codelco data o fato de 8 de dezembro; o delegado regional, de 12 e 13."
+  },
+  "material": {
+   "es": "Agua de proceso",
+   "en": "Process water",
+   "pt": "Água de processo"
+  },
+  "quimica": "agua_relave",
+  "quimica_nota": {
+   "es": "No hay análisis publicado del agua derramada. Se usa la composición del agua del tranque Ovejería, de la misma división, que midió la SMA en 2018.",
+   "en": "No analysis of the spilled water was published. The composition of the water at the Ovejería dam, of the same division, measured by the SMA in 2018, is used.",
+   "pt": "Não há análise publicada da água derramada. Usa-se a composição da água da barragem Ovejería, da mesma divisão, medida pela SMA em 2018."
+  },
+  "sustancias": [
+   "mo",
+   "so4",
+   "mn"
+  ],
+  "volumen_m3": {
+   "valor": 40,
+   "min": 40,
+   "max": 40,
+   "tipo": "dato"
+  },
+  "duracion_h": {
+   "valor": 0.5,
+   "min": 0.5,
+   "max": 0.5,
+   "tipo": "dato"
+  },
+  "estacion": "5402001",
+  "mes": "12",
+  "area_estacion": 391,
+  "caudal_inicial": "medio",
+  "punto": {
+   "nombre": {
+    "es": "Junta con el Juncal",
+    "en": "Juncal confluence",
+    "pt": "Confluência com o Juncal"
+   },
+   "km": 11.4
+  },
+  "fuentes": [
+   [
+    "Emol",
+    "https://www.emol.com/noticias/Nacional/2026/12/22/1220648/codelco-andina-derrame-rio-blanco.html"
+   ],
+   [
+    "SMA, agua del tranque Ovejería",
+    "https://snifa.sma.gob.cl/General/Descargar/1104205618"
+   ]
+  ]
+ }
+]

@@ -45,7 +45,7 @@
 
   function frame(el, o) {
     o = o || {};
-    const minWidth = {'inf-med':905,'inf-casos':730,'inf-rec':810,'a-otros':452,'vi-ssd':560,'a-perfil':480,'t-meses':530,'t-anios':555,'t-clima':494,'onda-canal':245,'onda-mar':245,'serie-red':235,'oceano':280}[el.dataset.draw] || 358;
+    const minWidth = {'inf-med':905,'inf-casos':730,'inf-rec':810,'a-otros':452,'vi-ssd':560,'a-perfil':480,'t-meses':530,'t-anios':555,'t-clima':494,'onda-canal':245,'onda-mar':245,'serie-red':235,'oceano':280}[el.dataset.draw] || 300;
     const p=getComputedStyle(el);
     const W = Math.round(Math.max(minWidth, (el.clientWidth || 600)-parseFloat(p.paddingLeft)-parseFloat(p.paddingRight))), H = o.h || 280, m = Object.assign({ t: 22, r: 28, b: 30, l: 63 }, o.m);
     el.replaceChildren();
@@ -199,6 +199,8 @@
     if(save && location.hash!=='#'+id)history.pushState({},'','#'+id);
     if(scroll) window.scrollTo(0,0);
     window.__redibujar();
+    // Un enlace que abre una sub-pestaña del alcance interactivo (canal, mar) debe dejarla a la vista.
+    if(scroll && target && target===sub && target.closest('#alcance'))(document.querySelector('#alcance .lb-subtabs')||target).scrollIntoView({block:'start'});
     if(target && target!==sub && section!==target && !target.classList.contains('lb-sec'))(target.classList.contains('lb-sub') && target.closest('#alcance') ? document.getElementById('alcance') : target).scrollIntoView();
   }
   $$('[data-tab],[data-sub],[data-go]').forEach(b=>b.addEventListener('click',e=>{if(b.matches('a[data-go]'))e.preventDefault();openPage(b.dataset.tab||b.dataset.sub||b.dataset.go,true,!b.dataset.sub)}));
@@ -214,6 +216,12 @@
   $('#csv').onclick=()=>{const open=$('#exports').hidden;closeMenus();$('#exports').hidden=!open;$('#csv').setAttribute('aria-expanded',open)};
   document.addEventListener('click',e=>{if(!e.target.closest('.export,#opennav,#principal'))closeMenus()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+  // Todas las descargas salen con el mismo formato: punto y coma, coma decimal, UTF-8 con BOM y nombre con el prefijo Mapocho_.
+  window.bajarCSV=(nombre,filas,columnas)=>{
+    const v=x=>typeof x==='number'?(Number.isFinite(x)?String(+x.toPrecision(7)).replace('.',','):''):x??'';
+    const url=URL.createObjectURL(new Blob(['\uFEFF'+d3.dsvFormat(';').format(filas.map(r=>Object.fromEntries(Object.entries(r).map(([k,x])=>[k,v(x)]))),columnas)],{type:'text/csv;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download='Mapocho_'+nombre+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+  };
   $$('[data-csv]').forEach(b=>b.onclick=()=>{
     const k=b.dataset.csv, all=k==='todo', data=window.__DATOS, fmt=d3.dsvFormat(';');
     const str=all?JSON.stringify(data):'\uFEFF'+fmt.format(data[k].map(r=>Object.fromEntries(Object.entries(r).map(([l,v])=>[l,typeof v==='number'?String(v).replace('.',','):v]))));

@@ -27,7 +27,8 @@ def test_version_canonica_y_en_todos_lados():
 
 def test_la_pagina_no_lleva_la_version_a_mano():
     html = (RAIZ / "panel/fuentes/plantilla.html").read_text(encoding="utf-8")
-    assert html.count("__RIOSIM_VERSION__") == 3   # meta, título y pie and "__RIOSIM_FECHA__" in html
+    assert html.count("__RIOSIM_VERSION__") == 4   # meta, título, «Cómo citar» y pie
+    assert "__RIOSIM_FECHA__" in html
     assert not re.search(r"\b20\d\d\.\d{1,2}\.\d{1,2}\.\d+\b", html), "versión escrita a mano en la plantilla"
 
 
@@ -52,9 +53,14 @@ def test_siguiente():
 
 
 def test_escribir_y_comprobar(tmp_path):
-    for f in ("pyproject.toml", "uv.lock", "README.md"):
+    import datetime as dt
+    (tmp_path / "panel").mkdir()
+    for f in ("pyproject.toml", "uv.lock", "README.md", "panel/LEEME.txt"):
         shutil.copy(RAIZ / f, tmp_path / f)
-    V.escribir("2026.12.30.1", tmp_path)
+    V.escribir("2026.12.30.1", tmp_path, ahora=dt.datetime(2026, 12, 30, 9, 5))
+    linea = "**Versión 2026.12.30.1 · 30 de diciembre de 2026 a las 09:05 de Chile.**"
+    for f in ("README.md", "panel/LEEME.txt"):
+        assert (tmp_path / f).read_text(encoding="utf-8").splitlines()[0] == linea, f
     assert V.actual(tmp_path) == "2026.12.30.1"
     assert 'name = "riosim"\nversion = "2026.12.30.1"' in (tmp_path / "uv.lock").read_text(encoding="utf-8")
     assert (tmp_path / "README.md").read_text(encoding="utf-8").startswith("**Versión 2026.12.30.1")

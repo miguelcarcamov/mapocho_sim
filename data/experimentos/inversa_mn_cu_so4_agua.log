@@ -1,0 +1,38 @@
+Installed 11 packages in 13ms
+28 parámetros libres; 23 series de laboratorio y conductividad; prensa: 5 mediciones
+mn+cu+so4, caudal por tipo de agua: 135 incógnitas, bloques de 6 h entre las horas 10 y 694; series: mn|SF-VTO, mn|SF-PMS, mn|SF-AYL, mn|RM-LA, mn|DGA-LA, carga|DGA-LA, prensa|aguas abajo, mn|canales·DGA, cu|SF-VTO, cu|SF-PMS, cu|SF-AYL, cu|RM-LA, so4|SF-VTO, so4|SF-PMS, so4|SF-AYL, so4|RM-LA, so4|DGA-LA
+  superposición: error relativo máximo 2.6e-03
+  λ: un error estándar 0.681 (mínimo en 0.215), codo 14.7; codo de la curva L (la validación cruzada es plana) → 0.681
+  reconstruida −log L  -674.74   mn 319 t  cu 314 t  so4 9252 t  neutralizada 199 mil m³  pls 70 mil m³
+  miembro      −log L  -487.89   mn 344 t  cu 267 t  so4 9342 t  neutralizada 253 mil m³  pls 42 mil m³
+  informada    −log L  -209.95   mn 402 t  cu 362 t  so4 11405 t  neutralizada 269 mil m³  pls 71 mil m³
+  conjunto: 10/200 miembros, 725 s
+  conjunto: 20/200 miembros, 1477 s
+  conjunto: 30/200 miembros, 1585 s
+  conjunto: 40/200 miembros, 1697 s
+  conjunto: 50/200 miembros, 1798 s
+  conjunto: 60/200 miembros, 1913 s
+  conjunto: 70/200 miembros, 2015 s
+  conjunto: 80/200 miembros, 2121 s
+  conjunto: 90/200 miembros, 2218 s
+  conjunto: 100/200 miembros, 2307 s
+  conjunto: 110/200 miembros, 2393 s
+  conjunto: 120/200 miembros, 2521 s
+  conjunto: 130/200 miembros, 2616 s
+  conjunto: 140/200 miembros, 2719 s
+  conjunto: 150/200 miembros, 2809 s
+  conjunto: 160/200 miembros, 2908 s
+  conjunto: 170/200 miembros, 3012 s
+  conjunto: 180/200 miembros, 3136 s
+  conjunto: 190/200 miembros, 3229 s
+  conjunto: 200/200 miembros, 3326 s
+  conjunto (p05 – p50 – p95):
+  reconstruida mn 294 – 346 – 405 t; cu 290 – 344 – 403 t; so4 8551 – 10082 – 11774 t; neutralizada 182 – 214 – 250 mil m³; pls 65 – 77 – 90 mil m³
+  paramétrica  mn 329 – 376 – 432 t; cu 259 – 294 – 347 t; so4 8991 – 10243 – 11899 t; neutralizada 239 – 274 – 316 mil m³; pls 41 – 46 – 59 mil m³
+  λ propio de 20 miembros: 0.144 – 0.39 – 0.681 (común 0.681)
+    mn_kg: con su λ cambia +0.2% (mediana), -0.5% a +11.3%
+    cu_kg: con su λ cambia -1.3% (mediana), -17.6% a +0.9%
+    so4_kg: con su λ cambia -0.1% (mediana), -6.2% a +5.6%
+    neutralizada_m3: con su λ cambia +1.8% (mediana), -0.6% a +26.5%
+    pls_m3: con su λ cambia -3.0% (mediana), -38.1% a +1.6%
+listo en 3392 s -> data/experimentos/inversa_mn_cu_so4_agua.json

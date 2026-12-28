@@ -1,0 +1,228 @@
+{
+ "relacion": {
+  "mn": {
+   "n": 43,
+   "r2": 0.9124111538378777,
+   "a": -4.267072959033777,
+   "b": 1.8334574634880674,
+   "b_ic95": [
+    1.6344972933257846,
+    2.047029231934622
+   ],
+   "dentro": 1.3778333686356687,
+   "loo": {
+    "error": 1.4052889228418617,
+    "sesgo": 0.9952669268326841,
+    "peor": 2.7372982364953824
+   },
+   "lineal_loo": {
+    "error": 4.006379336838189,
+    "sesgo": 1.4995114661809414,
+    "peor": 620.0
+   },
+   "temporal": [
+    {
+     "prueba": "antes del 10-12 → desde el 10-12",
+     "n_ajuste": 30,
+     "n_prueba": 13,
+     "error": 1.3382697270061648,
+     "sesgo": 0.9196071953028523
+    },
+    {
+     "prueba": "antes del 18-12 → período con PLS",
+     "n_ajuste": 38,
+     "n_prueba": 5,
+     "error": 1.492737603656628,
+     "sesgo": 0.8742402063481325
+    }
+   ]
+  },
+  "so4": {
+   "n": 31,
+   "r2": 0.9899231566574106,
+   "a": -1.4381316508273612,
+   "b": 1.3805499543617727,
+   "b_ic95": [
+    1.2964587893857853,
+    1.464740766221068
+   ],
+   "dentro": 1.0739182380638241,
+   "loo": {
+    "error": 1.085578217803213,
+    "sesgo": 0.9990063948017791,
+    "peor": 1.3067729362632845
+   },
+   "lineal_loo": {
+    "error": 1.3205742520308357,
+    "sesgo": 1.061584907224149,
+    "peor": 3.759847062966044
+   },
+   "temporal": [
+    {
+     "prueba": "antes del 10-12 → desde el 10-12",
+     "n_ajuste": 28,
+     "n_prueba": 3,
+     "error": 1.0541716226875264,
+     "sesgo": 1.0305959809771208
+    }
+   ]
+  }
+ },
+ "externas": [
+  {
+   "fuente": "DGA laboratorio, Los Almendros",
+   "fecha": "2026-12-04",
+   "hora": "12:58",
+   "par": "mn",
+   "medido": 15.9,
+   "estimado": 23.254545104847427,
+   "min": 12.061608132399506,
+   "max": 44.834309164859526,
+   "dentro": true
+  },
+  {
+   "fuente": "DGA laboratorio, Los Almendros",
+   "fecha": "2026-12-04",
+   "hora": "12:58",
+   "par": "so4",
+   "medido": 749.8,
+   "estimado": 636.5330950183551,
+   "min": 549.2603075175475,
+   "max": 737.6727855775413,
+   "dentro": false
+  },
+  {
+   "fuente": "DGA laboratorio, Los Almendros",
+   "fecha": "2026-12-10",
+   "hora": "11:35",
+   "par": "mn",
+   "medido": 1.46,
+   "estimado": null,
+   "min": null,
+   "max": null,
+   "dentro": false
+  },
+  {
+   "fuente": "DGA laboratorio, Los Almendros",
+   "fecha": "2026-12-10",
+   "hora": "11:35",
+   "par": "so4",
+   "medido": 87.1,
+   "estimado": null,
+   "min": null,
+   "max": null,
+   "dentro": false
+  },
+  {
+   "fuente": "DGA laboratorio, Los Almendros",
+   "fecha": "2026-12-17",
+   "hora": "11:05",
+   "par": "mn",
+   "medido": 1.18,
+   "estimado": null,
+   "min": null,
+   "max": null,
+   "dentro": false
+  },
+  {
+   "fuente": "DGA laboratorio, Los Almendros",
+   "fecha": "2026-12-17",
+   "hora": "11:05",
+   "par": "so4",
+   "medido": 83.7,
+   "estimado": null,
+   "min": null,
+   "max": null,
+   "dentro": false
+  },
+  {
+   "fuente": "SMA aguas arriba de San Enrique (km 38)",
+   "fecha": "2026-12-17",
+   "hora": "11:20",
+   "par": "mn",
+   "medido": 1.46,
+   "estimado": null,
+   "min": null,
+   "max": null,
+   "dentro": false
+  },
+  {
+   "fuente": "SMA aguas arriba de San Enrique (km 38)",
+   "fecha": "2026-12-18",
+   "hora": "11:22",
+   "par": "mn",
+   "medido": 1.02,
+   "estimado": null,
+   "min": null,
+   "max": null,
+   "dentro": false
+  },
+  {
+   "fuente": "SMA aguas arriba de San Enrique (km 38)",
+   "fecha": "2026-12-19",
+   "hora": "11:39",
+   "par": "mn",
+   "medido": 49.83,
+   "estimado": 47.922083849826265,
+   "min": 24.856104201501125,
+   "max": 92.39284249424277,
+   "dentro": true
+  },
+  {
+   "fuente": "SMA aguas arriba de San Enrique (km 38)",
+   "fecha": "2026-12-20",
+   "hora": "11:24",
+   "par": "mn",
+   "medido": 44.43,
+   "estimado": 20.522281325925967,
+   "min": 10.64444452558141,
+   "max": 39.56655791744523,
+   "dentro": false
+  },
+  {
+   "fuente": "SMA aguas arriba de San Enrique (km 38)",
+   "fecha": "2026-12-21",
+   "hora": "10:56",
+   "par": "mn",
+   "medido": 3.29,
+   "estimado": null,
+   "min": null,
+   "max": null,
+   "dentro": false
+  },
+  {
+   "fuente": "SMA aguas arriba de San Enrique (km 38)",
+   "fecha": "2026-12-22",
+   "hora": "11:22",
+   "par": "mn",
+   "medido": 1.92,
+   "estimado": null,
+   "min": null,
+   "max": null,
+   "dentro": false
+  }
+ ],
+ "hueco": {
+  "lecturas_ce": 240,
+  "estimadas": 139,
+  "por_dia": {
+   "2026-12-05": {
+    "n": 48,
+    "mediana": 24.012089566329834
+   },
+   "2026-12-06": {
+    "n": 45,
+    "mediana": 20.734046785693373
+   },
+   "2026-12-07": {
+    "n": 35,
+    "mediana": 4.85795589897859
+   },
+   "2026-12-09": {
+    "n": 11,
+    "mediana": 3.9001707942737665
+   }
+  },
+  "independientes": []
+ }
+}

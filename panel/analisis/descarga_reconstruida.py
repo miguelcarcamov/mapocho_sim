@@ -1,8 +1,8 @@
 """La descarga reconstruida desde el río (problema inverso, issue #45), para la sección 04 de Metodología.
 
-El cálculo está en la rama fuente-inversa (riosim/inversa.py, scripts/fuente_inversa.py): con la hidráulica de
+El cálculo está en riosim/inversa.py y scripts/fuente_inversa.py: con la hidráulica de
 cada simulación fija, el río es lineal en la descarga, y se busca el caudal de agua neutralizada y de PLS que
-explica a la vez el Mn, el Cu y el sulfato medidos. 200 simulaciones del posterior de la calibración E4.
+explica a la vez el Mn, el Cu y el sulfato medidos. 200 simulaciones del posterior de la calibración publicada (E6_corte_canales).
 
     python descarga_reconstruida.py ruta/a/inversa_mn_cu_so4_agua.json   # rehace data/descarga_reconstruida.json
 
@@ -60,7 +60,7 @@ def exportar(ruta: Path, destino: Path = DATOS):
                             calibrado=round(ens['totales_parametrica'][e + '_kg']['p50'] / 1000),
                             **{q: round(tot[q] / 1000) for q in ('p05', 'p50', 'p95')}))
     salida = dict(
-        procedencia=dict(rama='fuente-inversa', archivo='data/experimentos/inversa_mn_cu_so4_agua.json',
+        procedencia=dict(archivo='data/experimentos/inversa_mn_cu_so4_agua.json',
                          calibracion=d['referencia'], miembros=ens['miembros'], lam=d['elegida']['lam'],
                          criterio=d['motivo'], bloque_h=d['bloque_h'],
                          menos_log_l=dict(reconstruida=d['elegida']['menos_log_l'], calibrada=con['miembro']['menos_log_l'],

@@ -104,7 +104,7 @@
     const ult = D[1].filter(q=>q.punto===r.punto && q.param==='mn').sort((a,b)=>b.t.localeCompare(a.t))[0];
     const resumen=(es,en,pt)=>({en,pt})[document.querySelector('#idioma').value]||es;
     const medida=ult?PT[r.punto].n+' · '+ult.t.slice(8,10)+'/12 '+ult.t.slice(11,16)+' · '+resumen('Mn total medido','Measured total Mn','Mn total medido')+' '+nf(+ult.valor,2)+' mg/L. ':'';
-    document.querySelector('#last-sample').textContent=medida+resumen('La proyección parte del valor simulado','The projection starts from the simulated value','A projeção parte do valor simulado')+' (24/12 09:00) '+nf(r.mn_inicial,3)+' mg/L ('+nf(r.mn_inicial_lo,3)+' – '+nf(r.mn_inicial_hi,3)+' mg/L).';
+    document.querySelector('#last-sample').textContent=medida+resumen('La proyección parte del valor simulado','The projection starts from the simulated value','A projeção parte do valor simulado')+' ('+(f=>f.slice(8,10)+'/'+f.slice(5,7)+' '+f.slice(11,16))(window.__DATOS.cortes[0].fin_mapa)+') '+nf(r.mn_inicial,3)+' mg/L ('+nf(r.mn_inicial_lo,3)+' – '+nf(r.mn_inicial_hi,3)+' mg/L).';
     const curva = d3.range(0, meses * 30.4 + 0.5, 0.5).map((d) => ({ x: d3.timeHour.offset(t0, d * 24), v: r.fondo_previo + r.exceso_inicial * Math.exp(-k * d), lo: r.fondo_previo + r.exceso_lo * Math.exp(-k * d), hi: r.fondo_previo + r.exceso_hi * Math.exp(-k * d) }));
     const paso19 = D[3].filter((q) => q.punto === ST.mpt && q.param === 'mn' && q.t >= '2026-12-18T12:00' && q.t <= r.inicio).map((q) => ({ x: tm(q.t), v: +q.mejor }));
     const o = D[1].filter((q) => q.punto === ST.mpt && q.param === 'mn').map((q) => ({ x: tm(q.t), v: +q.valor })).filter((q) => q.x >= tm('2026-12-06T00:00'));
@@ -129,7 +129,12 @@
   });
   dash.draw('t-rec', (tb) => {
     const D = L.need(tb, 'recuperacion'); if (!D) return;
-    L.tabla(tb, D[0], [{ f: (r) => r.lugar }, { f:r=>nf(r.mn_19,2),num:true }, { f:r=>nf(r.mn_20,2),num:true }, { f:r=>nf(r.mn_inicial,2)+' ('+nf(r.mn_inicial_lo,2)+' a '+nf(r.mn_inicial_hi,2)+')',num:true }, { f: (r) => nf(r.n, 0), num: true }, { f: (r) => fv(r.fondo_previo), num: true }, { f: (r) => nf(r.vida_media_d, 1), num: true }, { f: (r) => nf(r.vida_media_rapida_d, 1), num: true },
+    // Encabezados con la fecha de cada columna, tomada de los datos. Si los puntos no comparten el día, cada celda lleva el suyo.
+    const dia = (t) => +t.slice(8, 10) + ' ' + (t.slice(5, 7) === '11' ? 'nov.' : 'dic.'), th = (k) => tb.closest('table').querySelector(`th[data-field="${k}"]`);
+    const comun = (k) => new Set(D[0].map((r) => r[k] && r[k].slice(0, 10))).size === 1;
+    const col = (k, v, titulo) => { const uno = comun(k); th(v).textContent = titulo + (uno ? ', ' + dia(D[0][0][k]) : '') + ' (mg/L)'; return { f: (r) => r[v] == null ? '—' : nf(r[v], 2) + (uno ? '' : ' · ' + dia(r[k])), num: true }; };
+    th('mn_inicial').textContent = 'Simulado, ' + dia(D[0][0].inicio) + ' (mg/L)';
+    L.tabla(tb, D[0], [{ f: (r) => r.lugar }, col('muestra_cese', 'mn_cese', 'Al cese'), col('muestra_ult', 'mn_ult', 'Última muestra'), { f:r=>nf(r.mn_inicial,2)+' ('+nf(r.mn_inicial_lo,2)+' a '+nf(r.mn_inicial_hi,2)+')',num:true }, { f: (r) => nf(r.n, 0), num: true }, { f: (r) => fv(r.fondo_previo), num: true }, { f: (r) => nf(r.vida_media_d, 1), num: true }, { f: (r) => nf(r.vida_media_rapida_d, 1), num: true },
       { f: (r) => r.vida_media_lenta_d == null ? 'Podría no disminuir' : nf(r.vida_media_lenta_d, 1) }, { f: (r) => nf(r.p_valor, 2), num: true }, { f: (r) => nf(r.vida_media_modelo_d, 1) + ' (' + nf(r.vida_media_modelo_lo_d, 1) + ' a ' + nf(r.vida_media_modelo_hi_d, 1) + ')', num: true }], (r) => r.punto);
   });
 
@@ -239,7 +244,7 @@
   // ---------- Posterior de nautilus: cuánto acotan los datos cada parámetro, frente al prior y a otra corrida
   // (mismos datos, otro prior). Densidad por tramo del rango a priori; en log10 si el prior es log-uniforme.
   const etiquetaCorrida = (e, ref) => e.referencia ? 'Calibración usada'
-    : (e.q_sf_min !== ref.q_sf_min || e.q_sf_max !== ref.q_sf_max) ? 'Q_SF acotado a ' + fv(e.q_sf_min) + '–' + fv(e.q_sf_max) + ' m³/s' : e.corrida;
+    : (e.q_sf_min !== ref.q_sf_min || e.q_sf_max !== ref.q_sf_max) ? 'Caudal del San Francisco acotado a ' + fv(e.q_sf_min) + '–' + fv(e.q_sf_max) + ' m³/s' : e.corrida;
   dash.draw('f-post', (el) => {
     const D = L.need(el, 'posterior', 'evidencia'); if (!D) return;
     const rows = D[0], ev = D[1].slice().sort((a, b) => b.referencia - a.referencia), ref = ev[0];

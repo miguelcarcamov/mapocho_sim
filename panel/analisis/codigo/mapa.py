@@ -85,5 +85,9 @@ for par, etq in [('mn', 'Mn'), ('cu', 'Cu'), ('ph', 'pH'), ('so4', 'sulfato')]:
     pl = [{'t': (T0 + pd.Timedelta(hours=float(th[j]))).strftime('%Y-%m-%dT%H:%M'), 'h': float(th[j]),
            **{n: float(M[i, j]) for i, n in enumerate(nodos)}} for j in range(0, len(th), paso)]
     guardar('pluma' if par == 'mn' else 'pluma_' + par, pl, FUENTE.format(etq))
+    if par != 'ph':                                            # el mismo río sin la descarga (varía con el caudal)
+        F0 = np.array([B[n][par]['fondo'] for n in nodos])
+        guardar('fondo_' + par, [{'h': float(th[j]), **{n: float(F0[i, j]) for i, n in enumerate(nodos)}} for j in range(0, len(th), paso)],
+                f'web/datos.json → evento.calibracion.bandas ({etq}: mediana del conjunto sin la descarga, con los caudales de cada día)')
 print('nodos de la pluma:', [(n, round(KMB[n], 1)) for n in nodos])
 print('extremos lat/lon:', P.lat.min(), P.lat.max(), P.lon.min(), P.lon.max())

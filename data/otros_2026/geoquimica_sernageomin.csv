@@ -1,0 +1,22 @@
+clave,codigo_deposito,deposito,faena,id_muestra,cu_ppm,zn_ppm,pb_ppm,as_ppm,mo_ppm,cd_ppm,mno_pct,s_pct
+cen4,0709-5C,Las Cenizas 4,Las Cenizas Cabildo,2,2616,362,140,10,88,2,0.23,0.63
+cen4,0709-5C,Las Cenizas 4,Las Cenizas Cabildo,3,814,184,35,10,2.5,1,0.2,0.26
+cen4,0709-5C,Las Cenizas 4,Las Cenizas Cabildo,1919,364,144,64,10,2.5,0.5,0.15,0.01
+cen4,0709-5C,Las Cenizas 4,Las Cenizas Cabildo,1920,264,110,98,10,2.5,0.5,0.12,0.01
+delta,0018-4N,Delta,Delta,129,1176,184,83,10,7.33,11.99,0.2,0.36
+delta,0018-4N,Delta,Delta,130,139,62,26,10,2.5,2.77,0.18,0.01
+delta,0018-4N,Delta,Delta,1876,92,65,24,10,2.5,0.5,0.17,0.01
+rosa,0791-11S,Filtrados Doña Rosa,El Toqui,248,264,3529,4935,6781.4,11.89,21.06,2.12,1.6
+rosa,0791-11S,Filtrados Doña Rosa,El Toqui,249,193,5257,3980,5462.3,11.21,27.7,2.17,1.97
+rosa,0791-11S,Filtrados Doña Rosa,El Toqui,1962,267,10213,1686,2482.8,2.5,17,2.07,1.31
+rosa,0791-11S,Filtrados Doña Rosa,El Toqui,1963,42,712,900,173.4,2.5,0.5,0.2,0.05
+pun3,,Tranque 3,Altos de Punitaqui,118,3408,99,57,10,15.94,0.5,0.24,0.07
+pun3,,Tranque 3,Altos de Punitaqui,119,3129,122,67,10,13.77,3.98,0.22,0.09
+pun3,,Tranque 3,Altos de Punitaqui,120,984,91,135,10,7.41,3.25,0.5,0.27
+pun3,,Tranque 3,Altos de Punitaqui,121,2596,94,63,10,10.18,8.75,0.15,0.12
+flor,0765-RM y 0766-RM,Adosado y Unificado,"Alhué, Minera Florida",661,415,1495,2101,603.77,2.5,11.77,0.63,0.17
+flor,0765-RM y 0766-RM,Adosado y Unificado,"Alhué, Minera Florida",662,552,5039,3181,1186.1,2.5,24.3,0.77,0.34
+flor,0765-RM y 0766-RM,Adosado y Unificado,"Alhué, Minera Florida",663,206,2933,1628,390.88,5.07,16.57,0.72,0.12
+care,0073-RM,Carén,El Teniente,689,1241,134,121,10,122.37,15.4,0.04,1.37
+cauq,,Cauquenes,El Teniente,238,1337,62,137,10,93.89,5.92,0.04,0.41
+cauq,,Cauquenes,El Teniente,239,1589,68,162,10,106.3,4.16,0.04,0.38

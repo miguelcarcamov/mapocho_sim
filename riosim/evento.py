@@ -69,6 +69,8 @@ class Evento:
                 "o RIOSIM_RAIZ=<carpeta>.")
         self.cfg = json.loads((self.raiz / "data" / "evento.json").read_text())
         self.t0 = dt.datetime.fromisoformat(self.cfg["t0"])
+        # el fondo de Cu también se pierde aguas abajo de Los Almendros (#84): {tramo: {especie: k (1/h)}}
+        self.decaimiento_fondo = {t: dict(v) for t, v in self.cfg.get("decaimiento_fondo", {}).get("tramos", {}).items()} or None
         self.puntos = json.loads((self.raiz / "data" / "sma" / "puntos.json").read_text())
         self._lee_mediciones()
         self._lee_descargas()
@@ -133,6 +135,17 @@ class Evento:
         ult = max(int(r["documento"]) for r in filas)
         self.doc_descarga = ult
         self.descargas = [r for r in filas if int(r["documento"]) == ult and r["resumen"] == "0"]
+        if ult == 53 and any("20261223_Balance" in r["archivo"] for r in self.descargas):
+            # La nueva hoja dejó en blanco descargas históricas. Conservamos la serie previa
+            # hasta el fin del balance anterior y el horario explícito de la nota P53.
+            # El resumen de 24 h y el de 14 h se conservan en el CSV sin sumarlos dos veces.
+            self.descargas = [r for r in filas if r["documento"]=="49" and r["resumen"]=="0"]
+            ref = next(r for r in filas if r["documento"]=="53" and r["inicio"]=="2026-12-22T14:00" and r["resumen"]=="1")
+            for a,b,h,q in [("22T14:00","23T11:00",21,0),("23T11:00","23T18:18",7.3,1)]:
+                self.descargas.append(dict(ref,inicio="2026-12-"+a,fin="2026-12-"+b,horas=str(h),
+                    resumen="0",descarga_sf=str(q),descarga_pls=str(q),
+                    comentario=ref["comentario"] if q else "Sin descarga informada en este intervalo."))
+
 
     @_memo
     def _muestras_efluente(self, pu):
@@ -411,6 +424,9 @@ class Evento:
         - rebalse: pulso de PLS del 25-11 (no informado): inicio, duración y caudal calibrados.
         - no_informada: agua neutralizada a caudal constante desde el fin del rebalse hasta el 27-11 14:00.
         - factor_pls: factor propio para la descarga informada o supuesta de PLS (19 y 20-12); si falta, se usa factor.
+        - fin_descarga_h (opcional, #86): horas desde el inicio del bloque `corte_descarga.inicio` hasta que la
+          descarga se detiene. El volumen del bloque se conserva y se concentra en ese lapso, y el residual
+          parte en el corte en vez de en `residual.desde`.
         - residual: desde el 07-12 14:00, Q_res·exp(−(t−t_res)/τ) con composición de agua neutralizada:
           representa lo que la descarga informada no explica (filtraciones no informadas o removilización
           de Mn depositado en el cauce; con estos datos no se distinguen).
@@ -441,6 +457,13 @@ class Evento:
             ini, fin = max(h0, a), min(h0 + 1, b)
             return (1 - (1 - fc) * ((ini + fin) / 2 - a) / (b - a)) * max(0.0, fin - ini)
 
+        # Corte de un bloque del balance (#86): la descarga para a las a + L y el volumen del bloque cabe en [a, a + L]
+        corte = cfg.get("corte_descarga", {}).get("inicio") if "fin_descarga_h" in p else None
+        L_corte = np.asarray(p.get("fin_descarga_h", 0.0), float)
+
+        def cortada(h0, a, b):
+            return (b - a) / L_corte * solape(h0, h0 + 1, a, a + L_corte)
+
         def agregar(nombre, r, forma, **extra):
             """Un intervalo del balance, separado en PLS y agua neutralizada cuando el titular informó ambos."""
             a, b, q = horas(self.t0, *r["inicio"].split("T")), horas(self.t0, *r["fin"].split("T")), float(r["descarga_sf"] or 0) / 1000.0
@@ -461,7 +484,7 @@ class Evento:
                                 q=lambda h0, a=a, b=b, qt=qt, ff=ff: qt * ff * forma(h0, a, b), **extra))
 
         for r in self.descargas:
-            agregar("informada", r, lambda h0, a, b: solape(h0, h0 + 1, a, b))
+            agregar("informada", r, cortada if r["inicio"] == corte else (lambda h0, a, b: solape(h0, h0 + 1, a, b)))
         for r in cfg.get("descarga_supuesta", []):   # tramos sin balance publicado: caudal supuesto × factor
             agregar("supuesta", r, cierre, estimado=True)
         if "rebalse_Q" in p:
@@ -479,6 +502,8 @@ class Evento:
         if "residual_Q" in p:
             tr = horas(self.t0, *cfg["residual"]["desde"].split("T"))
             cr = self.composicion("neutralizada", tr)
+            if corte:   # el residual parte cuando se corta la descarga (vector del lote)
+                tr = horas(self.t0, *corte.split("T")) + L_corte
             q0, tau = np.asarray(p["residual_Q"], float), np.asarray(p["residual_tau_h"], float)
             abajo = np.asarray(p.get("frac_residual_abajo", 0.0), float)   # el resto entra bajo SF-AYL (ver modelo)
             # Multiplicador opcional por día (`residual_mDD`: bloque de 24 h desde las 14:00 del DD-12, el mismo
@@ -490,9 +515,18 @@ class Evento:
             def por_dia(h0):
                 c = h0 + 0.5
                 return next((v for a, v in dias if a <= c < a + 24), 1.0)
+
+            # Después del cese informado (evento.json → cierre) lo medido cae en días y no en semanas. `cierre_m` es el
+            # nivel del aporte al cese frente a la exponencial de diciembre, y `cierre_tau_h`, su decaimiento desde ahí
+            # (scripts/ajuste_cierre.py). Sin estos parámetros el residual sigue como antes.
+            tc = horas(self.t0, *cfg["cierre"]["desde"].split("T")) if "cierre_tau_h" in p else math.inf
+
+            def cierre(h0):
+                c = h0 + 0.5
+                return 1.0 if c <= tc else np.asarray(p["cierre_m"], float) * np.exp(-(c - tc) / np.asarray(p["cierre_tau_h"], float))
             out.append(dict(nombre="residual", tipo="neutralizada", fuente=cr.pop("fuente"), crudo=cr, estimado=True,
                             comp=self.comp_agua(cr),
-                            q=lambda h0: (1.0 - abajo) * q0 * por_dia(h0) * np.exp(-max(0.0, h0 + 0.5 - tr) / tau) * solape(h0, h0 + 1, tr, H)))
+                            q=lambda h0: (1.0 - abajo) * q0 * por_dia(h0) * cierre(h0) * np.exp(-np.maximum(0.0, h0 + 0.5 - tr) / tau) * solape(h0, h0 + 1, tr, H)))
         return out
 
     def serie_descarga(self, p: dict) -> list[dict]:
@@ -599,9 +633,12 @@ class Evento:
             if "sf" in q_t:
                 q_t["mol"] = [[h, base - q] for h, q in q_t["sf"]]
         if "Q_LA" in p:
-            malos = np.asarray(p["Q_mol"]) < 0.3
+            # El Molina no baja de 0,3 m³/s. La DGA informa el caudal de Los Almendros en pasos de 0,25 m³/s, así que
+            # una diferencia de 0,01 es menor que lo que se puede medir y no descarta a un miembro del conjunto.
+            piso = 0.3 - 0.01
+            malos = np.asarray(p["Q_mol"]) < piso
             for _, q in q_t.get("mol", []):
-                malos = malos | (np.asarray(q) < 0.3)
+                malos = malos | (np.asarray(q) < piso)
             if np.any(malos):
                 raise BalanceInvalido("Q_LA menor que la suma de los aportes aguas arriba del Molina", malos)
         aportes = {}
@@ -626,8 +663,32 @@ class Evento:
             # mayormente disuelto (#9).
             arriba = set(cfg.get("tramos_k_arriba", ("sf-a", "sf-b", "sf-c")))
             tramos = [t if t["id"] in arriba else dict(t, decaimiento=dict(t.get("decaimiento", {}), mn=p["k_mn_abajo"])) for t in tramos]
+        if getattr(self, "decaimiento_fondo", None):
+            # el fondo también se pierde en estos tramos (#84): {tramo: {especie: k (1/h) o nombre de un parámetro}}
+            val = lambda v: np.asarray(p[v], float) if isinstance(v, str) else v   # noqa: E731
+            tramos = [dict(t, decaimiento_fondo={e: val(v) for e, v in self.decaimiento_fondo[t["id"]].items()})
+                      if t["id"] in self.decaimiento_fondo else t for t in tramos]
         if "fU" in p:      # velocidad sobre Los Almendros, donde hay tiempos de llegada medidos; más abajo, sin cambio
             tramos = [dict(t, f_vel=p["fU"]) if t["id"] in cfg["tramos_fU"] else t for t in tramos]
+        # Ajuste del Mapocho aguas abajo de Los Almendros (scripts/ajuste_abajo.py). Las muestras de la SMA llegan hasta
+        # Los Almendros; más abajo el cauce es otro (agua neutra, río canalizado, aportes urbanos). Dos parámetros
+        # valen solo en esos tramos del Mapocho: velocidad y pérdida de Cu. El caudal de los aportes urbanos no se toca:
+        # con sus valores el del modelo coincide con el aforo de la DGA en Rinconada de Maipú. El Maipo (tramos my-)
+        # tampoco cambia: ahí no hay muestras con hora. Sin ellos, el modelo queda como antes.
+        # La velocidad cambia solo desde el cierre de las bocatomas de riego (`cierre_bocatomas`), cuando el agua que
+        # tomaban los canales sigue por el río. Antes vale la de la calibración, que acierta en los canales del 07-12.
+        # La pérdida de Cu actúa sobre todo el cobre del agua, el natural y el de la descarga (#84): el río no distingue
+        # uno de otro. Con `k_cu_bajo` esa constante reemplaza a las de `decaimiento_fondo` de evento.json, que valen sin
+        # el ajuste: con ellas el cobre de los días del derrame queda muy bajo (prueba F, data/ajuste_abajo_pruebas.json).
+        bajo = lambda t: t["id"] not in cfg["tramos_fU"] and not t["id"].startswith("my-")
+        if "fU_bajo" in p:
+            cierre = cfg.get("cierre_bocatomas")
+            desde = {"f_vel_desde": horas(self.t0, cierre["fecha"], cierre["hora"])} if cierre else {}
+            tramos = [dict(t, f_vel=p["fU_bajo"], **desde) if bajo(t) else t for t in tramos]
+        if "k_cu_bajo" in p:
+            k = p["k_cu_bajo"]
+            tramos = [dict(t, decaimiento=dict(t.get("decaimiento", {}), cu=k),
+                           decaimiento_fondo={**t.get("decaimiento_fondo", {}), "cu": k}) if bajo(t) else t for t in tramos]
         m = dict(nodos={k: v for k, v in nodos.items() if k in usados}, tramos=tramos, aportes=aportes,
                  descarga=dict(nodo=cfg["nodo_descarga"],
                                Q_hid=q_hid, **({"Q_hid_t": qhid_t} if "escala_Q_LA" in p else {}),

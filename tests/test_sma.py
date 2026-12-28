@@ -87,7 +87,7 @@ def test_el_efluente_cambia_con_las_muestras_no_en_el_borde_del_balance(ev):
 def test_balance_del_20_sustituye_caudal_supuesto(ev):
     """SNIFA 49, Destino PLS y Neutralizada, fila 50. Sin duplicar el resumen diario."""
     ini = horas(ev.t0, "2026-12-20", "14:00")
-    assert ev.doc_descarga == 49 and not ev.cfg["descarga_supuesta"]
+    assert ev.doc_descarga == 53 and not ev.cfg["descarga_supuesta"]
     for fn, fp, expected in [(1., 1., .175), (1., 0., .045), (0., 1., .130)]:
         p = dict(factor=fn, factor_pls=fp, residual_Q=0.0, residual_tau_h=100.0)
         q = {x["inicio_h"]: float(x["Q"]) for x in ev.serie_descarga(p)}
@@ -95,14 +95,16 @@ def test_balance_del_20_sustituye_caudal_supuesto(ev):
         assert tramo == pytest.approx([expected]*10)
         assert sum(tramo)*3600 == pytest.approx(expected*36000)
         assert q.get(ini+10, 0) == 0
-    assert sum(float(r["horas"])*float(r["descarga_sf"] or 0)*3.6 for r in ev.descargas) == pytest.approx(340254.499,abs=.01)
+    assert sum(float(r["horas"])*float(r["descarga_sf"] or 0)*3.6 for r in ev.descargas) == pytest.approx(340280.779,abs=.01)
 
 
 def test_muestras_del_21_y_22(ev):
     assert [(m['fecha'],m['hora'],m['valor']) for m in ev.serie('RM-LA','mn',desde='2026-12-21')] == [
-        ('2026-12-21','10:59',4.8), ('2026-12-22','10:13',3.3)]
-    assert ev.dga_linea[-1]['fecha_hora'] == '2026-12-23T20:44'
-    assert ev.cfg['horas'] == 715
+        ('2026-12-21','10:59',4.8), ('2026-12-22','10:13',3.3), ('2026-12-23','11:35',2.34)]
+    assert ev.dga_linea[-1]['fecha_hora'] == '2026-12-26T10:44'
+    from datetime import datetime, timedelta
+    fin = datetime.fromisoformat(ev.cfg['t0']) + timedelta(hours=ev.cfg['horas'])
+    assert fin == datetime(2026, 12, 26, 23)
 
 
 def test_nada_cambia_en_el_rio_antes_del_primer_rebalse():
@@ -166,7 +168,7 @@ def test_calibracion_publicada_es_nautilus_con_el_objetivo_por_defecto(monkeypat
     import sys as _sys
     raiz = Path(__file__).resolve().parents[1]
     for k in ("RIOSIM_ABAJO", "RIOSIM_RESIDUAL_DIAS", "RIOSIM_RESIDUAL_M", "RIOSIM_K_ABAJO", "RIOSIM_VIVOS",
-              "RIOSIM_FLIVE", "RIOSIM_NEF", "RIOSIM_SIN_PRENSA", "RIOSIM_SALIDA", "RIOSIM_PENDIENTE", "RIOSIM_DGA_LAB"):
+              "RIOSIM_FLIVE", "RIOSIM_NEF", "RIOSIM_SIN_PRENSA", "RIOSIM_SALIDA", "RIOSIM_PENDIENTE", "RIOSIM_DGA_LAB", "RIOSIM_CORTE", "RIOSIM_CANALES"):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.syspath_prepend(str(raiz / "scripts"))
     for m in ("calibrar_nautilus", "calibrar"):
@@ -179,9 +181,27 @@ def test_calibracion_publicada_es_nautilus_con_el_objetivo_por_defecto(monkeypat
     assert obj["abajo"] == CN.ABAJO and obj["residual_dias"] == CN.RESIDUAL_DIAS
     assert obj["k_abajo"] == CN.K_ABAJO and obj["sin_prensa"] == sorted(CN.SIN_PRENSA)
     assert obj.get("pendiente", False) == CN.PENDIENTE and obj.get("dga_lab", False) == CN.DGA_LAB
+    assert obj.get("corte", False) == CN.CORTE and obj.get("canales", False) == CN.CANALES
     assert tuple(obj["residual_m"]) == CN.RESIDUAL_M
     assert (obj["n_vivos"], obj["f_live"], obj["n_ef"]) == (CN.N_VIVOS, CN.F_LIVE, CN.N_EF)
     assert C.protegida(rehacer=False, publicar=False, salida=C.PUBLICADA)
     assert not C.protegida(rehacer=True, publicar=False, salida=C.PUBLICADA)
     assert not C.protegida(rehacer=False, publicar=True, salida=C.PUBLICADA)
     assert not C.protegida(rehacer=False, publicar=False, salida=raiz / "data/experimentos/x.json")
+
+
+def test_corte_de_la_descarga_conserva_el_volumen_del_bloque():
+    """#86: con fin_descarga_h, el bloque del balance que empieza en corte_descarga.inicio cabe en [a, a + L]
+    con el mismo volumen; sin el parámetro, la descarga no cambia."""
+    import numpy as np
+    from riosim.evento import Evento, horas
+    ev = Evento()
+    a = horas(ev.t0, *ev.cfg["corte_descarga"]["inicio"].split("T"))
+    base = {"factor": 1.0}
+    def vol(p):
+        f = [x for x in ev.fuentes_descarga(p) if x["nombre"] == "informada" and x["inicio_h"] == a]
+        return sum(float(np.sum(x["q"](h))) for x in f for h in range(int(a), int(a) + 24)), \
+               sum(float(np.sum(x["q"](h))) for x in f for h in range(int(a) + 12, int(a) + 24))
+    v0, cola0 = vol(base)
+    v1, cola1 = vol({**base, "fin_descarga_h": 12.0})
+    assert v1 == pytest.approx(v0, rel=1e-9) and cola0 > 0 and cola1 == 0

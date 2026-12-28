@@ -29,7 +29,7 @@ M_DESC = E['mar']['mn']['kg_descargado']     # kg de Mn descargados, según la c
 INICIO = pd.Timestamp('2026-12-18T12:00')
 
 # masa retenida en el cauce aguas arriba de Junta Molina
-# Calculada en cada simulación aceptada (lo descargado menos lo que pasó por Junta Molina sobre el nivel inicial)
+# Calculada en cada simulación aceptada (lo descargado menos lo que pasó por Junta Molina sobre el fondo sin descarga)
 # por scripts/calibrar.py; se usa la mediana. Restar medianas de simulaciones distintas daba otra cifra.
 _r = E['mar']['mn']['kg_retenido_jm']
 M0 = {'mejor': _r['p50'], 'p05': _r['p05'], 'p95': _r['p95']}

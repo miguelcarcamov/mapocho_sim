@@ -25,6 +25,7 @@ Read next, as the task needs:
 | `docs/agents/architecture.md` | before touching code or data: modules, data flow, pipeline, invariants |
 | `docs/agents/data-updates.md` | when new measurements arrive, or data change in any river reach |
 | `docs/agents/science.md` | before touching the model, calibration, uncertainty, chemistry, the sea or inverse problems |
+| `docs/agents/calibration-pipeline.md` | before any calibration, fit, band rebuild or inverse run: the stages P1–P8, their order, what triggers what, experiment naming |
 | `docs/agents/workflow.md` | issues, bugs, features, prioritisation (knapsack), branches, PRs, forks |
 | `docs/agents/roles/*.md` | the role you were given in a multi-agent setup |
 | `docs/publicar.md` | versions, releases, PyPI and Zenodo (Spanish) |
@@ -76,7 +77,11 @@ To add a role, write `docs/agents/roles/<role>.md` and the three pointer files.
 13. **Translations.** Every new or changed Spanish string in the panel needs en/pt in
     `panel/fuentes/idiomas.js` (exact-string dictionary), or `t(es,en,pt)` in JS. Never translate
     place names (Yerba Loca, San Francisco, Los Almendros, ...).
-14. **Releases are the maintainer's.** Agents may prepare a «versión X» PR with `scripts/version.py --escribir`,
+14. **The sea always reaches the last day of samples.** Whenever P2 or P6 changes, P7 runs again with
+    ocean forcing up to that day. Ask only when to run it, not whether (rule 7). New data follow
+    `docs/agents/calibration-pipeline.md` §2d: check whether the P2 likelihood changed, then whether the
+    source function still holds, before proposing a full P2.
+15. **Releases are the maintainer's.** Agents may prepare a «versión X» PR with `scripts/version.py --escribir`,
     but never create or push tags, never create GitHub releases and never publish to PyPI. A tag publishes
     irreversibly (`docs/publicar.md`). The version is CalVer `AAAA.M.D.N` from `pyproject.toml`; never type it
     anywhere by hand.

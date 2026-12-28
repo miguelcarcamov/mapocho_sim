@@ -17,6 +17,11 @@
   };
   const texto = (s) => s.replace(marca, (_, id, campo, d) => cifra(id, campo || 'valor', d || 0));
   window.LBcifras = { cifra, texto };
+  // Último día simulado en el idioma elegido: «26 de diciembre», «December 26», «26 de dezembro».
+  const LOC = { es: 'es-CL', en: 'en-US', pt: 'pt-BR' };
+  window.fechaFin = (anio) => new Intl.DateTimeFormat(LOC[document.querySelector('#idioma')?.value] || LOC.es,
+    { day: 'numeric', month: 'long', ...(anio ? { year: 'numeric' } : {}), timeZone: 'UTC' })
+    .format(new Date(window.__DATOS.cortes[0].fin_mapa.slice(0, 10) + 'T12:00Z'));
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let n;
   while ((n = w.nextNode())) if (n.data.includes('{{') && !n.parentElement.closest('script,style')) n.data = texto(n.data);

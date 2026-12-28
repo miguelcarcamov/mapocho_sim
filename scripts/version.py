@@ -63,15 +63,32 @@ def _reemplazar_una(texto: str, patron: str, nuevo: str, archivo: str) -> str:
     return salida
 
 
-def escribir(v: str, raiz: Path = RAIZ) -> None:
+MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+         "noviembre", "diciembre")
+
+
+def encabezado(v: str, ahora=None) -> str:
+    """La primera línea del README y de panel/LEEME.txt: la versión, su fecha y la hora de Chile en que se escribe."""
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    a, m, d, _ = partes(v)
+    ahora = ahora or dt.datetime.now(ZoneInfo("America/Santiago"))
+    return f"**Versión {v} · {d} de {MESES[m - 1]} de {a} a las {ahora:%H:%M} de Chile.**"
+
+
+def escribir(v: str, raiz: Path = RAIZ, ahora=None) -> None:
     partes(v)
+    linea = encabezado(v, ahora)
     archivos = {
         "pyproject.toml": (r'^version = "[^"]*"', f'version = "{v}"'),
         "uv.lock": (r'(^name = "riosim"\nversion = )"[^"]*"', rf'\g<1>"{v}"'),
-        "README.md": (r"^\*\*Versión [0-9.]+", f"**Versión {v}"),
+        "README.md": (r"^\*\*Versión [0-9.]+[^\n]*", linea),
+        "panel/LEEME.txt": (r"^\*\*Versión [0-9.]+[^\n]*", linea),
     }
     for nombre, (patron, nuevo) in archivos.items():
         p = raiz / nombre
+        if nombre == "panel/LEEME.txt" and not p.exists():
+            continue
         p.write_text(_reemplazar_una(p.read_text(encoding="utf-8"), patron, nuevo, nombre), encoding="utf-8")
 
 
@@ -107,7 +124,7 @@ def main(argv=None) -> int:
         print(f"la versión {nueva} ya existe", file=sys.stderr)
         return 1
     escribir(nueva)
-    print(f"{v} → {nueva}: pyproject.toml, uv.lock, README.md")
+    print(f"{v} → {nueva}: pyproject.toml, uv.lock, README.md, panel/LEEME.txt")
     return 0
 
 

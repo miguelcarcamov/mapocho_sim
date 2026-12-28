@@ -21,6 +21,8 @@ How the repository is put together, what feeds what, and which invariants tests 
                                                                                  └─► scripts/mar/ponderar.py → data/mar/campos.json
 ```
 
+The model side of this picture runs as the stages P1–P8 of `calibration-pipeline.md`, which fixes their order and what feeds what.
+
 CI never calibrates and never runs the sea drift. It rebuilds the page from what is committed. So
 every regenerated artefact must be committed together with the change that requires it.
 
@@ -53,6 +55,7 @@ every regenerated artefact must be committed together with the change that requi
 | `data/calibracion.json` | Published calibration: method, objective, nautilus metadata (log Z, N_eff), parameters, 100 ensemble members, bands per point, σ per series, mass to the sea per species. | `calibrar_nautilus.py`, then `calibrar.py --rehacer-bandas` |
 | `data/experimentos/` | Experiments (E1–E5, inverse results): json, log, npz posterior samples. Compared in the methodology (evidence table). | calibration runs with `RIOSIM_SALIDA` |
 | `data/mar/` | `flujo_mar.npz` (member fluxes to the sea), `respuesta/` (drift responses, heavy), `campos.json` (sea fields and balances), `costa.json`. | calibrar.py / scripts/mar |
+| `data/otros_2026/` | Twelve other 2026 mining spills in Chile: cases with source and `dato`/`supuesto` flag per input, tailings chemistry, monthly flows, routes, canals, wells, and the measured 2019 Andina spill used as a test. | hand-curated, cited (`fuentes.json`); read by `panel/analisis/otros_derrames.py` |
 | `web/datos.json` | Everything the panel reads, with provenance. | `build.py` |
 
 ## 4. River network and reaches

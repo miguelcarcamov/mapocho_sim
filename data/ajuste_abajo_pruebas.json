@@ -1,0 +1,377 @@
+{
+ "nota": "Seis cambios del tramo bajo Los Almendros que se probaron y se descartaron. Se guardan para que conste qué se probó y por qué no se usa.",
+ "pruebas": [
+  {
+   "id": "A",
+   "fecha": "2026-12-25",
+   "que": "Solo las 15 muestras de Las Mercedes del 21 al 23 de diciembre. Velocidad, caudal de los afluentes urbanos y pérdidas de manganeso y cobre, aplicadas hasta el mar",
+   "error_antes": 3.2,
+   "error_despues": 1.53,
+   "parametros": {
+    "fU_bajo": {
+     "p05": 0.8136,
+     "p50": 1.091,
+     "p95": 1.54,
+     "min": 0.7,
+     "max": 2.5
+    },
+    "fQ_bajo": {
+     "p05": 0.7714,
+     "p50": 1.595,
+     "p95": 2.603,
+     "min": 0.5,
+     "max": 3.0
+    },
+    "k_mn_bajo": {
+     "p05": 0.02928,
+     "p50": 0.06577,
+     "p95": 0.09747,
+     "min": 0.0,
+     "max": 0.1
+    },
+    "k_cu_bajo": {
+     "p05": 0.169,
+     "p50": 0.3039,
+     "p95": 0.4319,
+     "min": 0.0,
+     "max": 0.5
+    }
+   },
+   "comprobacion": {
+    "mn_merc_19dic": {
+     "medido": 2.4,
+     "sin_ajuste": 1.028,
+     "con_ajuste": 0.652
+    },
+    "mn_merc_02dic": {
+     "medido": 5.56,
+     "sin_ajuste": 3.922,
+     "con_ajuste": 2.482
+    },
+    "cu_maipo_20dic": {
+     "medido": [
+      0.098,
+      0.764
+     ],
+     "con_ajuste": [
+      0.06628,
+      0.06844
+     ]
+    }
+   },
+   "motivo": "Mejora las muestras con que se ajustó y empeora las que quedaron fuera: compensaba con pérdida de metal lo que en parte es un desfase del pulso.",
+   "que_en": "Only the 15 Las Mercedes samples from 21 to 23 December. Velocity, flow of the urban tributaries and losses of manganese and copper, applied down to the sea",
+   "que_pt": "Só as 15 amostras de Las Mercedes de 21 a 23 de dezembro. Velocidade, vazão dos afluentes urbanos e perdas de manganês e cobre, aplicadas até o mar",
+   "motivo_en": "It improves the samples used for fitting and worsens those left out: it used metal loss to compensate for what is partly a timing error of the pulse.",
+   "motivo_pt": "Melhora as amostras usadas no ajuste e piora as que ficaram fora: compensava com perda de metal o que em parte é um desfasamento do pulso."
+  },
+  {
+   "id": "B",
+   "fecha": "2026-12-25",
+   "que": "Todas las mediciones de aguas abajo. Velocidad y caudal de los afluentes urbanos en el Mapocho, y pérdidas de manganeso y cobre aplicadas hasta el mar",
+   "error_antes": 2.2,
+   "error_despues": 1.68,
+   "parametros": {
+    "fU_bajo": {
+     "p05": 0.9787,
+     "p50": 2.093,
+     "p95": 2.845,
+     "min": 0.7,
+     "max": 3.0
+    },
+    "fQ_bajo": {
+     "p05": 0.9659,
+     "p50": 1.734,
+     "p95": 2.753,
+     "min": 0.5,
+     "max": 3.0
+    },
+    "k_mn_bajo": {
+     "p05": 0.002939,
+     "p50": 0.01664,
+     "p95": 0.07069,
+     "min": 0.002,
+     "max": 0.1
+    },
+    "k_cu_bajo": {
+     "p05": 0.06598,
+     "p50": 0.1733,
+     "p95": 0.3764,
+     "min": 0.002,
+     "max": 0.5
+    }
+   },
+   "k_mn_sin_datos": [
+    0.002432,
+    0.01414,
+    0.08223
+   ],
+   "error_mn": {
+    "merc": [
+     1.87,
+     2.02
+    ],
+    "prensa": [
+     1.45,
+     1.48
+    ]
+   },
+   "al_mar_t": {
+    "mn": [
+     42.4,
+     172.1,
+     247.5
+    ],
+    "cu": [
+     0.006914,
+     2.325,
+     51.37
+    ]
+   },
+   "motivo": "La pérdida de manganeso queda repartida igual que si se sorteara sin datos y su error no baja, así que las toneladas al mar dependían del rango explorado. La pérdida de cobre, extendida al Maipo, dejaba menos cobre en todo el evento que el que habría pasado en un solo día según las muestras del 20 de diciembre.",
+   "que_en": "All downstream measurements. Velocity and flow of the urban tributaries in the Mapocho, and losses of manganese and copper applied down to the sea",
+   "que_pt": "Todas as medições de jusante. Velocidade e vazão dos afluentes urbanos no Mapocho, e perdas de manganês e cobre aplicadas até o mar",
+   "motivo_en": "Manganese loss ends up spread as if drawn without data and its error does not fall, so the tonnes reaching the sea depended on the explored range. Copper loss, extended to the Maipo, left less copper in the whole event than would have passed in a single day according to the December 20 samples.",
+   "motivo_pt": "A perda de manganês fica distribuída como se fosse sorteada sem dados e seu erro não cai, então as toneladas no mar dependiam da faixa explorada. A perda de cobre, estendida ao Maipo, deixava em todo o evento menos cobre do que teria passado em um só dia segundo as amostras de 20 de dezembro."
+  },
+  {
+   "id": "C",
+   "fecha": "2026-12-25",
+   "que": "Las mismas mediciones, con velocidad, caudal de los afluentes urbanos y una pérdida de cobre que actuaba solo sobre el cobre de la descarga",
+   "puntaje_log10": {
+    "sin_ajuste": 0.4039,
+    "con_ajuste": 0.26
+   },
+   "error_por_grupo": {
+    "mn_merc": [
+     1.69,
+     1.83
+    ],
+    "so4_merc": [
+     1.72,
+     1.29
+    ],
+    "cu_merc": [
+     5.23,
+     2.21
+    ],
+    "mn_prensa": [
+     1.42,
+     1.41
+    ]
+   },
+   "parametros": {
+    "fU_bajo": {
+     "p05": 1.27,
+     "p50": 2.174,
+     "p95": 2.783,
+     "min": 0.7,
+     "max": 3.0
+    },
+    "fQ_bajo": {
+     "p05": 0.7442,
+     "p50": 1.657,
+     "p95": 2.679,
+     "min": 0.5,
+     "max": 3.0
+    },
+    "k_cu_bajo": {
+     "p05": 0.02493,
+     "p50": 0.1842,
+     "p95": 0.3309,
+     "min": 0.002,
+     "max": 0.5
+    }
+   },
+   "motivo": "Dejaba intacto el cobre natural de los afluentes, así que para acercarse a las muestras la pérdida tenía que ser mucho mayor que la real. En los canales que midió la DGA el 7 y el 9 de diciembre el modelo quedaba con bastante menos cobre que el medido.",
+   "que_en": "The same measurements, with velocity, flow of the urban tributaries and a copper loss that acted only on the copper from the discharge",
+   "que_pt": "As mesmas medições, com velocidade, vazão dos afluentes urbanos e uma perda de cobre que atuava só sobre o cobre da descarga",
+   "motivo_en": "It left the natural copper of the tributaries untouched, so the loss had to be much larger than the real one to approach the samples. In the canals measured by DGA on December 7 and 9, the model had considerably less copper than measured.",
+   "motivo_pt": "Deixava intacto o cobre natural dos afluentes, então para se aproximar das amostras a perda tinha que ser muito maior que a real. Nos canais medidos pela DGA em 7 e 9 de dezembro, o modelo ficava com bem menos cobre que o medido."
+  },
+  {
+   "id": "D",
+   "fecha": "2026-12-25",
+   "que": "La pérdida actúa sobre todo el cobre, con todas las muestras de Las Mercedes en el ajuste",
+   "puntaje_log10": {
+    "sin_ajuste": 0.404,
+    "con_ajuste": 0.278
+   },
+   "error_por_grupo": {
+    "mn_merc": [
+     1.69,
+     2.04
+    ],
+    "so4_merc": [
+     1.72,
+     1.22
+    ],
+    "cu_merc": [
+     5.23,
+     2.52
+    ],
+    "mn_prensa": [
+     1.42,
+     1.41
+    ]
+   },
+   "parametros": {
+    "fU_bajo": {
+     "p05": 1.635,
+     "p50": 2.531,
+     "p95": 2.945,
+     "min": 0.7,
+     "max": 3.0
+    },
+    "fQ_bajo": {
+     "p05": 0.7805,
+     "p50": 1.75,
+     "p95": 2.782,
+     "min": 0.5,
+     "max": 3.0
+    },
+    "k_cu_bajo": {
+     "p05": 0.00269,
+     "p50": 0.04303,
+     "p95": 0.1429,
+     "min": 0.002,
+     "max": 0.5
+    }
+   },
+   "motivo": "Incluía el cobre del 21 de diciembre a las 05:45, que ya había decantado porque la bocatoma llevaba dos días cerrada. Esa sola muestra subía la pérdida de cobre de todo el tramo. En el ajuste vigente esa muestra se muestra, pero no participa.",
+   "que_en": "The loss acts on all the copper, with every Las Mercedes sample in the fit",
+   "que_pt": "A perda atua sobre todo o cobre, com todas as amostras de Las Mercedes no ajuste",
+   "motivo_en": "It included the copper from December 21 at 05:45, which had already settled because the intake had been closed for two days. That single sample raised the copper loss of the whole reach. In the current fit that sample is shown but takes no part.",
+   "motivo_pt": "Incluía o cobre de 21 de dezembro às 05:45, que já havia decantado porque a tomada estava fechada havia dois dias. Essa única amostra aumentava a perda de cobre de todo o trecho. No ajuste vigente essa amostra é mostrada, mas não participa."
+  },
+  {
+   "id": "E",
+   "fecha": "2026-12-25",
+   "que": "El ajuste con la velocidad mayor en todo el evento, y no solo desde el 19 de diciembre",
+   "puntaje_log10": {
+    "sin_ajuste": 0.2698,
+    "con_ajuste": 0.1923
+   },
+   "error_por_grupo": {
+    "mn_merc": [
+     1.69,
+     1.79
+    ],
+    "so4_merc": [
+     1.72,
+     1.41
+    ],
+    "cu_merc": [
+     2.49,
+     1.17
+    ],
+    "mn_prensa": [
+     1.42,
+     1.41
+    ]
+   },
+   "parametros": {
+    "fU_bajo": {
+     "p05": 1.577,
+     "p50": 1.804,
+     "p95": 2.855,
+     "min": 0.7,
+     "max": 3.0
+    },
+    "fQ_bajo": {
+     "p05": 0.9748,
+     "p50": 1.588,
+     "p95": 2.659,
+     "min": 0.5,
+     "max": 3.0
+    },
+    "k_cu_bajo": {
+     "p05": 0.002709,
+     "p50": 0.01139,
+     "p95": 0.06426,
+     "min": 0.002,
+     "max": 0.5
+    }
+   },
+   "canales_dga": {
+    "mn": [
+     2.431,
+     3.066
+    ],
+    "cu": [
+     1.73,
+     2.218
+    ],
+    "so4": [
+     1.357,
+     1.386
+    ]
+   },
+   "motivo": "Con ella el agua del 7 de diciembre pasaba por los canales unas seis horas antes de lo que midió la DGA, y el error del manganeso en esas muestras crecía. Las bocatomas se cerraron el 19, así que en el ajuste vigente la velocidad cambia solo desde ese día.",
+   "que_en": "The adjustment with the higher velocity throughout the event, and not only from December 19",
+   "que_pt": "O ajuste com a velocidade maior em todo o evento, e não só desde 19 de dezembro",
+   "motivo_en": "With it, the water of December 7 passed the canals about six hours earlier than DGA measured, and the manganese error in those samples grew. The intakes were closed on December 19, so in the current adjustment the velocity changes only from that day.",
+   "motivo_pt": "Com ela, a água de 7 de dezembro passava pelos canais cerca de seis horas antes do que a DGA mediu, e o erro do manganês nessas amostras crescia. As tomadas foram fechadas no dia 19, então no ajuste vigente a velocidade muda só desde esse dia."
+  },
+  {
+   "id": "F",
+   "fecha": "2026-12-25",
+   "que": "Una pérdida propia para el cobre natural, ajustada a las medianas históricas de la DGA, como la que Miguel Cárcamo incorporó a la rama principal el 25 de diciembre a las 21:37",
+   "miembros": 24,
+   "cobre_natural_mg_L": {
+    "modelo_vigente": {
+     "HUA": 0.642,
+     "COL": 0.44,
+     "ZAN": 0.297
+    },
+    "con_la_prueba": {
+     "HUA": 0.185,
+     "COL": 0.07,
+     "ZAN": 0.044
+    }
+   },
+   "error_cobre": {
+    "canales_dga_7_y_9_dic": [
+     1.88,
+     3.86
+    ],
+    "las_mercedes": [
+     1.22,
+     2.02
+    ],
+    "lo_aguirre_21_a_23_dic": [
+     2.21,
+     2.5
+    ]
+   },
+   "sesgo_cobre": {
+    "canales_dga_7_y_9_dic": [
+     0.71,
+     0.28
+    ],
+    "las_mercedes": [
+     0.9,
+     0.51
+    ],
+    "lo_aguirre_21_a_23_dic": [
+     1.51,
+     0.91
+    ]
+   },
+   "motivo": "El cobre de antes del derrame queda en lo que midió la DGA, pero el de los días del derrame queda muy bajo: el error sube de × 1,9 a × 3,9 en los canales de la DGA y de × 1,2 a × 2,0 en Las Mercedes. Lo más probable es que al modelo le falte cobre en la descarga, y que el fondo alto lo compense. Esta prueba se hizo con el ajuste de tres parámetros (prueba G).",
+   "que_en": "A separate loss for natural copper, fitted to DGA's historical medians, like the one Miguel Cárcamo added to the main branch on December 25 at 21:37",
+   "que_pt": "Uma perda própria para o cobre natural, ajustada às medianas históricas da DGA, como a que Miguel Cárcamo incorporou ao ramo principal em 25 de dezembro às 21:37",
+   "motivo_en": "Copper before the spill matches what DGA measured, but copper on the spill days falls far too low: the error rises from × 1.9 to × 3.9 in the DGA canals and from × 1.2 to × 2.0 at Las Mercedes. Most likely the model lacks copper in the discharge, and the high background makes up for it. This trial was run with the three-parameter fit (trial G).",
+   "motivo_pt": "O cobre de antes do derrame fica no que a DGA mediu, mas o dos dias do derrame fica muito baixo: o erro sobe de × 1,9 para × 3,9 nos canais da DGA e de × 1,2 para × 2,0 em Las Mercedes. O mais provável é que falte cobre na descarga do modelo, e que o fundo alto o compense. Este teste foi feito com o ajuste de três parâmetros (teste G)."
+  },
+  {
+   "id": "G",
+   "que": "El ajuste con un tercer parámetro, que cambiaba el caudal de Colina y del Zanjón de la Aguada",
+   "que_en": "The adjustment with a third parameter, which changed the flow of Colina and Zanjón de la Aguada",
+   "que_pt": "O ajuste com um terceiro parâmetro, que mudava a vazão de Colina e do Zanjón de la Aguada",
+   "motivo": "Para acercarse al sulfato de Las Mercedes subía ese caudal un 53 %. Con ese aumento, el caudal del modelo en el puente Rinconada de Maipú quedaba un 21 % sobre el que mide la DGA, y un 32 % desde el 19 de diciembre, cuando los canales ya no tomaban agua. Sin ese parámetro la diferencia baja a un 1 % en todo el período y a un 6 % desde el 19 de diciembre.",
+   "motivo_en": "To get closer to the sulfate at Las Mercedes it raised that flow by 53%. With that increase, the model flow at the Rinconada de Maipú bridge was 21% above what DGA measures, and 32% above from December 19, when the canals were no longer taking water. Without that parameter the difference falls to 1% over the whole period and to 6% from December 19.",
+   "motivo_pt": "Para se aproximar do sulfato de Las Mercedes, aumentava essa vazão em 53 %. Com esse aumento, a vazão do modelo na ponte Rinconada de Maipú ficava 21 % acima da que a DGA mede, e 32 % acima desde 19 de dezembro, quando os canais já não captavam água. Sem esse parâmetro a diferença cai para 1 % em todo o período e para 6 % desde 19 de dezembro."
+  }
+ ]
+}

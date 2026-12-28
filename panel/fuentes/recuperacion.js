@@ -3,20 +3,19 @@
 // Los insumos y los resultados de la versión de referencia siguen disponibles en conjuntos.js.
 (()=>{
  const db=window.__DATOS;
- const fin=db.cortes[0].cese_informado;
- const metales=db.mediciones.filter(r=>r.param==='mn' && r.t<=fin);
- const ult=(pt,dia)=>metales.filter(r=>r.punto===pt && r.t.slice(0,10)===dia).sort((a,b)=>b.t.localeCompare(a.t))[0];
- const dia0=fin.slice(0,10);
- const dia19='2026-12-19';
- const partida=db.cortes[0].fin_mapa;
+ // Columnas de la tabla: la última muestra hasta el cese del 4.º episodio, la última muestra disponible y el valor
+ // simulado al final de la simulación (punto de partida de la proyección). Las fechas salen de los datos.
+ const cese=db.cortes[0].cese_principal,partida=db.cortes[0].fin_mapa;
+ const metales=db.mediciones.filter(r=>r.param==='mn'&&Number.isFinite(r.valor)&&r.t<=partida);
+ const ultima=(pt,hasta)=>metales.filter(r=>r.punto===pt&&r.t<=hasta).sort((a,b)=>b.t.localeCompare(a.t))[0];
  const simulado=pt=>db.simulacion.find(r=>r.punto===pt&&r.param==='mn'&&r.t===partida);
  const rec=db.recuperacion.map(r=>{
-   const a=ult(r.punto,dia19),b=ult(r.punto,dia0);
+   const a=ultima(r.punto,cese),b=ultima(r.punto,partida);
    const s=simulado(r.punto),sobre=v=>Math.max(0,v-r.fondo_previo),exceso=sobre(s.mejor);
    const plazo=(vm,ex)=>vm==null?null:ex<=.2*r.fondo_previo?0:vm*Math.log2(ex/(.2*r.fondo_previo));
    const dias=vm=>plazo(vm,exceso);
    const {exceso_18dic,...params}=r;
-   return {...params,inicio:partida,muestra_19:a.t,mn_19:a.valor,muestra_20:b.t,mn_20:b.valor,mn_inicial:s.mejor,mn_inicial_lo:s.p05,mn_inicial_hi:s.p95,exceso_inicial:exceso,exceso_lo:sobre(s.p05),exceso_hi:sobre(s.p95),
+   return {...params,inicio:partida,cese:cese,muestra_cese:a.t,mn_cese:a.valor,muestra_ult:b.t,mn_ult:b.valor,mn_inicial:s.mejor,mn_inicial_lo:s.p05,mn_inicial_hi:s.p95,exceso_inicial:exceso,exceso_lo:sobre(s.p05),exceso_hi:sobre(s.p95),
     dias_a_fondo:dias(r.vida_media_d),dias_a_fondo_lento:dias(r.vida_media_lenta_d),dias_a_fondo_rapido:dias(r.vida_media_rapida_d)};
  });
  // Repetir el ciclo estacional del modelo original, con las medianas DGA en Los Almendros.

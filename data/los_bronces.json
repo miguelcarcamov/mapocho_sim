@@ -525,28 +525,28 @@
       "param": "cu",
       "valor": "3,98 mg/L",
       "ref": "adn-seremi-1612",
-      "nota": "19,9 veces el límite de la NCh 1333 para riego (0.2 mg/L). Muestreo de la SEREMI de Salud del 02-12 en la bocatoma del canal Las Mercedes; el informe se comunicó el 07-12 a los accionistas de la Asociación de Canalistas Canales de Mallarauco y no se publicó. El documento dice que «el agua proveniente del río no cumple la Norma de Riego chilena 1333 en cuatro parámetros: cobre, manganeso, hierro y aluminio». Es la medición más aguas abajo que conocemos: el sistema de Mallarauco capta del Mapocho a la altura de Peñaflor y riega unas 7.000 hectáreas de frutas y hortalizas en Melipilla. El punto exacto de la bocatoma no está confirmado: la cartografía de la Comisión Nacional de Riego la ubica en Maipú y la nota la asocia a Peñaflor."
+      "nota": "19,9 veces el límite de la NCh 1333 para riego (0,2 mg/L). Muestreo de la SEREMI de Salud del 02-12 en la bocatoma del canal Las Mercedes; el informe se comunicó el 07-12 a los accionistas de la Asociación de Canalistas Canales de Mallarauco y no se publicó. El documento dice que «el agua proveniente del río no cumple la Norma de Riego chilena 1333 en cuatro parámetros: cobre, manganeso, hierro y aluminio». El sistema de Mallarauco capta del Mapocho a la altura de Peñaflor y riega unas 7.000 hectáreas de frutas y hortalizas en Melipilla. El punto exacto de la bocatoma no está confirmado: la cartografía de la Comisión Nacional de Riego la ubica en Maipú y la nota la asocia a Peñaflor."
     },
     {
       "lugar": "Bocatoma del canal Las Mercedes (Mapocho, sector poniente de la RM)",
       "param": "mn",
       "valor": "5,56 mg/L",
       "ref": "adn-seremi-1612",
-      "nota": "27,8 veces el límite de la NCh 1333 para riego (0.2 mg/L). Muestreo de la SEREMI de Salud del 02-12 en la bocatoma del canal Las Mercedes; el informe se comunicó el 07-12 a los accionistas de la Asociación de Canalistas Canales de Mallarauco y no se publicó. El documento dice que «el agua proveniente del río no cumple la Norma de Riego chilena 1333 en cuatro parámetros: cobre, manganeso, hierro y aluminio». Es la medición más aguas abajo que conocemos: el sistema de Mallarauco capta del Mapocho a la altura de Peñaflor y riega unas 7.000 hectáreas de frutas y hortalizas en Melipilla. El punto exacto de la bocatoma no está confirmado: la cartografía de la Comisión Nacional de Riego la ubica en Maipú y la nota la asocia a Peñaflor."
+      "nota": "27,8 veces el límite de la NCh 1333 para riego (0,2 mg/L). Muestreo de la SEREMI de Salud del 02-12 en la bocatoma del canal Las Mercedes; el informe se comunicó el 07-12 a los accionistas de la Asociación de Canalistas Canales de Mallarauco y no se publicó. El documento dice que «el agua proveniente del río no cumple la Norma de Riego chilena 1333 en cuatro parámetros: cobre, manganeso, hierro y aluminio». El sistema de Mallarauco capta del Mapocho a la altura de Peñaflor y riega unas 7.000 hectáreas de frutas y hortalizas en Melipilla. El punto exacto de la bocatoma no está confirmado: la cartografía de la Comisión Nacional de Riego la ubica en Maipú y la nota la asocia a Peñaflor."
     },
     {
       "lugar": "Bocatoma del canal Las Mercedes (Mapocho, sector poniente de la RM)",
       "param": "fe",
       "valor": "31,02 mg/L",
       "ref": "adn-seremi-1612",
-      "nota": "6,2 veces el límite de la NCh 1333 para riego (5.0 mg/L). Muestreo de la SEREMI de Salud del 02-12 en la bocatoma del canal Las Mercedes; el informe se comunicó el 07-12 a los accionistas de la Asociación de Canalistas Canales de Mallarauco y no se publicó. El documento dice que «el agua proveniente del río no cumple la Norma de Riego chilena 1333 en cuatro parámetros: cobre, manganeso, hierro y aluminio». Es la medición más aguas abajo que conocemos: el sistema de Mallarauco capta del Mapocho a la altura de Peñaflor y riega unas 7.000 hectáreas de frutas y hortalizas en Melipilla. El punto exacto de la bocatoma no está confirmado: la cartografía de la Comisión Nacional de Riego la ubica en Maipú y la nota la asocia a Peñaflor."
+      "nota": "6,2 veces el límite de la NCh 1333 para riego (5,0 mg/L). Muestreo de la SEREMI de Salud del 02-12 en la bocatoma del canal Las Mercedes; el informe se comunicó el 07-12 a los accionistas de la Asociación de Canalistas Canales de Mallarauco y no se publicó. El documento dice que «el agua proveniente del río no cumple la Norma de Riego chilena 1333 en cuatro parámetros: cobre, manganeso, hierro y aluminio». El sistema de Mallarauco capta del Mapocho a la altura de Peñaflor y riega unas 7.000 hectáreas de frutas y hortalizas en Melipilla. El punto exacto de la bocatoma no está confirmado: la cartografía de la Comisión Nacional de Riego la ubica en Maipú y la nota la asocia a Peñaflor."
     },
     {
       "lugar": "Bocatoma del canal Las Mercedes (Mapocho, sector poniente de la RM)",
       "param": "al",
       "valor": "25,24 mg/L",
       "ref": "adn-seremi-1612",
-      "nota": "5,0 veces el límite de la NCh 1333 para riego (5.0 mg/L). Muestreo de la SEREMI de Salud del 02-12 en la bocatoma del canal Las Mercedes; el informe se comunicó el 07-12 a los accionistas de la Asociación de Canalistas Canales de Mallarauco y no se publicó. El documento dice que «el agua proveniente del río no cumple la Norma de Riego chilena 1333 en cuatro parámetros: cobre, manganeso, hierro y aluminio». Es la medición más aguas abajo que conocemos: el sistema de Mallarauco capta del Mapocho a la altura de Peñaflor y riega unas 7.000 hectáreas de frutas y hortalizas en Melipilla. El punto exacto de la bocatoma no está confirmado: la cartografía de la Comisión Nacional de Riego la ubica en Maipú y la nota la asocia a Peñaflor."
+      "nota": "5,0 veces el límite de la NCh 1333 para riego (5,0 mg/L). Muestreo de la SEREMI de Salud del 02-12 en la bocatoma del canal Las Mercedes; el informe se comunicó el 07-12 a los accionistas de la Asociación de Canalistas Canales de Mallarauco y no se publicó. El documento dice que «el agua proveniente del río no cumple la Norma de Riego chilena 1333 en cuatro parámetros: cobre, manganeso, hierro y aluminio». El sistema de Mallarauco capta del Mapocho a la altura de Peñaflor y riega unas 7.000 hectáreas de frutas y hortalizas en Melipilla. El punto exacto de la bocatoma no está confirmado: la cartografía de la Comisión Nacional de Riego la ubica en Maipú y la nota la asocia a Peñaflor."
     }
   ]
 }

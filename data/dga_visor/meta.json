@@ -1,0 +1,73 @@
+{
+ "fuente": "DGA, Visor ciudadano de calidad de aguas",
+ "url": "https://snia.mop.gob.cl/calidad-de-las-aguas/",
+ "licencia": "Datos públicos de la DGA; el sitio no declara licencia.",
+ "archivo_de_origen": "Consolidado_Reportes_LosBronces_V8-bafdad.xlsx",
+ "consultado": "2026-12-28T11:29",
+ "lectura": "scripts/importar_dga_visor.py baja data/meta.json y data/h/<estación>.json del visor y los guarda sin cambios en data/dga_visor/crudo/.",
+ "instituciones": [
+  "SISS",
+  "Aguas Andinas"
+ ],
+ "estaciones": [
+  "1",
+  "2",
+  "135",
+  "136",
+  "138",
+  "188",
+  "189",
+  "192",
+  "193",
+  "194",
+  "196",
+  "201",
+  "202",
+  "205",
+  "206",
+  "212"
+ ],
+ "muestras_dga": {
+  "fecha": "2026-12-02",
+  "estaciones": [
+   "108",
+   "137",
+   "190",
+   "195"
+  ]
+ },
+ "filas": 497,
+ "filas_muestras_dga": 16,
+ "por_institucion": {
+  "SISS": 109,
+  "Aguas Andinas": 388
+ },
+ "desde": "2026-11-18",
+ "hasta": "2026-12-17",
+ "censuradas": 2,
+ "sha256": {
+  "meta.json": "4cd4bc48f8b0541a270b6be6fcb698a21dd6e3ebe0b636b1d76fe3229d039134",
+  "h/1.json": "fff74c706246f45d71f2c7154ba9302299c4f0d203b22d2473c0da55334f4e5f",
+  "h/2.json": "02ad8165585a5d3c0f5a801c3c62cb5a98270b3d2232e18088eafda4678430de",
+  "h/135.json": "a0ce5b52860a3011d1eceab05c6a85a8d25c22709e7a14cff3333a8a84ad4844",
+  "h/136.json": "45b3c7ad37e4dd25a13c895eb1be48c152bc24b0cfada366c7492f6f923aa936",
+  "h/138.json": "cd4f31a6e727e48950f9357a2f074482fbf1f83c36ae466c84d6b106c768edea",
+  "h/188.json": "403c52aaf90e612e66bf63939b275a7b3077c3980f79a841cf7178ef6caa6d8d",
+  "h/189.json": "8ffe765bc8a92297787f703fd5b5241e9116e3b73f6a66adae862a6a38ab0c78",
+  "h/192.json": "92788135a1453abc8313da7a9d3386a55d74c55f774b672f1be07966df71543e",
+  "h/193.json": "517fbd2f1984c87b584f45463c2a1d4053bfdfe1ce5789e8d1382c33e2e11f0c",
+  "h/194.json": "dbf89e423724febb806710b5798d0385ff51a44d81a0da8cf4606a4a31d92126",
+  "h/196.json": "80af346694b54fba4aa67832c4c12b79c51c79a86bf05cc9a7923ebdef77e293",
+  "h/201.json": "0bd02b80710b0a29be6213806262b39c07c4c3c991723263c55efbda0d245a1e",
+  "h/202.json": "dd0e097336c655ce023d8ddcc6a70b05cd3b0742d67d59046d5bae60ff656ae4",
+  "h/205.json": "f7df8ea8dbdccbe3c8bef7399a4fe85297dbc24167a287e0e8b78a7b4dba5d9e",
+  "h/206.json": "c52e03b158d88b6b02af1111b65909572783ee41eca42ef3504ef0a846bad34e",
+  "h/212.json": "3b7a91734247f52331dc06f62deea5a12887fb0ababa44d91be59c2162078c7b",
+  "h/108.json": "efaa3e2fa8a923e3c3a20364e692ea75568b98ff0f47c058dbd16dca77178d53",
+  "h/137.json": "ad2a92e6eff75d6c5c3845deabf41e77fb832ee1005ab1a63739144fc7e980d3",
+  "h/190.json": "b10119c61e4a9488bc811ef5adc560f990c08d0fef91eeadddcb0cb51643b4af",
+  "h/195.json": "6f26d81781c707ca7310246640d5ab85a0cef3bde82cc44f88456e7dc36f716b"
+ },
+ "uso": "No entran a la calibración. Se muestran entre las mediciones de otras instituciones.",
+ "ultima_medicion": "2026-12-17"
+}

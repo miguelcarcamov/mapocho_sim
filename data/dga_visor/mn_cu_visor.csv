@@ -1,0 +1,514 @@
+estacion_visor,lugar,institucion,fecha,hora,parametro,fraccion,valor,limite_deteccion,unidad
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-18,10:01,cu,total,0.1,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-18,10:01,mn,disuelto,0.143,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-18,10:01,mn,total,0.519,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-18,14:01,mn,disuelto,0.151,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-19,06:01,mn,disuelto,0.144,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-19,10:01,cu,total,0.1,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-19,10:01,mn,disuelto,0.144,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-19,10:01,mn,total,0.389,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-19,14:01,mn,disuelto,0.154,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-19,18:01,cu,total,0.14,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-19,18:01,mn,disuelto,0.154,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-19,18:01,mn,total,0.34,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-19,22:01,mn,disuelto,0.147,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-20,02:01,cu,total,0.22,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-20,02:01,mn,disuelto,0.155,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-20,02:01,mn,total,0.427,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-20,06:01,mn,disuelto,0.166,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-20,10:01,cu,total,0.14,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-20,10:01,mn,disuelto,0.154,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-20,10:01,mn,total,0.328,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-20,14:01,mn,disuelto,0.153,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-20,18:01,cu,total,0.14,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-20,18:01,mn,disuelto,0.149,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-20,18:01,mn,total,0.306,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-20,22:01,mn,disuelto,0.135,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-21,02:01,cu,total,0.16,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-21,02:01,mn,disuelto,0.125,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-21,02:01,mn,total,0.334,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-21,06:01,mn,disuelto,0.144,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-21,10:01,cu,total,0.16,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-21,10:01,mn,disuelto,0.149,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-21,10:01,mn,total,0.295,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-21,14:01,mn,disuelto,0.155,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-21,18:01,cu,total,0.14,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-21,18:01,mn,disuelto,0.155,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-21,18:01,mn,total,0.235,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-21,22:01,mn,disuelto,0.107,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-22,02:01,cu,total,0.44,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-22,02:01,mn,disuelto,0.132,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-22,02:01,mn,total,0.432,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-22,06:01,mn,disuelto,0.139,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-22,14:01,mn,disuelto,0.154,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-22,18:01,cu,total,0.16,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-22,18:01,mn,disuelto,0.145,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-22,18:01,mn,total,0.273,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-22,22:01,mn,disuelto,0.098,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-23,02:00,mn,disuelto,0.114,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-23,02:01,cu,total,0.19,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-23,02:01,mn,total,0.602,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-23,06:00,mn,disuelto,0.128,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-23,10:00,mn,disuelto,0.136,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-23,10:01,cu,total,0.15,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-23,10:01,mn,total,0.361,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-23,14:00,mn,disuelto,0.145,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-23,18:00,mn,disuelto,0.139,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-23,18:01,cu,total,0.25,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-23,18:01,mn,total,0.304,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-23,22:00,mn,disuelto,0.124,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-24,02:00,mn,disuelto,0.125,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-24,02:01,cu,total,0.26,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-24,02:01,mn,total,0.441,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-24,06:00,mn,disuelto,0.139,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-24,10:00,mn,disuelto,0.156,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-24,10:01,cu,total,0.22,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-24,10:01,mn,total,0.322,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-24,14:00,mn,disuelto,0.15,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-24,18:00,mn,disuelto,0.147,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-24,18:01,cu,total,0.24,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-24,18:01,mn,total,0.4,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-24,22:00,mn,disuelto,0.114,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,02:00,mn,disuelto,0.108,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,02:01,cu,total,0.09,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,02:01,mn,total,0.536,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,06:00,mn,disuelto,0.132,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,10:00,mn,disuelto,0.158,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,10:01,cu,total,0.31,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,10:01,mn,total,0.405,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,14:00,mn,disuelto,1.824,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,18:30,mn,disuelto,1.796,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,19:00,mn,disuelto,1.8,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,19:30,mn,disuelto,1.773,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,20:00,mn,disuelto,1.733,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,20:30,mn,disuelto,1.573,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,21:00,mn,disuelto,1.422,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,22:00,mn,disuelto,1.17,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,22:30,mn,disuelto,1.09,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,23:00,mn,disuelto,1.081,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-25,23:30,mn,disuelto,1.094,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,00:00,mn,disuelto,1.095,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,00:30,mn,disuelto,1.085,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,01:00,mn,disuelto,1.143,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,01:30,mn,disuelto,1.092,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,02:00,mn,disuelto,1.097,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,02:30,mn,disuelto,1.099,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,03:00,mn,disuelto,0.989,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,03:30,mn,disuelto,0.981,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,04:00,mn,disuelto,1.013,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,04:30,mn,disuelto,0.974,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,05:00,mn,disuelto,0.989,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,05:30,mn,disuelto,1.008,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,06:00,mn,disuelto,0.947,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,06:30,mn,disuelto,0.917,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,07:00,mn,disuelto,0.968,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,08:30,mn,disuelto,1.161,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,09:00,mn,disuelto,1.215,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,09:30,mn,disuelto,1.297,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,10:00,mn,disuelto,1.306,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,10:30,mn,disuelto,1.332,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,11:00,mn,disuelto,1.361,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,11:30,mn,disuelto,1.416,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,12:00,mn,disuelto,1.66,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,12:30,mn,disuelto,1.488,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,13:30,mn,disuelto,1.555,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,14:00,mn,disuelto,1.91,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,14:30,mn,disuelto,1.981,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,15:00,mn,disuelto,2.039,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,15:30,mn,disuelto,2.074,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,16:00,mn,disuelto,2.142,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,16:30,mn,disuelto,2.22,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,17:00,mn,disuelto,2.3,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,17:30,mn,disuelto,2.466,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,18:00,mn,disuelto,2.381,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,18:30,mn,disuelto,2.438,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,19:00,mn,disuelto,2.352,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,19:30,mn,disuelto,2.488,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,20:00,mn,disuelto,2.725,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,20:30,mn,disuelto,2.895,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,21:00,mn,disuelto,2.715,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,22:00,mn,disuelto,3.015,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-26,23:00,mn,disuelto,3.315,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,00:00,mn,disuelto,3.47,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,01:00,mn,disuelto,3.065,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,02:00,mn,disuelto,3.735,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,03:00,mn,disuelto,3.305,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,04:00,mn,disuelto,2.87,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,05:00,mn,disuelto,4.338,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,06:00,mn,disuelto,7.212,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,07:00,mn,disuelto,9.9,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,08:00,mn,disuelto,10.16,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,09:00,mn,disuelto,5.925,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,09:30,mn,disuelto,5.337,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,10:00,mn,disuelto,5.693,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,10:30,mn,disuelto,5.737,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,11:00,mn,disuelto,7.237,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,11:30,mn,disuelto,6.575,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,12:00,mn,disuelto,6.887,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,12:30,mn,disuelto,6.4,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,13:00,mn,disuelto,6.437,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,13:30,mn,disuelto,5.43,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,14:00,mn,disuelto,6.27,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,14:30,mn,disuelto,5.72,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,15:00,mn,disuelto,6,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,15:30,mn,disuelto,6.43,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,16:00,mn,disuelto,6.37,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,16:30,mn,disuelto,6.44,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,17:00,mn,disuelto,6.99,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,17:30,mn,disuelto,6.66,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,18:00,mn,disuelto,6.56,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,18:30,mn,disuelto,5.73,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,19:00,mn,disuelto,5.419,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,19:30,mn,disuelto,6.58,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,20:30,mn,disuelto,6.48,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,21:00,mn,disuelto,5.39,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,21:30,mn,disuelto,4.36,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,22:00,mn,disuelto,4.53,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-27,23:00,mn,disuelto,2.874,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,00:00,mn,disuelto,2.795,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,01:00,mn,disuelto,2.915,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,02:00,mn,disuelto,3.43,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,03:00,mn,disuelto,3.03,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,04:00,mn,disuelto,3.37,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,05:00,mn,disuelto,4.53,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,06:00,mn,disuelto,4.2,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,07:00,mn,disuelto,4.16,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,08:00,mn,disuelto,4.42,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,09:00,mn,disuelto,4.517,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,10:00,mn,disuelto,4.29,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,11:00,mn,disuelto,4.03,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,12:00,mn,disuelto,9.933,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,13:00,mn,disuelto,4.84,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,14:00,mn,disuelto,6.35,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,15:00,mn,disuelto,5.337,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,16:00,mn,disuelto,4.25,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,17:00,mn,disuelto,11.169,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,18:00,mn,disuelto,9,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,19:00,mn,disuelto,8.65,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,20:00,mn,disuelto,4.169,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,21:00,mn,disuelto,3.225,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,22:00,mn,disuelto,2.97,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-28,23:00,mn,disuelto,3.751,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,00:00,mn,disuelto,3.685,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,01:00,mn,disuelto,3.563,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,02:00,mn,disuelto,3.856,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,03:00,mn,disuelto,4.15,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,04:00,mn,disuelto,4.055,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,05:00,mn,disuelto,4.3,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,06:00,mn,disuelto,4.943,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,07:00,mn,disuelto,4.933,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,08:00,mn,disuelto,10.45,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,09:00,mn,disuelto,12.3,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,10:00,mn,disuelto,5.725,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,11:00,mn,disuelto,5.225,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,12:00,mn,disuelto,5.563,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,13:00,mn,disuelto,5.775,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,14:00,mn,disuelto,6.387,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,15:00,mn,disuelto,6.663,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,16:00,mn,disuelto,7.075,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,17:00,mn,disuelto,5.8,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,18:00,mn,disuelto,6.587,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,19:00,mn,disuelto,6.318,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,20:00,mn,disuelto,4.613,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,21:00,mn,disuelto,4.289,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,22:00,mn,disuelto,3.862,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-29,23:00,mn,disuelto,3.634,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,00:00,mn,disuelto,3.681,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,01:00,mn,disuelto,3.246,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,02:00,mn,disuelto,2.775,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,03:00,mn,disuelto,2.805,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,04:00,mn,disuelto,2.975,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,05:00,mn,disuelto,3.02,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,06:00,mn,disuelto,2.83,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,07:00,mn,disuelto,3,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,08:00,mn,disuelto,3.024,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,09:00,mn,disuelto,3.57,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,10:00,mn,disuelto,3.73,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,11:00,mn,disuelto,3.83,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,12:00,mn,disuelto,3.655,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,13:00,mn,disuelto,3.635,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,14:00,mn,disuelto,4.337,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,15:00,mn,disuelto,3.97,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,16:00,mn,disuelto,4.2,,mg/L
+1,"Agua cruda, llegada a planta",Aguas Andinas,2026-11-30,17:00,mn,disuelto,4.09,,mg/L
+2,"Agua cruda, llegada a planta",SISS,2026-12-03,01:00,mn,disuelto,12.187,,mg/L
+2,"Agua cruda, llegada a planta",SISS,2026-12-03,08:00,mn,disuelto,4.815,,mg/L
+2,"Agua cruda, llegada a planta",SISS,2026-12-03,12:00,mn,disuelto,12.55,,mg/L
+2,"Agua cruda, llegada a planta",SISS,2026-12-03,14:00,mn,disuelto,9.963,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-23,10:00,mn,disuelto,0.386,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-23,10:00,mn,total,0.425,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-25,17:00,mn,disuelto,0.46,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-25,17:00,mn,total,0.46,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-26,10:30,mn,disuelto,0.44,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-26,10:30,mn,total,0.44,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-26,18:00,mn,disuelto,0.431,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-26,18:00,mn,total,0.478,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-27,09:30,mn,disuelto,0.442,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-27,09:30,mn,total,0.468,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-27,14:00,mn,disuelto,0.414,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-27,14:00,mn,total,0.497,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-27,18:00,mn,disuelto,0.428,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-27,18:00,mn,total,0.51,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-28,09:00,mn,disuelto,0.176,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-28,09:00,mn,total,0.565,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-28,14:00,mn,disuelto,0.434,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-28,14:00,mn,total,0.49,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-28,18:00,mn,disuelto,0.446,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-28,18:00,mn,total,0.511,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-29,09:00,mn,disuelto,0.444,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-29,09:00,mn,total,0.567,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-29,14:00,mn,disuelto,0.433,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-29,14:00,mn,total,0.548,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-29,18:00,mn,disuelto,0.441,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-29,18:00,mn,total,0.56,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-30,09:00,mn,disuelto,0.433,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-30,09:00,mn,total,0.664,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-30,14:00,mn,disuelto,0.442,,mg/L
+135,Estero Yerba Loca,Aguas Andinas,2026-11-30,14:00,mn,total,0.72,,mg/L
+136,Estero Yerba Loca,SISS,2026-11-30,18:00,mn,disuelto,0.451,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-03,14:00,mn,disuelto,0.67,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-11,10:00,mn,disuelto,0.509,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-11,14:00,mn,disuelto,0.512,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-11,18:00,mn,disuelto,0.508,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-12,09:00,mn,disuelto,0.507,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-12,14:00,mn,disuelto,0.499,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-12,18:00,mn,disuelto,0.488,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-13,09:00,mn,disuelto,0.498,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-13,14:00,mn,disuelto,0.505,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-13,18:00,mn,disuelto,0.507,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-14,09:00,mn,disuelto,0.51,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-14,14:00,mn,disuelto,0.475,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-14,18:00,mn,disuelto,0.533,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-15,09:00,mn,disuelto,0.498,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-15,14:00,mn,disuelto,0.504,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-15,18:00,mn,disuelto,0.511,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-16,10:00,mn,disuelto,0.478,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-16,14:00,mn,disuelto,0.467,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-16,18:00,mn,disuelto,0.462,,mg/L
+136,Estero Yerba Loca,SISS,2026-12-17,10:00,mn,disuelto,0.422,,mg/L
+138,Estero Yerba Loca antes de la junta con el San Francisco,Aguas Andinas,2026-11-19,11:10,mn,disuelto,0.386,,mg/L
+138,Estero Yerba Loca antes de la junta con el San Francisco,Aguas Andinas,2026-11-19,11:10,mn,total,0.425,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-27,09:30,mn,disuelto,7.9,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-27,09:30,mn,total,8.6,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-27,14:00,mn,disuelto,7.2,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-27,14:00,mn,total,9.83,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-27,18:00,mn,disuelto,7.25,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-27,18:00,mn,total,10.15,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-28,09:00,mn,disuelto,8.5,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-28,09:00,mn,total,9.29,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-28,14:00,mn,disuelto,5.35,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-28,14:00,mn,total,7.76,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-28,18:00,mn,disuelto,7.83,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-28,18:00,mn,total,8.48,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-29,09:00,mn,disuelto,14.13,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-29,09:00,mn,total,18.55,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-29,14:00,mn,disuelto,8.65,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-29,14:00,mn,total,8.66,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-29,18:00,mn,disuelto,7.37,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-29,18:00,mn,total,7.6,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-30,09:00,mn,disuelto,4.825,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-30,09:00,mn,total,8.2625,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-30,14:00,mn,disuelto,7.1,,mg/L
+188,Río Mapocho en Hidroeléctrica,Aguas Andinas,2026-11-30,14:00,mn,total,8.28,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-11-30,18:00,mn,disuelto,5.2,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-03,14:00,mn,disuelto,27.1,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-11,10:00,mn,disuelto,3.285,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-11,14:00,mn,disuelto,4.745,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-11,18:00,mn,disuelto,6,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-12,09:00,mn,disuelto,2.875,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-12,14:00,mn,disuelto,2.58,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-12,18:00,mn,disuelto,2.76,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-13,09:00,mn,disuelto,2.825,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-13,14:00,mn,disuelto,2.43,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-13,18:00,mn,disuelto,2.193,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-14,09:00,mn,disuelto,8.275,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-14,14:00,mn,disuelto,4.52,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-14,18:00,mn,disuelto,4.395,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-15,09:00,mn,disuelto,2.03,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-15,14:00,mn,disuelto,2.03,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-15,18:00,mn,disuelto,1.75,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-16,10:00,mn,disuelto,1.86,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-16,14:00,mn,disuelto,1.87,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-16,18:00,mn,disuelto,1.72,,mg/L
+189,Río Mapocho en Hidroeléctrica,SISS,2026-12-17,10:00,mn,disuelto,1.495,,mg/L
+192,Río Mapocho en San Enrique,Aguas Andinas,2026-11-19,12:37,mn,disuelto,0.145,,mg/L
+192,Río Mapocho en San Enrique,Aguas Andinas,2026-11-19,12:37,mn,total,0.292,,mg/L
+192,Río Mapocho en San Enrique,Aguas Andinas,2026-11-26,14:00,mn,disuelto,1.91,,mg/L
+192,Río Mapocho en San Enrique,Aguas Andinas,2026-11-26,14:00,mn,total,2.21,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-23,10:00,mn,disuelto,0.016,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-23,10:00,mn,total,0.07,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-25,17:00,mn,disuelto,0.24,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-25,17:00,mn,total,0.24,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-26,10:30,mn,disuelto,0.014,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-26,10:30,mn,total,0.241,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-26,18:00,mn,disuelto,1.13,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-26,18:00,mn,total,0.019,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-27,09:30,mn,disuelto,0.05,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-27,09:30,mn,total,0.421,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-27,14:00,mn,disuelto,0.014,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-27,14:00,mn,total,0.249,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-27,18:00,mn,disuelto,0.018,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-27,18:00,mn,total,1.105,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-28,09:00,mn,disuelto,0.023,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-28,09:00,mn,total,0.562,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-28,14:00,mn,disuelto,0.061,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-28,14:00,mn,total,0.373,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-28,18:00,mn,disuelto,0.018,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-28,18:00,mn,total,0.439,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-29,09:00,mn,disuelto,0.046,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-29,09:00,mn,total,0.396,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-29,14:00,mn,disuelto,0.015,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-29,14:00,mn,total,0.258,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-29,18:00,mn,disuelto,0.03,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-29,18:00,mn,total,0.3,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-30,09:00,mn,disuelto,0.011,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-30,09:00,mn,total,1.5925,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-30,14:00,mn,disuelto,0.018,,mg/L
+193,Río Molina,Aguas Andinas,2026-11-30,14:00,mn,total,1.14,,mg/L
+194,Río Molina,SISS,2026-11-30,18:00,mn,disuelto,0.036,,mg/L
+194,Río Molina,SISS,2026-12-03,14:00,mn,disuelto,0.11,,mg/L
+194,Río Molina,SISS,2026-12-11,10:00,mn,disuelto,0.014,,mg/L
+194,Río Molina,SISS,2026-12-11,14:00,mn,disuelto,0.026,,mg/L
+194,Río Molina,SISS,2026-12-11,18:00,mn,disuelto,0.102,,mg/L
+194,Río Molina,SISS,2026-12-12,09:00,mn,disuelto,0.017,,mg/L
+194,Río Molina,SISS,2026-12-12,14:00,mn,disuelto,0.015,,mg/L
+194,Río Molina,SISS,2026-12-12,18:00,mn,disuelto,0.014,,mg/L
+194,Río Molina,SISS,2026-12-13,09:00,mn,disuelto,0.017,,mg/L
+194,Río Molina,SISS,2026-12-13,14:00,mn,disuelto,0.021,,mg/L
+194,Río Molina,SISS,2026-12-13,18:00,mn,disuelto,0.017,,mg/L
+194,Río Molina,SISS,2026-12-14,09:00,mn,disuelto,0.017,,mg/L
+194,Río Molina,SISS,2026-12-14,14:00,mn,disuelto,0.015,,mg/L
+194,Río Molina,SISS,2026-12-14,18:00,mn,disuelto,0.027,,mg/L
+194,Río Molina,SISS,2026-12-15,09:00,mn,disuelto,0.024,,mg/L
+194,Río Molina,SISS,2026-12-15,14:00,mn,disuelto,0.048,,mg/L
+194,Río Molina,SISS,2026-12-15,18:00,mn,disuelto,0.029,,mg/L
+194,Río Molina,SISS,2026-12-16,10:00,mn,disuelto,0.024,,mg/L
+194,Río Molina,SISS,2026-12-16,14:00,mn,disuelto,0.02,,mg/L
+194,Río Molina,SISS,2026-12-16,18:00,mn,disuelto,0.019,,mg/L
+194,Río Molina,SISS,2026-12-17,10:00,mn,disuelto,0.018,,mg/L
+196,Río Molina antes del río San Francisco,Aguas Andinas,2026-11-19,10:25,mn,disuelto,,0.016,mg/L
+196,Río Molina antes del río San Francisco,Aguas Andinas,2026-11-19,10:25,mn,total,0.07,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-19,11:25,mn,disuelto,0.584,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-19,11:25,mn,total,0.735,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-23,10:00,mn,disuelto,0.584,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-23,10:00,mn,total,0.735,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-25,17:00,mn,disuelto,13.164,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-25,17:00,mn,total,14.475,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-26,10:30,mn,disuelto,13.97,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-26,10:30,mn,total,14.25,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-26,18:00,mn,disuelto,23.13,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-26,18:00,mn,total,31.18,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-27,09:30,mn,disuelto,26.96,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-27,09:30,mn,total,31.07,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-27,14:00,mn,disuelto,25.08,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-27,14:00,mn,total,26.44,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-27,18:00,mn,disuelto,31.3,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-27,18:00,mn,total,33.1,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-28,09:00,mn,disuelto,23.4,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-28,09:00,mn,total,26.58,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-28,14:00,mn,disuelto,25.2,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-28,14:00,mn,total,25.2,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-28,18:00,mn,disuelto,25.12,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-28,18:00,mn,total,26.64,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-29,09:00,mn,disuelto,42.49,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-29,09:00,mn,total,43.68,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-29,14:00,mn,disuelto,45.29,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-29,14:00,mn,total,47.25,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-29,18:00,mn,disuelto,37.4,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-29,18:00,mn,total,41.16,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-30,09:00,mn,disuelto,21.21,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-30,09:00,mn,total,28.21,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-30,14:00,mn,disuelto,20.72,,mg/L
+201,Río San Francisco antes del estero Yerba Loca,Aguas Andinas,2026-11-30,14:00,mn,total,32.7,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-11-30,18:00,mn,disuelto,23.38,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-03,14:00,mn,disuelto,81.72,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-11,10:00,mn,disuelto,6.0375,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-11,14:00,mn,disuelto,13.32,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-11,18:00,mn,disuelto,26.8,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-12,09:00,mn,disuelto,7.075,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-12,14:00,mn,disuelto,7.375,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-12,18:00,mn,disuelto,6.5,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-13,09:00,mn,disuelto,7.775,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-13,14:00,mn,disuelto,7.525,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-13,18:00,mn,disuelto,7.9,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-14,09:00,mn,disuelto,16.925,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-14,14:00,mn,disuelto,14.538,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-14,18:00,mn,disuelto,13.05,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-15,09:00,mn,disuelto,5.225,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-15,14:00,mn,disuelto,4.8375,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-15,18:00,mn,disuelto,5.025,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-16,10:00,mn,disuelto,4.535,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-16,14:00,mn,disuelto,4.34,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-16,18:00,mn,disuelto,3.965,,mg/L
+202,Río San Francisco antes del estero Yerba Loca,SISS,2026-12-17,10:00,mn,disuelto,3.66,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-19,10:03,mn,disuelto,0.394,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-19,10:03,mn,total,0.539,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-23,10:00,mn,disuelto,0.394,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-23,10:00,mn,total,0.539,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-25,17:00,mn,disuelto,11.821,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-25,17:00,mn,total,13.097,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-26,10:30,mn,disuelto,5.17,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-26,10:30,mn,total,5.02,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-26,18:00,mn,disuelto,8.42,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-26,18:00,mn,total,9.47,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-27,09:30,mn,disuelto,12.57,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-27,09:30,mn,total,16.38,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-27,14:00,mn,disuelto,15.83,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-27,14:00,mn,total,16.6,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-27,18:00,mn,disuelto,14.88,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-27,18:00,mn,total,15.63,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-28,09:00,mn,disuelto,7.68,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-28,09:00,mn,total,11.2,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-28,14:00,mn,disuelto,9.83,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-28,14:00,mn,total,12.35,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-28,18:00,mn,disuelto,11.08,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-28,18:00,mn,total,12.74,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-29,09:00,mn,disuelto,17.2,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-29,09:00,mn,total,27.36,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-29,14:00,mn,disuelto,21.44,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-29,14:00,mn,total,27.6,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-29,18:00,mn,disuelto,18.84,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-29,18:00,mn,total,19.04,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-30,09:00,mn,disuelto,15.16,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-30,09:00,mn,total,18.24,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-30,14:00,mn,disuelto,10.92,,mg/L
+205,Río San Francisco antes del río Molina,Aguas Andinas,2026-11-30,14:00,mn,total,14.8,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-11-30,18:00,mn,disuelto,12,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-03,14:00,mn,disuelto,42.72,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-11,10:00,mn,disuelto,3.773,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-11,14:00,mn,disuelto,6.025,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-11,18:00,mn,disuelto,7.48,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-12,09:00,mn,disuelto,3.67,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-12,14:00,mn,disuelto,3.575,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-12,18:00,mn,disuelto,3.593,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-13,09:00,mn,disuelto,3.793,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-13,14:00,mn,disuelto,3.3,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-13,18:00,mn,disuelto,3.575,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-14,09:00,mn,disuelto,11.05,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-14,14:00,mn,disuelto,6.183,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-14,18:00,mn,disuelto,6.489,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-15,09:00,mn,disuelto,2.7125,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-15,14:00,mn,disuelto,2.695,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-15,18:00,mn,disuelto,2.59,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-16,10:00,mn,disuelto,2.275,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-16,14:00,mn,disuelto,2.32,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-16,18:00,mn,disuelto,2.165,,mg/L
+206,Río San Francisco antes del río Molina,SISS,2026-12-17,10:00,mn,disuelto,2.075,,mg/L
+212,Río San Francisco en entrada minera,Aguas Andinas,2026-11-25,17:00,mn,disuelto,10.492,,mg/L
+212,Río San Francisco en entrada minera,Aguas Andinas,2026-11-25,17:00,mn,total,12.076,,mg/L
+108,Canal El Bollo,DGA,2026-12-02,13:50,cu,disuelto,0.327,,mg/L
+108,Canal El Bollo,DGA,2026-12-02,13:50,cu,total,5.19,,mg/L
+108,Canal El Bollo,DGA,2026-12-02,13:50,mn,disuelto,10.9,,mg/L
+108,Canal El Bollo,DGA,2026-12-02,13:50,mn,total,11.3,,mg/L
+137,Estero Yerba Loca antes de la junta con el San Francisco,DGA,2026-12-02,13:07,cu,disuelto,0.141,,mg/L
+137,Estero Yerba Loca antes de la junta con el San Francisco,DGA,2026-12-02,13:07,cu,total,2.44,,mg/L
+137,Estero Yerba Loca antes de la junta con el San Francisco,DGA,2026-12-02,13:07,mn,disuelto,0.395,,mg/L
+137,Estero Yerba Loca antes de la junta con el San Francisco,DGA,2026-12-02,13:07,mn,total,0.732,,mg/L
+190,Río Mapocho en Los Almendros,DGA,2026-12-02,14:12,cu,disuelto,0.352,,mg/L
+190,Río Mapocho en Los Almendros,DGA,2026-12-02,14:12,cu,total,16.6,,mg/L
+190,Río Mapocho en Los Almendros,DGA,2026-12-02,14:12,mn,disuelto,11,,mg/L
+190,Río Mapocho en Los Almendros,DGA,2026-12-02,14:12,mn,total,12.5,,mg/L
+195,Río Molina antes del río San Francisco,DGA,2026-12-02,12:42,cu,disuelto,,0.007,mg/L
+195,Río Molina antes del río San Francisco,DGA,2026-12-02,12:42,cu,total,0.033,,mg/L
+195,Río Molina antes del río San Francisco,DGA,2026-12-02,12:42,mn,disuelto,0.013,,mg/L
+195,Río Molina antes del río San Francisco,DGA,2026-12-02,12:42,mn,total,0.733,,mg/L

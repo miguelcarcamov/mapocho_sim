@@ -53,7 +53,7 @@ for d in E['descarga']['ultima']:
     sub = nh[(nh.ts >= a) & (nh.ts < b)]
     desc.append({'inicio': d['inicio'], 'fin': d['fin'], 'dia': d['inicio'][:10], 'q_informado_ls': d['q_ls'],
                  'q_no_informado_ls': float(sub.q.sum() / ((b - a).total_seconds() / 3600)) if len(sub) else 0.0})
-guardar('descarga', desc, 'web/datos.json → evento.descarga (balance del titular, reporte N°49; no informado = simulación representativa de la calibración, la más parecida a la mediana)')
+guardar('descarga', desc, 'web/datos.json → evento.descarga (balance del titular, reportes locales 49 y 53; no informado = simulación representativa de la calibración, la más parecida a la mediana)')
 
 # ---------------------------------------------------------------- 3. simulación calibrada (bandas)
 th = np.array(E['calibracion']['t_h']); B = E['calibracion']['bandas']
@@ -315,11 +315,41 @@ def experimentos():
             exps[os.path.basename(f)[:-5]] = (d, f[:-5] + '.npz')
     ref = next((k for k, (d, _) in exps.items() if z is not None and abs(d['nautilus']['log_z'] - z) < 1e-9), None)
     if ref is None:
-        return None, {}
+        return None, {}, exps
     huella = json.dumps(exps[ref][0].get('entradas'), sort_keys=True)
-    return ref, {k: v for k, v in exps.items() if json.dumps(v[0].get('entradas'), sort_keys=True) == huella}
+    return ref, {k: v for k, v in exps.items() if json.dumps(v[0].get('entradas'), sort_keys=True) == huella}, exps
 
-REF_POST, EXPS = experimentos()
+REF_POST, EXPS, TODAS = experimentos()
+
+
+# Prueba del prior del caudal del San Francisco: dos corridas con los mismos datos, una con Q_SF libre y otra acotada
+# al trazador de sulfato. Si la calibración de referencia no tiene su par, se usa el último par que lo tenga (con los
+# datos de entonces): la log Z solo se compara dentro del par.
+def prueba_qsf():
+    grupos = {}
+    for k, (d, _) in TODAS.items():
+        grupos.setdefault(json.dumps(d.get('entradas'), sort_keys=True), []).append(k)
+    ancho = lambda k: TODAS[k][0]['rangos_usados']['Q_SF']['max'] - TODAS[k][0]['rangos_usados']['Q_SF']['min']
+    pares = []
+    for ks in grupos.values():
+        ks = sorted(ks)
+        libres = [k for k in ks if ancho(k) == max(map(ancho, ks))]
+        acotadas = [k for k in ks if ancho(k) < max(map(ancho, ks))]
+        if libres and acotadas:
+            pares.append((REF_POST in ks, libres[-1], acotadas[-1]))
+    if not pares:
+        return []
+    _, li, ac = max(pares)
+    filas = []
+    for k, papel in ((li, 'libre'), (ac, 'acotada')):
+        d = TODAS[k][0]; q, r = d['parametros']['Q_SF'], d['rangos_usados']['Q_SF']
+        filas.append({'corrida': k, 'papel': papel, 'log_z': d['nautilus']['log_z'],
+                      'dlog_z': d['nautilus']['log_z'] - TODAS[li][0]['nautilus']['log_z'],
+                      'q_sf_min': r['min'], 'q_sf_max': r['max'], 'q_sf_p50': q['p50'], 'q_sf_p05': q['p05'], 'q_sf_p95': q['p95']})
+    return filas
+
+
+guardar('prueba_qsf', prueba_qsf(), 'data/experimentos/<corrida>.json: par de corridas de nautilus con los mismos datos, Q_SF libre y acotado al trazador')
 if REF_POST:
     post, evid = [], []
     for nom, (d, npz) in EXPS.items():
@@ -367,7 +397,7 @@ guardar('fuentes', fu, 'web/datos.json → procedencia; data/sma/documentos.json
 dd = E['descarga']; mk = E['mar']['mn']['kg_mar']; evm = ev[ev.param == 'mn']; top = evm.loc[evm.valor.idxmax()]
 qd = pd.DataFrame(desc); pk = qd.loc[qd.q_informado_ls.idxmax()]
 res = [
- {'id': 'vol_informado', 'valor': dd['vol_informado_m3'], 'lo': None, 'hi': None, 'unidad': 'm³', 'origen': 'balance del titular, reporte N°49'},
+ {'id': 'vol_informado', 'valor': dd['vol_informado_m3'], 'lo': None, 'hi': None, 'unidad': 'm³', 'origen': 'balance del titular, reportes locales 49 y 53'},
  {'id': 'vol_no_informado', 'valor': dd['vol_no_informada_m3']['p50'] + dd['vol_residual_m3']['p50'], 'lo': dd['vol_no_informada_m3']['p05'] + dd['vol_residual_m3']['p05'], 'hi': dd['vol_no_informada_m3']['p95'] + dd['vol_residual_m3']['p95'], 'unidad': 'm³', 'origen': 'calibración: ventana 25 a 27-11 más fuente residual desde el 7-12 (suma de medianas; los extremos suman p05 y p95)'},
  {'id': 'q_max', 'valor': pk.q_informado_ls, 'lo': None, 'hi': None, 'unidad': 'L/s', 'origen': f'promedio diario máximo informado, día que parte el {pk.dia}'},
  {'id': 'mn_max', 'valor': top.valor, 'lo': None, 'hi': None, 'unidad': 'mg/L', 'origen': f'{NOM[top.punto]}, {top.t}'},
@@ -380,7 +410,7 @@ res = [
  # Cifras de la calibración que el texto cita: mediana y percentiles 5–95 de las simulaciones aceptadas
  *[{'id': i, 'valor': E['mar']['mn'][k]['p50'] / 1000, 'lo': E['mar']['mn'][k]['p05'] / 1000, 'hi': E['mar']['mn'][k]['p95'] / 1000,
     'unidad': 't', 'origen': o} for i, k, o in (
-     ('mn_mar_med', 'kg_mar', 'Mn sobre el nivel inicial acumulado en la desembocadura; mediana y percentiles 5 y 95'),
+     ('mn_mar_med', 'kg_mar', 'Mn por encima del río sin derrame, acumulado en la desembocadura con el caudal de cada día; mediana y percentiles 5 y 95'),
      ('mn_desc_med', 'kg_descargado', 'Mn descargado al San Francisco según la calibración; mediana y percentiles 5 y 95'),
      ('mn_ret_jm_med', 'kg_retenido_jm', 'Mn retenido en el cauce aguas arriba de Junta Molina; mediana y percentiles 5 y 95'))],
  {'id': 'vol_no_informada_med', 'valor': dd['vol_no_informada_m3']['p50'], 'lo': dd['vol_no_informada_m3']['p05'], 'hi': dd['vol_no_informada_m3']['p95'], 'unidad': 'm³', 'origen': 'aporte no informado estimado del 25 al 27-11, incluido el primer derrame'},
@@ -391,6 +421,9 @@ res = [
  {'id': 'n_docs', 'valor': len(docs['documentos']), 'lo': None, 'hi': None, 'unidad': 'documentos', 'origen': 'ficha SNIFA 536'},
  {'id': 'km_medidos', 'valor': KM['C-MOL'], 'lo': None, 'hi': None, 'unidad': 'km', 'origen': 'distancia de la descarga a Junta Molina'},
  {'id': 'km_total', 'valor': KM['MAR'], 'lo': None, 'hi': None, 'unidad': 'km', 'origen': 'distancia de la descarga al mar'},
+ {'id': 'fdis_vida', 'valor': 100 * FDIS, 'lo': None, 'hi': None, 'unidad': '%', 'origen': 'fracción disuelta del Mn con que se completa el disuelto que falta (vida acuática)'},
+ {'id': 'dga_excl_malas', 'valor': EXCL_DGA['no_positivas_o_ph_invalido'], 'lo': None, 'hi': None, 'unidad': 'valores', 'origen': 'serie histórica DGA: valores no positivos o con pH fuera de 0–14'},
+ {'id': 'dga_excl_atipicas', 'valor': EXCL_DGA['atipicas_x100'], 'lo': None, 'hi': None, 'unidad': 'valores', 'origen': 'serie histórica DGA: valores a más de 100 veces (o menos de 1/100) de la mediana de su estación'},
  {'id': 'dias_evento', 'valor': (ev.ts.max() - INI).days, 'lo': None, 'hi': None, 'unidad': 'días', 'origen': f'del 25-11 a la última muestra ({ev.ts.max():%d-%m-%Y})'},
 ]
 guardar('resumen', res, 'cifras de cabecera, cada una con su origen')

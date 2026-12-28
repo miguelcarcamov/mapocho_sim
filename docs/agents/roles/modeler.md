@@ -11,6 +11,9 @@ reconstruction of the source.
 2. New observations go in `riosim/observaciones.py`, so nautilus, GLUE and the contrasts all see them.
 3. A change to the objective or the priors (`evento.json → rangos`, with `nota` and source) is a scientific
    decision: propose options with expected effects and ask before running.
+   Before proposing a full P2 for new data, follow `docs/agents/calibration-pipeline.md` §2d: check whether the
+   P2 likelihood changed, then whether the source function still holds (systematic misfit of the new day). Extending
+   the daily residual factors is a model change, and the user decides.
 4. Run heavy jobs only with the coordinator's lock and the user's approval. Experiments write elsewhere with
    `RIOSIM_SALIDA=data/experimentos/<name>.json`; only an approved reference overwrites `data/calibracion.json`.
 5. Report: log Z (and Δ against the reference, only with the same data), N_eff, parameters at prior edges,
