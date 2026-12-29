@@ -12,6 +12,8 @@ mejor sorteo. La red se simula hasta el mar. Cuatro variantes con los mismos dat
     B  A + k_cu_maipo: pérdida del Cu del derrame en el Maipo (tramos my-)
     C  A + fU_maipo: velocidad del Maipo
     D  A + los dos
+    E  B + fK_maipo: dispersión propia del Maipo (el pulso medido en Cabimbao dura más que el del modelo)
+    F  D + fK_maipo
 
 Datos del puntaje, seis grupos que pesan lo mismo: los cuatro de ajuste_abajo.py (Mn, SO4 y Cu en la bocatoma Las
 Mercedes; Mn de prensa) y el Mn y el Cu del laboratorio DGA con hora después del Colina, después del Zanjón, en
@@ -51,9 +53,12 @@ RANGOS = {
     **A.RANGOS,
     "k_cu_maipo": dict(min=0.001, max=0.5, nombre="Pérdida del Cu del derrame en el Maipo (1/h)"),
     "fU_maipo": dict(min=0.3, max=3.0, nombre="Velocidad del Maipo (multiplicador)"),
+    "fK_maipo": dict(min=0.5, max=30.0, nombre="Dispersión del Maipo (multiplicador sobre Fischer y fK)"),
 }
 VARIANTES = {"A": ("fU_bajo", "k_cu_bajo"), "B": ("fU_bajo", "k_cu_bajo", "k_cu_maipo"),
-             "C": ("fU_bajo", "k_cu_bajo", "fU_maipo"), "D": ("fU_bajo", "k_cu_bajo", "k_cu_maipo", "fU_maipo")}
+             "C": ("fU_bajo", "k_cu_bajo", "fU_maipo"), "D": ("fU_bajo", "k_cu_bajo", "k_cu_maipo", "fU_maipo"),
+             "E": ("fU_bajo", "k_cu_bajo", "k_cu_maipo", "fK_maipo"),
+             "F": ("fU_bajo", "k_cu_bajo", "k_cu_maipo", "fU_maipo", "fK_maipo")}
 GRUPOS = (*A.GRUPOS, "mn_dga_abajo", "cu_dga_abajo")
 PRUEBA = ("mn_pucv", "cu_pucv", "ph_dga_abajo")
 # estación DGA → punto del modelo (todos en el extremo final de su tramo)
@@ -247,6 +252,9 @@ def main(argv=None):
                             con_ajuste=r["puntaje"]["con_ajuste"],
                             prueba={k: r["grupos"][k]["despues"] for k in PRUEBA},
                             mediana_parametros={k: v["p50"] for k, v in r["parametros"].items()})
+    previo = SALIDA / f"E8_maipo_resumen{a.sufijo}.json"
+    if previo.exists():          # las variantes de corridas anteriores se conservan
+        resumen = {**json.loads(previo.read_text(encoding="utf-8"))["variantes"], **resumen}
     resumen = dict(e7_puntaje=float(np.median(puntaje(obs, errores(obs, z_e7)))), variantes=resumen,
                    e7_prueba={k: metrica(obs, z_e7, k) for k in PRUEBA})
     (SALIDA / f"E8_maipo_resumen{a.sufijo}.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

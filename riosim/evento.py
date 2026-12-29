@@ -697,12 +697,14 @@ class Evento:
             k = p["k_cu_bajo"]
             tramos = [dict(t, decaimiento=dict(t.get("decaimiento", {}), cu=k),
                            decaimiento_fondo={**t.get("decaimiento_fondo", {}), "cu": k}) if bajo(t) else t for t in tramos]
-        # El Maipo (tramos my-), solo si se dan (#144): velocidad propia en todo el evento y pérdida del Cu del derrame,
+        # El Maipo (tramos my-), solo si se dan (#144): velocidad y dispersión propias en todo el evento y pérdida del Cu del derrame,
         # no la del fondo, que en el Maipo ya queda cerca de la mediana DGA por la mezcla. Sin ellos, el Maipo queda
         # como antes.
         maipo = lambda t: t["id"].startswith("my-")
         if "fU_maipo" in p:
             tramos = [dict(t, f_vel=p["fU_maipo"]) if maipo(t) else t for t in tramos]
+        if "fK_maipo" in p:
+            tramos = [dict(t, f_K=p["fK_maipo"]) if maipo(t) else t for t in tramos]
         if "k_cu_maipo" in p:
             tramos = [dict(t, decaimiento=dict(t.get("decaimiento", {}), cu=p["k_cu_maipo"])) if maipo(t) else t for t in tramos]
         m = dict(nodos={k: v for k, v in nodos.items() if k in usados}, tramos=tramos, aportes=aportes,

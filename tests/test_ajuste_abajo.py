@@ -131,10 +131,10 @@ def test_los_parametros_del_maipo_solo_valen_en_el_maipo():
     ev = Evento(RAIZ)
     p = _p(ev, True)
     sin = ev.modelo(p, lote=1)
-    con = ev.modelo({**p, "fU_maipo": np.asarray([1.7]), "k_cu_maipo": np.asarray([0.03])}, lote=1)
+    con = ev.modelo({**p, "fU_maipo": np.asarray([1.7]), "k_cu_maipo": np.asarray([0.03]), "fK_maipo": np.asarray([4.0])}, lote=1)
     for a, b in zip(sin["tramos"], con["tramos"]):
         if not a["id"].startswith("my-"):
             assert a == b
         else:
-            assert float(b["f_vel"][0]) == 1.7 and float(b["decaimiento"]["cu"][0]) == 0.03
+            assert float(b["f_vel"][0]) == 1.7 and float(b["decaimiento"]["cu"][0]) == 0.03 and float(b["f_K"][0]) == 4.0
             assert a.get("decaimiento_fondo") == b.get("decaimiento_fondo")

@@ -95,9 +95,10 @@ class Red:
     """`modelo` es el mismo diccionario que usa web/riosim.js:
 
     nodos:   {id: {lon, lat, z?}}
-    tramos:  [{id, de, a, coords: [[lon, lat], ...], pendiente?, largo_m?, f_vel?, f_vel_desde?}]
+    tramos:  [{id, de, a, coords: [[lon, lat], ...], pendiente?, largo_m?, f_vel?, f_vel_desde?, f_K?}]
              (f_vel: multiplica la velocidad del tramo; el agua va más rápida y menos profunda. Con f_vel_desde (h),
-             solo desde esa hora: antes el tramo lleva su velocidad)
+             solo desde esa hora: antes el tramo lleva su velocidad. f_K: multiplica la dispersión del tramo, además
+             del fK general de geom; #144)
     aportes: {nodo: {Q, comp: {especie: valor}, Q_t?: [[desde_h, Q], ...]}}  (Q_t: caudal escalonado en el tiempo)
     descarga:{nodo, Q, inicio_h, duracion_h, comp} o {nodo, serie, Q_hid?, factor?}
     decaimiento: {especie: k (1/h)}   (un tramo puede traer su propio `decaimiento`, que reemplaza al general)
@@ -226,7 +227,7 @@ class Red:
             W, h = g["aW"] * Q ** g["bW"], g["ah"] * Q ** g["bh"]
             A = W * h
             U = Q / A
-            K = fK * 0.011 * U**2 * W**2 / (h * np.sqrt(9.81 * h * S))      # Fischer (1979)
+            K = fK * self._v(t.get("f_K", 1.0)) * 0.011 * U**2 * W**2 / (h * np.sqrt(9.81 * h * S))      # Fischer (1979)
             # después de K: la dispersión la ajusta fK, no la velocidad
             fv = self._v(t.get("f_vel", 1.0) if t0 >= t.get("f_vel_desde", 0.0) else 1.0)
             h, A, U = h / fv, A / fv, U * fv
