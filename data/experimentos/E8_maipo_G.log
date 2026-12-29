@@ -1,0 +1,65 @@
+62 observaciones; 100 miembros; sorteos por miembro (4, 4); horizonte 690 h; mn_merc 6, so4_merc 5, cu_merc 6, mn_prensa 5, mn_dga_abajo 7, cu_dga_abajo 7, mn_pucv 6, cu_pucv 6, ph_dga_abajo 7, ph_pucv 3, ph_merc 4
+  25/100
+  50/100
+  75/100
+  100/100
+E7 publicado: puntaje mediana 0.455; 28 s
+
+== Variante G: k_cu_bajo, k_cu_maipo
+  25/400
+  50/400
+  75/400
+  100/400
+  125/400
+  150/400
+  175/400
+  200/400
+  225/400
+  250/400
+  275/400
+  300/400
+  325/400
+  350/400
+  375/400
+  400/400
+  ronda 1: mejor 0.294, mediana 0.423; 46 s
+  25/400
+  50/400
+  75/400
+  100/400
+  125/400
+  150/400
+  175/400
+  200/400
+  225/400
+  250/400
+  275/400
+  300/400
+  325/400
+  350/400
+  375/400
+  400/400
+  k_cu_bajo: 0.004931 – 0.02716 – 0.06455  (ancho 52% del rango sin datos)
+  k_cu_maipo: 0.2705 – 0.3687 – 0.472  (ancho 10% del rango sin datos)
+    mn_merc       n= 6  E7 ×1.10 (err ×2.07) → ×1.10 (err ×2.07) | fuera de muestra ×2.09
+    so4_merc      n= 5  E7 ×1.06 (err ×1.23) → ×1.06 (err ×1.23) | fuera de muestra ×1.22
+    cu_merc       n= 5  E7 ×0.96 (err ×1.38) → ×0.86 (err ×1.41) | fuera de muestra ×1.47
+    mn_prensa     n= 5  E7 ×0.96 (err ×1.48) → ×0.96 (err ×1.48) | fuera de muestra ×1.48
+    mn_dga_abajo  n= 7  E7 ×1.16 (err ×2.08) → ×1.16 (err ×2.08) | fuera de muestra ×2.04
+    cu_dga_abajo  n= 7  E7 ×4.08 (err ×10.01) → ×1.22 (err ×3.71) | fuera de muestra ×9.01
+    mn_pucv       n= 6  E7 ×0.96 (err ×1.30) → ×0.96 (err ×1.30)  (prueba)
+    cu_pucv       n= 6  E7 ×9.24 (err ×10.19) → ×0.32 (err ×3.79)  (prueba)
+    ph_dga_abajo  n= 7  E7 sesgo pH -0.88 → -0.86  (prueba)
+    ph_pucv       n= 3  E7 sesgo pH +0.13 → +0.18  (prueba)
+    ph_merc       n= 4  E7 sesgo pH -0.63 → -0.63  (prueba)
+  fuera de muestra (RMS entre grupos, log10): 0.443; con ajuste 0.320; 92 s
+
+Resumen (fuera de muestra, RMS log10; menor es mejor):
+  A: 0.474  con ajuste 0.288  {'fU_bajo': 1.2289141266733632, 'k_cu_bajo': 0.05132426619107965}
+  B: 0.458  con ajuste 0.291  {'fU_bajo': 1.2312458291892314, 'k_cu_bajo': 0.04213049261386163, 'k_cu_maipo': 0.010212503935813536}
+  C: 0.389  con ajuste 0.286  {'fU_bajo': 1.8045982556794118, 'k_cu_bajo': 0.033044096112283414, 'fU_maipo': 0.5026224927529406}
+  D: 0.353  con ajuste 0.282  {'fU_bajo': 1.7839976175830818, 'k_cu_bajo': 0.03142690560932496, 'k_cu_maipo': 0.012687259633460778, 'fU_maipo': 0.5328526997309332}
+  E: 0.446  con ajuste 0.305  {'fU_bajo': 1.156813592705018, 'k_cu_bajo': 0.04002933499318747, 'k_cu_maipo': 0.015030976070098782, 'fK_maipo': 3.8179611171327394}
+  F: 0.335  con ajuste 0.290  {'fU_bajo': 1.871039548756893, 'k_cu_bajo': 0.031461371417557504, 'k_cu_maipo': 0.009723594956767025, 'fU_maipo': 0.4892088544056598, 'fK_maipo': 4.397319472993734}
+  G: 0.443  con ajuste 0.320  {'k_cu_bajo': 0.027160166379388985, 'k_cu_maipo': 0.36870470651573384}
+Total 120 s
