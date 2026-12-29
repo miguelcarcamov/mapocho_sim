@@ -14,6 +14,7 @@ mejor sorteo. La red se simula hasta el mar. Cuatro variantes con los mismos dat
     D  A + los dos
     E  B + fK_maipo: dispersión propia del Maipo (el pulso medido en Cabimbao dura más que el del modelo)
     F  D + fK_maipo
+    G  solo k_cu_bajo y k_cu_maipo, con la velocidad del Mapocho bajo de E7: el Mn y el SO4 ya calzan, el Cu no
 
 Datos del puntaje, seis grupos que pesan lo mismo: los cuatro de ajuste_abajo.py (Mn, SO4 y Cu en la bocatoma Las
 Mercedes; Mn de prensa) y el Mn y el Cu del laboratorio DGA con hora después del Colina, después del Zanjón, en
@@ -58,9 +59,13 @@ RANGOS = {
 VARIANTES = {"A": ("fU_bajo", "k_cu_bajo"), "B": ("fU_bajo", "k_cu_bajo", "k_cu_maipo"),
              "C": ("fU_bajo", "k_cu_bajo", "fU_maipo"), "D": ("fU_bajo", "k_cu_bajo", "k_cu_maipo", "fU_maipo"),
              "E": ("fU_bajo", "k_cu_bajo", "k_cu_maipo", "fK_maipo"),
-             "F": ("fU_bajo", "k_cu_bajo", "k_cu_maipo", "fU_maipo", "fK_maipo")}
+             "F": ("fU_bajo", "k_cu_bajo", "k_cu_maipo", "fU_maipo", "fK_maipo"),
+             "G": ("k_cu_bajo", "k_cu_maipo")}
+# G: solo la pérdida de Cu; la velocidad del Mapocho bajo (fU_bajo) queda la de E7 en cada miembro. El Mn y el SO4 de
+# aguas abajo calzan con E7 (el SO4 no se pierde en el río: fija la llegada y la dilución); el que no calza es el Cu.
+FIJOS_E7 = {"G": ("fU_bajo",)}
 GRUPOS = (*A.GRUPOS, "mn_dga_abajo", "cu_dga_abajo")
-PRUEBA = ("mn_pucv", "cu_pucv", "ph_dga_abajo")
+PRUEBA = ("mn_pucv", "cu_pucv", "ph_dga_abajo", "ph_pucv", "ph_merc")
 # estación DGA → punto del modelo (todos en el extremo final de su tramo)
 DGA_PUNTO = (("JUNTA ESTERO COLINA", "COL"), ("JUNTA ZANJON", "ZAN"), ("CABIMBAO", "CAB"), ("DESEMBOCADURA RIO MAIPO", "MAR"))
 PUNTO_TRAMO = {"COL": "mb-1", "ZAN": "mb-2", "CAB": "my-3", "MAR": "my-4"}
@@ -91,10 +96,15 @@ def obs_dga():
 def obs_pucv():
     out = []
     for r in csv.DictReader(open(RAIZ / "data/mediciones_terceros.csv", encoding="utf-8")):
-        if r["fecha"] == "2026-12-20" and r["matriz"] == "rio" and "Maipo" in r["lugar"] and r["parametro"] in ("mn", "cu") \
-                and r["valor"] and r["institucion"] in ("LSA-PUCV", "CEAM-UPLA"):
+        if r["fecha"] == "2026-12-20" and r["matriz"] == "rio" and "Maipo" in r["lugar"] and r["parametro"] in ("mn", "cu", "ph") \
+                and r["valor"] and r["institucion"] in ("LSA-PUCV", "CEAM-UPLA", "LQAA-PUCV (muestreo)"):
             out.append(dict(grupo=r["parametro"] + "_pucv", especie=r["parametro"], punto="CAB", fecha=r["fecha"], hora="",
                             medido=float(r["valor"]), en_calibracion=False, lugar=r["lugar"], institucion=r["institucion"]))
+    # pH de la bocatoma Las Mercedes (ANAM/ACHIPIA), con hora: solo como prueba
+    for r in csv.DictReader(open(RAIZ / "data/achipia/canales_21_23dic.csv", encoding="utf-8")):
+        if r["lugar"] == A.LUGAR and r["parametro"] == "ph" and r["valor"] and r["hora"]:
+            out.append(dict(grupo="ph_merc", especie="ph", punto="MERC", fecha=r["fecha"], hora=r["hora"],
+                            medido=float(r["valor"]), en_calibracion=False))
     return out
 
 
@@ -173,6 +183,7 @@ def metrica(obs, z, k):
 def correr(var, ev, obs, base, e7, puntos, M, por_miembro, z_e7):
     t0 = time.time()
     claves = VARIANTES[var]
+    base = {**base, **{k: e7[k] for k in FIJOS_E7.get(var, ())}}
     rangos = {k: RANGOS[k] for k in claves}
     rng = np.random.default_rng(SEMILLA)
     sortear = lambda n, caja=None: {k: np.exp(rng.uniform(*np.log(caja[k] if caja else (r["min"], r["max"])), n)) for k, r in rangos.items()}
