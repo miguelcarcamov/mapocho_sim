@@ -166,6 +166,16 @@ class Problema:
         if os.environ.get("RIOSIM_HASTA_OBS", "1") == "1":
             self.horas_sim = min(float(ev.cfg["horas"]), math.ceil(ultima_hora(self.obs)) + 1)
             print(f"verosimilitud: simulación hasta la hora {self.horas_sim:.0f} de {ev.cfg['horas']}")
+        # solo se transportan las especies que entran a la verosimilitud (las pendientes usan Mn y SO4): las demás
+        # (alcalinidad, DIC, SO4 disuelto) no cambian estas, bit a bit, y cuestan la mitad del núcleo.
+        # RIOSIM_ESPECIES_OBS=0 transporta todas.
+        self.especies = None
+        if os.environ.get("RIOSIM_ESPECIES_OBS", "1") == "1":
+            usadas = {C.ESPECIES[s.especie] for s in self.obs.series if s.tipo != "pendiente"}
+            if any(s.tipo == "pendiente" for s in self.obs.series):
+                usadas |= {"mn", "so4"}
+            self.especies = tuple(e for e in C.ESPECIES if e in usadas)
+            print(f"especies transportadas: {', '.join(self.especies)}")
         n_lab = sum(s.tipo == "puntual" for s in self.obs.series)
         print(f"{len(self.libres)} parámetros libres; {n_lab} series de laboratorio y conductividad"
               + (f"; prensa: {len(self.prensa)} mediciones" if self.prensa else ""))
@@ -207,7 +217,8 @@ class Problema:
         out = np.full(n, -np.inf)
         if ok.any():
             q = {k: np.asarray(v)[ok] for k, v in p.items()}
-            t, y = C.simular(self.ev, q, int(ok.sum()), self.hasta, self.puntos, horas=self.horas_sim)
+            t, y = C.simular(self.ev, q, int(ok.sum()), self.hasta, self.puntos, horas=self.horas_sim,
+                              especies=self.especies)
             out[ok] = self.log_l(t, y)
         return out
 

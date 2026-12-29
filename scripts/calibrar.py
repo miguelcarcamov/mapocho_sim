@@ -114,6 +114,8 @@ def _lote(ab):
     m["observar"], _ = ev.celdas_observadas(m, puntos)
     if _TRABAJO.get("horas"):            # simular solo hasta aquí (la última observación): el modelo es causal
         m["horas"] = min(m["horas"], _TRABAJO["horas"])
+    if _TRABAJO.get("especies"):         # solo las que se comparan: las otras no cambian las que sí (#28)
+        m["especies"] = _TRABAJO["especies"]
     if PASO_MIEMBRO:
         m["paso"] = "miembro"
     else:
@@ -150,9 +152,10 @@ def sorteo_valido(ev, sortear, n, fijos, hasta="C-MOL"):
     return {k: np.concatenate([q[k] for q in partes])[:n] for k in partes[0]}
 
 
-def simular(ev, p, n, hasta, puntos, sin_descarga=False, horas=None):
+def simular(ev, p, n, hasta, puntos, sin_descarga=False, horas=None, especies=None):
     """Corre n combinaciones. Con `sin_descarga`, el río de fondo: los mismos caudales sin la masa vertida.
-    Con `horas`, la simulación se corta ahí; hasta esa hora el resultado es el mismo, bit a bit."""
+    Con `horas`, la simulación se corta ahí; hasta esa hora el resultado es el mismo, bit a bit. Con `especies`
+    (nombres), solo esas se transportan: dan lo mismo, bit a bit, y las demás salen como NaN."""
     # Con PASO_MIEMBRO (por omisión, #27) cada miembro usa su propio paso de tiempo: su resultado no depende del
     # lote ni del reparto. Con RIOSIM_PASO=lote, el paso común de antes, el del miembro más restrictivo de todo el lote.
     # Trozos ni muy grandes (dejarían núcleos ociosos) ni muy chicos (numpy vectoriza peor y se
@@ -165,7 +168,7 @@ def simular(ev, p, n, hasta, puntos, sin_descarga=False, horas=None):
     if not PASO_MIEMBRO:
         m0 = ev.modelo({k: np.asarray(v) for k, v in p.items()}, lote=n, hasta=hasta)
         n_sub = max(1, int(math.ceil((m0.get("salida_min", 10) * 60.0) / Red(m0).paso_maximo(m0.get("cfl", 0.8)))))
-    _TRABAJO.update(ev=ev, p=p, hasta=hasta, puntos=puntos, n_sub=n_sub, sin_descarga=sin_descarga, horas=horas)
+    _TRABAJO.update(ev=ev, p=p, hasta=hasta, puntos=puntos, n_sub=n_sub, sin_descarga=sin_descarga, horas=horas, especies=especies)
     if NUCLEOS == 1 or len(trozos) == 1:
         res = []
         for ab in trozos:

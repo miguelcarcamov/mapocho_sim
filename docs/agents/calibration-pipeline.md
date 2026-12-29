@@ -177,7 +177,13 @@ needs a test that reproduces the current posterior.
      by −0.07 ± 0.15 against a posterior spread of 4.4; reweighting between the two keeps 98 % of the sample.
      A member's result no longer depends on its batch. With a common step the kernel gives the same result bit for
      bit as before (`tests/test_red_referencia.py`).
-   - Next: the discharge series in numba or vectorised (13 %); then a batched GPU version (JAX or numba). That is the
+   - Done (#116): the discharge series skips blocks outside each source's support (2.49 → 0.45 s per batch of 64,
+     bit for bit). In nautilus it is built once per batch, so it saves only ~2 % there.
+   - Done: P2 transports only the species in the likelihood (`Problema.especies`: Mn, Cu, SO4; the slopes add Mn and
+     SO4). Species do not interact in the transport, so log L is identical bit for bit; alkalinity, DIC and dissolved
+     SO4 come out as NaN. E7 profile (one core, 36 valid members): 1.13 → 0.59 s per member (×1.9).
+     `RIOSIM_ESPECIES_OBS=0` transports all six. P6 bands need pH, so they keep all.
+   - Next (superseded in part by the two items above): then a batched GPU version (JAX or numba). That is the
      same work as the differentiable model of #110 (NUTS for the joint hydraulics and discharge, SMC-HMC for the
      evidence). The GPU is shared: one job at a time.
 

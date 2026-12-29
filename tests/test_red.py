@@ -173,3 +173,23 @@ def test_sin_decaimiento_fondo_nada_cambia():
     _, a, _ = Red(_tramo_uniforme()).simular()
     _, b, _ = Red(_tramo_uniforme(decaimiento_fondo={})).simular()
     assert np.array_equal(a["t"], b["t"])
+
+
+def test_transportar_solo_algunas_especies_da_lo_mismo_bit_a_bit(maipo):
+    """#28: las especies no interactúan en el transporte; con m["especies"] las pedidas salen idénticas a las de
+    una corrida con todas (con decaimiento por tramo incluido) y las demás salen como NaN, no con un valor viejo."""
+    from riosim.red import ESPECIES
+    m = maipo("MA-1", horas=12)
+    m["descarga"]["comp"].update(cu=40.0, so4=900.0)
+    m["decaimiento"] = dict(mn=0.05, cu=0.02)
+    t1, c1, i1 = Red(m).simular()
+    t2, c2, i2 = Red(dict(m, especies=("mn", "so4"))).simular()
+    sel = [ESPECIES.index(e) for e in ("mn", "so4")]
+    fuera = [k for k in range(len(ESPECIES)) if k not in sel]
+    assert np.array_equal(t1, t2)
+    for k in c1:
+        assert np.array_equal(c1[k][:, sel], c2[k][:, sel]), k
+        assert np.isnan(c2[k][:, fuera]).all(), k
+    for v in ("entra", "sale", "descarga", "perdido", "masa0", "masa"):
+        assert np.array_equal(i1["balance"][v][sel], i2["balance"][v][sel]), v
+        assert np.isnan(i2["balance"][v][fuera]).all(), v
