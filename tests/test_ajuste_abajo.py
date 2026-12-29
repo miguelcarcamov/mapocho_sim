@@ -124,3 +124,17 @@ def test_los_ajustes_descartados_estan_en_los_tres_idiomas():
     d = json.loads((RAIZ / "data/ajuste_abajo_pruebas.json").read_text())
     assert [b["id"] for b in d["pruebas"]] == ["A", "B", "C", "D", "E", "F", "G"]
     assert all(b[k] for b in d["pruebas"] for k in ("que", "que_en", "que_pt", "motivo", "motivo_en", "motivo_pt"))
+
+
+def test_los_parametros_del_maipo_solo_valen_en_el_maipo():
+    """#144: fU_maipo y k_cu_maipo cambian solo los tramos my-; k_cu_maipo no toca la pérdida del fondo."""
+    ev = Evento(RAIZ)
+    p = _p(ev, True)
+    sin = ev.modelo(p, lote=1)
+    con = ev.modelo({**p, "fU_maipo": np.asarray([1.7]), "k_cu_maipo": np.asarray([0.03])}, lote=1)
+    for a, b in zip(sin["tramos"], con["tramos"]):
+        if not a["id"].startswith("my-"):
+            assert a == b
+        else:
+            assert float(b["f_vel"][0]) == 1.7 and float(b["decaimiento"]["cu"][0]) == 0.03
+            assert a.get("decaimiento_fondo") == b.get("decaimiento_fondo")
