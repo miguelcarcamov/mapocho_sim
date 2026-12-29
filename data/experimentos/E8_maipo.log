@@ -1,0 +1,205 @@
+55 observaciones; 100 miembros; sorteos por miembro (4, 4); horizonte 690 h; mn_merc 6, so4_merc 5, cu_merc 6, mn_prensa 5, mn_dga_abajo 7, cu_dga_abajo 7, mn_pucv 6, cu_pucv 6, ph_dga_abajo 7
+  25/100
+  50/100
+  75/100
+  100/100
+E7 publicado: puntaje mediana 0.455; 32 s
+
+== Variante A: fU_bajo, k_cu_bajo
+  25/400
+  50/400
+  75/400
+  100/400
+  125/400
+  150/400
+  175/400
+  200/400
+  225/400
+  250/400
+  275/400
+  300/400
+  325/400
+  350/400
+  375/400
+  400/400
+  ronda 1: mejor 0.275, mediana 0.425; 45 s
+  25/400
+  50/400
+  75/400
+  100/400
+  125/400
+  150/400
+  175/400
+  200/400
+  225/400
+  250/400
+  275/400
+  300/400
+  325/400
+  350/400
+  375/400
+  400/400
+  fU_bajo: 0.9566 – 1.229 – 1.411  (ancho 30% del rango sin datos)
+  k_cu_bajo: 0.02251 – 0.05132 – 0.07794  (ancho 25% del rango sin datos)
+    mn_merc       n= 6  E7 ×1.10 (err ×2.07) → ×0.95 (err ×1.91) | fuera de muestra ×1.97
+    so4_merc      n= 5  E7 ×1.06 (err ×1.23) → ×1.39 (err ×1.69) | fuera de muestra ×1.69
+    cu_merc       n= 5  E7 ×0.96 (err ×1.38) → ×0.94 (err ×1.98) | fuera de muestra ×1.98
+    mn_prensa     n= 5  E7 ×0.96 (err ×1.48) → ×0.96 (err ×1.48) | fuera de muestra ×1.49
+    mn_dga_abajo  n= 7  E7 ×1.16 (err ×2.08) → ×0.88 (err ×2.17) | fuera de muestra ×2.18
+    cu_dga_abajo  n= 7  E7 ×4.08 (err ×10.01) → ×1.26 (err ×2.15) | fuera de muestra ×9.75
+    mn_pucv       n= 6  E7 ×0.96 (err ×1.30) → ×0.40 (err ×2.57)  (prueba)
+    cu_pucv       n= 6  E7 ×9.24 (err ×10.19) → ×1.46 (err ×2.16)  (prueba)
+    ph_dga_abajo  n= 7  E7 sesgo pH -0.88 → -0.72  (prueba)
+  fuera de muestra (RMS entre grupos, log10): 0.474; con ajuste 0.288; 90 s
+
+== Variante B: fU_bajo, k_cu_bajo, k_cu_maipo
+  25/400
+  50/400
+  75/400
+  100/400
+  125/400
+  150/400
+  175/400
+  200/400
+  225/400
+  250/400
+  275/400
+  300/400
+  325/400
+  350/400
+  375/400
+  400/400
+  ronda 1: mejor 0.277, mediana 0.413; 45 s
+  25/400
+  50/400
+  75/400
+  100/400
+  125/400
+  150/400
+  175/400
+  200/400
+  225/400
+  250/400
+  275/400
+  300/400
+  325/400
+  350/400
+  375/400
+  400/400
+  fU_bajo: 0.9438 – 1.231 – 1.392  (ancho 30% del rango sin datos)
+  k_cu_bajo: 0.01564 – 0.04213 – 0.08138  (ancho 33% del rango sin datos)
+  k_cu_maipo: 0.001581 – 0.01021 – 0.07215  (ancho 68% del rango sin datos)
+    mn_merc       n= 6  E7 ×1.10 (err ×2.07) → ×0.94 (err ×1.91) | fuera de muestra ×1.95
+    so4_merc      n= 5  E7 ×1.06 (err ×1.23) → ×1.39 (err ×1.69) | fuera de muestra ×1.69
+    cu_merc       n= 5  E7 ×0.96 (err ×1.38) → ×1.03 (err ×1.98) | fuera de muestra ×2.01
+    mn_prensa     n= 5  E7 ×0.96 (err ×1.48) → ×0.96 (err ×1.48) | fuera de muestra ×1.48
+    mn_dga_abajo  n= 7  E7 ×1.16 (err ×2.08) → ×0.87 (err ×2.17) | fuera de muestra ×2.19
+    cu_dga_abajo  n= 7  E7 ×4.08 (err ×10.01) → ×1.33 (err ×2.25) | fuera de muestra ×8.71
+    mn_pucv       n= 6  E7 ×0.96 (err ×1.30) → ×0.43 (err ×2.43)  (prueba)
+    cu_pucv       n= 6  E7 ×9.24 (err ×10.19) → ×1.21 (err ×2.00)  (prueba)
+    ph_dga_abajo  n= 7  E7 sesgo pH -0.88 → -0.72  (prueba)
+  fuera de muestra (RMS entre grupos, log10): 0.458; con ajuste 0.291; 91 s
+
+== Variante C: fU_bajo, k_cu_bajo, fU_maipo
+  25/400
+  50/400
+  75/400
+  100/400
+  125/400
+  150/400
+  175/400
+  200/400
+  225/400
+  250/400
+  275/400
+  300/400
+  325/400
+  350/400
+  375/400
+  400/400
+  ronda 1: mejor 0.234, mediana 0.416; 49 s
+  25/400
+  50/400
+  75/400
+  100/400
+  125/400
+  150/400
+  175/400
+  200/400
+  225/400
+  250/400
+  275/400
+  300/400
+  325/400
+  350/400
+  375/400
+  400/400
+  fU_bajo: 0.9752 – 1.805 – 2.863  (ancho 82% del rango sin datos)
+  k_cu_bajo: 0.004141 – 0.03304 – 0.1232  (ancho 68% del rango sin datos)
+  fU_maipo: 0.3188 – 0.5026 – 1.915  (ancho 87% del rango sin datos)
+    mn_merc       n= 6  E7 ×1.10 (err ×2.07) → ×1.25 (err ×1.90) | fuera de muestra ×2.05
+    so4_merc      n= 5  E7 ×1.06 (err ×1.23) → ×1.24 (err ×1.56) | fuera de muestra ×1.57
+    cu_merc       n= 5  E7 ×0.96 (err ×1.38) → ×0.96 (err ×1.27) | fuera de muestra ×1.79
+    mn_prensa     n= 5  E7 ×0.96 (err ×1.48) → ×0.96 (err ×1.48) | fuera de muestra ×1.48
+    mn_dga_abajo  n= 7  E7 ×1.16 (err ×2.08) → ×0.86 (err ×2.17) | fuera de muestra ×2.16
+    cu_dga_abajo  n= 7  E7 ×4.08 (err ×10.01) → ×1.59 (err ×2.17) | fuera de muestra ×5.65
+    mn_pucv       n= 6  E7 ×0.96 (err ×1.30) → ×0.26 (err ×4.01)  (prueba)
+    cu_pucv       n= 6  E7 ×9.24 (err ×10.19) → ×0.35 (err ×3.46)  (prueba)
+    ph_dga_abajo  n= 7  E7 sesgo pH -0.88 → -0.71  (prueba)
+  fuera de muestra (RMS entre grupos, log10): 0.389; con ajuste 0.286; 96 s
+
+== Variante D: fU_bajo, k_cu_bajo, k_cu_maipo, fU_maipo
+  25/400
+  50/400
+  75/400
+  100/400
+  125/400
+  150/400
+  175/400
+  200/400
+  225/400
+  250/400
+  275/400
+  300/400
+  325/400
+  350/400
+  375/400
+  400/400
+  ronda 1: mejor 0.250, mediana 0.398; 48 s
+  25/400
+  50/400
+  75/400
+  100/400
+  125/400
+  150/400
+  175/400
+  200/400
+  225/400
+  250/400
+  275/400
+  300/400
+  325/400
+  350/400
+  375/400
+  400/400
+  fU_bajo: 1.02 – 1.784 – 2.94  (ancho 81% del rango sin datos)
+  k_cu_bajo: 0.003303 – 0.03143 – 0.1042  (ancho 69% del rango sin datos)
+  k_cu_maipo: 0.001542 – 0.01269 – 0.08284  (ancho 71% del rango sin datos)
+  fU_maipo: 0.3381 – 0.5329 – 1.098  (ancho 57% del rango sin datos)
+    mn_merc       n= 6  E7 ×1.10 (err ×2.07) → ×1.24 (err ×1.86) | fuera de muestra ×2.04
+    so4_merc      n= 5  E7 ×1.06 (err ×1.23) → ×1.25 (err ×1.55) | fuera de muestra ×1.55
+    cu_merc       n= 5  E7 ×0.96 (err ×1.38) → ×1.01 (err ×1.32) | fuera de muestra ×1.68
+    mn_prensa     n= 5  E7 ×0.96 (err ×1.48) → ×0.96 (err ×1.48) | fuera de muestra ×1.50
+    mn_dga_abajo  n= 7  E7 ×1.16 (err ×2.08) → ×0.87 (err ×2.17) | fuera de muestra ×2.17
+    cu_dga_abajo  n= 7  E7 ×4.08 (err ×10.01) → ×1.54 (err ×2.20) | fuera de muestra ×4.45
+    mn_pucv       n= 6  E7 ×0.96 (err ×1.30) → ×0.26 (err ×3.88)  (prueba)
+    cu_pucv       n= 6  E7 ×9.24 (err ×10.19) → ×0.22 (err ×5.13)  (prueba)
+    ph_dga_abajo  n= 7  E7 sesgo pH -0.88 → -0.71  (prueba)
+  fuera de muestra (RMS entre grupos, log10): 0.353; con ajuste 0.282; 94 s
+
+Resumen (fuera de muestra, RMS log10; menor es mejor):
+  A: 0.474  con ajuste 0.288  {'fU_bajo': 1.2289141266733632, 'k_cu_bajo': 0.05132426619107965}
+  B: 0.458  con ajuste 0.291  {'fU_bajo': 1.2312458291892314, 'k_cu_bajo': 0.04213049261386163, 'k_cu_maipo': 0.010212503935813536}
+  C: 0.389  con ajuste 0.286  {'fU_bajo': 1.8045982556794118, 'k_cu_bajo': 0.033044096112283414, 'fU_maipo': 0.5026224927529406}
+  D: 0.353  con ajuste 0.282  {'fU_bajo': 1.7839976175830818, 'k_cu_bajo': 0.03142690560932496, 'k_cu_maipo': 0.012687259633460778, 'fU_maipo': 0.5328526997309332}
+Total 402 s
