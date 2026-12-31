@@ -514,11 +514,12 @@
    "nombre": "Escala del caudal medido en Los Almendros",
    "nota": "El caudal en Los Almendros sigue la mediana diaria DGA en línea (serie revisada por la DGA, consulta del 24-12-2026), multiplicada por esta escala: ±5 % por la curva de descarga. El Molina completa la diferencia cada día. Reemplaza el caudal constante Q_LA (17,47–24,31), armado con la serie preliminar anterior, que la DGA corrigió hacia abajo (hasta ×2,1 el 22-12); medido, el caudal baja de ~20 m³/s a fines de noviembre a ~10 m³/s desde el 13-12."
   },
-  "Q_SF": {
-   "min": 1.27,
-   "max": 9.0,
-   "nombre": "Caudal del San Francisco antes de Yerba Loca (m³/s)",
-   "nota": "DGA en línea, 1 al 19-12: p05–p95 2,15–3,78 m³/s, mediana 2,57 (n=864; serie revisada por la DGA al 24-12, antes 1,41–3,27). Se deja subir hasta 9 m³/s y lo fija el sulfato, que no se pierde. Durante el evento, el sulfato del San Francisco medido por la SMA mezclado con el del Molina da 4,25 m³/s (p10–p90 3,85–6,55; 11 días), ×1,65 la mediana en línea, y la carga de conductividad en Los Almendros es 1,85 veces la del San Francisco con los caudales en línea. En muestras DGA históricas del mismo día el San Francisco aporta el 25–40 % del caudal de Los Almendros. El valor calibrado cae dentro de ese rango (issue #18). Incluye la descarga; el caudal natural es la diferencia. El modelo lo supone constante"
+  "escala_Q_SF": {
+   "min": 0.5,
+   "max": 3.0,
+   "log": true,
+   "nombre": "Escala del caudal natural del San Francisco antes de Yerba Loca",
+   "nota": "E10 (#173): el caudal natural del San Francisco sigue la mediana diaria DGA en línea menos la descarga informada del día (Evento.caudal_sf_diario), multiplicada por esta escala. Reemplaza el Q_SF constante (1,27–9 m³/s). Con E9, los residuos de Mn arriba siguen ese caudal con pendiente ≈ +1 (dilución); con la misma media que el Q_SF de E9 la escala sería 0,82, y el trazador de sulfato de #18 pide ×1,65: el rango cubre las dos."
   },
   "Q_yl": {
    "min": 0.1,
