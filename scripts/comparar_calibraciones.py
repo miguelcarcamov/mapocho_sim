@@ -22,6 +22,12 @@ con tolerancia 0 y 2 h:
      prueba de #166. El modelo lleva el pH de terreno en su fondo, así que se compara con el de terreno.
 
 La química aguas abajo (#162) queda apagada, como en las dos calibraciones: entra en P2b.
+
+Con --bootstrap N (dos casos) se prueba si la diferencia fuera de la calibración es mayor que el azar de qué
+días se midieron: bootstrap pareado por bloques de día (las muestras de un mismo día comparten el error del
+modelo, así que se remuestrean días enteros, los mismos para los dos casos). Por serie y en dos grupos
+juntos (metales aguas abajo, pH aguas arriba) da la diferencia del segundo caso menos el primero, en log10 del
+factor (metales) o en rms de pH, con su intervalo del 95 % y la fracción de remuestreos en que el segundo es peor.
 Salida: data/experimentos/comparacion_<nombres>.json (o --salida).
 """
 from __future__ import annotations
@@ -86,7 +92,7 @@ def en_ventana(ev, prob, p, m):
     return out
 
 
-def fuera(ev, p, m):
+def fuera(ev, p, m, crudo=None):
     obs = obs_abajo()
     puntos = ev.cfg["puntos_control"] + ev.cfg["puntos_sin_datos"]
     nombres = [q.get("punto_sma") or q.get("id") for q in puntos]
@@ -111,6 +117,10 @@ def fuera(ev, p, m):
                 d = np.log10(np.maximum(y[ks, j, :, ESPECIES.index(o["especie"])], 1e-12) / o["medido"])
             e.append(d[np.argmin(np.abs(d), axis=0), np.arange(m)])
         e = np.array(e)
+        if crudo is not None:
+            crudo[f"tol_{tol:g}"] = dict(e=e, fecha=[o["fecha"] for o in obs],
+                                         grupo=[f"{o['especie']}|{'arriba' if o['punto'] in PH_ARRIBA else 'abajo'}"
+                                                + (f"|{o['punto']}" if o["punto"] in PH_ARRIBA else "") for o in obs])
         grupos = {}
         for o, fila in zip(obs, e):
             zona = "arriba" if o["punto"] in PH_ARRIBA else "abajo"
@@ -125,12 +135,45 @@ def fuera(ev, p, m):
     return out
 
 
+def _rms(e):
+    """rms de los residuos (filas, miembros) de cada miembro, y la mediana entre miembros."""
+    return float(np.median(np.sqrt(np.mean(e ** 2, axis=0))))
+
+
+def bootstrap(a, b, n, semilla=1):
+    """Bootstrap pareado por días de la diferencia b − a fuera de la calibración (ver el docstring)."""
+    if a["grupo"] != b["grupo"] or a["fecha"] != b["fecha"]:
+        raise SystemExit("los dos casos no tienen las mismas observaciones fuera de la calibración")
+    g = np.array(a["grupo"]); f = np.array(a["fecha"])
+    sel = {k: np.flatnonzero(g == k) for k in sorted(set(g))}
+    sel["metales|abajo"] = np.flatnonzero(np.isin([x.split("|")[0] for x in g], ["mn", "cu", "so4"])
+                                          & np.array([x.endswith("|abajo") for x in g]))
+    sel["ph|arriba (todo)"] = np.flatnonzero([x.startswith("ph|arriba") for x in g])
+    rng = np.random.default_rng(semilla)
+    out = {}
+    for k, idx in sel.items():
+        if not len(idx):
+            continue
+        dias = sorted(set(f[idx]))
+        por_dia = [idx[f[idx] == d] for d in dias]
+        obs = _rms(b["e"][idx]) - _rms(a["e"][idx])
+        dd = []
+        for _ in range(n):
+            j = np.concatenate([por_dia[i] for i in rng.integers(0, len(dias), len(dias))])
+            dd.append(_rms(b["e"][j]) - _rms(a["e"][j]))
+        dd = np.array(dd)
+        out[k] = dict(n=int(len(idx)), dias=len(dias), diferencia=float(obs),
+                      ic95=[float(x) for x in np.percentile(dd, [2.5, 97.5])], p_peor=float(np.mean(dd > 0)))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--caso", action="append", type=caso,
                     help="NOMBRE=JSON:POST_CESE (0/1); por omisión E7 y E9 de data/experimentos")
     ap.add_argument("--miembros", type=int, default=1, help="miembros del conjunto (el primero es el mejor)")
     ap.add_argument("--salida", default=None)
+    ap.add_argument("--bootstrap", type=int, default=0, help="remuestreos por días fuera de la calibración (dos casos)")
     a = ap.parse_args()
     casos = a.caso or [("E7", RAIZ / "data/experimentos/E7_ventana_28dic.json", False),
                        ("E9", RAIZ / "data/experimentos/E9_fisica.json", True)]
@@ -141,7 +184,10 @@ def main():
         dif = [k for k in MISMAS if cal["objetivo"].get(k) != cals[ref]["objetivo"].get(k)]
         if dif:
             raise SystemExit(f"{n} y {ref} no usan las mismas series ({', '.join(dif)}): la comparación no vale")
+    if a.bootstrap and len(casos) != 2:
+        raise SystemExit("--bootstrap compara exactamente dos casos")
     out = dict(miembros=a.miembros, tolerancias=list(TOLERANCIAS), casos={})
+    crudos = {}
     for nombre, ruta, post in casos:
         ev = Evento(RAIZ)
         ev.cfg["residual_post_cese"]["activa"] = post
@@ -149,7 +195,7 @@ def main():
         prob = Problema(ev)
         print(f"\n{nombre}: {ruta.name}, residual post-cese {'sí' if post else 'no'}, {m} miembro(s)", flush=True)
         out["casos"][nombre] = dict(json=str(ruta), post_cese=post, ventana=en_ventana(ev, prob, p, m),
-                                    fuera=fuera(ev, p, m))
+                                    fuera=fuera(ev, p, m, crudo=crudos.setdefault(nombre, {})))
     nombres = list(out["casos"])
 
     def tabla(titulo, clave, campo):
@@ -170,6 +216,18 @@ def main():
         for tol in TOLERANCIAS))
     tabla("Fuera de la calibración (factor; pH: rms y sesgo modelo − medido):",
           lambda c: c["fuera"], lambda g: "rms_ph" if g.startswith("ph|") else "factor")
+    if a.bootstrap:
+        na, nb = nombres
+        out["bootstrap"] = dict(remuestreos=a.bootstrap, unidad="log10 del factor (metales), rms de pH (pH)",
+                                **{f"tol_{tol:g}": bootstrap(crudos[na][f"tol_{tol:g}"], crudos[nb][f"tol_{tol:g}"],
+                                                              a.bootstrap) for tol in TOLERANCIAS})
+        print(f"\nBootstrap pareado por días, {nb} − {na} fuera de la calibración ({a.bootstrap} remuestreos; "
+              "metales: log10 del factor; pH: rms):")
+        for tol in TOLERANCIAS:
+            print(f"  tolerancia {tol:g} h")
+            for g, r in out["bootstrap"][f"tol_{tol:g}"].items():
+                print(f"    {g:24} {r['diferencia']:+.3f}  IC95 [{r['ic95'][0]:+.3f}, {r['ic95'][1]:+.3f}]  "
+                      f"{nb} peor en {100 * r['p_peor']:.0f} %   n={r['n']}, {r['dias']} días")
     out["segundos"] = round(time.time() - t_ini)
     salida = Path(a.salida or RAIZ / "data/experimentos" / f"comparacion_{'_'.join(nombres)}.json")
     salida.write_text(json.dumps(out, ensure_ascii=False, indent=1))
