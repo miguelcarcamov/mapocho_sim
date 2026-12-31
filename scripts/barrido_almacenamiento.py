@@ -1,6 +1,11 @@
 """Barrido del almacenamiento aguas abajo de Los Almendros (#162), con el mejor miembro de data/calibracion.json.
 
     python scripts/barrido_almacenamiento.py [--salida data/experimentos/barrido_almacenamiento.json]
+    python scripts/barrido_almacenamiento.py --calibracion data/experimentos/E9_fisica.json --nombre E9 \
+        --post-cese 1 --quimica --k-co2 10 --tol-h 2           # P2b de E9 (#170)
+
+--calibracion elige de qué calibración sale el mejor miembro (por omisión la publicada) y --post-cese fija la
+composición del residual después del cese (#166) como la usó esa calibración: E7 sin ella (0), E9 con ella (1).
 
 Con --quimica, en vez de la zona lenta: escape del CO₂ en exceso y Cu removido según el pH (riosim/red.py,
 `quimica`), sola y junto con la mejor zona solo para metales del barrido anterior (α = 1/h, As/A = 0,5).
@@ -110,16 +115,17 @@ def dias_fuera(archivos):
             mejor = min((n for n, x in casos.items() if familia(x) == f), key=lambda n: clave(factores(Q[n][tr], esp[tr])))
             fuera[f][~tr] = Q[mejor][~tr]
             elegidos[f].append(f"{d[8:10]}: {mejor}")
-    e7 = Q["E7"]
+    base = next(n for n, x in casos.items() if x["modo"] == "sin zona")
+    e7 = Q[base]
     print("\nerror en los días que no se vieron al elegir (cada día, con el caso elegido en los demás):")
-    print(f"  {'E7 (sin cambios)':24} " + "  ".join(f"{e} {v:.2f}" for e, v in factores(e7, esp).items()))
+    print(f"  {base + ' (sin cambios)':24} " + "  ".join(f"{e} {v:.2f}" for e, v in factores(e7, esp).items()))
     for f in fams:
         print(f"  {f:24} " + "  ".join(f"{e} {v:.2f}" for e, v in factores(fuera[f], esp).items()))
     print("\ncon todos los días (la cifra optimista):")
     for f in fams:
         n = min((n for n, x in casos.items() if familia(x) == f), key=lambda n: clave(factores(Q[n], esp)))
         print(f"  {f:24} " + "  ".join(f"{e} {v:.2f}" for e, v in factores(Q[n], esp).items()) + f"   ({n})")
-    print("\npor día (E7 | " + " | ".join(fams) + "):")
+    print(f"\npor día ({base} | " + " | ".join(fams) + "):")
     for d in sorted(set(dia)):
         k = dia == d
         print(f"  {d[8:10]}-12  " + " | ".join("  ".join(f"{e} {v:.2f}" for e, v in factores(q[k], esp[k]).items())
@@ -138,13 +144,21 @@ def main():
     ap.add_argument("--k-cu", default="0.1,0.5,2", help="valores de k_cu (1/h) con --quimica; 0: solo escape de CO₂")
     ap.add_argument("--tol-h", type=float, default=0.0,
                     help="tolerancia de hora (#167): el residuo es el menor dentro de ±tol_h de la muestra")
+    ap.add_argument("--calibracion", default=str(RAIZ / "data/calibracion.json"),
+                    help="json de la calibración del que sale el mejor miembro (p. ej. data/experimentos/E9_fisica.json)")
+    ap.add_argument("--nombre", default="E7", help="nombre del caso sin cambios, el mejor miembro tal cual")
+    ap.add_argument("--post-cese", type=int, choices=(0, 1), default=None,
+                    help="residual después del cese como mezcla neutralizada/PLS (#166): 1 sí, 0 no; por omisión evento.json")
     ap.add_argument("--dias-fuera", help="barridos ya corridos (json separados por comas): validación dejando un día fuera")
     a = ap.parse_args()
     if a.dias_fuera:
         return dias_fuera([Path(x) for x in a.dias_fuera.split(",")])
     t_ini = time.time()
     ev = Evento(RAIZ)
-    cal = json.loads((RAIZ / "data/calibracion.json").read_text())
+    if a.post_cese is not None:
+        ev.cfg["residual_post_cese"]["activa"] = bool(a.post_cese)
+    post_cese = bool(ev.cfg.get("residual_post_cese", {}).get("activa"))
+    cal = json.loads(Path(a.calibracion).read_text())
     p0 = {k: np.asarray([v], float) for k, v in cal["mejor"].items() if isinstance(v, (int, float))}
     obs = observaciones()
     puntos = ev.cfg["puntos_control"] + ev.cfg["puntos_sin_datos"]
@@ -172,7 +186,7 @@ def main():
         return np.array(out)
 
     alfas, razones = (0.02, 0.05, 0.1, 0.2, 0.5, 1.0), (0.25, 0.5, 1.0, 2.0, 4.0)
-    casos = [("E7", "sin zona", {})]
+    casos = [(a.nombre, "sin zona", {})]
     if a.quimica:
         zona = dict(alm_alfa_abajo=1.0, alm_As_A_mn_abajo=0.5, alm_As_A_cu_abajo=0.5)
         for kc, kq, p50 in itertools.product([float(v) for v in a.k_co2.split(",")], [float(v) for v in a.k_cu.split(",")],
@@ -209,7 +223,8 @@ def main():
                    key=lambda x: np.log10(x["factor"]["mn"]) ** 2 + np.log10(x["factor"]["cu"]) ** 2 + x["factor"].get("ph", 0) ** 2)
         for x in f[:3] if f else []:
             print(f"  {x['nombre']:34} " + "  ".join(f"{e} {v:.2f}" for e, v in x["factor"].items()))
-    out = dict(observaciones=obs, casos=filas, tol_h=a.tol_h, segundos=round(time.time() - t_ini))
+    out = dict(observaciones=obs, casos=filas, tol_h=a.tol_h, calibracion=str(a.calibracion), post_cese=post_cese,
+               segundos=round(time.time() - t_ini))
     Path(a.salida).write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print(f"listo en {out['segundos']} s -> {a.salida}")
 

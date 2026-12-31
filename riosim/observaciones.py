@@ -153,7 +153,7 @@ def series_dga_lab(ev, especies, puntos, raiz):
             tt = horas(ev.t0, r["fecha"], r["hora"])
             for par in especies:
                 x = r[par].strip()
-                if x.startswith("<") or (par == "so4" and tt >= corte) or tt < 0:
+                if not x or x.startswith("<") or "*" in x or (par == "so4" and tt >= corte) or tt < 0:
                     continue
                 por.setdefault((par, pid), []).append((tt, float(x.replace(",", "."))))
     out = []

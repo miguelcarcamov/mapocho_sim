@@ -47,7 +47,7 @@ METALES = ("mn", "cu", "so4")
 
 def numero(x):
     x = x.strip()
-    return None if not x or x.startswith("<") else float(x.replace(",", "."))
+    return None if not x or x.startswith("<") or "*" in x else float(x.replace(",", "."))   # «*»: no informado
 
 
 def muestras():

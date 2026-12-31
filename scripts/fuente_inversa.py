@@ -49,6 +49,8 @@ sys.path.insert(0, str(RAIZ / "scripts")); sys.path.insert(0, str(RAIZ))
 
 ESTIMADAS = ("rebalse", "residual", "no_informada")   # fuentes que no están en el balance del titular
 PERCENTILES = (5, 50, 95)
+# rango de los multiplicadores diarios cuando la calibración no los trae (el mismo que calibrar_nautilus)
+RESIDUAL_M = tuple(float(x) for x in os.environ.get("RIOSIM_RESIDUAL_M", "0.1:10").split(":"))
 VISTA = {"g/s": ("kg/s", 1e-3), "m³/s": ("L/s", 1e3)}   # unidad de la fuente → unidad y factor para mostrar
 
 
@@ -67,11 +69,46 @@ def argumentos():
     ap.add_argument("--miembros", type=int, default=0, help="miembros del posterior para el conjunto")
     ap.add_argument("--lambda-por-miembro", type=int, default=0, help="cuántos miembros del conjunto eligen su propio λ")
     ap.add_argument("--semilla", type=int, default=2026)
+    ap.add_argument("--pls-libre", action="store_true",
+                    help="el PLS puede aparecer en cualquier bloque, no solo en las ventanas informadas (#159)")
+    ap.add_argument("--l1-pls", type=float, default=0.0,
+                    help="peso de la norma L1 sobre el PLS, relativo a la variación total (con --pls-libre)")
     ap.add_argument("--sin-prensa", action="store_true", help="sin las mediciones de prensa aguas abajo")
+    ap.add_argument("--reajuste", type=float, default=0.0, metavar="UMBRAL_M3S",
+                    help="con --l1-pls: los bloques de PLS fuera de las ventanas que superan el umbral (m³/s) se"
+                         " vuelven a ajustar sin la norma L1, que achica su magnitud (L1 elige dónde; el reajuste, cuánto)")
+    ap.add_argument("--previa", type=float, default=None, metavar="PESO_L1",
+                    help="regulariza la desviación respecto de la fuente paramétrica del miembro (balance del titular"
+                         " × factores), no la fuente: TV(x − x_par) + PESO_L1·|x − x_par|. El balance informado aporta"
+                         " lo que pasa en días sin muestra; los datos lo corrigen donde lo piden")
+    ap.add_argument("--dias-fuera", type=int, default=0, metavar="K",
+                    help="compara con la paramétrica en días que la reconstrucción no vio: K grupos intercalados de"
+                         " días; por grupo se reconstruye con el resto (λ elegido) y se mide el error en lo dejado fuera")
+    ap.add_argument("--parametrica-dias", default=None, metavar="VARIANTES",
+                    help="con --dias-fuera y --agua: la comparación justa. Por grupo se reajustan los parámetros de la"
+                         " fuente paramétrica (factores, rebalse, residual, multiplicadores diarios, cierre) sin esos días,"
+                         " con el transporte del miembro fijo. Variantes separadas por comas: reajuste (los de la"
+                         " calibración), sin_m (sin multiplicadores diarios), todos (un multiplicador por cada día"
+                         " desde el 5-12 hasta la última muestra)")
+    ap.add_argument("--rw-sigma", type=float, default=0.5,
+                    help="todos_rw: desviación de log(m) de un día al siguiente (0,5 ≈ ×1,65)")
+    ap.add_argument("--gemelo", default=None, metavar="nada|DESDE:HASTA:LPS",
+                    help="experimento gemelo: mediciones sintéticas de la fuente del mejor miembro (más un pulso de PLS"
+                         " no informado de LPS L/s en los bloques DESDE..HASTA), con el ruido de cada serie;"
+                         " mide si la reconstrucción recupera la verdad y si inventa PLS (#159)")
+    ap.add_argument("--post-cese", type=int, choices=(0, 1), default=None,
+                    help="residual después del cese como mezcla neutralizada/PLS (#166), como lo usó la calibración de"
+                         " --referencia: E7 0, E9 1; por omisión evento.json")
     ap.add_argument("--salida", default=None)
     ap.add_argument("--figura", default=None, help="PNG con la fuente, la curva L y la validación cruzada")
     a = ap.parse_args()
     a.especies = (a.especies or ("mn,cu,so4" if a.agua else "mn")).split(",")
+    if a.post_cese is None:
+        a.post_cese = int(bool(json.loads((RAIZ / "data/evento.json").read_text()).get("residual_post_cese", {}).get("activa")))
+    if a.post_cese and a.agua and set(a.especies) - {"mn"}:
+        # la base por tipo de agua lleva la composición de cada tipo; la mezcla del residual después del cese
+        # (#166) cambia el Cu y el SO4 de ese residual y no está en la base. El Mn no cambia: --especies mn sí vale.
+        ap.error("con el residual post-cese (#166), --agua solo admite --especies mn")
     if not a.agua and len(a.especies) != 1:
         ap.error("el flujo de masa es de una especie: varias especies juntas van con --agua")
     return a
@@ -116,6 +153,7 @@ class Inversion:
         from riosim.inversa import Observaciones
         self.a, self.nucleos = a, C.NUCLEOS
         self.ev = Evento()
+        self.ev.cfg["residual_post_cese"]["activa"] = bool(a.post_cese)
         self.prob = Problema(self.ev)
         self.obs = [Observaciones(self.prob, e) for e in a.especies]
         self.referencia = json.load(open(RAIZ / a.referencia))
@@ -164,7 +202,8 @@ class Inversion:
         from riosim.inversa import Agua, FuenteAguas, FuenteMasa
         if not self.a.agua:
             return FuenteMasa(self.base, self.a.especies[0])
-        pls = np.unique(np.concatenate([self.base.tocan(*w) for w in self.ventanas_pls]))
+        pls = np.arange(self.base.n) if self.a.pls_libre else \
+            np.unique(np.concatenate([self.base.tocan(*w) for w in self.ventanas_pls]))
         exceso = {t: {e: np.where(c > 0, c - tr.fondo_descarga[e], 0.0) for e, c in v.items()}
                   for t, v in self.composiciones.items()}
         return FuenteAguas(self.base, [Agua("neutralizada", exceso["neutralizada"], np.arange(self.base.n)),
@@ -201,6 +240,30 @@ class Inversion:
         m.parametrica = self.conocida(m, p)
         return m
 
+    def regularizador(self, m: Miembro, sin_l1=()):
+        """Variación total (o suavidad) por tramo; con --l1-pls, además la norma L1 del PLS fuera de las ventanas,
+        salvo en los índices de x `sin_l1` (los que eligió el reajuste)."""
+        from riosim.inversa import con_l1, por_tramos
+        R = por_tramos(self.a.regularizador, m.fuente.tramos)
+        if self.a.previa is not None:
+            zref, peso, eps = m.parametrica / self.escala_comun, self.a.previa, 1e-3
+
+            def Rp(z):
+                d = z - zref
+                r, g = R(d)
+                a_ = np.sqrt(d * d + eps * eps)
+                return r + peso * float(np.sum(a_ - eps)), g + peso * d / a_
+            return Rp
+        if self.a.agua and self.a.l1_pls > 0:
+            i = len(m.fuente.componentes["neutralizada"])
+            pls = m.fuente.componentes["pls"]
+            informadas = np.unique(np.concatenate([self.base.tocan(*w) for w in self.ventanas_pls]))
+            # la norma L1 solo fuera de las ventanas informadas: el PLS que el titular informó no se castiga
+            fuera = i + np.flatnonzero(~np.isin(pls, informadas))
+            fuera = np.setdiff1d(fuera, np.asarray(sin_l1, int))
+            R = con_l1(R, fuera, self.a.l1_pls)
+        return R
+
     def escala(self, m: Miembro) -> np.ndarray:
         """Una escala por componente: la media de lo que supone el miembro donde no es cero."""
         x, f = m.parametrica, m.fuente
@@ -216,7 +279,7 @@ class Inversion:
 
     def elegir(self, m: Miembro, escala, x0, verbose=True) -> Eleccion:
         from riosim.inversa import curva_l, elegir_lambda, esquina, por_tramos, un_error_estandar, validacion_cruzada
-        a, R = self.a, por_tramos(self.a.regularizador, m.fuente.tramos)
+        a, R = self.a, self.regularizador(m)
         curva = curva_l(m.desajuste, self.lams, m.fuente.n, R, escala, x0)
         _, cv = validacion_cruzada(m.desajuste.series, self.sigma, self.lams, m.fuente.n, a.pliegues, R, escala, x0)
         k_auto, motivo = elegir_lambda(curva, cv)
@@ -244,7 +307,7 @@ class Inversion:
         t_ini = time.time()
         for i, p in enumerate(self.sortear(mejor.p)):
             m = self.preparar(p)
-            r = reconstruir(m.desajuste, lam, m.fuente.n, por_tramos(a.regularizador, m.fuente.tramos), escala, x0)
+            r = reconstruir(m.desajuste, lam, m.fuente.n, self.regularizador(m), escala, x0)
             x.append(r.x)
             param.append(m.parametrica)
             ajuste.append(dict(menos_log_l=r.desajuste, menos_log_l_parametrica=m.desajuste(m.parametrica)[0],
@@ -298,7 +361,22 @@ def main():
     p_inf = {k: v for k, v in p_mejor.items() if not k.startswith(ESTIMADAS)} | dict(factor=1.0, factor_pls=1.0)
     conocidas = dict(miembro=mejor.parametrica, informada=inv.conocida(mejor, p_inf))
     escala = inv.escala(mejor)
-    el = inv.elegir(mejor, escala, mejor.parametrica / escala)
+    inv.escala_comun = escala
+    x0 = mejor.parametrica / escala
+    verdad = None
+    if a.gemelo:
+        verdad, x0 = gemelo(a, inv, mejor, conocidas["informada"] / escala)
+    el = inv.elegir(mejor, escala, x0)
+    if a.reajuste > 0 and a.l1_pls > 0:
+        from riosim.inversa import reconstruir
+        i = len(fuente.componentes["neutralizada"])
+        pls = fuente.componentes["pls"]
+        dentro = np.isin(pls, np.unique(np.concatenate([base.tocan(*w) for w in inv.ventanas_pls])))
+        sop = i + np.flatnonzero(~dentro & (el.elegida.x[i:i + len(pls)] > a.reajuste))
+        r = reconstruir(des, el.elegida.lam, fuente.n, inv.regularizador(mejor, sin_l1=sop), escala, el.elegida.x / escala)
+        print(f"  reajuste: {len(sop)} bloques de PLS fuera de las ventanas sobre {a.reajuste:g} m³/s, sin L1;"
+              f" −log L {el.elegida.desajuste:.2f} → {r.desajuste:.2f}")
+        el.curva[el.k] = r
 
     def resumen(x):
         return dict(partes={n: v.tolist() for n, v in fuente.partes(x).items()}, totales=fuente.totales(x, H),
@@ -337,6 +415,15 @@ def main():
                 d = np.array([(x["totales"][k] - x["totales_lam_comun"][k]) / x["totales_lam_comun"][k] for x in ens["propio"]])
                 print(f"    {k}: con su λ cambia {np.median(d):+.1%} (mediana), {np.min(d):+.1%} a {np.max(d):+.1%}")
 
+    if a.dias_fuera:
+        out["dias_fuera"] = dias_fuera(a, inv, mejor, el.elegida.lam, escala, el.elegida.x / escala)
+
+    if a.dias_fuera and a.parametrica_dias:
+        out["parametrica_dias"] = {v: parametrica_dias(a, inv, mejor, v) for v in a.parametrica_dias.split(",")}
+
+    if verdad is not None:
+        out["gemelo"] = comparar_gemelo(inv, fuente, verdad, el.elegida.x, H)
+
     out["segundos"] = round(time.time() - t_ini)
     nombre = "_".join(a.especies) + ("_agua" if a.agua else "")
     salida = Path(a.salida or RAIZ / "data" / "experimentos" / f"inversa_{nombre}.json")
@@ -344,6 +431,174 @@ def main():
     print(f"listo en {out['segundos']} s -> {salida}")
     if a.figura:
         figura(a.figura, fuente, el, conocidas, ens, ev.t0)
+
+
+PERIODOS = (("rebalse", None, "2026-11-28"), ("28-11 a 6-12", "2026-11-28", "2026-12-07"),
+            ("7 a 18-12", "2026-12-07", "2026-12-19"), ("19 a 21-12", "2026-12-19", "2026-12-22"),
+            ("desde 22-12", "2026-12-22", None))
+
+
+def dias_fuera(a, inv, m, lam, escala, x0) -> dict:
+    """Error de predicción en días no vistos, reconstruida contra paramétrica. La paramétrica no se recalibra
+    sin esos días (sería una corrida de nautilus por grupo), así que la comparación la favorece."""
+    from riosim.inversa import Desajuste, reconstruir
+    series = m.desajuste.series
+    dias = np.unique(np.concatenate([s.dia for s in series]))
+    grupo = dict(zip(dias, np.arange(len(dias)) % a.dias_fuera))
+    e_rec = [np.full(len(s.dia), np.nan) for s in series]
+    for g in range(a.dias_fuera):
+        fuera = [np.array([grupo[d] == g for d in s.dia]) for s in series]
+        entreno = Desajuste([s.tomar(~f) for s, f in zip(series, fuera) if (~f).any()])
+        r = reconstruir(entreno, lam, m.fuente.n, inv.regularizador(m), escala, x0)
+        for j, (s, f) in enumerate(zip(series, fuera)):
+            if f.any():
+                e_rec[j][f] = Desajuste.residuos(s.tomar(f), r.x)[1]
+        print(f"  días fuera: grupo {g + 1}/{a.dias_fuera}", flush=True)
+    e_par = [Desajuste.residuos(s, m.parametrica)[1] for s in series]
+    t0 = inv.ev.t0.date()
+
+    def periodo(d):
+        f = (t0 + dt.timedelta(days=int(d))).isoformat()
+        return next(n for n, i, j in PERIODOS if (i is None or f >= i) and (j is None or f < j))
+
+    def factor(e):
+        return float(10 ** math.sqrt(np.mean(e ** 2))) if len(e) else None
+    out = {"nota": "factor = 10^rms(log10 modelo/medido) en días no vistos; la paramétrica vio todos los días",
+           "series": {}, "periodos": {}}
+    por_periodo = {}
+    for s, er, ep in zip(series, e_rec, e_par):
+        out["series"][s.nombre] = dict(n=len(er), reconstruida=factor(er), parametrica=factor(ep))
+        for d, x, y in zip(s.dia, er, ep):
+            por_periodo.setdefault(periodo(d), ([], []))
+            por_periodo[periodo(d)][0].append(x); por_periodo[periodo(d)][1].append(y)
+    for n, (x, y) in por_periodo.items():
+        out["periodos"][n] = dict(n=len(x), reconstruida=factor(np.array(x)), parametrica=factor(np.array(y)))
+    print("  días fuera, factor de error típico (reconstruida / paramétrica):")
+    for n, v in {**out["series"], **out["periodos"]}.items():
+        print(f"    {n:22} n={v['n']:3d}  {v['reconstruida']:.2f} / {v['parametrica']:.2f}")
+    return out
+
+
+FUENTE_PARAM = ("factor", "factor_pls", "rebalse_Q", "no_informada_Q", "residual_Q", "residual_tau_h",
+                "fin_descarga_h", "cierre_m", "cierre_tau_h")
+
+
+def parametrica_dias(a, inv, m, variante: str) -> dict:
+    """Días no vistos con la fuente paramétrica reajustada sin ellos (transporte fijo): la comparación justa."""
+    from scipy.optimize import minimize
+    from riosim.inversa import Desajuste
+    rangos = inv.referencia["rangos_usados"]
+    p0 = {k: v for k, v in m.p.items() if not k.startswith("residual_m")}
+    if variante == "reajuste":
+        p0 |= {k: v for k, v in m.p.items() if k.startswith("residual_m")}
+    elif variante in ("todos", "todos_rw"):
+        ultima = max(o.ultima_hora for o in inv.obs)
+        n_dias = int((inv.ev.t0 + dt.timedelta(hours=ultima)).date().day) - 5 + 1
+        p0 |= {f"residual_m{d:02d}": m.p.get(f"residual_m{d:02d}", 1.0) for d in range(5, 5 + n_dias)}
+    elif variante != "sin_m":
+        raise ValueError(variante)
+    # una calibración sin multiplicadores diarios (E9, RIOSIM_RESIDUAL_DIAS=0) no guarda su rango: el de
+    # calibrar_nautilus (RIOSIM_RESIDUAL_M, por omisión 0,1–10 en log)
+    r_m = rangos.get("residual_m05") or dict(min=RESIDUAL_M[0], max=RESIDUAL_M[1], log=True)
+    libres = [k for k in p0 if (k in FUENTE_PARAM or k.startswith("residual_m"))
+              and rangos.get(k, r_m)["max"] > rangos.get(k, r_m)["min"]]
+    rg = [rangos.get(k, r_m) for k in libres]
+    es_log = [bool(r.get("log")) for r in rg]
+
+    def a_u(v):
+        return np.array([math.log(x) if l else x for x, l in zip(v, es_log)])
+
+    def a_p(u):
+        return p0 | {k: float(math.exp(x) if l else x) for k, x, l in zip(libres, u, es_log)}
+    cotas = [(math.log(r["min"]), math.log(r["max"])) if l else (r["min"], r["max"]) for r, l in zip(rg, es_log)]
+    u0 = np.clip(a_u([p0[k] for k in libres]), [c[0] for c in cotas], [c[1] for c in cotas])
+
+    series = m.desajuste.series
+    dias = np.unique(np.concatenate([s.dia for s in series]))
+    grupo = dict(zip(dias, np.arange(len(dias)) % a.dias_fuera))
+    e_out = [np.full(len(s.dia), np.nan) for s in series]
+    ajustes = []
+    for g in range(a.dias_fuera):
+        t_g = time.time()
+        fuera = [np.array([grupo[d] == g for d in s.dia]) for s in series]
+        entreno = Desajuste([s.tomar(~f) for s, f in zip(series, fuera) if (~f).any()])
+        im = [j for j, k in enumerate(libres) if k.startswith("residual_m")]
+
+        def f(u):
+            v = entreno(inv.conocida(m, a_p(u)))[0]
+            if variante == "todos_rw":   # paseo aleatorio en log m entre días seguidos: un día sin muestras sale de sus vecinos
+                d = np.diff(u[im])
+                v += float(np.sum(d * d)) / (2 * a.rw_sigma ** 2)
+            return v
+        r = minimize(f, u0, method="Powell", bounds=cotas, options=dict(maxfev=4000, xtol=1e-3, ftol=1e-6))
+        x = inv.conocida(m, a_p(r.x))
+        for j, (s, fu) in enumerate(zip(series, fuera)):
+            if fu.any():
+                e_out[j][fu] = Desajuste.residuos(s.tomar(fu), x)[1]
+        ajustes.append(dict(menos_log_l=float(r.fun), evaluaciones=int(r.nfev), p={k: v for k, v in a_p(r.x).items() if k in libres}))
+        print(f"  paramétrica {variante}: grupo {g + 1}/{a.dias_fuera}, {len(libres)} parámetros, {r.nfev} evaluaciones,"
+              f" {time.time() - t_g:.0f} s", flush=True)
+    t0 = inv.ev.t0.date()
+
+    def periodo(d):
+        fch = (t0 + dt.timedelta(days=int(d))).isoformat()
+        return next(n for n, i, j in PERIODOS if (i is None or fch >= i) and (j is None or fch < j))
+
+    def factor(e):
+        return float(10 ** math.sqrt(np.mean(np.asarray(e) ** 2)))
+    out = dict(libres=libres, series={}, periodos={}, ajustes=ajustes)
+    pp = {}
+    for s, e in zip(series, e_out):
+        out["series"][s.nombre] = dict(n=len(e), factor=factor(e))
+        for d, x in zip(s.dia, e):
+            pp.setdefault(periodo(d), []).append(x)
+    out["periodos"] = {n: dict(n=len(v), factor=factor(v)) for n, v in pp.items()}
+    print(f"  días fuera, paramétrica {variante} (reajustada sin esos días), factor de error típico:")
+    for n, v in {**out["series"], **out["periodos"]}.items():
+        print(f"    {n:22} n={v['n']:3d}  {v['factor']:.2f}")
+    return out
+
+
+def gemelo(a, inv, m, x0_informada):
+    """Reemplaza lo medido de cada serie por a₀ + A·verdad con ruido lognormal: la desviación de log10 es la del
+    ajuste del miembro a los datos reales (su error de modelo y de medición). La verdad es la fuente del miembro,
+    más un pulso de PLS fuera de las ventanas si se pide. Parte de la informada, no de la verdad."""
+    verdad = m.parametrica.copy()
+    if a.gemelo != "nada":
+        desde, hasta, lps = a.gemelo.split(":")
+        assert a.agua and a.pls_libre, "el pulso de PLS necesita --agua --pls-libre"
+        i = len(m.fuente.componentes["neutralizada"])
+        pls = m.fuente.componentes["pls"]
+        sel = (pls >= int(desde)) & (pls <= int(hasta))
+        verdad[i + np.flatnonzero(sel)] += float(lps) / 1e3
+    sig = m.desajuste.sigmas(m.parametrica)
+    rng = np.random.default_rng(a.semilla)
+    for s in m.desajuste.series:
+        c = np.maximum(s.a0 + s.A @ verdad, 1e-9)
+        s.medido = c * 10 ** rng.normal(0.0, math.log10(sig[s.nombre]), len(c))
+    print(f"  gemelo {a.gemelo}: mediciones sintéticas con ruido de log10 = log10(σ de cada serie), semilla {a.semilla}")
+    return verdad, x0_informada
+
+
+def comparar_gemelo(inv, fuente, verdad, x, H):
+    """Error de la reconstrucción contra la verdad: totales, y el PLS dentro y fuera de las ventanas."""
+    tv, tx = fuente.totales(verdad, H), fuente.totales(x, H)
+    out = dict(verdad=dict(partes={n: v.tolist() for n, v in fuente.partes(verdad).items()}, totales=tv),
+               error_relativo={k: (tx[k] - tv[k]) / tv[k] if tv[k] else None for k in tv})
+    if "pls" in fuente.componentes:
+        dur = fuente.base.duracion_h * 3600.0
+        dentro = np.zeros(fuente.base.n, bool)
+        dentro[np.unique(np.concatenate([fuente.base.tocan(*w) for w in inv.ventanas_pls]))] = True
+        pv, px = fuente.partes(verdad)["pls"], fuente.partes(x)["pls"]
+        out["pls_m3"] = dict(dentro_verdad=float(pv[dentro] @ dur[dentro]), dentro_estimado=float(px[dentro] @ dur[dentro]),
+                             fuera_verdad=float(pv[~dentro] @ dur[~dentro]), fuera_estimado=float(px[~dentro] @ dur[~dentro]))
+        out["pls_fuera_bloques"] = {int(k): float(px[k]) for k in np.flatnonzero((~dentro) & (px > 1e-3))}
+    print("  gemelo: error relativo " + "  ".join(f"{k} {v:+.1%}" for k, v in out["error_relativo"].items() if v is not None))
+    if "pls_m3" in out:
+        q = out["pls_m3"]
+        print(f"  gemelo: PLS fuera de las ventanas, verdad {q['fuera_verdad']:.0f} m³, estimado {q['fuera_estimado']:.0f} m³;"
+              f" dentro, verdad {q['dentro_verdad']:.0f} m³, estimado {q['dentro_estimado']:.0f} m³")
+    return out
 
 
 def figura(ruta, fuente, el, conocidas, ens, t0):
