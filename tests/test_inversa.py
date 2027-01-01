@@ -119,3 +119,49 @@ def test_elegir_lambda_usa_el_codo_si_la_validacion_es_plana():
     assert not acota_por_abajo(plana)
     k, motivo = elegir_lambda(curva, plana)
     assert "codo" in motivo and k <= un_error_estandar(plana)
+
+
+def test_un_pliegue_dominante_no_aplana_la_eleccion():
+    """#192: en P5 de E11 un pliegue valía 12 365 y los otros 76–274; sin parear ni escalar, el error estándar
+    casi igualaba la media y se eligió λ 14,7 con 4 de 5 pliegues peores. Aquí los cinco empeoran desde el
+    índice 2, y el primero, a otra escala, no debe ensanchar la banda."""
+    base = np.array([1.0, 1.0, 1.0, 1.3, 1.8, 2.5, 4.0])
+    escalas = np.array([12365.0, 274.0, 76.0, 183.0, 194.0])
+    ruido = np.random.default_rng(7).uniform(0.98, 1.02, (5, 7))
+    puntaje = escalas[:, None] * base[None, :] * ruido
+    puntaje[:, :3] = escalas[:, None] * ruido[:, :3]
+    k = un_error_estandar(puntaje)
+    assert k <= 2, k
+    # sin parear (la regla de antes) la banda del pliegue grande aceptaba hasta el último λ
+    media = puntaje.mean(axis=0)
+    tope = media.min() + puntaje[:, int(np.argmin(media))].std(ddof=1) / np.sqrt(5)
+    assert np.flatnonzero(media <= tope).max() >= 4
+
+
+def test_despues_del_cese_la_inversion_usa_la_composicion_del_residual_de_p2(monkeypatch):
+    """#188: después del cese, el agua «neutralizada» de la inversión lleva la misma composición que el residual
+    de P2 (Mn, Cu y SO4), y no la última muestra neutralizada."""
+    import sys
+    from pathlib import Path
+    raiz = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(raiz / "scripts"))
+    monkeypatch.setattr(sys, "argv", ["fuente_inversa.py", "--agua"])
+    import fuente_inversa as FI
+    from riosim.evento import horas
+    a = FI.argumentos()
+    assert a.post_cese == 1
+    inv = FI.Inversion(a)
+    ev = inv.ev
+    tc = horas(ev.t0, *ev.cfg["cierre"]["desde"].split("T"))
+    inv.base = Base(0.0, float(ev.cfg["horas"]), 6.0)
+    comp = inv.composiciones["neutralizada"]
+    p = {k: np.array([v]) for k, v in ev.cfg["fijos"].items()}
+    p.update({k: np.array([r["min"]]) for k, r in inv.prob.rangos.items()})
+    residual = next(f for f in ev.fuentes_descarga(p) if f["nombre"] == "residual")
+    for h in (int(tc) + 5, int(tc) + 48, int(tc) + 150):
+        c2 = residual["comp_h"](float(h))
+        for e in ("mn", "cu", "so4"):
+            assert comp[e][h] == pytest.approx(c2[e], rel=1e-9), (h, e)
+    antes = int(tc) - 30   # antes del cese no cambia: la muestra interpolada
+    c = ev.composicion_interpolada("neutralizada", antes + 0.5)
+    assert comp["mn"][antes] == pytest.approx(c["mn"], rel=1e-9)
