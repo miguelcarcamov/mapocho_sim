@@ -105,14 +105,6 @@ def argumentos():
     a.especies = (a.especies or ("mn,cu,so4" if a.agua else "mn")).split(",")
     if a.post_cese is None:
         a.post_cese = int(bool(json.loads((RAIZ / "data/evento.json").read_text()).get("residual_post_cese", {}).get("activa")))
-    if a.post_cese and a.agua and set(a.especies) - {"mn"}:
-        # la base por tipo de agua lleva la composición de cada tipo; la mezcla del residual después del cese
-        # (#166) cambia el Cu y el SO4 de ese residual y no está en la base. El Mn no cambia. Es un aviso y no un
-        # error porque la cadena de E9 (P5) reconstruye las tres especies así: su Cu y SO4 después del cese llevan
-        # la composición de la base, no la de la mezcla.
-        print("AVISO: con el residual post-cese (#166), el Cu y el SO4 después del cese usan la composición de la base "
-              "por tipo de agua, no la de la mezcla neutralizada/PLS; solo el Mn es exacto (--especies mn).",
-              file=sys.stderr, flush=True)
     if not a.agua and len(a.especies) != 1:
         ap.error("el flujo de masa es de una especie: varias especies juntas van con --agua")
     return a
@@ -181,10 +173,17 @@ class Inversion:
     @cached_property
     def composiciones(self) -> dict[str, dict[str, np.ndarray]]:
         """Composición horaria (mg/L) de cada tipo de agua en la base, como la toma Evento.fuentes_descarga:
-        la muestra interpolada en el tiempo; el PLS del rebalse, la fija del control de proceso."""
+        la muestra interpolada en el tiempo; el PLS del rebalse, la fija del control de proceso. Con el residual
+        post-cese (#166), el agua «neutralizada» después del cese es ese residual y lleva exactamente su composición
+        en P2 (#188): la mezcla de agua neutralizada y PLS (Evento.comp_post_cese) sobre la muestra de residual.desde,
+        no la última muestra neutralizada. Así también el Mn por litro, y con él el volumen, es el de P2."""
         from riosim.red import comp_descarga
         ev, b = self.ev, self.base
         rebalse = self.ventanas_pls[0]
+        tc = self._horas(ev.cfg["cierre"]["desde"]) if self.a.post_cese else math.inf
+        if math.isfinite(tc):   # la base del residual en P2: la muestra neutralizada de residual.desde (Evento.fuentes_descarga)
+            cr = ev.composicion("neutralizada", self._horas(ev.cfg["residual"]["desde"]))
+            base_residual = comp_descarga(cr["ph"], cr["mn"], cr["cu"], cr["so4"], ev.acidez_metales(cr))
 
         def comp(tipo, h):
             c = ev.composicion("pls_rebalse", h) if tipo == "pls" and rebalse[0] <= h < rebalse[1] \
@@ -197,6 +196,8 @@ class Inversion:
             v = {e: np.zeros(H) for e in self.a.especies}
             for h in range(int(b.inicio_h), min(H, math.ceil(b.fin_h))):
                 c = comp(tipo, h + 0.5)
+                if tipo == "neutralizada" and h + 0.5 > tc:
+                    c = ev.comp_post_cese(h + 0.5, base_residual)
                 for e in v:
                     v[e][h] = c[e]
             out[tipo] = v
@@ -282,12 +283,12 @@ class Inversion:
     # λ y conjunto
 
     def elegir(self, m: Miembro, escala, x0, verbose=True) -> Eleccion:
-        from riosim.inversa import curva_l, elegir_lambda, esquina, por_tramos, un_error_estandar, validacion_cruzada
+        from riosim.inversa import banda_pareada, curva_l, elegir_lambda, esquina, por_tramos, un_error_estandar, validacion_cruzada
         a, R = self.a, self.regularizador(m)
         curva = curva_l(m.desajuste, self.lams, m.fuente.n, R, escala, x0)
         _, cv = validacion_cruzada(m.desajuste.series, self.sigma, self.lams, m.fuente.n, a.pliegues, R, escala, x0)
         k_auto, motivo = elegir_lambda(curva, cv)
-        indices = dict(auto=k_auto, cv=un_error_estandar(cv), cv_minimo=int(np.argmin(cv.mean(axis=0))), curva=esquina(curva))
+        indices = dict(auto=k_auto, cv=un_error_estandar(cv), cv_minimo=banda_pareada(cv)[1], curva=esquina(curva))
         k = indices[a.criterio]
         if verbose:
             lam = {n: f"{curva[i].lam:.3g}" for n, i in indices.items()}

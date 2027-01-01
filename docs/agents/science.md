@@ -123,6 +123,15 @@ Solving it:
 - R is either smoothed total variation (piecewise-constant source) or squared differences
   (smooth source).
 - λ comes from cross-validation, or from the L-curve elbow when validation does not bound it.
+  The comparison between λ is paired and per fold: each fold is scaled by its own score at the best λ,
+  and the standard error is that of the paired differences (#192). Without this, one fold with a badly
+  predicted day inflated the error until every λ looked equally good, and E11's P5 took the elbow (λ 14.7)
+  while 4 of 5 folds preferred λ ≈ 0.3.
+- After the cease, with the post-cease residual (#166), the "neutralized" water of the inversion is P2's
+  residual: its mix of neutralized water and PLS on the sample of `residual.desde` (#188). Before the cease
+  the inversion keeps one neutralized water type with the interpolated samples, while P2 has two (the
+  reported discharge with interpolated samples and the residual with the fixed sample), so the split
+  by water type from 7 to 20-12 is not exact.
 - This is the same machinery as regularised image synthesis.
 - Repeat over posterior members to get a range.
 

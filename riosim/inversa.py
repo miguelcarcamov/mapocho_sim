@@ -564,26 +564,36 @@ def validacion_cruzada(series: list[Serie], sigma: dict[str, float], lams, n: in
     return lams, puntaje
 
 
-def _banda(puntaje: np.ndarray) -> tuple[np.ndarray, int, float]:
-    """(media por λ, índice del mínimo, tope de la banda de un error estándar alrededor del mínimo)."""
-    media = puntaje.mean(axis=0)
-    i = int(np.argmin(media))
-    return media, i, media[i] + puntaje[:, i].std(ddof=1) / math.sqrt(len(puntaje))
+def banda_pareada(puntaje: np.ndarray) -> tuple[np.ndarray, int, np.ndarray]:
+    """La comparación entre λ, en pares y con cada pliegue a su escala (#192).
+
+    Los pliegues son los mismos para todos los λ, así que se compara cada λ con el mejor dentro de cada
+    pliegue, y no con la dispersión entre pliegues: un pliegue con un día mal predicho a cualquier λ vale
+    decenas de veces lo que los otros y, sin parear, infla el error estándar hasta que todo λ parece igual de
+    bueno. Cada pliegue se divide por su propio puntaje en el mejor λ, para que ninguno decida solo.
+
+    Devuelve (empeoramiento medio relativo al mejor por λ, índice del mejor, error estándar pareado por λ)."""
+    p = np.asarray(puntaje, float)
+    escala = np.maximum(p.min(axis=1, keepdims=True), 1e-300)
+    i = int(np.argmin((p / escala).mean(axis=0)))
+    rel = p / np.maximum(p[:, [i]], 1e-300) - 1.0
+    se = rel.std(axis=0, ddof=1) / math.sqrt(len(p)) if len(p) > 1 else np.zeros(p.shape[1])
+    return rel.mean(axis=0), i, se
 
 
 def un_error_estandar(puntaje: np.ndarray) -> int:
-    """El λ más grande (la fuente más simple) cuyo puntaje medio queda a menos de un error estándar del
-    mejor. El error estándar sale de la dispersión entre grupos. `puntaje` es (pliegues, λ), con λ creciente."""
-    media, _, tope = _banda(puntaje)
-    return int(np.flatnonzero(media <= tope).max())
+    """El λ más grande (la fuente más simple), desde el mejor, que no es peor que él por más de un error estándar
+    pareado (banda_pareada). `puntaje` es (pliegues, λ), con λ creciente."""
+    media, i, se = banda_pareada(puntaje)
+    return int(max(j for j in range(i, len(media)) if media[j] <= se[j]))
 
 
 def acota_por_abajo(puntaje: np.ndarray) -> bool:
-    """Si la validación cruzada distingue el mejor λ de uno más chico: algún λ menor que el del mínimo
-    queda fuera de la banda de un error estándar. Si no, la curva es plana a la izquierda: lo dejado fuera
-    no castiga las fuentes más rugosas y la regla de un error estándar solo mide el ancho de lo plano."""
-    media, i, tope = _banda(puntaje)
-    return bool(np.any(media[:i] > tope))
+    """Si la validación cruzada distingue el mejor λ de uno más chico: algún λ menor que el del mejor es peor que
+    él por más de un error estándar pareado. Si no, la curva es plana a la izquierda: lo dejado fuera no castiga
+    las fuentes más rugosas y la regla de un error estándar solo mide el ancho de lo plano."""
+    media, i, se = banda_pareada(puntaje)
+    return bool(np.any(media[:i] > se[:i]))
 
 
 def elegir_lambda(curva: list[Reconstruccion], puntaje: np.ndarray) -> tuple[int, str]:
